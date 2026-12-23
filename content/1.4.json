@@ -1,0 +1,513 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.4",
+ "topic": 1,
+ "title": "Skills tab: a support gem helps only its own group",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "normal": {
+   "do": [
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     2
+    ]
+   ]
+  },
+  "strong": {
+   "do": [
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     3
+    ]
+   ]
+  },
+  "noInsp": {
+   "do": [
+    [
+     "gemOff",
+     "Inspiration"
+    ]
+   ]
+  },
+  "noAdded": {
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "noFaster": {
+   "do": [
+    [
+     "gemOff",
+     "Faster Attacks"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A socket group is one skill gem and the support gems linked to it. A support gem changes only the skill in its own group.",
+  "more": [
+   "A **skill gem** gives a skill. A **link** on the item joins it to other gems. PoB shows them as one **socket group**.",
+   "Each gem has a **gem level**. A higher level makes the gem stronger.",
+   "Her **spell** has normal pulses and a **Stronger Pulse**. The box **Skill Part** says which one PoB counts."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One group, five support gems",
+  "intro": "This is the group of Lightning Tendrils at level {late.level}. Take one support gem out, then choose a skill part.",
+  "alt": "Hit DPS, critical strike chance and mana cost of the level 92 build. One control takes a support gem out, and one chooses the skill part.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Which support gem is out?",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "All five support gems work for the one skill in this group."
+     },
+     {
+      "label": "Inspiration",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Inspiration"
+       ]
+      ],
+      "say": "Inspiration gives damage and lowers the mana cost. Without it, both numbers get worse."
+     },
+     {
+      "label": "Arcane Surge",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Arcane Surge"
+       ]
+      ],
+      "say": "Arcane Surge makes her cast faster. Fewer pulses also cost less mana."
+     },
+     {
+      "label": "Increased Critical Damage",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Increased Critical Damage"
+       ]
+      ],
+      "say": "This gem makes each critical strike larger. The chance stays the same."
+     },
+     {
+      "label": "Added Lightning Damage",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "This gem gives damage and makes the skill cost more mana."
+     },
+     {
+      "label": "Infused Channelling",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "This gem gives damage, and it makes the skill cost more mana."
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "Skill Part",
+    "options": [
+     {
+      "label": "Average DPS",
+      "do": [],
+      "say": "PoB counts all pulses. Use this part for the real damage."
+     },
+     {
+      "label": "Normal pulse",
+      "do": [
+       [
+        "main",
+        "Lightning Tendrils",
+        2
+       ]
+      ],
+      "say": "PoB counts only the damage of the normal pulses."
+     },
+     {
+      "label": "Stronger pulse",
+      "do": [
+       [
+        "main",
+        "Lightning Tendrils",
+        3
+       ]
+      ],
+      "say": "PoB counts only the Stronger Pulses. Each one is always a critical strike."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "Which pulse deals her damage?",
+  "lines": [
+   "Skill Part “Average DPS” counts every pulse: {base.hitDps} Hit DPS at level {base.level}.",
+   "“Normal pulse” counts four of every five pulses: {normal.hitDps} Hit DPS.",
+   "“Stronger pulse” counts the fifth one only: {strong.hitDps} Hit DPS."
+  ],
+  "result": "One pulse in five deals most of her damage. For every test, set Skill Part to “Average DPS”."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the gem level of Lightning Tendrils of Eccentricity?",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click Lightning Tendrils of Eccentricity.",
+      "The right side now shows each gem of the group.",
+      "Read the box Level beside the first gem."
+     ],
+     "answer": {
+      "number": "now.gem.set",
+      "label": "Level"
+     },
+     "hint": "The first gem in the group is the skill gem. The support gems stand below it.",
+     "why": "The gem level sets the damage of a spell. Her items add {now.gem.level - now.gem.set} levels to this gem, so it works as level {now.gem.level}. The list shows the level that she paid for."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the gem level of Lightning Tendrils?",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click Lightning Tendrils.",
+      "The right side now shows each gem of the group.",
+      "Read the box Level beside the first gem."
+     ],
+     "answer": {
+      "number": "now.gem.set",
+      "label": "Level"
+     },
+     "hint": "The first gem in the group is the skill gem. The support gems stand below it.",
+     "why": "The gem level sets the damage of a spell. Her items add no level to this gem. Level {now.gem.set} is the highest level that a gem reaches by itself."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Arcane Surge"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick the support gem Arcane Surge. What does Hit DPS become?",
+     "predict": "Before you untick it, write how many per cent of her damage you expect to lose.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils of Eccentricity.",
+      "Find Arcane Surge on the right.",
+      "Remove the tick in its row, under Enabled.",
+      "Read Hit DPS on the side bar.",
+      "Tick the gem again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be lower than {before.hitDps}. Check that only Arcane Surge has no tick.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Arcane Surge makes her cast faster, so she sends out fewer pulses without it. One tick shows the worth of one support gem."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick the support gem Inspiration. What does Hit DPS become?",
+     "predict": "Before you untick it, write how many per cent of her damage you expect to lose.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Find Inspiration on the right.",
+      "Remove the tick in its row, under Enabled.",
+      "Read Hit DPS on the side bar.",
+      "Tick the gem again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be lower than {before.hitDps}. Check that only Inspiration has no tick.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Inspiration gives damage, and it lowers the mana cost too. One tick shows the worth of one support gem."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I take out … first, because…",
+   "versions": [
+    {
+     "ask": "She finds a better body armour, but it has only five linked sockets. Which gem goes out: Inspiration or Added Lightning Damage? Why?",
+     "steps": [
+      "Untick Inspiration. Write down Hit DPS and “Mana Cost per second”.",
+      "Tick it again.",
+      "Do the same with Added Lightning Damage.",
+      "Read Mana Regen too."
+     ],
+     "key": "Without Inspiration: Hit DPS {noInsp.hitDps}, mana cost {noInsp.manaCostPerSecond} each second. Without Added Lightning Damage: Hit DPS {noAdded.hitDps}, mana cost {noAdded.manaCostPerSecond}. The damage is almost the same, but the second choice costs much less mana. Her Mana Regen is {base.manaRegenPerSecond|1}, so she can pay for both. Both choices pass with a reason. Inspiration goes out if she wants the last bit of damage. Added Lightning Damage goes out if she wants spare mana for other skills. A full answer uses Hit DPS and the mana cost of both."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Untick Faster Attacks in the group with Frostblink. Hit DPS stays at {noFaster.hitDps}. Why?",
+     "steps": [
+      "In the Skills tab, click the group with Frostblink and Shield Charge.",
+      "Untick Faster Attacks.",
+      "Read Hit DPS on the side bar.",
+      "Tick it again."
+     ],
+     "key": "Hit DPS shows the main skill, Lightning Tendrils of Eccentricity. Faster Attacks is in a different group, in the boots. A support gem changes only the skills that it is linked to. So it helps Shield Charge there, and gives nothing to Lightning Tendrils. A full answer says that Faster Attacks is not linked to the main skill. It would not help there anyway, because Lightning Tendrils is a spell and not an attack."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Spell Echo"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Arc. Untick Spell Echo. What happens to Hit DPS, and which other skill number moved with it?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Write down Hit DPS, Cast Rate, Crit Chance and “Mana Cost per second”.",
+      "In the Skills tab, click the group with Arc. Untick Spell Echo.",
+      "Read the four numbers again."
+     ],
+     "key": "Hit DPS falls from {before.hitDps} to {off.hitDps}, which is {off.hitDps % before.hitDps} lower. Cast Rate falls from {before.hitsPerSecond|2} to {off.hitsPerSecond|2}. The critical strike chance stays at {off.critChance}%. So Spell Echo gives its damage as speed: the spell repeats, and hits more often. The mana cost falls a little too, from {before.manaCostPerSecond|1} to {off.manaCostPerSecond|1}. A full answer gives Hit DPS with the gem and without it, and names Cast Rate."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Hold the pointer over the item with your main skill. Check that a link joins every support gem to it.",
+  "rule": "A support gem without a link to your main skill gives it nothing."
+ },
+ "facts": [
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Skill gem",
+   "meaning": "A gem that gives a skill, such as Lightning Tendrils."
+  },
+  {
+   "name": "Link",
+   "meaning": "The line between two sockets of an item. It joins the gems in them."
+  },
+  {
+   "name": "Socket group",
+   "meaning": "All gems that links join on one item. PoB lists the groups in the Skills tab."
+  },
+  {
+   "name": "Gem level",
+   "meaning": "The level of one gem. It rises while you play."
+  },
+  {
+   "name": "Spell",
+   "meaning": "A skill that she casts. Its damage comes from the gem, not from a weapon."
+  },
+  {
+   "name": "Skill part",
+   "meaning": "A box in PoB. It chooses which part of a skill the numbers count."
+  },
+  {
+   "name": "Stronger Pulse",
+   "meaning": "The pulse of Lightning Tendrils that is always a critical strike and deals much more damage."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: SkillsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/SkillsTab.lua"
+  },
+  {
+   "name": "PoB code: act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  },
+  {
+   "name": "poedb: Spell Echo",
+   "url": "https://poedb.tw/us/Spell_Echo_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  },
+  {
+   "name": "Frostblink",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FrostblinkSkillGem.webp",
+   "alt": "The skill gem Frostblink"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  }
+ ]
+}
