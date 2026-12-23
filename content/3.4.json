@@ -1,0 +1,437 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.4",
+ "topic": 3,
+ "title": "Critical strike chance",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "crit": {
+   "do": [
+    [
+     "click",
+     44723
+    ]
+   ]
+  },
+  "light": {
+   "do": [
+    [
+     "click",
+     36121
+    ]
+   ]
+  },
+  "noOne": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Her gem starts with a small chance for a critical strike. Items and points multiply that chance.",
+  "more": [
+   "All “increased” critical strike chance goes into one sum. That sum multiplies the chance of the gem.",
+   "The **critical strike multiplier** says how much a critical strike deals. At 200%, it deals double damage.",
+   "A Stronger Pulse is always a critical strike, whatever her chance is."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Chance and multiplier work together",
+  "intro": "She is level 92 here. Change the chance, then the multiplier.",
+  "alt": "Critical strike chance, critical strike multiplier, average hit and Hit DPS of the level 92 build. Five buttons change one part.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Change one thing",
+    "options": [
+     {
+      "label": "No change",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "Her chance is high, and a critical strike deals almost six times the damage."
+     },
+     {
+      "label": "Take one critical strike point",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        1346
+       ]
+      ],
+      "say": "The chance rises a little, because the point joins a large sum."
+     },
+     {
+      "label": "Untick Increased Critical Damage",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Increased Critical Damage"
+       ]
+      ],
+      "say": "The chance stays. Each critical strike deals much less."
+     },
+     {
+      "label": "Take off Weapon 1",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "Her wand gives chance, spell damage and speed. All of them go away."
+     },
+     {
+      "label": "Take Resolute Technique",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        31961
+       ]
+      ],
+      "say": "This keystone says: never deal critical strikes. Now you see what they are worth."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Critical strike chance",
+    "stat": "raw.PreEffectiveCritChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Critical strike multiplier",
+    "stat": "critMultiplier",
+    "digits": 2
+   },
+   {
+    "label": "Average hit",
+    "stat": "averageHit"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "From 6% to {base.raw.CritChance|1}% at level {base.level}",
+  "lines": [
+   "The gem starts with a chance of 6%. Her items, gems and tree multiply it for every pulse.",
+   "Every fifth pulse is a Stronger Pulse, and that one is always a critical strike.",
+   "PoB mixes both kinds. It shows the result as Effective Crit Chance: {base.raw.CritChance|1}%."
+  ],
+  "result": "Her critical strikes deal {base.critMultiplier|2} times the damage of a normal hit. PoB calls that Crit Multiplier."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is Crit Chance on the side bar?",
+     "steps": [
+      "Check that Lightning Tendrils of Eccentricity is the main skill on the side bar.",
+      "Find Crit Chance on the side bar. Read that row, not Effective Crit Chance.",
+      "Hold the pointer over the number. PoB shows how it gets there."
+     ],
+     "answer": {
+      "number": "now.raw.PreEffectiveCritChance",
+      "label": "Crit Chance (%)"
+     },
+     "hint": "Two rows look alike. Crit Chance is the lower number of the two.",
+     "why": "This is the chance of a normal pulse: 6% times her sum of “increased”. Effective Crit Chance is {now.raw.CritChance|1}%, because every fifth pulse is always a critical strike."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "What is Crit Chance on the side bar?",
+     "steps": [
+      "Check that Lightning Tendrils is the main skill on the side bar.",
+      "Find Crit Chance on the side bar. Read that row, not Effective Crit Chance.",
+      "Hold the pointer over the number. PoB shows how it gets there."
+     ],
+     "answer": {
+      "number": "now.raw.PreEffectiveCritChance",
+      "label": "Crit Chance (%)"
+     },
+     "hint": "Two rows look alike. Crit Chance is the lower number of the two.",
+     "why": "This is the chance of a normal pulse: 6% times her sum of “increased”. Effective Crit Chance is {now.raw.CritChance|1}%, because every third pulse is always a critical strike."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "click",
+         44723
+        ]
+       ]
+      }
+     },
+     "ask": "Take the point Spell Critical Strike Chance, one step from her path. What does Crit Chance become?",
+     "predict": "The point has 20%. Before you take it, write the new chance that you expect.",
+     "steps": [
+      "In the Tree tab, search for Spell Critical Strike Chance.",
+      "Find the ringed point one step from her path, and click it.",
+      "Read Crit Chance on the side bar."
+     ],
+     "answer": {
+      "number": "now.raw.PreEffectiveCritChance",
+      "label": "Crit Chance (%)"
+     },
+     "hint": "It must be a little higher than {before.raw.PreEffectiveCritChance|2}. Read Crit Chance, not Effective Crit Chance.",
+     "why": "The chance does not rise by 20. The point adds 20% to her sum, and the sum multiplies only 6%. So she gets {now.raw.PreEffectiveCritChance - before.raw.PreEffectiveCritChance}% more chance, and Hit DPS rises by {now.hitDps % before.hitDps}."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         44723
+        ]
+       ]
+      }
+     },
+     "ask": "Take the point Spell Critical Strike Chance, one step from her path. What does Crit Chance become?",
+     "predict": "The point has 20%. Before you take it, write the new chance that you expect.",
+     "steps": [
+      "In the Tree tab, search for Spell Critical Strike Chance.",
+      "Find the ringed point one step from her path, and click it.",
+      "Read Crit Chance on the side bar."
+     ],
+     "answer": {
+      "number": "now.raw.PreEffectiveCritChance",
+      "label": "Crit Chance (%)"
+     },
+     "hint": "It must be a little higher than {before.raw.PreEffectiveCritChance|2}. Read Crit Chance, not Effective Crit Chance.",
+     "why": "The chance does not rise by 20. The point adds 20% to her sum, and the sum multiplies only 6%. So she gets {now.raw.PreEffectiveCritChance - before.raw.PreEffectiveCritChance}% more chance, and Hit DPS rises by {now.hitDps % before.hitDps}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I take … before …, because…",
+   "versions": [
+    {
+     "ask": "Test the critical strike point against a point with 16% increased Lightning Damage. Which one does she take first, and why?",
+     "steps": [
+      "Import the build of this lesson again.",
+      "Take the critical strike point. Write down Hit DPS, then drop the point.",
+      "Take the point with 16% increased Lightning Damage, one step away. Write down Hit DPS.",
+      "Read Crit Multiplier on the side bar."
+     ],
+     "key": "Critical strike point: Hit DPS {crit.hitDps}, a rise of {crit.hitDps % base.hitDps}. Lightning Damage: Hit DPS {light.hitDps}, a rise of {light.hitDps % base.hitDps}. She takes Lightning Damage first. The point gives a normal pulse only about 1% more chance, and the Stronger Pulse is a critical strike already. Most of her damage comes from the Stronger Pulse, so more chance does little for her. A full answer names Lightning Damage with both numbers, and one reason why more chance does little here."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Weapon 1 has 135% increased Critical Strike Chance. Without it, Crit Chance only falls from {base.raw.PreEffectiveCritChance|2}% to {noOne.raw.PreEffectiveCritChance|2}%. Why so little?",
+     "steps": [
+      "Drop the points of question 3.",
+      "In the Items tab, set Weapon 1 to None. Read Crit Chance.",
+      "Hold the pointer over the number, and read the line with “x”.",
+      "Put the item back, and read that line again."
+     ],
+     "key": "The 135% is not chance. It is one part of a sum of “increased”, and that sum multiplies the 6% of the gem. 135% of 6% is about 8%, and that is the fall: from {base.raw.PreEffectiveCritChance|2}% to {noOne.raw.PreEffectiveCritChance|2}%. Weapon 2, the tree and Inspiration still give the rest of the sum. A full answer says that the line is one part of a sum, and that the sum multiplies only 6%."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "point": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "click",
+         10763
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Ethereal Knives, with Crit Chance {before.raw.PreEffectiveCritChance}%. Is one more point with critical strike chance worth anything to it? Prove it.",
+     "steps": [
+      "Copy and import the build of this card.",
+      "Write down Crit Chance and Hit DPS.",
+      "In the Tree tab, take a point with 20% increased Critical Strike Chance near the path.",
+      "Read both numbers again. Then drop the point.",
+      "In the Items tab, set Ring 1 to None. Read Crit Chance."
+     ],
+     "key": "No. The chance cannot go above 100%. With one more point, Crit Chance stays at {point.raw.PreEffectiveCritChance}% and Hit DPS stays at {point.hitDps}. She has almost no chance to spare: without Ring 1, Crit Chance is {now.raw.PreEffectiveCritChance|1}%. So the build should not add chance, and it can use critical strike multiplier in its place. A full answer says that 100% is the top, and shows that Hit DPS did not move with one more point."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read Crit Chance and Crit Multiplier of your own build in PoB. Decide which one is weak.",
+  "rule": "Chance and multiplier are a pair. Raise the weaker one, and stop with chance at 100%."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot names of PoB: Weapon 1 and Ring 1; and 20% of 6% is 1.2%"
+  },
+  {
+   "number": "2",
+   "from": "The slot name of PoB: Weapon 2"
+  },
+  {
+   "number": "3",
+   "from": "Question 3"
+  },
+  {
+   "number": "6",
+   "from": "The critical strike chance of both Lightning Tendrils gems in PoB"
+  },
+  {
+   "number": "8",
+   "from": "135% of 6% is 8.1%"
+  },
+  {
+   "number": "16",
+   "from": "The point Lightning Damage on the tree: 16% increased Lightning Damage"
+  },
+  {
+   "number": "20",
+   "from": "The point Spell Critical Strike Chance on the tree: 20% increased"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  },
+  {
+   "number": "100",
+   "from": "The highest chance that the game allows"
+  },
+  {
+   "number": "135",
+   "from": "Axiom Perpetuum in Weapon 1 of builds/practice/level-36.xml: 135% increased Critical Strike Chance"
+  },
+  {
+   "number": "200",
+   "from": "An example of the rule: double damage"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Critical strike multiplier",
+   "meaning": "How much damage a critical strike deals. PoB calls it Crit Multiplier."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  },
+  {
+   "name": "poedb: Axiom Perpetuum",
+   "url": "https://poedb.tw/us/Axiom_Perpetuum"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
