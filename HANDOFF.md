@@ -17,7 +17,7 @@ Step 3: the teaching plan for all 102 lessons.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 3. docs/plan/README.md and topics 1 to 14 are written: 102 lessons, and each of the 72 options has a lesson. Next: docs/plan/cases.md, then the finish line. The engine tests of the step are not in the repo, so test each input again before you write a number.
+Step 3. docs/plan/README.md, topics 1 to 14 and cases.md are written: 102 lessons and nine case studies. Next: the finish line (README.md of the plan, HANDOFF.md, live.sh). The engine tests of the step are not in the repo, so test each input again before you write a number.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
