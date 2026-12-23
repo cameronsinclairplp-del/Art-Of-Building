@@ -1,0 +1,50 @@
+// A question that the page checks: a number or a choice. Lessons and warm-ups use it.
+import {useState} from 'react';
+import {Button} from '@astryxdesign/core/Button';
+import {Card} from '@astryxdesign/core/Card';
+import {Heading} from '@astryxdesign/core/Heading';
+import {Text} from '@astryxdesign/core/Text';
+import {TextInput} from '@astryxdesign/core/TextInput';
+import {near, read, show} from '../shared/numbers.js';
+import type {Version} from './types';
+import type {Answer} from './store';
+import {Copy, Rich, Steps} from './ui';
+import {loadBuild} from './course';
+
+export const Task = ({v, code}: {v: Version; code: string}) => v.steps.length ? <Card>
+  <Heading level={2}>Do this in PoB</Heading>
+  <Steps steps={v.steps} />
+  <div className="again"><Text type="supporting" color="secondary">{v.code ? 'This question uses its own build. Import it first.' : 'Did you change something else? Import the build again.'}</Text><Copy label="Copy build code" text={() => loadBuild(v.code ?? code)} /></div>
+</Card> : null;
+
+export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<Answer>) => void}) {
+  const [typed, setTyped] = useState(''), [odd, setOdd] = useState('');
+  const isNumber = v.number !== undefined, waiting = Boolean(v.predict) && !a.predict?.trim() && !a.mark;
+  const right = (t: string) => save({tries: [...a.tries, t], mark: a.tries.length ? 'H' : 'R'});
+  const wrong = (t: string) => save({tries: [...a.tries, t]});
+  const check = () => {
+    if (waiting || a.mark) return;
+    const n = read(typed);
+    if (Number.isNaN(n)) { setOdd('Type a number, such as 16,174 or 16.2k.'); return; }
+    setOdd('');
+    if (near(n, v.number!)) right(typed.trim()); else wrong(typed.trim());
+  };
+  const last = a.tries.at(-1);
+  return <Card>
+    {v.predict && <div className="predict"><TextInput label="What do you expect?" description={v.predict} value={a.predict ?? ''} isReadOnly={Boolean(a.mark)} onChange={t => save({predict: t})} /></div>}
+    {isNumber ? <div className="num">
+      <TextInput label={v.label ? `${v.label} in PoB` : 'Your answer'} value={a.mark ? show(v.number!) : typed} inputMode="decimal" autoComplete="off" isReadOnly={Boolean(a.mark)} isDisabled={waiting} disabledMessage="Write what you expect first." onChange={setTyped} onEnter={check} />
+      {!a.mark && <Button label="Check" variant="primary" onClick={check} isDisabled={waiting} />}
+    </div> : <div className="choices" role="group" aria-label="Choose one answer">{v.choices!.map((c, i) => {
+      const out = a.tries.includes(c) && i !== v.choice, yes = Boolean(a.mark) && i === v.choice;
+      return <button type="button" key={i} className={yes ? 'yes' : out ? 'no' : ''} disabled={Boolean(a.mark) || out || waiting} onClick={() => (i === v.choice ? right(c) : wrong(c))}>{c}</button>;
+    })}</div>}
+    <div className="result" aria-live="polite">
+      {odd && <p>{odd}</p>}
+      {!a.mark && last && !odd && <><p className="say no">Not yet.</p>{isNumber && <p>You typed {last}.</p>}<p><Rich>{v.hint}</Rich></p><Button label="Show the answer" onClick={() => save({mark: 'W'})} /></>}
+      {a.mark && <><p className="say yes">{a.mark === 'R' ? 'Right, first try.' : a.mark === 'H' ? 'Right.' : 'Here is the answer.'}</p>
+        {v.predict && a.predict && <p>You expected {a.predict}. PoB shows {isNumber ? show(v.number!) : v.choices![v.choice!]}.</p>}
+        <p><Rich>{v.why}</Rich></p></>}
+    </div>
+  </Card>;
+}

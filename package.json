@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "answers": "node tools/site/answers.mjs"
+    "dev": "node tools/site/pack.mjs && vite",
+    "answers": "node tools/site/answers.mjs",
+    "check": "node tools/site/check.mjs",
+    "build": "node tools/site/pack.mjs && tsc --noEmit && vite build && node tools/site/topics.mjs",
+    "walk": "node tools/site/walk.mjs"
   },
   "dependencies": {
     "@astryxdesign/core": "0.7.33",

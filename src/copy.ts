@@ -1,0 +1,62 @@
+// The blocks of text that go to Claude, and the learner report.
+import {KIND_NAMES, SCREENS, screenText, versionText} from '../shared/lesson.js';
+import {show} from '../shared/numbers.js';
+import type {Lesson, Version} from './types';
+import {answerOf, get} from './store';
+import {SITE, course, isDone, loadBuild, loadLesson, topicName} from './course';
+
+const ABOUT = 'Path of Exile 1, patch 3.30, Path of Building (PoB) v2.69.1';
+const link = (id: string, screen?: number) => `${SITE}#/lesson/${id}${screen === undefined ? '' : '/' + screen}`;
+const plain = (s: string) => s.replace(/\*\*/g, '');
+
+const RULES = `MARKING RULES
+1. Mark the reason, not the words. PoB numbers pass within 2%, simulator results within 15%, and live prices pass on the method.
+2. For a wrong answer, give one hint and wait for one retry. Then show the worked answer. Do not show the answer key before that.
+3. Use short, plain sentences, and one small example where it helps.
+4. At the end, give one score code for each lesson, such as 3.2-RHR. It has one letter for each of questions 3, 4 and 5: R is right, H is right after the hint, W is wrong.`;
+
+export function markBlock(lessons: Lesson[]) {
+  const one = (l: Lesson) => `LESSON ${l.id}: ${l.title}\n${link(l.id)}\n\n` + [2, 3, 4].map(i => {
+    const q = l.questions[i], v = q.versions[0];
+    return `Question ${i + 1} (${KIND_NAMES[q.kind]}): ${plain(versionText(v))}\nMy answer: ${answerOf(l.id, i).text?.trim() || '(empty)'}\nAnswer key: ${plain(v.key!)}`;
+  }).join('\n\n');
+  return `Mark my answers to ${lessons.length === 1 ? 'one lesson' : lessons.length + ' lessons'} of the course "Art of Building" (${ABOUT}).\n\n${RULES}\n\n${lessons.map(one).join('\n\n')}\n`;
+}
+
+export async function stuckBlock(l: Lesson, n: number, words: string, warm?: {from: string; v: Version}) {
+  const q = n >= 5 && n <= 9 ? n - 5 : -1, a = q >= 0 ? answerOf(l.id, q) : null, v = warm?.v ?? l.questions[q]?.versions[0];
+  const soFar = a && [a.predict && `I expected ${a.predict}`, a.text, a.tries.length ? `I tried ${a.tries.join(', ')}` : ''].filter(Boolean).join('. ');
+  return `I am stuck in lesson ${l.id}, "${l.title}", of the course "Art of Building" (${ABOUT}).
+${link(l.id, n)}
+Screen: ${SCREENS[n]}${warm ? ` (a question from lesson ${warm.from})` : ''}
+
+THE TEXT ON THE SCREEN
+${plain(warm ? versionText(warm.v) : screenText(l, n))}
+${a ? `\nMy answer so far: ${soFar || '(nothing yet)'}\n` : ''}
+What confuses me: ${words.trim() || '(not written)'}
+
+Explain it in short, plain sentences for a 15-year-old who has never played. Put one idea in each sentence. Define each game word when you first use it. Give one small example.${v ? ' Do not give me the answer to the question.' : ''}
+
+The PoB build code of this lesson, if you need it:
+${await loadBuild(v?.code ?? l.build.code)}
+`;
+}
+
+export async function report() {
+  const s = get(), out = ['LEARNER REPORT, Art of Building', '', 'SCORES'];
+  const missed: string[] = [];
+  for (const {id} of course.live) {
+    if (!s.answers[id] && !isDone(id)) continue;
+    const l = await loadLesson(id), marks = [0, 1].map(i => answerOf(id, i).mark ?? '-');
+    out.push(`${id} ${l.title}: page ${marks.join('')}, Claude ${s.codes[id] ?? 'not marked yet'}`);
+    l.questions.forEach((q, i) => {
+      const m = i < 2 ? marks[i] : s.codes[id]?.[i - 2];
+      if (m === 'H' || m === 'W') missed.push(`${id} question ${i + 1} (${KIND_NAMES[q.kind]}, ${topicName(l.topic)}), ${m === 'H' ? 'right after a hint' : 'wrong'}: ${plain(q.versions[0].ask)}${answerOf(id, i).tries.length ? ` Tried: ${answerOf(id, i).tries.join(', ')}.` : ''}${q.versions[0].number !== undefined ? ` Answer: ${show(q.versions[0].number)}.` : ''}`);
+    });
+  }
+  for (const c of course.cases) if (isDone(c.id)) out.push(`Case study ${c.id.slice(1)}: done, Claude ${s.codes[c.id] ?? 'not marked yet'}`);
+  for (const [k, w] of Object.entries(s.warm)) if (w.mark !== 'R') missed.push(`Warm-up from ${k.split('/')[0]} question ${Number(k.split('/')[1]) + 1}: ${w.mark === 'H' ? 'right after a hint' : 'wrong'}`);
+  if (out.length === 3) out.push('No lesson yet.');
+  out.push('', 'MISSED QUESTIONS', ...(missed.length ? missed : ['None.']), '', 'NOTES FOR THE BUILDER', ...(s.notes.length ? s.notes.map(n => `${n.lesson}, ${n.screen}: ${n.text}`) : ['None.']));
+  return out.join('\n') + '\n';
+}
