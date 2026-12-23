@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-6 of 72 options have a lesson.
+7 of 72 options have a lesson.
 
 ## General
 
@@ -63,7 +63,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Nearby Enemies | none yet |
 | Channeling for # seconds | none yet |
 | Hit Recently | none yet |
-| Killed Recently | none yet |
+| Killed Recently | 3.3 |
 | Movement Skill Recently | none yet |
 | Convergence | none yet |
 | Consecrated Ground | none yet |

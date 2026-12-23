@@ -1,0 +1,439 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.3",
+ "topic": 3,
+ "title": "Cast speed and pulses",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "point": {
+   "do": [
+    [
+     "click",
+     18866
+    ]
+   ]
+  },
+  "light": {
+   "do": [
+    [
+     "click",
+     36121
+    ]
+   ]
+  },
+  "kill": {
+   "do": [
+    [
+     "config",
+     "conditionKilledRecently",
+     true
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A faster cast gives more pulses each second. Each pulse deals the same damage, and each pulse costs mana.",
+  "more": [
+   "The **cast time** of a gem is the time of one cast without any bonus.",
+   "**Cast speed** makes that time shorter. All “increased” cast speed goes into one sum.",
+   "A **channelling skill** goes on while you hold its key. Lightning Tendrils is one, and each cast is one pulse."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "More pulses, more damage, more mana",
+  "intro": "She is level 92 here. Compare the mana cost with the mana regeneration each time.",
+  "alt": "Hits per second, average hit, Hit DPS, mana cost and mana regeneration of the level 92 build. Five buttons change her speed.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Change her speed",
+    "options": [
+     {
+      "label": "No change",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "Her mana regeneration pays for every pulse."
+     },
+     {
+      "label": "Take one Cast Speed point",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        18866
+       ]
+      ],
+      "say": "All three move together: pulses, Hit DPS and mana cost."
+     },
+     {
+      "label": "Take off Weapon 1",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "Her wand gives cast speed. She loses pulses, and also damage from each pulse."
+     },
+     {
+      "label": "Untick Arcane Surge",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Arcane Surge"
+       ]
+      ],
+      "say": "This support gem gives cast speed for a short time after she spends mana."
+     },
+     {
+      "label": "Faster Casting for Added Lightning Damage",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Faster Casting"
+       ]
+      ],
+      "say": "Each pulse is weaker, but there are more of them. The mana cost comes near her regeneration."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   },
+   {
+    "label": "Average hit",
+    "stat": "averageHit"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond"
+   },
+   {
+    "label": "Mana regeneration each second",
+    "stat": "manaRegenPerSecond"
+   }
+  ]
+ },
+ "example": {
+  "title": "From the gem to her pulses at level {base.level}",
+  "lines": [
+   "The gem says: cast time {base.gem.castTime|1} seconds. One second divided by that is {1 / base.gem.castTime} pulses.",
+   "Her items, tree and buffs make that number larger.",
+   "The side bar shows the result as Cast Rate: {base.hitsPerSecond|2} pulses each second."
+  ],
+  "result": "{base.hitsPerSecond|2} pulses times {base.averageHit} average hit is {base.hitDps} Hit DPS. Those pulses cost {base.manaCostPerSecond|1} mana each second."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "By which number does her cast speed multiply the pulses of the gem?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Set Socket Group to the group with Lightning Tendrils of Eccentricity.",
+      "Find the row Casts per second. Hold the pointer over its number.",
+      "In the breakdown, read the number after the first “x”."
+     ],
+     "answer": {
+      "number": "now.hitsPerSecond * now.gem.castTime",
+      "label": "Multiplier for cast speed"
+     },
+     "hint": "The breakdown has three lines: a base, a line with “x”, and the result. You need the middle line.",
+     "why": "The base is {1 / now.gem.castTime} pulses. Her cast speed makes it {now.hitsPerSecond|2}. This multiplier is one sum of “increased”, like damage. So each new line of cast speed is worth a little less than the last."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "By which number does her cast speed multiply the pulses of the gem?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Set Socket Group to the group with Lightning Tendrils.",
+      "Find the row Casts per second. Hold the pointer over its number.",
+      "In the breakdown, read the number after the first “x”."
+     ],
+     "answer": {
+      "number": "now.hitsPerSecond * now.gem.castTime",
+      "label": "Multiplier for cast speed"
+     },
+     "hint": "The breakdown has three lines: a base, a line with “x”, and the result. You need the middle line.",
+     "why": "The base is {1 / now.gem.castTime} pulses. Her cast speed makes it {now.hitsPerSecond|2}. This multiplier is one sum of “increased”, like damage. So each new line of cast speed is worth a little less than the last."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "click",
+         18866
+        ]
+       ]
+      }
+     },
+     "ask": "Take the point Cast Speed, one step from her path. What does Cast Rate become?",
+     "predict": "The point has 4%. Before you take it, write by how much you expect Hit DPS to rise.",
+     "steps": [
+      "Click the Tree tab. Click the Search box at the bottom.",
+      "Type Cast Speed. PoB puts rings on many points.",
+      "Find the ringed point one step from her path.",
+      "Click it. Read Cast Rate on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitsPerSecond",
+      "label": "Cast Rate"
+     },
+     "hint": "It must be higher than {before.hitsPerSecond|2}. Hold the pointer over a point first. PoB shows how Cast Rate changes.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}, not by 4%, because the point joins one large sum. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         18866
+        ]
+       ]
+      }
+     },
+     "ask": "Take the point Cast Speed, one step from her path. What does Cast Rate become?",
+     "predict": "The point has 4%. Before you take it, write by how much you expect Hit DPS to rise.",
+     "steps": [
+      "Click the Tree tab. Click the Search box at the bottom.",
+      "Type Cast Speed. PoB puts rings on many points.",
+      "Find the ringed point one step from her path.",
+      "Click it. Read Cast Rate on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitsPerSecond",
+      "label": "Cast Rate"
+     },
+     "hint": "It must be higher than {before.hitsPerSecond|2}. Hold the pointer over a point first. PoB shows how Cast Rate changes.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}, not by 4%, because the point joins one large sum. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I take … before …, because…",
+   "versions": [
+    {
+     "ask": "Test the Cast Speed point against a point with 16% increased Lightning Damage. Which one does she take first?",
+     "steps": [
+      "Import the build of this lesson again.",
+      "Take the Cast Speed point. Write down Hit DPS and Mana Cost per second. Drop it.",
+      "Search for Lightning Damage. Take a point with 16%, one step away.",
+      "Write down the same two numbers."
+     ],
+     "key": "Cast Speed: Hit DPS {point.hitDps} (a rise of {point.hitDps % base.hitDps}), mana cost {point.manaCostPerSecond|1} each second. Lightning Damage: Hit DPS {light.hitDps} (a rise of {light.hitDps % base.hitDps}), mana cost {light.manaCostPerSecond|1} each second. She takes Lightning Damage first: it gives more damage and costs no mana. A full answer names Lightning Damage, with both Hit DPS numbers and the mana cost."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Tick “Have you Killed Recently?”. Hit DPS rises to {kill.hitDps}. Which item gives that, and is the tick honest against one boss?",
+     "steps": [
+      "Drop the point of question 3.",
+      "In the Configuration tab, tick “Have you Killed Recently?”. Read Cast Rate and Hit DPS.",
+      "In the Items tab, hold the pointer over the Boots. Find the line about a kill.",
+      "Remove the tick again."
+     ],
+     "key": "The boots Seven-League Step give a chance to gain Onslaught when she kills an enemy. Onslaught is a short buff with speed, so Cast Rate rises to {kill.hitsPerSecond|2}. The tick is not honest against one boss: nothing dies in that fight, so she gets no Onslaught. In a map, where enemies die all the time, it is closer to the truth, but the boots give only a chance. A full answer names the boots, or Onslaught, and says that one boss gives no kill."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemOff",
+         "Faster Casting"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Ethereal Knives. Untick Faster Casting. The gem gives 44% cast speed, but how much Cast Rate goes away, and why?",
+     "steps": [
+      "Copy and import the build of this card.",
+      "Write down Cast Rate, Hit DPS and Mana Cost per second.",
+      "In the Skills tab, untick Faster Casting.",
+      "Read the three numbers again. Divide the new Cast Rate by the old one."
+     ],
+     "key": "Cast Rate falls from {before.hitsPerSecond|2} to {now.hitsPerSecond|2}, which is {now.hitsPerSecond % before.hitsPerSecond}. Hit DPS falls by the same part, from {before.hitDps} to {now.hitDps}. The gem line says “increased”, so it is one part of a sum with her other cast speed. The mana cost falls from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. A full answer gives the fall in Cast Rate, and says that 44% is only one part of one sum."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Change one thing that gives cast speed. Then read Mana Cost per second and Mana Regen again in PoB.",
+  "rule": "Speed is damage only while you can pay the mana for it."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot name of PoB: Weapon 1; and one second"
+  },
+  {
+   "number": "3",
+   "from": "Question 3"
+  },
+  {
+   "number": "4",
+   "from": "The point Cast Speed on the tree: 4% increased Cast Speed"
+  },
+  {
+   "number": "16",
+   "from": "The point Lightning Damage on the tree: 16% increased Lightning Damage"
+  },
+  {
+   "number": "44",
+   "from": "Faster Casting in builds/practice/ethereal-knives.xml: 44% increased Cast Speed"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Cast time",
+   "meaning": "The time of one cast of a gem, in seconds, before any bonus."
+  },
+  {
+   "name": "Cast speed",
+   "meaning": "A bonus that makes each cast shorter. PoB shows the result as Cast Rate."
+  },
+  {
+   "name": "Channelling skill",
+   "meaning": "A skill that goes on while you hold its key."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "poedb: Seven-League Step",
+   "url": "https://poedb.tw/us/Seven-League_Step"
+  },
+  {
+   "name": "poedb: Channelling",
+   "url": "https://poedb.tw/us/Channelling"
+  },
+  {
+   "name": "poedb: Faster Casting Support",
+   "url": "https://poedb.tw/us/Faster_Casting_Support"
+  }
+ ],
+ "options": [
+  "Killed Recently"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Seven-League Step",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Boots/BootsDexUnique3.webp",
+   "alt": "The unique item Seven-League Step"
+  }
+ ]
+}
