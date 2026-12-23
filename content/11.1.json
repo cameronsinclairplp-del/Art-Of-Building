@@ -1,0 +1,494 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.1",
+ "topic": 11,
+ "title": "Levelling sceptre with spell gem levels",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "low": {
+   "do": [
+    [
+     "pool",
+     "Driftwood Sceptre",
+     2,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  },
+  "high": {
+   "do": [
+    [
+     "pool",
+     "Driftwood Sceptre",
+     68,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  },
+  "mid": {
+   "do": [
+    [
+     "pool",
+     "Shadow Sceptre",
+     36,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The item level decides which modifiers can come, and at which tier. A magic item holds one prefix and one suffix.",
+  "more": [
+   "Each item has an **item level**. A modifier needs a high enough item level.",
+   "A modifier is a **prefix** or a **suffix**.",
+   "Most modifiers have more than one **tier**. A higher item level opens the stronger ones.",
+   "Each tier is one more entry in the list. So a high item level makes one modifier harder to hit."
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "The prefix list of a sceptre",
+  "intro": "Move the item level. Each block is one prefix that can come. The bright block is “+1 to Level of all Lightning Spell Skill Gems”.",
+  "alt": "A row of blocks, one for each prefix that can come on a sceptre. A slider sets the item level. More blocks come at a higher item level, and the bright block keeps its size.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Item level",
+    "options": [
+     {
+      "label": "2",
+      "do": [
+       [
+        "pool",
+        "Driftwood Sceptre",
+        2,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The list is short at this item level. Your prefix is a large part of it."
+     },
+     {
+      "label": "20",
+      "do": [
+       [
+        "pool",
+        "Driftwood Sceptre",
+        20,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "More prefixes can come now, and the first higher tiers. Your prefix has the same weight, so its share falls."
+     },
+     {
+      "label": "50",
+      "do": [
+       [
+        "pool",
+        "Driftwood Sceptre",
+        50,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The list is long now. Most new entries are higher tiers of the same prefixes."
+     },
+     {
+      "label": "68",
+      "do": [
+       [
+        "pool",
+        "Driftwood Sceptre",
+        68,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "Your prefix did not change. The list around it did."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Prefixes that can come",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Share of your prefix",
+    "stat": "pool.share",
+    "unit": "%",
+    "digits": 2
+   }
+  ]
+ },
+ "example": {
+  "title": "One prefix at two item levels",
+  "lines": [
+   "At item level 2, {low.pool.count} prefixes can come on a sceptre. Their weights add up to {low.pool.total}.",
+   "“+1 to Level of all Lightning Spell Skill Gems” has a weight of {low.pool.weight}. That is {low.pool.share|2}% of the list.",
+   "At item level 68, {high.pool.count} prefixes can come. The same weight is now {high.pool.share|2}% of the list."
+  ],
+  "result": "A low item level makes this prefix easier to hit, because fewer modifiers stand beside it."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Shadow Sceptre",
+         36,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "A Shadow Sceptre has item level 36. What is the “Type %” of the prefix “+1 to Level of all Lightning Spell Skill Gems”?",
+     "steps": [
+      "Open [Craft of Exile: Shadow Sceptre, item level 36](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=598&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTgiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MzYsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbWzIyXV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "Scroll down to the table “Base Prefixes”.",
+      "Find the row “+1 to Level of all Lightning Spell Skill Gems”.",
+      "Read its number under “Type %”."
+     ],
+     "answer": {
+      "number": "now.pool.share",
+      "label": "Type %"
+     },
+     "hint": "“Type %” stands beside “Weight %”. Take the larger number of the two.",
+     "why": "At this item level, {now.pool.count} prefixes can come. Their weights add up to {now.pool.total}, and your prefix has a weight of {now.pool.weight}. So {now.pool.share|2}% of the prefixes that come are yours."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Shadow Sceptre",
+         84,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "A Shadow Sceptre has item level 84. What is the “Type %” of the prefix “+1 to Level of all Lightning Spell Skill Gems”?",
+     "steps": [
+      "Open [Craft of Exile: Shadow Sceptre, item level 84](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=598&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTgiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbWzIyXV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "Scroll down to the table “Base Prefixes”.",
+      "Find the row “+1 to Level of all Lightning Spell Skill Gems”.",
+      "Read its number under “Type %”."
+     ],
+     "answer": {
+      "number": "now.pool.share",
+      "label": "Type %"
+     },
+     "hint": "“Type %” stands beside “Weight %”. Take the larger number of the two.",
+     "why": "At this item level, {now.pool.count} prefixes can come. Their weights add up to {now.pool.total}, and your prefix has a weight of {now.pool.weight}. So {now.pool.share|2}% of the prefixes that come are yours."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "equip",
+         "Weapon 1",
+         "Rarity: MAGIC\nThunderhand's Shadow Sceptre\nItem Level: 36\nImplicits: 1\n22% increased Elemental Damage\n+1 to Level of all Lightning Spell Skill Gems\n"
+        ]
+       ]
+      },
+      "both": {
+       "do": [
+        [
+         "equip",
+         "Weapon 1",
+         "Rarity: MAGIC\nThunderhand's Shadow Sceptre of Nimbleness\nItem Level: 36\nImplicits: 1\n22% increased Elemental Damage\n+1 to Level of all Lightning Spell Skill Gems\n16% increased Cast Speed\n"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear the sceptre with the prefix alone. What does Hit DPS become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Items tab, click “Craft item...”.",
+      "Set Rarity to Magic, Type to Sceptre and Base to Shadow Sceptre. Click Create.",
+      "At Prefix, choose “+1 to Level of all Lightning Spell Skill Gems”.",
+      "Click “Add to build”. Choose the item in the slot Weapon 1.",
+      "Read Hit DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS was {base.hitDps}. Check that the new sceptre is in the slot Weapon 1, and that the suffix is empty.",
+     "why": "Hit DPS falls from {base.hitDps} to {now.hitDps}. One gem level gives less than the Axiom Perpetuum that she takes off. The suffix decides: with 16% increased Cast Speed also, Hit DPS is {both.hitDps}. So test a craft in PoB before you pay for it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "equip",
+         "Weapon 1",
+         "Rarity: MAGIC\nThunderhand's Shadow Sceptre\nItem Level: 36\nImplicits: 1\n22% increased Elemental Damage\n+1 to Level of all Lightning Spell Skill Gems\n"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear the sceptre with the prefix alone. What does Hit DPS become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Items tab, click “Craft item...”.",
+      "Set Rarity to Magic, Type to Sceptre and Base to Shadow Sceptre. Click Create.",
+      "At Prefix, choose “+1 to Level of all Lightning Spell Skill Gems”.",
+      "Click “Add to build”. Choose the item in the slot Weapon 1.",
+      "Read Hit DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS was {before.hitDps}. Check that the new sceptre is in the slot Weapon 1, and that the suffix is empty.",
+     "why": "Hit DPS falls from {before.hitDps} to {now.hitDps}. A sceptre for the early levels cannot replace the wand of a later build. So test a craft in PoB before you pay for it."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I craft or I buy my levelling weapon, because…",
+   "versions": [
+    {
+     "ask": "Do you craft this sceptre or buy it? Give the cost in orbs and a trade price.",
+     "steps": [
+      "Open [the calculator for this prefix](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=598&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTgiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MzYsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltbMjJdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read “Success chance” and “Expected costs”.",
+      "Click Simulator, “New Simulation”, then “Import a Simulation”.",
+      "Copy the simulation text below. Paste it, and click Proceed.",
+      "Click “Run simulation”. Stop it after one minute. Read “Costs per success”.",
+      "On [the trade site](https://www.pathofexile.com/trade), search for a sceptre with this prefix."
+     ],
+     "copy": {
+      "label": "Copy simulation text",
+      "text": "{\"game\":\"poe1\",\"name\":null,\"id\":null,\"steps\":[{\"id\":\"9d9345ba-eced-4da3-af3f-3736aad32ed7\",\"index\":1,\"position\":{\"x\":20,\"y\":20},\"title\":\"Step 1\",\"action\":[\"legacy\",2,4,134],\"omens\":null,\"flags\":[],\"advanced\":null,\"failure\":\"restart\",\"links\":[],\"desc\":null,\"start\":null,\"end\":{\"requirements\":[{\"type\":\"and\",\"matches\":null,\"elements\":[{\"id\":\"445\",\"tier\":null,\"boolean\":true,\"state\":null,\"min\":null,\"max\":null,\"legacy\":{\"id\":\"GlobalLightningSpellGemsLevel1\",\"influence\":null}}]}],\"target\":null,\"priority\":0}}],\"topIndex\":1,\"generationType\":\"realtime\",\"fixedType\":\"actions\",\"targetQuantity\":10000,\"baseItemCost\":0,\"storeItems\":true,\"numberStored\":99,\"noStopOnLoop\":false,\"distributionTables\":false,\"startItem\":{\"i\":\"Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/Sceptre8\",\"m\":[],\"ns\":0,\"s\":[],\"q\":null,\"qt\":null,\"l\":36,\"r\":\"magic\",\"if\":[],\"ip\":[[22]],\"e\":[],\"p\":{},\"di\":[],\"ig\":0,\"ms\":0,\"f\":[\"a\"],\"pt\":null},\"endItem\":null,\"lastModified\":1798055258812,\"startingStep\":null}"
+     },
+     "key": "When this lesson was written, the calculator gave a success chance of 0.435% for one Orb of Alteration: 1 out of 230 tries. The simulator gave 229 Orbs of Alteration for each success, after 76 finished items. His numbers can differ by 15%, because the simulator is random. This cost is for the prefix alone. The suffix needs more tries, or an Orb of Augmentation and luck. A trade price changes each day. So mark his method and not his price: he gives a cost in orbs, a trade price and the day. A sound answer: buy when a seller asks less than the orbs cost, because he uses this item for a few hours only. Craft when no seller has it, or when he has the orbs."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "The same prefix is easier to hit at item level 2. Why? What do you give up with such an item?",
+     "steps": [
+      "Open [the calculator for a Driftwood Sceptre, item level 2](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=591&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MiwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W1s2XV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "Read “Success chance”.",
+      "Scroll down to “Base Prefixes”. Compare the table with the table of question 1."
+     ],
+     "key": "At item level 2, {low.pool.count} prefixes can come, with a total weight of {low.pool.total}. At item level 36, {mid.pool.count} can come, with {mid.pool.total}. The weight of the prefix is {low.pool.weight} both times. So its share falls from {low.pool.share|2}% to {mid.pool.share|2}%. The calculator gave 1 out of 52 tries at item level 2, and 1 out of 230 at item level 36. Its chance is lower than “Type %”, because one Orb of Alteration does not always give a prefix. What he gives up: the higher tiers cannot come. The suffix with cast speed stays at its lowest tier, and the Driftwood Sceptre has a weaker implicit modifier. For this prefix alone that is no loss, because it has one tier only."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "fire": {
+       "do": [
+        [
+         "pool",
+         "Driftwood Sceptre",
+         2,
+         "Prefix",
+         "+1 to Level of all Fire Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Plan the same craft for a fire spell, with “+1 to Level of all Fire Spell Skill Gems”. Write your four steps, and the item level that you choose.",
+     "steps": [
+      "Open [Craft of Exile: Driftwood Sceptre, item level 2](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=591&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MiwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W1s2XV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "In “Base Prefixes”, find the prefix for fire spell gems. Read its weight and its “Type %”.",
+      "Choose the Orb of Alteration. Click the box “Requirement”, type Fire Spell, and choose the prefix.",
+      "Read “Success chance”."
+     ],
+     "key": "The four steps are the same. Craft the item by hand in the emulator. Find the odds in the calculator. Run the simulator for the average cost. Compare the cost with the trade price. The fire prefix has the same weight, {fire.pool.weight}, and the same share at item level 2: {fire.pool.share|2}%. So the odds and the cost are the same as for lightning. A full answer names the four steps in order and chooses a low item level. It says why: the list is shortest there, and this prefix has one tier only."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find a sceptre with a low item level in the game. Use an Orb of Transmutation on it, and then Orbs of Alteration.",
+  "rule": "Craft a low modifier on a low item level. Find the odds and the price before you spend the first orb."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier and the name of the slot Weapon 1 in PoB"
+  },
+  {
+   "number": "2",
+   "from": "PoB src/Data/ModItem.lua: the prefix can come from item level 2"
+  },
+  {
+   "number": "20",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "50",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "68",
+   "from": "An item level of the diagram and the example"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build, so an item level that she can find"
+  },
+  {
+   "number": "84",
+   "from": "The item level of version 2 of question 1"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModItem.lua: the top of the tier of Cast Speed, 13 to 16, that can come at item level 36"
+  },
+  {
+   "number": "0.435",
+   "from": "Craft of Exile calculator on 23 December 2026: Shadow Sceptre, item level 36, Orb of Alteration"
+  },
+  {
+   "number": "230",
+   "from": "The same calculator result: 1 out of 230 tries"
+  },
+  {
+   "number": "229",
+   "from": "Craft of Exile simulator on 23 December 2026, after 90 seconds: Orbs of Alteration for each success"
+  },
+  {
+   "number": "76",
+   "from": "The finished items of that simulator run"
+  },
+  {
+   "number": "15",
+   "from": "docs/SPEC.md: simulator results pass within 15%"
+  },
+  {
+   "number": "52",
+   "from": "Craft of Exile calculator on 23 December 2026: Driftwood Sceptre, item level 2"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Item level",
+   "meaning": "A number on each item. It decides which modifiers can come, and which tiers."
+  },
+  {
+   "name": "Prefix",
+   "meaning": "One of the two kinds of modifier. A magic item holds one prefix at most, and a rare item three."
+  },
+  {
+   "name": "Suffix",
+   "meaning": "The other kind of modifier. A magic item holds one suffix at most, and a rare item three."
+  },
+  {
+   "name": "Tier",
+   "meaning": "One strength of a modifier. A stronger tier needs a higher item level."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModItem.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModItem.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Sceptres",
+   "url": "https://poedb.tw/us/Sceptres"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Shadow Sceptre",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/scepter8.webp",
+   "alt": "The item base Shadow Sceptre"
+  },
+  {
+   "name": "Driftwood Sceptre",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/scepter1.webp",
+   "alt": "The item base Driftwood Sceptre"
+  },
+  {
+   "name": "Orb of Transmutation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp",
+   "alt": "The currency Orb of Transmutation"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Orb of Augmentation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp",
+   "alt": "The currency Orb of Augmentation"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  }
+ ]
+}

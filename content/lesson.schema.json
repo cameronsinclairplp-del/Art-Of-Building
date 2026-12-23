@@ -217,6 +217,25 @@
      "type": "string",
      "minLength": 1,
      "description": "Only for Change: what he predicts first."
+    },
+    "copy": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "label",
+      "text"
+     ],
+     "description": "A text for another tool, such as a simulation for Craft of Exile. The page shows a button that copies it.",
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1
+      },
+      "text": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
     }
    },
    "description": "The page checks it."
@@ -249,6 +268,25 @@
     },
     "runs": {
      "$ref": "#/$defs/runs"
+    },
+    "copy": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "label",
+      "text"
+     ],
+     "description": "A text for another tool, such as a simulation for Craft of Exile. The page shows a button that copies it.",
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1
+      },
+      "text": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
     }
    },
    "description": "Claude marks it."

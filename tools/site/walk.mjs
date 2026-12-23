@@ -79,10 +79,10 @@ async function walk(id, scheme) {
       if (n === 5 || n === 6) {
         const v = l.questions[n - 5].versions[0];
         if (v.predict) await page.getByLabel('What do you expect?').fill('less');
-        const box = page.getByRole('textbox', {name: v.label ? `${v.label} in PoB` : 'Your answer'});
+        const box = page.getByRole('textbox', {name: v.label ? (v.steps.some(t => t.includes('](http')) ? v.label : `${v.label} in PoB`) : 'Your answer'});
         if (v.number !== undefined) { await box.fill(String(v.number * 1.5 + 7)); await button('Check').click(); } else await button(v.choices.find((_, i) => i !== v.choice)).click();
         await has('Not yet.', `question ${n - 4}`); await see(`0${n}-wrong`);
-        if (v.number !== undefined) { await box.fill(String(Math.round(v.number * 10) / 10)); await box.press('Enter'); } else await button(v.choices[v.choice]).click();
+        if (v.number !== undefined) { await box.fill(String(Math.abs(v.number) < 10 ? Number(v.number.toPrecision(3)) : Math.round(v.number * 10) / 10)); await box.press('Enter'); } else await button(v.choices[v.choice]).click();
         await has('Right.', `question ${n - 4}`);
       }
       if (n >= 7 && n <= 9) await page.getByRole('textbox', {name: 'Your answer'}).fill(`Reason ${n - 4}, because of the number.`);

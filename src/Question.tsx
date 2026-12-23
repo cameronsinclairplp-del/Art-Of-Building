@@ -11,10 +11,16 @@ import type {Answer} from './store';
 import {Copy, Rich, Steps} from './ui';
 import {loadBuild} from './course';
 
+// A step with a link sends the learner to another tool, such as Craft of Exile.
+// An answer below 1, such as a chance of 0.536%, needs three decimals.
+const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : show(n));
+const inPob = (v: Version) => !v.steps.some(t => t.includes('](http'));
+
 export const Task = ({v, code}: {v: Version; code: string}) => v.steps.length ? <Card>
-  <Heading level={2}>Do this in PoB</Heading>
+  <Heading level={2}>{inPob(v) ? 'Do this in PoB' : 'Do this'}</Heading>
   <Steps steps={v.steps} />
-  <div className="again"><Text type="supporting" color="secondary">{v.code ? 'This question uses its own build. Import it first.' : 'Did you change something else? Import the build again.'}</Text><Copy label="Copy build code" text={() => loadBuild(v.code ?? code)} /></div>
+  {v.copy && <div className="again"><Text type="supporting" color="secondary">This text is for the tool in the steps.</Text><Copy label={v.copy.label} text={() => v.copy!.text} /></div>}
+  {inPob(v) && <div className="again"><Text type="supporting" color="secondary">{v.code ? 'This question uses its own build. Import it first.' : 'Did you change something else? Import the build again.'}</Text><Copy label="Copy build code" text={() => loadBuild(v.code ?? code)} /></div>}
 </Card> : null;
 
 export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<Answer>) => void}) {
@@ -33,7 +39,7 @@ export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<
   return <Card>
     {v.predict && <div className="predict"><TextInput label="What do you expect?" description={v.predict} value={a.predict ?? ''} isReadOnly={Boolean(a.mark)} onChange={t => save({predict: t})} /></div>}
     {isNumber ? <div className="num">
-      <TextInput label={v.label ? `${v.label} in PoB` : 'Your answer'} value={a.mark ? show(v.number!) : typed} inputMode="decimal" autoComplete="off" isReadOnly={Boolean(a.mark)} isDisabled={waiting} disabledMessage="Write what you expect first." onChange={setTyped} onEnter={check} />
+      <TextInput label={v.label ? (inPob(v) ? `${v.label} in PoB` : v.label) : 'Your answer'} value={a.mark ? plain(v.number!) : typed} inputMode="decimal" autoComplete="off" isReadOnly={Boolean(a.mark)} isDisabled={waiting} disabledMessage="Write what you expect first." onChange={setTyped} onEnter={check} />
       {!a.mark && <Button label="Check" variant="primary" onClick={check} isDisabled={waiting} />}
     </div> : <div className="choices" role="group" aria-label="Choose one answer">{v.choices!.map((c, i) => {
       const out = a.tries.includes(c) && i !== v.choice, yes = Boolean(a.mark) && i === v.choice;
@@ -43,7 +49,7 @@ export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<
       {odd && <p>{odd}</p>}
       {!a.mark && last && !odd && <><p className="say no">Not yet.</p>{isNumber && <p>You typed {last}.</p>}<p><Rich>{v.hint}</Rich></p><Button label="Show the answer" onClick={() => save({mark: 'W'})} /></>}
       {a.mark && <><p className="say yes">{a.mark === 'R' ? 'Right, first try.' : a.mark === 'H' ? 'Right.' : 'Here is the answer.'}</p>
-        {v.predict && a.predict && <p>You expected {a.predict}. PoB shows {isNumber ? show(v.number!) : v.choices![v.choice!]}.</p>}
+        {v.predict && a.predict && <p>You expected {a.predict}. PoB shows {isNumber ? plain(v.number!) : v.choices![v.choice!]}.</p>}
         <p><Rich>{v.why}</Rich></p></>}
     </div>
   </Card>;

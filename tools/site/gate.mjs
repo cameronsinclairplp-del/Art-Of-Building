@@ -25,7 +25,7 @@ function texts(l) {
   l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); q.versions.forEach((v, j) => {
     const at = `question ${i + 1} version ${j + 1}`;
     for (const k of ['ask', 'predict', 'hint', 'why', 'key']) add(at, v[k]);
-    v.steps.forEach(t => add(at + ' step', t, 20)); v.answer?.choices?.forEach(c => add(at, c.text)); add(at, v.answer?.label);
+    v.steps.forEach(t => add(at + ' step', t, 20)); v.answer?.choices?.forEach(c => add(at, c.text)); add(at, v.answer?.label); add(at, v.copy?.label);
   }); });
   add('in your game', l.game.task, 20); add('in your game', l.game.rule);
   l.terms.forEach(t => add(`term ${t.name}`, t.meaning)); l.pictures.forEach(p => add(`picture ${p.name}`, p.alt));
