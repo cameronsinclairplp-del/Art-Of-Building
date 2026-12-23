@@ -46,8 +46,9 @@ function rightChoice(answer, runs) {
   return vals.indexOf(best);
 }
 
-// An answer can be one number of a run, or what one thing gives: "base.dex - off.dex".
-const value = (expr, runs) => { const m = /^(\S+) ([-+]) (\S+)$/.exec(expr); return m ? look(m[1], runs) + (m[2] === '-' ? -1 : 1) * look(m[3], runs) : look(expr, runs); };
+// An answer can be one number of a run, or a sum of two: "base.dex - off.dex", "now.hitsPerSecond * now.gem.castTime".
+const SUMS = {'+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b};
+const value = (expr, runs) => { const m = /^(\S+) ([-+*]) (\S+)$/.exec(expr); return m ? SUMS[m[2]](look(m[1], runs), look(m[3], runs)) : look(expr, runs); };
 
 /** The answer of each version: a number, the place of the right choice, or the answer key. */
 export function answersOf(lesson, numbers) {
