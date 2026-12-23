@@ -61,7 +61,7 @@ Q1 Find: the chance with the skill part "Normal pulse" (29.58). Why: most pulses
 Q2 Change: take the point "Spell Critical Strike Chance", 20%; read the chance (44.62). Why: Hit DPS rises 0.1% only.
 Q3 Compare: that point against 16% Lightning Damage (16,835). Which first? Why: her critical strike multiplier is 273%.
 Q4 Explain: Weapon 1 has 135%, and without it the chance is 37.18%. Why so small a fall? Why: one sum, and one sure pulse.
-Q5 Transfer: ethereal-knives: 100% chance; take off Ring 1 (98.4%). What is more chance worth above 100%? Why: a cap.
+Q5 Transfer: ethereal-knives: 100% chance; take off Ring 1 (98.4%). What is more chance worth above 100%? Why: 100% is the top.
 Game: chance and critical strike multiplier are a pair. Raise the weaker one.
 Sources: PoB CalcOffence.lua; poedb Lightning Tendrils of Eccentricity; wiki Critical strike.
 Options: none.

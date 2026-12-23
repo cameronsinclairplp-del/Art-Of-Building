@@ -87,7 +87,7 @@ Build: level-70; v2 level-92.
 Idea: An aura holds a part of her mana for as long as it is on. What is left pays for the skill.
 Know first: 2.5.
 Terms: aura, reservation, unreserved mana.
-Diagram: the mana bar, 867, with a block for Wrath, Arctic Armour, Tempest Shield and Flesh and Stone. Each block has a switch.
+Diagram: the mana bar, 867, with a piece for Wrath, Arctic Armour, Tempest Shield and Flesh and Stone. Each piece has a switch.
 Example: level-70: 134 unreserved mana. Without Wrath: 427, and Hit DPS falls to 268,586.
 Q1 Find: the unreserved mana (134). Why: the true mana bar.
 Q2 Change: untick Arctic Armour; read the effective hit pool (32,385). Why: 147 mana bought 16%.

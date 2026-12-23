@@ -43,7 +43,7 @@ Terms: modifier, slot, unique item, rare item, attribute, requirement.
 Diagram: the ten slots. A click takes one item off, and the eight numbers move.
 Example: take off Ring 1, Berek's Grip: 16,174 to 13,027 Hit DPS, and 876 to 829 life.
 Q1 Find: the resistance modifier on the Belt (42%). Why: he reads an item line.
-Q2 Change: take off the Belt; read cold resistance (67, from 75). Why: one item can hold a cap.
+Q2 Change: take off the Belt; read cold resistance (67, from 75). Why: one item, one resistance.
 Q3 Compare: take off Ring 1, then Ring 2 (13,027 and 12,972). Which ring stays longer? Why: equal damage, different rest.
 Q4 Explain: without the Amulet, Strength is 39, the requirement is 83, and PoB still shows 16,174. In the game? Why: PoB counts gems that she cannot use.
 Q5 Transfer: ethereal-knives: find by test the slot that gives most Hit DPS (Weapon 1, -42.5%). Why: the method fits any build.

@@ -94,7 +94,7 @@ Q2 Change: untick Added Lightning Damage; read Hit DPS (4,557,718). Why: the wor
 Q3 Compare: with five links, which support gem goes? The losses: -21.7%, -34.7%, -24.7%, -18.3%, -22.4%. Without Inspiration the mana cost is 124.2 against 123.1. Why: the smallest loss.
 Q4 Explain: level-70 wears a Sage's Robe, which needs Intelligence only. Why is red Inspiration hard there? Why: colours follow the base.
 Q5 Transfer: ethereal-knives: name the colour of each gem and the attributes its Body Armour should need. Why: same rule.
-Game: count the colours your gems need before you buy a body armour.
+Game: count the colours your gems need before you buy a Body Armour.
 Sources: PoB ItemsTab.lua; wiki Item socket; poedb Saintly Chainmail.
 Options: none.
 
