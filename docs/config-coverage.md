@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-1 of 72 options have a lesson.
+6 of 72 options have a lesson.
 
 ## General
 
@@ -11,7 +11,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Bandit quest | none yet |
 | Major God | none yet |
 | Minor God | none yet |
-| Time spent stationary | none yet |
+| Time spent stationary | 1.5 |
 | Always on Full Energy Shield | none yet |
 | EHP calc unlucky | none yet |
 
@@ -49,7 +49,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Power Charges | none yet |
+| Power Charges | 1.5 |
 | Number of Power Charges | none yet |
 | Frenzy Charges | none yet |
 | Endurance Charges | none yet |
@@ -74,8 +74,8 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | - | - |
 | Chilled | none yet |
 | Effect of Chill | none yet |
-| Shocked | none yet |
-| Effect of Shock | none yet |
+| Shocked | 1.5 |
+| Effect of Shock | 1.5 |
 | Unnerved | none yet |
 | Covered in Ash | none yet |
 | Covered in Frost | none yet |
@@ -85,7 +85,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Option | Lesson |
 | - | - |
 | Level | none yet |
-| Boss | none yet |
+| Boss | 1.5 |
 | Delirious Effect | none yet |
 | Lightning Resistance | none yet |
 | Cold Resistance | none yet |

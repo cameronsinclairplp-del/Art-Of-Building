@@ -1,0 +1,470 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.5",
+ "topic": 1,
+ "title": "Configuration tab: tell PoB the truth about the fight",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noShock": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyShocked",
+     false
+    ]
+   ]
+  },
+  "shock50": {
+   "do": [
+    [
+     "config",
+     "conditionShockEffect",
+     50
+    ]
+   ]
+  },
+  "moving": {
+   "do": [
+    [
+     "config",
+     "conditionStationary",
+     0
+    ]
+   ]
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "The Configuration tab describes the fight. PoB believes every tick, so each tick needs a cause in the build.",
+  "more": [
+   "PoB cannot see the fight. You tell it the enemy and the active effects.",
+   "Each answer moves her numbers. PoB does not ask whether the answer is true.",
+   "An **honest tick** has a cause in the build: a gem, an item or a point on the tree.",
+   "A tick without a cause shows damage that she does not deal."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four answers about one fight",
+  "intro": "She is level {late.level} here. Change one answer at a time, and watch what PoB believes.",
+  "alt": "Three numbers of the level 92 build: Hit DPS, critical strike chance and Effective Hit Pool. They change with four answers of the Configuration tab.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Is the enemy a Boss?",
+    "start": 1,
+    "options": [
+     {
+      "label": "Standard Boss",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "config",
+        "enemyIsBoss",
+        "Boss"
+       ]
+      ],
+      "say": "A standard boss takes more damage than a **Pinnacle boss**, and hits her less hard."
+     },
+     {
+      "label": "Guardian/Pinnacle Boss",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "A Pinnacle boss takes less damage and hits harder. She plans for this fight."
+     },
+     {
+      "label": "Uber Pinnacle Boss",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "config",
+        "enemyIsBoss",
+        "Uber"
+       ]
+      ],
+      "say": "An Uber Pinnacle boss takes much less damage and hits much harder. Both numbers fall a long way."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Is the enemy Shocked?",
+    "start": 1,
+    "options": [
+     {
+      "label": "No tick",
+      "do": [
+       [
+        "config",
+        "conditionEnemyShocked",
+        false
+       ]
+      ],
+      "say": "Without the tick, PoB leaves **shock** out, and Hit DPS falls."
+     },
+     {
+      "label": "Tick",
+      "do": [],
+      "say": "This tick is honest. Her critical strikes deal lightning damage, and such a hit always shocks."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Do you use Power Charges?",
+    "start": 1,
+    "options": [
+     {
+      "label": "No tick",
+      "do": [
+       [
+        "config",
+        "usePowerCharges",
+        false
+       ]
+      ],
+      "say": "Without a **power charge**, her critical strike chance falls, and Hit DPS falls with it."
+     },
+     {
+      "label": "Tick",
+      "do": [],
+      "say": "This tick is honest. A mastery on her tree gives a power charge each second while she channels."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Time spent stationary",
+    "start": 1,
+    "options": [
+     {
+      "label": "She moves",
+      "do": [
+       [
+        "config",
+        "conditionStationary",
+        0
+       ]
+      ],
+      "say": "Arctic Armour protects her only while she stands still. It gives no damage, so Hit DPS stays."
+     },
+     {
+      "label": "She stands still",
+      "do": [],
+      "say": "This answer is honest. She stands still while she channels Lightning Tendrils."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "Remove the tick at “Is the enemy Shocked?”",
+  "lines": [
+   "With the tick, Hit DPS is {base.hitDps}.",
+   "Without the tick, Hit DPS is {noShock.hitDps}. That is {noShock.hitDps % base.hitDps} lower.",
+   "Is the tick honest? Yes. Her critical strikes deal lightning damage, and such a hit always shocks."
+  ],
+  "result": "The tick has a cause in the build. So the higher number is the true one, and the tick stays."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which number stands in the box “Effect of Shock”?",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find the group “For Effective DPS”.",
+      "Check that “Is the enemy Shocked?” has a tick.",
+      "Read the box “Effect of Shock”."
+     ],
+     "answer": {
+      "number": "now.config.conditionShockEffect",
+      "label": "Effect of Shock"
+     },
+     "hint": "The box stands below “Is the enemy Shocked?”. PoB shows it only while that tick is on.",
+     "why": "A shocked enemy takes more damage, and this box says how much more, in per cent. A person typed the number. So you must always ask where it comes from."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Which number stands in the box “Effect of Shock”?",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find the group “For Effective DPS”.",
+      "Check that “Is the enemy Shocked?” has a tick.",
+      "Read the box “Effect of Shock”."
+     ],
+     "answer": {
+      "number": "now.config.conditionShockEffect",
+      "label": "Effect of Shock"
+     },
+     "hint": "The box stands below “Is the enemy Shocked?”. PoB shows it only while that tick is on.",
+     "why": "A shocked enemy takes more damage, and this box says how much more, in per cent. A person typed the number. So you must always ask where it comes from."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "enemyIsBoss",
+         "None"
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      }
+     },
+     "ask": "Set “Is the enemy a Boss?” to No. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Configuration tab, find the group “Enemy Stats”.",
+      "Click the box “Is the enemy a Boss?”. Choose No.",
+      "Read Hit DPS on the left side of PoB.",
+      "Set the box to Guardian/Pinnacle Boss again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be much higher than {before.hitDps}. If it did not move, check the box.",
+     "why": "Hit DPS rises from {before.hitDps} to {now.hitDps}. Her build did not change. You changed only the enemy: a Pinnacle boss has higher resistances and takes less damage. So a Hit DPS without its enemy tells you nothing."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "config",
+         "enemyIsBoss",
+         "None"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Set “Is the enemy a Boss?” to No. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Configuration tab, find the group “Enemy Stats”.",
+      "Click the box “Is the enemy a Boss?”. Choose No.",
+      "Read Hit DPS on the left side of PoB.",
+      "Set the box to Guardian/Pinnacle Boss again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be much higher than {before.hitDps}. If it did not move, check the box.",
+     "why": "Hit DPS rises from {before.hitDps} to {now.hitDps}. Her build did not change. You changed only the enemy: a Pinnacle boss has higher resistances and takes less damage. So a Hit DPS without its enemy tells you nothing."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "versions": [
+    {
+     "ask": "Type 50 in “Effect of Shock”. What does this number gain? What does it cost?",
+     "steps": [
+      "Write down Hit DPS.",
+      "In the Configuration tab, type 50 in the box “Effect of Shock”.",
+      "Read Hit DPS.",
+      "Type {base.config.conditionShockEffect} in the box again."
+     ],
+     "key": "With {base.config.conditionShockEffect}, Hit DPS is {base.hitDps}. With 50, it is {shock50.hitDps}: a gain of {shock50.hitDps % base.hitDps}. The cost is the truth. The number {base.config.conditionShockEffect} comes from the size of her critical strikes against the life of a Pinnacle boss. Nothing in her build causes a shock of 50 there. So PoB would show damage that she does not deal, and each later choice would use a wrong number. A full answer gives the gain and says that 50 has no cause in the build."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Type 0 in “Time spent stationary”. The Effective Hit Pool falls, and Hit DPS stays. Why? Which gem is the cause?",
+     "steps": [
+      "In the Configuration tab, find the group “General”.",
+      "Type 0 in the box “Time spent stationary”.",
+      "Read Effective Hit Pool and Hit DPS.",
+      "In the Skills tab, hold the pointer over Arctic Armour. Read its lines.",
+      "Type {base.config.conditionStationary} in the box again."
+     ],
+     "key": "The Effective Hit Pool falls from {base.effectiveHitPool} to {moving.effectiveHitPool}. Hit DPS stays at {moving.hitDps}. The cause is Arctic Armour: she takes less fire and physical damage from hits, but only while she stands still. The gem gives no damage, so Hit DPS does not move. The answer {base.config.conditionStationary} is honest, because she stands still while she channels Lightning Tendrils. A full answer names Arctic Armour and says why the answer is honest."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "with": {
+       "build": "builds/source/guide-starter.xml",
+       "do": []
+      },
+      "without": {
+       "build": "builds/source/guide-starter.xml",
+       "do": [
+        [
+         "custom",
+         "off"
+        ]
+       ]
+      }
+     },
+     "ask": "This is the start build of a guide. Remove the tick of its **Custom Modifiers**. What happens to her lowest elemental maximum hit, and why?",
+     "steps": [
+      "Import the build of this question.",
+      "Write down the lowest of Fire, Cold and Lightning Max Hit on the left side.",
+      "In the Configuration tab, find the group “Custom Modifiers”. Read its lines.",
+      "Remove the tick at its right.",
+      "Read the three numbers and her resistances again."
+     ],
+     "key": "The box holds the line “+200% to all resistances”. With the line, her lowest elemental maximum hit is {with.lowestElementalMaxHit}. Without it, it is {without.lowestElementalMaxHit}. Her resistances are then {without.resist.fire}% for fire, {without.resist.cold}% for cold and {without.resist.lightning}% for lightning. The line has no cause: no item, gem or point gives it. The guide typed it in place of items that the player must still find. The rule: in each build that you import, read Custom Modifiers first."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your own build in PoB. Read the Configuration tab from top to bottom.",
+  "rule": "Name the gem, the item or the point behind each tick. If you cannot name it, remove the tick."
+ },
+ "facts": [
+  {
+   "number": "50",
+   "from": "PoB src/Modules/Data.lua: the largest effect of shock is 50%"
+  },
+  {
+   "number": "200",
+   "from": "The line in the Custom Modifiers box of builds/source/guide-starter.xml"
+  },
+  {
+   "number": "0",
+   "from": "With 0 in Time spent stationary, PoB counts her as moving"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Honest tick",
+   "meaning": "A tick or a number in the Configuration tab that has a cause in the build."
+  },
+  {
+   "name": "Pinnacle boss",
+   "meaning": "One of the hardest bosses of the game. It takes less damage and hits harder than other enemies."
+  },
+  {
+   "name": "Shock",
+   "meaning": "An effect on an enemy, caused by lightning damage. A shocked enemy takes more damage."
+  },
+  {
+   "name": "Power charge",
+   "meaning": "A charge that gives her more critical strike chance for a short time."
+  },
+  {
+   "name": "Custom Modifiers",
+   "meaning": "A box in the Configuration tab. PoB counts each line that you type there, with or without a cause."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "PoB code: ConfigTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ConfigTab.lua"
+  },
+  {
+   "name": "poedb: Shock",
+   "url": "https://poedb.tw/us/Shock"
+  },
+  {
+   "name": "poedb: Arctic Armour",
+   "url": "https://poedb.tw/us/Arctic_Armour"
+  }
+ ],
+ "options": [
+  "Boss",
+  "Shocked",
+  "Effect of Shock",
+  "Time spent stationary",
+  "Power Charges"
+ ],
+ "pictures": [
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
