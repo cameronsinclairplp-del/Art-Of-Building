@@ -30,7 +30,7 @@ function Sum({d, at, before}: {d: D; at: string; before: string}) {
   return <><div className="sum">
     <div className="sumline"><span>{d.show[0].label}</span><b>{show(now)}%</b></div>
     <div className="sumbar"><i className="one" style={{width: w(100)}} /><i className="kept" style={{width: w(kept)}} /><i className="new" style={{width: w(added)}} /></div>
-    <p className="sumtext"><span className="key one" />100% that she always has <span className="key kept" />the sum of “increased” at the start <span className="key new" />what you added</p>
+    <p className="sumtext"><span><i className="key one" />100% that she always has</span> <span><i className="key kept" />the sum of “increased” at the start</span> <span><i className="key new" />what you added</span></p>
     <p className="times">100% + {show(now)}% = <b>{show((100 + now) / 100, 2)} times</b> the base damage</p>
   </div><Tiles d={d} at={at} before={before} from={1} /></>;
 }
@@ -78,7 +78,7 @@ function SwapSheet({d, at}: {d: D; at: string}) {
 function Pool({d, at, before}: {d: D; at: string; before: string}) {
   const p = d.states[at].pool!, total = p.weights.reduce((x, y) => x + y, 0);
   return <><div className="pool" role="img" aria-label={`${p.weights.length} modifiers. The modifier that you want is number ${p.at} by weight.`}>{p.weights.map((w, i) => <i key={i} className={i + 1 === p.at ? 'mine' : ''} style={{flexGrow: w / total * 1000}} />)}</div>
-    <p className="sumtext"><span className="key new" />the modifier that you want <span className="key kept" />every other modifier that can come. A wider block has more weight.</p>
+    <p className="sumtext"><span><i className="key new" />the modifier that you want</span> <span><i className="key kept" />every other modifier that can come</span> <span>A wider block has more weight.</span></p>
     <Tiles d={d} at={at} before={before} /></>;
 }
 

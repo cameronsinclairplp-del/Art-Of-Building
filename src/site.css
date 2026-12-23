@@ -83,7 +83,7 @@ body { margin: 0; }
 .sumbar { display: flex; height: 26px; border-radius: 13px; overflow: hidden; background: var(--track); gap: 2px; }
 .sumbar i { display: block; height: 100%; transition: width .35s var(--spring); }
 .one, .key.one { background: light-dark(#8A8A94, #8E8E99); } .kept, .key.kept { background: color-mix(in srgb, var(--color-accent) 45%, var(--track)); } .new, .key.new, .pool .mine { background: var(--color-accent); }
-.sumtext { font-size: 15px; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; } .key { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-left: 10px; } .key:first-child { margin-left: 0; }
+.sumtext { font-size: 15px; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; gap: 4px 16px; } .sumtext > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .key { width: 12px; height: 12px; border-radius: 4px; display: inline-block; flex: none; }
 .times { font-size: 17px; } .times b { font-weight: 800; }
 .pool { display: flex; gap: 1px; height: 44px; border-radius: 12px; overflow: hidden; }
 .pool i { display: block; height: 100%; min-width: 1px; background: color-mix(in srgb, var(--color-accent) 30%, var(--track)); }

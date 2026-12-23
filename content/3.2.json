@@ -1,0 +1,486 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.2",
+ "topic": 3,
+ "title": "“Increased” adds, “more” multiplies",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "light": {
+   "do": [
+    [
+     "click",
+     36121
+    ]
+   ]
+  },
+  "spell": {
+   "do": [
+    [
+     "click",
+     33296
+    ]
+   ]
+  },
+  "icOff": {
+   "do": [
+    [
+     "gemOff",
+     "Infused Channelling"
+    ]
+   ]
+  },
+  "later": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "laterLight": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "click",
+     36121
+    ]
+   ]
+  },
+  "last": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "lastLight": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "click",
+     58604
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "PoB adds every “increased” line into one sum. Each “more” line multiplies alone.",
+  "more": [
+   "Her damage has many lines with the word “increased”. PoB adds them, and multiplies her base damage by the sum one time.",
+   "So a new “increased” line is worth less when her sum is already large.",
+   "A line with the word “more” does not join the sum. It multiplies the result by itself.",
+   "So a “more” line keeps its worth, whatever else she has."
+  ]
+ },
+ "diagram": {
+  "view": "sum",
+  "compare": "last",
+  "title": "One sum, and two lines that stand alone",
+  "intro": "She is level {later.level} here. Add points, then switch a “more” line off. Each change shows under Hit DPS.",
+  "alt": "A bar for the sum of “increased” lightning damage of the level 70 build, and her Hit DPS. Points make the bar longer. Two switches remove a “more” line each.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Points with 16% “increased” Lightning Damage",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "No new point. This is her sum of “increased” for lightning damage."
+     },
+     {
+      "label": "One",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        36121
+       ]
+      ],
+      "say": "One point. The line says 16%, but the change under Hit DPS is much smaller."
+     },
+     {
+      "label": "Two",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        36121
+       ],
+       [
+        "click",
+        58604
+       ]
+      ],
+      "say": "Two points. The second point gave a little less than the first point."
+     },
+     {
+      "label": "Three",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        36121
+       ],
+       [
+        "click",
+        58604
+       ],
+       [
+        "click",
+        57362
+       ]
+      ],
+      "say": "Three points. Each new point gives less, because it joins a larger sum."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Infused Channelling",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "Hit DPS falls a long way, but the sum does not move. A “more” line is not in the sum."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Infused Channelling multiplies the result by itself. Its worth is the same at every sum."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Wrath",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Wrath"
+       ]
+      ],
+      "say": "Wrath has a “more” line too. Without it, Hit DPS falls by the share of that one line."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Two “more” lines do not join. PoB multiplies by one, and then by the other."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Sum of “increased” for lightning damage",
+    "stat": "increased.lightning",
+    "unit": "%"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "One point with 16% “increased” Lightning Damage, at two levels",
+  "lines": [
+   "At level {later.level}, her sum of “increased” for lightning damage is {later.increased.lightning}%.",
+   "The point makes the sum {laterLight.increased.lightning}%. Hit DPS rises from {later.hitDps} to {laterLight.hitDps}, which is {laterLight.hitDps % later.hitDps}.",
+   "At level {last.level}, her sum is {last.increased.lightning}%. A point with the same line now gives {lastLight.hitDps % last.hitDps}."
+  ],
+  "result": "The line says 16% each time. The larger her sum, the less one more “increased” line gives."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her sum of “increased” for lightning damage?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils of Eccentricity.",
+      "Find the box “Skill Hit Damage” and its row “Total Increased”.",
+      "Read the number under “All Types” and the number under “Lightning”.",
+      "Add the two numbers."
+     ],
+     "answer": {
+      "number": "now.increased.lightning",
+      "label": "Total Increased: All Types plus Lightning"
+     },
+     "hint": "You need two numbers of one row. One stands under “All Types”, and one under “Lightning”. Add them.",
+     "why": "PoB shows the sum in two parts. {now.increased.all}% counts for all her damage, and {now.increased.own.lightning}% only for lightning damage. PoB adds the two parts into one sum."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "What is her sum of “increased” for lightning damage?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage” and its row “Total Increased”.",
+      "Read the number under “All Types” and the number under “Lightning”.",
+      "Add the two numbers."
+     ],
+     "answer": {
+      "number": "now.increased.lightning",
+      "label": "Total Increased: All Types plus Lightning"
+     },
+     "hint": "You need two numbers of one row. One stands under “All Types”, and one under “Lightning”. Add them.",
+     "why": "PoB shows the sum in two parts. {now.increased.all}% counts for all her damage, and {now.increased.own.lightning}% only for lightning damage. PoB adds the two parts into one sum."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         36121
+        ]
+       ]
+      }
+     },
+     "ask": "Take one point with 16% “increased” Lightning Damage. What does Hit DPS become?",
+     "predict": "Before you click, write what you expect: a rise of 16%, of more, or of less.",
+     "steps": [
+      "Click the Tree tab. Click the Search box at the bottom.",
+      "Type 16% increased Lightning Damage. PoB puts a ring on each point with this line.",
+      "Click one ringed point that touches her taken points.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be a little higher than {base.hitDps}. Take one point only, next to a point that she has.",
+     "why": "The line says 16%, and Hit DPS rose by {now.hitDps % base.hitDps}. The 16 joined a sum of {base.increased.lightning}%, so the sum is now {now.increased.lightning}%. PoB multiplies by the sum only one time."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         58604
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Take one point with 16% “increased” Lightning Damage. What does Hit DPS become?",
+     "predict": "Before you click, write what you expect: a rise of 16%, of more, or of less.",
+     "steps": [
+      "Click the Tree tab. Click the Search box at the bottom.",
+      "Type 16% increased Lightning Damage. PoB puts a ring on each point with this line.",
+      "Click one ringed point that touches her taken points.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be a little higher than {before.hitDps}. Take one point only, next to a point that she has.",
+     "why": "The line says 16%, and Hit DPS rose by {now.hitDps % before.hitDps}. The 16 joined a sum of {before.increased.lightning}%, so the sum is now {now.increased.lightning}%. PoB multiplies by the sum only one time."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "My next damage point is …, because…",
+   "versions": [
+    {
+     "ask": "Test a point with 12% “increased” Spell Damage against your point with 16%. Which point do you take first, and why?",
+     "steps": [
+      "Write down Hit DPS with your Lightning Damage point. Click the point again to remove it.",
+      "Type 12% increased Spell Damage in the Search box.",
+      "Click the ringed point that touches her taken points.",
+      "Read Hit DPS."
+     ],
+     "key": "Lightning Damage, 16%: Hit DPS {light.hitDps}, a rise of {light.hitDps % base.hitDps}. Spell Damage, 12%: Hit DPS {spell.hitDps}, a rise of {spell.hitDps % base.hitDps}. The smaller line wins, so Spell Damage comes first. The reason: her pulse also deals cold and fire damage. Her sum for lightning is {base.increased.lightning}%, for cold {base.increased.cold}% and for fire {base.increased.fire}%. Spell Damage joins all three sums. Lightning Damage joins only the largest sum, where one more line is worth least. A full answer gives both numbers and says that Spell Damage reaches more of her damage."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Untick Infused Channelling and read Hit DPS. Divide the Hit DPS of the build by it. Where is that number on the gem, and why?",
+     "steps": [
+      "Import the build of this lesson again. Write down Hit DPS.",
+      "In the Skills tab, click the group with Lightning Tendrils of Eccentricity.",
+      "Untick Infused Channelling. Read Hit DPS.",
+      "Divide the first number by the second number.",
+      "Hold the pointer over Infused Channelling, and read its lines."
+     ],
+     "key": "Without Infused Channelling, Hit DPS is {icOff.hitDps}. {base.hitDps} divided by {icOff.hitDps} is {base.hitDps / icOff.hitDps|2}. The gem says that supported skills deal 22% more damage. A “more” line multiplies the result by itself, so the whole 22% arrives. An “increased” line does not: the point with 16% gave only {light.hitDps % base.hitDps}, because it joined a sum of {base.increased.lightning}%. A full answer has the division, the line of the gem, and the reason that “more” does not join the sum."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": [
+        [
+         "gemOff",
+         "Burning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "A different build: Righteous Fire. Untick the support gem Burning Damage. Is its line “increased” or “more”? Prove it with a division.",
+     "steps": [
+      "Import the build of this question. Read Total DoT DPS on the left side.",
+      "In the Skills tab, click the group with Righteous Fire.",
+      "Untick Burning Damage. Read Total DoT DPS.",
+      "Divide the first number by the second number.",
+      "Hold the pointer over Burning Damage, and read its lines."
+     ],
+     "key": "Total DoT DPS falls from {before.combinedDps} to {off.combinedDps}. {before.combinedDps} divided by {off.combinedDps} is {before.combinedDps / off.combinedDps|2}. The gem says 34% more Burning Damage, so the line is “more”: almost all of it arrives. An “increased” line of 34% could not do this, because her sum of “increased” for fire damage is {before.increased.fire}%. The small rest comes from the quality of the gem, which is an “increased” line. The rule is the same for damage over time: “more” stands alone."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your own build in PoB. In the Calcs tab, read the sum of “increased” for your main damage type.",
+  "rule": "Before you buy “increased” damage, read how much you have. A “more” line keeps its worth."
+ },
+ "facts": [
+  {
+   "number": "16",
+   "from": "The line of the tree point Lightning Damage: 16% increased Lightning Damage"
+  },
+  {
+   "number": "12",
+   "from": "The line of the tree point Spell Damage: 12% increased Spell Damage"
+  },
+  {
+   "number": "22",
+   "from": "PoB src/Data/Skills/sup_int.lua: Infused Channelling at level 5 gives 22% more damage"
+  },
+  {
+   "number": "34",
+   "from": "PoB src/Data/Skills/sup_str.lua: Burning Damage at level 20 gives 34% more Burning Damage"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Increased",
+   "meaning": "A word on a line of a gem, an item or the tree. PoB adds all “increased” lines for one thing into one sum."
+  },
+  {
+   "name": "More",
+   "meaning": "A word on a line of a gem, an item or the tree. Each “more” line multiplies the result by itself."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: ModStore.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ModStore.lua"
+  },
+  {
+   "name": "PoB code: CalcSections.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcSections.lua"
+  },
+  {
+   "name": "poedb: Infused Channelling Support",
+   "url": "https://poedb.tw/us/Infused_Channelling_Support"
+  },
+  {
+   "name": "poedb: Burning Damage Support",
+   "url": "https://poedb.tw/us/Burning_Damage_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  },
+  {
+   "name": "Burning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedBurnDuration.webp",
+   "alt": "The support gem Burning Damage"
+  }
+ ]
+}
