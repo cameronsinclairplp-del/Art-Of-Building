@@ -17,7 +17,7 @@ Step 4: the look and the gold lessons.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 4 has started. Item 1, the design, is in. Item 2: lessons 4.9, 3.2, 1.5, 9.1 and 11.1 are in. Item 3, docs/PATTERNS.md, is next.
+Step 4: items 1, 2 and 3 are in. The five gold lessons are 1.5, 3.2, 4.9, 9.1 and 11.1. The finish line is next: HANDOFF.md and the live check.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
