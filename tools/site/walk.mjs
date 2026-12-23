@@ -116,7 +116,7 @@ async function pages(scheme) {
     if (live.length > 1) { // A finished lesson gives the next one a warm-up, with version 2 of a question that he missed.
       const [old, now] = live, l = json(join(ROOT, `src/made/lessons/${old}.json`)), v = l.questions[1].versions[1], miss = {tries: ['1'], mark: 'W'}, ok = {tries: ['1'], mark: 'R'};
       await page.evaluate(([id, a]) => localStorage.setItem('art-of-building', JSON.stringify({done: {[id]: 1}, answers: {[id]: a}})), [old, [ok, miss]]);
-      await page.goto(`${SITE}#/lesson/${now}`); await page.reload(); await page.getByRole('heading', {level: 1, name: v.ask}).waitFor({timeout: 8000});
+      await page.goto(`${SITE}#/lesson/${now}`); await page.reload(); await page.getByRole('heading', {level: 1, name: v.ask.replaceAll('**', '')}).waitFor({timeout: 8000});
       if (v.predict) await page.getByLabel('What do you expect?').fill('less');
       if (v.number !== undefined) { await page.locator('.num input').fill(String(v.number)); await page.getByRole('button', {name: 'Check', exact: true}).click(); } else await page.getByRole('button', {name: v.choices[v.choice], exact: true}).click();
       await page.getByText('Right, first try.').waitFor({timeout: 5000}); for (const x of await page.evaluate(look)) problem(`warm-up ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-warm-up.png`), fullPage: true});

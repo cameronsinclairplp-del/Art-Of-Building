@@ -39,7 +39,8 @@ export function Pictures({all, text}: {all: Picture[]; text: string}) {
 export const Steps = ({steps}: {steps: string[]}) => steps.length ? <ol className="steps">{steps.map((s, i) => <li key={i}><span><Rich>{s}</Rich></span></li>)}</ol> : null;
 
 /** The bar at the top of a page, in the topic colour. */
-export function Band({over, title, children, focus}: {over: ReactNode; title: string; children?: ReactNode; focus?: string}) {
+export function Band({over, title: text, children, focus}: {over: ReactNode; title: string; children?: ReactNode; focus?: string}) {
+  const title = text.replaceAll('**', '');
   const h = useRef<HTMLHeadingElement>(null), first = useRef(true);
   useEffect(() => {
     document.title = `${title} · Art of Building`;
