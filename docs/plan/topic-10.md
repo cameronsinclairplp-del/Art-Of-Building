@@ -43,7 +43,7 @@ Diagram: the wand bars by tag. He picks a fossil, and bars grow or go.
 Example: Deafening Essence of Woe gives a wand "(83-94)% increased Spell Damage". At 94%: Hit DPS +2.4%.
 Q1 Find: what Deafening Essence of Zeal gives a ring (cast speed). Why: no ring rolls it.
 Q2 Change: add 16% cast speed to Ring 2; read Hit DPS and the mana cost (+8.0%; 100.6). Why: its value.
-Q3 Compare: Essence of Woe (+2.4%) or Essence of Torment, "Adds 18 to 227 Lightning Damage to Spells" (+10.6%)? Why: a line she has, a line she lacks.
+Q3 Compare: Essence of Woe (+2.4%) or Essence of Torment, "Adds 18 to 227 Lightning Damage to Spells" (+10.6%)? Why: one line she lacks.
 Q4 Explain: Aetheric Fossil: "Fewer Attack modifiers". Attack holds 19.2% of the wand weight. Why do the odds of "+1" rise? Why: less weight below it.
 Q5 Transfer: level-97 used Essence of Woe for energy shield. For level-92, Essence of Greed: +174 life for +67 energy shield, effective hit pool -3.5%. Use it? Why: test first.
 Game: find a line that only an essence gives.
