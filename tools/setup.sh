@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prepares a Linux machine to run Path of Building without its window.
-# Safe to run again. Takes about 2 minutes the first time.
+# Safe to run again. Takes about 30 seconds the first time.
 set -e
 POB_TAG=v2.69.1
 LUAJIT=2460b3ff93a1c955de3d62cfc825de7d68dc272e

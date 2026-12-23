@@ -10,7 +10,8 @@ bash tools/engine/run.sh tools/engine/first-check.lua | grep "ENGINE READY" || s
 bash tools/engine/run.sh tools/engine/check-cases.lua | grep "CASES READY" || stop "check-cases.lua did not print CASES READY."
 
 rm -rf dist
-if [ -f package.json ]; then
+# Until the site has both scripts, "check" and "build", the first page stays live.
+if [ -f package.json ] && node -e 's=require("./package.json").scripts||{};process.exit(s.check&&s.build?0:1)'; then
   npm ci || stop "npm ci failed. Is package-lock.json in the repo?"
   npm run check || stop "npm run check failed."
   npm run build || stop "npm run build failed."

@@ -23,14 +23,14 @@ footer{width:min(1080px,100% - 40px);margin-inline:auto;padding-bottom:48px;colo
 <div><h1>Art of Building</h1><p class="lead">Learn how Path of Exile 1 builds work, until you can build any skill and say why.</p></div>
 <ol aria-label="Learn now, in this order">
 <li class="pink"><div class="n" aria-hidden="true">1</div><div class="b"><div><h2>Choose the core</h2><p>Four checks show if a skill, an ascendancy and a unique item work together. About 10 minutes.</p></div><a class="go" href="starter/choose-the-core.html">Start the lesson</a></div></li>
-<li class="pink"><div class="n" aria-hidden="true">2</div><div class="b"><div><h2>Deck 1: Choose the core</h2><p>40 cards for Quizlet. Do them the day after the lesson, and type every answer.</p></div><button class="go" type="button" id="deck">Copy for Quizlet</button><p class="mut said" id="said" role="status"></p><p class="mut">In Quizlet, make a new set, choose Import and paste. The separator is Tab.</p></div></li>
+<li class="pink"><div class="n" aria-hidden="true">2</div><div class="b"><div><h2>Starter deck</h2><p>40 cards on the four checks. Do them the day after the lesson, and type every answer.</p></div><button class="go" type="button" id="deck">Copy for Quizlet</button><p class="mut said" id="said" role="status"></p><p class="mut">In Quizlet, make a new set, choose Import and paste. The separator is Tab.</p></div></li>
 <li class="amber"><div class="n" aria-hidden="true">3</div><div class="b"><div><h2>Case study 1: Penance Brand</h2><p>Take a real ladder build apart in Path of Building. 11 questions, about 35 minutes.</p></div><a class="go" href="cases/case-01.html">Start the case study</a></div></li>
 </ol>
 </main>
 <footer><p>Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC 3.0. This site is not affiliated with Grinding Gear Games.</p></footer>
 <script>
 document.getElementById('deck').onclick=async e=>{const said=document.getElementById('said');let t='';
-try{t=await (await fetch('decks/01-choose-the-core.txt')).text();await navigator.clipboard.writeText(t);said.textContent='Copied 40 cards. Paste them into Quizlet.'}
+try{t=await (await fetch('decks/00-choose-the-core.txt')).text();await navigator.clipboard.writeText(t);said.textContent='Copied 40 cards. Paste them into Quizlet.'}
 catch(x){if(!t){said.textContent='The deck did not load. Reload the page and try again.';return}const m=document.createElement('textarea');m.value=t;m.setAttribute('aria-label','Cards to copy');e.target.after(m);m.select();said.textContent='Press Ctrl+C to copy the cards.'}};
 </script>
 </body></html>

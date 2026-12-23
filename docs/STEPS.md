@@ -23,49 +23,59 @@ Ultracode stays off. Step 19 is the only exception.
 | 15 | Topic 11: 11.2 to 11.8 (7), case 10 | Opus 5.6 | Medium | off |
 | 16 | Topics 12 and 13 (10) | Opus 5.6 | High | off |
 | 17 | Topic 14, and both exams (4) | Opus 5.6 | High | off |
-| 18 | Missing Quizlet decks, Configuration table, sources | Sonnet 5.6 | Medium | off |
+| 18 | Missing Quizlet decks, gaps in the tables | Sonnet 5.6 | Medium | off |
 | 19 | 14 test learners, one for each topic | Sonnet 5.6 | Medium | **on** |
 | 20 | Repair what they found | Opus 5.6 | High | off |
 
 If the Fable limit stops step 3, 4 or 6: wait for the reset, or finish the step with Opus 5.6 at High. Work that is already pushed stays.
 
+## In every step
+- Push after each numbered item and each lesson, and write its number in HANDOFF.md. The next session starts there.
+- Run "bash tools/ci/check.sh" before a push. GitHub runs the same check and then publishes. After the last push of the step, run "bash tools/ci/live.sh". It must print LIVE.
+- Do not change .github/workflows/site.yml. Change tools/ci/check.sh.
+- When a learner report comes with the first message, read it first. Repair what it names in live lessons, five repairs at most. In the topics where he missed the most, add help. Never save the report in the repo.
+- End with "Learn now" and "Next session". The table in README.md says what the learner does after each step.
+
 ## Step 1. The base
-Read in SPEC.md: lesson_format, marking, case_studies, engine, design, repo, done_when.
+Read in SPEC.md: language, lesson_format, marking, engine, sources_and_pictures, design, repo, done_when.
+Already built and tested: the PoB engine, the workflow, tools/ci/check.sh, tools/ci/live.sh, and three pages in public/. The live site shows tools/ci/first-page.html until package.json has both scripts, "check" and "build".
 1. Run the setup and the first check.
-2. Build the site shell with every page in the design section, and one sample lesson, 0.0.
-3. Set the lesson file: one JSON file for each lesson in content/, with a schema. A case study is one JSON file in content/cases/, with choice and number questions, a build map and two written answers. A question holds its build and its change as inputs. "npm run answers" works out the answers in the engine and writes marking/.
-4. Write "npm run check". It tests each point in done_when that a script can test.
-5. Write one GitHub workflow. A push to main or to any claude/ branch runs the check. When it passes, the work goes to main and the site deploys. When it fails, nothing goes live.
-6. Break a copy of the sample lesson on purpose: a wrong number, a missing question, a word from an "Avoid" list. Prove that the check stops each one.
-Finish line: lesson 0.0 is live, "Copy answers for Claude" and "I'm stuck" work, a score code saves and opens the next lesson, and the three broken copies were stopped.
+2. Set the lesson file: one JSON file for each lesson in content/, with a schema. It holds the screens, the five questions, and the lists of terms, sources and Configuration options. A question holds its build and its change as inputs. A number or choice question has two versions. "npm run answers" works out the answers in the engine and writes marking/.
+3. Build the lesson player: the warm-up, screens 1 to 11, the page check, "Copy answers for Claude", the code box, and the "I'm stuck" box.
+4. Build Home, Decks, Case studies (a link to public/cases/case-01.html), My build guide and Glossary. Home has "Continue", "Mark as done", the button for unmarked lessons, the learner report and the backup.
+5. Write lesson 0.0, "How a lesson works", about 5 minutes. It uses the level 36 build in builds/source/. Its questions are very easy, because its job is to teach the buttons. It uses no question from lesson 4.9.
+6. Write "npm run check" and "npm run build". Commit package-lock.json. The build writes dist/, and topics/1.txt to topics/14.txt inside it: the text of the live lessons of each topic, for the deck chat. Delete tools/ci/first-page.html.
+7. Break a copy of lesson 0.0 on purpose: a wrong number, a missing question, a stopped word. Prove that the check stops each one.
+Finish line: live.sh prints LIVE, and lesson 0.0 works on the live site from the first screen to the last. Its number questions are checked at once, both "I'm stuck" buttons work, a score code saves, the learner report copies, and the three broken copies were stopped. The old addresses of the starter lesson, the deck and case study 1 still work.
 
 ## Step 2. The practice builds
 Read: course_character, exams, engine.
 1. Make 14 builds with scripts in tools/builds/: levels 1, 36, 70, 92 and 97; low life; Chaos Inoculation; three to repair; Ethereal Knives, Penance Brand, Righteous Fire and Arc.
 2. Give each build a row in builds/README.md: what it is for, its eight numbers, its cost level, and the cause of every Configuration tick.
 3. Give each broken build one main fault. Write the fault and its repair in marking/, not in builds/.
-Finish line: a fresh engine loads all 14 codes and shows the numbers in the table. No build has a custom modifier.
+4. Map the PoB code with /map-folder: src/Modules and src/Classes only. Save the map in docs/pob-map/. Step 3 uses it.
+Finish line: a fresh engine loads all 14 codes and shows the numbers in the table. No build has a custom modifier. docs/pob-map/ shows how PoB works out one hit.
 
 ## Step 3. The teaching plan
 Read: all of SPEC.md, GLOSSARY.md, builds/README.md, builds/cases/README.md. Write no code and no finished lesson text.
 Write docs/plan/topic-01.md to topic-14.md. For each lesson, at most 200 words:
 the idea sentence; what he must know first; what the diagram shows and what he can move; the build and numbers for the worked example; the five questions as inputs, with the reason each one is worth asking; the "In your game" rule; the sources; the Configuration options it teaches.
 Then write docs/plan/cases.md: case studies 2 to 10, at most 150 words each. Run worth.lua and ticks.lua on the build. List its ten questions as inputs, its build map, and the lessons that each question needs.
-Finish line: 102 lessons and nine case studies are planned. Each of the 72 options has a lesson. No lesson uses a term before the lesson that defines it. The last question of each topic tests its outcome.
+Finish line: 102 lessons and nine case studies are planned. Each of the 72 options has a lesson. No lesson uses a term before the lesson that defines it, in the order that the learner does them: part 1 comes first. The last question of each topic tests its outcome.
 
 ## Step 4. The look and the gold lessons
 Read: language, lesson_format, design, sources_and_pictures, examples, and the plan for the five lessons.
 1. Finish the design of the site.
 2. Finish five lessons, one of each type: 1.5 (PoB), 3.2 (damage), 4.9 (gems), 9.1 (trade-offs), 11.1 (craft).
 3. Write docs/PATTERNS.md, two pages at most. For each type: which gold lesson to copy, how the screens divide the idea, how the diagram works, and one good and one bad example of a question.
-Finish line: the five lessons are live, and PATTERNS.md is enough for another model to write lesson six.
+Finish line: the five lessons are live, and PATTERNS.md is enough for another model to write lesson six. Stop here. The learner does lesson 1.5 and looks at the other four. Step 5 starts when he says that the look is right.
 
 ## Step 5. The rest of part 1
-Lessons 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. Follow "Lessons" below. Then move case study 1 from docs/cases/case-01.html into the site's own format. Its content is finished, so change only its look.
-Finish line: 14 lessons and case study 1 are live. Stop here. The learner tests part 1.
+Lessons 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. Follow "Lessons" below. Then move the starter lesson and case study 1 from public/ into the site. Set the case study file: one JSON file in content/cases/, with choice and number questions, a build map and two written answers. Their content is finished, so change only their look. Keep his saved answers: the browser key is case-1-penance-brand. Leave a page at each old address that opens the new one.
+Finish line: 14 lessons, the starter lesson and case study 1 are live in the site. Stop here. The learner tests part 1.
 
 ## Step 6. Changes from the test
-Input: the learner's notes, pasted into the session.
+Input: the learner report, pasted under the first message.
 Change the gold lessons first, then PATTERNS.md, then the plan where the note applies to later lessons, then the rest of part 1.
 Finish line: the learner says that part 1 is right.
 
@@ -74,18 +84,18 @@ For each lesson, in order:
 1. Read its plan and the gold lesson for its type.
 2. Write the lesson file. Run "npm run answers", then "npm run check".
 3. Do the lesson yourself, from the screens only. Change what is not clear.
-4. Commit that one lesson and push it.
+4. Commit that one lesson and push it. It is live a few minutes later.
 After the last lesson of a topic, add its topic check. Then make the case study of that step from docs/plan/cases.md. Commit it like a lesson.
 Step 17 also makes both exam pages and the reference build for exam 1.
 Finish line: every lesson and case study in the step is live or in content/held/ with its problem written in HANDOFF.md.
 
-## Step 18. Decks and tables
-Decks are made in a separate chat as topics go live. Make any that decks/ does not have yet. Make docs/config-coverage.md, the sources page and the Glossary page from the files that exist.
-Finish line: the check passes, and all 72 options have a lesson in the table.
+## Step 18. Missing decks and gaps
+The learner makes decks in a separate chat as topics go live. For each topic without a file in public/decks/, follow docs/DECK-PROMPT.md and save the deck there. Then read docs/config-coverage.md, the Glossary page and the Sources page, which the build makes from the lesson files. Repair each gap in the lesson file.
+Finish line: the check passes, 14 topics have a deck, and all 72 options have a lesson in the table.
 
 ## Step 19. Test learners
 Ultracode is on for this step only. Use 14 agents, one for each topic, and no more.
-Each agent does every lesson in its topic, and the case study of the same step, from the screens alone, works out the answers in the engine, and compares them with the key. It writes what was wrong, unclear or too hard in docs/test-report.md. It changes no lesson.
+Each agent does every lesson in its topic from the screens alone, works out the answers in the engine, and compares them with the key. Each case study goes to the agent of the topic that it follows (SPEC.md, case_studies). The agent of topic 1 does case study 1. It writes what was wrong, unclear or too hard in docs/test-report.md. It changes no lesson.
 Finish line: the report covers 102 lessons and ten case studies.
 
 ## Step 20. Repair

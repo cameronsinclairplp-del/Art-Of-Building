@@ -24,8 +24,16 @@ _Avoid_: module, unit, chapter
 Five new **Questions** at the start of a **Topic**. A score of 5 out of 5 skips the topic.
 _Avoid_: pre-test, placement test
 
+**Starter lesson**:
+"Choose the core", the one lesson that the learner does before lesson 1.1. It teaches the four checks: trigger, damage, place and price.
+_Avoid_: lesson 1, intro, tutorial
+
+**Warm-up**:
+One old **Question** with new numbers at the start of a **Lesson**.
+_Avoid_: recap, revision question
+
 **Score code**:
-The short code the **Marker** gives after marking. It shows the result of each **Question**. The learner pastes it into the site to save the score and open the next **Lesson**.
+The short code the **Marker** gives after marking, such as 3.2-RHR. It has one letter for each reason that was marked. The learner pastes it into the site to save the score.
 _Avoid_: password, unlock key
 
 **Outcome**:
@@ -33,7 +41,7 @@ The one sentence the learner can say truthfully after a **Topic**. The last ques
 _Avoid_: objective, goal, target
 
 **Case study**:
-About ten **Questions**, from easy to hard, that take one **Case build** apart. One comes after about every ten **Lessons**. It opens with missed questions from earlier lessons.
+About ten **Questions**, from easy to hard, that take one **Case build** apart. One comes after about every ten **Lessons**.
 _Avoid_: mixed check, build review, revision quiz
 
 **Case build**:
@@ -56,12 +64,16 @@ _Avoid_: notes, journal, log
 One item the learner practises crafting in Craft of Exile: by hand, then the odds, then the average cost, then craft or buy.
 _Avoid_: assignment, craft exercise
 
+**Learner report**:
+The text that the site copies for the next build session: scores, missed questions, and notes that the learner saved. It never goes into the repo.
+_Avoid_: feedback form, bug report
+
 **Part**:
 A batch of **Lessons** released together. Part 1 is tested by the learner before any other part is built.
 _Avoid_: phase, sprint, release
 
 **Marker**:
-Claude in a chat, using the answer key and marking rules kept in the repo.
+Claude in a chat. It marks reasons, with the answer key in the copied text. The page checks numbers and choices by itself.
 _Avoid_: tutor, grader, checker
 
 **Practice build**:
@@ -101,3 +113,9 @@ _Avoid_: comparison table, trade-off chart
 **Honest tick**:
 A Configuration option that is switched on because something in the build causes it in that fight.
 _Avoid_: valid config, realistic setting
+
+## Words that the check stops
+
+These have no right use in a lesson, so the check stops them: chapter, module, exercise, quiz item, practice example, capstone, final project, pre-test, placement test, unlock key, mixed check, build review, revision quiz, meta build, example build, pro build, flowchart, mind map, homework, bonus question, journal, assignment, craft exercise, tutor, grader, sample character, enabler, build-around, centrepiece, zap, fifth hit, change-out, comparison table, trade-off chart, valid config, realistic setting.
+
+Every other word on an "Avoid" line has a second meaning. For example, a **Pulse** is not a "tick" or a "cast", but a Configuration box has a tick and Faster Casting is a gem. Judge those words by eye.
