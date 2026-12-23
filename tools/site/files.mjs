@@ -32,9 +32,9 @@ export async function runAll(list) {
   for (const l of list) {
     const raw = [...new Set([...JSON.stringify(l).matchAll(/\braw\.(\w+)/g)].map(m => m[1]))];
     for (const [key, run] of Object.entries(runsOf(l))) {
-      const same = JSON.stringify(run);
-      if (!jobs.has(same)) jobs.set(same, {key: String(jobs.size), ...run, raw: []});
-      const job = jobs.get(same); job.raw = [...new Set([...job.raw, ...raw])];
+      const same = JSON.stringify([run, raw]); // one lesson's own numbers must not change the marking of another
+      if (!jobs.has(same)) jobs.set(same, {key: String(jobs.size), ...run, raw});
+      const job = jobs.get(same);
       wanted.push([l.id, key, job.key]);
     }
   }
