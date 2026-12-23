@@ -13,7 +13,7 @@ import {loadBuild} from './course';
 
 // A step with a link sends the learner to another tool, such as Craft of Exile.
 // An answer below 1, such as a chance of 0.536%, needs three decimals.
-const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : show(n));
+const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : Math.abs(n) < 10 && !Number.isInteger(n) ? show(n, 2) : show(n));
 const inPob = (v: Version) => !v.steps.some(t => t.includes('](http'));
 
 export const Task = ({v, code}: {v: Version; code: string}) => v.steps.length ? <Card>
