@@ -24,17 +24,19 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool
+    local pool, line
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
+      -- "line" changes nothing. It reads the number of a modifier on an item: ["line", "Belt", "to Lightning Resistance"].
       if step[1] == "pool" then pool = E.pool(unpack(step, 2))
+      elseif step[1] == "line" then line = E.line(unpack(step, 2))
       else
         local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
         change(unpack(step, 2))
       end
     end
     local s, o = E.stats(), E.raw()
-    s.pool = pool
+    s.pool, s.line = pool, line
     -- The numbers in the boxes of the Configuration tab.
     s.config = {}
     for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end

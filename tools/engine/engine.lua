@@ -129,6 +129,15 @@ end
 
 function M.takeOff(slot) assert(build.itemsTab.slots[slot], "no slot: " .. slot):SetSelItemId(0); refresh() end
 
+-- Reads the first number of one modifier on the item in a slot. text is a part of its line.
+function M.line(slot, text)
+  local item = assert(build.itemsTab.items[build.itemsTab.slots[slot].selItemId], "no item in " .. slot)
+  for _, list in ipairs({ item.enchantModLines, item.implicitModLines, item.explicitModLines }) do
+    for _, l in ipairs(list or {}) do if l.line:find(text, 1, true) then return assert(tonumber(l.line:match("%d+%.?%d*")), "no number in " .. l.line) end end
+  end
+  error("no modifier on " .. slot .. " with: " .. text)
+end
+
 -- Clicks one point on the tree, by its name or its number. PoB also takes the path to it, or drops what is behind it.
 function M.click(which)
   local found
