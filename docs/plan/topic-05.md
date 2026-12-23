@@ -92,7 +92,7 @@ Example: level-92: life regeneration 262 each second; without the Stone golem, 6
 Q1 Find: life regeneration and energy shield recharge. Why: two of four sources.
 Q2 Change: tick Consecrated Ground; read life regeneration (654.5). Why: nothing gives her that ground.
 Q3 Compare: Mana Burn Stacks 5: mana regeneration 63.1 against a cost of 93.1. Repair the cost or the regeneration? Why: a map can break mana.
-Q4 Explain: take Zealot's Oath: life regeneration 0, energy shield regeneration 219. When is that a gain? Why: a keystone moves recovery.
+Q4 Explain: take Zealot's Oath: life regeneration 0, energy shield regeneration 219. When is that a gain? Why: it moves recovery.
 Q5 Transfer: level-97: find her three sources (regeneration 1,026; leech 921; recharge 5,310). Which one works during a fight? Why: recharge needs a pause.
 Game: name what fills your pool during a fight, and what after.
 Sources: PoB CalcDefence.lua; poedb Summon Stone Golem; wiki Recovery.
