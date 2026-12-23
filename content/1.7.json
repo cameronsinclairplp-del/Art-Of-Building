@@ -1,0 +1,450 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.7",
+ "topic": 1,
+ "title": "Tree tab: add points and find the strongest one",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "frost": {
+   "do": [
+    [
+     "click",
+     44955
+    ]
+   ]
+  },
+  "fire": {
+   "do": [
+    [
+     "click",
+     34661
+    ]
+   ]
+  },
+  "wise": {
+   "do": [
+    [
+     "click",
+     27929
+    ]
+   ]
+  },
+  "lord": {
+   "do": [
+    [
+     "click",
+     27611
+    ]
+   ]
+  },
+  "tempest": {
+   "do": [
+    [
+     "click",
+     40351
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each passive point adds modifiers to her. Test a point in PoB before you spend it in the game.",
+  "more": [
+   "She gets a **passive point** at most levels, and spends it on the tree.",
+   "A small point has one or two modifiers. A **notable** is larger and has a name.",
+   "A **keystone** changes a rule. It often gives a lot and takes something away.",
+   "**Node power** colours the tree. It shows how much each point gives to one number."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take a point, or drop one",
+  "intro": "She is level {late.level} here. Press a button, and compare the change with the points it costs.",
+  "alt": "Passive points, Hit DPS, Total Life and Effective Hit Pool of the level 92 build. Seven buttons take or drop points on the tree.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "On the tree",
+    "options": [
+     {
+      "label": "No change",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "This is her tree. Try the points near her path."
+     },
+     {
+      "label": "Take Cast Speed",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        18866
+       ]
+      ],
+      "say": "One small point. She gains a little Hit DPS, and nothing else."
+     },
+     {
+      "label": "Take Deep Wisdom",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        27929
+       ]
+      ],
+      "say": "A notable, one step away. It gives energy shield, but no damage."
+     },
+     {
+      "label": "Take Fire Walker",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        34661
+       ]
+      ],
+      "say": "This notable gives fire damage. She deals only lightning damage here, so it gives nothing."
+     },
+     {
+      "label": "Take Heart of the Warrior",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        61198
+       ]
+      ],
+      "say": "A strong notable for life, but far away. PoB takes the whole path to it."
+     },
+     {
+      "label": "Drop Heart and Soul",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        27203
+       ]
+      ],
+      "say": "She loses a notable with life. PoB also drops each point that hangs on it."
+     },
+     {
+      "label": "Drop Roiling Tempest",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        40351
+       ]
+      ],
+      "say": "She loses her keystone. It is one point, but it holds a large part of her damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Passive points used",
+    "stat": "points"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "Test Frost Walker at level {base.level}",
+  "lines": [
+   "Frost Walker is a notable, one step from her path. It gives 25% increased Cold Damage.",
+   "Take it. Hit DPS rises from {base.hitDps} to {frost.hitDps}, which is only {frost.hitDps % base.hitDps}.",
+   "Click it again to drop it. The number goes back."
+  ],
+  "result": "The line says 25%, but little of her damage is cold. Trust Hit DPS, not the size of the line."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How many passive points did she use?",
+     "steps": [
+      "Look at the top of the PoB window, to the left of the level box.",
+      "Two pairs of numbers stand there.",
+      "Read the first number of the first pair."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Passive points used"
+     },
+     "hint": "The first pair counts passive points. The second pair counts ascendancy points.",
+     "why": "She used {now.points} passive points at level {now.level}. The second number of the pair is the most that any character can get. Points are few, so each one must earn its place."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "How many passive points did she use?",
+     "steps": [
+      "Look at the top of the PoB window, to the left of the level box.",
+      "Two pairs of numbers stand there.",
+      "Read the first number of the first pair."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Passive points used"
+     },
+     "hint": "The first pair counts passive points. The second pair counts ascendancy points.",
+     "why": "She used {now.points} passive points at level {now.level}. The second number of the pair is the most that any character can get. Points are few, so each one must earn its place."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "click",
+         27929
+        ]
+       ]
+      }
+     },
+     "ask": "Take the notable Deep Wisdom. What does Total Life become?",
+     "predict": "Read its lines first. Then write if you expect Total Life to rise.",
+     "steps": [
+      "Click the Tree tab. Click the Search box at the bottom.",
+      "Type Deep Wisdom. PoB puts a ring on the point.",
+      "Click the ringed point. PoB takes the path to it too.",
+      "Read Total Life on the side bar. Look at the points used too."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be a little higher than {before.life}. Check that Deep Wisdom is now taken.",
+     "why": "Deep Wisdom has no line with life, and still Total Life rises from {before.life} to {now.life}. PoB also took the small point on the way, and that one gives life. So the notable costs {now.points - before.points} points, and you must count what both give."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         27929
+        ]
+       ]
+      }
+     },
+     "ask": "Take the notable Deep Wisdom. What does Total Life become?",
+     "predict": "Read its lines first. Then write if you expect Total Life to rise.",
+     "steps": [
+      "Click the Tree tab. Click the Search box at the bottom.",
+      "Type Deep Wisdom. PoB puts a ring on the point.",
+      "Click the ringed point. PoB takes the path to it too.",
+      "Read Total Life on the side bar. Look at the points used too."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be a little higher than {before.life}. Check that Deep Wisdom is now taken.",
+     "why": "Deep Wisdom has no line with life, and still Total Life rises from {before.life} to {now.life}. PoB also took the small point on the way, and that one gives life. So the notable costs {now.points - before.points} points, and you must count what both give."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "My next tree points go to …, because…",
+   "versions": [
+    {
+     "ask": "Test Fire Walker against Deep Wisdom. Which one does she take first? Count the points that each one costs.",
+     "steps": [
+      "Import the build of this lesson again.",
+      "Take Fire Walker. Write down Hit DPS, Effective Hit Pool and the points used.",
+      "Click it again to drop it.",
+      "Do the same with Deep Wisdom and its path."
+     ],
+     "key": "Fire Walker costs {fire.points - base.points} point: Hit DPS {fire.hitDps}, a rise of {fire.hitDps % base.hitDps}. The Effective Hit Pool stays. Deep Wisdom costs {wise.points - base.points} points: Effective Hit Pool {wise.effectiveHitPool}, a rise of {wise.effectiveHitPool % base.effectiveHitPool}. Hit DPS stays. Divide each rise by its points. Deep Wisdom still gives more for each point, and with {base.life} life she needs defence. So Deep Wisdom comes first. Fire Walker passes too, if the reason is damage and the answer uses the numbers and the cost."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Take the notable Lord of the Dead. Hit DPS stays at {lord.hitDps}, and Total Life stays at {lord.life}. Why does it give nothing here?",
+     "steps": [
+      "In the Tree tab, search for Lord of the Dead.",
+      "Hold the pointer over the point, and read its lines.",
+      "Click it. Read Hit DPS and Total Life.",
+      "Click it again to drop it. Drop the point on the way too."
+     ],
+     "key": "Its lines are about minions: creatures that fight for the player. Hit DPS shows Lightning Tendrils, and Total Life shows her own life. Neither one is a minion. Her golems are minions, and they get stronger, but she uses them for the bonus that they give her. A point gives only what the build can use. A full answer says that the lines are for minions, and that her damage comes from her own spell."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         40351
+        ]
+       ]
+      }
+     },
+     "ask": "Which point, one step from her path, gives the most Hit DPS at level {before.level}? What does it take away?",
+     "steps": [
+      "Import the build of this card. In the Tree tab, tick “Show Node Power:”.",
+      "Set the two boxes beside it to 5 and to Hit DPS.",
+      "Click “Show Power Report”, then the word Points above the list.",
+      "The first row is the answer. Click it.",
+      "Take it. Read its lines."
+     ],
+     "key": "The point is the keystone Roiling Tempest. Hit DPS rises from {before.hitDps} to {now.hitDps}, which is {now.hitDps % before.hitDps}. It takes away all damage that is not lightning. Her spell deals only lightning damage at this level, so she loses nothing. At level {base.level} she also deals fire and cold damage, and there the same keystone makes Hit DPS fall to {tempest.hitDps}. A full answer names Roiling Tempest, and says that she can no longer deal fire, cold, physical or chaos damage."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take your next passive point in PoB first. Read the change, then spend it in the game.",
+  "rule": "Divide the gain by the number of points, path included. Then take the best one."
+ },
+ "facts": [
+  {
+   "number": "5",
+   "from": "A choice in the PoB box beside “Show Node Power:”: points at most 5 steps away"
+  },
+  {
+   "number": "25",
+   "from": "The line of the notable Frost Walker: 25% increased Cold Damage"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Passive point",
+   "meaning": "A point for the large tree. She gets one at most levels, and some from the story."
+  },
+  {
+   "name": "Notable",
+   "meaning": "A larger point on the tree with its own name."
+  },
+  {
+   "name": "Keystone",
+   "meaning": "A point that changes a rule. It often gives a lot and takes something away."
+  },
+  {
+   "name": "Node power",
+   "meaning": "A picture in the Tree tab. It shows how much each point that she does not have gives to one number."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: TreeTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/TreeTab.lua"
+  },
+  {
+   "name": "PoB code: PowerReportListControl.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PowerReportListControl.lua"
+  },
+  {
+   "name": "poedb: Roiling Tempest",
+   "url": "https://poedb.tw/us/Roiling_Tempest"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Fire Walker",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/flameborn.webp",
+   "alt": "The tree point Fire Walker"
+  },
+  {
+   "name": "Frost Walker",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/frostborn.webp",
+   "alt": "The tree point Frost Walker"
+  },
+  {
+   "name": "Deep Wisdom",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/deepwisdom.webp",
+   "alt": "The tree point Deep Wisdom"
+  },
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "The tree point Roiling Tempest"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
