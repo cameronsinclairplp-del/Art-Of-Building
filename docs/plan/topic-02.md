@@ -12,7 +12,7 @@ Example: level-70: Strength 174 against 155 needed, Dexterity 114 against 111.
 Q1 Find: Dexterity and its requirement (114, 111). Why: 3 spare points is thin.
 Q2 Change: take off the Gloves; read Dexterity (84). Why: one item can hold a requirement.
 Q3 Compare: the Amulet against Astramentis (Hit DPS 303,141, mana 943, Strength 257). Which does she wear? Why: attributes cost damage.
-Q4 Explain: at 84 Dexterity, which gem needs 111, and what does PoB still count? Why: Arctic Armour stops in the game, not in PoB.
+Q4 Explain: at 84 Dexterity, which gems stop, and what does PoB still count? Why: Arctic Armour needs 98 and stops in the game only.
 Q5 Transfer: ethereal-knives: read the three attributes and requirements; name the one with least spare. Why: another class starts elsewhere.
 Game: for each attribute write: have, need, spare. A swap must keep spare above zero.
 Sources: PoB CalcPerform.lua; PoB PassiveSpec.lua; wiki Attribute.
