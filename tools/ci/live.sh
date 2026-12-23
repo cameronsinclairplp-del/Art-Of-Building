@@ -5,7 +5,7 @@ REPO=cameronsinclairplp-del/Art-Of-Building
 SITE=https://cameronsinclairplp-del.github.io/Art-Of-Building
 want=$(git rev-parse HEAD); state="your commit is not in main yet"
 for i in $(seq 1 38); do
-  git fetch -q origin main
+  git fetch -q origin +main:refs/remotes/origin/main
   if git merge-base --is-ancestor "$want" origin/main; then state="your commit is in main, but not on the site yet"; fi
   live=$(curl -fsS -m 10 "$SITE/version.txt?$i$RANDOM" 2>/dev/null)
   if [ -n "$live" ] && git merge-base --is-ancestor "$want" "$live" 2>/dev/null; then echo "LIVE: $SITE/"; exit 0; fi

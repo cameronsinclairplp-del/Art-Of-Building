@@ -39,7 +39,7 @@ If the Fable limit stops step 3, 4 or 6: wait for the reset, or finish the step 
 ## Step 1. The base
 Read in SPEC.md: language, lesson_format, marking, engine, sources_and_pictures, design, repo, done_when.
 Already built and tested: the PoB engine, the workflow, tools/ci/check.sh, tools/ci/live.sh, and three pages in public/. The live site shows tools/ci/first-page.html until package.json has both scripts, "check" and "build".
-1. Run the setup and the first check.
+1. Run the setup and the first check. Install the site's parts. These were tried together on 23/12/2026, and they build and run at /Art-Of-Building/: react and react-dom 19, vite 8, @vitejs/plugin-react, typescript, @astryxdesign/core, cli and theme-neutral at 0.7.33, @stylexjs/stylex 0.19, @fontsource-variable/inter. Run "npx astryx init --to skills". Without "--to skills" it adds a long block to CLAUDE.md.
 2. Set the lesson file: one JSON file for each lesson in content/, with a schema. It holds the screens, the five questions, and the lists of terms, sources and Configuration options. A question holds its build and its change as inputs. A number or choice question has two versions. "npm run answers" works out the answers in the engine and writes marking/.
 3. Build the lesson player: the warm-up, screens 1 to 11, the page check, "Copy answers for Claude", the code box, and the "I'm stuck" box.
 4. Build Home, Decks, Case studies (a link to public/cases/case-01.html), My build guide and Glossary. Home has "Continue", "Mark as done", the button for unmarked lessons, the learner report and the backup.

@@ -20,7 +20,8 @@ Step 1, item 1. Nothing is started.
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
 - The PoB engine: setup takes about 30 seconds, and the first check passes.
-- The pipeline: a push to main or to a claude/ branch is checked on GitHub, and then published. Tested on 23/12/2026, except the last part: the site goes live when GitHub Pages is on.
+- The pipeline: a push to main or to a claude/ branch is checked on GitHub, and then published. Both ways were tested on 23/12/2026. The last part, publishing, needs GitHub Pages to be on: Settings, Pages, Source, GitHub Actions.
+- A cold start: a fresh clone, a fresh engine (26 seconds) and the parts of the site all work.
 - Three pages in public/: the starter lesson, the starter deck and case study 1.
 - Three start builds in builds/source/, with account IDs removed.
 - Ten case builds in builds/cases/, checked in the engine. tools/cases/case-01.lua works out the answers of case study 1.

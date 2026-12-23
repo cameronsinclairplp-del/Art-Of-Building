@@ -4,7 +4,7 @@ An interactive course that teaches Path of Exile 1 through Path of Building (PoB
 Read this file, then HANDOFF.md, then "In every step" and your own step in docs/STEPS.md, then only the parts of docs/SPEC.md that your step names.
 
 ## One step in each session
-1. Run `git fetch origin`, then `git branch -r --no-merged origin/main`. If a claude/ branch holds work that main does not have, merge it into your branch first.
+1. Run `git fetch origin '+refs/heads/*:refs/remotes/origin/*'`, then `git branch -r --no-merged origin/main`. If a claude/ branch holds work that main does not have, merge it into your branch first.
 2. HANDOFF.md names the next step, and where that step is. docs/STEPS.md has its settings, its work and its finish line.
 3. Compare your model with the step. If it is a different model, stop and say which one to choose. Change nothing.
 4. Do that step only. Do the work in this session. Start no workflow and no subagent, except in step 19.
