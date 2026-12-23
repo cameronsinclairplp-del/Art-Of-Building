@@ -1,0 +1,411 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.2",
+ "topic": 1,
+ "title": "Read the eight numbers that matter",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "next": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "Eight numbers describe any build: four for the skill, and four for the character.",
+  "more": [
+   "The skill: Hit DPS, **hits per second**, **critical strike chance** and **mana cost**.",
+   "The character: Total Life with **energy shield**, **Effective Hit Pool**, **maximum hit** and **resistance**.",
+   "Her skill hits in **pulses**. Each pulse can be a **critical strike**, which deals extra damage.",
+   "Her **mana regeneration** must be higher than the mana cost. If not, her mana runs out."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "The eight numbers of four builds",
+  "intro": "The first four tiles belong to the skill. The last four belong to the character.",
+  "alt": "Eight numbers of a build. Four buttons choose the build: level 1, level 92, level 92 with a different main skill, and an Arc build.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Build",
+    "start": 1,
+    "options": [
+     {
+      "label": "Level 1",
+      "build": "builds/practice/level-1.xml",
+      "do": [],
+      "say": "She has one skill and one wand. No resistance protects her yet."
+     },
+     {
+      "label": "Level 92",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "The same character, much later. All eight numbers are different."
+     },
+     {
+      "label": "Level 92, main skill Flame Dash",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "main",
+        "Flame Dash"
+       ]
+      ],
+      "say": "Only the main skill changed. The four skill numbers move, and the four character numbers stay."
+     },
+     {
+      "label": "A Templar with Arc",
+      "build": "builds/practice/arc.xml",
+      "do": [],
+      "say": "A different class and a different skill. The same eight numbers describe this build too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Lowest maximum hit",
+    "stat": "lowestMaxHit"
+   },
+   {
+    "label": "Fire Resistance",
+    "stat": "resist.fire",
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "Read the side bar at level {late.level}",
+  "lines": [
+   "The skill: {late.hitsPerSecond|2} hits per second (“Cast Rate”), and a critical strike chance of {late.critChance|2}% (“Effective Crit Chance”).",
+   "Its price: a mana cost of {late.manaCostPerSecond} each second, against a mana regeneration of {late.manaRegenPerSecond|1}.",
+   "The character: {late.life} life and {late.energyShield} energy shield. Her lowest maximum hit is {late.lowestMaxHit}, and Fire Resistance is {late.resist.fire}%."
+  ],
+  "result": "She can pay for her skill. One hit must be larger than {late.lowestMaxHit} to kill her."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her Effective Hit Pool?",
+     "steps": [
+      "Look at the side bar on the left.",
+      "Go down, below Intelligence.",
+      "Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It stands above the maximum hits. It must be higher than her Total Life of {now.life}.",
+     "why": "An enemy must deal {now.effectiveHitPool} damage before she dies. PoB counts every protection that she has. So this one number sums up her defence against many hits."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "What is her Effective Hit Pool?",
+     "steps": [
+      "Look at the side bar on the left.",
+      "Go down, below Intelligence.",
+      "Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It stands above the maximum hits. It must be higher than her Total Life of {now.life}.",
+     "why": "An enemy must deal {now.effectiveHitPool} damage before she dies. PoB counts every protection that she has. So this one number sums up her defence against many hits."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "main",
+         "Frostblink"
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Frostblink as the main skill. What does the mana cost each second become?",
+     "predict": "Before you change it, write which numbers you expect to move: the skill, the character, or both.",
+     "steps": [
+      "Find Main Skill at the top of the side bar.",
+      "Click the box, and choose the group with Frostblink.",
+      "Read “Mana Cost per second”. Look at Total Life and Effective Hit Pool too.",
+      "Choose the group with Lightning Tendrils again."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be much lower than {before.manaCostPerSecond|2}. Read the line with “per second”, not the line “Mana Cost”.",
+     "why": "The mana cost each second falls from {before.manaCostPerSecond|2} to {now.manaCostPerSecond|2}, because Frostblink has a cooldown. Total Life stays at {now.life}, and Effective Hit Pool stays at {now.effectiveHitPool}. The main skill changes only the skill numbers."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "main",
+         "Flame Dash"
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Flame Dash as the main skill. What does the mana cost each second become?",
+     "predict": "Before you change it, write which numbers you expect to move: the skill, the character, or both.",
+     "steps": [
+      "Find Main Skill at the top of the side bar.",
+      "Click the box, and choose the group with Flame Dash.",
+      "Read “Mana Cost per second”. Look at Total Life and Effective Hit Pool too.",
+      "Choose the group with Lightning Tendrils again."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be much lower than {before.manaCostPerSecond|2}. Read the line with “per second”, not the line “Mana Cost”.",
+     "why": "The mana cost each second falls from {before.manaCostPerSecond|2} to {now.manaCostPerSecond|2}, because Flame Dash has a cooldown. Total Life stays at {now.life}, and Effective Hit Pool stays at {now.effectiveHitPool}. The main skill changes only the skill numbers."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "Her weakest number at level 70 is …, because…",
+   "versions": [
+    {
+     "runs": {
+      "seen": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Compare her at level {base.level} and at level {next.level}. In each build, which of the eight numbers is the weakest? Why?",
+     "steps": [
+      "Write down the eight numbers at level {base.level}. Take the lowest of the maximum hits.",
+      "Press “Copy build code” on this card, and import that build.",
+      "Write down the same eight numbers.",
+      "For each build, choose the number that kills her first."
+     ],
+     "key": "Level {base.level}: her maximum hit for physical damage is {base.maxHit.physical}, with {base.life} life. One large physical hit kills her, so this number or Total Life is the weakest. Level {next.level}: Chaos Resistance is {next.resist.chaos}%, and her maximum hit for chaos damage is only {next.maxHit.chaos}. The next lowest maximum hit is {next.maxHit.physical}. So chaos damage kills her first. Her mana is fine in both: regeneration is above the cost. A full answer names one number for each build and says what kills her. The weakest number decides, not the average."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Total Life and Energy Shield together are {base.life + base.energyShield}. The Effective Hit Pool is {base.effectiveHitPool}. Where does the rest come from?",
+     "steps": [
+      "Import the build of this lesson again.",
+      "On the side bar, read Armour, Block Chance and the four resistances."
+     ],
+     "key": "Not all the damage of an enemy arrives. Her resistances take away {base.resist.fire}% of fire, cold and lightning damage. She blocks some hits, and armour takes a little physical damage away. So an enemy must deal {base.effectiveHitPool} damage to remove {base.life + base.energyShield} life and energy shield. A full answer names at least one protection on the side bar, and says that it reduces or stops damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "seen": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "This build uses Righteous Fire. It burns every enemy near the character, and never hits. Which of the eight numbers are missing? What shows its damage?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Look for the four skill numbers on the side bar.",
+      "Find the line that shows the damage now.",
+      "Check that the four character numbers are still there."
+     ],
+     "key": "Hit DPS, Cast Rate and Crit Chance are missing, because the skill never hits. The mana cost is missing too. The line DoT DPS shows the damage: {seen.combinedDps}. DoT is short for damage over time. The four character numbers are all there: {seen.life} life, an Effective Hit Pool of {seen.effectiveHitPool}, the maximum hits and the resistances. A full answer names Hit DPS as missing and DoT DPS as the new line."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your own build in PoB. Write down its eight numbers before you spend any currency.",
+  "rule": "Repair the weakest number first. A higher Hit DPS does not help a character that dies."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The level of builds/practice/level-1.xml, which the diagram uses"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Pulse",
+   "meaning": "One hit of Lightning Tendrils. The skill sends out many pulses each second."
+  },
+  {
+   "name": "Hits per second",
+   "meaning": "How often the skill hits in one second. PoB calls it Cast Rate for a spell."
+  },
+  {
+   "name": "Critical strike",
+   "meaning": "A hit that deals extra damage. PoB writes “Crit”."
+  },
+  {
+   "name": "Critical strike chance",
+   "meaning": "The part of her hits that are critical strikes, in per cent."
+  },
+  {
+   "name": "Mana cost",
+   "meaning": "The mana that a skill takes. This course reads it for each second."
+  },
+  {
+   "name": "Mana regeneration",
+   "meaning": "The mana that comes back each second. PoB calls it Mana Regen."
+  },
+  {
+   "name": "Energy shield",
+   "meaning": "A second pool on top of life. Most damage takes energy shield before life."
+  },
+  {
+   "name": "Effective Hit Pool",
+   "meaning": "The damage that enemies must deal before she dies, with all her protection counted."
+  },
+  {
+   "name": "Maximum hit",
+   "meaning": "The largest single hit that she survives. PoB has one for each damage type."
+  },
+  {
+   "name": "Resistance",
+   "meaning": "The part of fire, cold, lightning or chaos damage that does not arrive, in per cent."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: BuildDisplayStats.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/BuildDisplayStats.lua"
+  },
+  {
+   "name": "poedb: Righteous Fire",
+   "url": "https://poedb.tw/us/Righteous_Fire"
+  },
+  {
+   "name": "poedb: Frostblink",
+   "url": "https://poedb.tw/us/Frostblink"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Flame Dash",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FlameDash.webp",
+   "alt": "The skill gem Flame Dash"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Frostblink",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FrostblinkSkillGem.webp",
+   "alt": "The skill gem Frostblink"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
