@@ -163,12 +163,15 @@ end
 -- The sum of "increased" damage that reaches each damage type of the main skill. Calcs shows it as "Total Increased".
 function M.increased()
   local skill = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.mainSkill
-  local out = {}
+  local out, own = {}, {}
   if not (skill and skill.skillModList) then return out end
   for name, mods in pairs({ physical = { "PhysicalDamage" }, lightning = { "LightningDamage", "ElementalDamage" }, cold = { "ColdDamage", "ElementalDamage" },
     fire = { "FireDamage", "ElementalDamage" }, chaos = { "ChaosDamage" } }) do
     out[name] = skill.skillModList:Sum("INC", skill.skillCfg, "Damage", unpack(mods))
+    -- The Calcs tab shows the sum in two parts: "All Types" and the column of the damage type.
+    own[name] = skill.skillModList:Sum("INC", skill.skillCfg, unpack(mods))
   end
+  out.all = skill.skillModList:Sum("INC", skill.skillCfg, "Damage"); out.own = own
   return out
 end
 
