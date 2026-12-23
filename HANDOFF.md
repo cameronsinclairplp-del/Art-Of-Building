@@ -32,7 +32,7 @@ Step 2, item 1. Nothing is started.
 
 ## How the base works
 - content/0.0.json is the pattern. content/lesson.schema.json holds the form. content/course.json holds the 102 titles, and content/options.json the 72 Configuration options.
-- A question holds its runs: a build and a list of changes. tools/engine/answers.lua lists the changes: main, gemLevel, gemQuality, gemOff, gemOn, swapGem, level, config, equip, takeOff, click. "click" takes or drops a point on the tree. No lesson uses equip, takeOff or click yet, so test them at first use.
+- A question holds its runs: a build and a list of changes. tools/engine/answers.lua lists the changes: main, gemLevel, gemQuality, gemOff, gemOn, swapGem, level, config, equip, takeOff, click. "click" takes or drops a point on the tree. equip, takeOff and click were tried on the level 36 build, and they work.
 - Text takes its numbers from the runs, such as {base.hitDps}. shared/numbers.js has the rules. The check stops a number that is typed by hand, unless "facts" names its source.
 - npm run check breaks eight copies of lesson 0.0 each time, and it must stop all of them.
 - npm run walk does a lesson in a browser, in light and in dark. With SITE= it does the same on the live site.
