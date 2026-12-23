@@ -8,7 +8,7 @@
 Press "Mark as done" on Home for what is already finished.
 
 ## Next session
-Step 3: the teaching plan for all 102 lessons.
+Step 4: the look and the gold lessons.
 - Model: Fable 5.2
 - Effort: High
 - Ultracode: off
@@ -17,7 +17,7 @@ Step 3: the teaching plan for all 102 lessons.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 3. docs/plan/README.md, topics 1 to 14 and cases.md are written: 102 lessons and nine case studies. Next: the finish line (README.md of the plan, HANDOFF.md, live.sh). The engine tests of the step are not in the repo, so test each input again before you write a number.
+Step 4 has not started. Step 3 is finished: docs/plan/ holds the plan.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
@@ -30,6 +30,14 @@ Step 3. docs/plan/README.md, topics 1 to 14 and cases.md are written: 102 lesson
 
 - Step 1, the base: the site, the lesson file, the check and lesson 0.0. The first page of the site is replaced.
 - Step 2, the practice builds: 14 builds in builds/practice/, their table in builds/README.md, the three repairs in marking/repairs.md, and the map of the PoB code in docs/pob-map/.
+- Step 3, the teaching plan: docs/plan/topic-01.md to topic-14.md hold 102 lessons, and docs/plan/cases.md holds case studies 2 to 10. Each of the 72 options has a lesson. docs/plan/README.md says how to read the plan, and what the builders must add to the engine.
+
+## How the plan works
+- Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
+- The numbers in the plan come from the engine on 23/12/2026. They show that an input works. Work out every number again when you build the lesson.
+- The tests of step 3 are not in the repo. The plan names the build and the change of each test, so a builder can run it again.
+- The plan needs changes that tools/engine/answers.lua does not have yet. The list is in docs/plan/README.md. Add a change in the step that first needs it.
+- Step 3 checked four things with a script outside the repo: 102 lessons and nine case studies in the right form and length, a lesson for each option, no term before the lesson that defines it, and an outcome question at the end of each topic.
 
 ## How the base works
 - content/0.0.json is the pattern. content/lesson.schema.json holds the form. content/course.json holds the 102 titles, and content/options.json the 72 Configuration options.
@@ -61,3 +69,13 @@ Nothing.
 - 23/12/2026, step 2: Convergence is on in the level 92 and 97 builds. It is on for only a part of a fight, so their Hit DPS is the best moment. builds/README.md says this.
 - 23/12/2026, step 2: the prices of the unique items are in tools/builds/prices.lua, from poe.ninja on that day. Rare items have no list, so the cost level is a judgement. Exam 1 has the mark "under 20 divine": price the rare items before that exam.
 - 23/12/2026, step 2: tools/ci/check.sh also runs tools/builds/check.sh.
+- 23/12/2026, step 3: a plan entry has fixed lines, and docs/plan/README.md names them. "Terms" lists the words that the lesson defines, so a script can check the order.
+- 23/12/2026, step 3: lessons 2.4 and 3.5 are the learner's own tested choices, because the practice builds use normal Lightning Tendrils and no build holds Marylene's Fallacy.
+- 23/12/2026, step 3: one option has one home. Skill Physical Damage and Fortified are in 5.4, Stance in 5.5, Wrath Aura in 13.2 with case build 9, and the boss options in topic 12.
+- 23/12/2026, step 3: topic 6 uses Militant Faith of level-97 and Brutal Restraint of case build 2. Topic 7 uses the five builds of the course character as level stages, and builds/source/guide-starter.xml for the tree sets.
+- 23/12/2026, step 3: lesson 8.3 reads stat weights the way PoB makes them. Lesson 9.1 uses the swap from Copper Coil to Berek's Grip on level-70. In lesson 9.8, step 3 of the Mageblood plan is the learner's task.
+- 23/12/2026, step 3: topic 10 covers all 16 method groups of Craft of Exile. Modifier weights are engine numbers. Odds, craft costs and trade prices are read from the tools when the lesson is built.
+- 23/12/2026, step 3: topic 12 reads "Hits before death" in Calcs, and uses the ten boss skill presets of PoB in their Pinnacle and Uber forms.
+- 23/12/2026, step 3: topic 13 uses the four checks as the starter lesson defines them. Lesson 13.6 compares what the notables give in percent, because the arc build has level 80 and other items.
+- 23/12/2026, step 3: topic 14 uses the arc build for a new skill, the item forms of PoB for a patch change, and the marks of exam 2 in lessons 14.3 and 14.4.
+- 23/12/2026, step 3: each case study has five damage questions, then five defence questions. Questions 5 and 10 are the written answers. A question needs only lessons that he has done by then.

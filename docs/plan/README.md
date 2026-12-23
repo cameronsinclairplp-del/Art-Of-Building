@@ -43,3 +43,24 @@ tools/engine/answers.lua has these changes now: main, gemLevel, gemQuality, gemO
 - custom: switch the Custom Modifiers of a start build off (lessons 1.5 and 1.8).
 - set: choose a tree, an item set or a skill set of builds/source/guide-starter.xml (topic 7).
 - a reading for passive points used, for the curse limit and for the area radius.
+- boss: `config` must also set the list of "Is the enemy a Boss?". Without that, a boss skill preset stays in its Pinnacle form when the input says "Uber" (topic 12).
+- a reading for "Hits before death" in Calcs, and for the numbers that a boss skill preset fills in (lesson 12.2).
+- variant: wear a unique item in one of its forms, such as "Pre 2.0.0" (lesson 14.4).
+- notable: take off, or swap, one ascendancy notable. The notable behind it leaves too, so the answer must name both (lessons 13.2 and 13.5).
+- imbued: give a support gem to a skill gem as an imbued gem (lesson 4.11).
+- map: the map modifiers of Configuration, and "Include in Full DPS" for a socket group (lesson 9.2).
+- weights: the stat weights that PoB makes for a trade search (lesson 8.3), and the modifier weights of an item base (lessons 10.1 and topic 11).
+- jewel: wear a jewel in a named socket, and a timeless jewel with its seed (topic 6).
+- points: compare a cluster jewel with the same number of tree points, taken one at a time by the best gain (lesson 9.7).
+- line: add, change or remove one line of an item (topics 10 and 11).
+- move: put the main socket group in another slot (lesson 11.7).
+- gem data: tags, cast time, damage effectiveness and skill parts of a gem (lesson 14.1).
+- Craft odds, craft costs and trade prices are not engine numbers. Read them from Craft of Exile, poe.ninja and the trade site when you build the lesson, and name the day in "facts".
+
+## Case studies
+
+- cases.md gives the Worth and Ticks lines from tools/engine/worth.lua and tools/engine/ticks.lua, with `CASE=` and the file name.
+- A case study uses only lessons that the learner has done by then: part 1, then the topics before it.
+- Case build 8 has two skill parts. "1 Projectile" gives the Hit DPS of the side bar, and "All Primary Projectiles" gives four times that.
+- Case build 2: Brutal Restraint changes The Agnostic into The Traitor. Without the jewel, The Agnostic returns and the energy shield is 0. That is the 99.0%.
+- Case build 6: PoB shows no change without Returning Projectiles. PoB does not count the projectiles that return.

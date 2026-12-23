@@ -8,13 +8,13 @@ Questions 1 to 5 are about damage, and 6 to 10 are about defence. The lesson in 
 Build: case build 2, after topic 2. Hit DPS 8,559,201; effective hit pool 130,303.
 Worth: Marylene's Fallacy 49.7%; Duskdawn 47.8%; Brutal Restraint 99.0% of the hit pool; Coruscating Elixir 92.5%.
 Ticks: Convergence 23.0%; Shocked 20.3%; Frenzy Charges 15.4%; Endurance Charges 23.5% of the hit pool.
-1. Hit DPS without the Amulet: -49.7% (3.4).
+1. Without the Amulet: -49.7% (3.4).
 2. Normal Lightning Tendrils for Eccentricity: -24.1% (2.4).
 3. Critical strike chance and multiplier: 22.1%; 505% (3.4).
 4. Untick Convergence: -23.0% (1.5).
 5. Written: why does this amulet fit this skill? (2.4).
 6. Unreserved mana: 95 (2.6).
-7. Without Brutal Restraint: hit pool -99.0%. Which keystone goes: The Traitor (1.7).
+7. Without Brutal Restraint: energy shield 4,593 to 0. Which node returns: The Agnostic (1.7).
 8. Without Flask 1: hit pool -92.5% (1.3).
 9. Physical maximum hit: 10,743 (1.2).
 10. Written: is 130,303 honest? (1.5).
