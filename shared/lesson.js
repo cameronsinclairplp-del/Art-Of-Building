@@ -1,5 +1,5 @@
 // Reads a lesson file: its runs, its answers, and its text with the engine's numbers.
-import {fill, look} from './numbers.js';
+import {fill, look, show} from './numbers.js';
 
 export const KINDS = ['find', 'change', 'compare', 'explain', 'transfer'];
 export const KIND_NAMES = {find: 'Find', change: 'Change', compare: 'Compare', explain: 'Explain', transfer: 'Transfer'};
@@ -12,9 +12,20 @@ export function runsOf(lesson) {
     for (const [name, r] of Object.entries(runs || {})) if (isRun(r)) out[`${place}/${name}`] = {build: r.build || lesson.build.file, do: r.do || []};
   };
   add('lesson', lesson.runs);
+  for (const st of statesOf(lesson.diagram)) out[`diagram/${st.key}`] = {build: st.build || lesson.build.file, do: st.do};
   lesson.questions.forEach((q, i) => q.versions.forEach((v, j) => add(`q${i + 1}v${j + 1}`, v.runs)));
   return out;
 }
+
+// Every position of the diagram. Each one is an engine run: the changes of the chosen option of each control, in order.
+export function statesOf(diagram) {
+  let all = [{at: [], do: [], build: undefined}];
+  for (const c of diagram.controls) all = all.flatMap(s => c.options.map((o, i) => ({at: [...s.at, i], do: [...s.do, ...(o.do || [])], build: o.build || s.build})));
+  return all.map(s => ({...s, key: s.at.join('-')}));
+}
+export const startOf = diagram => diagram.controls.map(c => c.start || 0).join('-');
+// The numbers of a swap sheet: the eight numbers that matter, and what a swap can break.
+const SHEET = ['hitDps', 'combinedDps', 'hitsPerSecond', 'critChance', 'life', 'energyShield', 'effectiveHitPool', 'lowestMaxHit', 'resist', 'resistCap', 'manaCostPerSecond', 'manaRegenPerSecond', 'str', 'strNeeded', 'dex', 'dexNeeded', 'int', 'intNeeded'];
 
 const group = (numbers, place) => Object.fromEntries(Object.entries(numbers).filter(([k]) => k.startsWith(place + '/')).map(([k, v]) => [k.slice(place.length + 1), v]));
 
@@ -56,8 +67,14 @@ export function pack(lesson, marking) {
   const out = deep(rest, t => fill(t, base));
   out.build = {...deep({name: build.name, steps: build.steps}, t => fill(t, base)), code: build.file.replace(/^builds\//, '').replace(/\.xml$/, ''),
     see: build.see.map(s => ({label: s.label, value: fill(`{${s.number}}`, base)}))};
-  out.diagram = {...deep({...diagram, options: [], show: []}, t => fill(t, base)), show: diagram.show.map(s => ({label: s.label})),
-    options: diagram.options.map(o => ({label: o.label, say: fill(o.say, base), values: diagram.show.map(s => look(`${o.run}.${s.stat}`, base))}))};
+  const states = group(marking.runs, 'diagram');
+  out.diagram = {view: diagram.view, compare: diagram.compare || 'start', title: diagram.title, intro: fill(diagram.intro, base), alt: diagram.alt, start: startOf(diagram),
+    controls: diagram.controls.map(c => ({kind: c.kind, label: c.label, options: c.options.map(o => ({label: o.label, ...(o.say ? {say: fill(o.say, base)} : {})}))})),
+    show: diagram.show.map(s => ({label: s.label, ...(s.unit ? {unit: s.unit} : {}), ...(s.digits !== undefined ? {digits: s.digits} : {})})),
+    states: Object.fromEntries(statesOf(diagram).map(st => { const r = states[st.key];
+      return [st.key, {v: diagram.show.map(s => look(s.stat, r)),
+        ...(diagram.view === 'sheet' ? {sheet: Object.fromEntries(SHEET.map(k => [k, r[k]]))} : {}),
+        ...(diagram.view === 'pool' ? {pool: {weights: r.pool.weights, at: r.pool.at}} : {})}]; }))};
   out.questions = questions.map((q, i) => ({kind: q.kind, ...(q.guide ? {guide: q.guide} : {}), versions: q.versions.map((v, j) => {
     const own = {...base, ...group(marking.runs, `q${i + 1}v${j + 1}`)}, {runs: _r, answer, key: _k, ...text} = v;
     const first = Object.values(v.runs || {}).find(isRun);
@@ -76,7 +93,10 @@ export const SCREENS = ['Warm-up', 'The idea', 'See it move', 'Worked example', 
 /** The text of one screen of a packed lesson. "I'm stuck" and the topic pages use it. */
 export function screenText(l, n) {
   if (n === 1) return [l.idea.sentence, ...l.idea.more].join('\n');
-  if (n === 2) return [l.diagram.title, l.diagram.intro, ...l.diagram.options.map(o => `${o.label}: ${l.diagram.show.map((s, i) => `${s.label} ${Math.round(o.values[i]).toLocaleString('en-AU')}`).join(', ')}. ${o.say}`)].join('\n');
+  if (n === 2) { const d = l.diagram, first = d.states[d.start];
+    return [d.title, d.intro, ...d.controls.map(c => `${c.label}: ${c.options.map(o => o.label).join(' / ')}`),
+      d.show.length ? 'At the start: ' + d.show.map((s, i) => `${s.label} ${show(first.v[i], s.digits)}${s.unit || ''}`).join(', ') : '',
+      ...d.controls.flatMap(c => c.options.filter(o => o.say).map(o => `${o.label}: ${o.say}`))].filter(Boolean).join('\n'); }
   if (n === 3) return [l.example.title, ...l.example.lines, l.example.result].join('\n');
   if (n === 4) return [l.build.name, list(l.build.steps), ...l.build.see.map(s => `${s.label}: ${s.value}`)].join('\n');
   if (n >= 5 && n <= 9) return versionText(l.questions[n - 5].versions[0]);

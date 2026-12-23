@@ -84,6 +84,45 @@ end
 -- The character level, the box at the top of PoB.
 function M.level(n) build.characterLevel = n; build.configTab:BuildModList(); refresh() end
 
+-- Wears a unique item from the list of PoB, by its name and base: M.unique("Ring 1", "Berek's Grip, Two-Stone Ring").
+-- Each modifier takes the middle of its range, and the item takes its current form.
+function M.unique(slot, name)
+  local src = assert(main.uniqueDB.list[name], "PoB has no unique item called " .. tostring(name))
+  M.equip(slot, src.raw)
+end
+
+-- Switches off every block of the Custom Modifiers box.
+function M.customOff()
+  for _, set in pairs(build.configTab.configSets) do
+    for _, block in ipairs(set.customModsList or {}) do block.enabled = false end
+  end
+  build.configTab:BuildModList(); refresh()
+end
+
+-- The modifiers that basic currency can give to an item base at one item level. kind is "Prefix" or "Suffix".
+-- PoB also lists the modifiers that only a fossil gives. Their names start with "Delve", and this leaves them out.
+-- want is the text of one modifier. The answer holds its weight and its share of the total, in per cent.
+function M.pool(base, itemLevel, kind, want)
+  local item = new("Item"):Item("Rarity: MAGIC\nUntitled\n" .. base .. "\nItem Level: " .. itemLevel .. "\n")
+  assert(item.base, "PoB has no item base called " .. tostring(base))
+  local weights, total, mine, groups, seen = {}, 0, nil, 0, {}
+  for id, mod in pairs(item.affixes) do
+    if mod.type == kind and (mod.level or 1) <= itemLevel and not id:find("^Delve") then
+      local w = item:GetModSpawnWeight(mod)
+      if w > 0 then
+        total = total + w; weights[#weights + 1] = { w = w, id = id, mine = mod[1] == want }
+        if not seen[mod.group] then seen[mod.group] = true; groups = groups + 1 end
+        if mod[1] == want then mine = w end
+      end
+    end
+  end
+  assert(mine, "no modifier with the text: " .. tostring(want))
+  table.sort(weights, function(a, b) if a.w ~= b.w then return a.w > b.w end return a.id < b.id end)
+  local list, at = {}, 0
+  for i, x in ipairs(weights) do list[i] = x.w; if x.mine then at = i end end
+  return { count = #list, groups = groups, total = total, weight = mine, share = mine / total * 100, weights = list, at = at }
+end
+
 function M.takeOff(slot) assert(build.itemsTab.slots[slot], "no slot: " .. slot):SetSelItemId(0); refresh() end
 
 -- Clicks one point on the tree, by its name or its number. PoB also takes the path to it, or drops what is behind it.
@@ -113,7 +152,24 @@ function M.stats()
     manaCostPerSecond = o.ManaPerSecondCost, manaRegenPerSecond = o.ManaRegenRecovery,
     attributes = { str = { o.Str, o.ReqStr }, dex = { o.Dex, o.ReqDex }, int = { o.Int, o.ReqInt } },
     customModifiers = build.configTab.modList and #(build.configTab.input.customMods or "") or 0,
+    lowestMaxHit = math.min(o.PhysicalMaximumHitTaken, o.FireMaximumHitTaken, o.ColdMaximumHitTaken, o.LightningMaximumHitTaken),
+    lowestElementalMaxHit = math.min(o.FireMaximumHitTaken, o.ColdMaximumHitTaken, o.LightningMaximumHitTaken),
+    resistCap = { fire = o.FireResistMax, cold = o.ColdResistMax, lightning = o.LightningResistMax, chaos = o.ChaosResistMax },
+    str = o.Str, strNeeded = o.ReqStr, dex = o.Dex, dexNeeded = o.ReqDex, int = o.Int, intNeeded = o.ReqInt,
+    manaUnreserved = o.ManaUnreserved, increased = M.increased(),
   }
+end
+
+-- The sum of "increased" damage that reaches each damage type of the main skill. Calcs shows it as "Total Increased".
+function M.increased()
+  local skill = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.mainSkill
+  local out = {}
+  if not (skill and skill.skillModList) then return out end
+  for name, mods in pairs({ physical = { "PhysicalDamage" }, lightning = { "LightningDamage", "ElementalDamage" }, cold = { "ColdDamage", "ElementalDamage" },
+    fire = { "FireDamage", "ElementalDamage" }, chaos = { "ChaosDamage" } }) do
+    out[name] = skill.skillModList:Sum("INC", skill.skillCfg, "Damage", unpack(mods))
+  end
+  return out
 end
 
 function M.raw() return build.calcsTab.mainOutput end

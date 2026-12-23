@@ -2,10 +2,18 @@
 export type Version = {ask: string; steps: string[]; predict?: string; label?: string; number?: number; choice?: number; choices?: string[]; hint: string; why: string; key?: string; code?: string};
 export type Question = {kind: 'find' | 'change' | 'compare' | 'explain' | 'transfer'; guide?: string; versions: Version[]};
 export type Picture = {name: string; src: string; alt: string};
+export type Sheet = {hitDps: number; combinedDps: number; hitsPerSecond: number; critChance: number; life: number; energyShield: number; effectiveHitPool: number; lowestMaxHit: number;
+  resist: Record<string, number>; resistCap: Record<string, number>; manaCostPerSecond: number; manaRegenPerSecond: number; str: number; strNeeded: number; dex: number; dexNeeded: number; int: number; intNeeded: number};
+export type Diagram = {
+  view: 'tiles' | 'sum' | 'sheet' | 'pool'; compare: 'start' | 'last'; title: string; intro: string; alt: string; start: string;
+  controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string}[]}[];
+  show: {label: string; unit?: string; digits?: number}[];
+  states: Record<string, {v: number[]; sheet?: Sheet; pool?: {weights: number[]; at: number}}>;
+};
 export type Lesson = {
   id: string; topic: number; title: string; minutes: number;
   idea: {sentence: string; more: string[]};
-  diagram: {kind: 'choose' | 'slide'; title: string; intro: string; control: string; alt: string; show: {label: string}[]; options: {label: string; say: string; values: number[]}[]};
+  diagram: Diagram;
   example: {title: string; lines: string[]; result: string};
   build: {name: string; steps: string[]; code: string; see: {label: string; value: string}[]};
   questions: Question[];

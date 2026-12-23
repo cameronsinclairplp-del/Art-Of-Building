@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Ajv from 'ajv';
-import {KINDS, answersOf, pack, screenText, versionText} from '../../shared/lesson.js';
+import {KINDS, answersOf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
 import {PLACE, show} from '../../shared/numbers.js';
 import {ROOT, json, optionNames, course} from './files.mjs';
 
@@ -18,8 +18,8 @@ const close = (a, b) => typeof a === 'number' && typeof b === 'number' ? Math.ab
 function texts(l) {
   const out = [], add = (at, t, max = 25) => t && out.push({at, t, max});
   add('title', l.title); add('idea', l.idea.sentence); l.idea.more.forEach(t => add('idea', t));
-  for (const k of ['title', 'intro', 'control', 'alt']) add('diagram', l.diagram[k]);
-  l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); });
+  for (const k of ['title', 'intro', 'alt']) add('diagram', l.diagram[k]);
+  l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.controls.forEach(c => { add('diagram', c.label); c.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); }); });
   add('example', l.example.title); l.example.lines.forEach(t => add('example', t)); add('example', l.example.result);
   add('build', l.build.name); l.build.steps.forEach(t => add('build step', t, 20)); l.build.see.forEach(s => add('build', s.label));
   l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); q.versions.forEach((v, j) => {
@@ -42,6 +42,14 @@ export function problems(l, marking, fresh) {
     const [t, n] = l.id.split('.').map(Number), title = map.topics[t - 1]?.lessons[n - 1];
     if (!title) say(`content/course.json has no lesson ${l.id}`); else if (l.topic !== t) say(`lesson ${l.id} must have topic ${t}`);
   }
+
+  // The diagram: every position is one engine run.
+  const d = l.diagram, positions = statesOf(d).length;
+  if (positions > 24) say(`the diagram has ${positions} positions, and 24 is the most`);
+  if (d.controls.filter(c => c.options.some(o => o.build)).length > 1) say('only one control of the diagram can name builds');
+  d.controls.forEach(c => { if (c.kind === 'switch' && c.options.length !== 2) say(`the switch "${c.label}" must have two options: off, then on`); if ((c.start || 0) >= c.options.length) say(`the control "${c.label}" starts at an option that it does not have`); });
+  if (d.view !== 'sheet' && !d.show.length) say('the diagram shows no number');
+  if (d.view === 'pool' && statesOf(d).some(s => !s.do.some(x => x[0] === 'pool'))) say('each position of a "pool" diagram needs a "pool" reading');
 
   // Numbers: a fresh engine run against marking/.
   if (!marking) return [...bad, 'marking/ has no file for it. Run npm run answers'];
@@ -67,16 +75,19 @@ export function problems(l, marking, fresh) {
   for (const {at, t, max} of all) {
     for (const s of sentences(t)) if (words(s) > max) say(`${at}: ${words(s)} words in one sentence, and ${max} is the most: "${s}"`);
     const w = stop.exec(t); if (w) say(`${at}: the word "${w[0]}" is stopped in GLOSSARY.md`);
-    for (const m of t.replace(PLACE, '').matchAll(/\d[\d.,]*/g)) { const n = m[0].replace(/[.,]+$/, ''); if (!facts.has(n)) say(`${at}: the number ${n} is typed by hand. Take it from a run, or list it in "facts" with its source`); }
+    for (const m of t.replace(PLACE, '').replace(/\]\([^)\s]*\)/g, ']').matchAll(/\d[\d.,]*/g)) { const n = m[0].replace(/[.,]+$/, ''); if (!facts.has(n)) say(`${at}: the number ${n} is typed by hand. Take it from a run, or list it in "facts" with its source`); }
   }
   for (let n = 1; n <= 11; n++) {
-    if (n === 2) { packed.diagram.options.forEach(o => words(`${packed.diagram.intro} ${o.say}`) > 80 && say('screen 2 has more than 80 words')); continue; }
+    if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => words(`${packed.diagram.intro} ${o.say || ''}`) > 80 && say('screen 2 has more than 80 words'))); continue; }
     if (words(screenText(packed, n)) > 80) say(`screen ${n} has ${words(screenText(packed, n))} words, and 80 is the most`);
   }
   packed.questions.slice(0, 2).forEach((q, i) => { if (words(versionText(q.versions[1])) > 80) say(`question ${i + 1} version 2 has more than 80 words`); });
   // Screens 1 to 4 must not show the answer of question 1 or 2.
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
-  packed.questions.slice(0, 2).forEach((q, i) => { const a = q.versions[0].number; if (a >= 100 && before.includes(show(a))) say(`question ${i + 1}: an earlier screen shows its answer, ${show(a)}`); });
+  const moved = Object.values(packed.diagram.states).flatMap(s => s.v);
+  packed.questions.slice(0, 2).forEach((q, i) => { const a = q.versions[0].number;
+    if (a >= 100 && before.includes(show(a))) say(`question ${i + 1}: an earlier screen shows its answer, ${show(a)}`);
+    else if (a >= 100 && moved.some(v => show(v) === show(a))) say(`question ${i + 1}: a position of the diagram shows its answer, ${show(a)}`); });
 
   // Lists.
   for (const o of l.options) if (!known.includes(o)) say(`content/options.json has no option "${o}"`);

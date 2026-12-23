@@ -5,8 +5,11 @@ import {Text} from '@astryxdesign/core/Text';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import type {Picture} from './types';
 
-/** Text with **bold** words. */
-export const Rich = ({children}: {children: string}) => <>{children.split(/\*\*(.+?)\*\*/).map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : s))}</>;
+/** Text with **bold** words and [links](https://…). A link opens in a new tab, so the lesson stays open. */
+export const Rich = ({children}: {children: string}) => <>{children.split(/(\*\*.+?\*\*|\[[^\]]+\]\(https:[^)\s]+\))/).map((s, i) => {
+  const link = /^\[([^\]]+)\]\((https:[^)\s]+)\)$/.exec(s);
+  return link ? <a key={i} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a> : s.startsWith('**') && s.endsWith('**') && s.length > 4 ? <strong key={i}>{s.slice(2, -2)}</strong> : s;
+})}</>;
 
 /** A button that copies text. If the browser refuses, it shows the text so that he can copy it himself. */
 export function Copy({label, text, variant = 'secondary', done = 'Copied.', isDisabled}: {label: string; text: () => string | Promise<string>; variant?: 'primary' | 'secondary'; done?: string; isDisabled?: boolean}) {

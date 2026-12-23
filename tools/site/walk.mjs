@@ -15,6 +15,8 @@ const ids = process.argv.slice(2), live = json(join(ROOT, 'src/made/course.json'
 const shots = process.env.SHOTS; if (shots) mkdirSync(shots, {recursive: true});
 const proxy = process.env.HTTPS_PROXY ? {server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1'} : undefined;
 const browser = await pw.chromium.launch({proxy});
+// Every window shares one clipboard, so only one window at a time may copy and read.
+let turn = Promise.resolve(); const alone = f => { const r = turn.then(f); turn = r.catch(() => {}); return r; };
 let bad = 0; const problem = t => { bad++; console.log('PROBLEM ' + t); };
 
 // Runs in the page: text contrast, text outside its box, things on top of each other, and pictures that did not load.
@@ -60,12 +62,20 @@ async function walk(id, scheme) {
       if (n === 1) { // Both "I'm stuck" buttons.
         await page.getByText('I’m stuck', {exact: true}).last().click(); await page.getByLabel('What confuses you?').fill('A test of the walker');
         await see('01-stuck');
-        await button('Copy for Claude').click(); await has('Copied. Paste', 'stuck'); const t = await clip();
+        const t = await alone(async () => { await button('Copy for Claude').click(); await has('Copied. Paste', 'stuck'); return clip(); });
         for (const x of [`lesson ${id}`, 'A test of the walker', `#/lesson/${id}/1`]) if (!t.includes(x)) say(`the text for Claude has no "${x}"`);
         await button('Save for the builder').click(); await has('Saved for the learner report.', 'stuck');
       }
-      if (n === 2) { if (l.diagram.kind === 'choose') for (const o of l.diagram.options) { await button(o.label).click(); await has(o.say.slice(0, 40), 'diagram'); } else { await page.getByRole('slider').focus(); for (const o of l.diagram.options.slice(1)) { await page.keyboard.press('ArrowRight'); await has(o.say.slice(0, 40), 'diagram'); } } }
-      if (n === 4) { await button('Copy build code').click(); await has('Copied.', 'build'); if ((await clip()).length < 1000) say('the build code is not in the clipboard'); }
+      if (n === 2) { // Every control of the diagram: move it, and its sentence must show.
+        for (const [k, c] of l.diagram.controls.entries()) {
+          const first = Number(l.diagram.start.split('-')[k]), want = c.options.map((o, i) => [o, i]).filter(([, i]) => i !== first);
+          if (c.kind === 'choose') for (const [o] of want) { await button(o.label).click(); if (o.say) await has(o.say.replace(/\*\*|\[|\]\([^)]*\)/g, '').slice(0, 30), 'diagram'); }
+          else if (c.kind === 'switch') { await page.getByRole('switch', {name: c.label}).click({force: true}); const o = c.options[1 - first]; if (o.say) await has(o.say.replace(/\*\*|\[|\]\([^)]*\)/g, '').slice(0, 30), 'diagram'); }
+          else { await page.getByRole('slider', {name: c.label}).focus(); for (let i = first; i < c.options.length - 1; i++) await page.keyboard.press('ArrowRight'); }
+          await see(`02-control-${k + 1}`);
+        }
+      }
+      if (n === 4) { const code = await alone(async () => { await button('Copy build code').click(); await has('Copied.', 'build'); return clip(); }); if (code.length < 1000) say('the build code is not in the clipboard'); }
       if (n === 5 || n === 6) {
         const v = l.questions[n - 5].versions[0];
         if (v.predict) await page.getByLabel('What do you expect?').fill('less');
@@ -77,7 +87,7 @@ async function walk(id, scheme) {
       }
       if (n >= 7 && n <= 9) await page.getByRole('textbox', {name: 'Your answer'}).fill(`Reason ${n - 4}, because of the number.`);
       if (n === 10) {
-        await button('Copy answers for Claude').click(); await has('Copied. Paste', 'marking'); const t = await clip();
+        const t = await alone(async () => { await button('Copy answers for Claude').click(); await has('Copied. Paste', 'marking'); return clip(); });
         for (const x of ['Reason 3', 'Reason 4', 'Reason 5', 'MARKING RULES', 'Answer key', `LESSON ${id}`]) if (!t.includes(x)) say(`the copied answers have no "${x}"`);
         await page.getByLabel('Score code from Claude').fill(`${id}-RHW`); await button('Save the code').click(); await has(`Your score: ${id}-RHW`, 'score code');
       }
@@ -85,10 +95,10 @@ async function walk(id, scheme) {
       if (n < 11) await page.waitForFunction(([i, k]) => location.hash === `#/lesson/${i}/${k}`, [id, n + 1]);
     }
     await page.getByRole('heading', {name: 'The 14 topics'}).waitFor(); await see('home-after');
-    await button('Learner report').click(); await has('Copied.', 'report'); const t = await clip();
+    const t = await alone(async () => { await button('Learner report').click(); await has('Copied.', 'report'); return clip(); });
     for (const x of ['A test of the walker', 'RHW', `${id} question 4`]) if (!t.includes(x)) say(`the learner report has no "${x}"`);
     // The backup must bring everything back.
-    await button('Back up progress').click(); await page.waitForTimeout(300); const code = await clip(); await page.evaluate(() => localStorage.clear()); await page.reload();
+    const code = await alone(async () => { await button('Back up progress').click(); await page.waitForTimeout(300); return clip(); }); await page.evaluate(() => localStorage.clear()); await page.reload();
     await page.getByLabel('Backup code').fill(code); await button('Restore progress').click(); await has('Your progress is back.', 'backup');
     if (!(await page.evaluate(() => localStorage.getItem('art-of-building') || '')).includes('RHW')) say('the backup did not bring the score back');
   } catch (e) { say(`stopped: ${e.message.split('\n').slice(0, 4).join(' ')}`); if (shots) await page.screenshot({path: join(shots, `${id}-${scheme}-stopped.png`)}); }

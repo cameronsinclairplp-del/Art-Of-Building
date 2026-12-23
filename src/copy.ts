@@ -7,7 +7,7 @@ import {SITE, course, isDone, loadBuild, loadLesson, topicName} from './course';
 
 const ABOUT = 'Path of Exile 1, patch 3.30, Path of Building (PoB) v2.69.1';
 const link = (id: string, screen?: number) => `${SITE}#/lesson/${id}${screen === undefined ? '' : '/' + screen}`;
-const plain = (s: string) => s.replace(/\*\*/g, '');
+const plain = (s: string) => s.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '$1 ($2)');
 
 const RULES = `MARKING RULES
 1. Mark the reason, not the words. PoB numbers pass within 2%, simulator results within 15%, and live prices pass on the method.

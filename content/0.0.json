@@ -43,11 +43,53 @@
   ]
  },
  "diagram": {
-  "kind": "choose",
+  "view": "tiles",
   "title": "Take one support gem away",
   "intro": "A support gem makes a skill better. Click a button to take one away, and watch the bars.",
-  "control": "Support gem",
   "alt": "Bars that show Hit DPS and Total Mana, with and without one support gem.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Support gem",
+    "options": [
+     {
+      "label": "All gems on",
+      "do": [],
+      "say": "Hit DPS is the damage that the hits of a skill deal each second."
+     },
+     {
+      "label": "No Arcane Surge",
+      "do": [
+       [
+        "gemOff",
+        "Arcane Surge"
+       ]
+      ],
+      "say": "Hit DPS falls by {noSurge.hitDps % base.hitDps}. Total Mana does not move."
+     },
+     {
+      "label": "No Inspiration",
+      "do": [
+       [
+        "gemOff",
+        "Inspiration"
+       ]
+      ],
+      "say": "Hit DPS falls by {noInspiration.hitDps % base.hitDps}. Total Mana does not move."
+     },
+     {
+      "label": "No Infused Channelling",
+      "do": [
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "Hit DPS falls by {noInfused.hitDps % base.hitDps}. Total Mana does not move."
+     }
+    ]
+   }
+  ],
   "show": [
    {
     "label": "Hit DPS",
@@ -56,28 +98,6 @@
    {
     "label": "Total Mana",
     "stat": "mana"
-   }
-  ],
-  "options": [
-   {
-    "label": "All gems on",
-    "run": "base",
-    "say": "Hit DPS is the damage that the hits of a skill deal each second."
-   },
-   {
-    "label": "No Arcane Surge",
-    "run": "noSurge",
-    "say": "Hit DPS falls by {noSurge.hitDps % base.hitDps}. Total Mana does not move."
-   },
-   {
-    "label": "No Inspiration",
-    "run": "noInspiration",
-    "say": "Hit DPS falls by {noInspiration.hitDps % base.hitDps}. Total Mana does not move."
-   },
-   {
-    "label": "No Infused Channelling",
-    "run": "noInfused",
-    "say": "Hit DPS falls by {noInfused.hitDps % base.hitDps}. Total Mana does not move."
    }
   ]
  },

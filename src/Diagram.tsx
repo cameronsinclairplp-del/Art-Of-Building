@@ -1,24 +1,106 @@
-// The interactive diagram. Each position is a real engine run, so every number is a real PoB number.
-import {useState} from 'react';
+// The interactive diagram. Each position of the controls is a real engine run, so every number is a real PoB number.
+// docs/PATTERNS.md says which view each type of lesson uses.
+import {useState, type ReactNode} from 'react';
 import {Card} from '@astryxdesign/core/Card';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
+import {Switch} from '@astryxdesign/core/Switch';
 import {show} from '../shared/numbers.js';
-import type {Lesson} from './types';
+import type {Diagram as D, Sheet} from './types';
 import {Rich} from './ui';
 
-export function Diagram({d}: {d: Lesson['diagram']}) {
-  const [at, setAt] = useState(0), o = d.options[at];
-  return <Card>
+const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
+const signed = (p: number) => `${p > 0 ? '+' : '−'}${show(Math.abs(p), Math.abs(p) < 9.95 ? 1 : 0)}%`;
+const moved = (p: number) => Math.abs(p) >= 0.05;
+/** How far a number moved, with an arrow, so that colour is not the only sign. */
+const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}{than}</span> : <span className="delta still">no change{than}</span>; };
+
+function Tiles({d, at, before, from = 0}: {d: D; at: string; before: string; from?: number}) {
+  return <div className="tiles">{d.show.map((s, i) => {
+    if (i < from) return null;
+    const v = d.states[at].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
+    return <div className="tile" key={i}><span>{s.label}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={d.states[before].v[i]} than={d.compare === 'last' ? ' with your last move' : ' from the start'} /></div>;
+  })}</div>;
+}
+
+/** Every "increased" line goes into one sum. The bar shows the sum, and the part that he added. */
+function Sum({d, at, before}: {d: D; at: string; before: string}) {
+  const now = d.states[at].v[0], first = d.states[d.start].v[0], most = 100 + Math.max(...Object.values(d.states).map(x => x.v[0]));
+  const kept = Math.min(now, first), added = Math.max(0, now - first), w = (n: number) => `${(n / most) * 100}%`;
+  return <><div className="sum">
+    <div className="sumline"><span>{d.show[0].label}</span><b>{show(now)}%</b></div>
+    <div className="sumbar"><i className="one" style={{width: w(100)}} /><i className="kept" style={{width: w(kept)}} /><i className="new" style={{width: w(added)}} /></div>
+    <p className="sumtext"><span className="key one" />100% that she always has <span className="key kept" />the sum of “increased” at the start <span className="key new" />what you added</p>
+    <p className="times">100% + {show(now)}% = <b>{show((100 + now) / 100, 2)} times</b> the base damage</p>
+  </div><Tiles d={d} at={at} before={before} from={1} /></>;
+}
+
+const ROWS: [string, string, (s: Sheet) => number, number?][] = [
+  ['Hit DPS', '', s => s.hitDps || s.combinedDps], ['Hits per second', 'Cast Rate in PoB', s => s.hitsPerSecond, 2], ['Critical strike chance', '', s => s.critChance, 1],
+  ['Total Life', '', s => s.life], ['Effective hit pool', '', s => s.effectiveHitPool], ['Lowest maximum hit', 'without chaos', s => s.lowestMaxHit],
+];
+const ELEMENTS = [['fire', 'Fire'], ['cold', 'Cold'], ['lightning', 'Lightning'], ['chaos', 'Chaos']] as const;
+const ATTRIBUTES = [['str', 'Strength'], ['dex', 'Dexterity'], ['int', 'Intelligence']] as const;
+
+/** A swap sheet: the eight numbers before and after, then what he gains, loses and must repair. The page works out all three lists. */
+function SwapSheet({d, at}: {d: D; at: string}) {
+  const a = d.states[d.start].sheet!, b = d.states[at].sheet!, same = at === d.start;
+  const gain: string[] = [], lose: string[] = [], repair: string[] = [];
+  const put = (name: string, now: number, was: number, lowIsGood = false, unit = '') => {
+    const p = pct(now, was); if (!moved(p) && now === was) return;
+    if (!moved(p)) return;
+    ((p > 0) !== lowIsGood ? gain : lose).push(`${name}: ${show(was)}${unit} to ${show(now)}${unit}, ${signed(p)}`);
+  };
+  for (const [name, , get] of ROWS) put(name, get(b), get(a));
+  for (const [k, name] of ELEMENTS) if (b.resist[k] !== a.resist[k]) (b.resist[k] > a.resist[k] ? gain : lose).push(`${name} Resistance: ${a.resist[k]}% to ${b.resist[k]}%`);
+  put('Mana cost each second', b.manaCostPerSecond, a.manaCostPerSecond, true); put('Mana regeneration each second', b.manaRegenPerSecond, a.manaRegenPerSecond);
+  for (const [k, name] of ATTRIBUTES) {
+    if (b[k] !== a[k]) (b[k] > a[k] ? gain : lose).push(`${name}: ${a[k]} to ${b[k]}`);
+    if (b[k] < b[`${k}Needed`]) repair.push(`${name} is ${b[k]}, and her gems and items need ${b[`${k}Needed`]}. PoB still counts them. The game does not.`);
+  }
+  for (const [k, name] of ELEMENTS.slice(0, 3)) if (b.resist[k] < b.resistCap[k]) repair.push(`${name} Resistance is ${b.resist[k]}%, below the cap of ${b.resistCap[k]}%.`);
+  if (b.manaCostPerSecond > b.manaRegenPerSecond) repair.push(`The skill costs ${show(b.manaCostPerSecond)} mana each second, and she regenerates ${show(b.manaRegenPerSecond)}.`);
+  const res = (s: Sheet) => ELEMENTS.map(([k]) => s.resist[k]).join(' / '), mana = (s: Sheet) => `${show(s.manaCostPerSecond, 1)} / ${show(s.manaRegenPerSecond, 1)}`;
+  const row = (name: string, sub: string, x: ReactNode, y: ReactNode, z: ReactNode) => <tr key={name}><th scope="row">{name}{sub && <small>{sub}</small>}</th><td>{x}</td><td>{y}</td><td>{z}</td></tr>;
+  const list = (title: string, items: string[], none: string, cls: string) => <div className={`side ${cls}`}><h3>{title}</h3>{items.length ? <ul>{items.map(t => <li key={t}>{t}</li>)}</ul> : <p>{none}</p>}</div>;
+  return <div className="sheet">
+    <table><thead><tr><th scope="col">The eight numbers</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead><tbody>
+      {ROWS.map(([name, sub, get, digits]) => row(name, sub, show(get(a), digits), show(get(b), digits), <Delta now={get(b)} was={get(a)} />))}
+      {row('Resistances', 'fire / cold / lightning / chaos', res(a), res(b), <span className={`delta${res(a) === res(b) ? ' still' : ''}`}>{res(a) === res(b) ? 'no change' : 'changed'}</span>)}
+      {row('Mana cost and regeneration', 'each second', mana(a), mana(b), <span className={`delta${mana(a) === mana(b) ? ' still' : ''}`}>{mana(a) === mana(b) ? 'no change' : 'changed'}</span>)}
+    </tbody></table>
+    {same ? <p className="mut">Choose a swap. The sheet then fills in three lists.</p> : <div className="sides">
+      {list('You gain', gain, 'Nothing.', 'gain')}{list('You lose', lose, 'Nothing.', 'lose')}{list('You must repair', repair, 'Nothing. The sheet found no broken requirement.', 'repair')}</div>}
+  </div>;
+}
+
+/** The modifiers that can come, one block for each, as wide as its weight. The modifier that he wants has the topic colour. */
+function Pool({d, at, before}: {d: D; at: string; before: string}) {
+  const p = d.states[at].pool!, total = p.weights.reduce((x, y) => x + y, 0);
+  return <><div className="pool" role="img" aria-label={`${p.weights.length} modifiers. The modifier that you want is number ${p.at} by weight.`}>{p.weights.map((w, i) => <i key={i} className={i + 1 === p.at ? 'mine' : ''} style={{flexGrow: w / total * 1000}} />)}</div>
+    <p className="sumtext"><span className="key new" />the modifier that you want <span className="key kept" />every other modifier that can come. A wider block has more weight.</p>
+    <Tiles d={d} at={at} before={before} /></>;
+}
+
+export function Diagram({d}: {d: D}) {
+  const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1);
+  const key = at.join('-'), before = d.compare === 'last' ? prev.join('-') : d.start;
+  const move = (c: number, i: number) => { if (at[c] === i) return; setPrev(at); setAt(at.map((x, k) => (k === c ? i : x))); setLast(c); };
+  const said = last >= 0 ? d.controls[last].options[at[last]].say : undefined;
+  return <Card><div className="dia">
     <Heading level={2}>{d.title}</Heading>
     <p className="gap"><Rich>{d.intro}</Rich></p>
-    {d.kind === 'choose'
-      ? <div className="choices row" role="group" aria-label={d.control}>{d.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at} className={i === at ? 'on' : ''} onClick={() => setAt(i)}>{x.label}</button>)}</div>
-      : <Slider label={d.control} value={at} min={0} max={d.options.length - 1} step={1} formatValue={i => d.options[i]?.label ?? ''} valueDisplay="text" onChange={(i: number) => setAt(i)} />}
-    <div className="bars" role="group" aria-label={d.alt}>{d.show.map((s, i) => {
-      const most = Math.max(...d.options.map(x => x.values[i])) || 1;
-      return <div className="bar" key={i}><span>{s.label}</span><b>{show(o.values[i])}</b><div><i style={{width: `${(o.values[i] / most) * 100}%`}} /></div></div>;
-    })}</div>
-    <p className="told" aria-live="polite"><Rich>{o.say}</Rich></p>
-  </Card>;
+    <div className="diagrid">
+      <div className="controls">{d.controls.map((c, n) => c.kind === 'choose'
+        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className="choices row" role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.label}</button>)}</div></div>
+        : c.kind === 'switch' ? <div className="control" key={n}><Switch label={c.label} description={c.options[at[n]].label} value={at[n] === 1} onChange={v => move(n, v ? 1 : 0)} /></div>
+        : <div className="control" key={n}><Slider label={c.label} value={at[n]} min={0} max={c.options.length - 1} step={1} formatValue={i => c.options[i]?.label ?? ''} valueDisplay="text" onChange={(i: number) => move(n, i)} /></div>)}
+        {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); }}>Back to the start</button>}
+      </div>
+      <div className="view" role="group" aria-label={d.alt}>
+        {d.view === 'sheet' ? <SwapSheet d={d} at={key} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : <Tiles d={d} at={key} before={before} />}
+      </div>
+    </div>
+    <p className="told" aria-live="polite">{said ? <Rich>{said}</Rich> : d.view === 'sheet' ? '' : 'Move a control, and watch the numbers.'}</p>
+  </div></Card>;
 }

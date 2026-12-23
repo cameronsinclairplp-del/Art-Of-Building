@@ -4,7 +4,8 @@ local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
 local json = require("dkjson")
 local changes = {
-  main = E.main, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click,
+  main = E.main, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique,
+  custom = function(how) assert(how == "off", 'write ["custom", "off"]'); E.customOff() end,
   config = function(name, value) E.config({ [name] = value }) end,
   gemLevel = function(name, n) E.gem(name, { level = n }) end,
   gemQuality = function(name, n) E.gem(name, { quality = n }) end,
@@ -23,11 +24,20 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
+    local pool
     for _, step in ipairs(job["do"] or {}) do
-      local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
-      change(unpack(step, 2))
+      -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
+      if step[1] == "pool" then pool = E.pool(unpack(step, 2))
+      else
+        local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
+        change(unpack(step, 2))
+      end
     end
     local s, o = E.stats(), E.raw()
+    s.pool = pool
+    -- The numbers in the boxes of the Configuration tab.
+    s.config = {}
+    for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end
     s.mana, s.averageHit, s.level = o.Mana, o.AverageHit, build.characterLevel
     s.raw = {}
     for _, name in ipairs(job.raw or {}) do s.raw[name] = assert(o[name], "PoB has no number called " .. name) end
