@@ -17,7 +17,7 @@ Step 4: the look and the gold lessons.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 4 has started. Item 1, the design, is in: the diagram with controls, two columns for a question, the screen count. Item 2 is next: lessons 4.9, 3.2, 1.5, 9.1 and 11.1, in this order. Then item 3, docs/PATTERNS.md.
+Step 4 has started. Item 1, the design, is in. Item 2: lesson 4.9 is in. Lessons 3.2, 1.5, 9.1 and 11.1 are next, in this order. Then item 3, docs/PATTERNS.md.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.

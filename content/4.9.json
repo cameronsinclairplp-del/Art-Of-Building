@@ -1,0 +1,422 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.9",
+ "topic": 4,
+ "title": "Infused Channelling against Faster Casting",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "ic": {
+   "do": [
+    [
+     "config",
+     "infusedChannellingInfusion",
+     true
+    ]
+   ]
+  },
+  "fc": {
+   "do": [
+    [
+     "swapGem",
+     "Infused Channelling",
+     "Faster Casting"
+    ]
+   ]
+  },
+  "later": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "Infused Channelling makes each pulse stronger and protects her. Faster Casting makes more pulses.",
+  "more": [
+   "Both support gems fit the same socket, so she can use only one.",
+   "Infused Channelling gives “more” damage. It also gives **infusion** while she channels: she takes less damage from each hit.",
+   "PoB counts infusion only when you tick “Is Infusion active?” in the Configuration tab.",
+   "So a fair test reads damage, mana cost and defence. Damage alone tells you too little."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One socket, two gems and one tick",
+  "intro": "She is level {later.level} in this diagram. Put a gem in the socket, then switch the tick. Watch all four numbers.",
+  "alt": "Four numbers of the level 70 build: Hit DPS, hits per second, mana cost each second and Effective Hit Pool. They change with the gem and the tick.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Support gem in the socket",
+    "options": [
+     {
+      "label": "Infused Channelling",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "Infused Channelling: fewer pulses, but each pulse is stronger. Only this gem gives infusion."
+     },
+     {
+      "label": "Faster Casting",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Infused Channelling",
+        "Faster Casting"
+       ]
+      ],
+      "say": "Faster Casting: more pulses each second. The gem that gives infusion is gone, so the tick now does nothing."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Is Infusion active?",
+    "start": 1,
+    "options": [
+     {
+      "label": "No tick",
+      "do": [
+       [
+        "config",
+        "infusedChannellingInfusion",
+        false
+       ]
+      ],
+      "say": "Without the tick, PoB leaves infusion out. Hit DPS does not move, because infusion gives no damage."
+     },
+     {
+      "label": "Tick",
+      "do": [
+       [
+        "config",
+        "infusedChannellingInfusion",
+        true
+       ]
+      ],
+      "say": "With the tick, PoB counts infusion. It works only with Infused Channelling in the socket."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "Faster Casting in the socket of Infused Channelling, at level {base.level}",
+  "lines": [
+   "With Infused Channelling, Hit DPS is {base.hitDps} at {base.hitsPerSecond|2} hits per second.",
+   "With Faster Casting she makes {fc.hitsPerSecond|2} hits per second. That is {fc.hitsPerSecond % base.hitsPerSecond} more pulses.",
+   "But Hit DPS falls to {fc.hitDps}, which is {fc.hitDps % base.hitDps} lower.",
+   "The mana cost falls from {base.manaCostPerSecond|1} to {fc.manaCostPerSecond|1} each second."
+  ],
+  "result": "More pulses did not pay for the lost “more” damage. But Faster Casting costs less mana. One number cannot decide this."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "The tick “Is Infusion active?” is off. What is the Effective Hit Pool?",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find “Is Infusion active?” under Skill Options. Check that it has no tick.",
+      "Read Effective Hit Pool on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "Effective Hit Pool stands above the maximum hits on the left side. Do not tick the box yet.",
+     "why": "This is her defence before PoB counts infusion. You need it to see what the tick changes."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "This build has a tick at “Is Infusion active?”. What is the Effective Hit Pool?",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find “Is Infusion active?” under Skill Options. Check that it has a tick.",
+      "Read Effective Hit Pool on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "Effective Hit Pool stands above the maximum hits on the left side. Leave the tick on.",
+     "why": "This number includes infusion, because the build has the tick."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "infusedChannellingInfusion",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "Tick “Is Infusion active?”. What does the Effective Hit Pool become?",
+     "predict": "Before you tick it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Configuration tab, tick “Is Infusion active?”.",
+      "Read Effective Hit Pool on the left side of PoB.",
+      "Leave the tick on for the next question."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "The number must be higher than {base.effectiveHitPool}. If it did not move, check that the tick is on.",
+     "why": "The Effective Hit Pool rises by {now.effectiveHitPool % base.effectiveHitPool}. With infusion she takes less damage from each hit. Without the tick, PoB hides this half of the gem."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "infusedChannellingInfusion",
+         false
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Remove the tick at “Is Infusion active?”. What does the Effective Hit Pool become?",
+     "predict": "Before you remove it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Configuration tab, remove the tick at “Is Infusion active?”.",
+      "Read Effective Hit Pool on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "The number must be lower than {before.effectiveHitPool}. If it did not move, check that the tick is off.",
+     "why": "The Effective Hit Pool falls by {now.effectiveHitPool % before.effectiveHitPool}. Without the tick, PoB leaves infusion out, and she takes more damage from each hit."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "In this socket I use …, because…",
+   "versions": [
+    {
+     "runs": {
+      "fcTick": {
+       "do": [
+        [
+         "swapGem",
+         "Infused Channelling",
+         "Faster Casting"
+        ],
+        [
+         "config",
+         "infusedChannellingInfusion",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "Test Faster Casting in the socket of Infused Channelling. What do you gain and lose? Which gem do you take?",
+     "steps": [
+      "Keep the tick on. Write down Hit DPS, Mana Cost per second and Effective Hit Pool.",
+      "In the Skills tab, click the group with Lightning Tendrils of Eccentricity.",
+      "Click the name Infused Channelling. Type Faster Casting, and choose it.",
+      "PoB gives the gem level 20. Change its Level to 5.",
+      "Read the three numbers."
+     ],
+     "key": "With Infused Channelling and the tick: Hit DPS {ic.hitDps}, {ic.manaCostPerSecond|1} mana each second, Effective Hit Pool {ic.effectiveHitPool}. With Faster Casting: Hit DPS {fcTick.hitDps}, which is {fcTick.hitDps % ic.hitDps} lower. The mana cost is {fcTick.manaCostPerSecond|1} each second. The Effective Hit Pool is {fcTick.effectiveHitPool}, which is {fcTick.effectiveHitPool % ic.effectiveHitPool} lower. Faster Casting gives {fcTick.hitsPerSecond|2} hits per second, up from {ic.hitsPerSecond|2}. Either gem passes when the reason uses these numbers. Infused Channelling is the usual choice. She regenerates {ic.manaRegenPerSecond|1} mana each second, so she can pay for it."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "The tick raised the Effective Hit Pool, and Hit DPS did not move. Why is this tick honest for her? When is it not honest?",
+     "steps": [],
+     "key": "Infused Channelling gives infusion after she channels the skill for a short time. Lightning Tendrils of Eccentricity is a channelling skill, and she holds the button to deal damage. So she has infusion in the fight, and the tick is honest. With infusion she takes 12% less damage from each hit. That is why the Effective Hit Pool rises from {base.effectiveHitPool} to {ic.effectiveHitPool}. Hit DPS stays, because infusion gives no damage. The tick is not honest while she moves or uses another skill, because then she does not channel."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "swap": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Spell Echo",
+         "Infused Channelling"
+        ]
+       ]
+      },
+      "off": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Spell Echo"
+        ]
+       ]
+      }
+     },
+     "ask": "Do the same test with a different skill, Arc. Put Infused Channelling in the socket of Spell Echo. What happens to Hit DPS, and why?",
+     "steps": [
+      "Import the build of this question. Read Hit DPS.",
+      "In the Skills tab, click the group with Arc.",
+      "Click the name Spell Echo. Type Infused Channelling, and choose it.",
+      "Read Hit DPS.",
+      "Untick the new gem. Read Hit DPS again."
+     ],
+     "key": "Hit DPS falls from {before.hitDps} to {swap.hitDps}. With no gem in that socket it is also {off.hitDps}. So Infused Channelling gives Arc nothing, and the fall is the loss of Spell Echo. Infused Channelling supports only channelling skills. Arc is not one: she casts it once and does not hold the button. The rule: read what a support gem supports before you compare it."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take one support gem of your main skill. Test another gem in its socket, and read three numbers each time.",
+  "rule": "Compare two support gems on damage, mana cost and defence. Never choose on damage alone."
+ },
+ "facts": [
+  {
+   "number": "20",
+   "from": "PoB gives a new gem the highest normal level, which is 20 for these gems"
+  },
+  {
+   "number": "5",
+   "from": "The level of Infused Channelling in the practice build"
+  },
+  {
+   "number": "12",
+   "from": "PoB src/Data/Skills/sup_int.lua: with infusion she takes 12% less damage when hit"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Infusion",
+   "meaning": "An effect of the support gem Infused Channelling. While she channels the skill, she takes less damage from each hit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: sup_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_int.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: Infused Channelling Support",
+   "url": "https://poedb.tw/us/Infused_Channelling_Support"
+  },
+  {
+   "name": "poedb: Faster Casting Support",
+   "url": "https://poedb.tw/us/Faster_Casting_Support"
+  }
+ ],
+ "options": [
+  "Infusion active"
+ ],
+ "pictures": [
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  }
+ ]
+}

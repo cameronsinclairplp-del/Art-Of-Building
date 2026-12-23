@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-0 of 72 options have a lesson.
+1 of 72 options have a lesson.
 
 ## General
 
@@ -19,7 +19,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Infusion active | none yet |
+| Infusion active | 4.9 |
 | Stance | none yet |
 | Wrath Aura | none yet |
 | Stone Golem Life override | none yet |
