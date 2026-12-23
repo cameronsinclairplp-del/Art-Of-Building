@@ -17,7 +17,7 @@ Step 3: the teaching plan for all 102 lessons.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 3. docs/plan/README.md and topics 1 to 9 are written. Next: topic 10. The engine tests of the step are not in the repo, so test each input again before you write a number.
+Step 3. docs/plan/README.md and topics 1 to 10 are written. Next: topic 11. The engine tests of the step are not in the repo, so test each input again before you write a number.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
