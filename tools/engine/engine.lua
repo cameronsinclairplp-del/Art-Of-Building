@@ -38,6 +38,10 @@ function M.main(name, part)
   assert(found, "no gem: " .. name)
   build.mainSocketGroup = found[3]; found[1].skillPart = part or 1
   build.skillsTab:ProcessSocketGroup(found[2]); refresh()
+  -- A group can hold more than one skill. Choose this one in the second box of Main Skill.
+  for i, skill in ipairs(found[2].displaySkillList or {}) do
+    if skill.activeEffect.srcInstance == found[1] then found[2].mainActiveSkill = i; refresh(); break end
+  end
 end
 
 local function data(name)
