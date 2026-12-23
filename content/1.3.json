@@ -1,0 +1,555 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.3",
+ "topic": 1,
+ "title": "Items tab: what does each item give?",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "noShield": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "shield": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "line",
+     "Weapon 2",
+     "to maximum Life"
+    ]
+   ]
+  },
+  "ring1": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
+  },
+  "ring2": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An item is a list of modifiers. Take it off, and the eight numbers show what it gave.",
+  "more": [
+   "She wears one item in each of ten **slots**, such as Belt or Helmet.",
+   "Each line on an item is a **modifier**.",
+   "A **rare item** has random modifiers. A **unique item** has its own name, and always the same modifiers.",
+   "Strength, Dexterity and Intelligence are **attributes**. Many items and gems have a **requirement**: a level, or enough of one attribute."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take one item off",
+  "intro": "She is level {late.level} here. Press a slot to take its item off. The numbers show what that item gave.",
+  "alt": "Eight numbers of the level 92 build. Ten buttons take off one item each, and the numbers fall.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Which slot is empty?",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "She wears all ten items. Press a slot."
+     },
+     {
+      "label": "Weapon 1",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "Her wand gives damage only. Her life and her resistance do not move."
+     },
+     {
+      "label": "Weapon 2",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ],
+      "say": "Her shield gives damage, life and a chance to block. So the Effective Hit Pool falls a long way."
+     },
+     {
+      "label": "Helmet",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ],
+      "say": "The helmet gives life, armour and energy shield. A small part of her damage goes too."
+     },
+     {
+      "label": "Body Armour",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ],
+      "say": "The body armour gives fire resistance. Without it, one large fire hit is far more dangerous."
+     },
+     {
+      "label": "Gloves",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Gloves"
+       ]
+      ],
+      "say": "The gloves make her enemies weaker, so Hit DPS falls. They give life too."
+     },
+     {
+      "label": "Boots",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Boots"
+       ]
+      ],
+      "say": "The boots give fire resistance and life. They make her a little faster too, so Hit DPS falls."
+     },
+     {
+      "label": "Amulet",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "The amulet gives a little of everything: damage, life, Strength and Dexterity."
+     },
+     {
+      "label": "Ring 1",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "This ring lets her use one more curse on the enemy. That is why Hit DPS falls."
+     },
+     {
+      "label": "Ring 2",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ],
+      "say": "This ring gives no damage. It gives life, Dexterity and chaos resistance."
+     },
+     {
+      "label": "Belt",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ],
+      "say": "The belt gives life, Strength and chaos resistance, but no damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Lowest maximum hit",
+    "stat": "lowestMaxHit"
+   },
+   {
+    "label": "Fire Resistance",
+    "stat": "resist.fire",
+    "unit": "%"
+   },
+   {
+    "label": "Chaos Resistance",
+    "stat": "resist.chaos",
+    "unit": "%"
+   },
+   {
+    "label": "Strength",
+    "stat": "str"
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   }
+  ]
+ },
+ "example": {
+  "title": "What does her shield give?",
+  "lines": [
+   "The shield is in the slot Weapon 2. One of its modifiers is +{shield.line} to maximum Life.",
+   "Take it off. Total Life falls from {late.life} to {noShield.life}, and Hit DPS from {late.hitDps} to {noShield.hitDps}.",
+   "The Effective Hit Pool falls from {late.effectiveHitPool} to {noShield.effectiveHitPool}."
+  ],
+  "result": "One line said {shield.line} life, but she lost {late.life - noShield.life}. Her tree makes each line of life larger. So trust the numbers, not one line."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "line",
+         "Belt",
+         "to all Elemental Resistances"
+        ]
+       ]
+      }
+     },
+     "ask": "How many per cent of resistance does the modifier on her Belt give?",
+     "steps": [
+      "Click the Items tab. Find the slot Belt on the left.",
+      "Hold the pointer over the item in that slot.",
+      "Read the line with the word “Resistance”."
+     ],
+     "answer": {
+      "number": "now.line",
+      "label": "Resistance on the Belt"
+     },
+     "hint": "Look for the line that ends with “to all Elemental Resistances”.",
+     "why": "This modifier gives {now.line}%. It counts for fire, cold and lightning. Every line on an item is one modifier like this. To know an item, read each line."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "line",
+         "Belt",
+         "to Lightning Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "How many per cent of resistance does the modifier on her Belt give?",
+     "steps": [
+      "Click the Items tab. Find the slot Belt on the left.",
+      "Hold the pointer over the item in that slot.",
+      "Read the line with the word “Resistance”."
+     ],
+     "answer": {
+      "number": "now.line",
+      "label": "Resistance on the Belt"
+     },
+     "hint": "Look for the line that ends with “to Lightning Resistance”.",
+     "why": "This modifier gives {now.line}%. It counts for lightning only. Every line on an item is one modifier like this. To know an item, read each line."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "line": {
+       "do": [
+        [
+         "line",
+         "Belt",
+         "Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off the Belt. What does Cold Resistance become?",
+     "predict": "Before you take it off, write what you expect for Cold Resistance.",
+     "steps": [
+      "Click the Items tab. Find the slot Belt on the left.",
+      "Click its box, and choose None.",
+      "Read Cold Resistance on the side bar.",
+      "Click the box again, and choose the belt."
+     ],
+     "answer": {
+      "number": "now.resist.cold",
+      "label": "Cold Resistance"
+     },
+     "hint": "It must be lower than {before.resist.cold}%. The resistances stand low on the side bar.",
+     "why": "The belt said {line.line}%, but Cold Resistance fell only from {before.resist.cold}% to {now.resist.cold}%. She had more than she could use, and {before.resist.cold}% is the most that counts here. The side bar shows the extra part in brackets."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "line": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "line",
+         "Belt",
+         "Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off the Belt. What does Lightning Resistance become?",
+     "predict": "Before you take it off, write what you expect for Lightning Resistance.",
+     "steps": [
+      "Click the Items tab. Find the slot Belt on the left.",
+      "Click its box, and choose None.",
+      "Read Lightning Resistance on the side bar.",
+      "Click the box again, and choose the belt."
+     ],
+     "answer": {
+      "number": "now.resist.lightning",
+      "label": "Lightning Resistance"
+     },
+     "hint": "It must be lower than {before.resist.lightning}%. The resistances stand low on the side bar.",
+     "why": "The belt said {line.line}%, but Lightning Resistance fell only from {before.resist.lightning}% to {now.resist.lightning}%. She had more than she could use, and {before.resist.lightning}% is the most that counts here. The side bar shows the extra part in brackets."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I keep this ring longer, because…",
+   "versions": [
+    {
+     "ask": "She must sell one ring. Take off Ring 1, then Ring 2. Which ring does she keep longer, and why?",
+     "steps": [
+      "In the Items tab, click the box of Ring 1 and choose None.",
+      "Write down Hit DPS and Total Life. Put the ring back.",
+      "Do the same with Ring 2."
+     ],
+     "key": "Without Ring 1, Hit DPS is {ring1.hitDps} and Total Life is {ring1.life}. Without Ring 2, Hit DPS is {ring2.hitDps} and Total Life stays at {ring2.life}. The two rings give almost the same damage. Ring 1 also gives {base.life - ring1.life} life, so she keeps Ring 1, Berek's Grip. A full answer gives both numbers for Hit DPS, and uses the life as the reason. When two items give the same damage, the rest of the lines decides."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Take off the Amulet. Hit DPS stays at {noAmulet.hitDps}, but the side bar shows red lines. What happens to her in the game?",
+     "steps": [
+      "In the Items tab, click the box of Amulet and choose None.",
+      "On the side bar, read Strength and “Strength Required”.",
+      "Read Dexterity and “Dexterity Required” too.",
+      "Put the amulet back."
+     ],
+     "key": "Without the amulet, Strength is {noAmulet.str}, and {noAmulet.strNeeded} is required. Dexterity is {noAmulet.dex}, and {noAmulet.dexNeeded} is required. In the game, an item or a gem does nothing while its requirement is not met. So she loses gems and items, and her real damage falls. PoB counts them all the same and only shows the red lines. A full answer says that the requirement is not met, and that Hit DPS in PoB is then wrong."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "seen": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "noWeapon": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "noShield": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ]
+       ]
+      },
+      "noAmulet": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "Which slot gives the most Hit DPS in this Ethereal Knives build? Test the slots and prove it.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Write down Hit DPS.",
+      "In the Items tab, set one slot to None and read Hit DPS. Put the item back.",
+      "Test at least Weapon 1, Weapon 2, Amulet and Ring 1."
+     ],
+     "key": "Weapon 1 gives the most. Hit DPS starts at {seen.hitDps}. Without Weapon 1, it is {noWeapon.hitDps}, which is {noWeapon.hitDps % seen.hitDps} lower. Without Weapon 2 it is {noShield.hitDps}, and without the Amulet {noAmulet.hitDps}. The other slots give less. A full answer names Weapon 1, and gives Hit DPS with it and without it. The same test works for every build."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take one item off in PoB before you sell it or replace it. Write down which numbers fall.",
+  "rule": "A new item must give back what the old item gave. Check life, resistance and attributes, not only Hit DPS."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot names of PoB: Weapon 1, Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "The slot names of PoB: Weapon 2, Ring 2"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Modifier",
+   "meaning": "One line on an item that changes a number of the character."
+  },
+  {
+   "name": "Slot",
+   "meaning": "A place for one item, such as Belt or Helmet. PoB calls the two hands Weapon 1 and Weapon 2."
+  },
+  {
+   "name": "Unique item",
+   "meaning": "An item with its own name. It always has the same modifiers."
+  },
+  {
+   "name": "Rare item",
+   "meaning": "An item with random modifiers, six at most. Its name is yellow."
+  },
+  {
+   "name": "Attribute",
+   "meaning": "Strength, Dexterity or Intelligence."
+  },
+  {
+   "name": "Requirement",
+   "meaning": "The level or the attribute that an item or a gem needs before it works."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "PoB code: Item.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/Item.lua"
+  },
+  {
+   "name": "poedb: Berek's Grip",
+   "url": "https://poedb.tw/us/Bereks_Grip"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Berek's Grip",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/BereksGrip.webp",
+   "alt": "The unique item Berek's Grip"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
