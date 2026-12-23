@@ -177,6 +177,24 @@ function M.increased()
   return out
 end
 
+-- The passive points that she used, without the ascendancy points. PoB shows this number above the tree.
+function M.points() return (build.spec:CountAllocNodes()) end
+
+-- What the main skill gem says, and the average damage that goes into one hit, before "increased" and "more".
+-- "own" comes from the gem. "added" comes from items and other gems, after the damage effectiveness.
+function M.gemHit()
+  local skill = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.mainSkill
+  if not (skill and skill.activeEffect and skill.skillModList) then return nil end
+  local o, at, source = build.calcsTab.mainOutput, skill.activeEffect.grantedEffectLevel or {}, skill.skillData
+  local effect = at.damageEffectiveness or source.damageEffectiveness or 1
+  local own, all = 0, 0
+  for _, t in ipairs({ "Physical", "Lightning", "Cold", "Fire", "Chaos" }) do
+    own = own + ((source[t .. "Min"] or 0) + (source[t .. "BonusMin"] or 0) + (source[t .. "Max"] or 0) + (source[t .. "BonusMax"] or 0)) / 2 * (at.baseMultiplier or source.baseMultiplier or 1)
+    all = all + ((o[t .. "MinBase"] or 0) + (o[t .. "MaxBase"] or 0)) / 2
+  end
+  return { level = skill.activeEffect.level, effectiveness = effect * 100, castTime = skill.activeEffect.grantedEffect.castTime, own = own, added = all - own }
+end
+
 function M.raw() return build.calcsTab.mainOutput end
 function M.xml() return build:SaveDB("code") end
 return M

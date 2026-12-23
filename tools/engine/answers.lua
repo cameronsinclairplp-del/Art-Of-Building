@@ -39,6 +39,7 @@ for _, job in ipairs(jobs) do
     s.config = {}
     for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end
     s.mana, s.averageHit, s.level = o.Mana, o.AverageHit, build.characterLevel
+    s.points, s.gem = E.points(), E.gemHit()
     s.raw = {}
     for _, name in ipairs(job.raw or {}) do s.raw[name] = assert(o[name], "PoB has no number called " .. name) end
     out[job.key] = tidy(s)
