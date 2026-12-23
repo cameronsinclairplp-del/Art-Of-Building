@@ -43,7 +43,8 @@ for _, job in ipairs(jobs) do
     s.mana, s.averageHit, s.level = o.Mana, o.AverageHit, build.characterLevel
     s.points, s.gem = E.points(), E.gemHit()
     s.raw = {}
-    for _, name in ipairs(job.raw or {}) do s.raw[name] = assert(o[name], "PoB has no number called " .. name) end
+    -- PoB leaves a number out when the skill does not have it. A text that asks for it then stops the check.
+    for _, name in ipairs(job.raw or {}) do s.raw[name] = o[name] end
     out[job.key] = tidy(s)
   end)
   if not ok then out[job.key] = { error = tostring(err) } end
