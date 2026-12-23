@@ -1,23 +1,26 @@
 # Handoff
 
 ## Learn now
-1. Lesson 0.0, "How a lesson works": https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/0.0 (about 5 minutes)
-2. The starter lesson, "Choose the core": https://cameronsinclairplp-del.github.io/Art-Of-Building/starter/choose-the-core.html (about 10 minutes)
-3. Case study 1, Penance Brand: https://cameronsinclairplp-del.github.io/Art-Of-Building/cases/case-01.html (about 35 minutes)
-4. The starter deck, 40 cards, the day after: "Copy for Quizlet" on https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks
-Press "Mark as done" on Home for what is already finished.
+1. Lesson 1.5, "Configuration tab: tell PoB the truth about the fight": https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5 (about 15 minutes). Do all of it.
+2. Look at the other four gold lessons. Open each one, move the diagram and read question 1 (about 10 minutes):
+   - 3.2, "Increased" adds, "more" multiplies: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.2
+   - 4.9, Infused Channelling against Faster Casting: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/4.9
+   - 9.1, Read a swap: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/9.1
+   - 11.1, Levelling sceptre with spell gem levels: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/11.1
+3. Say if the look is right. Step 5 starts when you say yes. Press "Save for the builder" in "I'm stuck" for each thing that is wrong.
+Lesson 0.0, the starter lesson and case study 1 stay on Home, if they are not done yet.
 
 ## Next session
-Step 4: the look and the gold lessons.
-- Model: Fable 5.2
-- Effort: High
+Step 5: the rest of part 1. Start it when the learner says that the look is right. If he wants changes to the look, make them first as a repair.
+- Model: Opus 5.6
+- Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 4: items 1, 2 and 3 are in. The five gold lessons are 1.5, 3.2, 4.9, 9.1 and 11.1. The finish line is next: HANDOFF.md and the live check.
+Step 4 is done. Step 5 has not started.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
@@ -31,6 +34,7 @@ Step 4: items 1, 2 and 3 are in. The five gold lessons are 1.5, 3.2, 4.9, 9.1 an
 - Step 1, the base: the site, the lesson file, the check and lesson 0.0. The first page of the site is replaced.
 - Step 2, the practice builds: 14 builds in builds/practice/, their table in builds/README.md, the three repairs in marking/repairs.md, and the map of the PoB code in docs/pob-map/.
 - Step 3, the teaching plan: docs/plan/topic-01.md to topic-14.md hold 102 lessons, and docs/plan/cases.md holds case studies 2 to 10. Each of the 72 options has a lesson. docs/plan/README.md says how to read the plan, and what the builders must add to the engine.
+- Step 4, the look and the gold lessons: the design of the site, a diagram that the learner moves, and five gold lessons: 1.5 (PoB), 3.2 (damage), 4.9 (gems), 9.1 (trade-offs) and 11.1 (craft). docs/PATTERNS.md says how to copy them. The walk passes for all six lessons in light and in dark.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -46,6 +50,14 @@ Step 4: items 1, 2 and 3 are in. The five gold lessons are 1.5, 3.2, 4.9, 9.1 an
 - npm run check breaks eight copies of lesson 0.0 each time, and it must stop all of them.
 - npm run walk does a lesson in a browser, in light and in dark. With SITE= it does the same on the live site.
 - src/made/ and dist/ are made by the build. Do not write in them.
+- docs/PATTERNS.md is the guide for a new lesson. It names the gold lesson of each type.
+- The diagram has controls: choose, switch and slide. Each position is one engine run, and 24 is the most. Its views are tiles, sum, sheet and pool. shared/lesson.js makes the positions, and src/Diagram.tsx draws them.
+- New changes in tools/engine/answers.lua: `unique` puts a unique item of PoB's list in a slot, `["custom", "off"]` clears the Custom Modifiers box, and `pool` reads the modifiers that can come on an item base at an item level.
+- New readings: `increased.all` and `increased.own` (the row "Total Increased" in Calcs), `config` (the number boxes of the Configuration tab), `lowestMaxHit`, `lowestElementalMaxHit`, `str`, `dex` and `int` with `strNeeded` and so on, `manaUnreserved`, `resistCap`, and `pool` with count, total, weight and share.
+- An answer can be a difference of two runs: `with.dex - off.dex`.
+- A question can hold `copy`: a label and a text for another tool. The page shows a button that copies it. The check does not read the text for numbers, because the other tool made it.
+- When a step holds a link, the card says "Do this" and the answer box has no "in PoB".
+- The practice builds open the Calcs tab on socket group 1, not on the main skill. So a Calcs step says: set Socket Group to the group with the skill.
 
 ## How the practice builds work
 - tools/builds/defs.lua holds each build: gems, items, ticks, the cause of each tick, purpose, cost level and one good choice. tools/builds/trees.lua holds the trees. `bash tools/builds/make.sh` makes everything again in about 20 seconds.
@@ -79,3 +91,17 @@ Nothing.
 - 23/12/2026, step 3: topic 13 uses the four checks as the starter lesson defines them. Lesson 13.6 compares what the notables give in percent, because the arc build has level 80 and other items.
 - 23/12/2026, step 3: topic 14 uses the arc build for a new skill, the item forms of PoB for a patch change, and the marks of exam 2 in lessons 14.3 and 14.4.
 - 23/12/2026, step 3: each case study has five damage questions, then five defence questions. Questions 5 and 10 are the written answers. A question needs only lessons that he has done by then.
+- 23/12/2026, step 4: the learner waived the look check between steps 4 and 5 for one night. The look check of step 4 still stands: he does lesson 1.5 and says if the look is right.
+- 23/12/2026, step 4: the diagram is a list of controls and positions, not one switch. Lesson 0.0 uses the new form. Its text did not change.
+- 23/12/2026, step 4: the check is stronger in three places. No position of a diagram may show an answer of question 1 or 2, in both versions. The numbers of a swap sheet count too. A diagram has 24 positions at most.
+- 23/12/2026, step 4: the walk was wrong in three places, and it is repaired. It copied in two windows at one time. It typed before the next screen came. It typed a small answer such as 0.536 with one decimal. No check of the site changed for this.
+- 23/12/2026, step 4: an answer below 1 shows with three decimals. The menu at the top does not stay on the screen when he scrolls.
+- 23/12/2026, step 4: each gold lesson uses three builds, so that no screen shows a checked answer. Version 1 is on the build of the lesson, version 2 on a second build, and the diagram on a third. Lesson 9.1 uses level-70 and level-92, with the diagram on Ring 2. The plan had its example on a checked answer in 3.2 and 9.1, so those examples moved.
+- 23/12/2026, step 4: in lesson 3.2, question 1 adds two cells of the row "Total Increased". Its switch for "more" is Wrath, because Arcane Surge also changes other numbers. In lesson 1.5, the diagram has no Boss option "No", because question 2 asks it.
+- 23/12/2026, step 4: slot names such as Ring 1 and labels such as an item level are in "facts" with their source. Slider labels are words: None, One, Two, Three.
+- 23/12/2026, step 4: the modifier list leaves out the modifiers that only fossils give. Craft of Exile shows the same numbers this way: 77 prefixes and 0.536% at item level 36. So lesson 11.1 has 18 prefixes and 2.40% at item level 2, where the plan had 28 and 0.91%.
+- 23/12/2026, step 4: in lesson 11.1, question 2 wears the sceptre with the prefix alone. Hit DPS falls, because she takes off an Axiom Perpetuum. With 16% increased Cast Speed also, it rises. The answer says both. The engine made the item through the "Craft item..." window of PoB and got the same Hit DPS.
+- 23/12/2026, step 4: the numbers from Craft of Exile in lesson 11.1 were read on 23/12/2026 in a browser of the cloud session: the calculator (1 out of 230 tries, 1 out of 52 at item level 2) and one simulator run of 90 seconds (229 orbs for each success). They are in the answer key only, with the day in "facts". The lesson gives no trade price: the learner finds it, and Claude marks the method.
+- 23/12/2026, step 4: the link to Craft of Exile holds the item base and the item level. The simulation text goes in through Simulator, "New Simulation", "Import a Simulation".
+- 23/12/2026, step 4: docs/PATTERNS.md gives each topic a type. This is a start, and the diagram in the plan decides.
+- 23/12/2026, step 4, notes for step 5: lesson 0.0 already defines Hit DPS, Support gem, Total Life and Path of Building. Lessons 1.1 and 1.4 must not define them again. The level 97 build has an Effective Hit Pool without end against lower bosses, so do not ask for that number there.
