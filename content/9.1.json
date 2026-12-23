@@ -1,0 +1,421 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.1",
+ "topic": 9,
+ "title": "Read a swap",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "berek1": {
+   "do": [
+    [
+     "unique",
+     "Ring 1",
+     "Berek's Grip, Two-Stone Ring"
+    ]
+   ]
+  },
+  "berek2": {
+   "do": [
+    [
+     "unique",
+     "Ring 2",
+     "Berek's Grip, Two-Stone Ring"
+    ]
+   ]
+  },
+  "off2": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  },
+  "truth": {
+   "do": [
+    [
+     "unique",
+     "Ring 1",
+     "Berek's Grip, Two-Stone Ring"
+    ],
+    [
+     "gemOff",
+     "Arctic Armour"
+    ],
+    [
+     "gemOff",
+     "Summon Ice Golem"
+    ],
+    [
+     "gemOff",
+     "Faster Attacks"
+    ]
+   ]
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A swap gives something, takes something and can break something. Read the eight numbers, then the requirements.",
+  "more": [
+   "A **swap** has two halves: the item that comes, and the item that leaves.",
+   "PoB shows the gain at once. The loss is on the item that leaves, and few players read it.",
+   "A swap can also break a requirement. Then a gem stops in the game, but PoB still counts it.",
+   "A **swap sheet** puts all three in one place."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "One swap on a swap sheet",
+  "intro": "She is level {late.level} here, and Berek's Grip goes in the slot Ring 2. Do the swap. Then switch off the gems that stop.",
+  "alt": "A table with the eight numbers of the level 92 build before and after a ring swap. Three lists follow: what she gains, what she loses and what she must repair.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The ring in the slot Ring 2",
+    "options": [
+     {
+      "label": "Twin Coil, the ring that she has",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "This is the build before the swap."
+     },
+     {
+      "label": "Berek's Grip",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 2",
+        "Berek's Grip, Two-Stone Ring"
+       ]
+      ],
+      "say": "PoB shows more Hit DPS. Now read the third list: her Dexterity is too low for three gems."
+     },
+     {
+      "label": "Berek's Grip, and those gems off",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 2",
+        "Berek's Grip, Two-Stone Ring"
+       ],
+       [
+        "gemOff",
+        "Arctic Armour"
+       ],
+       [
+        "gemOff",
+        "Summon Ice Golem"
+       ],
+       [
+        "gemOff",
+        "Faster Attacks"
+       ]
+      ],
+      "say": "This is what the game does. The gain in Hit DPS is gone, and her defence is much lower."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Berek's Grip in place of Blue Loop, the ring in the slot Ring 2",
+  "lines": [
+   "PoB shows a gain: Hit DPS rises by {berek2.hitDps % base.hitDps}.",
+   "Blue Loop leaves, and its {base.str - off2.str} Strength leaves with it. Life falls from {base.life} to {berek2.life}.",
+   "Her Strength is now {berek2.str}. Her gems need {berek2.strNeeded}."
+  ],
+  "result": "Shield Charge needs more Strength than she has. PoB still counts it. In the game, she cannot use it."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "with": {
+       "do": []
+      },
+      "off": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Dexterity does the ring in the slot Ring 1 give?",
+     "steps": [
+      "Click the Items tab.",
+      "Find the slot Ring 1 at the left of the tab.",
+      "Hold the pointer over the name of its item.",
+      "Read the line with Dexterity."
+     ],
+     "answer": {
+      "number": "with.dex - off.dex",
+      "label": "Dexterity on Copper Coil"
+     },
+     "hint": "The item is Copper Coil. One of its lines ends with “to Dexterity”.",
+     "why": "This ring leaves in the next question, and its Dexterity leaves with it. PoB shows you what a new item gives. You must read the old item yourself."
+    },
+    {
+     "runs": {
+      "with": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Intelligence does the ring in the slot Ring 1 give?",
+     "steps": [
+      "Click the Items tab.",
+      "Find the slot Ring 1 at the left of the tab.",
+      "Hold the pointer over the name of its item.",
+      "Read the line with Intelligence."
+     ],
+     "answer": {
+      "number": "with.int - off.int",
+      "label": "Intelligence on Doedre's Damning"
+     },
+     "hint": "The item is Doedre's Damning. One of its lines ends with “to Intelligence”.",
+     "why": "This ring leaves in the next question, and its Intelligence leaves with it. PoB shows you what a new item gives. You must read the old item yourself."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Berek's Grip, Two-Stone Ring"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Berek's Grip in the slot Ring 1. What does Hit DPS become?",
+     "predict": "Before you click, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Items tab, find the list of unique items at the right.",
+      "Type Berek's Grip in the Search box of that list.",
+      "Hold Ctrl and click Berek's Grip. PoB puts it in Ring 1.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be a little higher than {base.hitDps}. Check that the slot Ring 1 now shows Berek's Grip.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}, so PoB shows a gain. But Life fell from {base.life} to {now.life}, and Dexterity from {base.dex} to {now.dex}. Her gems need {now.dexNeeded}. The gain is one of three things to read."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Berek's Grip, Two-Stone Ring"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Berek's Grip in the slot Ring 1. What does Hit DPS become?",
+     "predict": "Before you click, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Items tab, find the list of unique items at the right.",
+      "Type Berek's Grip in the Search box of that list.",
+      "Hold Ctrl and click Berek's Grip. PoB puts it in Ring 1.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be much lower than {before.hitDps}. Check that the slot Ring 1 now shows Berek's Grip.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. The ring that left, Doedre's Damning, let her put one more curse on the enemy. The item that leaves decides half of each swap, so read it first."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "Before a swap I read …, because…",
+   "versions": [
+    {
+     "ask": "Berek's Grip can go in Ring 1 or in Ring 2. Which slot costs less to repair? Use the requirements.",
+     "steps": [
+      "Berek's Grip is in Ring 1. Write down Life, Strength and Dexterity from the left side.",
+      "In the slot Ring 1, choose Copper Coil again. In the slot Ring 2, choose Berek's Grip.",
+      "Write down the same three numbers.",
+      "Each time, look for a red line that ends with “Required”."
+     ],
+     "key": "Hit DPS is the same in both slots: {berek1.hitDps}. In Ring 1, Copper Coil leaves. Dexterity falls from {base.dex} to {berek1.dex}, and her gems need {berek1.dexNeeded}. Three gems stop: Arctic Armour, Summon Ice Golem and Faster Attacks. Life is {berek1.life}. In Ring 2, Blue Loop leaves. Strength falls from {base.str} to {berek2.str}, and her gems need {berek2.strNeeded}. One gem stops: Shield Charge. Life is {berek2.life}. Ring 2 costs less to repair, because she misses fewer attribute points and only one gem stops. Either slot passes when the answer gives the attribute numbers and names what stops."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "With Berek's Grip in Ring 1, untick the three gems that stop. Why did a gain in PoB become a loss?",
+     "steps": [
+      "Put Berek's Grip in Ring 1 again, and Blue Loop in Ring 2.",
+      "In the Skills tab, untick Arctic Armour, Summon Ice Golem and Faster Attacks.",
+      "Read Hit DPS and Effective Hit Pool."
+     ],
+     "key": "PoB showed Hit DPS {berek1.hitDps}, which is {berek1.hitDps % base.hitDps} above the build. With the three gems off, Hit DPS is {truth.hitDps}, and the Effective Hit Pool is {truth.effectiveHitPool}, down from {base.effectiveHitPool}. PoB does not switch a gem off when an attribute is too low. It shows the requirement in red, and counts the gem. The game switches the gem off. Summon Ice Golem gave critical strike chance, and Arctic Armour gave defence. So the true result of this swap is less damage and much less defence. A full answer says that PoB ignores requirements, and gives the two numbers."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "A different build wears Berek's Grip in Ring 1. Take the ring off. What is it worth there? Does a gem stop?",
+     "steps": [
+      "Import the build of this question. Write down Hit DPS and Life.",
+      "In the Items tab, click the slot Ring 1. Choose None.",
+      "Read Hit DPS and Life.",
+      "Read Strength, Dexterity and Intelligence on the left side."
+     ],
+     "key": "Hit DPS falls from {before.hitDps} to {off.hitDps}, which is {off.hitDps % before.hitDps}. Life falls from {before.life} to {off.life}. No gem stops: the ring gives no attribute, and she keeps {off.str} Strength, {off.dex} Dexterity and {off.int} Intelligence. That is far above what her gems need. So the same ring is worth much more in this build, and it breaks nothing. The rule: a swap has no fixed worth. Read the sheet again for each build."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before your next swap in the game, open the item that leaves. Read its attributes and its resistances.",
+  "rule": "Read the item that leaves before the item that comes. Then read the requirements."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of the slot Ring 1 in the Items tab of PoB"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot Ring 2 in the Items tab of PoB"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Swap",
+   "meaning": "One item, gem or point leaves the build, and another comes in its place."
+  },
+  {
+   "name": "Swap sheet",
+   "meaning": "A list for one swap: the eight numbers before and after, then what you gain, what you lose and what you must repair."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "PoB code: ItemDBControl.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemDBControl.lua"
+  },
+  {
+   "name": "PoB code: BuildDisplayStats.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/BuildDisplayStats.lua"
+  },
+  {
+   "name": "poedb: Berek's Grip",
+   "url": "https://poedb.tw/us/Bereks_Grip"
+  },
+  {
+   "name": "poe.ninja: builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Berek's Grip",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/BereksGrip.webp",
+   "alt": "The unique ring Berek's Grip"
+  },
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Summon Ice Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceElementalSummon.webp",
+   "alt": "The skill gem Summon Ice Golem"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  }
+ ]
+}

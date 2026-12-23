@@ -46,13 +46,16 @@ function rightChoice(answer, runs) {
   return vals.indexOf(best);
 }
 
+// An answer can be one number of a run, or what one thing gives: "base.dex - off.dex".
+const value = (expr, runs) => { const m = /^(\S+) ([-+]) (\S+)$/.exec(expr); return m ? look(m[1], runs) + (m[2] === '-' ? -1 : 1) * look(m[3], runs) : look(expr, runs); };
+
 /** The answer of each version: a number, the place of the right choice, or the answer key. */
 export function answersOf(lesson, numbers) {
   const base = group(numbers, 'lesson');
   return lesson.questions.map((q, i) => q.versions.map((v, j) => {
     const runs = {...base, ...group(numbers, `q${i + 1}v${j + 1}`)};
     if (!v.answer) return {key: fill(v.key, runs)};
-    if (v.answer.number) return {number: look(v.answer.number, runs)};
+    if (v.answer.number) return {number: value(v.answer.number, runs)};
     const right = rightChoice(v.answer, runs);
     return {choice: right, text: fill(v.answer.choices[right].text, runs)};
   }));

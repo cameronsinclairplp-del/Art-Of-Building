@@ -46,12 +46,12 @@ const ATTRIBUTES = [['str', 'Strength'], ['dex', 'Dexterity'], ['int', 'Intellig
 function SwapSheet({d, at}: {d: D; at: string}) {
   const a = d.states[d.start].sheet!, b = d.states[at].sheet!, same = at === d.start;
   const gain: string[] = [], lose: string[] = [], repair: string[] = [];
-  const put = (name: string, now: number, was: number, lowIsGood = false, unit = '') => {
+  const put = (name: string, now: number, was: number, lowIsGood = false, unit = '', digits?: number) => {
     const p = pct(now, was); if (!moved(p) && now === was) return;
     if (!moved(p)) return;
-    ((p > 0) !== lowIsGood ? gain : lose).push(`${name}: ${show(was)}${unit} to ${show(now)}${unit}, ${signed(p)}`);
+    ((p > 0) !== lowIsGood ? gain : lose).push(`${name}: ${show(was, digits)}${unit} to ${show(now, digits)}${unit}, ${signed(p)}`);
   };
-  for (const [name, , get] of ROWS) put(name, get(b), get(a));
+  for (const [name, , get, digits] of ROWS) put(name, get(b), get(a), false, '', digits);
   for (const [k, name] of ELEMENTS) if (b.resist[k] !== a.resist[k]) (b.resist[k] > a.resist[k] ? gain : lose).push(`${name} Resistance: ${a.resist[k]}% to ${b.resist[k]}%`);
   put('Mana cost each second', b.manaCostPerSecond, a.manaCostPerSecond, true); put('Mana regeneration each second', b.manaRegenPerSecond, a.manaRegenPerSecond);
   for (const [k, name] of ATTRIBUTES) {

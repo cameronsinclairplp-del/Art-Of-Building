@@ -92,7 +92,8 @@ async function walk(id, scheme) {
         await page.getByLabel('Score code from Claude').fill(`${id}-RHW`); await button('Save the code').click(); await has(`Your score: ${id}-RHW`, 'score code');
       }
       await see(String(n).padStart(2, '0')); await button(n < 11 ? 'Next' : 'Finish the lesson').click();
-      if (n < 11) await page.waitForFunction(([i, k]) => location.hash === `#/lesson/${i}/${k}`, [id, n + 1]);
+      // The next screen must be drawn before the walk types in it. If not, the words go into the screen that leaves.
+      if (n < 11) await page.waitForFunction(([i, k]) => location.hash === `#/lesson/${i}/${k}` && document.querySelector('.prog .count')?.textContent?.startsWith(`${k} of`), [id, n + 1]);
     }
     await page.getByRole('heading', {name: 'The 14 topics'}).waitFor(); await see('home-after');
     const t = await alone(async () => { await button('Learner report').click(); await has('Copied.', 'report'); return clip(); });

@@ -154,7 +154,9 @@ function M.stats()
     customModifiers = build.configTab.modList and #(build.configTab.input.customMods or "") or 0,
     lowestMaxHit = math.min(o.PhysicalMaximumHitTaken, o.FireMaximumHitTaken, o.ColdMaximumHitTaken, o.LightningMaximumHitTaken),
     lowestElementalMaxHit = math.min(o.FireMaximumHitTaken, o.ColdMaximumHitTaken, o.LightningMaximumHitTaken),
-    resistCap = { fire = o.FireResistMax, cold = o.ColdResistMax, lightning = o.LightningResistMax, chaos = o.ChaosResistMax },
+    -- PoB keeps no maximum in its output. A resistance plus what it still misses is that maximum.
+    resistCap = { fire = o.FireResist + (o.MissingFireResist or 0), cold = o.ColdResist + (o.MissingColdResist or 0),
+      lightning = o.LightningResist + (o.MissingLightningResist or 0), chaos = o.ChaosResist + (o.MissingChaosResist or 0) },
     str = o.Str, strNeeded = o.ReqStr, dex = o.Dex, dexNeeded = o.ReqDex, int = o.Int, intNeeded = o.ReqInt,
     manaUnreserved = o.ManaUnreserved, increased = M.increased(),
   }

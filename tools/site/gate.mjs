@@ -84,7 +84,7 @@ export function problems(l, marking, fresh) {
   packed.questions.slice(0, 2).forEach((q, i) => { if (words(versionText(q.versions[1])) > 80) say(`question ${i + 1} version 2 has more than 80 words`); });
   // Screens 1 to 4 must not show the answer of question 1 or 2.
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
-  const moved = Object.values(packed.diagram.states).flatMap(s => s.v);
+  const moved = Object.values(packed.diagram.states).flatMap(s => [...s.v, ...Object.values(s.sheet || {}).filter(x => typeof x === 'number')]);
   packed.questions.slice(0, 2).forEach((q, i) => q.versions.forEach((v, n) => { const a = v.number;
     if (a >= 100 && n === 0 && before.includes(show(a))) say(`question ${i + 1}: an earlier screen shows its answer, ${show(a)}`);
     else if (a >= 100 && moved.some(x => show(x) === show(a))) say(`question ${i + 1} version ${n + 1}: a position of the diagram shows its answer, ${show(a)}`); }));
