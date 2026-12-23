@@ -20,7 +20,7 @@ Step 5: the rest of part 1. The look check comes first: the learner says that th
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 4 is done. Step 5 has not started.
+Step 5 is in work. Done: lesson 1.1. Next: lesson 1.2.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.

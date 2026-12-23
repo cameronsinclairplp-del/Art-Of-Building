@@ -1,0 +1,404 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.1",
+ "topic": 1,
+ "title": "Import a build and find the nine tabs",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "next": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A build code holds one whole character. PoB opens it in nine tabs, and each tab answers one question about her.",
+  "more": [
+   "A **build code** is one long line of text. It holds tree, gems, items and settings.",
+   "A **tab** is one page of PoB. The nine buttons at the top left open them.",
+   "The **side bar** on the left shows her results. It stays open in every tab.",
+   "The side bar shows the damage of one skill, the **main skill**."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Nine tabs, nine questions",
+  "intro": "Press a tab. Some tabs change one thing here, so you see which number it moves.",
+  "alt": "The nine tab buttons of PoB. Each button shows the question of its tab, and what one change there does to Hit DPS and Total Life.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Tab",
+    "options": [
+     {
+      "label": "Import/Export Build",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "How does a build come in or go out? Here you paste a code, or load your own character."
+     },
+     {
+      "label": "Notes",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "What did the author write? PoB never counts this text."
+     },
+     {
+      "label": "Configuration",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "config",
+        "conditionEnemyShocked",
+        false
+       ]
+      ],
+      "say": "What happens in the fight? Here one answer about the enemy is off, and Hit DPS falls."
+     },
+     {
+      "label": "Tree",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        12852
+       ]
+      ],
+      "say": "Which points did she take? Here she takes one more, with elemental damage."
+     },
+     {
+      "label": "Skills",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Which gems does she use? Here one support gem of her main skill is off."
+     },
+     {
+      "label": "Items",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ],
+      "say": "What does she wear? Here the belt is off, and Total Life falls."
+     },
+     {
+      "label": "Calcs",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "How did PoB work out a number? You read here, and change almost nothing."
+     },
+     {
+      "label": "Party",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "What do other players give her? She plays alone, so it is empty."
+     },
+     {
+      "label": "Compare",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "How does she differ from a second build? You load that build here."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   }
+  ]
+ },
+ "example": {
+  "title": "Read a new build in ten seconds",
+  "lines": [
+   "You import a code. The level box at the top shows {late.level}. Beside it stands her **class**, Witch.",
+   "The box Main Skill, at the top of the side bar, shows Lightning Tendrils.",
+   "Below it, the side bar shows {late.hitDps} Hit DPS and {late.life} Total Life."
+  ],
+  "result": "Level, class, main skill, then the numbers. Read every new build in this order."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her **ascendancy class**?",
+     "steps": [
+      "Look at the top of the PoB window, to the right of the level box.",
+      "The first box shows the class.",
+      "Read the box beside it. It shows the ascendancy class."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Occultist"
+       },
+       {
+        "text": "Elementalist"
+       },
+       {
+        "text": "Necromancer"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Elementalist"
+      }
+     },
+     "hint": "Two boxes stand side by side at the top. The left box is the class, and the right box is the ascendancy class.",
+     "why": "The code brought everything with it: level {now.level}, the class Witch and the ascendancy class Elementalist. If these three are right, the import worked."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "This build has the class Templar. What is its **ascendancy class**?",
+     "steps": [
+      "Look at the top of the PoB window, to the right of the level box.",
+      "The first box shows the class.",
+      "Read the box beside it. It shows the ascendancy class."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Hierophant"
+       },
+       {
+        "text": "Guardian"
+       },
+       {
+        "text": "Inquisitor"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Inquisitor"
+      }
+     },
+     "hint": "Two boxes stand side by side at the top. The left box is the class, and the right box is the ascendancy class.",
+     "why": "The code brought everything with it: level {now.level}, the class Templar and the ascendancy class Inquisitor. If these three are right, the import worked."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "level",
+         46
+        ]
+       ]
+      }
+     },
+     "ask": "Change her level to {now.level}. What does Total Life become?",
+     "predict": "Before you change it, write what you expect for Total Life and for Hit DPS: higher, lower or the same.",
+     "steps": [
+      "Find the level box at the top of PoB. It shows {before.level}.",
+      "Type {now.level} in the box.",
+      "Read Total Life on the side bar. Look at Hit DPS too.",
+      "Type {before.level} in the box again."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "Total Life must be higher than {before.life}. If it did not move, check the level box.",
+     "why": "Total Life rises from {before.life} to {now.life}, and Hit DPS stays at {now.hitDps}. PoB works out the whole build again after each change. So one change shows you what one thing is worth."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "level",
+         90
+        ]
+       ]
+      }
+     },
+     "ask": "Change her level to {now.level}. What does Total Life become?",
+     "predict": "Before you change it, write what you expect for Total Life and for Hit DPS: higher, lower or the same.",
+     "steps": [
+      "Find the level box at the top of PoB. It shows {before.level}.",
+      "Type {now.level} in the box.",
+      "Read Total Life on the side bar. Look at Hit DPS too.",
+      "Type {before.level} in the box again."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "Total Life must be higher than {before.life}. If it did not move, check the level box.",
+     "why": "Total Life rises from {before.life} to {now.life}, and Hit DPS stays at {now.hitDps}. PoB works out the whole build again after each change. So one change shows you what one thing is worth."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "When I compare two builds, I read … first, because…",
+   "versions": [
+    {
+     "ask": "Compare her at level {base.level} with her at level {next.level}. Name one number that rose and one that fell. Which one do you look at first, and why?",
+     "steps": [
+      "On the side bar, write down Hit DPS, Cast Rate and Total Life. Add two other numbers.",
+      "Press “Copy build code” on this card, and import that build.",
+      "Read the same five numbers."
+     ],
+     "runs": {
+      "seen": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "key": "Hit DPS rose from {base.hitDps} to {next.hitDps}, and Total Life from {base.life} to {next.life}. Cast Rate, the hits each second, fell from {base.hitsPerSecond} to {next.hitsPerSecond|2}. Chaos Resistance also fell, from {base.resist.chaos}% to {next.resist.chaos}%. A full answer names one number that rose, one that fell, and a reason for the first look. Hit DPS shows how fast she kills. Total Life shows how much she survives. Both pass with a reason."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "In the Change question, her level moved Total Life, but not Hit DPS. Why?",
+     "steps": [],
+     "key": "Her level gives life. It gives no damage to her main skill. That damage comes from her gems, her items and her tree, and none of them changed. A number moves only when one of its causes moves. In the game, a new level also gives one more point for the tree, but PoB does not spend it for her. A full answer says that the level is a cause of life and not of the damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "seen": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Import a different build. Write its level, class, ascendancy class and main skill. Then write its Hit DPS.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Read the level and the class at the top.",
+      "Read Main Skill and Hit DPS on the side bar."
+     ],
+     "key": "Level {seen.level}, class Shadow, ascendancy class Assassin, main skill Ethereal Knives, {seen.hitDps} Hit DPS. A full answer has all five. Any build code opens in the same way, for any class."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Import your own character into PoB. Write down the level, the class and the main skill before you change anything.",
+  "rule": "Read level, class and main skill first. If one is wrong, all the numbers below it are wrong."
+ },
+ "facts": [],
+ "terms": [
+  {
+   "name": "Build code",
+   "meaning": "One long line of text that holds a whole build: tree, gems, items and settings."
+  },
+  {
+   "name": "Tab",
+   "meaning": "One page of PoB. PoB has nine, and the buttons at the top left open them."
+  },
+  {
+   "name": "Side bar",
+   "meaning": "The column on the left side of PoB. It shows the results of the build in every tab."
+  },
+  {
+   "name": "Main skill",
+   "meaning": "The skill whose damage the side bar shows."
+  },
+  {
+   "name": "Class",
+   "meaning": "The character type that a player chooses at the start, such as Witch."
+  },
+  {
+   "name": "Ascendancy class",
+   "meaning": "A special form of a class, with its own small tree. Elementalist is one of three for the Witch."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ImportTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ImportTab.lua"
+  },
+  {
+   "name": "PoB code: Build.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/Build.lua"
+  },
+  {
+   "name": "poedb: Elementalist",
+   "url": "https://poedb.tw/us/Elementalist"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
