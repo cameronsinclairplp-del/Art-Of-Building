@@ -7,10 +7,12 @@ stop() { [ -n "$GITHUB_ACTIONS" ] && echo "::error title=Nothing was published::
 
 bash tools/setup.sh || stop "tools/setup.sh failed."
 bash tools/engine/run.sh tools/engine/first-check.lua | grep "ENGINE READY" || stop "first-check.lua did not print ENGINE READY."
-# The case builds, the parts of the site and the lessons do not need each other, so the first two run at the same time.
+# The case builds, the practice builds and the parts of the site do not need each other, so they run at the same time.
 bash tools/engine/run.sh tools/engine/check-cases.lua > /tmp/aob-cases.txt 2>&1 & cases=$!
+bash tools/builds/check.sh > /tmp/aob-builds.txt 2>&1 & builds=$!
 npm ci --no-audit --no-fund || stop "npm ci failed. Is package-lock.json in the repo?"
 wait $cases; grep "CASES READY" /tmp/aob-cases.txt || { cat /tmp/aob-cases.txt; stop "check-cases.lua did not print CASES READY."; }
+wait $builds; grep "BUILDS READY" /tmp/aob-builds.txt || { cat /tmp/aob-builds.txt; stop "tools/builds/check.sh did not print BUILDS READY."; }
 
 rm -rf dist
 npm run check || stop "npm run check failed."

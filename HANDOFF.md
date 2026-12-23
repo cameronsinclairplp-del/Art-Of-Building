@@ -17,7 +17,7 @@ Step 2: the 14 practice builds.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 2, item 1. Nothing is started.
+Step 2: items 1, 2 and 3 are finished and pushed. Item 4, the map of the PoB code, is next.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
