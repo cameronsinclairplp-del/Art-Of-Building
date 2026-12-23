@@ -205,7 +205,8 @@ function M.gemHit()
     own = own + ((source[t .. "Min"] or 0) + (source[t .. "BonusMin"] or 0) + (source[t .. "Max"] or 0) + (source[t .. "BonusMax"] or 0)) / 2 * (at.baseMultiplier or source.baseMultiplier or 1)
     all = all + ((o[t .. "MinBase"] or 0) + (o[t .. "MaxBase"] or 0)) / 2
   end
-  return { level = skill.activeEffect.level, effectiveness = effect * 100, castTime = skill.activeEffect.grantedEffect.castTime, own = own, added = all - own }
+  local gem = skill.activeEffect.srcInstance
+  return { level = skill.activeEffect.level, set = gem and gem.level, effectiveness = effect * 100, castTime = skill.activeEffect.grantedEffect.castTime, own = own, added = all - own }
 end
 
 function M.raw() return build.calcsTab.mainOutput end
