@@ -36,16 +36,16 @@ Options: Wrath Aura.
 
 ## 13.3 The four checks in PoB: trigger, damage, place and price
 Build: level-92; v2 level-70.
-Idea: Four checks test a core. Trigger: does its line come true? Damage: what is it worth here? Place: what leaves for it? Price: what do you pay?
+Idea: Four checks test a core. Trigger: can the skill do what the text asks? Damage: does it help her real damage? Place: packs, bosses or both? Price: what do you add or give up?
 Know first: 9.1, 13.2.
 Terms: none.
-Diagram: four boxes in a row. Each shows pass or fail, with the PoB number under it.
+Diagram: four boxes in a row: pass or fail, with the PoB number.
 Example: Elemental Overload on level-92. Trigger: pass, she deals critical strikes. Damage: -68.6%, fail.
 Q1 Find: take Pain Attunement, "30% more Spell Damage when on Low Life"; read Hit DPS (no change). Which check fails? Why: the trigger.
 Q2 Change: Eccentricity with Marylene's Fallacy; read Hit DPS (+13.5%). Why: the damage check.
-Q3 Compare: the place check: her Amulet leaves. Life 5,928, chaos resistance 40%, effective hit pool -12.8%. Pass or fail? Why: he decides with numbers.
-Q4 Explain: Eldritch Battery: mana cost 0, effective hit pool -25.3%. Which check fails for her? Why: a price in defence.
-Q5 Transfer: level-70: the four checks for the same core (+33.7%; effective hit pool -3.2%), with the trade price. Why: a new level, a new answer.
+Q3 Compare: the price: her Amulet leaves. Life 5,928, chaos resistance 40%, effective hit pool -12.8%. Pass or fail? Why: he decides with numbers.
+Q4 Explain: untick Convergence: Hit DPS -23.1%, radius 41 to 50. Where does Heart of Destruction help? Why: the place check.
+Q5 Transfer: level-70: the four checks for the same core (+33.7%; effective hit pool -3.2%). Why: a new level, a new answer.
 Game: do the four checks on the next unique item you want.
 Sources: PoB Data/Uniques/amulet.lua; poedb Elemental Overload; pathofexile.com/trade.
 Options: none.
@@ -59,7 +59,7 @@ Diagram: Nimis as a card. Each line has a mark: "PoB counts it" or not.
 Example: Nimis in Ring 2: Hit DPS +4.8%. Mana regeneration 87.6, mana cost 104.4.
 Q1 Find: the two lines of Nimis that PoB cannot count ("Projectiles Return to you"; "Projectiles are fired in random directions"). Why: the gain and the price.
 Q2 Change: Nimis in Ring 1; read Hit DPS and critical strike chance (+3.4%; 98.4%). Why: another slot, another loss.
-Q3 Compare: Ring 1 or Ring 2 for Nimis? Why: the place check.
+Q3 Compare: Ring 1 or Ring 2 for Nimis? Why: the price check.
 Q4 Explain: case build 6: untick Returning Projectiles; Hit DPS does not move. 94% of strong players use it. Why? Why: PoB does not count the second hit.
 Q5 Transfer: Ethereal Knives fires 16 projectiles. Is "random directions" a price for her? And for a skill with one projectile? Why: one line, two answers.
 Game: when PoB shows a small gain for a famous item, find the line it does not count.
@@ -76,7 +76,7 @@ Example: case build 1 without Shaper of Flames: DoT DPS -67.7%.
 Q1 Find: the line of Shaper of Flames that lets physical damage ignite ("All Damage can Ignite"). Why: the match is one line.
 Q2 Change: case build 10: Profane Bloom for Forbidden Power; read DoT DPS (-9.8%). Why: only a loss.
 Q3 Compare: Profane Bloom for Vile Bastion: effective hit pool -15.2%. Without Void Beacon: DoT DPS -27.3%. Which goes? Why: each swap costs.
-Q4 Explain: 95% or more of the strong players take each of the four notables, not Profane Bloom. Why? Why: eight points; an explosion kills no boss.
+Q4 Explain: 95% or more of the strong players take each of the four notables, not Profane Bloom. Why? Why: the place check; an explosion kills no boss.
 Q5 Transfer: case build 3 without Shaper of Flames: -49.5%. Is it the same match? Why: a match can move.
 Game: find a notable that the famous build of your skill leaves out.
 Sources: builds/cases/ladder.md; PoB tree data; poedb Profane Bloom.
