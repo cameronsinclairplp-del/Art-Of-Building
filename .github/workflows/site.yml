@@ -52,6 +52,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      pages: read
     outputs:
       pages: ${{ steps.pages.outputs.on }}
     env:
@@ -70,10 +71,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          on=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
-          echo "on=$on" >> "$GITHUB_OUTPUT"
-          if [ "$on" != true ]; then
+          # 404 means that Pages is off. With any other answer, try to publish.
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages")
+          echo "GitHub answered $code"
+          if [ "$code" = 404 ]; then
+            echo "on=false" >> "$GITHUB_OUTPUT"
             echo "::warning title=GitHub Pages is off::Open Settings, then Pages. Under Source, choose GitHub Actions. Then run this workflow again."
+          else
+            echo "on=true" >> "$GITHUB_OUTPUT"
           fi
 
   publish:
