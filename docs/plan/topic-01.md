@@ -7,7 +7,7 @@ Read README.md in this folder first. It explains each line.
 Build: level-36; v2 level-70. Part 1.
 Idea: A build code holds one whole character. PoB opens it, and each of nine tabs answers one question about her.
 Know first: 0.0.
-Terms: build code, tab, side bar, main skill, Hit DPS.
+Terms: build code, tab, side bar, main skill, Hit DPS, class, ascendancy.
 Diagram: the nine tab buttons. A click shows the question of that tab and one real value of level-36.
 Example: level-36: the side bar shows level 36, Elementalist, Lightning Tendrils of Eccentricity, 16,174 Hit DPS.
 Q1 Find: her level and her ascendancy class. Why: it proves that the import worked.
@@ -15,7 +15,7 @@ Q2 Change: set the level box to 37; read Life (892, from 876). Why: PoB works th
 Q3 Compare: level-36 against level-70, side bar only: one number that rose and one that fell. Why: every later lesson repeats this act.
 Q4 Explain: the level changed Life, and Hit DPS stayed. Why: a number moves only when its cause moves.
 Q5 Transfer: import ethereal-knives; give class, level and main skill. Why: any code opens the same way.
-Game: import your own character. Write its level and its main skill before you change anything.
+Game: import your own character. Write its level and main skill before any change.
 Sources: PoB ImportTab.lua; PoB v2.69.1 release page.
 Options: none.
 
@@ -23,10 +23,10 @@ Options: none.
 Build: level-36; v2 level-70. Part 1.
 Idea: Eight numbers describe any build. Four belong to the skill, and four belong to the character.
 Know first: 1.1.
-Terms: pulse, hits per second, critical strike chance, life, energy shield, effective hit pool, maximum hit, resistance, mana cost, mana regeneration.
+Terms: pulse, hits per second, critical strike, critical strike chance, life, energy shield, effective hit pool, maximum hit, resistance, mana cost, mana regeneration.
 Diagram: eight tiles; a switch for level-1, level-36, level-70, level-92 moves them.
 Example: level-36: 16,174 Hit DPS; 9.30 hits per second; 43.7%; 876 life and 139 energy shield; 2,312; 1,043; 75, 75, 75, 30; mana cost 46.5 against 58.2.
-Q1 Find: the effective hit pool. Why: his first search.
+Q1 Find: the effective hit pool. Why: first search.
 Q2 Change: choose Frostblink as main skill; read the mana cost each second (6.73). Why: skill numbers move, character numbers stay.
 Q3 Compare: level-36 against level-70: which number is nearest to failure in each? Why: the weakest number decides.
 Q4 Explain: life plus energy shield is 1,015; the effective hit pool is 2,312. Why: defence is more than life.
