@@ -15,7 +15,7 @@ Step 1: the base.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 1. Item 1 is done. Next: item 2.
+Step 1. Items 1 and 2 are done. Next: item 3, the lesson player.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.

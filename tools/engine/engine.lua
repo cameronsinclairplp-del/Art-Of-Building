@@ -69,6 +69,37 @@ function M.equip(slot, text)
   build.itemsTab:PopulateSlots(); refresh()
 end
 
+-- Changes a gem: M.gem("Frostblink", { level = 9 }), M.gem("Arcane Surge", { enabled = false }).
+function M.gem(name, set)
+  local n = 0
+  each(function(gem, group)
+    if gem.nameSpec == name then
+      for k, v in pairs(set) do gem[k] = v end
+      n = n + 1; build.skillsTab:ProcessSocketGroup(group)
+    end
+  end)
+  assert(n > 0, "no gem: " .. name); refresh()
+end
+
+-- The character level, the box at the top of PoB.
+function M.level(n) build.characterLevel = n; build.configTab:BuildModList(); refresh() end
+
+function M.takeOff(slot) assert(build.itemsTab.slots[slot], "no slot: " .. slot):SetSelItemId(0); refresh() end
+
+-- Clicks one point on the tree, by its name or its number. PoB also takes the path to it, or drops what is behind it.
+function M.click(which)
+  local found
+  for id, node in pairs(build.spec.nodes) do
+    if id == which or node.dn == which then
+      assert(not found, "more than one point is called " .. tostring(which) .. ", so use its number"); found = node
+    end
+  end
+  assert(found, "no point: " .. tostring(which))
+  if found.alloc then build.spec:DeallocNode(found)
+  else assert(found.path, "no path to " .. tostring(which)); build.spec:AllocNode(found) end
+  refresh()
+end
+
 -- The eight numbers that matter, plus a few that checks need.
 function M.stats()
   local o = build.calcsTab.mainOutput

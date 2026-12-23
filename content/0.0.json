@@ -1,0 +1,406 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "0.0",
+ "topic": 0,
+ "title": "How a lesson works",
+ "minutes": 5,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noSurge": {
+   "do": [
+    [
+     "gemOff",
+     "Arcane Surge"
+    ]
+   ]
+  },
+  "noInspiration": {
+   "do": [
+    [
+     "gemOff",
+     "Inspiration"
+    ]
+   ]
+  },
+  "noInfused": {
+   "do": [
+    [
+     "gemOff",
+     "Infused Channelling"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A lesson gives you one idea, and you test it in Path of Building (PoB).",
+  "more": [
+   "Path of Building is a free program that works out the numbers of a character.",
+   "This first lesson teaches the buttons, so its questions are easy.",
+   "Press Next to go on, and Back to look again.",
+   "Open “I’m stuck” on any screen when something confuses you."
+  ]
+ },
+ "diagram": {
+  "kind": "choose",
+  "title": "Take one support gem away",
+  "intro": "A support gem makes a skill better. Click a button to take one away, and watch the bars.",
+  "control": "Support gem",
+  "alt": "Bars that show Hit DPS and Total Mana, with and without one support gem.",
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Total Mana",
+    "stat": "mana"
+   }
+  ],
+  "options": [
+   {
+    "label": "All gems on",
+    "run": "base",
+    "say": "Hit DPS is the damage that the hits of a skill deal each second."
+   },
+   {
+    "label": "No Arcane Surge",
+    "run": "noSurge",
+    "say": "Hit DPS falls by {noSurge.hitDps % base.hitDps}. Total Mana does not move."
+   },
+   {
+    "label": "No Inspiration",
+    "run": "noInspiration",
+    "say": "Hit DPS falls by {noInspiration.hitDps % base.hitDps}. Total Mana does not move."
+   },
+   {
+    "label": "No Infused Channelling",
+    "run": "noInfused",
+    "say": "Hit DPS falls by {noInfused.hitDps % base.hitDps}. Total Mana does not move."
+   }
+  ]
+ },
+ "example": {
+  "title": "What is Arcane Surge worth?",
+  "lines": [
+   "With Arcane Surge, Hit DPS is {base.hitDps}.",
+   "Without it, Hit DPS is {noSurge.hitDps}.",
+   "The difference is {base.hitDps - noSurge.hitDps}."
+  ],
+  "result": "So this one gem holds {noSurge.hitDps % base.hitDps} of the damage. You find that out with one click and two numbers."
+ },
+ "build": {
+  "file": "builds/source/level36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is Total Life?",
+     "steps": [
+      "Look at the numbers on the left side of PoB.",
+      "Scroll down to Total Life.",
+      "Type the number in the box."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "Total Life stands under the maximum hits. Its number is red.",
+     "why": "The left side of PoB shows every result. You read most of your answers there."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "level",
+         40
+        ]
+       ]
+      }
+     },
+     "ask": "What is Total Life at level {now.level}?",
+     "steps": [
+      "Find the level box at the top of PoB.",
+      "Change the level to {now.level}.",
+      "Read Total Life on the left side."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "Total Life must be higher than {base.life}, because a higher level gives life.",
+     "why": "At level {base.level} she has {base.life} life. {now.level - base.level} levels add {now.life - base.life} more."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         4
+        ]
+       ]
+      }
+     },
+     "ask": "Lower the skill gem from level 6 to level 4. What does Hit DPS become?",
+     "predict": "Before you test it, write what you expect. A guess is fine.",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click Lightning Tendrils of Eccentricity.",
+      "Find the same gem on the right. Change its Level to 4.",
+      "Read Hit DPS on the left side of PoB.",
+      "Set the Level back to 6."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Check that you changed the first gem in the group, and that its Level shows 4.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. You made a guess, changed one thing, and read the result. Every lesson works like this."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "Lower Lightning Tendrils of Eccentricity from level 6 to level 1. What does Hit DPS become?",
+     "predict": "Before you test it, write what you expect. A guess is fine.",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click Lightning Tendrils of Eccentricity.",
+      "Find the same gem on the right. Change its Level to 1.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Check that you changed the first gem in the group, and that its Level shows 1.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}, because a lower gem level has lower base damage."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I keep this support gem, because…",
+   "versions": [
+    {
+     "runs": {
+      "noAdded": {
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      },
+      "noCrit": {
+       "do": [
+        [
+         "gemOff",
+         "Increased Critical Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "You can keep only one of two support gems: Added Lightning Damage or Increased Critical Damage. What do you lose without each one? Which one do you keep, and why?",
+     "steps": [
+      "Untick Added Lightning Damage in the same gem group. Read Hit DPS. Then tick it again.",
+      "Do the same with Increased Critical Damage."
+     ],
+     "key": "Without Added Lightning Damage, Hit DPS falls to {noAdded.hitDps}, which is {noAdded.hitDps % base.hitDps} lower. Without Increased Critical Damage, it falls to {noCrit.hitDps}, which is {noCrit.hitDps % base.hitDps} lower. So keep Increased Critical Damage. The answer passes when it uses both numbers."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         4
+        ]
+       ]
+      }
+     },
+     "ask": "In the Change question you lowered the level of the skill gem. Hit DPS fell, but Total Life did not move. Why?",
+     "steps": [],
+     "key": "The gem level sets the base damage of the skill, so a lower level gives lower Hit DPS. Life comes from the character: her level, her gear and her tree. The gem level touches none of these, so Total Life stays at {now.life}."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": [
+        [
+         "main",
+         "Frostblink"
+        ]
+       ]
+      },
+      "after": {
+       "do": [
+        [
+         "main",
+         "Frostblink"
+        ],
+        [
+         "gemLevel",
+         "Frostblink",
+         9
+        ]
+       ]
+      }
+     },
+     "ask": "Do the same test with a different skill, Frostblink. Which number shows its damage now? What does one gem level change?",
+     "steps": [
+      "At the top left of PoB, find Main Skill. Choose the group with Frostblink.",
+      "Read the first number on the left side.",
+      "In the Skills tab, change Frostblink from level 10 to level 9. Read the number again."
+     ],
+     "key": "PoB shows Average Hit for Frostblink, because the skill has a cooldown. Average Hit falls from {before.averageHit} to {after.averageHit}, which is {after.averageHit % before.averageHit} lower. The rule is the same for both skills: a lower gem level gives lower base damage."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Import your own character into PoB. Untick one support gem of your main skill, and read Hit DPS.",
+  "rule": "The gem that lowers Hit DPS the most is your strongest support. Keep it when you change gems."
+ },
+ "facts": [
+  {
+   "number": "6",
+   "from": "The level of the skill gem in the practice build"
+  },
+  {
+   "number": "4",
+   "from": "Question 2 version 1 sets this gem level"
+  },
+  {
+   "number": "1",
+   "from": "Question 2 version 2 sets this gem level"
+  },
+  {
+   "number": "10",
+   "from": "The level of Frostblink in the practice build"
+  },
+  {
+   "number": "9",
+   "from": "Question 5 sets this gem level"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Path of Building",
+   "meaning": "A free program that works out the numbers of a Path of Exile character. Its short name is PoB."
+  },
+  {
+   "name": "Hit DPS",
+   "meaning": "The damage that the hits of a skill deal each second."
+  },
+  {
+   "name": "Support gem",
+   "meaning": "A gem that makes a skill better when both are linked."
+  },
+  {
+   "name": "Total Life",
+   "meaning": "The damage that a character can take before she dies, when nothing else protects her."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  },
+  {
+   "name": "poedb: Frostblink",
+   "url": "https://poedb.tw/us/Frostblink"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Frostblink",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FrostblinkSkillGem.webp",
+   "alt": "The skill gem Frostblink"
+  }
+ ]
+}

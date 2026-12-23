@@ -1,0 +1,611 @@
+{
+ "lesson": "0.0",
+ "engine": "PoB v2.69.1",
+ "answers": [
+  [
+   {
+    "number": 876
+   },
+   {
+    "number": 941
+   }
+  ],
+  [
+   {
+    "number": 14731.1
+   },
+   {
+    "number": 12433.2
+   }
+  ],
+  [
+   {
+    "key": "Without Added Lightning Damage, Hit DPS falls to 13,704, which is 15% lower. Without Increased Critical Damage, it falls to 10,579, which is 35% lower. So keep Increased Critical Damage. The answer passes when it uses both numbers."
+   }
+  ],
+  [
+   {
+    "key": "The gem level sets the base damage of the skill, so a lower level gives lower Hit DPS. Life comes from the character: her level, her gear and her tree. The gem level touches none of these, so Total Life stays at 876."
+   }
+  ],
+  [
+   {
+    "key": "PoB shows Average Hit for Frostblink, because the skill has a cooldown. Average Hit falls from 1,021 to 950, which is 7% lower. The rule is the same for both skills: a lower gem level gives lower base damage."
+   }
+  ]
+ ],
+ "runs": {
+  "lesson/base": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1739.17,
+   "combinedDps": 16387.6,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 16174.3,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 46.5,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "lesson/noSurge": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1473.58,
+   "combinedDps": 12443.4,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 12230.7,
+   "hitsPerSecond": 8.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 24.9,
+   "manaRegenPerSecond": 48.5,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "lesson/noInspiration": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1502.68,
+   "combinedDps": 14160.8,
+   "critChance": 42.224,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 13974.9,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 46.5,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "lesson/noInfused": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1425.23,
+   "combinedDps": 13429.6,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 13254.7,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 27.9,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q1v1/now": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1739.17,
+   "combinedDps": 16387.6,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 16174.3,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 46.5,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q1v2/now": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1739.17,
+   "combinedDps": 16387.6,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2460.61,
+   "energyShield": 139,
+   "hitDps": 16174.3,
+   "hitsPerSecond": 9.3,
+   "level": 40,
+   "life": 941,
+   "mana": 730,
+   "manaCostPerSecond": 46.5,
+   "manaRegenPerSecond": 59.2,
+   "maxHit": {
+    "chaos": 1344,
+    "cold": 3857,
+    "fire": 3857,
+    "lightning": 3857,
+    "physical": 1108
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q2v1/now": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1583.99,
+   "combinedDps": 14944.4,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 14731.1,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 27.9,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q2v2/now": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1336.9,
+   "combinedDps": 12626.3,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 12433.2,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 27.9,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q3v1/noAdded": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1473.58,
+   "combinedDps": 13917.6,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 13704.3,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 27.9,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q3v1/noCrit": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1137.51,
+   "combinedDps": 10768.9,
+   "critChance": 43.664,
+   "critMultiplier": 1.65,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 10578.9,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 27.9,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q4v1/now": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1583.99,
+   "combinedDps": 14944.4,
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 14731.1,
+   "hitsPerSecond": 9.3,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 27.9,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q5v1/before": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1021.05,
+   "combinedDps": 1021.05,
+   "critChance": 34.73,
+   "critMultiplier": 1.65,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 0,
+   "hitsPerSecond": 0,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 6.73401,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  },
+  "q5v1/after": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 949.781,
+   "combinedDps": 949.781,
+   "critChance": 34.73,
+   "critMultiplier": 1.65,
+   "customModifiers": 0,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "hitDps": 0,
+   "hitsPerSecond": 0,
+   "level": 36,
+   "life": 876,
+   "mana": 698,
+   "manaCostPerSecond": 5.92885,
+   "manaRegenPerSecond": 58.2,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   }
+  }
+ }
+}
