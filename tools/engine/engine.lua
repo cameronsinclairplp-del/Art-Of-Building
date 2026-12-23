@@ -1,0 +1,90 @@
+-- Runs Path of Building (PoB) without its window.
+-- Start it with: bash tools/engine/run.sh your-script.lua
+-- PoB uses many global names, so keep your own names local.
+local M = {}
+local root = os.getenv("POB_ROOT") or "/opt/aob"
+package.cpath = root .. "/lib/?.so;" .. package.cpath
+package.path = "../runtime/lua/?.lua;../runtime/lua/?/init.lua;" .. package.path
+local say = print
+print = function() end
+dofile("HeadlessWrapper.lua")
+print = say
+
+local function refresh() build.buildFlag = true; runCallback("OnFrame") end
+M.refresh = refresh
+
+function M.load(path)
+  local f = assert(io.open(path, "r"), "no file: " .. path)
+  local xml = f:read("*a"); f:close()
+  loadBuildFromXML(xml, "course"); refresh()
+end
+
+-- M.config{ enemyIsBoss = "Pinnacle", usePowerCharges = true }
+function M.config(t)
+  for k, v in pairs(t) do build.configTab.input[k] = v end
+  build.configTab:BuildModList(); refresh()
+end
+
+local function each(fn)
+  for i, group in ipairs(build.skillsTab.socketGroupList) do
+    for _, gem in ipairs(group.gemList) do fn(gem, group, i) end
+  end
+end
+
+-- Makes a gem the main skill. Part 1 of Lightning Tendrils is "Average DPS".
+function M.main(name, part)
+  local found
+  each(function(gem, group, i) if gem.nameSpec == name then found = { gem, group, i } end end)
+  assert(found, "no gem: " .. name)
+  build.mainSocketGroup = found[3]; found[1].skillPart = part or 1
+  build.skillsTab:ProcessSocketGroup(found[2]); refresh()
+end
+
+local function data(name)
+  for id, d in pairs(build.data.gems) do if d.name == name then return id, d end end
+  error("PoB has no gem called " .. name)
+end
+
+-- Replaces a gem. Keeps its level and quality unless you give new ones.
+function M.swapGem(old, new, level, quality)
+  local id, d = data(new); local n = 0
+  each(function(gem, group)
+    if gem.nameSpec == old then
+      gem.gemId, gem.nameSpec, gem.gemData, gem.skillId = id, new, d, d.grantedEffectId
+      gem.level = math.min(level or gem.level, d.naturalMaxLevel or 20)
+      gem.quality = quality or gem.quality; n = n + 1
+      build.skillsTab:ProcessSocketGroup(group)
+    end
+  end)
+  assert(n > 0, "no gem: " .. old); refresh()
+end
+
+-- Wears an item from its text, the same text that you copy in the game.
+function M.equip(slot, text)
+  local item = new("Item"):Item(text)
+  assert(item.base, "PoB cannot read this item")
+  item:NormaliseQuality(); item:BuildModList()
+  build.itemsTab:AddItem(item, true)
+  build.itemsTab.slots[slot]:SetSelItemId(item.id)
+  build.itemsTab:PopulateSlots(); refresh()
+end
+
+-- The eight numbers that matter, plus a few that checks need.
+function M.stats()
+  local o = build.calcsTab.mainOutput
+  return {
+    hitDps = o.TotalDPS, combinedDps = o.CombinedDPS, hitsPerSecond = o.Speed,
+    critChance = o.CritChance, critMultiplier = o.CritMultiplier,
+    life = o.Life, energyShield = o.EnergyShield, effectiveHitPool = o.TotalEHP,
+    maxHit = { physical = o.PhysicalMaximumHitTaken, fire = o.FireMaximumHitTaken, cold = o.ColdMaximumHitTaken,
+      lightning = o.LightningMaximumHitTaken, chaos = o.ChaosMaximumHitTaken },
+    resist = { fire = o.FireResist, cold = o.ColdResist, lightning = o.LightningResist, chaos = o.ChaosResist },
+    manaCostPerSecond = o.ManaPerSecondCost, manaRegenPerSecond = o.ManaRegenRecovery,
+    attributes = { str = { o.Str, o.ReqStr }, dex = { o.Dex, o.ReqDex }, int = { o.Int, o.ReqInt } },
+    customModifiers = build.configTab.modList and #(build.configTab.input.customMods or "") or 0,
+  }
+end
+
+function M.raw() return build.calcsTab.mainOutput end
+function M.xml() return build:SaveDB("code") end
+return M
