@@ -1,0 +1,93 @@
+# Checks every push and publishes the site. No build session changes this file:
+# GitHub refuses to bring a changed workflow into main from a branch.
+# Change tools/ci/check.sh instead. It decides what is checked and what goes live.
+name: Check and publish
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  bring-in:
+    name: Bring the branch into main
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge, push, and start the check on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin "$BRANCH"
+          if ! git merge --no-edit FETCH_HEAD; then
+            echo "::error title=Not in main::$BRANCH and main change the same lines. In the session, merge origin/main, repair the lines, and push again."
+            exit 1
+          fi
+          git push origin HEAD:main
+          gh workflow run site.yml --ref main
+          # A branch named claude/test-... only tests this pipeline, so remove it.
+          case "$BRANCH" in claude/test-*) git push origin --delete "$BRANCH" ;; esac
+
+  check:
+    name: Check
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    env:
+      POB_ROOT: /home/runner/aob
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: bash tools/ci/check.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: pages
+        name: Is GitHub Pages on?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          on=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
+          echo "on=$on" >> "$GITHUB_OUTPUT"
+          if [ "$on" != true ]; then
+            echo "::warning title=GitHub Pages is off::Open Settings, then Pages. Under Source, choose GitHub Actions. Then run this workflow again."
+          fi
+
+  publish:
+    name: Publish
+    needs: check
+    if: needs.check.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v5

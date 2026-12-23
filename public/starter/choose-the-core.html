@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose the core</title>
+<style>
+:root{color-scheme:light dark;--bg:#F2F2F7;--card:#fff;--tx:#1C1C1E;--mut:#5b5b62;--line:#d9d9e0;--ac:#FF6AC9;--on:#2F0922;--ink:#BE298F;--ok:#0A7B2F;--no:#C62C54}
+@media(prefers-color-scheme:dark){:root{--bg:#0B0B0D;--card:#1C1C1E;--tx:#F2F2F7;--mut:#a9a9b2;--line:#3a3a40;--ink:#FF6AC9;--ok:#34C759;--no:#FC6E87}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Inter,-apple-system,"Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}h1{font-size:32px;line-height:1.2;margin:4px 0 12px}h2{font-size:21px;margin:0 0 10px}
+section{background:var(--card);border-radius:18px;padding:22px;margin:18px 0}p{margin:0 0 10px}.t{color:var(--ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}button:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chk{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.chk b,.y{color:var(--ok)}.chk b.n,.n{color:var(--no)}.chk b.m{color:var(--mut)}
+.v{font-weight:600;font-size:19px;margin:14px 0 0}.q{border-top:1px solid var(--line);padding:16px 0}.q button{display:block;width:100%;text-align:left;margin:8px 0}.fb{min-height:1.5em;margin:6px 0 0}
+textarea{width:100%;min-height:80px;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}a{color:var(--ink)}li{margin:6px 0}
+</style></head><body><main>
+<p class="t"><a href="../">Art of Building</a> · starter lesson · about 10 minutes</p>
+<h1>A core only works when your skill can use it</h1>
+<p>A core is the first thing you choose for a build. It can be a skill, an ascendancy notable or a unique item. You then choose everything else to fit it.</p>
+<section><h2>The four checks</h2><ol><li><b>Trigger.</b> Can your skill do what the text asks for?</li><li><b>Damage.</b> Does it help the damage that your skill really deals?</li><li><b>Place.</b> Does it help against packs, bosses or both?</li><li><b>Price.</b> What must you add, or give up, to use it?</li></ol><p>Read the text word by word. One word, such as "Cursed", can decide the answer.</p></section>
+<section><h2>Test a match</h2><p id="l1">Pick a core.</p><div class="row" id="c" role="group" aria-labelledby="l1"></div><p id="l2">Pick a skill.</p><div class="row" id="s" role="group" aria-labelledby="l2"></div><p id="tx"></p><div aria-live="polite" id="out"></div></section>
+<section><h2>Two matches, taken apart</h2>
+<p><b>Shaper of Flames with Penance Brand.</b> Normally only fire damage can ignite. Penance Brand deals physical and lightning damage, so its hits cannot normally ignite. Shaper of Flames says "All Damage can Ignite", so the whole explosion now counts. A bigger hit makes a bigger ignite, and Penance Brand has one very large explosion.</p>
+<p><b>Profane Bloom with Essence Drain and Contagion.</b> The text says "Cursed Enemies". Without a curse, it does nothing. With one, half of your kills explode for a quarter of the enemy's maximum life. That clears packs. It does nothing against a boss that stands alone.</p>
+<p>So Profane Bloom is the clear half of an Occultist. Withering Presence, with 15% more Chaos Damage, is the boss half.</p></section>
+<section><h2>Five questions</h2><div id="quiz"></div><p class="v" id="score" aria-live="polite"></p></section>
+<section><h2>In your game</h2><ol><li>Open your own character in PoB.</li><li>Go to the Tree tab and find your ascendancy.</li><li>Pick one notable that you have not taken.</li><li>Run the four checks against your skill.</li><li>Write one line: "I would take it, or not, because…"</li></ol></section>
+<section><h2>Next</h2><p><a href="../cases/case-01.html">Case study 1: Penance Brand</a>. You take a real build apart in PoB and test the first match on this page.</p></section>
+<section><h2>I'm stuck</h2><p>Type what confuses you. Copy the block and paste it into a Claude chat.</p><label for="w">What confuses you?</label><textarea id="w"></textarea><p style="margin-top:10px"><button class="main" id="cp">Copy for Claude</button></p><p class="fb" id="cm" aria-live="polite"></p><textarea id="man" hidden aria-label="Text to copy"></textarea></section>
+<p style="color:var(--mut);font-size:15px">Game text checked in Path of Building v2.69.1, patch 3.30. Read more: <a href="https://poedb.tw/us/Shaper_of_Flames">Shaper of Flames</a>, <a href="https://poedb.tw/us/Profane_Bloom">Profane Bloom</a>, <a href="https://poedb.tw/us/Nimis">Nimis</a>, <a href="https://poedb.tw/us/Penance_Brand">Penance Brand</a>. Not affiliated with Grinding Gear Games.</p>
+</main><script>
+const $=i=>document.getElementById(i);
+const C={"Shaper of Flames":"Elementalist: Hits always Ignite. All Damage can Ignite.","Profane Bloom":"Occultist: Cursed Enemies you Kill have a 50% chance to Explode, for a quarter of their maximum Life as Chaos Damage.","Nimis":"Unique ring: Projectiles Return to you. Projectiles are fired in random directions."};
+const S=["Penance Brand","Lightning Tendrils","Essence Drain","Ethereal Knives"];
+const bloom=(v,d)=>[["Partly","It works only when you also apply a curse."],["Partly",d],["Packs","You must kill something first. A boss alone gives you nothing."],["Price","You need a curse on every pack."],v];
+const M={
+"Shaper of Flames":{
+"Penance Brand":[["Yes","The explosion is a hit."],["Yes","One very large hit makes one very large ignite."],["Both","The ignite burns packs and bosses."],["Price","You now need fire and damage over time bonuses."],"Strong match. The ignite can become your main damage."],
+"Lightning Tendrils":[["Yes","Every pulse is a hit, so every pulse ignites."],["Partly","Only the strongest ignite on an enemy deals damage. Many small pulses waste most of theirs."],["Both","The hits do most of the work."],["Price","It uses ascendancy points that could raise your hits."],"It works, but weakly. This build scales hits, not ignites."],
+"Essence Drain":[["Yes","The projectile hits once, so it ignites."],["No","Its real damage is a chaos debuff. The ignite comes only from the small hit."],["Neither","The ignite is too small to matter."],["Price","It pulls you to Elementalist and away from chaos bonuses."],"Poor match. The trigger works, but the damage does not."],
+"Ethereal Knives":[["Yes","Every knife is a hit."],["Partly","Its physical damage can ignite now. One knife hits a boss for each cast, with the full damage of the skill. In one test build, its ignite was a third of the ignite from Penance Brand."],["Both","Ignites can spread damage while you move."],["Price","You must choose: scale hits or scale ignite."],"Possible match. Test it in PoB before you commit."]},
+"Profane Bloom":{
+"Penance Brand":bloom("A clear tool. Your boss damage must come from somewhere else.","The explosion uses the enemy's life, not your hit."),
+"Lightning Tendrils":bloom("A clear tool. It adds reach to a short-range skill, but no boss damage.","The explosion uses the enemy's life, not your pulse."),
+"Essence Drain":[["Partly","It works only when you also apply a curse."],["Yes","Both deal chaos damage. Lower enemy chaos resistance helps both."],["Packs","Contagion kills whole packs, so many enemies can explode."],["Price","You need a curse, and Contagion already clears well."],"Good match for packs. Other Occultist notables do the boss work."],
+"Ethereal Knives":bloom("A clear tool. It adds nothing against a boss alone.","The explosion uses the enemy's life, not your knives.")},
+"Nimis":{
+"Penance Brand":[["No","A brand is not a projectile."],["No","Nothing returns, so nothing changes."],["Neither","No effect on packs or bosses."],["Price","You lose a ring slot for almost nothing."],"No match. The first check already fails."],
+"Lightning Tendrils":[["No","Tendrils hit an area around you. There is no projectile."],["No","Nothing returns, so nothing changes."],["Neither","No effect on packs or bosses."],["Price","You lose a ring slot for almost nothing."],"No match. The first check already fails."],
+"Essence Drain":[["Yes","Essence Drain fires a projectile."],["No","A second hit does not add a second debuff to the same enemy."],["Neither","Random directions make it miss more."],["Price","You lose control of your aim."],"Poor match. The trigger works, but the damage does not."],
+"Ethereal Knives":[["Yes","It fires many projectiles."],["Yes","Each knife can come back and hit again."],["Both","Best when the enemy is close to you."],["Price","Knives fly in random directions, so you need many of them or a fix for the direction."],"Strong match, once you solve the random directions."]}};
+let c="Shaper of Flames",s="Penance Brand";
+function draw(){for(const b of document.querySelectorAll('#c button'))b.setAttribute('aria-pressed',b.textContent===c);for(const b of document.querySelectorAll('#s button'))b.setAttribute('aria-pressed',b.textContent===s);
+$('tx').textContent=C[c];const r=M[c][s],n=["Trigger","Damage","Place","Price"];$('out').innerHTML=r.slice(0,4).map((x,i)=>`<div class="chk"><b class="${/^(No|Neither)$/.test(x[0])?'n':/Partly|Price|Packs/.test(x[0])?'m':''}">${i==3?'':x[0]}</b><span><strong>${n[i]}.</strong> ${x[1]}</span></div>`).join('')+`<p class="v">${r[4]}</p>`}
+for(const k in C){const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{c=k;draw()};$('c').append(b)}
+S.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{s=k;draw()};$('s').append(b)});draw();
+const Q=[["Why can Penance Brand not normally ignite?",["Its damage is not fire","Its hits are too small","Its brand is too slow"],0,"Only fire damage can ignite, unless something changes that rule."],
+["You kill 10 enemies with no curse on them. How many can Profane Bloom explode?",["About five of them","About ten of them","Exactly none of them"],2,"The text says Cursed Enemies. No curse means no explosion."],
+["Which skill makes the best ignite from the same total damage?",["Ten small fast hits","One single huge hit","Many small slow hits"],1,"Only the strongest ignite deals damage, so one huge hit wins."],
+["Why does Nimis do nothing for Lightning Tendrils?",["It needs more attributes","It needs a critical hit","It needs a projectile"],2,"Nimis changes projectiles. Lightning Tendrils has none."],
+["An ascendancy helps only when enemies die. What is it weak against?",["Large packs of enemies","One boss standing alone","Small groups of enemies"],1,"A lone boss gives you no kills until the fight is over."]];
+let right=0,done=0;const log=[];
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p><strong>${i+1}. ${q[0]}</strong></p>`;const f=document.createElement('p');f.className='fb';f.setAttribute('aria-live','polite');let first=true;
+q[1].forEach((a,j)=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=()=>{if(first){first=false;done++;if(j===q[2])right++;log[i]=a+(j===q[2]?' (right)':' (wrong)')}f.innerHTML=j===q[2]?`<span class="y">Right.</span> ${q[3]}`:'<span class="n">Not this one.</span> Read the text again and try once more.';if(done===Q.length)$('score').textContent=`First try: ${right} out of ${Q.length}.`};d.append(b)});d.append(f);$('quiz').append(d)});
+$('cp').onclick=async()=>{const t=`I am stuck in the starter lesson "Choose the core" (Path of Exile 1, patch 3.30).\nWhat confuses me: ${$('w').value.trim()||'(not written)'}\nOn screen: ${c} with ${s}.\nCore text: ${C[c]}\nThe four checks said: ${M[c][s].map(x=>Array.isArray(x)?x[0]+': '+x[1]:x).join(' ')}\nMy quiz answers: ${Q.map((q,i)=>`${i+1}. ${q[0]} -> ${log[i]||'not answered'}`).join(' ')}\n\nExplain it in short, plain sentences, with one small example. If I have a question left to answer, do not give me its answer.`;
+try{await navigator.clipboard.writeText(t);$('cm').textContent='Copied. Paste it into Claude.'}catch(e){$('man').hidden=false;$('man').value=t;$('man').select();$('cm').textContent='Press Ctrl+C to copy the text below.'}};
+</script></body></html>
