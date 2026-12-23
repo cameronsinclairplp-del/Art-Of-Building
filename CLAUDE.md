@@ -24,6 +24,7 @@ When the user asks for a repair instead of the next step, any model may do it. M
 ## Commands
 - `bash tools/setup.sh`: prepares the PoB engine, about 30 seconds in a new cloud session
 - `bash tools/engine/run.sh tools/engine/first-check.lua`: must print ENGINE READY
+- `bash tools/engine/run.sh tools/engine/check-cases.lua`: must print CASES READY (the ten case builds)
 - `npm run answers`: works out every answer again (made in step 1)
 - `npm run check`: the gate for every lesson (made in step 1)
 - `npm run dev`, `npm run build`

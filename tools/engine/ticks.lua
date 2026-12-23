@@ -1,0 +1,30 @@
+-- Shows which Configuration options move the numbers of a case build.
+-- It clears one option at a time. An option in the list needs a cause in the build.
+-- Start it with: CASE=01-penance-brand bash tools/engine/run.sh tools/engine/ticks.lua
+local aob = os.getenv("AOB")
+local E = dofile(aob .. "/tools/engine/engine.lua")
+local case
+for _, c in ipairs(dofile(aob .. "/builds/cases/cases.lua")) do if c.id == os.getenv("CASE") then case = c end end
+assert(case, "set CASE to an id from builds/cases/cases.lua")
+local path = aob .. "/builds/cases/" .. case.id .. ".xml"
+local function read() local o = E.raw(); return o[case.stat] or 0, o.TotalEHP or 0, o.PhysicalMaximumHitTaken or 0 end
+
+E.load(path)
+local dmg, ehp, phys = read()
+local names = {}
+for name in pairs(build.configTab.input) do
+  if name ~= "enemyIsBoss" and name ~= "resistancePenalty" then names[#names + 1] = name end
+end
+table.sort(names)
+print(case.id)
+for _, name in ipairs(names) do
+  E.load(path)
+  local value = build.configTab.input[name]
+  build.configTab.input[name] = nil
+  build.configTab:BuildModList(); E.refresh()
+  local d, e, p = read()
+  local a, b, c = (d / dmg - 1) * 100, (e / ehp - 1) * 100, (p / phys - 1) * 100
+  if math.abs(a) + math.abs(b) + math.abs(c) > 0.2 then
+    print(string.format("  %-40s = %-9s damage %+7.1f%%  hit pool %+7.1f%%  physical maximum hit %+7.1f%%", name, tostring(value), a, b, c))
+  end
+end

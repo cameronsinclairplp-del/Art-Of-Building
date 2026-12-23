@@ -94,23 +94,42 @@ Show every item swap on a swap sheet: the eight numbers before and after, then "
 All lessons use one fixed Elementalist, saved at levels 1, 36, 70, 92 and 97. She stays the same when his live character levels up. Each topic makes her stronger through changes that he chooses.
 Each time he chooses something for her, he types one line that says why. The site keeps these lines in order on a page called "My build guide". At the end he compares it with the guide he started from.
 Also make: a low life version, a Chaos Inoculation version, three broken builds to repair (damage, mana, defence), and a small build each for Ethereal Knives, Penance Brand, Righteous Fire and Arc.
-Every practice build has only items that can exist, no custom modifiers, and no account or character IDs. Every Configuration tick has a cause in the build.
+Every practice build has only items that can exist, no custom modifiers, and no account or character IDs. Every Configuration tick has a cause in the build. Case builds are separate: they are real characters, poe.ninja set their ticks, and a case study names the cause of each tick that moves a number.
 Start points are in builds/source/: level36.xml, guide-starter.xml (levelling and maps, from pobb.in/DHfvz2YTS66W) and guide-uber.xml (from pobb.in/kg2RAHfecUvM).
 Warning: guide-starter.xml has a placeholder in its Custom Modifiers box that adds 200% to all resistances. Without it, the lowest elemental maximum hit of its "2 Stone" set falls from 63,519 to 17,609. Teach this in the Configuration lesson. Give the course character real resistances.
 </course_character>
 
 <marking>
-Claude marks in a chat. The site never marks. The page tells him to use Sonnet 5.6 on Medium, in a new chat for each lesson.
+Claude marks lessons in a chat. The site never marks a lesson. The page tells him to use Sonnet 5.6 on Medium, in a new chat for each lesson.
 1. "Copy answers for Claude" copies one block: the lesson ID, the questions, his answers, the marking rules in four lines, and the raw.githubusercontent.com link to that lesson's answer key.
 2. The marker marks each answer. For a wrong answer it gives one hint and waits for one retry. Then it shows the worked answer.
 3. PoB numbers pass within 2%. Simulator results are random, so they pass within 15%. Live prices pass on the method. Explain and Compare pass on the reason.
 4. The marker gives a score code, such as 3.2-RRHRW-copper. R is right, H is right after the hint, W is wrong. The last part is the lesson's check word from the key file. The site stores only a hash of each check word.
 5. The site saves the score and opens the next lesson. A wrong answer never blocks him.
 Topic check: five questions at the start of a topic. 5 out of 5 skips the topic. Less shows which lessons to do.
-Mixed check: ten old questions after every ten lessons. W questions come first, then H.
-Write each question as a script with inputs, so that a second version with new numbers is one run. Both checks use the second versions.
+Write each question as a script with inputs, so that a second version with new numbers is one run. Topic checks and case studies use the second versions.
 Quizlet: at least one tab-separated .txt deck for each topic, made when that topic goes live. Break each idea into many small cards that he types from memory. Each card stands alone. The answer is a number or 1 to 6 words, and the question does not contain it.
 </marking>
+
+<case_studies>
+Ten case studies, one after about every ten lessons. Each one takes a real ladder build apart, so that he learns to read any build by himself. Case study 1 is finished: docs/cases/case-01.html is the pattern for the other nine, and tools/cases/case-01.lua works out its answers.
+The builds are in builds/cases/. Read its README.md first. ladder.md shows which ascendancies play each skill.
+1. Open with up to five old questions that he missed, with new numbers. W questions come first, then H.
+2. Then ask about ten questions on the case build, from easy to hard, about half on damage and half on defence. Between them they cover:
+   - the main source of damage, and the number in PoB that shows it
+   - where each damage type comes from: converted, or gained as extra
+   - the biggest multiplier, found by a test
+   - each layer of defence and the item or point that gives it
+   - the weak point
+   - one support or item choice: what he gains, what he loses, which one he takes
+   - one number that PoB shows and a fight does not, or one tick and its cause
+   - the other valid ascendancies for the skill, with their ladder shares and the reason in the notable text
+3. End with two written answers: change one big piece of the build, test it and say why; and what he takes for his own build, and what it costs him.
+4. Ask only about things that earlier lessons taught. Tag each question with its topic and its colour. At the end, name the topics of the missed questions.
+5. The page checks choices and numbers at once, because each question builds on the one before. Numbers pass within 2%. A wrong answer gets one hint and a "Show the answer" button. The marker marks the two written answers, with the facts from the engine in the copied block.
+6. A build map fills in, one box for each question: the damage chain on one side, the defence chain on the other. Give no answer away in a box, a title or an earlier screen.
+Start each one with tools/engine/worth.lua and tools/engine/ticks.lua. They show what to ask.
+</case_studies>
 
 <exams>
 He uses PoB and the trade site only: no course pages, no guides, no hints. He can resit.
@@ -134,12 +153,13 @@ Every number in the course comes from PoB's own code at v2.69.1, run without its
 2. Run "bash tools/engine/run.sh tools/engine/first-check.lua". Continue only when it prints ENGINE READY.
 3. Write scripts with tools/engine/engine.lua: load, config, main, swapGem, equip, stats.
 4. Make a build code with tools/engine/code.mjs.
+5. For a case build: check-cases.lua must print CASES READY, worth.lua shows what each piece is worth, and ticks.lua shows which options move the numbers.
 One command remakes every practice build and every answer, so a new patch is one run.
 Use /map-folder on src/Modules and src/Classes. Leave out src/Data and src/TreeData. Save the map in docs/pob-map/.
 </engine>
 
 <sources_and_pictures>
-Use sources in this order: PoB's code, poedb.tw, then poe.ninja for what players use and pay. poewiki.net blocks automatic readers. Leave its check alone: link to the wiki page for him to read, and take the fact from PoB or poedb. List the sources in each lesson.
+Use sources in this order: PoB's code, poedb.tw, then poe.ninja for what players use and pay. The builds pages of poe.ninja do not open in a cloud session, so use builds/cases/ladder.md for them. poewiki.net blocks automatic readers. Leave its check alone: link to the wiki page for him to read, and take the fact from PoB or poedb. List the sources in each lesson.
 Show the picture of every item, gem, keystone and currency that a lesson names. Link to pictures and keep them out of the repo. These hosts work from GitHub Pages: web.poecdn.com, cdn.poedb.tw, and direct www.poewiki.net/images/ paths. Give each picture alt text, and a box with the name if it does not load.
 Footer: "Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC 3.0. This site is not affiliated with Grinding Gear Games."
 </sources_and_pictures>
@@ -165,19 +185,19 @@ Topic colours: fill, text on the fill, coloured text in light mode, coloured tex
 Font: Inter, self-hosted, with tabular numbers.
 Diagrams: at most 9 parts, the topic colour plus greys. These tokens answer the style questions in /diagram and /astryx, so go ahead without asking. Build diagrams that move as React components with the same rules.
 Motion: springs that respond on press, that he can interrupt, and that stop for reduced motion.
-Home page: one large "Continue" button with the next lesson, then the 14 topics with progress. Other pages: Checks, Exams, My build guide, Glossary. Progress stays in the browser. Give a "Back up progress" button that copies a code, and a box that restores it.
+Home page: one large "Continue" button with the next lesson, then the 14 topics with progress. Other pages: Topic checks, Case studies, Exams, My build guide, Glossary. Progress stays in the browser. Give a "Back up progress" button that copies a code, and a box that restores it.
 </design>
 
 <repo>
 github.com/cameronsinclairplp-del/Art-Of-Building, public. GitHub Actions builds the site and deploys it to https://cameronsinclairplp-del.github.io/Art-Of-Building/. The capital letters matter in the base path.
-Any later session must be able to continue from the repo alone. Keep these files current: README.md, CLAUDE.md (under 60 lines), HANDOFF.md, GLOSSARY.md, docs/adr/, docs/SPEC.md (this file), docs/STEPS.md, docs/plan/ (the teaching plan), docs/PATTERNS.md, content/ (one file for each lesson), marking/ (answer keys), builds/ (build codes), decks/, tools/.
+Any later session must be able to continue from the repo alone. Keep these files current: README.md, CLAUDE.md (under 60 lines), HANDOFF.md, GLOSSARY.md, docs/adr/, docs/SPEC.md (this file), docs/STEPS.md, docs/plan/ (the teaching plan), docs/PATTERNS.md, docs/cases/ (case study 1), content/ (one file for each lesson), marking/ (answer keys), builds/ (build codes), decks/, tools/.
 The repo is public. Leave the learner's name, account IDs and personal details out of it.
 </repo>
 
 <process>
 Follow docs/STEPS.md. One step is one session. HANDOFF.md names the next step and the model for it.
 The course stays on patch 3.30 and PoB v2.69.1 until he finishes it. Link to that PoB release. Teach how the game works first, and numbers second. He learns each topic as it goes live.
-Part 1 is 14 lessons: 1.1 to 1.7, 3.1 to 3.4, 4.9, 9.1 and 11.1. Nothing else is built until the learner has tested part 1 and approved it.
+Part 1 is 14 lessons, 1.1 to 1.7, 3.1 to 3.4, 4.9, 9.1 and 11.1, and case study 1. Nothing else is built until the learner has tested part 1 and approved it.
 Every step ends with the site live, the work pushed and HANDOFF.md current. When a session stops early, the next session continues from the last finished lesson.
 Inside a step, make the choice yourself and write it in HANDOFF.md. Ask first only when a choice spends money, deletes something or changes this file.
 </process>
@@ -185,7 +205,7 @@ Inside a step, make the choice yourself and write it in HANDOFF.md. Ask first on
 <done_when>
 Before each deploy, all of these are true:
 - A fresh engine run gives every PoB number in the lessons and answer keys.
-- Every build code loads in the engine and shows its stated numbers.
+- Every build code loads in the engine and shows its stated numbers. The ten case builds print CASES READY.
 - You did each lesson as the learner, and the steps lead to the stated answers.
 - A script passes: five questions in the right order, sentence length, words from the "Avoid" lists, sources, alt text.
 - Screenshots in light and dark at 1280 pixels show no overlap, and text contrast is 4.5:1 or more.

@@ -32,9 +32,17 @@ _Avoid_: password, unlock key
 The one sentence the learner can say truthfully after a **Topic**. The last question of the topic tests it.
 _Avoid_: objective, goal, target
 
-**Mixed check**:
-Ten old **Questions** with new numbers, asked after every ten **Lessons**. Missed questions come first.
-_Avoid_: revision quiz, recap
+**Case study**:
+About ten **Questions**, from easy to hard, that take one **Case build** apart. One comes after about every ten **Lessons**. It opens with missed questions from earlier lessons.
+_Avoid_: mixed check, build review, revision quiz
+
+**Case build**:
+A real ladder character, copied from poe.ninja on one day and frozen. Only **Case studies** use it.
+_Avoid_: meta build, example build, pro build
+
+**Build map**:
+The diagram in a **Case study**. It has one box for each question. A box shows its number after the learner answers.
+_Avoid_: flowchart, mind map
 
 **In your game**:
 One optional task at the end of a **Lesson**, for the learner's own live character. It has no score and works at any level.
