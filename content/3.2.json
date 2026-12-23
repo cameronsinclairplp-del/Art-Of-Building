@@ -377,13 +377,13 @@
      },
      "ask": "A different build: Righteous Fire. Untick the support gem Burning Damage. Is its line “increased” or “more”? Prove it with a division.",
      "steps": [
-      "Import the build of this question. Read Total DoT DPS on the left side.",
+      "Import the build of this question. Read DoT DPS on the left side.",
       "In the Skills tab, click the group with Righteous Fire.",
-      "Untick Burning Damage. Read Total DoT DPS.",
+      "Untick Burning Damage. Read DoT DPS.",
       "Divide the first number by the second number.",
       "Hold the pointer over Burning Damage, and read its lines."
      ],
-     "key": "Total DoT DPS falls from {before.combinedDps} to {off.combinedDps}. {before.combinedDps} divided by {off.combinedDps} is {before.combinedDps / off.combinedDps|2}. The gem says 34% more Burning Damage, so the line is “more”: almost all of it arrives. An “increased” line of 34% could not do this, because her sum of “increased” for fire damage is {before.increased.fire}%. The small rest comes from the quality of the gem, which is an “increased” line. The rule is the same for damage over time: “more” stands alone."
+     "key": "DoT DPS falls from {before.combinedDps} to {off.combinedDps}. {before.combinedDps} divided by {off.combinedDps} is {before.combinedDps / off.combinedDps|2}. The gem says 34% more Burning Damage, so the line is “more”: almost all of it arrives. An “increased” line of 34% could not do this, because her sum of “increased” for fire damage is {before.increased.fire}%. The small rest comes from the quality of the gem, which is an “increased” line. The rule is the same for damage over time: “more” stands alone."
     }
    ]
   }
