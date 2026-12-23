@@ -32,7 +32,9 @@ function Pic({p}: {p: Picture}) {
 }
 /** The picture of every item and gem that this text names. */
 export function Pictures({all, text}: {all: Picture[]; text: string}) {
-  const here = all.filter(p => text.includes(p.name));
+  // Longest name first, and each one leaves the text: “Arcane Surge” must not show Arc too.
+  let rest = text; const found = new Set([...all].sort((a, b) => b.name.length - a.name.length).filter(p => { const had = rest.includes(p.name); rest = rest.split(p.name).join('·'); return had; }));
+  const here = all.filter(p => found.has(p));
   return here.length ? <ul className="pics" aria-label="Pictures">{here.map(p => <Pic key={p.name} p={p} />)}</ul> : null;
 }
 
