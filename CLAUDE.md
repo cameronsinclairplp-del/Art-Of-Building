@@ -16,7 +16,7 @@ When the user asks for a repair instead of the next step, any model may do it. M
 
 ## Rules that keep the course right
 - Every number comes from the engine. Never write one from memory.
-- One lesson is one file in content/. A commit changes one lesson.
+- One lesson is one file in content/, and one case study is one file in content/cases/. A commit changes one of them.
 - Copy the gold lesson for the type. docs/PATTERNS.md names it.
 - When the same check fails twice for the same reason, stop work on that lesson. Move it to content/held/, write the problem under "Needs Opus High" in HANDOFF.md, and start the next lesson.
 - Change a check only when the check is wrong, and say so in HANDOFF.md. Never weaken a check to pass a lesson.
@@ -35,5 +35,5 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `bash tools/ci/live.sh`: waits for the live site, 10 minutes at most. It must print LIVE
 - `npm run answers`: works out every answer in the engine, and writes marking/ and docs/config-coverage.md
 - `npm run check`: the gate for every lesson. It must print LESSONS READY
-- `npm run build`, then `npm run walk -- 0.0`: does a lesson in a browser as the learner. It must print WALK READY. `SHOTS=folder` saves pictures
+- `npm run build`, then `npm run walk -- 0.0 C1`: does lessons and case studies in a browser as the learner. It must print WALK READY. `SHOTS=folder` saves pictures
 - `npm run dev`, `npm run build`

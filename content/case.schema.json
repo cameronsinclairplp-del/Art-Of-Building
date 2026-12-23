@@ -1,0 +1,55 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "One case study",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["id", "title", "store", "file", "topic", "lead", "see", "steps", "runs", "questions", "map", "boxes", "worth", "written", "marking", "note", "sources", "facts"],
+ "definitions": {
+  "text": {"type": "string", "minLength": 1},
+  "names": {"type": "array", "items": {"$ref": "#/definitions/text"}},
+  "rows": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["label", "run"], "properties": {
+   "label": {"$ref": "#/definitions/text"}, "run": {"$ref": "#/definitions/text"}, "stat": {"$ref": "#/definitions/text"}, "main": {"const": true}, "note": {"$ref": "#/definitions/text"}, "say": {"$ref": "#/definitions/text"}}}},
+  "bars": {"type": "object", "additionalProperties": false, "required": ["rows"], "properties": {
+   "title": {"$ref": "#/definitions/text"}, "stat": {"$ref": "#/definitions/text"}, "show": {"enum": ["0", "1", "m", "K", "p"]}, "loss": {"const": true}, "rows": {"$ref": "#/definitions/rows"}}},
+  "block": {"oneOf": [
+   {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"$ref": "#/definitions/text"}}},
+   {"type": "object", "additionalProperties": false, "required": ["bars"], "properties": {"bars": {"$ref": "#/definitions/bars"}}},
+   {"type": "object", "additionalProperties": false, "required": ["mix"], "properties": {"mix": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["label", "stat", "colour"], "properties": {"label": {"$ref": "#/definitions/text"}, "stat": {"$ref": "#/definitions/text"}, "colour": {"type": "string", "pattern": "^#[0-9A-F]{6}$"}}}}}},
+   {"type": "object", "additionalProperties": false, "required": ["list"], "properties": {"list": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["big", "name", "text"], "properties": {"big": {"$ref": "#/definitions/text"}, "name": {"$ref": "#/definitions/text"}, "text": {"$ref": "#/definitions/text"}}}}}}
+  ]},
+  "answer": {"oneOf": [
+   {"type": "object", "additionalProperties": false, "required": ["numbers"], "properties": {"numbers": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["label", "number"], "properties": {"label": {"$ref": "#/definitions/text"}, "number": {"$ref": "#/definitions/text"}}}}}},
+   {"type": "object", "additionalProperties": false, "required": ["rule", "choices"], "properties": {
+    "rule": {"oneOf": [
+     {"type": "object", "additionalProperties": false, "required": ["highest"], "properties": {"highest": {"$ref": "#/definitions/text"}}},
+     {"type": "object", "additionalProperties": false, "required": ["lowest"], "properties": {"lowest": {"$ref": "#/definitions/text"}}},
+     {"type": "object", "additionalProperties": false, "required": ["fact", "source"], "properties": {"fact": {"type": "integer", "minimum": 0, "maximum": 3}, "source": {"type": "string", "pattern": "^https://"}}}]},
+    "choices": {"type": "array", "minItems": 3, "maxItems": 4, "items": {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"$ref": "#/definitions/text"}, "run": {"$ref": "#/definitions/text"}, "stat": {"$ref": "#/definitions/text"}}}}}}
+  ]}
+ },
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"type": "string", "pattern": "^C\\d+$"},
+  "title": {"$ref": "#/definitions/text"},
+  "store": {"type": "string", "pattern": "^case-[a-z0-9-]+$"},
+  "file": {"type": "string", "pattern": "^builds/cases/.+\\.xml$"},
+  "topic": {"type": "integer", "minimum": 1, "maximum": 14},
+  "lead": {"$ref": "#/definitions/text"},
+  "see": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["label", "value"], "properties": {"label": {"$ref": "#/definitions/text"}, "value": {"$ref": "#/definitions/text"}}}},
+  "steps": {"$ref": "#/definitions/names"},
+  "runs": {"type": "object", "required": ["base"], "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"do": {"type": "array", "items": {"type": "array", "minItems": 1}}}}},
+  "questions": {"type": "array", "minItems": 8, "maxItems": 11, "items": {"type": "object", "additionalProperties": false, "required": ["topic", "box", "ask", "steps", "answer", "hint", "why"], "properties": {
+   "topic": {"type": "integer", "minimum": 1, "maximum": 14}, "box": {"$ref": "#/definitions/text"}, "ask": {"$ref": "#/definitions/text"}, "sub": {"$ref": "#/definitions/text"},
+   "steps": {"$ref": "#/definitions/names"}, "answer": {"$ref": "#/definitions/answer"}, "hint": {"$ref": "#/definitions/text"}, "why": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/block"}}}}},
+  "map": {"type": "object", "additionalProperties": false, "required": ["top", "damage", "defence", "foot"], "properties": {"top": {"$ref": "#/definitions/names"}, "damage": {"$ref": "#/definitions/names"}, "defence": {"$ref": "#/definitions/names"}, "foot": {"$ref": "#/definitions/names"}}},
+  "boxes": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["name", "value"], "properties": {
+   "name": {"$ref": "#/definitions/text"}, "value": {"$ref": "#/definitions/text"}, "until": {"$ref": "#/definitions/text"}, "secret": {"const": true},
+   "picture": {"type": "object", "additionalProperties": false, "required": ["src", "alt"], "properties": {"src": {"type": "string", "pattern": "^https://(cdn\\.poedb\\.tw|web\\.poecdn\\.com|www\\.poewiki\\.net)/"}, "alt": {"$ref": "#/definitions/text"}}}}}},
+  "worth": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/bars"}},
+  "written": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["ask"], "properties": {"ask": {"$ref": "#/definitions/text"}, "topic": {"type": "integer", "minimum": 1, "maximum": 14}, "box": {"$ref": "#/definitions/text"}}, "dependencies": {"box": ["topic"], "topic": ["box"]}}},
+  "marking": {"type": "object", "additionalProperties": false, "required": ["build", "rules", "facts"], "properties": {"build": {"$ref": "#/definitions/text"}, "rules": {"$ref": "#/definitions/names"}, "facts": {"$ref": "#/definitions/names"}}},
+  "note": {"$ref": "#/definitions/text"},
+  "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["name", "url"], "properties": {"name": {"$ref": "#/definitions/text"}, "url": {"type": "string", "pattern": "^https://"}}}},
+  "facts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["number", "source"], "properties": {"number": {"$ref": "#/definitions/text"}, "source": {"$ref": "#/definitions/text"}}}}
+ }
+}

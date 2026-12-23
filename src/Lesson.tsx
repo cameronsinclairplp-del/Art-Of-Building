@@ -2,7 +2,6 @@
 import {useEffect, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
-import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {TextArea} from '@astryxdesign/core/TextArea';
@@ -14,6 +13,7 @@ import {course, isDone, loadBuild, loadLesson, topicName} from './course';
 import {markBlock, stuckBlock} from './copy';
 import {Band, Copy, Pictures, Rich, Steps} from './ui';
 import {Checked, Task} from './Question';
+import {Stuck} from './Stuck';
 import {Diagram} from './Diagram';
 
 export type Warm = {key: string; from: string; v: Version; code: string; pictures: L['pictures']};
@@ -29,19 +29,6 @@ export async function pickWarm(now: string): Promise<Warm | null> {
   if (!best) return null;
   const l = await loadLesson(best.id), v = l.questions[best.i].versions[1];
   return {key: best.key, from: best.id, v, code: v.code ?? l.build.code, pictures: l.pictures};
-}
-
-function Stuck({l, n, warm}: {l: L; n: number; warm: Warm | null}) {
-  const [words, setWords] = useState(''), [said, say] = useState('');
-  const keep = () => {
-    if (!words.trim()) { say('Type what confuses you first.'); return; }
-    set(s => ({notes: [...s.notes, {lesson: l.id, screen: SCREENS[n], text: words.trim()}]})); setWords(''); say('Saved for the learner report.');
-  };
-  return <Card><Collapsible trigger={<b>I’m stuck</b>} defaultIsOpen={false}><div className="stuck">
-    <TextArea label="What confuses you?" value={words} onChange={setWords} rows={3} width="100%" />
-    <div className="row"><Copy label="Copy for Claude" done="Copied. Paste it into a new Claude chat." text={() => stuckBlock(l, n, words, n === 0 && warm ? warm : undefined)} />
-      <div className="copy"><Button label="Save for the builder" onClick={keep} /><span role="status"><Text type="supporting" color="secondary">{said}</Text></span></div></div>
-  </div></Collapsible></Card>;
 }
 
 function WarmUp({w}: {w: Warm}) {
@@ -120,7 +107,7 @@ export function Lesson({id, screen}: {id: string; screen?: number}) {
       <div className="nav"><Button label="Back" onClick={() => go(n - 1)} isDisabled={n === low} />
         {n === 0 && <Button label="Skip the warm-up" onClick={() => go(1)} />}
         {n < 11 ? <Button label="Next" variant="primary" onClick={() => go(n + 1)} /> : <Button label="Finish the lesson" variant="primary" onClick={finish} />}</div>
-      <Stuck l={l} n={n} warm={warm} />
+      <Stuck lesson={l.id} screen={SCREENS[n]} text={words => stuckBlock(l, n, words, n === 0 && warm ? warm : undefined)} />
     </main>
   </>;
 }

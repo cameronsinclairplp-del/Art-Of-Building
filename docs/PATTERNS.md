@@ -82,3 +82,15 @@ The gate stops a lesson when a screen or a diagram position shows an answer of q
 ## Before you push a lesson
 
 Run the commands of CLAUDE.md: answers, check, build, walk with `SHOTS=folder`, then tools/ci/check.sh. Look at screen 2 in the pictures. When the steps use a window of PoB, do them one more way in the engine: lesson 11.1 checked “Craft item...” this way.
+
+## A case study
+
+Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md gives the inputs. content/case.schema.json holds the form.
+- `runs`: each test is a list of changes to the build in `file`. `base` has no change. All the text can use every run: {noShield.raw.TotalEHP}. A raw name is a name in PoB's output.
+- `questions`: 8 to 11 that the page checks. `answer` is `numbers` (one or two boxes to type in) or `choices` with a `rule`. `highest` and `lowest` let the engine decide. A choice can have its own `stat`, and a choice without a run says "the same". `fact` needs a source.
+- `why` is a list of blocks: `text`, `bars`, `mix` (one strip with shares) and `list` (a large number, a name and a reason). `loss` in `bars` shows how much is gone against `base`.
+- `boxes` and `map`: one box for each question. `until` is the name before the answer, and `secret` hides the picture. Neither may give the answer away.
+- `written`: two answers at the end. In case studies 2 to 10 they are questions 5 and 10 of the plan, so give each one a `topic` and a `box`. Together with the checked questions that makes ten.
+- `store` is the browser key of his answers. Never change it after the case study is live.
+- Short forms for numbers: |m is 5.49M, |K is 135k, |p is a share in per cent.
+- Then add its line to `cases` in content/course.json, run `npm run answers`, `npm run check`, `npm run build` and `npm run walk -- C2`.

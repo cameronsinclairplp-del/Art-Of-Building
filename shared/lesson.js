@@ -27,10 +27,10 @@ export const startOf = diagram => diagram.controls.map(c => c.start || 0).join('
 // The numbers of a swap sheet: the eight numbers that matter, and what a swap can break.
 const SHEET = ['hitDps', 'combinedDps', 'hitsPerSecond', 'critChance', 'life', 'energyShield', 'effectiveHitPool', 'lowestMaxHit', 'resist', 'resistCap', 'manaCostPerSecond', 'manaRegenPerSecond', 'str', 'strNeeded', 'dex', 'dexNeeded', 'int', 'intNeeded'];
 
-const group = (numbers, place) => Object.fromEntries(Object.entries(numbers).filter(([k]) => k.startsWith(place + '/')).map(([k, v]) => [k.slice(place.length + 1), v]));
+export const group = (numbers, place) => Object.fromEntries(Object.entries(numbers).filter(([k]) => k.startsWith(place + '/')).map(([k, v]) => [k.slice(place.length + 1), v]));
 
 // Which choice is right. The engine decides, unless the answer is a fact with a source.
-function rightChoice(answer, runs) {
+export function rightChoice(answer, runs) {
   const r = answer.rule;
   if (r.fact !== undefined) return r.fact;
   if (r.change) {
@@ -40,8 +40,8 @@ function rightChoice(answer, runs) {
     if (at < 0) throw new Error(`the number goes "${is}", and no choice says so`);
     return at;
   }
-  const stat = r.highest || r.lowest, vals = answer.choices.map(c => look(`${c.run}.${stat}`, runs));
-  const best = r.highest ? Math.max(...vals) : Math.min(...vals);
+  const stat = r.highest || r.lowest, vals = answer.choices.map(c => c.run ? look(`${c.run}.${c.stat || stat}`, runs) : NaN); // A choice without a run says "the same".
+  const real = vals.filter(v => !Number.isNaN(v)), best = r.highest ? Math.max(...real) : Math.min(...real);
   if (vals.filter(v => Math.abs(v - best) <= Math.abs(best) * 0.02).length > 1) throw new Error('two choices are within 2% of each other');
   return vals.indexOf(best);
 }

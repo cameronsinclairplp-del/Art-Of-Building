@@ -121,7 +121,7 @@ Quizlet: at least one tab-separated .txt deck for each topic, made when that top
 </marking>
 
 <case_studies>
-Ten case studies, one after about every ten lessons. Each one takes a real ladder build apart, so that he learns to read any build by himself. Case study 1 is finished and live: public/cases/case-01.html is the pattern for the other nine, and tools/cases/case-01.lua works out its answers. He can do it before the course is built.
+Ten case studies, one after about every ten lessons. Each one takes a real ladder build apart, so that he learns to read any build by himself. Case study 1 is finished and live: content/cases/C1.json is the pattern for the other nine, and npm run answers works out its answers. He can do it before the course is built.
 The builds are in builds/cases/. Read its README.md first. ladder.md shows which ascendancies play each skill.
 1. Ask about ten questions on the case build, from easy to hard, about half on damage and half on defence. Between them they cover:
    - the main source of damage, and the number in PoB that shows it
@@ -204,7 +204,7 @@ Progress stays in the browser. Give a "Back up progress" button that copies a co
 <repo>
 github.com/cameronsinclairplp-del/Art-Of-Building, public. The site is https://cameronsinclairplp-del.github.io/Art-Of-Building/. The capital letters matter in the base path.
 How work goes live: a session pushes to main or to its own claude/ branch. GitHub brings the branch into main, runs tools/ci/check.sh, and publishes dist/ only when the check passes. So main always holds the newest work, and the live site always holds the last good version. This is built. "bash tools/ci/live.sh" waits until a push is live.
-Any later session must be able to continue from the repo alone. Keep these files current: README.md (the learner's page), CLAUDE.md (under 60 lines), HANDOFF.md, GLOSSARY.md, docs/adr/, docs/SPEC.md (this file), docs/STEPS.md, docs/DECK-PROMPT.md, docs/plan/ (the teaching plan), docs/PATTERNS.md, content/ (one file for each lesson), marking/ (answer keys), builds/ (build codes), public/ (files that go live as they are: the starter lesson, case study 1, the decks), tools/.
+Any later session must be able to continue from the repo alone. Keep these files current: README.md (the learner's page), CLAUDE.md (under 60 lines), HANDOFF.md, GLOSSARY.md, docs/adr/, docs/SPEC.md (this file), docs/STEPS.md, docs/DECK-PROMPT.md, docs/plan/ (the teaching plan), docs/PATTERNS.md, content/ (one file for each lesson and each case study), marking/ (answer keys), builds/ (build codes), public/ (files that go live as they are: the decks, and two pages that open the new address of the starter lesson and case study 1), tools/.
 The repo is public. Leave the learner's name, account IDs, personal details and learner reports out of it.
 </repo>
 

@@ -3,10 +3,12 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Ajv from 'ajv';
 import {KINDS, answersOf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
+import {answersOfCase, packCase} from '../../shared/case.js';
 import {PLACE, show} from '../../shared/numbers.js';
 import {ROOT, json, optionNames, course} from './files.mjs';
 
-const valid = new Ajv({allErrors: false, strict: false}).compile(json(join(ROOT, 'content/lesson.schema.json')));
+const form = name => new Ajv({allErrors: false, strict: false}).compile(json(join(ROOT, 'content', name)));
+const valid = form('lesson.schema.json'), validCase = form('case.schema.json');
 const stopped = /These have no right use in a lesson, so the check stops them: ([^\n]+)\./.exec(readFileSync(join(ROOT, 'GLOSSARY.md'), 'utf8'))[1].split(', ');
 const stop = new RegExp(`\\b(${stopped.map(w => w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|')})(s|es)?\\b`, 'i');
 const known = optionNames(), map = course();
@@ -32,6 +34,30 @@ function texts(l) {
   return out;
 }
 
+// A fresh engine run against marking/.
+function compared(marking, fresh) {
+  const bad = [], say = t => bad.push(t);
+  for (const key of new Set([...Object.keys(fresh), ...Object.keys(marking.runs)])) {
+    if (!fresh[key] || !marking.runs[key]) { say(`run ${key} is not the same in the lesson and in marking/. Run npm run answers`); continue; }
+    const walk = (a, b, at) => { for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
+      if (typeof a?.[k] === 'object' || typeof b?.[k] === 'object') walk(a?.[k], b?.[k], `${at}.${k}`);
+      else if (!close(a?.[k], b?.[k])) say(`wrong number: ${at}.${k} is ${b?.[k]} in marking/, and the engine says ${a?.[k]}`);
+    } };
+    walk(fresh[key], marking.runs[key], key);
+  }
+  return bad;
+}
+// The words and the hand-typed numbers in a list of texts.
+function wording(all, facts) {
+  const bad = [], say = t => bad.push(t);
+  for (const {at, t, max} of all) {
+    for (const s of sentences(t)) if (words(s) > max) say(`${at}: ${words(s)} words in one sentence, and ${max} is the most: "${s}"`);
+    const w = stop.exec(t); if (w) say(`${at}: the word "${w[0]}" is stopped in GLOSSARY.md`);
+    for (const m of t.replace(PLACE, '').replace(/\]\([^)\s]*\)/g, ']').matchAll(/\d[\d.,]*/g)) { const n = m[0].replace(/[.,]+$/, ''); if (!facts.has(n)) say(`${at}: the number ${n} is typed by hand. Take it from a run, or list it in "facts" with its source`); }
+  }
+  return bad;
+}
+
 /** Everything that is wrong with one lesson. An empty list means that it can go live. */
 export function problems(l, marking, fresh) {
   const bad = [], say = t => bad.push(t);
@@ -53,14 +79,7 @@ export function problems(l, marking, fresh) {
 
   // Numbers: a fresh engine run against marking/.
   if (!marking) return [...bad, 'marking/ has no file for it. Run npm run answers'];
-  for (const key of new Set([...Object.keys(fresh), ...Object.keys(marking.runs)])) {
-    if (!fresh[key] || !marking.runs[key]) { say(`run ${key} is not the same in the lesson and in marking/. Run npm run answers`); continue; }
-    const walk = (a, b, at) => { for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
-      if (typeof a?.[k] === 'object' || typeof b?.[k] === 'object') walk(a?.[k], b?.[k], `${at}.${k}`);
-      else if (!close(a?.[k], b?.[k])) say(`wrong number: ${at}.${k} is ${b?.[k]} in marking/, and the engine says ${a?.[k]}`);
-    } };
-    walk(fresh[key], marking.runs[key], key);
-  }
+  bad.push(...compared(marking, fresh));
   let packed;
   try {
     const now = answersOf(l, fresh);
@@ -72,11 +91,7 @@ export function problems(l, marking, fresh) {
 
   // Words.
   const all = texts(l), facts = new Set(l.facts.map(f => f.number)), whole = all.map(x => x.t).join('\n');
-  for (const {at, t, max} of all) {
-    for (const s of sentences(t)) if (words(s) > max) say(`${at}: ${words(s)} words in one sentence, and ${max} is the most: "${s}"`);
-    const w = stop.exec(t); if (w) say(`${at}: the word "${w[0]}" is stopped in GLOSSARY.md`);
-    for (const m of t.replace(PLACE, '').replace(/\]\([^)\s]*\)/g, ']').matchAll(/\d[\d.,]*/g)) { const n = m[0].replace(/[.,]+$/, ''); if (!facts.has(n)) say(`${at}: the number ${n} is typed by hand. Take it from a run, or list it in "facts" with its source`); }
-  }
+  bad.push(...wording(all, facts));
   for (let n = 1; n <= 11; n++) {
     if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => words(`${packed.diagram.intro} ${o.say || ''}`) > 80 && say('screen 2 has more than 80 words'))); continue; }
     if (words(screenText(packed, n)) > 80) say(`screen ${n} has ${words(screenText(packed, n))} words, and 80 is the most`);
@@ -103,5 +118,44 @@ export function problems(l, marking, fresh) {
 export function together(list) {
   const bad = [], first = {};
   for (const l of list) for (const t of l.terms) { const k = t.name.toLowerCase(); if (first[k]) bad.push(`"${t.name}" is defined in ${first[k]} and again in ${l.id}`); else first[k] = l.id; }
+  return bad;
+}
+
+// Every text of a case study that the learner reads.
+function caseTexts(c) {
+  const out = [], add = (at, t, max = 25) => t && out.push({at, t, max});
+  add('title', c.title); add('start', c.lead); c.see.forEach(s => { add('start', s.label); add('start', s.value); }); c.steps.forEach(t => add('start', t, 20)); add('note', c.note.replace(/\d+\/\d+\/\d+|v?\d+(\.\d+)+/g, '')); // a date and a version are not game numbers
+  const bars = (at, b) => { add(at, b.title); b.rows.forEach(r => { add(at, r.label); add(at, r.note); add(at, r.say); }); };
+  c.questions.forEach((q, i) => { const at = `question ${i + 1}`;
+    add(at, q.ask); add(at, q.sub); q.steps.forEach(t => add(at + ' step', t, 20)); add(at, q.hint); (q.answer.choices || []).forEach(x => add(at, x.text)); (q.answer.numbers || []).forEach(x => add(at, x.label));
+    q.why.forEach(b => { add(at, b.text); if (b.bars) bars(at, b.bars); (b.mix || []).forEach(m => add(at, m.label)); (b.list || []).forEach(x => { add(at, x.big); add(at, x.name); add(at, x.text); }); });
+  });
+  Object.entries(c.boxes).forEach(([k, b]) => { add(`box ${k}`, b.name); add(`box ${k}`, b.value); add(`box ${k}`, b.until); });
+  c.worth.forEach(w => bars('results', w)); c.written.forEach(w => add('written answer', w.ask));
+  return out;
+}
+
+/** Everything that is wrong with one case study. An empty list means that it can go live. */
+export function caseProblems(c, marking, fresh) {
+  if (!validCase(c)) { const e = validCase.errors[0]; return [`the file does not follow case.schema.json: ${e.instancePath || 'the case study'} ${e.message}${e.params.additionalProperty ? ` (${e.params.additionalProperty})` : ''}`]; }
+  const bad = [], say = t => bad.push(t), listed = map.cases.find(x => x.id === c.id);
+  if (!listed) say(`content/course.json has no case study ${c.id}`); else if (listed.title !== c.title) say('content/course.json has another title for it');
+  // One box on the build map for each question. A written answer can be one of the ten questions: then it has a topic and a box too.
+  const asked = [...c.questions, ...c.written].map(q => q.box).filter(Boolean), placed = Object.values(c.map).flat();
+  if (asked.length < 10 || asked.length > 11) say(`it has ${asked.length} questions, and it needs ten or eleven`);
+  for (const b of new Set([...asked, ...placed, ...Object.keys(c.boxes)])) for (const [where, list] of [['question', asked], ['place on the map', placed], ['entry in "boxes"', Object.keys(c.boxes)]]) {
+    const n = list.filter(x => x === b).length; if (n !== 1) say(`the box "${b}" has ${n || 'no'} ${where}${n > 1 ? 's' : ''}. It needs one`);
+  }
+  if (!marking) return [...bad, 'marking/ has no file for it. Run npm run answers'];
+  bad.push(...compared(marking, fresh));
+  try {
+    const now = answersOfCase(c, fresh);
+    now.forEach((a, i) => { if (JSON.stringify(a) !== JSON.stringify(marking.answers[i])) say(`wrong answer: question ${i + 1} is ${JSON.stringify(marking.answers[i])} in marking/, and the engine says ${JSON.stringify(a)}`);
+      // A box that waits must not show the right choice.
+      const b = c.boxes[c.questions[i].box]; if (a.text && b && (b.until || b.name).toLowerCase() === a.text.toLowerCase()) say(`question ${i + 1}: its box on the map shows the answer`); });
+    const p = packCase(c, {...marking, answers: now, runs: fresh});
+    p.questions.forEach((q, i) => (q.numbers || []).forEach(n => { if ([q.ask, q.sub, q.hint, ...q.steps].join('\n').includes(show(n.number))) say(`question ${i + 1} shows its answer, ${show(n.number)}`); }));
+  } catch (e) { return [...bad, `a number in the text does not work: ${e.message}`]; }
+  bad.push(...wording(caseTexts(c), new Set(c.facts.map(f => f.number))));
   return bad;
 }

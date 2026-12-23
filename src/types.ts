@@ -22,8 +22,18 @@ export type Lesson = {
 };
 export type Topic = {id: number; name: string; outcome: string; lessons: string[]};
 export type Course = {
-  part1: string[]; cases: {id: string; title: string; href: string; minutes: number; after: string}[]; topics: Topic[];
+  part1: string[]; cases: {id: string; title: string; minutes: number; after: string; topic: number; store: string; count: number}[]; topics: Topic[];
   decks: {file: string; topic: number; cards: number}[];
   live: {id: string; topic: number; title: string; minutes: number}[];
   terms: {name: string; meaning: string; lesson: string}[]; sources: {name: string; url: string; lesson: string}[];
+};
+
+export type Bars = {title?: string; rows: {label: string; value: string; width: number; main?: boolean; note?: string}[]};
+export type Block = {text?: string; bars?: Bars; mix?: {label: string; colour: string; width: number; value: string}[]; list?: {big: string; name: string; text: string}[]};
+export type CaseQuestion = {topic: number; box: string; ask: string; sub?: string; steps: string[]; hint: string; why: Block[]; numbers?: {label: string; number: number}[]; choices?: string[]; choice?: number};
+export type Box = {name: string; value: string; until?: string; secret?: boolean; picture?: {src: string; alt: string}};
+export type Case = {
+  id: string; title: string; store: string; topic: number; lead: string; code: string; see: {label: string; value: string}[]; steps: string[];
+  questions: CaseQuestion[]; map: Record<'top' | 'damage' | 'defence' | 'foot', string[]>; boxes: Record<string, Box>; worth: Bars[]; written: {ask: string; topic?: number; box?: string}[];
+  marking: {build: string; rules: string[]; facts: string[]}; note: string; sources: {name: string; url: string}[];
 };

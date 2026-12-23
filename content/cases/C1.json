@@ -1,0 +1,1481 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C1",
+ "title": "Penance Brand, taken apart",
+ "store": "case-1-penance-brand",
+ "file": "builds/cases/01-penance-brand.xml",
+ "topic": 3,
+ "lead": "This is a real level 95 Elementalist from the Covens ladder. Find what makes her strong. Then choose what to take for your own build.",
+ "see": [
+  {
+   "label": "Combined DPS",
+   "value": "{base.raw.CombinedDPS|m}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Combined DPS must show about {base.raw.CombinedDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": [
+    [
+     "ignite"
+    ]
+   ]
+  },
+  "noAsh": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Ash"
+    ],
+    [
+     "ignite"
+    ]
+   ]
+  },
+  "noAnger": {
+   "do": [
+    [
+     "gemOff",
+     "Anger"
+    ],
+    [
+     "ignite"
+    ]
+   ]
+  },
+  "noWand": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "ignite"
+    ]
+   ]
+  },
+  "noCurse": {
+   "do": [
+    [
+     "gemOff",
+     "Flammability"
+    ],
+    [
+     "ignite"
+    ]
+   ]
+  },
+  "noShaper": {
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ]
+   ]
+  },
+  "shaperAlways": {
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ],
+    [
+     "typeModifier",
+     "Hits always Ignite"
+    ]
+   ]
+  },
+  "shaperAllDamage": {
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ],
+    [
+     "typeModifier",
+     "All Damage can Ignite"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noBelt": {
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noPit": {
+   "do": [
+    [
+     "takeOff",
+     "Head"
+    ]
+   ]
+  },
+  "noHeralds": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Thunder"
+    ],
+    [
+     "gemOff",
+     "Herald of Ash"
+    ],
+    [
+     "gemOff",
+     "Herald of Purity"
+    ],
+    [
+     "gemOff",
+     "Herald of Ice"
+    ],
+    [
+     "gemOff",
+     "Herald of Agony"
+    ]
+   ]
+  },
+  "noGolems": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Chaos Golem"
+    ],
+    [
+     "gemOff",
+     "Summon Lightning Golem"
+    ],
+    [
+     "gemOff",
+     "Summon Stone Golem"
+    ],
+    [
+     "gemOff",
+     "Summon Flame Golem"
+    ]
+   ]
+  },
+  "noLight": {
+   "do": [
+    [
+     "takeOffJewel",
+     "The Light of Meaning"
+    ]
+   ]
+  },
+  "swift": {
+   "do": [
+    [
+     "swapGem",
+     "Ignite Proliferation",
+     "Swift Affliction",
+     20,
+     20
+    ]
+   ]
+  },
+  "focus": {
+   "do": [
+    [
+     "swapGem",
+     "Ignite Proliferation",
+     "Elemental Focus",
+     20,
+     20
+    ]
+   ]
+  },
+  "concentrated": {
+   "do": [
+    [
+     "swapGem",
+     "Ignite Proliferation",
+     "Concentrated Effect",
+     20,
+     20
+    ]
+   ]
+  },
+  "noShell": {
+   "do": [
+    [
+     "gemOff",
+     "Vaal Molten Shell"
+    ]
+   ]
+  },
+  "blockCounted": {
+   "do": [
+    [
+     "config",
+     "DisableEHPGainOnBlock",
+     false
+    ]
+   ]
+  },
+  "noFrenzy": {
+   "do": [
+    [
+     "config",
+     "useFrenzyCharges",
+     false
+    ]
+   ]
+  },
+  "noBringer": {
+   "do": [
+    [
+     "click",
+     "Bringer of Ruin"
+    ]
+   ]
+  },
+  "noMastermind": {
+   "do": [
+    [
+     "click",
+     "Mastermind of Discord"
+    ]
+   ]
+  },
+  "noElementalist": {
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ],
+    [
+     "click",
+     "Bringer of Ruin"
+    ],
+    [
+     "click",
+     "Mastermind of Discord"
+    ],
+    [
+     "click",
+     "Liege of the Primordial"
+    ]
+   ]
+  },
+  "reap": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Reap",
+     20,
+     20
+    ]
+   ]
+  },
+  "contraction": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Flameblast of Contraction",
+     20,
+     20
+    ]
+   ]
+  },
+  "flameblast": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Flameblast",
+     20,
+     20
+    ]
+   ]
+  },
+  "exsanguinate": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Exsanguinate",
+     20,
+     20
+    ]
+   ]
+  },
+  "knives": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Ethereal Knives",
+     20,
+     20
+    ]
+   ]
+  },
+  "hexblast": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Hexblast",
+     20,
+     20
+    ]
+   ]
+  },
+  "massacre": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Ethereal Knives of the Massacre",
+     20,
+     20
+    ]
+   ]
+  },
+  "fireball": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Fireball",
+     20,
+     20
+    ]
+   ]
+  },
+  "bladefall": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Bladefall",
+     20,
+     20
+    ]
+   ]
+  },
+  "arc": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Arc",
+     20,
+     20
+    ]
+   ]
+  },
+  "tendrils": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Lightning Tendrils of Eccentricity",
+     20,
+     20
+    ]
+   ]
+  },
+  "vortex": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Vortex",
+     20,
+     20
+    ]
+   ]
+  },
+  "drain": {
+   "do": [
+    [
+     "swapGem",
+     "Penance Brand",
+     "Essence Drain",
+     20,
+     20
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 3,
+   "box": "ignite",
+   "ask": "What deals most of the damage?",
+   "steps": [
+    "Look at the numbers on the left side of PoB.",
+    "Compare Hit DPS, Ignite DPS and Burning Ground DPS."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "raw.IgniteDPS"
+    },
+    "choices": [
+     {
+      "text": "The hit of the brand",
+      "run": "base",
+      "stat": "raw.TotalDPS"
+     },
+     {
+      "text": "The ignite on the boss",
+      "run": "base"
+     },
+     {
+      "text": "The burning ground",
+      "run": "base",
+      "stat": "raw.BurningGroundDPS"
+     }
+    ]
+   },
+   "hint": "Read the three numbers again. Look for the largest one.",
+   "why": [
+    {
+     "bars": {
+      "stat": "raw.IgniteDPS",
+      "show": "m",
+      "rows": [
+       {
+        "label": "Ignite",
+        "run": "base",
+        "main": true
+       },
+       {
+        "label": "Burning ground",
+        "run": "base",
+        "stat": "raw.BurningGroundDPS"
+       },
+       {
+        "label": "Hit of the brand",
+        "run": "base",
+        "stat": "raw.TotalDPS"
+       },
+       {
+        "label": "Poison",
+        "run": "base",
+        "stat": "raw.TotalPoisonDPS"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The ignite deals {base.raw.IgniteDPS / base.raw.CombinedDPS|p} of all damage. The hit deals {base.raw.TotalDPS / base.raw.CombinedDPS|p}. Its main job is to start the ignite. So read Ignite DPS first in this build."
+    },
+    {
+     "text": "The burning ground comes from Flame Surge, a second skill."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "weak",
+   "ask": "Which damage type kills her with the smallest hit?",
+   "steps": [
+    "Stay on the left side of PoB.",
+    "Read Phys Max Hit, Fire Max Hit, Cold Max Hit, Lightning Max Hit and Chaos Max Hit."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.PhysicalMaximumHitTaken"
+    },
+    "choices": [
+     {
+      "text": "Lightning damage",
+      "run": "base",
+      "stat": "raw.LightningMaximumHitTaken"
+     },
+     {
+      "text": "Chaos damage",
+      "run": "base",
+      "stat": "raw.ChaosMaximumHitTaken"
+     },
+     {
+      "text": "Physical damage",
+      "run": "base"
+     }
+    ]
+   },
+   "hint": "The lowest maximum hit is the weak point.",
+   "why": [
+    {
+     "bars": {
+      "show": "0",
+      "rows": [
+       {
+        "label": "Physical",
+        "run": "base",
+        "stat": "raw.PhysicalMaximumHitTaken",
+        "main": true
+       },
+       {
+        "label": "Chaos",
+        "run": "base",
+        "stat": "raw.ChaosMaximumHitTaken"
+       },
+       {
+        "label": "Fire",
+        "run": "base",
+        "stat": "raw.FireMaximumHitTaken"
+       },
+       {
+        "label": "Lightning",
+        "run": "base",
+        "stat": "raw.LightningMaximumHitTaken"
+       },
+       {
+        "label": "Cold",
+        "run": "base",
+        "stat": "raw.ColdMaximumHitTaken"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Maximum hit is the biggest single hit that she survives. Her lowest one is physical. So a boss with one big physical hit is her biggest danger."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "extra",
+   "ask": "Penance Brand has no fire damage of its own. Where does most of her fire come from?",
+   "steps": [
+    "Items tab: hold the mouse over the wand. Read the lines that start with “Gain”.",
+    "Skills tab: untick Herald of Ash. Read Ignite DPS. Then tick it again.",
+    "Do the same with Anger, and then with Flammability."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "inIgnite.Fire"
+    },
+    "choices": [
+     {
+      "text": "The aura, Anger",
+      "run": "noAnger"
+     },
+     {
+      "text": "The wand and Herald of Ash",
+      "run": "noAsh"
+     },
+     {
+      "text": "The curse, Flammability",
+      "run": "noCurse"
+     }
+    ]
+   },
+   "hint": "Look for the words “as Extra Fire Damage”. Which two texts have them?",
+   "why": [
+    {
+     "bars": {
+      "title": "Fire in one explosion",
+      "stat": "inIgnite.Fire",
+      "show": "K",
+      "rows": [
+       {
+        "label": "Everything on",
+        "run": "base"
+       },
+       {
+        "label": "Without Anger",
+        "run": "noAnger"
+       },
+       {
+        "label": "Without the wand",
+        "run": "noWand",
+        "main": true
+       },
+       {
+        "label": "Without Herald of Ash",
+        "run": "noAsh",
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "text": "This is her damage chain. The gem converts 50% of its physical damage to lightning. The wand adds 48% of physical damage as extra cold, 39% as extra fire and 19% as extra lightning. Herald of Ash adds 49% as extra fire."
+    },
+    {
+     "text": "**Converted** changes damage that is already there. **Gained as extra** adds new damage and removes nothing. So look for “gain as extra” first."
+    },
+    {
+     "text": "Flammability adds no fire. It lowers the fire resistance of the enemy."
+    }
+   ]
+  },
+  {
+   "topic": 13,
+   "box": "shaper",
+   "ask": "Shaper of Flames has two lines. Which line gives more damage here?",
+   "sub": "Many players take it because every hit ignites. Choose first. Then test it.",
+   "steps": [
+    "Tree tab: click Shaper of Flames to remove it. Read Ignite DPS.",
+    "Configuration tab: find Custom Modifiers. Type **Hits always Ignite** in the box. Read Ignite DPS.",
+    "Replace that text with **All Damage can Ignite**. Read Ignite DPS again.",
+    "Empty the box. Click Shaper of Flames to take it back."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "raw.IgniteDPS"
+    },
+    "choices": [
+     {
+      "text": "Hits always Ignite",
+      "run": "shaperAlways"
+     },
+     {
+      "text": "All Damage can Ignite",
+      "run": "shaperAllDamage"
+     },
+     {
+      "text": "They are worth the same"
+     }
+    ]
+   },
+   "hint": "Test both lines. One of them moves Ignite DPS much more.",
+   "why": [
+    {
+     "bars": {
+      "stat": "raw.IgniteDPS",
+      "show": "m",
+      "rows": [
+       {
+        "label": "Without the notable",
+        "run": "noShaper"
+       },
+       {
+        "label": "Only “Hits always Ignite”",
+        "run": "shaperAlways"
+       },
+       {
+        "label": "Only “All Damage can Ignite”",
+        "run": "shaperAllDamage",
+        "main": true
+       },
+       {
+        "label": "Both lines",
+        "run": "base",
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "text": "Normally, only fire damage ignites. This is what one explosion of the brand contains:"
+    },
+    {
+     "mix": [
+      {
+       "label": "Fire",
+       "stat": "base.inIgnite.share.Fire",
+       "colour": "#FF7A45"
+      },
+      {
+       "label": "Lightning",
+       "stat": "base.inIgnite.share.Lightning",
+       "colour": "#FFD84D"
+      },
+      {
+       "label": "Cold",
+       "stat": "base.inIgnite.share.Cold",
+       "colour": "#6FD0F7"
+      },
+      {
+       "label": "Physical",
+       "stat": "base.inIgnite.share.Physical",
+       "colour": "#C9C9D1"
+      }
+     ]
+    },
+    {
+     "text": "The second line lets the other {100 - base.inIgnite.share.Fire|0}% ignite too. That is the real reason for this match."
+    },
+    {
+     "text": "The first line adds little. The brand hits {base.raw.Speed|1} times each second, and an ignite lasts {base.raw.IgniteDuration|1} seconds. Even with a {noShaper.raw.IgniteChance}% chance, one ignite is almost always active."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "block",
+   "ask": "Which item holds up her hit pool the most?",
+   "steps": [
+    "Items tab: set Weapon 2, the shield, to None. Read Effective Hit Pool.",
+    "Put the shield back. Do the same test with the body armour.",
+    "Put it back. Do the same test with the belt."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.TotalEHP"
+    },
+    "choices": [
+     {
+      "text": "The shield",
+      "run": "noShield"
+     },
+     {
+      "text": "The armour",
+      "run": "noBody"
+     },
+     {
+      "text": "The belt",
+      "run": "noBelt"
+     }
+    ]
+   },
+   "hint": "Look for the lowest hit pool after you take an item off.",
+   "why": [
+    {
+     "bars": {
+      "stat": "raw.TotalEHP",
+      "show": "0",
+      "rows": [
+       {
+        "label": "Nothing taken off",
+        "run": "base"
+       },
+       {
+        "label": "Without the belt",
+        "run": "noBelt"
+       },
+       {
+        "label": "Without the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Without the shield",
+        "run": "noShield",
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "text": "The shield is Aegis Aurora. Without it, she blocks {noShield.raw.EffectiveBlockChance|0}% of attacks, down from {base.raw.EffectiveBlockChance|0}%. She blocks {noShield.raw.EffectiveSpellBlockChance|0}% of spells, down from {base.raw.EffectiveSpellBlockChance|0}%."
+    },
+    {
+     "text": "A blocked hit deals no damage. So block is her first layer of defence."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "heralds",
+   "ask": "Which group multiplies the damage the most?",
+   "steps": [
+    "Skills tab: untick the five heralds. Four are in the body armour group, and Herald of Agony is in the weapon group. Read Ignite DPS. Then tick them again.",
+    "Do the same with the four golems in the gloves group.",
+    "Items tab: set Weapon 1, the wand, to None. Read Ignite DPS."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.IgniteDPS"
+    },
+    "choices": [
+     {
+      "text": "The four golems",
+      "run": "noGolems"
+     },
+     {
+      "text": "The one wand",
+      "run": "noWand"
+     },
+     {
+      "text": "The five heralds",
+      "run": "noHeralds"
+     }
+    ]
+   },
+   "hint": "Look for the lowest Ignite DPS after you switch a group off.",
+   "why": [
+    {
+     "bars": {
+      "stat": "raw.IgniteDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Without the five heralds",
+        "run": "noHeralds",
+        "main": true
+       },
+       {
+        "label": "Without the wand",
+        "run": "noWand"
+       },
+       {
+        "label": "Without the four golems",
+        "run": "noGolems"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Each herald counts many times. Herald of Ash adds 49% of her physical damage as extra fire. Herald of Purity gives 31% more physical damage."
+    },
+    {
+     "text": "Then the tree counts the heralds. Each one adds 15% increased damage from Discord Artisan, 8% from Reservation Mastery, and 5% from each of two Endbringers."
+    },
+    {
+     "text": "This is the plan of the build: get many heralds, then take every point that counts heralds."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "armour",
+   "ask": "She blocks one attack. How much energy shield does she get back?",
+   "steps": [
+    "Items tab: hold the mouse over Aegis Aurora. Find the line about block.",
+    "Read Armour on the left side of PoB.",
+    "Work out the answer."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Energy shield for each block",
+      "number": "base.raw.EnergyShieldOnBlock"
+     }
+    ]
+   },
+   "hint": "The line says: Recover Energy Shield equal to 2% of Armour when you Block. Work out 2% of {base.raw.Armour}.",
+   "why": [
+    {
+     "text": "**2% of {base.raw.Armour} armour = {base.raw.EnergyShieldOnBlock} energy shield.** Five blocks fill her whole energy shield of {base.raw.EnergyShield}."
+    },
+    {
+     "bars": {
+      "stat": "raw.EnergyShieldOnBlock",
+      "show": "0",
+      "rows": [
+       {
+        "label": "With The Light of Meaning",
+        "run": "base",
+        "main": true,
+        "say": "{base.raw.EnergyShieldOnBlock} for each block",
+        "note": "{base.raw.Armour} armour"
+       },
+       {
+        "label": "Without this jewel",
+        "run": "noLight",
+        "say": "{noLight.raw.EnergyShieldOnBlock} for each block",
+        "note": "{noLight.raw.Armour} armour"
+       }
+      ]
+     }
+    },
+    {
+     "text": "So armour does two jobs. It cuts physical hits, and it sets the size of each recovery. That is why she gives a whole jewel socket to armour."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "brand",
+   "ask": "Replace Ignite Proliferation. Which support kills a boss faster?",
+   "steps": [
+    "Skills tab: open the group with Penance Brand.",
+    "Change Ignite Proliferation to one of these gems, at level 20 and quality 20.",
+    "Read Hit DPS and Ignite DPS. Then test the next gem."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "raw.IgniteDPS"
+    },
+    "choices": [
+     {
+      "text": "Elemental Focus",
+      "run": "focus"
+     },
+     {
+      "text": "Swift Affliction",
+      "run": "swift"
+     },
+     {
+      "text": "Concentrated Effect",
+      "run": "concentrated"
+     }
+    ]
+   },
+   "hint": "Which number shows the main damage of this build? Question 1 gave the answer.",
+   "why": [
+    {
+     "bars": {
+      "title": "Ignite DPS with each gem",
+      "stat": "raw.IgniteDPS",
+      "show": "m",
+      "rows": [
+       {
+        "label": "Swift Affliction",
+        "run": "swift",
+        "main": true,
+        "note": "Hit DPS −{swift.raw.TotalDPS % base.raw.TotalDPS}"
+       },
+       {
+        "label": "Ignite Proliferation (now)",
+        "run": "base"
+       },
+       {
+        "label": "Concentrated Effect",
+        "run": "concentrated",
+        "note": "Hit DPS +{concentrated.raw.TotalDPS % base.raw.TotalDPS}"
+       },
+       {
+        "label": "Elemental Focus",
+        "run": "focus",
+        "note": "Hit DPS +{focus.raw.TotalDPS % base.raw.TotalDPS}"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Two of these gems raise Hit DPS and ruin the build. Elemental Focus stops the skill from igniting."
+    },
+    {
+     "text": "**You gain** {swift.raw.IgniteDPS % base.raw.IgniteDPS} Ignite DPS with Swift Affliction. **You lose** two things that the DPS number does not show. The ignite lasts {swift.raw.IgniteDuration|1} seconds, down from {base.raw.IgniteDuration|1}. It also stops spreading to nearby enemies."
+    },
+    {
+     "text": "On the ladder, 43% of these players use Ignite Proliferation and 37% use Swift Affliction. The first clears packs better. The second kills bosses faster."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "pool",
+   "ask": "Her hit pool says “Guard”. How far can this number move with the same gear?",
+   "steps": [
+    "Skills tab: untick Vaal Molten Shell. Read Effective Hit Pool. This is A. Tick the gem again.",
+    "Configuration tab: type **EHP gain** in the search box.",
+    "Untick “Disable EHP gain when hit”. Read Effective Hit Pool. This is B. Tick the box again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "A: shell off",
+      "number": "noShell.raw.TotalEHP"
+     },
+     {
+      "label": "B: box unticked",
+      "number": "blockCounted.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "A is lower than {base.raw.TotalEHP}. B is higher.",
+   "why": [
+    {
+     "bars": {
+      "stat": "raw.TotalEHP",
+      "show": "0",
+      "rows": [
+       {
+        "label": "A: Molten Shell off",
+        "run": "noShell"
+       },
+       {
+        "label": "As imported",
+        "run": "base"
+       },
+       {
+        "label": "B: energy shield from block counted",
+        "run": "blockCounted",
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "text": "One character has three hit pools. The word “Guard” means that PoB counts Molten Shell as always active. In a fight it ends, and it needs time to come back."
+    },
+    {
+     "text": "The ticked box leaves out the {base.raw.EnergyShieldOnBlock} energy shield from each block. poe.ninja ticked this box in all ten builds that I took from it."
+    },
+    {
+     "text": "So compare two hit pools only when both count the same things. Against one huge hit, read the maximum hit: {base.raw.PhysicalMaximumHitTaken} physical with the shell, and {noShell.raw.PhysicalMaximumHitTaken} without it."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "frenzy",
+   "ask": "Take off Pit Fighter’s Helm. Ignite DPS does not move. Is this item useless?",
+   "steps": [
+    "Items tab: find Wickerman, then the Head slot. Read the text of Pit Fighter’s Helm.",
+    "Set the slot to None. Read Ignite DPS. Then put the item back.",
+    "Configuration tab: untick “Do you use Frenzy Charges?”. Read Ignite DPS."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 0,
+     "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/01-penance-brand.xml"
+    },
+    "choices": [
+     {
+      "text": "No, it is the cause of a tick"
+     },
+     {
+      "text": "Yes, she can sell it now"
+     },
+     {
+      "text": "No, it gives hidden life"
+     }
+    ]
+   },
+   "hint": "Read the item text. Then look for the same words in the Configuration tab.",
+   "why": [
+    {
+     "bars": {
+      "stat": "raw.IgniteDPS",
+      "show": "m",
+      "rows": [
+       {
+        "label": "As imported",
+        "run": "base"
+       },
+       {
+        "label": "Helm off, tick still on",
+        "run": "noPit"
+       },
+       {
+        "label": "Helm off, tick off",
+        "run": "noFrenzy",
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "text": "PoB does not check where Frenzy Charges come from. It only reads the tick. The helm is the cause: 18% chance to gain a Frenzy Charge when you Block."
+    },
+    {
+     "text": "Without the helm, the tick is false, and the true number is {noFrenzy.raw.IgniteDPS % base.raw.IgniteDPS|0} lower. So find the cause of every tick in a build that you import."
+    },
+    {
+     "text": "This also joins her two halves. Block gives charges, and charges give damage."
+    }
+   ]
+  },
+  {
+   "topic": 13,
+   "box": "ascendancy",
+   "ask": "What can a Deadeye give Ethereal Knives, but not Penance Brand?",
+   "sub": "On the ladder, 99% of Penance Brand players are Elementalists. For Ethereal Knives of the Massacre it is 82%, and 7% are Deadeyes.",
+   "steps": [
+    "Read two Deadeye notables. Ricochet: “Skills Chain +1 times”. Endless Munitions: “Skills fire 2 additional Projectiles”.",
+    "Use the first check from [the starter lesson](#/starter), the trigger. Can the skill do what the text asks for?"
+   ],
+   "answer": {
+    "rule": {
+     "fact": 2,
+     "source": "https://poedb.tw/us/Deadeye"
+    },
+    "choices": [
+     {
+      "text": "Heralds and golems"
+     },
+     {
+      "text": "Ignites and fire"
+     },
+     {
+      "text": "Chains and projectiles"
+     }
+    ]
+   },
+   "hint": "A brand sits on an enemy. Knives fly.",
+   "why": [
+    {
+     "text": "These are the ascendancies that play Ethereal Knives of the Massacre, with one reason for each:"
+    },
+    {
+     "list": [
+      {
+       "big": "82%",
+       "name": "Elementalist",
+       "text": "Bringer of Ruin makes herald buffs 66% stronger."
+      },
+      {
+       "big": "7%",
+       "name": "Deadeye",
+       "text": "Ricochet makes the knives chain."
+      },
+      {
+       "big": "3%",
+       "name": "Pathfinder",
+       "text": "Master Distiller can add 47% of physical damage as extra chaos."
+      },
+      {
+       "big": "2%",
+       "name": "Chieftain",
+       "text": "Hinekora, Death’s Fury can make killed enemies explode."
+      }
+     ]
+    },
+    {
+     "text": "An ascendancy is a valid choice when its text changes something that your skill does. The knives fire projectiles, so more ascendancies fit them."
+    },
+    {
+     "text": "A brand is not a projectile. This build also needs four Elementalist notables. Without them, the ignite falls by {noElementalist.raw.IgniteDPS % base.raw.IgniteDPS|0}. So the ladder shows no second choice for it."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "ascendancy"
+  ],
+  "damage": [
+   "extra",
+   "heralds",
+   "brand",
+   "shaper",
+   "ignite"
+  ],
+  "defence": [
+   "block",
+   "armour",
+   "pool",
+   "weak"
+  ],
+  "foot": [
+   "frenzy"
+  ]
+ },
+ "boxes": {
+  "ascendancy": {
+   "name": "Elementalist",
+   "value": "Four notables hold {noElementalist.raw.IgniteDPS % base.raw.IgniteDPS|0} of the ignite",
+   "until": "Ascendancy",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/ElemancerIcon.webp",
+    "alt": "Bringer of Ruin"
+   }
+  },
+  "extra": {
+   "name": "Extra damage types",
+   "value": "The wand and Herald of Ash add the fire",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/UberMavenWand.webp",
+    "alt": "The wand"
+   }
+  },
+  "heralds": {
+   "name": "Six heralds",
+   "value": "Without five: −{noHeralds.raw.IgniteDPS % base.raw.IgniteDPS|0}",
+   "until": "The multiplier",
+   "secret": true,
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/HeraldofAsh.webp",
+    "alt": "Herald of Ash"
+   }
+  },
+  "brand": {
+   "name": "Penance Brand",
+   "value": "Swift Affliction: +{swift.raw.IgniteDPS % base.raw.IgniteDPS} on bosses",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+    "alt": "Penance Brand"
+   }
+  },
+  "shaper": {
+   "name": "Shaper of Flames",
+   "value": "{noShaper.raw.IgniteDPS|m} becomes {base.raw.IgniteDPS|m}",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/IgniteSpecialisation.webp",
+    "alt": "Shaper of Flames"
+   }
+  },
+  "ignite": {
+   "name": "Ignite",
+   "value": "{base.raw.IgniteDPS|m} each second",
+   "until": "Main damage",
+   "secret": true,
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IgniteProliferation.webp",
+    "alt": "Ignite Proliferation"
+   }
+  },
+  "block": {
+   "name": "Block",
+   "value": "{base.raw.EffectiveBlockChance|0}% of attacks, {base.raw.EffectiveSpellBlockChance|0}% of spells",
+   "until": "First layer",
+   "secret": true,
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldStrIntUnique7unique.webp",
+    "alt": "Aegis Aurora"
+   }
+  },
+  "armour": {
+   "name": "Armour",
+   "value": "{base.raw.EnergyShieldOnBlock} energy shield for each block",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/AfflictionJewel.webp",
+    "alt": "The Light of Meaning"
+   }
+  },
+  "pool": {
+   "name": "Hit pool",
+   "value": "{noShell.raw.TotalEHP|K}, {base.raw.TotalEHP|K} or {blockCounted.raw.TotalEHP|K}",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/EnergisedFortress.webp",
+    "alt": "Energy shield"
+   }
+  },
+  "weak": {
+   "name": "Weak point",
+   "value": "Physical hit: {base.raw.PhysicalMaximumHitTaken}",
+   "secret": true
+  },
+  "frenzy": {
+   "name": "Block gives Frenzy Charges",
+   "value": "They give {base.raw.IgniteDPS % noFrenzy.raw.IgniteDPS|0} more ignite",
+   "until": "A hidden link",
+   "secret": true,
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Viscera/PinnacleAndMapBosses/VisceraGladiatorHelmet.webp",
+    "alt": "Pit Fighter’s Helm"
+   }
+  }
+ },
+ "worth": [
+  {
+   "title": "Ignite DPS that she loses without it",
+   "stat": "raw.IgniteDPS",
+   "rows": [
+    {
+     "label": "Shaper of Flames",
+     "run": "noShaper",
+     "main": true
+    },
+    {
+     "label": "Five herald gems",
+     "run": "noHeralds",
+     "main": true
+    },
+    {
+     "label": "Helmet with built-in supports",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Wand, Grace of the Goddess",
+     "run": "noWand"
+    },
+    {
+     "label": "Flammability",
+     "run": "noCurse"
+    },
+    {
+     "label": "Four golems",
+     "run": "noGolems"
+    },
+    {
+     "label": "Mastermind of Discord",
+     "run": "noMastermind"
+    },
+    {
+     "label": "Bringer of Ruin",
+     "run": "noBringer"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Aegis Aurora, the shield",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Body armour",
+     "run": "noBody",
+     "main": true
+    },
+    {
+     "label": "Molten Shell",
+     "run": "noShell"
+    },
+    {
+     "label": "Four golems",
+     "run": "noGolems"
+    },
+    {
+     "label": "The Light of Meaning",
+     "run": "noLight"
+    },
+    {
+     "label": "Belt",
+     "run": "noBelt"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "ask": "Keep her gear and her tree. Replace Penance Brand with another skill, at level 20 and quality 20. Which skill do you take? What does Ignite DPS become? Why does the skill fit or fail?"
+  },
+  {
+   "ask": "What do you take from her for your own build? Name one thing for damage and one for defence. What does each one cost you?"
+  }
+ ],
+ "marking": {
+  "build": "The build: level 95 Elementalist with Penance Brand, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS}, Ignite DPS {base.raw.IgniteDPS}, Burning Ground DPS {base.raw.BurningGroundDPS}, effective hit pool {base.raw.TotalEHP}, maximum hits {base.raw.PhysicalMaximumHitTaken} physical, {base.raw.FireMaximumHitTaken} fire, {base.raw.ChaosMaximumHitTaken} chaos, block {base.raw.EffectiveBlockChance|0}% attacks and {base.raw.EffectiveSpellBlockChance|0}% spells, armour {base.raw.Armour}, energy shield {base.raw.EnergyShield}, life {base.raw.Life}.",
+  "rules": [
+   "Mark the reason, not the taste. Written 1 passes with an Ignite DPS within 2% of the list below and a reason from the four checks: trigger, damage, place, price. A skill that is not on the list passes on the reason. Written 2 passes when each choice names a real loss.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Ignite DPS with another skill at level 20, quality 20: Reap {reap.raw.IgniteDPS|m}, Flameblast of Contraction {contraction.raw.IgniteDPS|m}, Flameblast {flameblast.raw.IgniteDPS|m}, Exsanguinate {exsanguinate.raw.IgniteDPS|m}, Ethereal Knives {knives.raw.IgniteDPS|m}, Hexblast {hexblast.raw.IgniteDPS|m}, Ethereal Knives of the Massacre {massacre.raw.IgniteDPS|m}, Fireball {fireball.raw.IgniteDPS|m}, Bladefall {bladefall.raw.IgniteDPS|m}, Arc {arc.raw.IgniteDPS|m}, Lightning Tendrils of Eccentricity {tendrils.raw.IgniteDPS|m}, Vortex {vortex.raw.IgniteDPS|m}, Essence Drain {drain.raw.IgniteDPS|m}.",
+   "Without these, Ignite DPS falls by: Shaper of Flames {noShaper.raw.IgniteDPS % base.raw.IgniteDPS|0}, five heralds {noHeralds.raw.IgniteDPS % base.raw.IgniteDPS|0}, helmet {noHelmet.raw.IgniteDPS % base.raw.IgniteDPS|0}, wand {noWand.raw.IgniteDPS % base.raw.IgniteDPS|0}, Flammability {noCurse.raw.IgniteDPS % base.raw.IgniteDPS|0}, four golems {noGolems.raw.IgniteDPS % base.raw.IgniteDPS|0}, Mastermind of Discord {noMastermind.raw.IgniteDPS % base.raw.IgniteDPS|0}, Bringer of Ruin {noBringer.raw.IgniteDPS % base.raw.IgniteDPS|0}.",
+   "Without these, effective hit pool falls by: shield {noShield.raw.TotalEHP % base.raw.TotalEHP|0}, body armour {noBody.raw.TotalEHP % base.raw.TotalEHP|0}, Molten Shell {noShell.raw.TotalEHP % base.raw.TotalEHP|0}, golems {noGolems.raw.TotalEHP % base.raw.TotalEHP|0}, The Light of Meaning {noLight.raw.TotalEHP % base.raw.TotalEHP|0}, belt {noBelt.raw.TotalEHP % base.raw.TotalEHP|0}.",
+   "The main build of this course is Lightning Tendrils of Eccentricity with Marylene’s Fallacy on an Elementalist. It deals its damage with hits, not with ignite. So block, armour that feeds energy shield, heralds and golems can carry over. Shaper of Flames and damage over time multiplier do not."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. Her name is removed. Ladder shares are from the same day.",
+ "sources": [
+  {
+   "name": "Shaper of Flames",
+   "url": "https://poedb.tw/us/Shaper_of_Flames"
+  },
+  {
+   "name": "Penance Brand",
+   "url": "https://poedb.tw/us/Penance_Brand"
+  },
+  {
+   "name": "Aegis Aurora",
+   "url": "https://poedb.tw/us/Aegis_Aurora"
+  },
+  {
+   "name": "the poe.ninja list",
+   "url": "https://poe.ninja/poe1/builds/covens?class=Elementalist&skills=Penance+Brand&min-ehp=100000&min-dps=1000000&max-dps=50000000&sort=dps"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1",
+   "source": "A question, a slot or a line of the text. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "2",
+   "source": "Aegis Aurora: 2% of Armour; the slot Weapon 2; and Endless Munitions. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "5",
+   "source": "Endbringer. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "8",
+   "source": "Reservation Mastery. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "15",
+   "source": "Discord Artisan. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "18",
+   "source": "Pit Fighter’s Helm. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "19",
+   "source": "The wand: extra lightning. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "20",
+   "source": "The gem level and quality of the test. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "31",
+   "source": "Herald of Purity with her herald effect: more physical damage. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "39",
+   "source": "The wand: extra fire. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "47",
+   "source": "Master Distiller. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "48",
+   "source": "The wand: extra cold. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "49",
+   "source": "Herald of Ash with her herald effect: extra fire. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "50",
+   "source": "Penance Brand: 50% of physical damage converted to lightning. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "66",
+   "source": "Bringer of Ruin: herald buffs. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "95",
+   "source": "The level of the character. PoB v2.69.1, builds/cases/01-penance-brand.xml"
+  },
+  {
+   "number": "3",
+   "source": "Ethereal Knives of the Massacre: Pathfinder. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "7",
+   "source": "Ethereal Knives of the Massacre: Deadeye. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "37",
+   "source": "Swift Affliction. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "43",
+   "source": "Ignite Proliferation. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "82",
+   "source": "Ethereal Knives of the Massacre: Elementalist. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "99",
+   "source": "Penance Brand played by Elementalists. poe.ninja, 23/12/2026"
+  }
+ ]
+}

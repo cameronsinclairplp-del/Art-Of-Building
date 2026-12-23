@@ -1,13 +1,13 @@
 // The blocks of text that go to Claude, and the learner report.
 import {KIND_NAMES, SCREENS, screenText, versionText} from '../shared/lesson.js';
 import {show} from '../shared/numbers.js';
-import type {Lesson, Version} from './types';
-import {answerOf, get} from './store';
-import {SITE, course, isDone, loadBuild, loadLesson, topicName} from './course';
+import type {Case, Lesson, Version} from './types';
+import {answerOf, get, getCase} from './store';
+import {SITE, course, isDone, loadBuild, loadCase, loadLesson, topicName} from './course';
 
 const ABOUT = 'Path of Exile 1, patch 3.30, Path of Building (PoB) v2.69.1';
 const link = (id: string, screen?: number) => `${SITE}#/lesson/${id}${screen === undefined ? '' : '/' + screen}`;
-const plain = (s: string) => s.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '$1 ($2)');
+const plain = (s: string) => s.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '$1 ($2)').replace(/\[([^\]]+)\]\(#[^)\s]+\)/g, '$1');
 
 const RULES = `MARKING RULES
 1. Mark the reason, not the words. PoB numbers pass within 2%, simulator results within 15%, and live prices pass on the method.
@@ -42,6 +42,21 @@ ${await loadBuild(v?.code ?? l.build.code)}
 `;
 }
 
+const caseName = (c: Case) => `"Case study ${c.id.slice(1)}: ${c.title}" (${ABOUT})`;
+
+export function caseStuck(c: Case, i: number, words: string) {
+  const q = c.questions[i], s = getCase(c.store), tried = s.tried[i] ?? [];
+  const screen = q ? `Question ${i + 1}: ${plain([q.ask, q.sub].filter(Boolean).join(' '))}\nSteps on the screen: ${q.steps.map((t, n) => `${n + 1}. ${plain(t)}`).join(' ')}\n${q.choices ? `Choices: ${q.choices.join(' / ')}\n` : ''}My tries so far: ${tried.map(t => (typeof t === 'number' ? q.choices?.[t] : t)).join(', ') || 'none'}`
+    : i < 0 ? `Screen: the start\n${c.steps.map((t, n) => `${n + 1}. ${plain(t)}`).join(' ')}` : `Screen: the results\n${c.written.map((w, n) => `${n + 1}. ${w.ask}`).join('\n')}`;
+  return `I am stuck in ${caseName(c)}.\n${screen}\nWhat confuses me: ${words.trim() || '(not written)'}\n\n${c.marking.build}\n\nExplain it in short, plain sentences for someone who is learning, with one small example.${q && !s.done[i] ? ' Do not give me the answer to the question.' : ''}\n`;
+}
+
+export function caseMark(c: Case) {
+  const s = getCase(c.store), rules = [...c.marking.rules, `At the end, give one score code, such as ${c.id}-RH. It has one letter for each written answer: R is right, H is right after the hint, W is wrong.`];
+  return `Mark my answers for ${caseName(c)}.\n\n${c.marking.build}\n\nMy ${c.questions.length} questions, first try: ${c.questions.map((q, i) => `${i + 1} ${s.first[i] === true ? 'right' : s.first[i] === undefined ? 'not done' : 'wrong'} (${topicName(q.topic)})`).join(', ')}.\n
+${c.written.map((w, i) => `Written ${i + 1}. ${w.ask}\nMy answer: ${s.w[i]?.trim() || '(empty)'}`).join('\n\n')}\n\nMARKING RULES\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n\nFACTS FROM THE ENGINE\n${c.marking.facts.join('\n')}\n`;
+}
+
 export async function report() {
   const s = get(), out = ['LEARNER REPORT, Art of Building', '', 'SCORES'];
   const missed: string[] = [];
@@ -54,7 +69,13 @@ export async function report() {
       if (m === 'H' || m === 'W') missed.push(`${id} question ${i + 1} (${KIND_NAMES[q.kind]}, ${topicName(l.topic)}), ${m === 'H' ? 'right after a hint' : 'wrong'}: ${plain(q.versions[0].ask)}${answerOf(id, i).tries.length ? ` Tried: ${answerOf(id, i).tries.join(', ')}.` : ''}${q.versions[0].number !== undefined ? ` Answer: ${show(q.versions[0].number)}.` : ''}`);
     });
   }
-  for (const c of course.cases) if (isDone(c.id)) out.push(`Case study ${c.id.slice(1)}: done, Claude ${s.codes[c.id] ?? 'not marked yet'}`);
+  for (const {id, store} of course.cases) {
+    const mine = getCase(store), tried = Object.keys(mine.first).length;
+    if (!tried && !isDone(id)) continue;
+    const c = await loadCase(id), name = `Case study ${id.slice(1)}`;
+    out.push(`${name} ${c.title}: ${tried ? `${Object.values(mine.first).filter(x => x === true).length} of ${c.questions.length} right on the first try` : 'done'}, Claude ${s.codes[id] ?? 'not marked yet'}`);
+    c.questions.forEach((q, i) => { if (mine.first[i] === false || mine.first[i] === 'shown') missed.push(`${name} question ${i + 1} (${topicName(q.topic)}), ${mine.first[i] === 'shown' ? 'answer shown' : 'not right on the first try'}: ${plain(q.ask)}`); });
+  }
   for (const [k, w] of Object.entries(s.warm)) if (w.mark !== 'R') missed.push(`Warm-up from ${k.split('/')[0]} question ${Number(k.split('/')[1]) + 1}: ${w.mark === 'H' ? 'right after a hint' : 'wrong'}`);
   if (out.length === 3) out.push('No lesson yet.');
   out.push('', 'MISSED QUESTIONS', ...(missed.length ? missed : ['None.']), '', 'NOTES FOR THE BUILDER', ...(s.notes.length ? s.notes.map(n => `${n.lesson}, ${n.screen}: ${n.text}`) : ['None.']));

@@ -32,15 +32,34 @@ export const setAnswer = (id: string, i: number, a: Partial<Answer>) => set(s =>
   return {answers: {...s.answers, [id]: all}};
 });
 
+// A case study keeps its answers under its own key. Case study 1 was a page of its own first, and his answers from it still work.
+export type CaseState = {at: number; done: Record<string, 1>; first: Record<string, true | false | 'shown'>; tried: Record<string, (number | string)[]>; w: string[]};
+export const emptyCase: CaseState = {at: -1, done: {}, first: {}, tried: {}, w: ['', '']};
+const cases = new Map<string, CaseState>();
+export function getCase(key: string): CaseState {
+  if (!cases.has(key)) { let x: unknown; try { x = JSON.parse(localStorage.getItem(key) || '{}'); } catch { x = {}; } cases.set(key, {...emptyCase, ...(isState(x) ? (x as Partial<CaseState>) : {})}); }
+  return cases.get(key)!;
+}
+export function setCase(key: string, change: Partial<CaseState>) {
+  const next = {...getCase(key), ...change}; cases.set(key, next);
+  try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* A private window can refuse. The page still works. */ }
+  tell();
+}
+export const useCase = (key: string) => useSyncExternalStore(f => { heard.add(f); return () => heard.delete(f); }, () => getCase(key));
+addEventListener('storage', e => { if (e.key?.startsWith('case-')) { cases.delete(e.key); tell(); } });
+const savedCases = () => Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('case-')).map(k => [k, getCase(k)]));
+
 // Letters outside English must survive, so go through bytes.
-export const backup = () => 'AOB1-' + btoa(Array.from(new TextEncoder().encode(JSON.stringify(state)), b => String.fromCharCode(b)).join(''));
+export const backup = () => 'AOB1-' + btoa(Array.from(new TextEncoder().encode(JSON.stringify({...state, cases: savedCases()})), b => String.fromCharCode(b)).join(''));
 export function restore(code: string) {
   const m = /^AOB1-([A-Za-z0-9+/=]+)$/.exec(code.replace(/\s/g, ''));
   if (!m) return false;
   try {
     const x = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), c => c.charCodeAt(0))));
     if (!isState(x)) return false;
-    set(() => ({...empty, ...x})); return true;
+    const {cases: old, ...rest} = x as Partial<State> & {cases?: Record<string, CaseState>};
+    set(() => ({...empty, ...rest})); for (const [k, v] of Object.entries(old ?? {})) if (k.startsWith('case-')) setCase(k, {...emptyCase, ...v});
+    return true;
   } catch { return false; }
 }
 

@@ -128,6 +128,14 @@ function M.pool(base, itemLevel, kind, want)
 end
 
 function M.takeOff(slot) assert(build.itemsTab.slots[slot], "no slot: " .. slot):SetSelItemId(0); refresh() end
+-- Takes a jewel out of its socket on the tree, by a part of its name.
+function M.takeOffJewel(name)
+  for slot, s in pairs(build.itemsTab.slots) do
+    local item = s.selItemId and s.selItemId ~= 0 and build.itemsTab.items[s.selItemId]
+    if item and (item.title or item.name):find(name, 1, true) then return M.takeOff(slot) end
+  end
+  error("no jewel: " .. name)
+end
 
 -- Reads the first number of one modifier on the item in a slot. text is a part of its line.
 function M.line(slot, text)

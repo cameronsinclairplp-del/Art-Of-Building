@@ -6,6 +6,9 @@ local json = require("dkjson")
 local changes = {
   main = E.main, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique,
   custom = function(how) assert(how == "off", 'write ["custom", "off"]'); E.customOff() end,
+  -- A case study lets the learner type one modifier in the Custom Modifiers box. A practice build has none.
+  typeModifier = function(text) E.config({ customMods = text }) end,
+  takeOffJewel = E.takeOffJewel,
   config = function(name, value) E.config({ [name] = value }) end,
   gemLevel = function(name, n) E.gem(name, { level = n }) end,
   gemQuality = function(name, n) E.gem(name, { quality = n }) end,
@@ -19,16 +22,28 @@ local function tidy(v)
   if v ~= v or v == math.huge or v == -math.huge then return nil end
   return tonumber(string.format("%.6g", v))
 end
+-- How much of each damage type one average hit puts into the ignite, and its share in percent.
+local function inIgnite(o)
+  local t, sum = { share = {} }, 0
+  for _, k in ipairs({ "Fire", "Lightning", "Cold", "Physical" }) do
+    local lo, hi = o["Ignite" .. k .. "Min"] or 0, o["Ignite" .. k .. "Max"] or 0
+    t[k] = lo + (hi - lo) * (o.IgniteRollAverage or 0) / 100; sum = sum + t[k]
+  end
+  for _, k in ipairs({ "Fire", "Lightning", "Cold", "Physical" }) do t.share[k] = sum > 0 and t[k] / sum * 100 or 0 end
+  return t
+end
 local f = assert(io.open(os.getenv("JOBS"), "r")); local jobs = json.decode(f:read("*a")); f:close()
 local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line
+    local pool, line, ignite
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
       -- "line" changes nothing. It reads the number of a modifier on an item: ["line", "Belt", "to Lightning Resistance"].
-      if step[1] == "pool" then pool = E.pool(unpack(step, 2))
+      -- "ignite" changes nothing. It reads what goes into the ignite: ["ignite"].
+      if step[1] == "ignite" then ignite = true
+      elseif step[1] == "pool" then pool = E.pool(unpack(step, 2))
       elseif step[1] == "line" then line = E.line(unpack(step, 2))
       else
         local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
@@ -36,7 +51,7 @@ for _, job in ipairs(jobs) do
       end
     end
     local s, o = E.stats(), E.raw()
-    s.pool, s.line = pool, line
+    s.pool, s.line, s.inIgnite = pool, line, ignite and inIgnite(o) or nil
     -- The numbers in the boxes of the Configuration tab.
     s.config = {}
     for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end

@@ -1,40 +1,53 @@
 # Handoff
 
 ## Learn now
-1. Lesson 1.5, "Configuration tab: tell PoB the truth about the fight": https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5 (about 15 minutes). Do all of it.
-2. Look at the other four gold lessons. Open each one, move the diagram and read question 1 (about 10 minutes):
-   - 3.2, "Increased" adds, "more" multiplies: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.2
+Part 1 is live: 14 lessons and case study 1. You test it now, about 6 hours in all.
+1. The starter lesson, if it is not done yet: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/starter (about 10 minutes).
+2. Part 1, in this order. "Continue" on Home opens the next one (about 5 hours; one lesson takes 15 to 30 minutes):
+   - 1.1, Import a build and find the nine tabs: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.1
+   - 1.2, Read the eight numbers that matter: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.2
+   - 1.3, Items tab: what does each item give?: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.3
+   - 1.4, Skills tab: a support gem helps only its own group: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.4
+   - 1.5, Configuration tab: tell PoB the truth about the fight: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5
+   - 1.6, Calcs tab: see how PoB gets a number: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.6
+   - 1.7, Tree tab: add points and find the strongest one: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.7
+   - 3.1, Base damage and added damage: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.1
+   - 3.2, “Increased” adds, “more” multiplies: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.2
+   - 3.3, Cast speed and pulses: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.3
+   - 3.4, Critical strike chance: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.4
    - 4.9, Infused Channelling against Faster Casting: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/4.9
    - 9.1, Read a swap: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/9.1
    - 11.1, Levelling sceptre with spell gem levels: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/11.1
-3. Say if the look is right. Step 5 starts when you say yes. Press "Save for the builder" in "I'm stuck" for each thing that is wrong.
-Lesson 0.0, the starter lesson and case study 1 stay on Home, if they are not done yet.
+3. Case study 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C1 (about 35 minutes). Your answers from the old page are still there, in the same browser.
+4. Save a note for everything that is wrong or not clear: "I'm stuck", then "Save for the builder".
+5. Press "Learner report" on Home. Paste it under the first line of the next session.
 
 ## Next session
-Step 5: the rest of part 1. The look check comes first: the learner says that the look is right, or his message waives the check. If he wants changes to the look, make them first as a repair.
-- Model: Opus 5.6
+Step 6: changes from the test. It starts when you have done part 1.
+- Model: Fable 5.2
 - Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
-- Paste: `Do the next step in HANDOFF.md.`
+- Paste: `Do the next step in HANDOFF.md.` Paste the learner report under it.
 
 ## Where the step is
-Step 5 is in work. Done: all 9 lessons, 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. Next: the starter lesson and case study 1 move into the site.
+Step 6 has not started. Step 5 is finished.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
 - The PoB engine: setup takes about 30 seconds, and the first check passes.
 - The pipeline: a push to main or to a claude/ branch is checked on GitHub, and then published. Both ways were tested on 23/12/2026. GitHub Pages is on, the first version is live, and live.sh printed LIVE.
 - A cold start: a fresh clone, a fresh engine (26 seconds) and the parts of the site all work.
-- Three pages in public/: the starter lesson, the starter deck and case study 1.
+- The starter deck in public/decks/.
 - Three start builds in builds/source/, with account IDs removed.
-- Ten case builds in builds/cases/, checked in the engine. tools/cases/case-01.lua works out the answers of case study 1.
+- Ten case builds in builds/cases/, checked in the engine. 
 
 - Step 1, the base: the site, the lesson file, the check and lesson 0.0. The first page of the site is replaced.
 - Step 2, the practice builds: 14 builds in builds/practice/, their table in builds/README.md, the three repairs in marking/repairs.md, and the map of the PoB code in docs/pob-map/.
 - Step 3, the teaching plan: docs/plan/topic-01.md to topic-14.md hold 102 lessons, and docs/plan/cases.md holds case studies 2 to 10. Each of the 72 options has a lesson. docs/plan/README.md says how to read the plan, and what the builders must add to the engine.
 - Step 4, the look and the gold lessons: the design of the site, a diagram that the learner moves, and five gold lessons: 1.5 (PoB), 3.2 (damage), 4.9 (gems), 9.1 (trade-offs) and 11.1 (craft). docs/PATTERNS.md says how to copy them. The walk passes for all six lessons in light and in dark.
+- Step 5, the rest of part 1: lessons 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. The starter lesson and case study 1 are pages of the site, and each old address opens the new page.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -58,6 +71,12 @@ Step 5 is in work. Done: all 9 lessons, 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. 
 - A question can hold `copy`: a label and a text for another tool. The page shows a button that copies it. The check does not read the text for numbers, because the other tool made it.
 - When a step holds a link, the card says "Do this" and the answer box has no "in PoB".
 - The practice builds open the Calcs tab on socket group 1, not on the main skill. So a Calcs step says: set Socket Group to the group with the skill.
+- New readings in step 5: `points` (points on the tree), `gem` (level, quality, cast time and more of the main skill, with `set` for a gem with parts), `line` (one number of a modifier on an item) and `raw` (any number in PoB's output). A `raw` number that a skill does not have is left out, so a text that asks for it stops the check.
+- An answer can also be the product of two readings. An answer below 10 shows two decimals, as PoB does.
+- A case study is content/cases/C1.json, and its answers are in marking/C1.json. shared/case.js reads it, src/Case.tsx shows it, and content/case.schema.json holds its form. docs/PATTERNS.md says how to make one. `npm run check` breaks eight copies of case study 1 too.
+- Three changes are only for case studies: `typeModifier` types a line in Custom Modifiers, `takeOffJewel` takes a jewel out by its name, and `ignite` reads what goes into an ignite.
+- His case study answers stay under their own browser key (`store` in the file). The backup code holds them too.
+- The text of the starter lesson is in content/starter.json.
 
 ## How the practice builds work
 - tools/builds/defs.lua holds each build: gems, items, ticks, the cause of each tick, purpose, cost level and one good choice. tools/builds/trees.lua holds the trees. `bash tools/builds/make.sh` makes everything again in about 20 seconds.
@@ -105,3 +124,12 @@ Nothing.
 - 23/12/2026, step 4: the link to Craft of Exile holds the item base and the item level. The simulation text goes in through Simulator, "New Simulation", "Import a Simulation".
 - 23/12/2026, step 4: docs/PATTERNS.md gives each topic a type. This is a start, and the diagram in the plan decides.
 - 23/12/2026, step 4, notes for step 5: lesson 0.0 already defines Hit DPS, Support gem, Total Life and Path of Building. Lessons 1.1 and 1.4 must not define them again. The level 97 build has an Effective Hit Pool without end against lower bosses, so do not ask for that number there.
+- 23/12/2026, step 5: the learner said that the look is right, so the look of step 4 stands.
+- 23/12/2026, step 5: `main` picks the skill in the right socket group, a title shows no `**`, and a picture shows only for the full name of a gem or an item. These were repairs of the site.
+- 23/12/2026, step 5: one check was wrong. A raw number that one lesson asks for went into the marking of other lessons too. Now each lesson has only its own.
+- 23/12/2026, step 5: lesson 3.2 says "DoT DPS", the label that PoB shows. The table in builds/README.md still says "Total DoT DPS".
+- 23/12/2026, step 5: lesson 1.1 changes the level from 36 to 46 and from 70 to 90, where the plan had 37, so that the number moves by more than 2%. Its question 1 is a choice.
+- 23/12/2026, step 5: lesson 1.6 question 3 says that the block chance goes only when Weapon 2 is empty. The diagram of 3.1 uses gem levels 10 to 18. In 3.3 question 1 asks for the cast speed multiplier, and in 3.4 question 5 adds a point at 100%.
+- 23/12/2026, step 5: the texts and numbers of case study 1 were compared with the old page. One step changed: Combined DPS shows "about 7,724,130", because an engine number has six figures. The old page had no score code, so the marking text now asks for one, such as C1-RH.
+- 23/12/2026, step 5: tools/cases/case-01.lua stays as a second way to work out the numbers. Both ways gave the same 203 numbers.
+- 23/12/2026, step 5, note for step 7: in the plan, questions 5 and 10 of a case study are written answers. They come at the end of the page, and each one has a box on the map.

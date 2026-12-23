@@ -1,5 +1,5 @@
 // npm run walk: opens the built site in a browser and does lessons as the learner, in light and in dark at 1280 pixels.
-// npm run walk -- 0.0 3.2     only these lessons (all live lessons without it)
+// npm run walk -- 0.0 3.2 C1  only these lessons and case studies (all live ones without it)
 // SITE=https://cameronsinclairplp-del.github.io/Art-Of-Building/ npm run walk     the live site
 // SHOTS=folder saves a screenshot of every screen. It needs the browser of a cloud session, so GitHub does not run it.
 import {createRequire} from 'node:module';
@@ -11,7 +11,7 @@ import {ROOT, json} from './files.mjs';
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire(join(execSync('npm root -g').toString().trim(), 'x.js'))('playwright'); }
 let server, SITE = process.env.SITE;
 if (!SITE) { const {preview} = await import('vite'); server = await preview({root: ROOT, logLevel: 'error', preview: {port: 4900 + Math.floor(Math.random() * 900)}}); SITE = server.resolvedUrls.local[0]; }
-const ids = process.argv.slice(2), live = json(join(ROOT, 'src/made/course.json')).live.map(l => l.id).filter(id => !ids.length || ids.includes(id));
+const ids = process.argv.slice(2), map = json(join(ROOT, 'src/made/course.json')), only = id => !ids.length || ids.includes(id), live = map.live.map(l => l.id).filter(only), studies = map.cases.map(c => c.id).filter(only);
 const shots = process.env.SHOTS; if (shots) mkdirSync(shots, {recursive: true});
 const proxy = process.env.HTTPS_PROXY ? {server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1'} : undefined;
 const browser = await pw.chromium.launch({proxy});
@@ -106,6 +106,71 @@ async function walk(id, scheme) {
   await ctx.close();
 }
 
+// A case study: each question wrong first, or shown, or right, then the results. The old saved form of the answers must still open.
+async function study(id, scheme) {
+  const c = json(join(ROOT, `src/made/cases/${id}.json`)), ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage(), who = `${id} ${scheme}`;
+  page.setDefaultTimeout(15000); page.on('console', m => m.type() === 'error' && problem(`${who}: console: ${m.text()}`)); page.on('pageerror', e => problem(`${who}: ${e.message}`));
+  const say = t => problem(`${who}: ${t}`), button = name => page.getByRole('button', {name, exact: true}), saved = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), c.store), clip = () => page.evaluate(() => navigator.clipboard.readText());
+  const see = async name => { for (const p of await page.evaluate(look)) say(`${name}: ${p}`); if (shots) await page.screenshot({path: join(shots, `${id}-${scheme}-${name}.png`), fullPage: true}); };
+  const copied = (name, want) => alone(async () => { await button(name).first().click(); await page.getByText(/^Copied/).first().waitFor(); const t = await clip(); for (const w of want) if (!t.includes(w)) say(`"${name}" leaves out "${w.slice(0, 50)}"`); });
+  const at = i => page.waitForFunction(h => location.hash === h, `#/case/${id}/${i}`);
+  try {
+    await page.goto(`${SITE}#/case/${id}`); await page.getByRole('heading', {level: 1, name: c.title}).waitFor(); await see('00');
+    await alone(async () => { await button('Copy build code').click(); await page.getByText('Copied.').first().waitFor(); if ((await clip()).length < 1000) say('the build code is too short'); });
+    await button('Start question 1').click();
+    for (const [i, q] of c.questions.entries()) {
+      const name = String(i + 1).padStart(2, '0'), type = async xs => { for (const [j, x] of xs.entries()) await page.locator('.num input').nth(j).fill(String(x)); await button('Check').click(); }, wrong = q.choices?.findIndex((_, j) => j !== q.choice);
+      await at(i + 1); await page.getByRole('heading', {level: 1, name: q.ask}).waitFor();
+      if (await page.locator('.why').count()) say(`question ${i + 1} shows its reason too early`);
+      if (i % 3) { // wrong first, then right or shown
+        if (q.numbers) await type(q.numbers.map(n => n.number * 1.1)); else await button(q.choices[wrong]).click();
+        await page.getByText('Not yet.').waitFor(); if (i === 1) await see(name + '-hint');
+        if (i % 3 === 2) await button('Show the answer').click(); else if (q.numbers) await type(q.numbers.map(n => n.number)); else await button(q.choices[q.choice]).click();
+      } else if (q.numbers) await type(q.numbers.map(n => n.number * 1.015)); else await button(q.choices[q.choice]).click();
+      await page.getByText(['Right, first try.', 'Right.', 'Here is the answer.'][i % 3], {exact: true}).waitFor(); await see(name);
+      if (!i) { await page.getByText('I’m stuck').click(); await page.getByLabel('What confuses you?').fill('the ignite'); await copied('Copy for Claude', [q.ask, 'What confuses me: the ignite', c.marking.build]); }
+      await button(i + 1 < c.questions.length ? 'Next question' : 'See your results').click();
+    }
+    const first = c.questions.filter((_, i) => i % 3 === 0).length;
+    await page.getByRole('heading', {level: 1, name: `You got ${first} of ${c.questions.length} on the first try`}).waitFor();
+    await page.getByLabel('Your answer 1').fill('Reap fails the check'); await page.getByLabel('Your answer 2').fill('Heralds and block'); await see('99');
+    await copied('Copy answers for Claude', ['My answer: Reap fails the check', 'My answer: Heralds and block', `${id}-RH`, c.marking.facts[0]]);
+    await page.getByLabel('Score code from Claude').fill(`${id}-RH`); await button('Save the code').click(); await page.getByText(`Your score: ${id}-RH`).waitFor();
+    // The form of the first page: {at, done, first, tried, w}. It must open at the same question, with the same answers.
+    const old = {at: 2, done: {0: 1, 1: 1}, first: {0: true, 1: false}, tried: {1: [0]}, w: ['my first answer', '']};
+    await page.evaluate(([k, o]) => localStorage.setItem(k, JSON.stringify(o)), [c.store, old]); await page.goto(`${SITE}#/case/${id}`); await page.reload();
+    await page.getByRole('heading', {level: 1, name: c.questions[2].ask}).waitFor(); if (await page.locator('.mapbox.on').count() !== 2) say('the saved answers do not fill the map');
+    if (JSON.stringify(await saved()) !== JSON.stringify(old)) say(`the saved answers changed: ${JSON.stringify(await saved())}`);
+    await page.goto(`${SITE}#/case/${id}/${c.questions.length + 1}`); if (await page.getByLabel('Your answer 1').inputValue() !== 'my first answer') say('a saved written answer is gone');
+    await page.goto(`${SITE}#/`); await page.getByRole('button', {name: 'Back up progress'}).waitFor(); let code;
+    await alone(async () => { await button('Back up progress').click(); await page.getByText('Copied.').first().waitFor(); code = await clip(); });
+    await page.evaluate(() => localStorage.clear()); await page.reload(); await page.getByLabel('Backup code').fill(code); await button('Restore progress').click(); await page.getByText('Your progress is back.').waitFor();
+    if ((await saved())?.w[0] !== 'my first answer') say('the backup code loses the answers');
+    await page.goto(`${SITE}#/case/${id}/${c.questions.length + 1}`); await button('Clear my answers and start again').click(); await button('Click again to clear everything').click(); await button('Start question 1').waitFor();
+    if (Object.keys((await saved()).done).length) say('the answers are not cleared');
+    console.log(`${who}: walked`);
+  } catch (e) { say(`stopped: ${e.message.split('\n')[0]}`); if (shots) await page.screenshot({path: join(shots, `${id}-${scheme}-stopped.png`)}).catch(() => {}); }
+  await ctx.close();
+}
+
+// The starter lesson, opened at its old address.
+async function starter(scheme) {
+  const t = json(join(ROOT, 'content/starter.json')), ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage(), who = `starter ${scheme}`;
+  page.setDefaultTimeout(15000); page.on('console', m => m.type() === 'error' && problem(`${who}: console: ${m.text()}`)); page.on('pageerror', e => problem(`${who}: ${e.message}`));
+  const button = name => page.getByRole('button', {name, exact: true}), see = async name => { for (const p of await page.evaluate(look)) problem(`${who}: ${name}: ${p}`); if (shots) await page.screenshot({path: join(shots, `starter-${scheme}-${name}.png`), fullPage: true}); };
+  try {
+    await page.goto(`${SITE}cases/case-01.html`); await page.waitForFunction(() => /#\/case\/C1/.test(location.hash)); await page.getByRole('heading', {level: 1, name: 'Penance Brand, taken apart'}).waitFor();
+    await page.goto(`${SITE}starter/choose-the-core.html`); await page.waitForFunction(() => location.hash === '#/starter'); await page.getByRole('heading', {level: 1, name: t.title}).waitFor(); await see('start');
+    for (const c of t.cores) for (const s of t.skills) { await button(c.name).click(); await button(s).click(); await page.getByText(t.matches[c.name][s].verdict, {exact: true}).waitFor(); }
+    for (const [i, q] of t.questions.entries()) { if (i === 1) { await button(q.choices[0]).click(); await page.getByText('Not this one.').waitFor(); } await button(q.choices[q.choice]).click(); await page.getByText(q.why, {exact: true}).waitFor(); }
+    await page.getByText('First try: 4 out of 5.').waitFor(); await see('end');
+    await page.getByText('I’m stuck').click(); await page.getByLabel('What confuses you?').fill('the price check');
+    await alone(async () => { await button('Copy for Claude').click(); await page.getByText(/^Copied/).waitFor(); const x = await page.evaluate(() => navigator.clipboard.readText()); for (const w of ['the price check', 'On screen: Nimis with Ethereal Knives', '(wrong)']) if (!x.includes(w)) problem(`${who}: the copied text leaves out "${w}"`); });
+    await button('Finish the lesson').click(); await page.getByRole('button', {name: 'Mark as not done: Choose the core'}).waitFor(); console.log(`${who}: walked`);
+  } catch (e) { problem(`${who} stopped: ${e.message.split('\n')[0]}`); }
+  await ctx.close();
+}
+
 // The pages around the lessons, the old addresses, and a warm-up from a finished lesson.
 async function pages(scheme) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage();
@@ -128,8 +193,8 @@ async function pages(scheme) {
   await ctx.close();
 }
 
-const jobs = [() => pages('light'), () => pages('dark'), ...live.flatMap(id => ['light', 'dark'].map(s => () => walk(id, s)))];
+const jobs = [() => pages('light'), () => pages('dark'), () => starter('light'), () => starter('dark'), ...studies.flatMap(id => ['light', 'dark'].map(s => () => study(id, s))), ...live.flatMap(id => ['light', 'dark'].map(s => () => walk(id, s)))];
 await Promise.all(Array.from({length: 4}, async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close(); await server?.close();
-console.log(bad ? `${bad} PROBLEMS` : `WALK READY: ${live.length} lesson${live.length === 1 ? '' : 's'} at ${SITE}`);
+console.log(bad ? `${bad} PROBLEMS` : `WALK READY: ${live.length} lesson${live.length === 1 ? '' : 's'} and ${studies.length} case stud${studies.length === 1 ? 'y' : 'ies'} at ${SITE}`);
 process.exit(bad ? 1 : 0);

@@ -5,6 +5,7 @@ import {tmpdir, availableParallelism} from 'node:os';
 import {execFile} from 'node:child_process';
 import {deflateSync} from 'node:zlib';
 import {runsOf} from '../../shared/lesson.js';
+import {runsOfCase} from '../../shared/case.js';
 
 export const ROOT = join(import.meta.dirname, '../..');
 export const CONTENT = process.env.CONTENT_DIR || join(ROOT, 'content');
@@ -16,6 +17,8 @@ export const optionNames = () => Object.values(json(join(ROOT, 'content/options.
 const order = id => id.split('.').reduce((a, n) => a * 100 + Number(n), 0);
 /** Every live lesson, in the order of its number. content/held/ is not live. */
 export const lessons = () => readdirSync(CONTENT).filter(f => /^\d+\.\d+\.json$/.test(f)).map(f => ({file: f, lesson: json(join(CONTENT, f))})).sort((a, b) => order(a.file.slice(0, -5)) - order(b.file.slice(0, -5)));
+/** Every live case study, in the order of its number. */
+export const cases = () => { const dir = join(CONTENT, 'cases'); return !existsSync(dir) ? [] : readdirSync(dir).filter(f => /^C\d+\.json$/.test(f)).map(f => ({file: f, study: json(join(dir, f))})).sort((a, b) => parseInt(a.file.slice(1), 10) - parseInt(b.file.slice(1), 10)); };
 export const markingOf = id => { const p = join(MARKING, id + '.json'); return existsSync(p) ? json(p) : null; };
 export const buildCode = file => deflateSync(readFileSync(join(ROOT, file)), {level: 9}).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
 
@@ -26,12 +29,12 @@ const engine = (jobs, dir, i) => new Promise((done, fail) => {
     stdout.includes('RUNS READY') ? done(json(OUT)) : fail(new Error('The engine stopped: ' + (stdout.trim().slice(-600) || err))));
 });
 
-/** Runs every run of these lessons in the engine, four at a time. Equal runs are done once. Gives { "0.0": { "lesson/base": numbers } }. */
+/** Runs every run of these lessons and case studies in the engine, four at a time. Equal runs are done once. Gives { "0.0": { "lesson/base": numbers } }. */
 export async function runAll(list) {
   const jobs = new Map(), wanted = [];
   for (const l of list) {
     const raw = [...new Set([...JSON.stringify(l).matchAll(/\braw\.(\w+)/g)].map(m => m[1]))];
-    for (const [key, run] of Object.entries(runsOf(l))) {
+    for (const [key, run] of Object.entries(l.boxes ? runsOfCase(l) : runsOf(l))) {
       const same = JSON.stringify([run, raw]); // one lesson's own numbers must not change the marking of another
       if (!jobs.has(same)) jobs.set(same, {key: String(jobs.size), ...run, raw});
       const job = jobs.get(same);

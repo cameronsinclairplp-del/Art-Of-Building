@@ -1,0 +1,377 @@
+{
+ "title": "A core only works when your skill can use it",
+ "intro": [
+  "A core is the first thing you choose for a build. It can be a skill, an ascendancy notable or a unique item. You then choose everything else to fit it."
+ ],
+ "checks": [
+  "**Trigger.** Can your skill do what the text asks for?",
+  "**Damage.** Does it help the damage that your skill really deals?",
+  "**Place.** Does it help against packs, bosses or both?",
+  "**Price.** What must you add, or give up, to use it?"
+ ],
+ "checksNote": "Read the text word by word. One word, such as \"Cursed\", can decide the answer.",
+ "cores": [
+  {
+   "name": "Shaper of Flames",
+   "text": "Elementalist: Hits always Ignite. All Damage can Ignite."
+  },
+  {
+   "name": "Profane Bloom",
+   "text": "Occultist: Cursed Enemies you Kill have a 50% chance to Explode, for a quarter of their maximum Life as Chaos Damage."
+  },
+  {
+   "name": "Nimis",
+   "text": "Unique ring: Projectiles Return to you. Projectiles are fired in random directions."
+  }
+ ],
+ "skills": [
+  "Penance Brand",
+  "Lightning Tendrils",
+  "Essence Drain",
+  "Ethereal Knives"
+ ],
+ "matches": {
+  "Shaper of Flames": {
+   "Penance Brand": {
+    "checks": [
+     {
+      "say": "Yes",
+      "why": "The explosion is a hit."
+     },
+     {
+      "say": "Yes",
+      "why": "One very large hit makes one very large ignite."
+     },
+     {
+      "say": "Both",
+      "why": "The ignite burns packs and bosses."
+     },
+     {
+      "say": "Price",
+      "why": "You now need fire and damage over time bonuses."
+     }
+    ],
+    "verdict": "Strong match. The ignite can become your main damage."
+   },
+   "Lightning Tendrils": {
+    "checks": [
+     {
+      "say": "Yes",
+      "why": "Every pulse is a hit, so every pulse ignites."
+     },
+     {
+      "say": "Partly",
+      "why": "Only the strongest ignite on an enemy deals damage. Many small pulses waste most of theirs."
+     },
+     {
+      "say": "Both",
+      "why": "The hits do most of the work."
+     },
+     {
+      "say": "Price",
+      "why": "It uses ascendancy points that could raise your hits."
+     }
+    ],
+    "verdict": "It works, but weakly. This build scales hits, not ignites."
+   },
+   "Essence Drain": {
+    "checks": [
+     {
+      "say": "Yes",
+      "why": "The projectile hits once, so it ignites."
+     },
+     {
+      "say": "No",
+      "why": "Its real damage is a chaos debuff. The ignite comes only from the small hit."
+     },
+     {
+      "say": "Neither",
+      "why": "The ignite is too small to matter."
+     },
+     {
+      "say": "Price",
+      "why": "It pulls you to Elementalist and away from chaos bonuses."
+     }
+    ],
+    "verdict": "Poor match. The trigger works, but the damage does not."
+   },
+   "Ethereal Knives": {
+    "checks": [
+     {
+      "say": "Yes",
+      "why": "Every knife is a hit."
+     },
+     {
+      "say": "Partly",
+      "why": "Its physical damage can ignite now. One knife hits a boss for each cast, with the full damage of the skill. In one test build, its ignite was a third of the ignite from Penance Brand."
+     },
+     {
+      "say": "Both",
+      "why": "Ignites can spread damage while you move."
+     },
+     {
+      "say": "Price",
+      "why": "You must choose: scale hits or scale ignite."
+     }
+    ],
+    "verdict": "Possible match. Test it in PoB before you commit."
+   }
+  },
+  "Profane Bloom": {
+   "Penance Brand": {
+    "checks": [
+     {
+      "say": "Partly",
+      "why": "It works only when you also apply a curse."
+     },
+     {
+      "say": "Partly",
+      "why": "The explosion uses the enemy's life, not your hit."
+     },
+     {
+      "say": "Packs",
+      "why": "You must kill something first. A boss alone gives you nothing."
+     },
+     {
+      "say": "Price",
+      "why": "You need a curse on every pack."
+     }
+    ],
+    "verdict": "A clear tool. Your boss damage must come from somewhere else."
+   },
+   "Lightning Tendrils": {
+    "checks": [
+     {
+      "say": "Partly",
+      "why": "It works only when you also apply a curse."
+     },
+     {
+      "say": "Partly",
+      "why": "The explosion uses the enemy's life, not your pulse."
+     },
+     {
+      "say": "Packs",
+      "why": "You must kill something first. A boss alone gives you nothing."
+     },
+     {
+      "say": "Price",
+      "why": "You need a curse on every pack."
+     }
+    ],
+    "verdict": "A clear tool. It adds reach to a short-range skill, but no boss damage."
+   },
+   "Essence Drain": {
+    "checks": [
+     {
+      "say": "Partly",
+      "why": "It works only when you also apply a curse."
+     },
+     {
+      "say": "Yes",
+      "why": "Both deal chaos damage. Lower enemy chaos resistance helps both."
+     },
+     {
+      "say": "Packs",
+      "why": "Contagion kills whole packs, so many enemies can explode."
+     },
+     {
+      "say": "Price",
+      "why": "You need a curse, and Contagion already clears well."
+     }
+    ],
+    "verdict": "Good match for packs. Other Occultist notables do the boss work."
+   },
+   "Ethereal Knives": {
+    "checks": [
+     {
+      "say": "Partly",
+      "why": "It works only when you also apply a curse."
+     },
+     {
+      "say": "Partly",
+      "why": "The explosion uses the enemy's life, not your knives."
+     },
+     {
+      "say": "Packs",
+      "why": "You must kill something first. A boss alone gives you nothing."
+     },
+     {
+      "say": "Price",
+      "why": "You need a curse on every pack."
+     }
+    ],
+    "verdict": "A clear tool. It adds nothing against a boss alone."
+   }
+  },
+  "Nimis": {
+   "Penance Brand": {
+    "checks": [
+     {
+      "say": "No",
+      "why": "A brand is not a projectile."
+     },
+     {
+      "say": "No",
+      "why": "Nothing returns, so nothing changes."
+     },
+     {
+      "say": "Neither",
+      "why": "No effect on packs or bosses."
+     },
+     {
+      "say": "Price",
+      "why": "You lose a ring slot for almost nothing."
+     }
+    ],
+    "verdict": "No match. The first check already fails."
+   },
+   "Lightning Tendrils": {
+    "checks": [
+     {
+      "say": "No",
+      "why": "Tendrils hit an area around you. There is no projectile."
+     },
+     {
+      "say": "No",
+      "why": "Nothing returns, so nothing changes."
+     },
+     {
+      "say": "Neither",
+      "why": "No effect on packs or bosses."
+     },
+     {
+      "say": "Price",
+      "why": "You lose a ring slot for almost nothing."
+     }
+    ],
+    "verdict": "No match. The first check already fails."
+   },
+   "Essence Drain": {
+    "checks": [
+     {
+      "say": "Yes",
+      "why": "Essence Drain fires a projectile."
+     },
+     {
+      "say": "No",
+      "why": "A second hit does not add a second debuff to the same enemy."
+     },
+     {
+      "say": "Neither",
+      "why": "Random directions make it miss more."
+     },
+     {
+      "say": "Price",
+      "why": "You lose control of your aim."
+     }
+    ],
+    "verdict": "Poor match. The trigger works, but the damage does not."
+   },
+   "Ethereal Knives": {
+    "checks": [
+     {
+      "say": "Yes",
+      "why": "It fires many projectiles."
+     },
+     {
+      "say": "Yes",
+      "why": "Each knife can come back and hit again."
+     },
+     {
+      "say": "Both",
+      "why": "Best when the enemy is close to you."
+     },
+     {
+      "say": "Price",
+      "why": "Knives fly in random directions, so you need many of them or a fix for the direction."
+     }
+    ],
+    "verdict": "Strong match, once you solve the random directions."
+   }
+  }
+ },
+ "examples": [
+  "**Shaper of Flames with Penance Brand.** Normally only fire damage can ignite. Penance Brand deals physical and lightning damage, so its hits cannot normally ignite. Shaper of Flames says \"All Damage can Ignite\", so the whole explosion now counts. A bigger hit makes a bigger ignite, and Penance Brand has one very large explosion.",
+  "**Profane Bloom with Essence Drain and Contagion.** The text says \"Cursed Enemies\". Without a curse, it does nothing. With one, half of your kills explode for a quarter of the enemy's maximum life. That clears packs. It does nothing against a boss that stands alone.",
+  "So Profane Bloom is the clear half of an Occultist. Withering Presence, with 15% more Chaos Damage, is the boss half."
+ ],
+ "questions": [
+  {
+   "ask": "Why can Penance Brand not normally ignite?",
+   "choices": [
+    "Its damage is not fire",
+    "Its hits are too small",
+    "Its brand is too slow"
+   ],
+   "choice": 0,
+   "why": "Only fire damage can ignite, unless something changes that rule."
+  },
+  {
+   "ask": "You kill 10 enemies with no curse on them. How many can Profane Bloom explode?",
+   "choices": [
+    "About five of them",
+    "About ten of them",
+    "Exactly none of them"
+   ],
+   "choice": 2,
+   "why": "The text says Cursed Enemies. No curse means no explosion."
+  },
+  {
+   "ask": "Which skill makes the best ignite from the same total damage?",
+   "choices": [
+    "Ten small fast hits",
+    "One single huge hit",
+    "Many small slow hits"
+   ],
+   "choice": 1,
+   "why": "Only the strongest ignite deals damage, so one huge hit wins."
+  },
+  {
+   "ask": "Why does Nimis do nothing for Lightning Tendrils?",
+   "choices": [
+    "It needs more attributes",
+    "It needs a critical hit",
+    "It needs a projectile"
+   ],
+   "choice": 2,
+   "why": "Nimis changes projectiles. Lightning Tendrils has none."
+  },
+  {
+   "ask": "An ascendancy helps only when enemies die. What is it weak against?",
+   "choices": [
+    "Large packs of enemies",
+    "One boss standing alone",
+    "Small groups of enemies"
+   ],
+   "choice": 1,
+   "why": "A lone boss gives you no kills until the fight is over."
+  }
+ ],
+ "game": [
+  "Open your own character in PoB.",
+  "Go to the Tree tab and find your ascendancy.",
+  "Pick one notable that you have not taken.",
+  "Run the four checks against your skill.",
+  "Write one line: \"I would take it, or not, because…\""
+ ],
+ "next": "You take a real build apart in PoB and test the first match on this page.",
+ "note": "Game text checked in Path of Building v2.69.1, patch 3.30.",
+ "sources": [
+  {
+   "name": "Shaper of Flames",
+   "url": "https://poedb.tw/us/Shaper_of_Flames"
+  },
+  {
+   "name": "Profane Bloom",
+   "url": "https://poedb.tw/us/Profane_Bloom"
+  },
+  {
+   "name": "Nimis",
+   "url": "https://poedb.tw/us/Nimis"
+  },
+  {
+   "name": "Penance Brand",
+   "url": "https://poedb.tw/us/Penance_Brand"
+  }
+ ]
+}

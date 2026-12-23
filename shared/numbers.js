@@ -1,11 +1,15 @@
 // Numbers in lesson text. An author writes {base.hitDps}, and the engine's number takes its place.
 // {a.hitDps % b.hitDps} is how far a is from b, in per cent and without a sign. + - * / also work.
 // After a line: {a.hitDps|1} one decimal, {a.hitDps|k} thousands, {a.hitDps|M} millions.
+// Short forms for bars and maps: |K is 135k, |m is 5.49M. {a.x / b.x|p} is a share in per cent: 71%.
 export const PLACE = /\{([^{}]+)\}/g;
 
 export function show(n, f) {
   if (f === 'k') return show(n / 1e3, 1) + 'k';
   if (f === 'M') return show(n / 1e6, 2) + ' million';
+  if (f === 'K') return show(n / 1e3, 0) + 'k';
+  if (f === 'm') return n === 0 ? '0' : show(n / 1e6, 2) + 'M';
+  if (f === 'p') return show(n * 100, 0) + '%';
   const digits = f !== undefined ? Number(f) : Math.abs(n) >= 100 ? 0 : 1;
   return n.toLocaleString('en-AU', {maximumFractionDigits: digits, minimumFractionDigits: f !== undefined ? digits : 0});
 }

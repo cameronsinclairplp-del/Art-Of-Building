@@ -11,6 +11,8 @@ import {set, useStore, type State} from './store';
 import {themes} from './themes';
 import {Home} from './Home';
 import {Lesson} from './Lesson';
+import {Case} from './Case';
+import {Starter} from './Starter';
 import {Cases, Decks, Glossary, Guide, Sources} from './Pages';
 
 const PAGES = [['', 'Home'], ['decks', 'Decks'], ['cases', 'Case studies'], ['guide', 'My build guide'], ['glossary', 'Glossary'], ['sources', 'Sources']] as const;
@@ -18,13 +20,13 @@ const hash = () => location.hash.replace(/^#\/?/, '');
 
 function App() {
   const s = useStore(), [page, id, screen] = useSyncExternalStore(f => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, hash).split('/');
-  const topic = page === 'lesson' ? course.live.find(l => l.id === id)?.topic ?? 0 : page === 'cases' ? 3 : page === 'decks' ? 13 : 0;
+  const topic = page === 'lesson' ? course.live.find(l => l.id === id)?.topic ?? 0 : page === 'cases' ? 3 : page === 'decks' || page === 'starter' ? 13 : page === 'case' ? course.cases.find(c => c.id === id)?.topic ?? 3 : 0;
   useEffect(() => { document.documentElement.style.colorScheme = s.mode === 'system' ? 'light dark' : s.mode; }, [s.mode]);
   useEffect(() => { if (!page) document.title = 'Art of Building'; }, [page]);
   return <Theme theme={themes[topic]} mode={s.mode}><div className="page">
-    <header className="wrap head"><nav aria-label="Pages">{PAGES.map(([p, name]) => <a key={p} href={`#/${p}`} aria-current={p === page ? 'page' : undefined}>{name}</a>)}</nav>
+    <header className="wrap head"><nav aria-label="Pages">{PAGES.map(([p, name]) => <a key={p} href={`#/${p}`} aria-current={p === page || (p === 'cases' && page === 'case') ? 'page' : undefined}>{name}</a>)}</nav>
       <SegmentedControl size="sm" label="Colours" value={s.mode} onChange={m => set(() => ({mode: m as State['mode']}))}><SegmentedControlItem value="system" label="Auto" /><SegmentedControlItem value="light" label="Light" /><SegmentedControlItem value="dark" label="Dark" /></SegmentedControl></header>
-    {page === 'lesson' && id ? <Lesson id={id} screen={/^\d+$/.test(screen ?? '') ? Number(screen) : undefined} /> : page === 'decks' ? <Decks /> : page === 'cases' ? <Cases /> : page === 'guide' ? <Guide /> : page === 'glossary' ? <Glossary /> : page === 'sources' ? <Sources /> : <Home />}
+    {page === 'lesson' && id ? <Lesson id={id} screen={/^\d+$/.test(screen ?? '') ? Number(screen) : undefined} /> : page === 'case' && id ? <Case id={id} screen={/^\d+$/.test(screen ?? '') ? Number(screen) : undefined} /> : page === 'starter' ? <Starter /> : page === 'decks' ? <Decks /> : page === 'cases' ? <Cases /> : page === 'guide' ? <Guide /> : page === 'glossary' ? <Glossary /> : page === 'sources' ? <Sources /> : <Home />}
     <footer className="wrap foot"><p>Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC 3.0. This site is not affiliated with Grinding Gear Games.</p></footer>
   </div></Theme>;
 }
