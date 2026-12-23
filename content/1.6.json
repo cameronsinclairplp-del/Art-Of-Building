@@ -1,0 +1,409 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.6",
+ "topic": 1,
+ "title": "Calcs tab: see how PoB gets a number",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "late": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "normal": {
+   "do": [
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     2
+    ]
+   ]
+  },
+  "strong": {
+   "do": [
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     3
+    ]
+   ]
+  },
+  "noOne": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noTwo": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The Calcs tab shows each step from the gem to Hit DPS. Hold the pointer over a number, and PoB lists its causes.",
+  "more": [
+   "The **average hit** is the damage of one hit, when normal pulses and critical strikes are mixed.",
+   "Hit DPS is the average hit times the hits per second.",
+   "The **breakdown** of a number is the list that PoB opens under your pointer. It names each item, gem and point behind that number."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two numbers make Hit DPS",
+  "intro": "Change one thing. Watch which of the two numbers moves, and Hit DPS moves with it.",
+  "alt": "The average hit, the hits per second and Hit DPS of the level 92 build. Five buttons change one thing each.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Change one thing",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "Average hit times hits per second gives Hit DPS."
+     },
+     {
+      "label": "Take out Added Lightning Damage",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Each hit gets smaller. She hits as often as before."
+     },
+     {
+      "label": "Take one Cast Speed point",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        18866
+       ]
+      ],
+      "say": "She hits more often. Each hit stays the same."
+     },
+     {
+      "label": "Take off Weapon 1",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "Her wand gives damage and speed, so both numbers fall. Hit DPS falls twice."
+     },
+     {
+      "label": "Fight a normal enemy",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "config",
+        "enemyIsBoss",
+        "None"
+       ]
+      ],
+      "say": "A normal enemy has less resistance than a boss, so each hit gets larger."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Average hit",
+    "stat": "averageHit"
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "Where does {late.hitDps} Hit DPS come from?",
+  "lines": [
+   "In the Calcs tab at level {late.level}, hold the pointer over Skill DPS.",
+   "The breakdown says: {late.averageHit} (average hit) x {late.hitsPerSecond|2} (cast rate).",
+   "Hold it over Casts per second next. A new breakdown names each source of speed."
+  ],
+  "result": "{late.averageHit} times {late.hitsPerSecond|3} is {late.averageHit * late.hitsPerSecond}. Every number in PoB opens like this, down to one item or one point."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is Skill Average Hit in the Calcs tab?",
+     "steps": [
+      "Click the Calcs tab.",
+      "At the top left, set Socket Group to the group with Lightning Tendrils of Eccentricity.",
+      "Find the box “Skill Hit Damage”.",
+      "Read the row Skill Average Hit."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "The row stands near the end of the box. Check Socket Group first: the tab opens on the first group, not on the main skill.",
+     "why": "{now.averageHit} damage, {now.hitsPerSecond|2} times each second, is {now.hitDps} Hit DPS. The average hit stands in the middle of the way. Gems, items and points make it, and the speed multiplies it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "What is Skill Average Hit in the Calcs tab?",
+     "steps": [
+      "Click the Calcs tab.",
+      "At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage”.",
+      "Read the row Skill Average Hit."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "The row stands near the end of the box. Check Socket Group first: the tab opens on the first group, not on the main skill.",
+     "why": "{now.averageHit} damage, {now.hitsPerSecond|2} times each second, is {now.hitDps} Hit DPS. The average hit stands in the middle of the way. Gems, items and points make it, and the speed multiplies it."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "main",
+         "Lightning Tendrils of Eccentricity",
+         3
+        ]
+       ]
+      }
+     },
+     "ask": "In the Calcs tab, set Skill Part to “Stronger pulse”. What does Skill Average Hit become?",
+     "predict": "Write how many times larger you expect the hit to be.",
+     "steps": [
+      "In the Calcs tab, check the Socket Group of the last question.",
+      "Below it, set Skill Part to “Stronger pulse”.",
+      "Read Skill Average Hit.",
+      "Look at Hit DPS on the side bar. It stays.",
+      "Set Skill Part to “Average DPS” again."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "It must be higher than {before.averageHit}. If it did not move, change Skill Part in the Calcs tab, not on the side bar.",
+     "why": "One Stronger Pulse deals {now.averageHit}, because it is always a critical strike and deals much more damage. It is every fifth pulse. The Calcs tab has its own Skill Part, so you can look at one part and leave the side bar as it is."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "main",
+         "Lightning Tendrils",
+         3
+        ]
+       ]
+      }
+     },
+     "ask": "In the Calcs tab, set Skill Part to “Stronger pulse”. What does Skill Average Hit become?",
+     "predict": "Write how many times larger you expect the hit to be.",
+     "steps": [
+      "In the Calcs tab, check the Socket Group of the last question.",
+      "Below it, set Skill Part to “Stronger pulse”.",
+      "Read Skill Average Hit.",
+      "Look at Hit DPS on the side bar. It stays.",
+      "Set Skill Part to “Average DPS” again."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "It must be higher than {before.averageHit}. If it did not move, change Skill Part in the Calcs tab, not on the side bar.",
+     "why": "One Stronger Pulse deals {now.averageHit}, because it is always a critical strike and deals much more damage. It is every third pulse. The Calcs tab has its own Skill Part, so you can look at one part and leave the side bar as it is."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I replace … first, because…",
+   "versions": [
+    {
+     "ask": "She holds the same unique item in both hands. Take off Weapon 1, then Weapon 2. Which hand is worth more to her, and why?",
+     "steps": [
+      "In the Items tab, set Weapon 1 to None.",
+      "In the Calcs tab, write down Skill Average Hit and Casts per second.",
+      "Write down Hit DPS and Effective Hit Pool on the side bar.",
+      "Put the item back. Do the same with Weapon 2."
+     ],
+     "key": "Without Weapon 1: average hit {noOne.averageHit}, {noOne.hitsPerSecond|2} hits per second, Hit DPS {noOne.hitDps}, Effective Hit Pool {noOne.effectiveHitPool}. Without Weapon 2: average hit {noTwo.averageHit}, {noTwo.hitsPerSecond|2} hits per second, Hit DPS {noTwo.hitDps}, Effective Hit Pool {noTwo.effectiveHitPool}. The average hits are almost the same. Weapon 2 has a little more cast speed, so it gives a little more Hit DPS, and she replaces Weapon 1 first. The Effective Hit Pool needs care. PoB takes her chance to block away only when Weapon 2 is empty, but in the game she needs both weapons for it. A full answer gives Hit DPS for both hands and names Weapon 2, with the cast speed or the Effective Hit Pool as the reason."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "A normal pulse deals {normal.averageHit}. A Stronger Pulse deals {strong.averageHit}. Why is the average hit only {base.averageHit}, and not the middle of the two?",
+     "steps": [
+      "In the Calcs tab, set Skill Part to “Normal pulse”. Read Skill Average Hit.",
+      "Set it to “Stronger pulse”, and read it again.",
+      "Add four normal pulses and one Stronger Pulse. Divide by five."
+     ],
+     "key": "Only every fifth pulse is a Stronger Pulse. Four of five pulses are normal pulses with {normal.averageHit}. Four normal pulses and one Stronger Pulse, divided by five, give almost {base.averageHit}. The middle of the two numbers would be right only if both kinds came equally often. A full answer says that four of five pulses are normal, or shows the sum."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "seen": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": []
+      }
+     },
+     "ask": "This build uses Penance Brand. Hit DPS is {seen.hitDps}, but Ignite DPS is {seen.raw.IgniteDPS}. Find in the Calcs tab what makes the second number.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "In the Calcs tab, set Socket Group to the group with Penance Brand.",
+      "Find the box Ignite. Hold the pointer over Ignite DPS.",
+      "Read its breakdown from top to bottom."
+     ],
+     "key": "An ignite is a fire that burns on the enemy after a hit. The breakdown starts with the fire damage of one hit, before the enemy reduces it. Then it takes 90% of that damage for each second. The support gems and the tree make the burning stronger. The brand hits less than once each second, so Hit DPS is low. But each hit is large, and a large hit starts a strong fire. A full answer names the ignite, or the burning, and says that it starts from the damage of a hit."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your own build in PoB. Hold the pointer over Skill DPS in the Calcs tab, and read its breakdown.",
+  "rule": "When a number surprises you, open its breakdown before you change anything."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot name of PoB: Weapon 1"
+  },
+  {
+   "number": "2",
+   "from": "The slot name of PoB: Weapon 2"
+  },
+  {
+   "number": "90",
+   "from": "PoB breakdown of Ignite DPS: “ignite deals 90% per second”"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Average hit",
+   "meaning": "The damage of one hit, with normal hits and critical strikes mixed. PoB calls it Skill Average Hit in the Calcs tab."
+  },
+  {
+   "name": "Breakdown",
+   "meaning": "The list that PoB opens when you hold the pointer over a number. It shows the sum and each cause."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/CalcsTab.lua"
+  },
+  {
+   "name": "PoB code: CalcBreakdownControl.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/CalcBreakdownControl.lua"
+  },
+  {
+   "name": "PoB code: CalcSections.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcSections.lua"
+  },
+  {
+   "name": "poedb: Ignite",
+   "url": "https://poedb.tw/us/Ignite"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "The skill gem Penance Brand"
+  }
+ ]
+}
