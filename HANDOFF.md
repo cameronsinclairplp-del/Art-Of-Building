@@ -11,7 +11,7 @@
 Lesson 0.0, the starter lesson and case study 1 stay on Home, if they are not done yet.
 
 ## Next session
-Step 5: the rest of part 1. Start it when the learner says that the look is right. If he wants changes to the look, make them first as a repair.
+Step 5: the rest of part 1. The look check comes first: the learner says that the look is right, or his message waives the check. If he wants changes to the look, make them first as a repair.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
