@@ -30,6 +30,7 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `bash tools/engine/run.sh tools/engine/check-cases.lua`: must print CASES READY (the ten case builds)
 - `bash tools/builds/make.sh`: makes the 14 practice builds, their numbers and builds/README.md again, from tools/builds/defs.lua
 - `bash tools/builds/check.sh`: loads the 14 codes in a new engine. It must print BUILDS READY
+- `bash tools/engine/run.sh tools/engine/one-hit.lua`: writes docs/pob-map/one-hit.md. It must print ONE HIT READY
 - `bash tools/ci/check.sh`: the same check that GitHub runs. It must print READY TO PUBLISH
 - `bash tools/ci/live.sh`: waits for the live site, 10 minutes at most. It must print LIVE
 - `npm run answers`: works out every answer in the engine, and writes marking/ and docs/config-coverage.md

@@ -1,0 +1,1396 @@
+file	line	function	calls
+src/Classes/BuildListControl.lua	16	BuildListClass:BuildListControl	new
+src/Classes/BuildListControl.lua	65	BuildListClass:SelByFullFileName	
+src/Classes/BuildListControl.lua	78	BuildListClass:LoadBuild	
+src/Classes/BuildListControl.lua	86	BuildListClass:NewFolder	
+src/Classes/BuildListControl.lua	95	BuildListClass:RenameBuild	BuildListClass:SelByFullFileName, copyFile, new
+src/Classes/BuildListControl.lua	162	BuildListClass:DeleteBuild	
+src/Classes/BuildListControl.lua	191	BuildListClass:GetRowValue	
+src/Classes/BuildListControl.lua	226	BuildListClass:GetDragValue	
+src/Classes/BuildListControl.lua	230	BuildListClass:CanReceiveDrag	
+src/Classes/BuildListControl.lua	234	BuildListClass:ReceiveDrag	
+src/Classes/BuildListControl.lua	255	BuildListClass:CanDragToValue	
+src/Classes/BuildListControl.lua	259	BuildListClass:OnSelClick	BuildListClass:LoadBuild
+src/Classes/BuildListControl.lua	267	BuildListClass:OnSelCopy	
+src/Classes/BuildListControl.lua	272	BuildListClass:OnSelCut	
+src/Classes/BuildListControl.lua	277	BuildListClass:OnSelDelete	BuildListClass:DeleteBuild
+src/Classes/BuildListControl.lua	281	BuildListClass:OnSelKeyDown	BuildListClass:LoadBuild, BuildListClass:RenameBuild
+src/Classes/BuildSetListControl.lua	12	BuildSetListClass:BuildSetListControl	BuildSetListClass:CopyLoadout, BuildSetListClass:CustomLoadout, BuildSetListClass:DeleteLoadout, BuildSetListClass:NewLoadout, BuildSetListClass:RenameLoadout, new
+src/Classes/BuildSetListControl.lua	60	BuildSetListClass:RenameLoadout	BuildSetListClass:BasicLoadoutPopup
+src/Classes/BuildSetListControl.lua	70	BuildSetListClass:CopyLoadout	BuildSetListClass:BasicLoadoutPopup
+src/Classes/BuildSetListControl.lua	80	BuildSetListClass:CustomLoadout	BuildSetListClass:ResetList, new
+src/Classes/BuildSetListControl.lua	162	BuildSetListClass:NewLoadout	BuildSetListClass:BasicLoadoutPopup
+src/Classes/BuildSetListControl.lua	172	BuildSetListClass:GetRowValue	
+src/Classes/BuildSetListControl.lua	185	BuildSetListClass:OnSelClick	
+src/Classes/BuildSetListControl.lua	191	BuildSetListClass:DeleteLoadout	BuildSetListClass:ResetList
+src/Classes/BuildSetListControl.lua	203	BuildSetListClass:OnSelKeyDown	BuildSetListClass:RenameLoadout
+src/Classes/BuildSetListControl.lua	209	BuildSetListClass:OnOrderChange	BuildSetListClass:ResetList
+src/Classes/BuildSetListControl.lua	214	BuildSetListClass:ResetList	
+src/Classes/BuildSetListControl.lua	218	BuildSetListClass:BasicLoadoutPopup	BuildSetListClass:ResetList, new
+src/Classes/BuildSetService.lua	9	BuildSetServiceClass:BuildSetService	
+src/Classes/BuildSetService.lua	14	BuildSetServiceClass:NewLoadout	
+src/Classes/BuildSetService.lua	18	BuildSetServiceClass:CopyLoadout	
+src/Classes/BuildSetService.lua	22	BuildSetServiceClass:RenameLoadout	
+src/Classes/BuildSetService.lua	27	BuildSetServiceClass:DeleteLoadout	
+src/Classes/BuildSetService.lua	34	BuildSetServiceClass:CustomLoadout	
+src/Classes/BuildSetService.lua	38	BuildSetServiceClass:ReorderLoadout	
+src/Classes/BuildSetService.lua	42	BuildSetServiceClass:SpecNameLookup	
+src/Classes/ButtonControl.lua	9	ButtonClass:ButtonControl	
+src/Classes/ButtonControl.lua	19	ButtonClass:Click	
+src/Classes/ButtonControl.lua	25	ButtonClass:SetImage	
+src/Classes/ButtonControl.lua	34	ButtonClass:IsMouseOver	
+src/Classes/ButtonControl.lua	41	ButtonClass:Draw	ButtonClass:IsMouseOver
+src/Classes/ButtonControl.lua	107	ButtonClass:OnKeyDown	
+src/Classes/ButtonControl.lua	119	ButtonClass:OnKeyUp	ButtonClass:IsMouseOver
+src/Classes/CalcBreakdownControl.lua	20	CalcBreakdownClass:CalcBreakdownControl	new
+src/Classes/CalcBreakdownControl.lua	42	CalcBreakdownClass:IsMouseOver	
+src/Classes/CalcBreakdownControl.lua	49	CalcBreakdownClass:GetActor	
+src/Classes/CalcBreakdownControl.lua	60	CalcBreakdownClass:SetBreakdownData	CalcBreakdownClass:AddBreakdownSection, CalcBreakdownClass:AddModSection, CalcBreakdownClass:GetActor, wipeTable
+src/Classes/CalcBreakdownControl.lua	147	CalcBreakdownClass:AddBreakdownSection	CalcBreakdownClass:AddModSection, CalcBreakdownClass:GetActor, copyTable
+src/Classes/CalcBreakdownControl.lua	302	CalcBreakdownClass:AddModSection	CalcBreakdownClass:FormatModBase, CalcBreakdownClass:FormatModName, CalcBreakdownClass:FormatModValue, CalcBreakdownClass:FormatVarNameOrList, CalcBreakdownClass:GetActor, copyTable, formatRound
+src/Classes/CalcBreakdownControl.lua	539	CalcBreakdownClass:FormatModName	
+src/Classes/CalcBreakdownControl.lua	543	CalcBreakdownClass:FormatVarNameOrList	CalcBreakdownClass:FormatModName
+src/Classes/CalcBreakdownControl.lua	547	CalcBreakdownClass:FormatModBase	
+src/Classes/CalcBreakdownControl.lua	551	CalcBreakdownClass:FormatModValue	CalcBreakdownClass:FormatModName
+src/Classes/CalcBreakdownControl.lua	581	CalcBreakdownClass:DrawBreakdownTable	formatNumSep
+src/Classes/CalcBreakdownControl.lua	665	CalcBreakdownClass:DrawRadiusVisual	
+src/Classes/CalcBreakdownControl.lua	700	CalcBreakdownClass:Draw	CalcBreakdownClass:DrawBreakdownTable, CalcBreakdownClass:DrawRadiusVisual, formatNumSep
+src/Classes/CalcBreakdownControl.lua	765	CalcBreakdownClass:OnKeyDown	CalcBreakdownClass:IsMouseOver
+src/Classes/CalcBreakdownControl.lua	789	CalcBreakdownClass:OnKeyUp	
+src/Classes/CalcSectionControl.lua	20	CalcSectionClass:CalcSectionControl	CalcSectionClass:ToggleOverlay, new
+src/Classes/CalcSectionControl.lua	84	CalcSectionClass:IsMouseOver	
+src/Classes/CalcSectionControl.lua	114	CalcSectionClass:UpdateSize	
+src/Classes/CalcSectionControl.lua	165	CalcSectionClass:UpdatePos	
+src/Classes/CalcSectionControl.lua	187	CalcSectionClass:Draw	CalcSectionClass:DrawContent
+src/Classes/CalcSectionControl.lua	201	CalcSectionClass:OnKeyDown	CalcSectionClass:IsMouseOver
+src/Classes/CalcSectionControl.lua	223	CalcSectionClass:OnKeyUp	
+src/Classes/CalcSectionControl.lua	234	CalcSectionClass:ToggleOverlay	
+src/Classes/CalcSectionControl.lua	253	CalcSectionClass:RaiseOverlay	
+src/Classes/CalcSectionControl.lua	264	CalcSectionClass:IsMouseInOverlay	CalcSectionClass:GetOverlayHeight
+src/Classes/CalcSectionControl.lua	272	CalcSectionClass:GetOverlayHeight	
+src/Classes/CalcSectionControl.lua	291	CalcSectionClass:HandleOverlayClick	CalcSectionClass:RaiseOverlay, CalcSectionClass:ToggleOverlay
+src/Classes/CalcSectionControl.lua	362	CalcSectionClass:HandleOverlayRelease	
+src/Classes/CalcSectionControl.lua	368	CalcSectionClass:DrawOverlay	CalcSectionClass:DrawContent, CalcSectionClass:GetOverlayHeight, CalcSectionClass:UpdateSize
+src/Classes/CalcSectionControl.lua	437	CalcSectionClass:DrawContent	formatCalcStr
+src/Classes/CalcsTab.lua	25	CalcsTabClass:CalcsTab	CalcsTabClass:NewSection, new
+src/Classes/CalcsTab.lua	163	CalcsTabClass:Load	
+src/Classes/CalcsTab.lua	203	CalcsTabClass:Save	pairsSortByKey
+src/Classes/CalcsTab.lua	226	CalcsTabClass:Draw	
+src/Classes/CalcsTab.lua	370	CalcsTabClass:NewSection	new
+src/Classes/CalcsTab.lua	377	CalcsTabClass:ClearDisplayStat	
+src/Classes/CalcsTab.lua	383	CalcsTabClass:SetDisplayStat	CalcsTabClass:ClearDisplayStat
+src/Classes/CalcsTab.lua	396	CalcsTabClass:CheckFlag	
+src/Classes/CalcsTab.lua	435	CalcsTabClass:SearchMatch	
+src/Classes/CalcsTab.lua	441	CalcsTabClass:BuildOutput	
+src/Classes/CalcsTab.lua	475	CalcsTabClass:BuildPower	coroutine.create
+src/Classes/CalcsTab.lua	496	CalcsTabClass:PowerBuilder	CalcsTabClass:CalculatePowerStat, CalcsTabClass:GetMiscCalculator, wipeTable
+src/Classes/CalcsTab.lua	742	CalcsTabClass:CalculatePowerStat	data.powerStatList.GetFromOutput
+src/Classes/CalcsTab.lua	748	CalcsTabClass:CalculateCombinedOffDefStat	
+src/Classes/CalcsTab.lua	760	CalcsTabClass:GetMiscCalculator	
+src/Classes/CalcsTab.lua	764	CalcsTabClass:CreateUndoState	copyTable
+src/Classes/CalcsTab.lua	768	CalcsTabClass:RestoreUndoState	wipeTable
+src/Classes/CheckBoxControl.lua	9	CheckBoxClass:CheckBoxControl	
+src/Classes/CheckBoxControl.lua	22	CheckBoxClass:IsMouseOver	
+src/Classes/CheckBoxControl.lua	41	CheckBoxClass:Draw	CheckBoxClass:IsMouseOver
+src/Classes/CheckBoxControl.lua	112	CheckBoxClass:OnKeyDown	
+src/Classes/CheckBoxControl.lua	122	CheckBoxClass:OnKeyUp	CheckBoxClass:IsMouseOver
+src/Classes/CheckBoxControl.lua	138	CheckBoxClass:SetCheckImage	
+src/Classes/CompareBuySimilar.lua	13	getStats	
+src/Classes/CompareBuySimilar.lua	47	buildURL	
+src/Classes/CompareBuySimilar.lua	214	M.addModEntries	copyTable, getStats, itemLib.applyRange, itemLib.formatModLine
+src/Classes/CompareBuySimilar.lua	288	M.openPopup	M.addModEntries, new
+src/Classes/CompareCalcsHelpers.lua	13	M.FormatCalcModValue	
+src/Classes/CompareCalcsHelpers.lua	38	M.FormatCalcModName	
+src/Classes/CompareCalcsHelpers.lua	45	M.ResolveSourceName	
+src/Classes/CompareCalcsHelpers.lua	79	M.GetModStoreAndCfg	copyTable
+src/Classes/CompareCalcsHelpers.lua	99	M.TabulateMods	M.GetModStoreAndCfg
+src/Classes/CompareCalcsHelpers.lua	113	M.ModRowKey	
+src/Classes/CompareCalcsHelpers.lua	124	M.FormatModRow	M.FormatCalcModName, M.FormatCalcModValue, M.ResolveSourceName, formatRound
+src/Classes/CompareCalcsHelpers.lua	145	M.GetBreakdownLines	
+src/Classes/CompareCalcsHelpers.lua	173	M.DrawCalcsTooltip	M.FormatModRow, M.GetBreakdownLines, M.ModRowKey, M.TabulateMods
+src/Classes/CompareCalcsHelpers.lua	329	resolveModSource	
+src/Classes/CompareCalcsHelpers.lua	364	M.DrawSkillBreakdownPanel	M.FormatCalcModName, M.FormatCalcModValue, resolveModSource
+src/Classes/CompareEntry.lua	15	CompareEntryClass:CompareEntry	CompareEntryClass:LoadFromXML
+src/Classes/CompareEntry.lua	63	CompareEntryClass:LoadFromXML	CompareEntryClass:LoadBuildSection, CompareEntryClass:SyncCalcsSkillSelection, new, wipeGlobalCache
+src/Classes/CompareEntry.lua	189	CompareEntryClass:LoadBuildSection	wipeTable
+src/Classes/CompareEntry.lua	221	CompareEntryClass:GetOutput	
+src/Classes/CompareEntry.lua	225	CompareEntryClass:GetSpec	
+src/Classes/CompareEntry.lua	229	CompareEntryClass:SyncCalcsSkillSelection	
+src/Classes/CompareEntry.lua	250	CompareEntryClass:Rebuild	wipeGlobalCache
+src/Classes/CompareEntry.lua	258	CompareEntryClass:SetActiveSpec	CompareEntryClass:Rebuild
+src/Classes/CompareEntry.lua	265	CompareEntryClass:SetActiveItemSet	CompareEntryClass:Rebuild
+src/Classes/CompareEntry.lua	272	CompareEntryClass:SetActiveSkillSet	CompareEntryClass:Rebuild
+src/Classes/CompareEntry.lua	280	CompareEntryClass:RefreshStatList	
+src/Classes/CompareEntry.lua	284	CompareEntryClass:SetMainSocketGroup	
+src/Classes/CompareEntry.lua	289	CompareEntryClass:RefreshSkillSelectControls	CompareEntryClass:RefreshMinionControls, wipeTable
+src/Classes/CompareEntry.lua	379	CompareEntryClass:RefreshMinionControls	wipeTable
+src/Classes/CompareEntry.lua	415	CompareEntryClass:UpdateClassDropdowns	
+src/Classes/CompareEntry.lua	419	CompareEntryClass:SyncLoadouts	
+src/Classes/CompareEntry.lua	423	CompareEntryClass:OpenSpectreLibrary	
+src/Classes/CompareEntry.lua	427	CompareEntryClass:AddStatComparesToTooltip	CompareEntryClass:CompareStatList
+src/Classes/CompareEntry.lua	445	CompareEntryClass:CompareStatList	formatNumSep
+src/Classes/CompareEntry.lua	516	CompareEntryClass:AddRequirementsToTooltip	wipeTable
+src/Classes/ComparePowerReportListControl.lua	13	ComparePowerReportListClass:ComparePowerReportListControl	
+src/Classes/ComparePowerReportListControl.lua	31	ComparePowerReportListClass:SetReport	ComparePowerReportListClass:ReList, ComparePowerReportListClass:ReSort
+src/Classes/ComparePowerReportListControl.lua	49	ComparePowerReportListClass:SetProgress	
+src/Classes/ComparePowerReportListControl.lua	56	ComparePowerReportListClass:Draw	
+src/Classes/ComparePowerReportListControl.lua	74	ComparePowerReportListClass:ReSort	
+src/Classes/ComparePowerReportListControl.lua	106	ComparePowerReportListClass:ReList	
+src/Classes/ComparePowerReportListControl.lua	116	ComparePowerReportListClass:AddValueTooltip	
+src/Classes/ComparePowerReportListControl.lua	149	ComparePowerReportListClass:GetRowValue	
+src/Classes/CompareTab.lua	25	wrapInfoLine	
+src/Classes/CompareTab.lua	101	matchFlags	
+src/Classes/CompareTab.lua	129	CompareTabClass:CompareTab	CompareTabClass:InitControls, new
+src/Classes/CompareTab.lua	202	CompareTabClass:InitControls	CompareTabClass:CopyCompareConfig, CompareTabClass:CopyCompareSpecToPrimary, CompareTabClass:GetActiveCompare, CompareTabClass:OpenImportPopup, CompareTabClass:ReimportPrimary, CompareTabClass:RemoveBuild, new
+src/Classes/CompareTab.lua	1076	CompareTabClass:GetShortBuildName	
+src/Classes/CompareTab.lua	1089	CompareTabClass:PopulateSetDropdown	
+src/Classes/CompareTab.lua	1107	CompareTabClass:FormatConfigValue	
+src/Classes/CompareTab.lua	1125	CompareTabClass:NormalizeConfigVals	
+src/Classes/CompareTab.lua	1135	makeConfigControl	new
+src/Classes/CompareTab.lua	1181	CompareTabClass:RebuildConfigControls	makeConfigControl
+src/Classes/CompareTab.lua	1233	CompareTabClass:CopyCompareConfig	CompareTabClass:GetActiveCompare
+src/Classes/CompareTab.lua	1247	CompareTabClass:ImportBuild	CompareTabClass:UpdateBuildSelector, new
+src/Classes/CompareTab.lua	1263	CompareTabClass:ImportFromCode	CompareTabClass:ImportBuild
+src/Classes/CompareTab.lua	1275	CompareTabClass:RemoveBuild	CompareTabClass:UpdateBuildSelector
+src/Classes/CompareTab.lua	1295	CompareTabClass:ReimportPrimary	
+src/Classes/CompareTab.lua	1318	CompareTabClass:UpdateBuildSelector	
+src/Classes/CompareTab.lua	1330	CompareTabClass:GetActiveCompare	
+src/Classes/CompareTab.lua	1338	CompareTabClass:CopyCompareSpecToPrimary	CompareTabClass:GetActiveCompare, new
+src/Classes/CompareTab.lua	1379	CompareTabClass:GetJewelComparisonSlots	
+src/Classes/CompareTab.lua	1446	CompareTabClass:CopyCompareItemToPrimary	new
+src/Classes/CompareTab.lua	1469	CompareTabClass:OpenImportPopup	CompareTabClass:ImportBuild, CompareTabClass:OpenImportFolderPopup, buildSites.DownloadBuild, new
+src/Classes/CompareTab.lua	1536	CompareTabClass:OpenImportFolderPopup	new
+src/Classes/CompareTab.lua	1652	CompareTabClass:Draw	CompareTabClass:DrawCalcs, CompareTabClass:DrawConfig, CompareTabClass:DrawControlList, CompareTabClass:DrawItems, CompareTabClass:DrawSkills, CompareTabClass:DrawSummary, CompareTabClass:DrawTree, CompareTabClass:GetActiveCompare, CompareTabClass:GetShortBuildName, CompareTabClass:HandleScrollInput, CompareTabClass:LayoutCalcsSkillControls, CompareTabClass:LayoutConfigView, CompareTabClass:LayoutTreeView, CompareTabClass:PopulateSetDropdown, CompareTabClass:UpdateSetSelectors
+src/Classes/CompareTab.lua	1874	CompareTabClass:DrawControlList	
+src/Classes/CompareTab.lua	1885	CompareTabClass:LayoutTreeView	
+src/Classes/CompareTab.lua	2031	syncControlValue	
+src/Classes/CompareTab.lua	2047	CompareTabClass:LayoutConfigView	CompareTabClass:GetActiveCompare, CompareTabClass:NormalizeConfigVals, CompareTabClass:RebuildConfigControls, syncControlValue
+src/Classes/CompareTab.lua	2228	CompareTabClass:UpdateSetSelectors	CompareTabClass:PopulateSetDropdown
+src/Classes/CompareTab.lua	2262	CompareTabClass:RefreshCalcsSkillControls	CompareTabClass:GetActiveCompare
+src/Classes/CompareTab.lua	2321	CompareTabClass:LayoutCalcsSkillControls	CompareTabClass:RefreshCalcsSkillControls, wrapInfoLine
+src/Classes/CompareTab.lua	2412	CompareTabClass:HandleScrollInput	
+src/Classes/CompareTab.lua	2468	CompareTabClass:GetGemGrantedEffect	
+src/Classes/CompareTab.lua	2476	CompareTabClass:GetSocketGroupSignature	
+src/Classes/CompareTab.lua	2489	CompareTabClass:GetSocketGroupLabel	
+src/Classes/CompareTab.lua	2516	CompareTabClass:ComparePowerBuilder	CompareTabClass:AddAbyssSockets, CompareTabClass:FormatConfigValue, CompareTabClass:GetGemGrantedEffect, CompareTabClass:GetJewelComparisonSlots, CompareTabClass:GetSocketGroupLabel, CompareTabClass:GetSocketGroupSignature, CompareTabClass:NormalizeConfigVals, CompareTabClass:ShouldShowRing3, data.powerStatList.GetFromOutput, new
+src/Classes/CompareTab.lua	3127	CompareTabClass:RunComparePowerReport	CompareTabClass:ComparePowerBuilder, coroutine.create
+src/Classes/CompareTab.lua	3164	CompareTabClass:DrawSummary	CompareTabClass:DrawStatList, CompareTabClass:GetShortBuildName, CompareTabClass:RunComparePowerReport
+src/Classes/CompareTab.lua	3311	CompareTabClass:DrawStatList	formatNumSep, matchFlags
+src/Classes/CompareTab.lua	3405	CompareTabClass:DrawTree	
+src/Classes/CompareTab.lua	3497	CompareTabClass:DrawItemExpanded	itemLib.formatModLine
+src/Classes/CompareTab.lua	3670	CompareTabClass:ShouldShowRing3	
+src/Classes/CompareTab.lua	3681	CompareTabClass:AddAbyssSockets	
+src/Classes/CompareTab.lua	3697	CompareTabClass:DrawItems	CompareTabClass:AddAbyssSockets, CompareTabClass:CopyCompareItemToPrimary, CompareTabClass:DrawItemExpanded, CompareTabClass:GetJewelComparisonSlots, CompareTabClass:ShouldShowRing3, new
+src/Classes/CompareTab.lua	4051	CompareTabClass:DrawSkills	CompareTabClass:GetShortBuildName
+src/Classes/CompareTab.lua	4497	CompareTabClass:DrawCalcsTooltip	CompareTabClass:GetShortBuildName
+src/Classes/CompareTab.lua	4510	CompareTabClass:DrawCalcsSkillHeader	CompareTabClass:GetShortBuildName, wrapInfoLine
+src/Classes/CompareTab.lua	4640	calcRowMatchesBetweenBuilds	
+src/Classes/CompareTab.lua	4678	subSectionExtraMatches	
+src/Classes/CompareTab.lua	4685	CompareTabClass:DrawCalcs	CompareTabClass:DrawCalcsSkillHeader, CompareTabClass:DrawCalcsTooltip, calcRowMatchesBetweenBuilds, subSectionExtraMatches
+src/Classes/CompareTab.lua	4937	CompareTabClass:DrawConfig	CompareTabClass:GetShortBuildName
+src/Classes/ConfigSetListControl.lua	10	ConfigSetListClass:ConfigSetListControl	ConfigSetListClass:CopyConfigSet, ConfigSetListClass:CreateConfigSet, ConfigSetListClass:OnSelDelete, ConfigSetListClass:RenameConfigSet, new
+src/Classes/ConfigSetListControl.lua	38	ConfigSetListClass:CreateConfigSet	new
+src/Classes/ConfigSetListControl.lua	55	ConfigSetListClass:CopyConfigSet	new
+src/Classes/ConfigSetListControl.lua	73	ConfigSetListClass:RenameConfigSet	new
+src/Classes/ConfigSetListControl.lua	92	ConfigSetListClass:GetRowValue	
+src/Classes/ConfigSetListControl.lua	100	ConfigSetListClass:OnOrderChange	
+src/Classes/ConfigSetListControl.lua	104	ConfigSetListClass:OnSelClick	
+src/Classes/ConfigSetListControl.lua	111	ConfigSetListClass:OnSelDelete	
+src/Classes/ConfigSetListControl.lua	124	ConfigSetListClass:OnSelKeyDown	ConfigSetListClass:RenameConfigSet
+src/Classes/ConfigSetService.lua	12	ConfigSetServiceClass:ConfigSetService	
+src/Classes/ConfigSetService.lua	17	ConfigSetServiceClass:NewConfigSet	
+src/Classes/ConfigSetService.lua	24	ConfigSetServiceClass:CopyConfigSet	
+src/Classes/ConfigSetService.lua	31	ConfigSetServiceClass:RenameConfigSet	
+src/Classes/ConfigSetService.lua	37	ConfigSetServiceClass:DeleteConfigSet	
+src/Classes/ConfigTab.lua	26	CustomModBlockClass:CustomModBlockControl	new
+src/Classes/ConfigTab.lua	100	CustomModBlockClass:GetSize	
+src/Classes/ConfigTab.lua	106	CustomModBlockClass:IsMouseOver	
+src/Classes/ConfigTab.lua	113	CustomModBlockClass:OnKeyDown	
+src/Classes/ConfigTab.lua	123	CustomModBlockClass:Draw	CustomModBlockClass:GetSize
+src/Classes/ConfigTab.lua	135	ConfigTabClass:ConfigTab	ConfigTabClass:BuildModList, ConfigTabClass:CreateConfigSet, ConfigTabClass:GetDefaultState, ConfigTabClass:OpenConfigSetManagePopup, ConfigTabClass:SetActiveConfigSet, ConfigTabClass:UpdateControls, ConfigTabClass:UpdateCustomModsControls, calcLib.getGameIdFromGemName, calcLib.isGemIdSame, modLib.formatMod, new
+src/Classes/ConfigTab.lua	837	ConfigTabClass:IsSectionCollapsed	
+src/Classes/ConfigTab.lua	841	ConfigTabClass:Load	ConfigTabClass:CreateConfigSet, ConfigTabClass:SetActiveConfigSet
+src/Classes/ConfigTab.lua	943	ConfigTabClass:GetDefaultState	
+src/Classes/ConfigTab.lua	963	ConfigTabClass:Save	ConfigTabClass:GetDefaultState, pairsSortByKey
+src/Classes/ConfigTab.lua	1010	ConfigTabClass:UpdateControls	ConfigTabClass:GetDefaultState, ConfigTabClass:UpdateCustomModsControls
+src/Classes/ConfigTab.lua	1026	ConfigTabClass:Draw	
+src/Classes/ConfigTab.lua	1120	ConfigTabClass:UpdateLevel	
+src/Classes/ConfigTab.lua	1132	ConfigTabClass:BuildModList	ConfigTabClass:UpdateLevel, modLib.setSource, new
+src/Classes/ConfigTab.lua	1207	ConfigTabClass:ImportCalcSettings	ConfigTabClass:BuildModList, ConfigTabClass:UpdateControls
+src/Classes/ConfigTab.lua	1244	ConfigTabClass:CreateUndoState	copyTable
+src/Classes/ConfigTab.lua	1252	ConfigTabClass:RestoreUndoState	ConfigTabClass:BuildModList, ConfigTabClass:UpdateControls, copyTable, wipeTable
+src/Classes/ConfigTab.lua	1272	ConfigTabClass:OpenConfigSetManagePopup	new
+src/Classes/ConfigTab.lua	1282	ConfigTabClass:CreateConfigSet	
+src/Classes/ConfigTab.lua	1302	ConfigTabClass:NewConfigSet	ConfigTabClass:CreateConfigSet
+src/Classes/ConfigTab.lua	1309	ConfigTabClass:CopyConfigSet	copyTable
+src/Classes/ConfigTab.lua	1320	ConfigTabClass:RenameConfigSet	
+src/Classes/ConfigTab.lua	1332	ConfigTabClass:DeleteConfigSet	
+src/Classes/ConfigTab.lua	1338	ConfigTabClass:UpdateCustomModsControls	ConfigTabClass:IsSectionCollapsed, new
+src/Classes/ConfigTab.lua	1373	ConfigTabClass:SetActiveConfigSet	ConfigTabClass:BuildModList, ConfigTabClass:CreateConfigSet, ConfigTabClass:UpdateControls
+src/Classes/Control.lua	55	ControlClass:Control	ControlClass:SetAnchor
+src/Classes/Control.lua	73	ControlClass:GetProperty	
+src/Classes/Control.lua	81	ControlClass:SetAnchor	
+src/Classes/Control.lua	92	ControlClass:GetPos	ControlClass:GetProperty, ControlClass:GetSize
+src/Classes/Control.lua	121	ControlClass:GetSize	ControlClass:GetProperty
+src/Classes/Control.lua	125	ControlClass:IsShown	ControlClass:GetProperty
+src/Classes/Control.lua	129	ControlClass:IsEnabled	ControlClass:GetProperty
+src/Classes/Control.lua	133	ControlClass:IsMouseInBounds	ControlClass:GetPos, ControlClass:GetSize
+src/Classes/Control.lua	140	ControlClass:SetFocus	
+src/Classes/Control.lua	151	ControlClass:AddToTabGroup	
+src/Classes/Control.lua	160	ControlClass:TabAdvance	isValueInArray
+src/Classes/ControlHost.lua	10	ControlHostClass:ControlHost	
+src/Classes/ControlHost.lua	15	ControlHostClass:SelectControl	
+src/Classes/ControlHost.lua	31	ControlHostClass:GetMouseOverControl	
+src/Classes/ControlHost.lua	49	ControlHostClass:ProcessControlsInput	ControlHostClass:GetMouseOverControl, ControlHostClass:SelectControl, isMouseInRegion
+src/Classes/ControlHost.lua	110	getTooltipBlocker	
+src/Classes/ControlHost.lua	116	ControlHostClass:GetTooltipBlocker	getTooltipBlocker
+src/Classes/ControlHost.lua	120	ControlHostClass:DrawControls	getTooltipBlocker
+src/Classes/DraggerControl.lua	9	DraggerClass:DraggerControl	
+src/Classes/DraggerControl.lua	23	DraggerClass:SetImage	
+src/Classes/DraggerControl.lua	32	DraggerClass:IsMouseOver	
+src/Classes/DraggerControl.lua	39	DraggerClass:Draw	DraggerClass:IsMouseOver
+src/Classes/DraggerControl.lua	111	DraggerClass:OnKeyDown	
+src/Classes/DraggerControl.lua	129	DraggerClass:OnKeyUp	
+src/Classes/DropDownControl.lua	11	drawStrikethrough	
+src/Classes/DropDownControl.lua	20	DropDownClass:DropDownControl	DropDownClass:SetList, new
+src/Classes/DropDownControl.lua	69	DropDownClass:DropIndexToListIndex	DropDownClass:GetDropCount
+src/Classes/DropDownControl.lua	90	DropDownClass:ListIndexToDropIndex	
+src/Classes/DropDownControl.lua	113	DropDownClass:GetDropCount	
+src/Classes/DropDownControl.lua	121	DropDownClass:DrawSearchHighlights	
+src/Classes/DropDownControl.lua	144	DropDownClass:SelByValue	
+src/Classes/DropDownControl.lua	160	DropDownClass:GetSelValueByKey	
+src/Classes/DropDownControl.lua	164	DropDownClass:GetSelValue	
+src/Classes/DropDownControl.lua	168	DropDownClass:SetSel	DropDownClass:DropIndexToListIndex, DropDownClass:GetDropCount
+src/Classes/DropDownControl.lua	179	DropDownClass:ScrollSelIntoView	DropDownClass:GetDropCount, DropDownClass:ListIndexToDropIndex
+src/Classes/DropDownControl.lua	186	DropDownClass:IsMouseOver	
+src/Classes/DropDownControl.lua	220	DropDownClass:Draw	DropDownClass:DrawSearchHighlights, DropDownClass:DropIndexToListIndex, DropDownClass:GetDropCount, DropDownClass:IsMouseOver, drawStrikethrough
+src/Classes/DropDownControl.lua	453	DropDownClass:OnChar	
+src/Classes/DropDownControl.lua	460	DropDownClass:OnKeyDown	DropDownClass:IsMouseOver, DropDownClass:ScrollSelIntoView
+src/Classes/DropDownControl.lua	492	DropDownClass:OnKeyUp	DropDownClass:IsMouseOver, DropDownClass:ListIndexToDropIndex, DropDownClass:ScrollSelIntoView, DropDownClass:SetSel
+src/Classes/DropDownControl.lua	550	DropDownClass:GetHoverIndex	
+src/Classes/DropDownControl.lua	554	DropDownClass:SetList	DropDownClass:CheckDroppedWidth, wipeTable
+src/Classes/DropDownControl.lua	563	DropDownClass:CheckDroppedWidth	
+src/Classes/EditControl.lua	12	lastLine	
+src/Classes/EditControl.lua	25	newlineCount	
+src/Classes/EditControl.lua	43	EditClass:EditControl	EditClass:OnKeyUp, EditClass:SetText, new
+src/Classes/EditControl.lua	101	EditClass:SetText	
+src/Classes/EditControl.lua	111	EditClass:SetPlaceholder	
+src/Classes/EditControl.lua	118	EditClass:SetProtected	
+src/Classes/EditControl.lua	125	EditClass:IsMouseOver	
+src/Classes/EditControl.lua	132	EditClass:SelectAll	EditClass:ScrollCaretIntoView
+src/Classes/EditControl.lua	138	EditClass:GetSelText	
+src/Classes/EditControl.lua	145	EditClass:ReplaceSel	EditClass:ScrollCaretIntoView
+src/Classes/EditControl.lua	167	EditClass:Insert	EditClass:ScrollCaretIntoView
+src/Classes/EditControl.lua	189	EditClass:ZoomText	
+src/Classes/EditControl.lua	212	EditClass:UpdateScrollBars	newlineCount
+src/Classes/EditControl.lua	223	EditClass:ScrollCaretIntoView	EditClass:UpdateScrollBars, lastLine, newlineCount
+src/Classes/EditControl.lua	236	EditClass:MoveCaretVertically	EditClass:ScrollCaretIntoView, lastLine, newlineCount
+src/Classes/EditControl.lua	246	EditClass:Draw	EditClass:IsMouseOver, EditClass:ScrollCaretIntoView, EditClass:UpdateScrollBars
+src/Classes/EditControl.lua	436	EditClass:OnFocusGained	EditClass:SelectAll
+src/Classes/EditControl.lua	443	EditClass:OnKeyDown	EditClass:Insert, EditClass:MoveCaretVertically, EditClass:ReplaceSel, EditClass:ScrollCaretIntoView, EditClass:SelectAll, EditClass:ZoomText, lastLine
+src/Classes/EditControl.lua	668	EditClass:OnKeyUp	EditClass:SetText, EditClass:ZoomText
+src/Classes/EditControl.lua	729	EditClass:OnChar	EditClass:Insert, EditClass:ReplaceSel
+src/Classes/EditControl.lua	743	EditClass:CreateUndoState	
+src/Classes/EditControl.lua	752	EditClass:RestoreUndoState	EditClass:ScrollCaretIntoView
+src/Classes/ExtBuildListControl.lua	16	ExtBuildListControlClass:ExtBuildListControl	
+src/Classes/ExtBuildListControl.lua	41	ExtBuildListControlClass:Init	new, wipeTable
+src/Classes/ExtBuildListControl.lua	139	ExtBuildListControlClass:SetImportCode	
+src/Classes/ExtBuildListControl.lua	143	ExtBuildListControlClass:IsMouseOver	
+src/Classes/ExtBuildListControl.lua	150	ExtBuildListControlClass:OnKeyDown	ExtBuildListControlClass:IsMouseOver
+src/Classes/ExtBuildListControl.lua	163	ExtBuildListControlClass:OnKeyUp	
+src/Classes/ExtBuildListControl.lua	175	ExtBuildListControlClass:importBuild	ImportBuild
+src/Classes/ExtBuildListControl.lua	189	ExtBuildListControlClass:GetAscendancyImageHandle	
+src/Classes/ExtBuildListControl.lua	206	ExtBuildListControlClass:splitStringByWidth	
+src/Classes/ExtBuildListControl.lua	229	ExtBuildListControlClass:DrawImage	
+src/Classes/ExtBuildListControl.lua	236	ExtBuildListControlClass:DrawString	
+src/Classes/ExtBuildListControl.lua	243	ExtBuildListControlClass:Draw	ExtBuildListControlClass:DrawImage, ExtBuildListControlClass:DrawString, ExtBuildListControlClass:GetAscendancyImageHandle, ExtBuildListControlClass:importBuild, ExtBuildListControlClass:splitStringByWidth, formatNumSep, new, wipeTable
+src/Classes/ExtBuildListProvider.lua	16	ExtBuildListProviderClass:ExtBuildListProvider	
+src/Classes/ExtBuildListProvider.lua	24	ExtBuildListProviderClass:GetPageUrl	
+src/Classes/ExtBuildListProvider.lua	28	ExtBuildListProviderClass:Activate	ExtBuildListProviderClass:SetActiveList
+src/Classes/ExtBuildListProvider.lua	34	ExtBuildListProviderClass:SetActiveList	ExtBuildListProviderClass:GetBuilds
+src/Classes/ExtBuildListProvider.lua	45	ExtBuildListProviderClass:GetActiveList	
+src/Classes/ExtBuildListProvider.lua	49	ExtBuildListProviderClass:GetListTitles	
+src/Classes/ExtBuildListProvider.lua	53	ExtBuildListProviderClass:GetActivePageUrl	
+src/Classes/ExtBuildListProvider.lua	57	ExtBuildListProviderClass:GetBuilds	
+src/Classes/ExtBuildListProvider.lua	61	ExtBuildListProviderClass:SetImportCode	
+src/Classes/FolderListControl.lua	12	FolderListClass:FolderListControl	FolderListClass:BuildList, new
+src/Classes/FolderListControl.lua	31	FolderListClass:SortList	naturalSortCompare
+src/Classes/FolderListControl.lua	49	FolderListClass:BuildList	FolderListClass:SortList, wipeTable
+src/Classes/FolderListControl.lua	70	FolderListClass:OpenFolder	
+src/Classes/FolderListControl.lua	74	FolderListClass:GetRowValue	
+src/Classes/FolderListControl.lua	80	FolderListClass:OnSelClick	FolderListClass:OpenFolder
+src/Classes/FolderListControl.lua	86	FolderListClass:OnSelDelete	FolderListClass:BuildList
+src/Classes/GemSelectControl.lua	28	GemSelectClass:GemSelectControl	GemSelectClass:BuildList, GemSelectClass:PopulateGemList, GemSelectClass:UpdateGem, GemSelectClass:UpdateSortCache, new
+src/Classes/GemSelectControl.lua	70	GemSelectClass:CalcOutputWithThisGem	copyTable
+src/Classes/GemSelectControl.lua	116	GemSelectClass:PopulateGemList	wipeTable
+src/Classes/GemSelectControl.lua	148	GemSelectClass:FilterSupport	
+src/Classes/GemSelectControl.lua	165	GemSelectClass:BuildList	GemSelectClass:FilterSupport, GemSelectClass:SortGemList, wipeTable
+src/Classes/GemSelectControl.lua	266	GemSelectClass:UpdateSortCache	GemSelectClass:PopulateGemList, calcLib.canGrantedEffectSupportActiveSkill
+src/Classes/GemSelectControl.lua	375	GemSelectClass:SortGemList	
+src/Classes/GemSelectControl.lua	397	GemSelectClass:SyncSelection	GemSelectClass:ScrollSelIntoView
+src/Classes/GemSelectControl.lua	408	GemSelectClass:SortCurrentList	GemSelectClass:SortGemList, GemSelectClass:SyncSelection
+src/Classes/GemSelectControl.lua	415	GemSelectClass:DPSBuilder	GemSelectClass:CalcOutputWithThisGem, GemSelectClass:SortCurrentList
+src/Classes/GemSelectControl.lua	454	GemSelectClass:UpdateGem	
+src/Classes/GemSelectControl.lua	472	GemSelectClass:ScrollSelIntoView	
+src/Classes/GemSelectControl.lua	480	GemSelectClass:IsMouseOver	
+src/Classes/GemSelectControl.lua	503	GemSelectClass:Draw	GemSelectClass:AddGemTooltip, GemSelectClass:CalcOutputWithThisGem, GemSelectClass:CheckSupporting, GemSelectClass:IsMouseOver, coroutine.create
+src/Classes/GemSelectControl.lua	701	GemSelectClass:CheckSupporting	
+src/Classes/GemSelectControl.lua	706	GemSelectClass:AddGemTooltip	
+src/Classes/GemSelectControl.lua	710	GemSelectClass:OnFocusGained	GemSelectClass:BuildList, GemSelectClass:SyncSelection, GemSelectClass:UpdateSortCache
+src/Classes/GemSelectControl.lua	719	GemSelectClass:CancelSelection	GemSelectClass:BuildList, GemSelectClass:SyncSelection, GemSelectClass:UpdateGem
+src/Classes/GemSelectControl.lua	727	GemSelectClass:OnFocusLost	GemSelectClass:CancelSelection
+src/Classes/GemSelectControl.lua	733	GemSelectClass:OnKeyDown	GemSelectClass:CancelSelection, GemSelectClass:IsMouseOver, GemSelectClass:ScrollSelIntoView, GemSelectClass:UpdateGem, GemSelectClass:UpdateSortCache
+src/Classes/GemSelectControl.lua	821	GemSelectClass:OnKeyUp	GemSelectClass:IsMouseOver
+src/Classes/GemTooltip.lua	11	getFontSizes	
+src/Classes/GemTooltip.lua	30	addCommonGemInfo	calcLib.buildSkillInstanceStats, calcLib.getGemStatRequirement, isValueInArrayPred, modLib.formatMod
+src/Classes/GemTooltip.lua	219	GemTooltip.AddGemTooltip	addCommonGemInfo, getFontSizes
+src/Classes/ImportTab.lua	24	addOAuthControls	new
+src/Classes/ImportTab.lua	322	addAccountNameControls	new
+src/Classes/ImportTab.lua	477	ImportTabClass:ImportTab	ImportTabClass:ImportItemsAndSkills, ImportTabClass:ImportPassiveTreeAndJewels, UrlDecode, addAccountNameControls, addOAuthControls, buildSites.DownloadBuild, buildSites.UploadBuild, new
+src/Classes/ImportTab.lua	735	ImportTabClass:TryFetchCharacterList	
+src/Classes/ImportTab.lua	742	ImportTabClass:Load	
+src/Classes/ImportTab.lua	759	ImportTabClass:Save	
+src/Classes/ImportTab.lua	776	ImportTabClass:Draw	
+src/Classes/ImportTab.lua	789	ImportTabClass:ProcessSiteJSON	jsonToLua
+src/Classes/ImportTab.lua	802	ImportTabClass:SaveAccountHistory	
+src/Classes/ImportTab.lua	814	ImportTabClass:DownloadPassiveTree	ImportTabClass:ImportPassiveTreeAndJewels, copyTable, urlEncode
+src/Classes/ImportTab.lua	852	ImportTabClass:DownloadItems	ImportTabClass:ImportItemsAndSkills, copyTable, urlEncode
+src/Classes/ImportTab.lua	887	ImportTabClass:DownloadSiteCharacterList	ImportTabClass:BuildCharacterList, ImportTabClass:ProcessSiteJSON, ImportTabClass:SaveAccountHistory, isValueInArray, wipeTable
+src/Classes/ImportTab.lua	1027	ImportTabClass:BuildCharacterList	wipeTable
+src/Classes/ImportTab.lua	1131	ImportTabClass:ImportPassiveTreeAndJewels	ImportTabClass:ImportItem, copyTable
+src/Classes/ImportTab.lua	1257	getSocketGroupReimportKey	
+src/Classes/ImportTab.lua	1271	snapshotSocketGroupReimportState	
+src/Classes/ImportTab.lua	1305	applyGemReimportState	
+src/Classes/ImportTab.lua	1324	applySocketGroupReimportState	applyGemReimportState
+src/Classes/ImportTab.lua	1342	ImportTabClass:GetOrCreateGuardianItemSet	
+src/Classes/ImportTab.lua	1357	ImportTabClass:AssignGuardianItemSet	
+src/Classes/ImportTab.lua	1382	ImportTabClass:ImportItemsAndSkills	ImportTabClass:AssignGuardianItemSet, ImportTabClass:GetOrCreateGuardianItemSet, ImportTabClass:GuessMainSocketGroup, ImportTabClass:ImportItem, applySocketGroupReimportState, copyTable, getSocketGroupReimportKey, isValueInArray, snapshotSocketGroupReimportState, wipeTable
+src/Classes/ImportTab.lua	1502	ImportTabClass:ImportItem	ImportTabClass:ImportSocketedItems, new, sanitiseText
+src/Classes/ImportTab.lua	1831	ImportTabClass:ImportSocketedItems	ImportTabClass:ImportItem, escapeGGGString, sanitiseText
+src/Classes/ImportTab.lua	1915	ImportTabClass:GuessMainSocketGroup	
+src/Classes/ImportTab.lua	1927	HexToChar	
+src/Classes/ImportTab.lua	1931	UrlDecode	
+src/Classes/ImportTab.lua	1940	ImportTabClass:SetPredefinedBuildName	
+src/Classes/Item.lua	31	getCatalystScalar	
+src/Classes/Item.lua	64	normaliseModLine	
+src/Classes/Item.lua	72	sortCraftedModLines	
+src/Classes/Item.lua	94	ItemClass:Item	ItemClass:ParseRaw, sanitiseText
+src/Classes/Item.lua	102	ItemClass:ResetInfluence	
+src/Classes/Item.lua	142	getTagBasedModifiers	
+src/Classes/Item.lua	289	ItemClass:FindModifierSubstring	ItemClass:CheckModLineVariant
+src/Classes/Item.lua	335	specToNumber	
+src/Classes/Item.lua	340	ItemClass:IsVariantGroupOptionEligible	
+src/Classes/Item.lua	346	ItemClass:GetVariantGroupOptions	ItemClass:IsVariantGroupOptionEligible, pairsSortByKey
+src/Classes/Item.lua	370	ItemClass:NormaliseVariantSelections	ItemClass:GetVariantGroupOptions, ItemClass:IsVariantGroupOptionEligible, pairsSortByKey
+src/Classes/Item.lua	424	ItemClass:ParseRaw	ItemClass:BuildModList, ItemClass:CanHaveMod, ItemClass:CheckModLineVariant, ItemClass:GetModLineVariantCount, ItemClass:NormaliseQuality, ItemClass:NormaliseVariantSelections, escapeGGGString, getCatalystScalar, itemLib.applyRange, normaliseModLine, sortCraftedModLines, specToNumber
+src/Classes/Item.lua	1675	ItemClass:MutateMod	ItemClass:BuildAndParseRaw, ItemClass:CheckModLineVariant
+src/Classes/Item.lua	1712	ItemClass:NormaliseQuality	
+src/Classes/Item.lua	1722	ItemClass:GetModSpawnWeight	
+src/Classes/Item.lua	1783	ItemClass:GetNecropolisModSpawnWeight	
+src/Classes/Item.lua	1796	ItemClass:CheckIfModIsDelve	
+src/Classes/Item.lua	1801	ItemClass:BuildRaw	pairsSortByKey
+src/Classes/Item.lua	2078	ItemClass:BuildAndParseRaw	ItemClass:BuildRaw, ItemClass:ParseRaw
+src/Classes/Item.lua	2084	ItemClass:Craft	ItemClass:BuildAndParseRaw, itemLib.applyRange, sortCraftedModLines, wipeTable
+src/Classes/Item.lua	2149	ItemClass:CheckModLineVariant	
+src/Classes/Item.lua	2177	ItemClass:GetModLineVariantCount	ItemClass:CheckModLineVariant
+src/Classes/Item.lua	2195	ItemClass:GetPrimarySlot	
+src/Classes/Item.lua	2227	calcLocal	
+src/Classes/Item.lua	2257	ItemClass:BuildModListForSlotNum	ItemClass:GetPrimarySlot, calcLocal, copyTable, modLib.createMod, new
+src/Classes/Item.lua	2561	getRangedModList	itemLib.applyRange, itemLib.isZeroValueLine
+src/Classes/Item.lua	2573	ItemClass:BuildModList	ItemClass:BuildModListForSlotNum, ItemClass:CheckModLineVariant, calcLocal, new, wipeTable
+src/Classes/Item.lua	2747	ItemClass:CanHaveMod	ItemClass:GetModSpawnWeight
+src/Classes/ItemDBControl.lua	26	ItemDBClass:ItemDBControl	ItemDBClass:BuildSortOrder, ItemDBClass:SetSortMode, new
+src/Classes/ItemDBControl.lua	79	ItemDBClass:LoadLeaguesAndTypes	pairsSortByKey
+src/Classes/ItemDBControl.lua	99	ItemDBClass:DoesItemMatchFilters	
+src/Classes/ItemDBControl.lua	219	ItemDBClass:SetSortMode	ItemDBClass:BuildSortOrder
+src/Classes/ItemDBControl.lua	225	ItemDBClass:BuildSortOrder	wipeTable
+src/Classes/ItemDBControl.lua	251	ItemDBClass:ListBuilder	ItemDBClass:DoesItemMatchFilters, data.powerStatList.GetFromOutput
+src/Classes/ItemDBControl.lua	307	ItemDBClass:Draw	ItemDBClass:LoadLeaguesAndTypes, coroutine.create, wipeTable
+src/Classes/ItemDBControl.lua	334	ItemDBClass:GetRowValue	
+src/Classes/ItemDBControl.lua	340	ItemDBClass:GetRowIcon	
+src/Classes/ItemDBControl.lua	344	ItemDBClass:AddValueTooltip	
+src/Classes/ItemDBControl.lua	354	ItemDBClass:GetDragValue	
+src/Classes/ItemDBControl.lua	358	ItemDBClass:OnSelClick	new
+src/Classes/ItemDBControl.lua	397	ItemDBClass:OnSelCopy	
+src/Classes/ItemDBControl.lua	401	ItemDBClass:OnHoverKeyUp	
+src/Classes/ItemListControl.lua	17	ItemListClass:ItemListControl	ItemListClass:FindEquippedAbyssJewel, ItemListClass:FindSocketedJewel, ItemListClass:OnSelDelete, ItemListClass:UpdateList, new, wipeTable
+src/Classes/ItemListControl.lua	86	ItemListClass:UpdateLoadoutList	isValueInArray
+src/Classes/ItemListControl.lua	122	ItemListClass:UpdateList	ItemListClass:FindEquippedAbyssJewel, ItemListClass:FindSocketedJewel, ItemListClass:UpdateLoadoutList, isValueInArray
+src/Classes/ItemListControl.lua	197	ItemListClass:Draw	ItemListClass:UpdateList, ItemListClass:UpdateLoadoutList
+src/Classes/ItemListControl.lua	207	ItemListClass:FindSocketedJewel	
+src/Classes/ItemListControl.lua	230	ItemListClass:FindEquippedAbyssJewel	
+src/Classes/ItemListControl.lua	251	ItemListClass:GetRowValue	ItemListClass:FindEquippedAbyssJewel, ItemListClass:FindSocketedJewel
+src/Classes/ItemListControl.lua	269	ItemListClass:GetRowIcon	
+src/Classes/ItemListControl.lua	273	ItemListClass:AddValueTooltip	
+src/Classes/ItemListControl.lua	284	ItemListClass:GetDragValue	
+src/Classes/ItemListControl.lua	288	ItemListClass:ReceiveDrag	ItemListClass:UpdateList, new
+src/Classes/ItemListControl.lua	300	ItemListClass:OnOrderChange	
+src/Classes/ItemListControl.lua	304	ItemListClass:OnSelClick	new
+src/Classes/ItemListControl.lua	340	ItemListClass:OnSelCopy	
+src/Classes/ItemListControl.lua	345	ItemListClass:OnSelDelete	ItemListClass:FindEquippedAbyssJewel, ItemListClass:FindSocketedJewel, ItemListClass:UpdateList
+src/Classes/ItemListControl.lua	385	ItemListClass:OnHoverKeyUp	
+src/Classes/ItemSetListControl.lua	11	ItemSetListClass:ItemSetListControl	ItemSetListClass:CopyItemSet, ItemSetListClass:CreateItemSet, ItemSetListClass:OnSelDelete, ItemSetListClass:RenameItemSet, new
+src/Classes/ItemSetListControl.lua	39	ItemSetListClass:CreateItemSet	new
+src/Classes/ItemSetListControl.lua	56	ItemSetListClass:CopyItemSet	new
+src/Classes/ItemSetListControl.lua	74	ItemSetListClass:RenameItemSet	new
+src/Classes/ItemSetListControl.lua	93	ItemSetListClass:GetRowValue	
+src/Classes/ItemSetListControl.lua	100	ItemSetListClass:AddValueTooltip	
+src/Classes/ItemSetListControl.lua	106	ItemSetListClass:GetDragValue	
+src/Classes/ItemSetListControl.lua	110	ItemSetListClass:CanReceiveDrag	
+src/Classes/ItemSetListControl.lua	114	ItemSetListClass:ReceiveDrag	new
+src/Classes/ItemSetListControl.lua	129	ItemSetListClass:OnOrderChange	
+src/Classes/ItemSetListControl.lua	133	ItemSetListClass:OnSelClick	
+src/Classes/ItemSetListControl.lua	140	ItemSetListClass:OnSelDelete	
+src/Classes/ItemSetListControl.lua	153	ItemSetListClass:OnSelKeyDown	ItemSetListClass:RenameItemSet
+src/Classes/ItemSetService.lua	12	ItemSetServiceClass:ItemSetService	
+src/Classes/ItemSetService.lua	17	ItemSetServiceClass:NewItemSet	
+src/Classes/ItemSetService.lua	25	ItemSetServiceClass:CopyItemSet	
+src/Classes/ItemSetService.lua	33	ItemSetServiceClass:RenameItemSet	
+src/Classes/ItemSetService.lua	40	ItemSetServiceClass:DeleteItemSet	
+src/Classes/ItemSlotControl.lua	21	ItemSlotClass:ItemSlotControl	ItemSlotClass:SetSelItemId, new
+src/Classes/ItemSlotControl.lua	73	ItemSlotClass:SetSelItemId	
+src/Classes/ItemSlotControl.lua	87	ItemSlotClass:Populate	ItemSlotClass:SetSelItemId, wipeTable
+src/Classes/ItemSlotControl.lua	126	ItemSlotClass:UpdateEquippedDetails	
+src/Classes/ItemSlotControl.lua	140	ItemSlotClass:CanReceiveDrag	
+src/Classes/ItemSlotControl.lua	144	ItemSlotClass:ReceiveDrag	ItemSlotClass:SetSelItemId, new
+src/Classes/ItemSlotControl.lua	159	ItemSlotClass:Draw	
+src/Classes/ItemSlotControl.lua	178	ItemSlotClass:OnKeyDown	ItemSlotClass:UpdateEquippedDetails
+src/Classes/ItemSlotControl.lua	193	ItemSlotClass:OnHoverKeyUp	
+src/Classes/ItemsTab.lua	91	isAnointable	
+src/Classes/ItemsTab.lua	97	buildModSortList	
+src/Classes/ItemsTab.lua	114	ItemsTabClass:ItemsTab	ItemsTabClass:AddCrucibleModifierToDisplayItem, ItemsTabClass:AddCustomModifierToDisplayItem, ItemsTabClass:AddDisplayItem, ItemsTabClass:AddItemSetTooltip, ItemsTabClass:AddModComparisonTooltip, ItemsTabClass:AnointDisplayItem, ItemsTabClass:AppendAddedNotableTooltip, ItemsTabClass:CorruptDisplayItem, ItemsTabClass:CraftClusterJewel, ItemsTabClass:CraftItem, ItemsTabClass:CreateItemSet, ItemsTabClass:EditDisplayItemText, ItemsTabClass:EnchantDisplayItem, ItemsTabClass:GetComparisonSlotNameForItem, ItemsTabClass:OpenItemSetManagePopup, ItemsTabClass:PopulateSlots, ItemsTabClass:SelectDisplayItemVariant, ItemsTabClass:SetActiveItemSet, ItemsTabClass:SetDisplayItem, ItemsTabClass:UpdateAffixControls, ItemsTabClass:UpdateCustomControls, ItemsTabClass:UpdateDisplayItemRangeLines, ItemsTabClass:UpdateDisplayItemTooltip, ItemsTabClass:UpdateDisplayItemVariantControls, ItemsTabClass:UpdateSocketControls, isAnointable, isValueInArray, itemLib.applyRange, new, pairsSortByKey
+src/Classes/ItemsTab.lua	1283	ItemsTabClass:Load	ItemsTabClass:CreateItemSet, ItemsTabClass:SetActiveItemSet, new
+src/Classes/ItemsTab.lua	1415	ItemsTabClass:Save	
+src/Classes/ItemsTab.lua	1506	ItemsTabClass:Draw	ItemsTabClass:CreateDisplayItemFromRaw, ItemsTabClass:ToggleDisplayItemModLine, ItemsTabClass:UpdateSockets
+src/Classes/ItemsTab.lua	1660	ItemsTabClass:CreateItemSet	
+src/Classes/ItemsTab.lua	1677	ItemsTabClass:NewItemSet	ItemsTabClass:CreateItemSet
+src/Classes/ItemsTab.lua	1684	ItemsTabClass:CopyItemSet	copyTable
+src/Classes/ItemsTab.lua	1695	ItemsTabClass:RenameItemSet	
+src/Classes/ItemsTab.lua	1707	ItemsTabClass:DeleteItemSet	
+src/Classes/ItemsTab.lua	1714	ItemsTabClass:SetActiveItemSet	ItemsTabClass:NewItemSet, ItemsTabClass:PopulateSlots
+src/Classes/ItemsTab.lua	1748	ItemsTabClass:EquipItemInSet	ItemsTabClass:AddItem, ItemsTabClass:IsItemValidForSlot, ItemsTabClass:PopulateSlots, new
+src/Classes/ItemsTab.lua	1780	ItemsTabClass:PopulateSlots	
+src/Classes/ItemsTab.lua	1787	ItemsTabClass:UpdateSockets	
+src/Classes/ItemsTab.lua	1812	ItemsTabClass:GetSocketAndJewelForNodeID	
+src/Classes/ItemsTab.lua	1817	ItemsTabClass:AddItem	ItemsTabClass:IsItemValidForSlot, isValueInTable
+src/Classes/ItemsTab.lua	1859	ItemsTabClass:AddForbiddenJewelCounterpart	ItemsTabClass:AddItem, new
+src/Classes/ItemsTab.lua	1905	ItemsTabClass:UpdateForbiddenJewelCounterpart	
+src/Classes/ItemsTab.lua	1935	ItemsTabClass:AddDisplayItem	ItemsTabClass:AddForbiddenJewelCounterpart, ItemsTabClass:AddItem, ItemsTabClass:PopulateSlots, ItemsTabClass:SetDisplayItem, ItemsTabClass:UpdateForbiddenJewelCounterpart
+src/Classes/ItemsTab.lua	1951	ItemsTabClass:SortItemList	ItemsTabClass:GetEquippedSlotForItem, isValueInArray
+src/Classes/ItemsTab.lua	1988	ItemsTabClass:DeleteItem	ItemsTabClass:PopulateSlots
+src/Classes/ItemsTab.lua	2037	ItemsTabClass:CopyAnointsAndEldritchImplicits	isAnointable, isValueInTable
+src/Classes/ItemsTab.lua	2079	ItemsTabClass:CreateDisplayItemFromRaw	ItemsTabClass:CopyAnointsAndEldritchImplicits, ItemsTabClass:SetDisplayItem, new
+src/Classes/ItemsTab.lua	2091	ItemsTabClass:SelectDisplayItemVariant	ItemsTabClass:UpdateDisplayItemRangeLines, ItemsTabClass:UpdateDisplayItemTooltip, ItemsTabClass:UpdateDisplayItemVariantControls
+src/Classes/ItemsTab.lua	2107	ItemsTabClass:UpdateDisplayItemVariantControls	pairsSortByKey
+src/Classes/ItemsTab.lua	2165	ItemsTabClass:SetDisplayItem	ItemsTabClass:UpdateAffixControls, ItemsTabClass:UpdateClusterJewelControls, ItemsTabClass:UpdateCustomControls, ItemsTabClass:UpdateDisplayItemRangeLines, ItemsTabClass:UpdateDisplayItemTooltip, ItemsTabClass:UpdateDisplayItemVariantControls, ItemsTabClass:UpdateSocketControls
+src/Classes/ItemsTab.lua	2251	ItemsTabClass:UpdateDisplayItemTooltip	ItemsTabClass:AddItemTooltip, itemLib.getClusterJewelNotablePositions
+src/Classes/ItemsTab.lua	2258	ItemsTabClass:ToggleDisplayItemModLine	ItemsTabClass:UpdateAffixControls, ItemsTabClass:UpdateCustomControls, ItemsTabClass:UpdateDisplayItemRangeLines, ItemsTabClass:UpdateDisplayItemTooltip
+src/Classes/ItemsTab.lua	2273	ItemsTabClass:UpdateSocketControls	
+src/Classes/ItemsTab.lua	2283	ItemsTabClass:UpdateClusterJewelControls	ItemsTabClass:CraftClusterJewel, wipeTable
+src/Classes/ItemsTab.lua	2310	ItemsTabClass:CraftClusterJewel	ItemsTabClass:UpdateAffixControls, wipeTable
+src/Classes/ItemsTab.lua	2332	ItemsTabClass:UpdateAffixControls	ItemsTabClass:UpdateAffixControl, ItemsTabClass:UpdateCustomControls
+src/Classes/ItemsTab.lua	2353	ItemsTabClass:UpdateAffixControl	ItemsTabClass:GetComparisonSlotNameForItem, isValueInArray, new, tableDeepEquals
+src/Classes/ItemsTab.lua	2565	ItemsTabClass:UpdateCustomControls	ItemsTabClass:CreateDisplayItemFromRaw, copyTable, itemLib.formatModLine, new
+src/Classes/ItemsTab.lua	2615	ItemsTabClass:UpdateDisplayItemRangeLines	wipeTable
+src/Classes/ItemsTab.lua	2628	checkLineForAllocates	
+src/Classes/ItemsTab.lua	2638	ItemsTabClass:AddModComparisonTooltip	ItemsTabClass:GetComparisonSlotNameForItem, checkLineForAllocates, new, wipeTable
+src/Classes/ItemsTab.lua	2663	ItemsTabClass:GetItemIcon	
+src/Classes/ItemsTab.lua	2668	ItemsTabClass:GetEquippedSlotForItem	
+src/Classes/ItemsTab.lua	2685	ItemsTabClass:GetComparisonSlotNameForItem	ItemsTabClass:GetEquippedSlotForItem, ItemsTabClass:IsItemValidForSlot
+src/Classes/ItemsTab.lua	2705	ItemsTabClass:IsItemValidForSlot	
+src/Classes/ItemsTab.lua	2761	ItemsTabClass:OpenItemSetManagePopup	new
+src/Classes/ItemsTab.lua	2774	ItemsTabClass:CraftItem	ItemsTabClass:AddItemTooltip, ItemsTabClass:EditDisplayItemText, ItemsTabClass:SetDisplayItem, new
+src/Classes/ItemsTab.lua	2864	ItemsTabClass:EditDisplayItemText	ItemsTabClass:AddDisplayItem, ItemsTabClass:AddItemTooltip, ItemsTabClass:CreateDisplayItemFromRaw, new
+src/Classes/ItemsTab.lua	2919	ItemsTabClass:EnchantDisplayItem	ItemsTabClass:AddItemTooltip, ItemsTabClass:GetComparisonSlotNameForItem, ItemsTabClass:SetDisplayItem, buildModSortList, new
+src/Classes/ItemsTab.lua	3138	ItemsTabClass:getAnoint	
+src/Classes/ItemsTab.lua	3164	ItemsTabClass:getMissingAnointCount	ItemsTabClass:getAnoint, isAnointable
+src/Classes/ItemsTab.lua	3177	ItemsTabClass:anointItem	new
+src/Classes/ItemsTab.lua	3200	ItemsTabClass:AppendAnointTooltip	ItemsTabClass:anointItem, ItemsTabClass:getAnoint
+src/Classes/ItemsTab.lua	3243	ItemsTabClass:AppendAddedNotableTooltip	
+src/Classes/ItemsTab.lua	3253	ItemsTabClass:AnointDisplayItem	ItemsTabClass:AppendAnointTooltip, ItemsTabClass:SetDisplayItem, ItemsTabClass:anointItem, new
+src/Classes/ItemsTab.lua	3293	ItemsTabClass:CorruptDisplayItem	ItemsTabClass:AddItemTooltip, ItemsTabClass:AddModComparisonTooltip, ItemsTabClass:GetComparisonSlotNameForItem, ItemsTabClass:SetDisplayItem, buildModSortList, itemLib.isModLineScalable, new
+src/Classes/ItemsTab.lua	3691	ItemsTabClass:AddCustomModifierToDisplayItem	ItemsTabClass:AddItemTooltip, ItemsTabClass:AddModComparisonTooltip, ItemsTabClass:GetComparisonSlotNameForItem, ItemsTabClass:SetDisplayItem, buildModSortList, new
+src/Classes/ItemsTab.lua	4045	ItemsTabClass:AddCrucibleModifierToDisplayItem	ItemsTabClass:AddItemTooltip, ItemsTabClass:AddModComparisonTooltip, ItemsTabClass:GetComparisonSlotNameForItem, ItemsTabClass:SetDisplayItem, checkLineForAllocates, new
+src/Classes/ItemsTab.lua	4157	ItemsTabClass:AddItemSetTooltip	
+src/Classes/ItemsTab.lua	4168	ItemsTabClass:SetTooltipHeaderInfluence	
+src/Classes/ItemsTab.lua	4239	ItemsTabClass:FormatItemSource	
+src/Classes/ItemsTab.lua	4246	itemChangesPassiveTree	
+src/Classes/ItemsTab.lua	4275	cloneSpecForJewelComparison	copyTable
+src/Classes/ItemsTab.lua	4331	buildSpecForJewelComparison	cloneSpecForJewelComparison
+src/Classes/ItemsTab.lua	4360	ItemsTabClass:GetSocketDescriptionLine	
+src/Classes/ItemsTab.lua	4389	ItemsTabClass:AddItemTooltip	ItemsTabClass:AddItemStatDifferences, ItemsTabClass:FormatItemSource, ItemsTabClass:GetSocketDescriptionLine, ItemsTabClass:SetTooltipHeaderInfluence, copyTable, itemLib.formatModLine, modLib.formatMod, new, pairsSortByKey
+src/Classes/ItemsTab.lua	4853	ItemsTabClass:AddItemStatDifferences	ItemsTabClass:IsItemValidForSlot, ItemsTabClass:UpdateSockets
+src/Classes/ItemsTab.lua	5214	ItemsTabClass:CreateUndoState	copyTable, copyTableSafe
+src/Classes/ItemsTab.lua	5231	ItemsTabClass:RestoreUndoState	ItemsTabClass:PopulateSlots, wipeTable
+src/Classes/LabelControl.lua	12	LabelClass:LabelControl	
+src/Classes/LabelControl.lua	21	LabelClass:Draw	
+src/Classes/ListControl.lua	45	ListClass:ListControl	new
+src/Classes/ListControl.lua	90	ListClass:SelectIndex	
+src/Classes/ListControl.lua	112	ListClass:GetColumnProperty	
+src/Classes/ListControl.lua	120	ListClass:IsMouseOver	
+src/Classes/ListControl.lua	127	ListClass:GetRowRegion	
+src/Classes/ListControl.lua	137	ListClass:Draw	ListClass:GetColumnProperty, ListClass:GetRowRegion, ListClass:IsMouseOver
+src/Classes/ListControl.lua	337	ListClass:OnKeyDown	ListClass:GetColumnProperty, ListClass:GetRowRegion, ListClass:IsMouseOver, ListClass:SelectIndex
+src/Classes/ListControl.lua	417	ListClass:OnKeyUp	
+src/Classes/ListControl.lua	470	ListClass:GetHoverIndex	ListClass:GetRowRegion
+src/Classes/ListControl.lua	482	ListClass:GetHoverValue	ListClass:GetHoverIndex
+src/Classes/MinionListControl.lua	14	MinionListClass:MinionListControl	MinionListClass:AddSel, MinionListClass:OnSelDelete, isValueInArray, new
+src/Classes/MinionListControl.lua	39	MinionListClass:AddSel	isValueInArray
+src/Classes/MinionListControl.lua	45	MinionListClass:GetRowValue	
+src/Classes/MinionListControl.lua	52	MinionListClass:AddValueTooltip	
+src/Classes/MinionListControl.lua	105	MinionListClass:GetDragValue	
+src/Classes/MinionListControl.lua	109	MinionListClass:CanReceiveDrag	isValueInArray
+src/Classes/MinionListControl.lua	113	MinionListClass:ReceiveDrag	
+src/Classes/MinionListControl.lua	117	MinionListClass:OnSelClick	MinionListClass:AddSel
+src/Classes/MinionListControl.lua	123	MinionListClass:OnSelDelete	
+src/Classes/MinionListControl.lua	134	SpawnListClass:SpawnListControl	
+src/Classes/MinionListControl.lua	141	SpawnListClass:GetRowValue	
+src/Classes/MinionListControl.lua	145	SpawnListClass:AddValueTooltip	
+src/Classes/MinionSearchListControl.lua	14	MinionSearchListClass:MinionSearchListControl	MinionSearchListClass:ListFilterChanged, MinionSearchListClass:sortSourceList, copyTable, new
+src/Classes/MinionSearchListControl.lua	56	MinionSearchListClass:sortSourceList	
+src/Classes/MinionSearchListControl.lua	105	MinionSearchListClass:DoesEntryMatchFilters	
+src/Classes/MinionSearchListControl.lua	125	MinionSearchListClass:ListFilterChanged	MinionSearchListClass:DoesEntryMatchFilters
+src/Classes/ModDB.lua	23	ModDBClass:ModDB	
+src/Classes/ModDB.lua	29	ModDBClass:AddMod	
+src/Classes/ModDB.lua	42	ModDBClass:ReplaceModInternal	
+src/Classes/ModDB.lua	80	ModDBClass:ConvertModInternal	
+src/Classes/ModDB.lua	112	ModDBClass:AddList	
+src/Classes/ModDB.lua	123	ModDBClass:AddDB	
+src/Classes/ModDB.lua	136	ModDBClass:SumInternal	
+src/Classes/ModDB.lua	164	ModDBClass:MoreInternal	
+src/Classes/ModDB.lua	206	ModDBClass:FlagInternal	
+src/Classes/ModDB.lua	229	ModDBClass:OverrideInternal	
+src/Classes/ModDB.lua	253	ModDBClass:ListInternal	
+src/Classes/ModDB.lua	278	ModDBClass:TabulateInternal	
+src/Classes/ModDB.lua	315	ModDBClass:HasModInternal	
+src/Classes/ModDB.lua	336	ModDBClass:Print	modLib.formatFlags, modLib.formatTags, modLib.formatValue, wipeTable
+src/Classes/ModList.lua	22	ModListClass:ModList	
+src/Classes/ModList.lua	27	ModListClass:AddMod	
+src/Classes/ModList.lua	36	ModListClass:ReplaceModInternal	
+src/Classes/ModList.lua	58	ModListClass:ConvertModInternal	
+src/Classes/ModList.lua	73	ModListClass:MergeMod	ModListClass:AddMod, copyTable, modLib.compareModParams
+src/Classes/ModList.lua	88	ModListClass:AddList	
+src/Classes/ModList.lua	96	ModListClass:MergeNewMod	ModListClass:MergeMod
+src/Classes/ModList.lua	101	ModListClass:SumInternal	
+src/Classes/ModList.lua	122	ModListClass:MoreInternal	
+src/Classes/ModList.lua	156	ModListClass:FlagInternal	
+src/Classes/ModList.lua	177	ModListClass:OverrideInternal	
+src/Classes/ModList.lua	199	ModListClass:ListInternal	
+src/Classes/ModList.lua	222	ModListClass:TabulateInternal	
+src/Classes/ModList.lua	245	ModListClass:Print	modLib.formatMod
+src/Classes/ModStore.lua	40	ModStoreClass:ModStore	
+src/Classes/ModStore.lua	48	getActor	
+src/Classes/ModStore.lua	56	ModStoreClass:ScaleAddMod	copyTable
+src/Classes/ModStore.lua	93	ModStoreClass:CopyList	copyTable
+src/Classes/ModStore.lua	99	ModStoreClass:ScaleAddList	ModStoreClass:ScaleAddMod
+src/Classes/ModStore.lua	109	ModStoreClass:NewMod	
+src/Classes/ModStore.lua	125	ModStoreClass:ReplaceMod	
+src/Classes/ModStore.lua	138	ModStoreClass:ConvertMod	
+src/Classes/ModStore.lua	145	ModStoreClass:Combine	ModStoreClass:Flag, ModStoreClass:List, ModStoreClass:Max, ModStoreClass:More, ModStoreClass:Override, ModStoreClass:Sum
+src/Classes/ModStore.lua	165	ModStoreClass:Sum	
+src/Classes/ModStore.lua	179	ModStoreClass:More	
+src/Classes/ModStore.lua	190	ModStoreClass:Flag	
+src/Classes/ModStore.lua	204	ModStoreClass:Override	
+src/Classes/ModStore.lua	218	ModStoreClass:List	
+src/Classes/ModStore.lua	235	ModStoreClass:Tabulate	
+src/Classes/ModStore.lua	248	ModStoreClass:Max	ModStoreClass:EvalMod, ModStoreClass:Tabulate
+src/Classes/ModStore.lua	259	ModStoreClass:Min	ModStoreClass:EvalMod, ModStoreClass:Tabulate
+src/Classes/ModStore.lua	278	ModStoreClass:HasMod	
+src/Classes/ModStore.lua	293	ModStoreClass:GetCondition	ModStoreClass:Flag
+src/Classes/ModStore.lua	301	ModStoreClass:GetMultiplier	ModStoreClass:Override, ModStoreClass:Sum
+src/Classes/ModStore.lua	308	ModStoreClass:GetStat	
+src/Classes/ModStore.lua	359	ModStoreClass:EvalMod	ModStoreClass:GetMultiplier, calcLib.gemIsType, calcLib.getGameIdFromGemName, copyTable, getActor
+src/Classes/NotableDBControl.lua	17	IsAnointableNode	
+src/Classes/NotableDBControl.lua	25	NotableDBClass:NotableDBControl	NotableDBClass:BuildSortOrder, NotableDBClass:SetSortMode, new
+src/Classes/NotableDBControl.lua	54	NotableDBClass:DoesNotableMatchFilters	IsAnointableNode
+src/Classes/NotableDBControl.lua	86	NotableDBClass:SetSortMode	NotableDBClass:BuildSortOrder
+src/Classes/NotableDBControl.lua	92	NotableDBClass:BuildSortOrder	wipeTable
+src/Classes/NotableDBControl.lua	117	NotableDBClass:CalculatePowerStat	data.powerStatList.GetFromOutput
+src/Classes/NotableDBControl.lua	123	NotableDBClass:ListBuilder	NotableDBClass:CalculatePowerStat, NotableDBClass:DoesNotableMatchFilters
+src/Classes/NotableDBControl.lua	193	NotableDBClass:Draw	coroutine.create, wipeTable
+src/Classes/NotableDBControl.lua	219	NotableDBClass:GetRowValue	
+src/Classes/NotableDBControl.lua	239	NotableDBClass:AddValueTooltip	
+src/Classes/NotableDBControl.lua	279	NotableDBClass:GetDragValue	
+src/Classes/NotableDBControl.lua	286	NotableDBClass:OnSelClick	
+src/Classes/NotableDBControl.lua	292	NotableDBClass:OnSelCopy	
+src/Classes/NotesTab.lua	12	NotesTabClass:NotesTab	NotesTabClass:SetColor, NotesTabClass:SetShowColorCodes, new
+src/Classes/NotesTab.lua	53	NotesTabClass:SetShowColorCodes	
+src/Classes/NotesTab.lua	64	NotesTabClass:SetColor	
+src/Classes/NotesTab.lua	75	NotesTabClass:Load	
+src/Classes/NotesTab.lua	84	NotesTabClass:Save	NotesTabClass:SetShowColorCodes
+src/Classes/NotesTab.lua	89	NotesTabClass:ResetModFlags	
+src/Classes/NotesTab.lua	94	NotesTabClass:Draw	
+src/Classes/PartyTab.lua	16	PartyTabClass:PartyTab	PartyTabClass:ParseBuffs, UrlDecode, buildSites.DownloadBuild, new, wipeTable
+src/Classes/PartyTab.lua	516	PartyTabClass:Load	PartyTabClass:ParseBuffs
+src/Classes/PartyTab.lua	575	PartyTabClass:Save	PartyTabClass:exportBuffs
+src/Classes/PartyTab.lua	661	PartyTabClass:ResetModFlags	
+src/Classes/PartyTab.lua	674	PartyTabClass:Draw	
+src/Classes/PartyTab.lua	722	PartyTabClass:ParseBuffs	modLib.parseFormattedSourceMod, new
+src/Classes/PartyTab.lua	988	PartyTabClass:setBuffExports	copyTable, wipeTable
+src/Classes/PartyTab.lua	996	PartyTabClass:exportBuffs	modLib.formatSourceMod, pairsSortByKey, wipeTable
+src/Classes/PassiveMasteryControl.lua	25	PassiveMasteryControlClass:PassiveMasteryControl	
+src/Classes/PassiveMasteryControl.lua	40	PassiveMasteryControlClass:Draw	
+src/Classes/PassiveMasteryControl.lua	44	PassiveMasteryControlClass:GetRowValue	
+src/Classes/PassiveMasteryControl.lua	50	PassiveMasteryControlClass:AddValueTooltip	
+src/Classes/PassiveMasteryControl.lua	58	PassiveMasteryControlClass:OnSelClick	
+src/Classes/PassiveSpec.lua	27	PassiveSpecClass:PassiveSpec	PassiveSpecClass:Init, PassiveSpecClass:SelectClass
+src/Classes/PassiveSpec.lua	39	PassiveSpecClass:Init	
+src/Classes/PassiveSpec.lua	103	PassiveSpecClass:Load	PassiveSpecClass:DecodeURL, PassiveSpecClass:ImportFromNodeList, copyTable
+src/Classes/PassiveSpec.lua	197	PassiveSpecClass:Save	PassiveSpecClass:EncodeURL
+src/Classes/PassiveSpec.lua	269	PassiveSpecClass:PostLoad	PassiveSpecClass:BuildClusterJewelGraphs
+src/Classes/PassiveSpec.lua	274	PassiveSpecClass:ImportFromNodeList	PassiveSpecClass:BuildAllDependsAndPaths, PassiveSpecClass:Init, PassiveSpecClass:ReplaceNode, PassiveSpecClass:ResetNodes, PassiveSpecClass:SelectAscendClass, PassiveSpecClass:SelectClass, PassiveSpecClass:SelectSecondaryAscendClass, wipeTable
+src/Classes/PassiveSpec.lua	332	PassiveSpecClass:AllocateDecodedNodes	
+src/Classes/PassiveSpec.lua	351	PassiveSpecClass:AllocateMasteryEffects	
+src/Classes/PassiveSpec.lua	395	PassiveSpecClass:DecodePoePlannerURL	PassiveSpecClass:AllocateDecodedNodes, PassiveSpecClass:AllocateMasteryEffects, PassiveSpecClass:ResetNodes, PassiveSpecClass:SelectAscendClass, PassiveSpecClass:SelectClass
+src/Classes/PassiveSpec.lua	498	PassiveSpecClass:DecodeURL	PassiveSpecClass:AllocateDecodedNodes, PassiveSpecClass:AllocateMasteryEffects, PassiveSpecClass:ResetNodes, PassiveSpecClass:SelectAscendClass, PassiveSpecClass:SelectClass, PassiveSpecClass:SelectSecondaryAscendClass
+src/Classes/PassiveSpec.lua	545	PassiveSpecClass:EncodeURL	
+src/Classes/PassiveSpec.lua	597	PassiveSpecClass:SelectClass	PassiveSpecClass:ResetAscendClass, PassiveSpecClass:SelectAscendClass
+src/Classes/PassiveSpec.lua	622	PassiveSpecClass:ResetAscendClass	
+src/Classes/PassiveSpec.lua	634	PassiveSpecClass:SelectAscendClass	PassiveSpecClass:BuildAllDependsAndPaths, PassiveSpecClass:ResetAscendClass
+src/Classes/PassiveSpec.lua	654	PassiveSpecClass:SelectSecondaryAscendClass	PassiveSpecClass:BuildAllDependsAndPaths
+src/Classes/PassiveSpec.lua	694	PassiveSpecClass:IsClassConnected	PassiveSpecClass:FindStartFromNode
+src/Classes/PassiveSpec.lua	718	PassiveSpecClass:ConnectToClass	PassiveSpecClass:AllocNode
+src/Classes/PassiveSpec.lua	792	PassiveSpecClass:ResetNodes	wipeTable
+src/Classes/PassiveSpec.lua	805	PassiveSpecClass:AllocNode	PassiveSpecClass:BuildAllDependsAndPaths, PassiveSpecClass:BuildClusterJewelGraphs
+src/Classes/PassiveSpec.lua	844	PassiveSpecClass:DeallocSingleNode	PassiveSpecClass:AddMasteryEffectOptionsToNode
+src/Classes/PassiveSpec.lua	854	PassiveSpecClass:DeallocNode	PassiveSpecClass:BuildAllDependsAndPaths, PassiveSpecClass:BuildClusterJewelGraphs, PassiveSpecClass:DeallocSingleNode
+src/Classes/PassiveSpec.lua	870	PassiveSpecClass:CountAllocNodes	
+src/Classes/PassiveSpec.lua	894	PassiveSpecClass:FindStartFromNode	
+src/Classes/PassiveSpec.lua	925	PassiveSpecClass:GetJewel	
+src/Classes/PassiveSpec.lua	936	PassiveSpecClass:GetSocketedJewel	PassiveSpecClass:GetJewel
+src/Classes/PassiveSpec.lua	949	PassiveSpecClass:SetNodeDistanceToClassStart	
+src/Classes/PassiveSpec.lua	992	PassiveSpecClass:GetShortestPathToClassStart	
+src/Classes/PassiveSpec.lua	1035	PassiveSpecClass:BuildSplitPersonalityPath	PassiveSpecClass:GetShortestPathToClassStart
+src/Classes/PassiveSpec.lua	1053	PassiveSpecClass:AddMasteryEffectOptionsToNode	new
+src/Classes/PassiveSpec.lua	1085	PassiveSpecClass:NodesInIntuitiveLeapLikeRadius	
+src/Classes/PassiveSpec.lua	1119	PassiveSpecClass:BuildAllDependsAndPaths	PassiveSpecClass:AddMasteryEffectOptionsToNode, PassiveSpecClass:BuildSplitPersonalityPath, PassiveSpecClass:DeallocSingleNode, PassiveSpecClass:FindStartFromNode, PassiveSpecClass:GetShortestPathToClassStart, PassiveSpecClass:NodeAdditionOrReplacementFromString, PassiveSpecClass:NodeInKeystoneRadius, PassiveSpecClass:NodesInIntuitiveLeapLikeRadius, PassiveSpecClass:ReconnectNodeToClassStart, PassiveSpecClass:ReplaceNode, PassiveSpecClass:SetNodeDistanceToClassStart, isValueInArray, wipeTable
+src/Classes/PassiveSpec.lua	1725	PassiveSpecClass:ReplaceNode	new, wipeTable
+src/Classes/PassiveSpec.lua	1750	PassiveSpecClass:ReconnectNodeToClassStart	
+src/Classes/PassiveSpec.lua	1762	PassiveSpecClass:BeginLegacyClusterHashConversion	
+src/Classes/PassiveSpec.lua	1771	PassiveSpecClass:RegisterLegacyClusterNodeMap	
+src/Classes/PassiveSpec.lua	1782	PassiveSpecClass:GetMappedClusterNodeId	
+src/Classes/PassiveSpec.lua	1791	PassiveSpecClass:ApplyLegacyClusterNodeRemap	PassiveSpecClass:GetMappedClusterNodeId
+src/Classes/PassiveSpec.lua	1828	PassiveSpecClass:EndLegacyClusterHashConversion	
+src/Classes/PassiveSpec.lua	1834	PassiveSpecClass:BuildClusterJewelGraphs	PassiveSpecClass:ApplyLegacyClusterNodeRemap, PassiveSpecClass:BeginLegacyClusterHashConversion, PassiveSpecClass:BuildAllDependsAndPaths, PassiveSpecClass:BuildBlightcoreSubgraph, PassiveSpecClass:BuildSubgraph, PassiveSpecClass:EndLegacyClusterHashConversion, PassiveSpecClass:GetSocketedJewel, isValueInArray, wipeTable
+src/Classes/PassiveSpec.lua	1917	PassiveSpecClass:BuildBlightcoreSubgraph	isValueInArray
+src/Classes/PassiveSpec.lua	1971	PassiveSpecClass:FindClusterSocket	
+src/Classes/PassiveSpec.lua	1982	PassiveSpecClass:BuildLegacyProxyGroup	PassiveSpecClass:FindClusterSocket
+src/Classes/PassiveSpec.lua	2004	PassiveSpecClass:TranslateClusterOrbitIndex	
+src/Classes/PassiveSpec.lua	2024	PassiveSpecClass:ApplyClusterOrbitIndexAdjustment	PassiveSpecClass:TranslateClusterOrbitIndex
+src/Classes/PassiveSpec.lua	2032	PassiveSpecClass:BuildLegacyClusterOrbitMappings	PassiveSpecClass:RegisterLegacyClusterNodeMap, PassiveSpecClass:TranslateClusterOrbitIndex
+src/Classes/PassiveSpec.lua	2058	PassiveSpecClass:BuildSubgraph	PassiveSpecClass:ApplyClusterOrbitIndexAdjustment, PassiveSpecClass:BuildLegacyClusterOrbitMappings, PassiveSpecClass:BuildLegacyProxyGroup, PassiveSpecClass:GetSocketedJewel, copyTable, isValueInArray, itemLib.getClusterJewelNotableIndices
+src/Classes/PassiveSpec.lua	2423	PassiveSpecClass:CreateUndoState	
+src/Classes/PassiveSpec.lua	2447	PassiveSpecClass:RestoreUndoState	PassiveSpecClass:ImportFromNodeList, PassiveSpecClass:SetWindowTitleWithBuildClass
+src/Classes/PassiveSpec.lua	2452	PassiveSpecClass:SetWindowTitleWithBuildClass	
+src/Classes/PassiveSpec.lua	2464	PassiveSpecClass:NodeAdditionOrReplacementFromString	modLib.formatMod, modLib.setSource, new, tableConcat
+src/Classes/PassiveSpec.lua	2547	PassiveSpecClass:NodeInKeystoneRadius	
+src/Classes/PassiveSpecListControl.lua	13	PassiveSpecListClass:PassiveSpecListControl	PassiveSpecListClass:OnSelDelete, PassiveSpecListClass:RenameSpec, PassiveSpecListClass:UpdateItemsTabPassiveTreeDropdown, copyTable, new
+src/Classes/PassiveSpecListControl.lua	51	PassiveSpecListClass:RenameSpec	PassiveSpecListClass:UpdateItemsTabPassiveTreeDropdown, new
+src/Classes/PassiveSpecListControl.lua	77	PassiveSpecListClass:GetRowValue	
+src/Classes/PassiveSpecListControl.lua	87	PassiveSpecListClass:OnOrderChange	PassiveSpecListClass:UpdateItemsTabPassiveTreeDropdown, isValueInArray
+src/Classes/PassiveSpecListControl.lua	94	PassiveSpecListClass:OnSelClick	
+src/Classes/PassiveSpecListControl.lua	100	PassiveSpecListClass:OnSelDelete	PassiveSpecListClass:UpdateItemsTabPassiveTreeDropdown, isValueInArray
+src/Classes/PassiveSpecListControl.lua	118	PassiveSpecListClass:OnSelKeyDown	PassiveSpecListClass:RenameSpec
+src/Classes/PassiveSpecListControl.lua	125	PassiveSpecListClass:UpdateItemsTabPassiveTreeDropdown	
+src/Classes/PassiveTree.lua	39	getFile	
+src/Classes/PassiveTree.lua	77	convertKeysToNumbers	
+src/Classes/PassiveTree.lua	91	PassiveTreeClass:PassiveTree	PassiveTreeClass:BuildConnector, PassiveTreeClass:CalcOrbitAngles, PassiveTreeClass:LoadImage, PassiveTreeClass:ProcessNode, PassiveTreeClass:ProcessStats, convertKeysToNumbers, copyTable, escapeGGGString, getFile, jsonToLua
+src/Classes/PassiveTree.lua	842	PassiveTreeClass:ProcessStats	modLib.createMod, modLib.formatMod, modLib.setSource, new
+src/Classes/PassiveTree.lua	922	PassiveTreeClass:ProcessNode	PassiveTreeClass:ProcessStats
+src/Classes/PassiveTree.lua	956	PassiveTreeClass:LoadImage	getFile
+src/Classes/PassiveTree.lua	983	PassiveTreeClass:BuildConnector	PassiveTreeClass:BuildArc, copyTableSafe
+src/Classes/PassiveTree.lua	1046	PassiveTreeClass:BuildArc	
+src/Classes/PassiveTree.lua	1088	PassiveTreeClass:CalcOrbitAngles	
+src/Classes/PassiveTreeView.lua	23	isAbyssConquered	
+src/Classes/PassiveTreeView.lua	31	PassiveTreeViewClass:PassiveTreeView	new
+src/Classes/PassiveTreeView.lua	87	PassiveTreeViewClass:Load	
+src/Classes/PassiveTreeView.lua	105	PassiveTreeViewClass:Save	
+src/Classes/PassiveTreeView.lua	118	PassiveTreeViewClass:GetCompareJewel	
+src/Classes/PassiveTreeView.lua	131	PassiveTreeViewClass:GetJewelSocketOverlay	
+src/Classes/PassiveTreeView.lua	163	compareJewelsEqual	
+src/Classes/PassiveTreeView.lua	177	PassiveTreeViewClass:GetCompareNodeColor	PassiveTreeViewClass:GetCompareJewel, compareJewelsEqual
+src/Classes/PassiveTreeView.lua	204	PassiveTreeViewClass:Draw	PassiveTreeViewClass:AddCompareNodeTooltip, PassiveTreeViewClass:AddNodeTooltip, PassiveTreeViewClass:DoesNodeMatchSearchParams, PassiveTreeViewClass:DrawAsset, PassiveTreeViewClass:GetCompareJewel, PassiveTreeViewClass:GetCompareNodeColor, PassiveTreeViewClass:GetJewelSocketOverlay, PassiveTreeViewClass:Zoom, compareJewelsEqual, isAbyssConquered, isValueInArray
+src/Classes/PassiveTreeView.lua	1275	PassiveTreeViewClass:DrawImageRotated	
+src/Classes/PassiveTreeView.lua	1301	PassiveTreeViewClass:DrawAsset	
+src/Classes/PassiveTreeView.lua	1322	PassiveTreeViewClass:Zoom	
+src/Classes/PassiveTreeView.lua	1338	PassiveTreeViewClass:Focus	
+src/Classes/PassiveTreeView.lua	1349	PassiveTreeViewClass:DoesNodeMatchSearchParams	copyTable
+src/Classes/PassiveTreeView.lua	1427	PassiveTreeViewClass:AddNodeName	
+src/Classes/PassiveTreeView.lua	1491	PassiveTreeViewClass:AddNodeTooltip	PassiveTreeViewClass:AddNodeName, PassiveTreeViewClass:GetCompareJewel, compareJewelsEqual, formatNumSep, isValueInArray, isValueInTable
+src/Classes/PassiveTreeView.lua	1787	PassiveTreeViewClass:AddCompareNodeTooltip	PassiveTreeViewClass:AddCompareNodeName, PassiveTreeViewClass:GetCompareJewel
+src/Classes/PassiveTreeView.lua	1847	PassiveTreeViewClass:AddCompareNodeName	
+src/Classes/PathControl.lua	12	PathClass:PathControl	PathClass:SetSubPath
+src/Classes/PathControl.lua	24	PathClass:SetSubPath	new
+src/Classes/PathControl.lua	66	PathClass:IsMouseOver	
+src/Classes/PathControl.lua	73	PathClass:Draw	
+src/Classes/PathControl.lua	93	PathClass:OnKeyDown	
+src/Classes/PathControl.lua	103	PathClass:CreateUndoState	
+src/Classes/PathControl.lua	107	PathClass:RestoreUndoState	PathClass:SetSubPath
+src/Classes/PoBArchivesProvider.lua	15	PoBArchivesProviderClass:PoBArchivesProvider	
+src/Classes/PoBArchivesProvider.lua	26	PoBArchivesProviderClass:GetApiUrl	
+src/Classes/PoBArchivesProvider.lua	34	PoBArchivesProviderClass:GetPageUrl	
+src/Classes/PoBArchivesProvider.lua	50	PoBArchivesProviderClass:GetRecommendations	PoBArchivesProviderClass:ParseBuilds
+src/Classes/PoBArchivesProvider.lua	92	PoBArchivesProviderClass:ParseBuilds	
+src/Classes/PoBArchivesProvider.lua	129	PoBArchivesProviderClass:GetBuilds	PoBArchivesProviderClass:GetApiUrl, PoBArchivesProviderClass:GetRecommendations, PoBArchivesProviderClass:ParseBuilds, wipeTable
+src/Classes/PoEAPI.lua	17	PoEAPIClass:PoEAPI	new
+src/Classes/PoEAPI.lua	34	PoEAPIClass:ValidateAuth	PoEAPIClass:ResetDetails, PoEAPIClass:UpdateMain
+src/Classes/PoEAPI.lua	72	base64_encode	
+src/Classes/PoEAPI.lua	77	PoEAPIClass:ResetDetails	PoEAPIClass:UpdateMain
+src/Classes/PoEAPI.lua	85	PoEAPIClass:UpdateMain	
+src/Classes/PoEAPI.lua	93	PoEAPIClass:FetchAuthToken	PoEAPIClass:ResetDetails, PoEAPIClass:UpdateMain, base64_encode
+src/Classes/PoEAPI.lua	158	PoEAPIClass:DownloadWithRefresh	PoEAPIClass:ResetDetails, PoEAPIClass:ValidateAuth
+src/Classes/PoEAPI.lua	196	PoEAPIClass:DownloadWithRateLimit	PoEAPIClass:DownloadWithRefresh
+src/Classes/PoEAPI.lua	226	PoEAPIClass:DownloadCharacterList	PoEAPIClass:DownloadWithRateLimit
+src/Classes/PoEAPI.lua	235	PoEAPIClass:DownloadCharacter	PoEAPIClass:DownloadWithRateLimit
+src/Classes/PopupDialog.lua	11	PopupDialogClass:PopupDialog	
+src/Classes/PopupDialog.lua	44	PopupDialogClass:Draw	
+src/Classes/PopupDialog.lua	72	PopupDialogClass:ProcessInput	
+src/Classes/PowerReportListControl.lua	14	PowerReportListClass:PowerReportListControl	PowerReportListClass:ReList, PowerReportListClass:ReSort, new
+src/Classes/PowerReportListControl.lua	49	PowerReportListClass:SetReport	PowerReportListClass:ReList
+src/Classes/PowerReportListControl.lua	62	PowerReportListClass:ReSort	
+src/Classes/PowerReportListControl.lua	102	PowerReportListClass:ReList	
+src/Classes/PowerReportListControl.lua	128	PowerReportListClass:OnSelClick	
+src/Classes/PowerReportListControl.lua	134	PowerReportListClass:GetRowValue	
+src/Classes/PowerReportListControl.lua	143	PowerReportListClass:AddValueTooltip	
+src/Classes/RectangleOutlineControl.lua	9	RectangleOutlineClass:RectangleOutlineControl	
+src/Classes/RectangleOutlineControl.lua	16	RectangleOutlineClass:Draw	
+src/Classes/ResizableEditControl.lua	12	ResizableEditClass:ResizableEditControl	ResizableEditClass:SetHeight, ResizableEditClass:SetWidth, new
+src/Classes/ResizableEditControl.lua	33	ResizableEditClass:Draw	ResizableEditClass:SetBoundedDrag
+src/Classes/ResizableEditControl.lua	37	ResizableEditClass:SetBoundedDrag	ResizableEditClass:SetHeight, ResizableEditClass:SetWidth
+src/Classes/ResizableEditControl.lua	46	ResizableEditClass:SetWidth	
+src/Classes/ResizableEditControl.lua	49	ResizableEditClass:SetHeight	
+src/Classes/ScrollBarControl.lua	14	ScrollBarClass:ScrollBarControl	
+src/Classes/ScrollBarControl.lua	28	ScrollBarClass:SetContentDimension	
+src/Classes/ScrollBarControl.lua	50	ScrollBarClass:SetOffset	
+src/Classes/ScrollBarControl.lua	54	ScrollBarClass:Scroll	ScrollBarClass:SetOffset
+src/Classes/ScrollBarControl.lua	58	ScrollBarClass:ScrollIntoView	ScrollBarClass:SetOffset
+src/Classes/ScrollBarControl.lua	66	ScrollBarClass:SetOffsetFromKnobPos	ScrollBarClass:SetOffset
+src/Classes/ScrollBarControl.lua	70	ScrollBarClass:GetKnobPosForOffset	
+src/Classes/ScrollBarControl.lua	74	ScrollBarClass:IsMouseOver	ScrollBarClass:GetKnobPosForOffset
+src/Classes/ScrollBarControl.lua	113	ScrollBarClass:Draw	ScrollBarClass:GetKnobPosForOffset, ScrollBarClass:IsMouseOver, ScrollBarClass:SetOffset, ScrollBarClass:SetOffsetFromKnobPos
+src/Classes/ScrollBarControl.lua	259	ScrollBarClass:OnKeyDown	ScrollBarClass:GetKnobPosForOffset, ScrollBarClass:IsMouseOver, ScrollBarClass:Scroll, ScrollBarClass:SetOffsetFromKnobPos
+src/Classes/ScrollBarControl.lua	295	ScrollBarClass:OnKeyUp	ScrollBarClass:IsScrollDownKey, ScrollBarClass:IsScrollUpKey, ScrollBarClass:Scroll, ScrollBarClass:SetOffsetFromKnobPos
+src/Classes/ScrollBarControl.lua	322	ScrollBarClass:IsScrollDownKey	isValueInTable
+src/Classes/ScrollBarControl.lua	325	ScrollBarClass:IsScrollUpKey	isValueInTable
+src/Classes/SearchHost.lua	10	SearchHostClass:SearchHost	
+src/Classes/SearchHost.lua	19	splitWords	
+src/Classes/SearchHost.lua	27	letterToCaselessPattern	
+src/Classes/SearchHost.lua	31	wordsToCaselessPatterns	
+src/Classes/SearchHost.lua	42	matchWords	
+src/Classes/SearchHost.lua	81	matchTerm	matchWords, splitWords, wordsToCaselessPatterns
+src/Classes/SearchHost.lua	94	SearchHostClass:IsSearchActive	
+src/Classes/SearchHost.lua	98	SearchHostClass:OnSearchChar	SearchHostClass:UpdateSearch
+src/Classes/SearchHost.lua	112	SearchHostClass:OnSearchKeyDown	SearchHostClass:IsSearchActive, SearchHostClass:ResetSearch, SearchHostClass:UpdateSearch
+src/Classes/SearchHost.lua	123	SearchHostClass:UpdateMatchCount	
+src/Classes/SearchHost.lua	133	SearchHostClass:GetMatchCount	
+src/Classes/SearchHost.lua	137	SearchHostClass:UpdateSearch	SearchHostClass:UpdateMatchCount, matchTerm
+src/Classes/SearchHost.lua	144	SearchHostClass:ResetSearch	
+src/Classes/SearchHost.lua	150	SearchHostClass:GetSearchTermPretty	SearchHostClass:IsSearchActive
+src/Classes/SectionControl.lua	10	SectionClass:SectionControl	
+src/Classes/SectionControl.lua	16	SectionClass:Draw	
+src/Classes/SharedItemListControl.lua	17	SharedItemListClass:SharedItemListControl	SharedItemListClass:OnSelDelete, new
+src/Classes/SharedItemListControl.lua	32	SharedItemListClass:GetRowValue	
+src/Classes/SharedItemListControl.lua	38	SharedItemListClass:AddValueTooltip	
+src/Classes/SharedItemListControl.lua	48	SharedItemListClass:GetDragValue	
+src/Classes/SharedItemListControl.lua	52	SharedItemListClass:ReceiveDrag	new
+src/Classes/SharedItemListControl.lua	63	SharedItemListClass:OnSelClick	
+src/Classes/SharedItemListControl.lua	70	SharedItemListClass:OnSelCopy	
+src/Classes/SharedItemListControl.lua	74	SharedItemListClass:OnSelDelete	
+src/Classes/SharedItemSetListControl.lua	14	SharedItemSetListClass:SharedItemSetListControl	SharedItemSetListClass:OnSelDelete, SharedItemSetListClass:RenameSet, new
+src/Classes/SharedItemSetListControl.lua	33	SharedItemSetListClass:RenameSet	new
+src/Classes/SharedItemSetListControl.lua	51	SharedItemSetListClass:GetRowValue	
+src/Classes/SharedItemSetListControl.lua	57	SharedItemSetListClass:AddValueTooltip	
+src/Classes/SharedItemSetListControl.lua	70	SharedItemSetListClass:GetDragValue	
+src/Classes/SharedItemSetListControl.lua	74	SharedItemSetListClass:CanReceiveDrag	
+src/Classes/SharedItemSetListControl.lua	78	SharedItemSetListClass:ReceiveDrag	new
+src/Classes/SharedItemSetListControl.lua	101	SharedItemSetListClass:OnSelDelete	
+src/Classes/SharedItemSetListControl.lua	109	SharedItemSetListClass:OnSelKeyDown	SharedItemSetListClass:RenameSet
+src/Classes/SkillListControl.lua	35	SkillListClass:SkillListControl	SkillListClass:OnSelDelete, new, wipeTable
+src/Classes/SkillListControl.lua	79	SkillListClass:GetRowValue	
+src/Classes/SkillListControl.lua	120	SkillListClass:AddValueTooltip	
+src/Classes/SkillListControl.lua	130	SkillListClass:OnOrderChange	
+src/Classes/SkillListControl.lua	151	SkillListClass:OnSelect	
+src/Classes/SkillListControl.lua	155	SkillListClass:OnSelCopy	
+src/Classes/SkillListControl.lua	161	SkillListClass:OnSelDelete	
+src/Classes/SkillListControl.lua	199	SkillListClass:OnHoverKeyUp	
+src/Classes/SkillListControl.lua	237	SkillListClass:Draw	
+src/Classes/SkillListControl.lua	241	SkillListClass:GetRowIcon	
+src/Classes/SkillSetListControl.lua	18	SkillSetListClass:SkillSetListControl	SkillSetListClass:CopySkillSet, SkillSetListClass:CreateSkillSet, SkillSetListClass:OnSelDelete, SkillSetListClass:RenameSkillSet, new
+src/Classes/SkillSetListControl.lua	46	SkillSetListClass:CreateSkillSet	new
+src/Classes/SkillSetListControl.lua	63	SkillSetListClass:CopySkillSet	new
+src/Classes/SkillSetListControl.lua	82	SkillSetListClass:RenameSkillSet	new
+src/Classes/SkillSetListControl.lua	101	SkillSetListClass:GetRowValue	
+src/Classes/SkillSetListControl.lua	108	SkillSetListClass:OnOrderChange	
+src/Classes/SkillSetListControl.lua	112	SkillSetListClass:OnSelClick	
+src/Classes/SkillSetListControl.lua	119	SkillSetListClass:OnSelDelete	
+src/Classes/SkillSetListControl.lua	132	SkillSetListClass:OnSelKeyDown	SkillSetListClass:RenameSkillSet
+src/Classes/SkillsSetService.lua	12	SkillsSetServiceClass:SkillsSetService	
+src/Classes/SkillsSetService.lua	17	SkillsSetServiceClass:NewSkillSet	
+src/Classes/SkillsSetService.lua	24	SkillsSetServiceClass:CopySkillSet	
+src/Classes/SkillsSetService.lua	31	SkillsSetServiceClass:RenameSkillSet	
+src/Classes/SkillsSetService.lua	37	SkillsSetServiceClass:DeleteSkillSet	
+src/Classes/SkillsTab.lua	82	SkillsTabClass:SkillsTab	SkillsTabClass:CreateGemSlot, SkillsTabClass:CreateSkillSet, SkillsTabClass:OpenSkillSetManagePopup, SkillsTabClass:ProcessSocketGroup, SkillsTabClass:SetActiveSkillSet, SkillsTabClass:UpdateSocketGroups, copyTable, new
+src/Classes/SkillsTab.lua	441	SkillsTabClass:LoadSkill	SkillsTabClass:FindImbuedSupport, SkillsTabClass:ProcessSocketGroup, escapeGGGString, sanitiseText
+src/Classes/SkillsTab.lua	524	SkillsTabClass:Load	SkillsTabClass:CreateSkillSet, SkillsTabClass:LoadSkill, SkillsTabClass:SetActiveSkillSet
+src/Classes/SkillsTab.lua	574	SkillsTabClass:Save	
+src/Classes/SkillsTab.lua	632	SkillsTabClass:Draw	SkillsTabClass:PasteSocketGroup, SkillsTabClass:UpdateGemSlots
+src/Classes/SkillsTab.lua	695	SkillsTabClass:CopySocketGroup	
+src/Classes/SkillsTab.lua	709	SkillsTabClass:PasteSocketGroup	SkillsTabClass:SetDisplayGroup, sanitiseText
+src/Classes/SkillsTab.lua	744	SkillsTabClass:CreateGemSlot	SkillsTabClass:ProcessGemLevel, SkillsTabClass:ProcessSocketGroup, new
+src/Classes/SkillsTab.lua	1082	SkillsTabClass:UpdateGemSlots	SkillsTabClass:CreateGemSlot
+src/Classes/SkillsTab.lua	1104	SkillsTabClass:FindImbuedSupport	
+src/Classes/SkillsTab.lua	1113	SkillsTabClass:FindSkillGem	
+src/Classes/SkillsTab.lua	1139	SkillsTabClass:ProcessGemLevel	
+src/Classes/SkillsTab.lua	1171	SkillsTabClass:ProcessSocketGroup	SkillsTabClass:FindSkillGem, calcLib.getGemStatRequirement, calcLib.validateGemLevel
+src/Classes/SkillsTab.lua	1247	SkillsTabClass:UpdateSocketGroups	
+src/Classes/SkillsTab.lua	1285	SkillsTabClass:SetDisplayGroup	SkillsTabClass:FindImbuedSupport, SkillsTabClass:ProcessSocketGroup, SkillsTabClass:UpdateGemSlots
+src/Classes/SkillsTab.lua	1320	SkillsTabClass:AddSocketGroupTooltip	
+src/Classes/SkillsTab.lua	1411	SkillsTabClass:CreateUndoState	copyTable
+src/Classes/SkillsTab.lua	1435	SkillsTabClass:RestoreUndoState	SkillsTabClass:SetActiveSkillSet, SkillsTabClass:SetDisplayGroup, isValueInArray, wipeTable
+src/Classes/SkillsTab.lua	1456	SkillsTabClass:OpenSkillSetManagePopup	new
+src/Classes/SkillsTab.lua	1466	SkillsTabClass:CreateSkillSet	
+src/Classes/SkillsTab.lua	1476	SkillsTabClass:NewSkillSet	SkillsTabClass:CreateSkillSet
+src/Classes/SkillsTab.lua	1483	SkillsTabClass:CopySkillSet	copyTable
+src/Classes/SkillsTab.lua	1503	SkillsTabClass:RenameSkillSet	
+src/Classes/SkillsTab.lua	1514	SkillsTabClass:DeleteSkillSet	
+src/Classes/SkillsTab.lua	1520	SkillsTabClass:RebuildImbuedSupportBySlot	SkillsTabClass:FindImbuedSupport, wipeTable
+src/Classes/SkillsTab.lua	1533	SkillsTabClass:SetActiveSkillSet	SkillsTabClass:CreateSkillSet, SkillsTabClass:RebuildImbuedSupportBySlot, SkillsTabClass:SetDisplayGroup
+src/Classes/SliderControl.lua	13	SliderClass:SliderControl	
+src/Classes/SliderControl.lua	23	SliderClass:IsMouseOver	SliderClass:GetKnobXForVal
+src/Classes/SliderControl.lua	44	SliderClass:GetKnobTravel	
+src/Classes/SliderControl.lua	49	SliderClass:SetVal	
+src/Classes/SliderControl.lua	59	SliderClass:GetDivVal	
+src/Classes/SliderControl.lua	69	SliderClass:SetValFromKnobX	SliderClass:GetKnobTravel, SliderClass:SetVal
+src/Classes/SliderControl.lua	73	SliderClass:GetKnobXForVal	SliderClass:GetKnobTravel
+src/Classes/SliderControl.lua	78	SliderClass:Draw	SliderClass:GetKnobTravel, SliderClass:GetKnobXForVal, SliderClass:IsMouseOver, SliderClass:SetValFromKnobX
+src/Classes/SliderControl.lua	135	SliderClass:OnKeyDown	SliderClass:GetKnobXForVal, SliderClass:IsMouseOver, SliderClass:SetValFromKnobX
+src/Classes/SliderControl.lua	158	SliderClass:OnKeyUp	SliderClass:SetVal, SliderClass:SetValFromKnobX
+src/Classes/TextListControl.lua	9	TextListClass:TextListControl	new
+src/Classes/TextListControl.lua	23	TextListClass:IsMouseOver	
+src/Classes/TextListControl.lua	30	TextListClass:Draw	
+src/Classes/TextListControl.lua	83	TextListClass:OnKeyDown	
+src/Classes/TextListControl.lua	96	TextListClass:OnKeyUp	
+src/Classes/TimelessJewelListControl.lua	16	TimelessJewelListControlClass:TimelessJewelListControl	
+src/Classes/TimelessJewelListControl.lua	25	TimelessJewelListControlClass:Draw	
+src/Classes/TimelessJewelListControl.lua	30	TimelessJewelListControlClass:SetHighlightColor	
+src/Classes/TimelessJewelListControl.lua	49	TimelessJewelListControlClass:ScrollToIndex	
+src/Classes/TimelessJewelListControl.lua	55	TimelessJewelListControlClass:OverrideSelectIndex	
+src/Classes/TimelessJewelListControl.lua	66	TimelessJewelListControlClass:GetRowValue	
+src/Classes/TimelessJewelListControl.lua	73	TimelessJewelListControlClass:GetJewelItem	new
+src/Classes/TimelessJewelListControl.lua	291	TimelessJewelListControlClass:AddValueTooltip	TimelessJewelListControlClass:GetJewelItem
+src/Classes/TimelessJewelListControl.lua	335	TimelessJewelListControlClass:OnSelClick	TimelessJewelListControlClass:GetJewelItem
+src/Classes/TimelessJewelSocketControl.lua	18	TimelessJewelSocketClass:TimelessJewelSocketControl	
+src/Classes/TimelessJewelSocketControl.lua	25	TimelessJewelSocketClass:Draw	
+src/Classes/Tooltip.lua	90	getCachedImage	
+src/Classes/Tooltip.lua	105	TooltipClass:Tooltip	TooltipClass:Clear
+src/Classes/Tooltip.lua	113	TooltipClass:Clear	wipeTable
+src/Classes/Tooltip.lua	130	TooltipClass:CheckForUpdate	TooltipClass:Clear
+src/Classes/Tooltip.lua	150	TooltipClass:AddLine	
+src/Classes/Tooltip.lua	175	TooltipClass:SetRecipe	
+src/Classes/Tooltip.lua	179	TooltipClass:AddSeparator	getCachedImage
+src/Classes/Tooltip.lua	204	TooltipClass:GetSize	
+src/Classes/Tooltip.lua	235	TooltipClass:GetDynamicSize	TooltipClass:CalculateColumns, TooltipClass:GetSize
+src/Classes/Tooltip.lua	257	TooltipClass:CalculateColumns	
+src/Classes/Tooltip.lua	420	TooltipClass:Draw	TooltipClass:CalculateColumns, TooltipClass:GetSize, getCachedImage
+src/Classes/TooltipHost.lua	9	TooltipHostClass:TooltipHost	new
+src/Classes/TooltipHost.lua	15	TooltipHostClass:DrawTooltip	
+src/Classes/TradeHelpers.lua	12	getStatDescData	
+src/Classes/TradeHelpers.lua	71	M.getRarityColor	
+src/Classes/TradeHelpers.lua	82	M.modLineTemplate	
+src/Classes/TradeHelpers.lua	91	M.modLineValue	
+src/Classes/TradeHelpers.lua	102	M.getTradeStats	
+src/Classes/TradeHelpers.lua	110	getOptionTradeStatMap	
+src/Classes/TradeHelpers.lua	155	M.swapInverse	
+src/Classes/TradeHelpers.lua	183	M.findTradeIdOption	M.getTradeStats, getOptionTradeStatMap
+src/Classes/TradeHelpers.lua	233	impliedValue	
+src/Classes/TradeHelpers.lua	238	insertUniqueHash	isValueInArray
+src/Classes/TradeHelpers.lua	249	M.findTradeHash	HashStats, M.modLineValue, getStatDescData, impliedValue, insertUniqueHash, murmurHash2
+src/Classes/TradeHelpers.lua	373	M.getTradeCategory	
+src/Classes/TradeHelpers.lua	414	M.getTradeCategoryLabel	
+src/Classes/TradeHelpers.lua	423	M.buildModMap	M.modLineTemplate, M.modLineValue, itemLib.formatModLine
+src/Classes/TradeHelpers.lua	443	M.getSlotDiffLabel	
+src/Classes/TradeHelpers.lua	462	M.drawCopyButtons	
+src/Classes/TradeHelpers.lua	521	fitItemName	
+src/Classes/TradeHelpers.lua	545	M.drawCompactSlotRow	M.drawCopyButtons, M.getRarityColor, M.getSlotDiffLabel, fitItemName
+src/Classes/TradeHelpers.lua	634	M.newPlainNumericEdit	new
+src/Classes/TradeHelpers.lua	649	M.B64GzipEncode	
+src/Classes/TradeHelpers.lua	658	M.B64GzipDecode	
+src/Classes/TradeQuery.lua	27	TradeQueryClass:TradeQuery	new
+src/Classes/TradeQuery.lua	79	TradeQueryClass:PullLeagueList	TradeQueryClass:SetNotice
+src/Classes/TradeQuery.lua	113	TradeQueryClass:ConvertCurrencyToDivs	
+src/Classes/TradeQuery.lua	126	TradeQueryClass:PullCXData	TradeQueryClass:SetNotice
+src/Classes/TradeQuery.lua	259	initStatSortSelectionList	
+src/Classes/TradeQuery.lua	273	isSameAsDefaultList	
+src/Classes/TradeQuery.lua	280	TradeQueryClass:PriceItem	TradeQueryClass:PriceItemRowDisplay, TradeQueryClass:PullCXData, TradeQueryClass:SetNotice, TradeQueryClass:SetStatWeights, TradeQueryClass:UpdateControlsWithItems, TradeQueryClass:UpdateRealms, initStatSortSelectionList, new
+src/Classes/TradeQuery.lua	692	TradeQueryClass:SetStatWeights	TradeQueryClass:UpdateControlsWithItems, copyTable, initStatSortSelectionList, isSameAsDefaultList, new
+src/Classes/TradeQuery.lua	798	TradeQueryClass:SetNotice	
+src/Classes/TradeQuery.lua	808	TradeQueryClass:ReduceOutput	data.powerStatList.GetFromOutput
+src/Classes/TradeQuery.lua	821	getTradeStatValue	data.powerStatList.GetFromOutput
+src/Classes/TradeQuery.lua	830	getTradeStatRatio	getTradeStatValue
+src/Classes/TradeQuery.lua	847	TradeQueryClass:ComputeStatDetails	getTradeStatRatio
+src/Classes/TradeQuery.lua	865	TradeQueryClass:GetResultScorePercent	
+src/Classes/TradeQuery.lua	880	TradeQueryClass:GetResultEvaluation	TradeQueryClass:ComputeStatDetails, TradeQueryClass:ReduceOutput, new, tableDeepEquals
+src/Classes/TradeQuery.lua	948	TradeQueryClass:UpdateDropdownList	TradeQueryClass:GetResultEvaluation, TradeQueryClass:GetResultScorePercent, new
+src/Classes/TradeQuery.lua	976	TradeQueryClass:ResetResultRow	TradeQueryClass:GetTotalPriceString, TradeQueryClass:UpdateDropdownList
+src/Classes/TradeQuery.lua	984	TradeQueryClass:UpdateControlsWithItems	TradeQueryClass:GetTotalPriceString, TradeQueryClass:ResetResultRow, TradeQueryClass:SetNotice, TradeQueryClass:SortFetchResults, TradeQueryClass:UpdateDropdownList
+src/Classes/TradeQuery.lua	1015	TradeQueryClass:SetFetchResultReturn	TradeQueryClass:GetTotalPriceString
+src/Classes/TradeQuery.lua	1026	TradeQueryClass:SortFetchResults	
+src/Classes/TradeQuery.lua	1105	TradeQueryClass:FilterToSafeItems	new
+src/Classes/TradeQuery.lua	1116	TradeQueryClass:PriceItemRowDisplay	TradeQueryClass:FilterToSafeItems, TradeQueryClass:GetResultScorePercent, TradeQueryClass:ResetResultRow, TradeQueryClass:SetFetchResultReturn, TradeQueryClass:SetNotice, TradeQueryClass:UpdateControlsWithItems, TradeQueryClass:UpdateDropdownList, floor, new
+src/Classes/TradeQuery.lua	1433	TradeQueryClass:GetTotalPriceString	
+src/Classes/TradeQuery.lua	1472	TradeQueryClass:UpdateRealms	TradeQueryClass:SetNotice
+src/Classes/TradeQueryGenerator.lua	60	canModSpawnForItemCategory	new
+src/Classes/TradeQueryGenerator.lua	109	getStatEntries	
+src/Classes/TradeQueryGenerator.lua	144	logToFile	
+src/Classes/TradeQueryGenerator.lua	152	TradeQueryGeneratorClass:TradeQueryGenerator	TradeQueryGeneratorClass:InitMods
+src/Classes/TradeQueryGenerator.lua	164	TradeQueryGeneratorClass.WeightedRatioOutputs	
+src/Classes/TradeQueryGenerator.lua	201	TradeQueryGeneratorClass:ProcessMod	canModSpawnForItemCategory, getStatEntries, logToFile
+src/Classes/TradeQueryGenerator.lua	362	TradeQueryGeneratorClass:GenerateModData	TradeQueryGeneratorClass:ProcessMod, pairsSortByKey
+src/Classes/TradeQueryGenerator.lua	368	TradeQueryGeneratorClass:InitMods	TradeQueryGeneratorClass:GenerateModData, TradeQueryGeneratorClass:ProcessMod, pairsSortByKey
+src/Classes/TradeQueryGenerator.lua	563	TradeQueryGeneratorClass:GenerateModWeights	TradeQueryGeneratorClass.WeightedRatioOutputs, logToFile
+src/Classes/TradeQueryGenerator.lua	613	TradeQueryGeneratorClass:GeneratePassiveNodeWeights	TradeQueryGeneratorClass.WeightedRatioOutputs
+src/Classes/TradeQueryGenerator.lua	644	TradeQueryGeneratorClass:OnFrame	TradeQueryGeneratorClass:FinishQuery
+src/Classes/TradeQueryGenerator.lua	679	TradeQueryGeneratorClass:StartQuery	TradeQueryGeneratorClass.WeightedRatioOutputs, coroutine.create, logToFile, new
+src/Classes/TradeQueryGenerator.lua	799	TradeQueryGeneratorClass:ExecuteQuery	TradeQueryGeneratorClass:GenerateModWeights, TradeQueryGeneratorClass:GeneratePassiveNodeWeights
+src/Classes/TradeQueryGenerator.lua	880	TradeQueryGeneratorClass:addMoreWEMods	isValueInTable
+src/Classes/TradeQueryGenerator.lua	910	TradeQueryGeneratorClass:FinishQuery	HashStats, TradeQueryGeneratorClass.WeightedRatioOutputs, TradeQueryGeneratorClass:addMoreWEMods
+src/Classes/TradeQueryGenerator.lua	1164	TradeQueryGeneratorClass:RequestQuery	TradeQueryGeneratorClass:StartQuery, copyTable, new
+src/Classes/TradeQueryRateLimiter.lua	11	TradeQueryRateLimiterClass:TradeQueryRateLimiter	
+src/Classes/TradeQueryRateLimiter.lua	64	TradeQueryRateLimiterClass:GetPolicyName	
+src/Classes/TradeQueryRateLimiter.lua	68	TradeQueryRateLimiterClass:ParseHeader	
+src/Classes/TradeQueryRateLimiter.lua	77	TradeQueryRateLimiterClass:ParsePolicy	TradeQueryRateLimiterClass:ParseHeader
+src/Classes/TradeQueryRateLimiter.lua	115	TradeQueryRateLimiterClass:UpdateFromHeader	TradeQueryRateLimiterClass:ParsePolicy, TradeQueryRateLimiterClass:ReduceLimits
+src/Classes/TradeQueryRateLimiter.lua	155	TradeQueryRateLimiterClass:NextRequestTime	TradeQueryRateLimiterClass:AgeOutRequests
+src/Classes/TradeQueryRateLimiter.lua	204	TradeQueryRateLimiterClass:InsertRequest	
+src/Classes/TradeQueryRateLimiter.lua	232	TradeQueryRateLimiterClass:FinishRequest	
+src/Classes/TradeQueryRateLimiter.lua	242	TradeQueryRateLimiterClass:AgeOutRequests	
+src/Classes/TradeQueryRateLimiter.lua	276	TradeQueryRateLimiterClass:ReduceLimits	
+src/Classes/TradeQueryRequests.lua	25	TradeQueryRequestsClass:TradeQueryRequests	new
+src/Classes/TradeQueryRequests.lua	39	TradeQueryRequestsClass:ProcessQueue	
+src/Classes/TradeQueryRequests.lua	100	TradeQueryRequestsClass:SearchWithQuery	TradeQueryRequestsClass:FetchResults, TradeQueryRequestsClass:PerformSearch
+src/Classes/TradeQueryRequests.lua	120	TradeQueryRequestsClass:SearchWithQueryWeightAdjusted	TradeQueryRequestsClass:PerformSearch
+src/Classes/TradeQueryRequests.lua	232	TradeQueryRequestsClass:PerformSearch	TradeQueryRequestsClass:buildUrl
+src/Classes/TradeQueryRequests.lua	273	TradeQueryRequestsClass:FetchResults	TradeQueryRequestsClass:FetchResultBlock
+src/Classes/TradeQueryRequests.lua	299	TradeQueryRequestsClass:FetchResultBlock	escapeGGGString
+src/Classes/TradeQueryRequests.lua	415	TradeQueryRequestsClass:SearchWithURL	TradeQueryRequestsClass:SearchWithQuery, urlDecode
+src/Classes/TradeQueryRequests.lua	470	TradeQueryRequestsClass:FetchLeagues	
+src/Classes/TradeQueryRequests.lua	504	TradeQueryRequestsClass:buildUrl	
+src/Classes/TradeStatWeightMultiplierListControl.lua	10	TradeStatWeightMultiplierListControlClass:TradeStatWeightMultiplierListControl	
+src/Classes/TradeStatWeightMultiplierListControl.lua	18	TradeStatWeightMultiplierListControlClass:Draw	
+src/Classes/TradeStatWeightMultiplierListControl.lua	23	TradeStatWeightMultiplierListControlClass:GetRowValue	
+src/Classes/TradeStatWeightMultiplierListControl.lua	29	TradeStatWeightMultiplierListControlClass:AddValueTooltip	
+src/Classes/TradeStatWeightMultiplierListControl.lua	36	TradeStatWeightMultiplierListControlClass:OnSelClick	
+src/Classes/TreeTab.lua	26	TreeTabClass:TreeTab	TreeTabClass:BuildPowerReportList, TreeTabClass:ConvertToVersion, TreeTabClass:FindTimelessJewel, TreeTabClass:OpenSpecManagePopup, TreeTabClass:OpenVersionConvertAllPopup, TreeTabClass:OpenVersionConvertPopup, TreeTabClass:RemoveTattooFromNode, TreeTabClass:SetActiveSpec, TreeTabClass:SetCompareSpec, TreeTabClass:SetPowerCalc, formatNumSep, new
+src/Classes/TreeTab.lua	351	TreeTabClass:RemoveTattooFromNode	
+src/Classes/TreeTab.lua	359	TreeTabClass:Draw	TreeTabClass:GetSpecList, TreeTabClass:OpenSpecManagePopup, TreeTabClass:SetActiveSpec
+src/Classes/TreeTab.lua	492	TreeTabClass:GetSpecList	
+src/Classes/TreeTab.lua	500	TreeTabClass:Load	TreeTabClass:SetActiveSpec, new
+src/Classes/TreeTab.lua	529	TreeTabClass:PostLoad	
+src/Classes/TreeTab.lua	536	TreeTabClass:Save	
+src/Classes/TreeTab.lua	549	TreeTabClass:SetActiveSpec	
+src/Classes/TreeTab.lua	589	TreeTabClass:SetCompareSpec	
+src/Classes/TreeTab.lua	596	TreeTabClass:ConvertToVersion	TreeTabClass:SetActiveSpec, copyTable, isValueInTable, new
+src/Classes/TreeTab.lua	622	TreeTabClass:ConvertAllToVersion	TreeTabClass:ConvertToVersion, TreeTabClass:SetActiveSpec
+src/Classes/TreeTab.lua	637	TreeTabClass:OpenSpecManagePopup	TreeTabClass:OpenExportPopup, TreeTabClass:OpenImportPopup, new
+src/Classes/TreeTab.lua	657	TreeTabClass:CopyTree	copyTable, new
+src/Classes/TreeTab.lua	669	TreeTabClass:OpenVersionConvertPopup	TreeTabClass:ConvertToVersion, new
+src/Classes/TreeTab.lua	688	TreeTabClass:OpenVersionConvertAllPopup	TreeTabClass:ConvertAllToVersion, new
+src/Classes/TreeTab.lua	702	TreeTabClass:OpenImportPopup	new
+src/Classes/TreeTab.lua	832	TreeTabClass:OpenExportPopup	new
+src/Classes/TreeTab.lua	861	TreeTabClass:ModifyNodePopup	TreeTabClass:RemoveTattooFromNode, new
+src/Classes/TreeTab.lua	1015	TreeTabClass:SaveMasteryPopup	
+src/Classes/TreeTab.lua	1034	TreeTabClass:OpenMasteryPopup	isValueInTable, new, wipeTable
+src/Classes/TreeTab.lua	1061	TreeTabClass:SetPowerCalc	
+src/Classes/TreeTab.lua	1075	TreeTabClass:BuildPowerReportList	
+src/Classes/TreeTab.lua	1184	TreeTabClass:FindTimelessJewel	new, wipeTable
+src/Classes/UndoHandler.lua	17	UndoHandlerClass:UndoHandler	
+src/Classes/UndoHandler.lua	25	UndoHandlerClass:ResetUndo	wipeTable
+src/Classes/UndoHandler.lua	34	UndoHandlerClass:AddUndoState	wipeTable
+src/Classes/UndoHandler.lua	44	UndoHandlerClass:Undo	UndoHandlerClass:AddUndoState
+src/Classes/UndoHandler.lua	53	UndoHandlerClass:Redo	UndoHandlerClass:AddUndoState
+src/Modules/AddImplicitPopup.lua	6	buildModSortList	
+src/Modules/AddImplicitPopup.lua	21	M.AddImplicitToDisplayItem	buildModSortList, new
+src/Modules/Build.lua	25	InsertIfNew	
+src/Modules/Build.lua	39	matchFlags	
+src/Modules/Build.lua	65	buildMode:Init	buildMode:ClearDisplayStat, buildMode:CloseBuild, buildMode:GetLoadoutByName, buildMode:LoadDB, buildMode:LoadDBFile, buildMode:OpenBuildSetManagePopup, buildMode:OpenConversionPopup, buildMode:OpenSaveAsPopup, buildMode:OpenSavePopup, buildMode:OpenSpectreLibrary, buildMode:RefreshStatList, buildMode:SaveDBFile, buildMode:SetActiveLoadout, buildMode:SyncLoadouts, buildMode:UpdateClassDropdowns, new, wipeGlobalCache, wipeTable
+src/Modules/Build.lua	679	actExtra	
+src/Modules/Build.lua	684	buildMode:SyncLoadouts	
+src/Modules/Build.lua	820	buildMode:NewLoadout	buildMode:GetLoadoutByName, buildMode:SetActiveLoadout, buildMode:SyncLoadouts, new
+src/Modules/Build.lua	834	buildMode:CopyLoadout	buildMode:GetLoadoutByName, buildMode:SetActiveLoadout
+src/Modules/Build.lua	850	buildMode:CustomLoadout	buildMode:GetLoadoutByName, buildMode:SetActiveLoadout, new
+src/Modules/Build.lua	890	buildMode:DeleteLoadout	buildMode:GetLoadoutByName, buildMode:SetActiveLoadout
+src/Modules/Build.lua	922	buildMode:RenameLoadout	buildMode:GetLoadoutByName
+src/Modules/Build.lua	940	buildMode:GetLoadoutByName	
+src/Modules/Build.lua	997	buildMode:SetActiveLoadout	buildMode:SyncLoadouts
+src/Modules/Build.lua	1023	buildMode:ReorderLoadout	buildMode:GetLoadoutByName, buildMode:SetActiveLoadout
+src/Modules/Build.lua	1066	buildMode:EstimatePlayerProgress	InsertIfNew, actExtra
+src/Modules/Build.lua	1111	buildMode:CanExit	buildMode:OpenSavePopup
+src/Modules/Build.lua	1119	buildMode:Shutdown	buildMode:SaveDBFile
+src/Modules/Build.lua	1135	buildMode:GetArgs	
+src/Modules/Build.lua	1139	buildMode:CloseBuild	
+src/Modules/Build.lua	1144	buildMode:Load	wipeTable
+src/Modules/Build.lua	1185	buildMode:Save	matchFlags
+src/Modules/Build.lua	1268	buildMode:ResetModFlags	
+src/Modules/Build.lua	1281	buildMode:UpdateSecondaryAscendancyDropdown	
+src/Modules/Build.lua	1328	buildMode:OnFrame	buildMode:CloseBuild, buildMode:OpenSavePopup, buildMode:RefreshSkillSelectControls, buildMode:RefreshStatList, buildMode:SaveDBFile, buildMode:SetDisplayStat, buildMode:UpdateSecondaryAscendancyDropdown, wipeGlobalCache
+src/Modules/Build.lua	1521	buildMode:SetDisplayStat	buildMode:ClearDisplayStat, buildMode:GetSidebarBreakdown, tableDeepEquals
+src/Modules/Build.lua	1555	buildMode:ClearDisplayStat	
+src/Modules/Build.lua	1562	buildMode:OpenConversionPopup	buildMode:CloseBuild, buildMode:Init, buildMode:Shutdown, new
+src/Modules/Build.lua	1589	buildMode:OpenSavePopup	buildMode:CloseBuild, buildMode:SaveDBFile, new
+src/Modules/Build.lua	1618	buildMode:OpenSaveAsPopup	buildMode:SaveDBFile, new
+src/Modules/Build.lua	1690	buildMode:OpenSpectreLibrary	copyTable, new
+src/Modules/Build.lua	2025	buildMode:UpdateClassDropdowns	wipeTable
+src/Modules/Build.lua	2048	buildMode:OpenSimilarPopup	buildMode:SaveDB, new
+src/Modules/Build.lua	2090	buildMode:RefreshSkillSelectControls	wipeTable
+src/Modules/Build.lua	2190	buildMode:FormatStat	formatNumSep
+src/Modules/Build.lua	2236	buildMode:BuildBreakdownIndex	copyTable
+src/Modules/Build.lua	2288	buildMode:GetSidebarBreakdown	buildMode:BuildBreakdownIndex, copyTable
+src/Modules/Build.lua	2344	buildMode:GetStatBreakdownKey	
+src/Modules/Build.lua	2385	buildMode:AddDisplayStatList	InsertIfNew, buildMode:FormatStat, buildMode:GetStatBreakdownKey, matchFlags
+src/Modules/Build.lua	2533	buildMode:InsertItemWarnings	InsertIfNew
+src/Modules/Build.lua	2550	buildMode:RefreshStatList	buildMode:AddDisplayStatList, buildMode:EstimatePlayerProgress, buildMode:InsertItemWarnings, wipeTable
+src/Modules/Build.lua	2593	buildMode:CompareStatList	formatNumSep, matchFlags
+src/Modules/Build.lua	2640	buildMode:AddStatComparesToTooltip	buildMode:CompareStatList
+src/Modules/Build.lua	2657	buildMode:AddRequirementsToTooltip	wipeTable
+src/Modules/Build.lua	2694	buildMode:LoadDB	buildMode:Load
+src/Modules/Build.lua	2734	buildMode:LoadDBFile	buildMode:LoadDB
+src/Modules/Build.lua	2749	buildMode:SaveDB	buildMode:Save, pairsSortByKey
+src/Modules/Build.lua	2776	buildMode:SaveDBFile	buildMode:CloseBuild, buildMode:OpenSaveAsPopup, buildMode:ResetModFlags, buildMode:SaveDB
+src/Modules/Build.lua	2808	buildMode:OpenBuildSetManagePopup	new
+src/Modules/BuildDisplayStats.lua	12	maxHitSuffix	
+src/Modules/BuildList.lua	15	listMode:Init	listMode:BuildList, listMode:FilterBuildList, listMode:SortList, listMode:getPublicBuilds, new
+src/Modules/BuildList.lua	120	listMode:getPublicBuilds	new
+src/Modules/BuildList.lua	137	listMode:Shutdown	
+src/Modules/BuildList.lua	140	listMode:GetArgs	
+src/Modules/BuildList.lua	144	listMode:OnFrame	copyFile, listMode:BuildList, listMode:GetDestName
+src/Modules/BuildList.lua	193	listMode:GetDestName	
+src/Modules/BuildList.lua	210	listMode:BuildList	listMode:FilterBuildList
+src/Modules/BuildList.lua	216	listMode:FilterBuildList	listMode:SortList, wipeTable
+src/Modules/BuildList.lua	224	listMode:SortList	
+src/Modules/BuildListHelpers.lua	17	ReadBuildHeader	
+src/Modules/BuildListHelpers.lua	37	ReadBuild	ReadBuildHeader
+src/Modules/BuildListHelpers.lua	53	MatchEntry	
+src/Modules/BuildListHelpers.lua	77	ScanFolder	
+src/Modules/BuildListHelpers.lua	119	RefreshBuild	ReadBuild
+src/Modules/BuildListHelpers.lua	141	FilterList	MatchEntry
+src/Modules/BuildListHelpers.lua	156	CanMoveToSubPath	
+src/Modules/BuildListHelpers.lua	168	SortList	naturalSortCompare
+src/Modules/BuildSiteTools.lua	47	buildSites.UploadBuild	
+src/Modules/BuildSiteTools.lua	88	buildSites.DownloadBuild	
+src/Modules/BuildSiteTools.lua	117	buildSites.ParseImportLinkFromURI	
+src/Modules/CalcActiveSkill.lua	22	mergeLevelMod	copyTable
+src/Modules/CalcActiveSkill.lua	53	calcs.mergeSkillInstanceMods	calcLib.buildSkillInstanceStats, calcLib.validateGemLevel, mergeLevelMod
+src/Modules/CalcActiveSkill.lua	83	calcs.createActiveSkill	calcLib.canGrantedEffectSupportActiveSkill, copyTable
+src/Modules/CalcActiveSkill.lua	176	calcs.copyActiveSkill	calcs.buildActiveSkillModList, calcs.createActiveSkill, calcs.createMinionSkills, calcs.initEnv, new
+src/Modules/CalcActiveSkill.lua	207	checkAsThoughWeaponTypes	
+src/Modules/CalcActiveSkill.lua	221	getWeaponFlags	checkAsThoughWeaponTypes
+src/Modules/CalcActiveSkill.lua	260	calcs.buildActiveSkillModList	calcLib.buildSkillInstanceStats, calcLib.validateGemLevel, calcs.mergeSkillInstanceMods, copyTable, getWeaponFlags, isValueInArray, modLib.compareModParams, new, wipeTable
+src/Modules/CalcActiveSkill.lua	915	calcs.createMinionSkills	calcs.buildActiveSkillModList, calcs.createActiveSkill, isValueInArray
+src/Modules/CalcBreakdown.lua	17	breakdown.multiChain	
+src/Modules/CalcBreakdown.lua	44	breakdown.simple	
+src/Modules/CalcBreakdown.lua	69	breakdown.mod	
+src/Modules/CalcBreakdown.lua	81	breakdown.slot	
+src/Modules/CalcBreakdown.lua	95	breakdown.area	
+src/Modules/CalcBreakdown.lua	114	breakdown.effMult	breakdown.multiChain
+src/Modules/CalcBreakdown.lua	162	breakdown.dot	breakdown.multiChain
+src/Modules/CalcBreakdown.lua	175	breakdown.critDot	
+src/Modules/CalcBreakdown.lua	198	breakdown.leech	calcLib.mod
+src/Modules/CalcDefence.lua	47	buildAllyLifePools	
+src/Modules/CalcDefence.lua	60	calcs.hitChance	
+src/Modules/CalcDefence.lua	69	calcs.armourReductionF	
+src/Modules/CalcDefence.lua	77	calcs.armourReduction	calcs.armourReductionF
+src/Modules/CalcDefence.lua	86	calcs.applyDmgTakenConversion	
+src/Modules/CalcDefence.lua	152	calcs.takenHitFromDamage	
+src/Modules/CalcDefence.lua	181	calcLifeHitPoolWithLossPrevention	
+src/Modules/CalcDefence.lua	192	calcs.reducePoolsByDamage	buildAllyLifePools, calcLifeHitPoolWithLossPrevention
+src/Modules/CalcDefence.lua	433	incomingDamageBreakdown	
+src/Modules/CalcDefence.lua	483	calcs.defenceForConditionals	
+src/Modules/CalcDefence.lua	514	calcs.resistances	calcLib.mod
+src/Modules/CalcDefence.lua	653	calcs.defence	breakdown.mod, breakdown.multiChain, breakdown.slot, calcLib.getConvertedModTags, calcLib.mod, calcLib.val, calcs.actionSpeedMod, calcs.hitChance, calcs.resistances, doActorLifeMana, doActorLifeManaReservation, floor, wipeTable
+src/Modules/CalcDefence.lua	1702	calcs.buildDefenceEstimations	breakdown.multiChain, calcLib.mod, calcLib.val, calcLifeHitPoolWithLossPrevention, calcs.actionSpeedMod, calcs.armourReduction, calcs.reducePoolsByDamage, calcs.takenHitFromDamage, copyTable, incomingDamageBreakdown, wipeTable
+src/Modules/CalcFormat.lua	12	formatCalcVal	formatNumSep
+src/Modules/CalcFormat.lua	16	formatCalcStr	formatCalcVal
+src/Modules/CalcMirages.lua	24	calculateMirage	cacheSkillUUID, calcs.copyActiveSkill, calcs.perform
+src/Modules/CalcMirages.lua	60	calcs.mirages	cacheSkillUUID, calcLib.mod, calcMultiSpellRotationImpact, calcSkillCooldown, calcs.buildActiveSkill, calculateMirage, isTriggered
+src/Modules/CalcOffence.lua	70	calcDamage	
+src/Modules/CalcOffence.lua	143	calcAilmentSourceDamage	calcDamage
+src/Modules/CalcOffence.lua	160	calcAreaMod	roundSymmetric
+src/Modules/CalcOffence.lua	173	calcRadius	
+src/Modules/CalcOffence.lua	185	calcMoltenStrikeTertiaryRadius	
+src/Modules/CalcOffence.lua	198	calcRadiusBreakpoints	calcAreaMod, calcRadius
+src/Modules/CalcOffence.lua	235	setMoltenStrikeTertiaryRadiusBreakdown	
+src/Modules/CalcOffence.lua	296	calcSkillCooldown	calcLib.mod
+src/Modules/CalcOffence.lua	311	calcWarcryCastTime	calcLib.mod, calcs.actionSpeedMod
+src/Modules/CalcOffence.lua	322	calcSkillDuration	calcLib.mod
+src/Modules/CalcOffence.lua	338	calcs.calcTotemLife	calcLib.mod
+src/Modules/CalcOffence.lua	348	calcs.offence	breakdown.area, breakdown.critDot, breakdown.dot, breakdown.effMult, breakdown.leech, breakdown.mod, breakdown.multiChain, calcAilmentSourceDamage, calcAreaMod, calcDamage, calcLib.getConvertedModTags, calcLib.mod, calcLib.mods, calcLib.val, calcRadius, calcRadiusBreakpoints, calcSkillCooldown, calcSkillDuration, calcWarcryCastTime, calcs.actionSpeedMod, calcs.applyDmgTakenConversion, calcs.armourReductionF, calcs.calcTotemLife, calcs.hitChance, copyTable, floor, formatNumSep, isValueInArray
+src/Modules/CalcPerform.lua	32	getCachedOutputValue	cacheSkillUUID, calcs.buildActiveSkill
+src/Modules/CalcPerform.lua	46	mergeBuff	modLib.compareModParams, new
+src/Modules/CalcPerform.lua	70	doActorLifeMana	calcLib.val
+src/Modules/CalcPerform.lua	142	doActorShrineBuffs	
+src/Modules/CalcPerform.lua	253	doActorAttribsConditions	breakdown.simple, calcLib.val, doActorLifeMana, doActorShrineBuffs
+src/Modules/CalcPerform.lua	565	doActorLifeManaReservation	copyTable
+src/Modules/CalcPerform.lua	601	determineCursePriority	
+src/Modules/CalcPerform.lua	633	applyEnemyModifiers	modLib.setSource
+src/Modules/CalcPerform.lua	650	doActorMisc	applyEnemyModifiers, calcLib.mod
+src/Modules/CalcPerform.lua	996	doActorCharges	calcLib.mod
+src/Modules/CalcPerform.lua	1157	calcs.actionSpeedMod	
+src/Modules/CalcPerform.lua	1169	addMinionItems	
+src/Modules/CalcPerform.lua	1193	initMinionModDB	addMinionItems, calcLib.val, calcs.initModDB
+src/Modules/CalcPerform.lua	1270	addMinionModifiers	
+src/Modules/CalcPerform.lua	1309	calcs.perform	addMinionItems, addMinionModifiers, applyEnemyModifiers, cacheData, cacheSkillUUID, calcLib.getConvertedModTags, calcLib.mod, calcLib.val, calcSkillDuration, calcs.buildDefenceEstimations, calcs.calcTotemLife, calcs.createMinionSkills, calcs.defence, calcs.defenceForConditionals, calcs.mergeSkillInstanceMods, calcs.mirages, calcs.offence, calcs.resistances, calcs.triggers, copyTable, determineCursePriority, doActorAttribsConditions, doActorCharges, doActorLifeMana, doActorLifeManaReservation, doActorMisc, doActorShrineBuffs, floor, getCachedOutputValue, initMinionModDB, mergeBuff, modLib.compareModParams, modLib.createMod, modLib.mergeKeystones, modLib.setSource, new, wipeTable
+src/Modules/CalcSetup.lua	19	getMatchingSocketQuality	
+src/Modules/CalcSetup.lua	34	calcs.initModDB	
+src/Modules/CalcSetup.lua	138	calcs.buildModListForNode	calcLib.mod, new, wipeTable
+src/Modules/CalcSetup.lua	274	calcs.buildModListForNodeList	calcs.buildModListForNode, new, wipeTable
+src/Modules/CalcSetup.lua	321	wipeEnv	wipeTable
+src/Modules/CalcSetup.lua	397	applyGemMods	calcLib.gemIsType
+src/Modules/CalcSetup.lua	431	applySocketMods	copyTable, modLib.setSource
+src/Modules/CalcSetup.lua	440	addBestSupport	
+src/Modules/CalcSetup.lua	487	calcs.initEnv	addBestSupport, applyGemMods, applySocketMods, calcLib.mod, calcs.buildActiveSkillModList, calcs.buildModListForNodeList, calcs.createActiveSkill, calcs.initModDB, copyTable, getMatchingSocketQuality, mergeDB, modLib.mergeKeystones, modLib.setSource, new, pantheon.applySoulMod, specCopy, tableConcat, wipeEnv, wipeTable
+src/Modules/CalcTools.lua	16	calcLib.mod	
+src/Modules/CalcTools.lua	25	calcLib.mods	
+src/Modules/CalcTools.lua	32	calcLib.val	calcLib.mod
+src/Modules/CalcTools.lua	42	calcLib.validateGemLevel	
+src/Modules/CalcTools.lua	61	calcLib.doesTypeExpressionMatch	
+src/Modules/CalcTools.lua	86	calcLib.canGrantedEffectSupportActiveSkill	calcLib.doesTypeExpressionMatch
+src/Modules/CalcTools.lua	164	calcLib.gemIsType	calcLib.isGemIdSame
+src/Modules/CalcTools.lua	179	calcLib.getGemStatRequirement	
+src/Modules/CalcTools.lua	192	calcLib.buildSkillInstanceStats	
+src/Modules/CalcTools.lua	258	calcLib.getConvertedModTags	copyTable
+src/Modules/CalcTools.lua	279	calcLib.getGameIdFromGemName	
+src/Modules/CalcTools.lua	299	calcLib.isGemIdSame	calcLib.getGameIdFromGemName
+src/Modules/CalcTriggers.lua	24	addTriggerIncMoreMods	
+src/Modules/CalcTriggers.lua	33	slotMatch	
+src/Modules/CalcTriggers.lua	41	isTriggered	
+src/Modules/CalcTriggers.lua	45	processAddedCastTime	
+src/Modules/CalcTriggers.lua	65	packageSkillDataForSimulation	cacheSkillUUID, calcLib.mod, processAddedCastTime
+src/Modules/CalcTriggers.lua	69	defaultComparer	
+src/Modules/CalcTriggers.lua	76	findTriggerSkill	cacheSkillUUID, calcs.buildActiveSkill
+src/Modules/CalcTriggers.lua	105	calcMultiSpellRotationImpact	cacheSkillUUID, ceil_b, floor_b
+src/Modules/CalcTriggers.lua	150	helmetFocusHandler	addTriggerIncMoreMods, calcLib.mod
+src/Modules/CalcTriggers.lua	236	CWCHandler	addTriggerIncMoreMods, cacheSkillUUID, calcLib.canGrantedEffectSupportActiveSkill, calcLib.mod, calcMultiSpellRotationImpact, isTriggered, packageSkillDataForSimulation, processAddedCastTime, slotMatch
+src/Modules/CalcTriggers.lua	408	defaultTriggerHandler	addTriggerIncMoreMods, cacheSkillUUID, calcLib.mod, calcMultiSpellRotationImpact, calcs.buildActiveSkill, ceil_b, findTriggerSkill, isTriggered, packageSkillDataForSimulation, processAddedCastTime
+src/Modules/CalcTriggers.lua	1609	getUniqueItemTriggerName	
+src/Modules/CalcTriggers.lua	1626	calcs.triggers	cacheSkillUUID, getUniqueItemTriggerName, isTriggered
+src/Modules/Calcs.lua	25	math.average	
+src/Modules/Calcs.lua	38	infoDump	modLib.formatFlags, prettyPrintTable
+src/Modules/Calcs.lua	89	calcs.getMiscCalculator	cacheSkillUUID, calcs.calcFullDPS, calcs.initEnv, calcs.perform
+src/Modules/Calcs.lua	123	getActiveSkillCount	
+src/Modules/Calcs.lua	149	calcs.calcFullDPS	calcs.initEnv, calcs.perform, getActiveSkillCount
+src/Modules/Calcs.lua	365	calcs.buildActiveSkill	cacheSkillUUID, calcs.initEnv, calcs.perform
+src/Modules/Calcs.lua	403	calcs.buildOutput	cacheSkillUUID, calcs.buildActiveSkill, calcs.calcFullDPS, calcs.initEnv, calcs.perform
+src/Modules/Common.lua	33	prerequire	
+src/Modules/Common.lua	49	coroutine.create	
+src/Modules/Common.lua	55	coroutine._list	
+src/Modules/Common.lua	61	addSuperParents	
+src/Modules/Common.lua	69	getClass	
+src/Modules/Common.lua	83	newClass	addSuperParents, getClass
+src/Modules/Common.lua	158	new	getClass
+src/Modules/Common.lua	216	codePointToUTF8	
+src/Modules/Common.lua	231	convertUTF16to8	codePointToUTF8
+src/Modules/Common.lua	252	codePointToUTF16	
+src/Modules/Common.lua	265	convertUTF8to16	codePointToUTF16
+src/Modules/Common.lua	306	sanitiseText	
+src/Modules/Common.lua	333	intToBytes	
+src/Modules/Common.lua	343	toUnsigned	
+src/Modules/Common.lua	346	murmurMix	toUnsigned
+src/Modules/Common.lua	350	murmurHash2	bytesToInt, murmurMix, toUnsigned
+src/Modules/Common.lua	375	bits	
+src/Modules/Common.lua	378	bytesToInt	bytesToUInt
+src/Modules/Common.lua	381	bytesToUInt	
+src/Modules/Common.lua	385	bytesToUShort	
+src/Modules/Common.lua	389	bytesToULong	bytesToUInt
+src/Modules/Common.lua	393	bytesToFloat	bits, bytesToInt
+src/Modules/Common.lua	408	jsonToLua	codePointToUTF8
+src/Modules/Common.lua	414	isMouseInRegion	
+src/Modules/Common.lua	420	qFmt	
+src/Modules/Common.lua	423	writeLuaTable	qFmt
+src/Modules/Common.lua	478	copyTable	
+src/Modules/Common.lua	491	copyTableSafe	wipeTable
+src/Modules/Common.lua	513	mergeDB	
+src/Modules/Common.lua	525	specCopy	copyTable, new
+src/Modules/Common.lua	550	wipeTable	
+src/Modules/Common.lua	561	isValueInTable	
+src/Modules/Common.lua	570	isValueInArray	
+src/Modules/Common.lua	582	isValueInArrayPred	
+src/Modules/Common.lua	591	prettyPrintTable	
+src/Modules/Common.lua	611	tableConcat	
+src/Modules/Common.lua	626	tableDeepEquals	
+src/Modules/Common.lua	643	pairsYield	
+src/Modules/Common.lua	658	pairsSortByKey	
+src/Modules/Common.lua	674	naturalSortCompare	
+src/Modules/Common.lua	710	round	
+src/Modules/Common.lua	722	floor	
+src/Modules/Common.lua	734	roundSymmetric	
+src/Modules/Common.lua	754	alwaysPositiveRound	floorSymmetric
+src/Modules/Common.lua	767	floorSymmetric	
+src/Modules/Common.lua	779	ceilSymmetric	
+src/Modules/Common.lua	797	triangular	
+src/Modules/Common.lua	804	formatNumSep	
+src/Modules/Common.lua	831	getFormatNumSep	formatNumSep
+src/Modules/Common.lua	838	formatRound	
+src/Modules/Common.lua	842	getFormatRound	formatRound
+src/Modules/Common.lua	849	formatPercent	
+src/Modules/Common.lua	853	getFormatPercent	formatPercent
+src/Modules/Common.lua	860	formatSec	
+src/Modules/Common.lua	868	getFormatSec	formatSec
+src/Modules/Common.lua	874	copyFile	
+src/Modules/Common.lua	889	zip	
+src/Modules/Common.lua	898	cacheSkillUUID	
+src/Modules/Common.lua	925	cacheData	
+src/Modules/Common.lua	945	wipeGlobalCache	wipeTable
+src/Modules/Common.lua	952	supportEnabled	
+src/Modules/Common.lua	964	stringify	
+src/Modules/Common.lua	1002	string:split	
+src/Modules/Common.lua	1014	ceil_b	
+src/Modules/Common.lua	1020	floor_b	
+src/Modules/Common.lua	1025	urlEncode	
+src/Modules/Common.lua	1032	urlDecode	
+src/Modules/Common.lua	1039	string:matchOrPattern	
+src/Modules/Common.lua	1082	ImportBuild	UrlDecode, buildSites.DownloadBuild
+src/Modules/Common.lua	1111	escapeGGGString	
+src/Modules/Common.lua	1126	HashStats	copyTable, intToBytes, murmurHash2
+src/Modules/ConfigModBrowser.lua	5	fuzzyScore	
+src/Modules/ConfigModBrowser.lua	41	getModTemplate	
+src/Modules/ConfigModBrowser.lua	56	addModLine	getModTemplate
+src/Modules/ConfigModBrowser.lua	81	addItemModLine	addModLine, itemLib.applyRange
+src/Modules/ConfigModBrowser.lua	96	addItemMod	addItemModLine
+src/Modules/ConfigModBrowser.lua	113	sortAlphabeticallyIgnoringValues	
+src/Modules/ConfigModBrowser.lua	124	updateDisplayList	copyTable, fuzzyScore, sortAlphabeticallyIgnoringValues, wipeTable
+src/Modules/ConfigModBrowser.lua	164	M.OpenAddModPopup	addItemMod, addModLine, new, updateDisplayList
+src/Modules/ConfigOptions.lua	11	applyPantheonDescription	
+src/Modules/ConfigOptions.lua	32	banditTooltip	
+src/Modules/ConfigOptions.lua	46	bossSkillsTooltip	
+src/Modules/ConfigOptions.lua	61	LowLifeTooltip	
+src/Modules/ConfigOptions.lua	67	FullLifeTooltip	
+src/Modules/ConfigOptions.lua	74	mapAffixTooltip	
+src/Modules/ConfigOptions.lua	117	mapAffixDropDownFunction	
+src/Modules/ConfigVisibility.lua	25	anyIfValue	
+src/Modules/ConfigVisibility.lua	36	implyCondActive	
+src/Modules/ConfigVisibility.lua	55	isRelevantForBuild	anyIfValue, calcLib.getGameIdFromGemName, calcLib.isGemIdSame
+src/Modules/ConfigVisibility.lua	144	isShowAllExcluded	
+src/Modules/Data.lua	52	makeSkillMod	
+src/Modules/Data.lua	62	makeFlagMod	makeSkillMod
+src/Modules/Data.lua	65	makeSkillDataMod	makeSkillMod
+src/Modules/Data.lua	68	processMod	
+src/Modules/Data.lua	186	data.powerStatList.GetFromOutput	
+src/Modules/Data.lua	311	effectiveMonsterLevel	triangular
+src/Modules/Data.lua	1090	setupGem	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	10	readUInt16	bytesToUShort
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	16	skipModification	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	26	readModification	readUInt16
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	51	resolveAbyssJewelComponent	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	59	getAbyssJewelComponentRoll	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	75	skipSocketRecord	skipModification
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	84	skipAscendancyRecord	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	88	parseAbyssJewel	readUInt16, skipAscendancyRecord, skipModification, skipSocketRecord
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	166	loadAbyssJewel	loadJewelFile, parseAbyssJewel
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	180	getSeedIndex	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	188	getRecordOffsets	
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	205	readNode	getRecordOffsets, getSeedIndex, loadAbyssJewel, readModification
+src/Modules/DataAbyssJewelLookUpTableHelper.lua	215	readAbyssJewelLUT	getRecordOffsets, getSeedIndex, loadAbyssJewel, readModification, readNode, readUInt16
+src/Modules/DataJewelFileLoader.lua	8	loadJewelFile	
+src/Modules/DataLegionLookUpTableHelper.lua	11	loadTimelessJewel	loadJewelFile
+src/Modules/DataLegionLookUpTableHelper.lua	90	convertLocalIdToGlobalId	
+src/Modules/DataLegionLookUpTableHelper.lua	120	repairLUTs	loadJewelFile, loadTimelessJewel
+src/Modules/DataLegionLookUpTableHelper.lua	221	readLUT	convertLocalIdToGlobalId, loadTimelessJewel
+src/Modules/ItemSlotHelper.lua	10	M.DrawViewer	
+src/Modules/ItemTools.lua	16	itemLib.getClusterJewelNotableIndices	
+src/Modules/ItemTools.lua	58	itemLib.getClusterJewelNotablePositions	itemLib.getClusterJewelNotableIndices
+src/Modules/ItemTools.lua	107	itemLib.applyValueScalar	
+src/Modules/ItemTools.lua	131	itemLib.formatValue	alwaysPositiveRound, floorSymmetric, roundSymmetric
+src/Modules/ItemTools.lua	153	antonymFunc	
+src/Modules/ItemTools.lua	158	itemLib.isZeroValueLine	
+src/Modules/ItemTools.lua	166	itemLib.applyRange	itemLib.applyValueScalar, itemLib.formatValue
+src/Modules/ItemTools.lua	427	itemLib.isModLineScalable	itemLib.applyRange
+src/Modules/ItemTools.lua	431	itemLib.formatModLine	itemLib.applyRange
+src/Modules/Main.lua	59	main:Init	buildSites.DownloadBuild, buildSites.ParseImportLinkFromURI, coroutine.create, itemLib.applyRange, main:ChangeUserPath, main:DetectUnicodeSupport, main:LoadTree, main:OpenAboutPopup, main:OpenOptionsPopup, main:OpenPathPopup, main:OpenUpdatePopup, main:SaveModCache, main:SetMode, new
+src/Modules/Main.lua	322	main:DetectUnicodeSupport	
+src/Modules/Main.lua	330	main:SaveModCache	pairsSortByKey, writeLuaTable
+src/Modules/Main.lua	367	main:LoadTree	isValueInTable, new
+src/Modules/Main.lua	380	main:CanExit	main:CallMode
+src/Modules/Main.lua	389	main:Shutdown	main:CallMode, main:SaveSettings
+src/Modules/Main.lua	394	main:OnFrame	main:CallMode, main:OpenAboutPopup, wipeTable
+src/Modules/Main.lua	510	main:OnKeyDown	
+src/Modules/Main.lua	514	main:OnKeyUp	
+src/Modules/Main.lua	518	main:OnChar	
+src/Modules/Main.lua	522	main:SetMode	
+src/Modules/Main.lua	528	main:CallMode	
+src/Modules/Main.lua	535	main:LoadSettings	main:OpenCloudErrorPopup, main:SetMode
+src/Modules/Main.lua	698	main:LoadSharedItems	main:OpenCloudErrorPopup, new
+src/Modules/Main.lua	753	main:SaveSettings	main:CallMode
+src/Modules/Main.lua	834	main:OpenPathPopup	main:ChangeUserPath, main:ClosePopup, main:OpenMessagePopup, main:OpenPopup, new, sanitiseText
+src/Modules/Main.lua	869	main:ChangeUserPath	main:LoadSettings, main:LoadSharedItems
+src/Modules/Main.lua	880	main:OpenOptionsPopup	main:ClosePopup, main:OpenPopup, new
+src/Modules/Main.lua	1332	main:SetManifestBranch	
+src/Modules/Main.lua	1352	main:OpenUpdatePopup	main:CallMode, main:ClosePopup, main:OpenPopup, new
+src/Modules/Main.lua	1388	main:OpenAboutPopup	main:ClosePopup, main:OpenPopup, main:WrapString, new
+src/Modules/Main.lua	1501	main:DrawBackground	
+src/Modules/Main.lua	1512	main:DrawArrow	
+src/Modules/Main.lua	1530	main:DrawCheckMark	
+src/Modules/Main.lua	1542	main:WorldToScreen	
+src/Modules/Main.lua	1554	main:RenderCircle	wipeTable
+src/Modules/Main.lua	1577	main:RenderRing	
+src/Modules/Main.lua	1589	main:StatColor	
+src/Modules/Main.lua	1599	main:MoveFolder	main:OpenMessagePopup
+src/Modules/Main.lua	1640	main:CopyFolder	copyFile, main:OpenMessagePopup
+src/Modules/Main.lua	1675	main:OpenPopup	new
+src/Modules/Main.lua	1681	main:ClosePopup	
+src/Modules/Main.lua	1685	main:OpenMessagePopup	main:OpenPopup, new
+src/Modules/Main.lua	1698	main:OpenConfirmPopup	main:OpenPopup, new
+src/Modules/Main.lua	1745	main:OpenNewFolderPopup	new
+src/Modules/Main.lua	1775	main:OpenCloudErrorPopup	main:OpenPopup, new
+src/Modules/Main.lua	1802	main:SetWindowTitleSubtext	
+src/Modules/Main.lua	1812	main:WrapString	wipeTable
+src/Modules/ModParser.lua	13	firstToUpper	
+src/Modules/ModParser.lua	18	getSimpleConv	
+src/Modules/ModParser.lua	2027	flag	
+src/Modules/ModParser.lua	2033	dealNoNonDamageType	firstToUpper, flag, isValueInArray
+src/Modules/ModParser.lua	2063	grantedExtraSkill	
+src/Modules/ModParser.lua	2071	triggerExtraSkill	
+src/Modules/ModParser.lua	2089	extraSupport	
+src/Modules/ModParser.lua	2144	timelessJewel	
+src/Modules/ModParser.lua	6165	appendMod	
+src/Modules/ModParser.lua	6499	getPerStat	
+src/Modules/ModParser.lua	6585	getThreshold	copyTable
+src/Modules/ModParser.lua	6746	scan	
+src/Modules/ModParser.lua	6770	parseMod	copyTable, scan
+src/Modules/ModParser.lua	7124	parseModOrdered	parseMod
+src/Modules/ModTools.lua	33	modLib.createMod	
+src/Modules/ModTools.lua	72	modLib.parseTags	
+src/Modules/ModTools.lua	100	modLib.parseFormattedSourceMod	modLib.parseTags
+src/Modules/ModTools.lua	121	modLib.compareModParams	modLib.formatTag
+src/Modules/ModTools.lua	136	modLib.formatFlags	
+src/Modules/ModTools.lua	151	modLib.formatTag	modLib.formatTags
+src/Modules/ModTools.lua	188	modLib.formatTags	modLib.formatTag
+src/Modules/ModTools.lua	196	modLib.formatValue	modLib.formatMod
+src/Modules/ModTools.lua	227	modLib.formatModParams	modLib.formatFlags, modLib.formatTags
+src/Modules/ModTools.lua	231	modLib.formatMod	modLib.formatModParams, modLib.formatValue
+src/Modules/ModTools.lua	235	modLib.formatSourceMod	modLib.formatModParams, modLib.formatValue
+src/Modules/ModTools.lua	239	modLib.setSource	
+src/Modules/ModTools.lua	248	modLib.mergeKeystones	modLib.setSource
+src/Modules/PantheonTools.lua	6	pantheon.applySoulMod	
+src/Modules/StatDescriber.lua	13	getScope	copyTable
+src/Modules/StatDescriber.lua	31	matchLimit	
+src/Modules/StatDescriber.lua	55	applySpecial	
+src/Modules/ToastNotification.lua	25	generateId	
+src/Modules/ToastNotification.lua	33	calculateHeight	
+src/Modules/ToastNotification.lua	40	ToastNotification:Init	
+src/Modules/ToastNotification.lua	48	ToastNotification:UpdateFrame	
+src/Modules/ToastNotification.lua	56	ToastNotification:Add	calculateHeight, generateId
+src/Modules/ToastNotification.lua	74	ToastNotification:Update	calculateHeight
+src/Modules/ToastNotification.lua	89	ToastNotification:Remove	
+src/Modules/ToastNotification.lua	107	ToastNotification:Exists	
+src/Modules/ToastNotification.lua	118	ToastNotification:Get	
+src/Modules/ToastNotification.lua	129	ToastNotification:Clear	
+src/Modules/ToastNotification.lua	141	ToastNotification:WasDismissed	
+src/Modules/ToastNotification.lua	146	ToastNotification:ClearDismissed	
+src/Modules/ToastNotification.lua	155	ToastNotification:GetTotalHeight	
+src/Modules/ToastNotification.lua	166	ToastNotification:Render	new
+src/Modules/Utils.lua	6	indentFor	
+src/Modules/Utils.lua	15	strSort	
+src/Modules/Utils.lua	19	writeStringify	indentFor
+src/Modules/Utils.lua	69	M.stringify	writeStringify
+src/Modules/Utils.lua	79	M.stringifyInline	writeStringify
+src/Modules/Utils.lua	91	M.saveTableToFile	M.stringify

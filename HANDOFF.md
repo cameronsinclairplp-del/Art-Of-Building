@@ -8,8 +8,8 @@
 Press "Mark as done" on Home for what is already finished.
 
 ## Next session
-Step 2: the 14 practice builds.
-- Model: Opus 5.6
+Step 3: the teaching plan for all 102 lessons.
+- Model: Fable 5.2
 - Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
@@ -17,7 +17,7 @@ Step 2: the 14 practice builds.
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 2: items 1, 2 and 3 are finished and pushed. Item 4, the map of the PoB code, is next.
+Step 3. Nothing is started.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
@@ -29,6 +29,7 @@ Step 2: items 1, 2 and 3 are finished and pushed. Item 4, the map of the PoB cod
 - Ten case builds in builds/cases/, checked in the engine. tools/cases/case-01.lua works out the answers of case study 1.
 
 - Step 1, the base: the site, the lesson file, the check and lesson 0.0. The first page of the site is replaced.
+- Step 2, the practice builds: 14 builds in builds/practice/, their table in builds/README.md, the three repairs in marking/repairs.md, and the map of the PoB code in docs/pob-map/.
 
 ## How the base works
 - content/0.0.json is the pattern. content/lesson.schema.json holds the form. content/course.json holds the 102 titles, and content/options.json the 72 Configuration options.
@@ -37,6 +38,14 @@ Step 2: items 1, 2 and 3 are finished and pushed. Item 4, the map of the PoB cod
 - npm run check breaks eight copies of lesson 0.0 each time, and it must stop all of them.
 - npm run walk does a lesson in a browser, in light and in dark. With SITE= it does the same on the live site.
 - src/made/ and dist/ are made by the build. Do not write in them.
+
+## How the practice builds work
+- tools/builds/defs.lua holds each build: gems, items, ticks, the cause of each tick, purpose, cost level and one good choice. tools/builds/trees.lua holds the trees. `bash tools/builds/make.sh` makes everything again in about 20 seconds.
+- An item stops the script when a modifier cannot exist on it at that item level. Each item gets the sockets for its gems.
+- tools/builds/check.lua compares each code with builds/practice/numbers.lua in a new engine. It also stops custom modifiers, account and character IDs, a tick without a cause, too many points, and too much reservation.
+- tools/builds/grow.lua looks for a better tree: `BUILD=level-92 ROUNDS=20 bash tools/engine/run.sh tools/builds/grow.lua`. It takes minutes. trees.py puts the result in trees.lua.
+- The repair builds are level-92 with one change, so a change to level-92 changes them too.
+- `bash tools/engine/run.sh tools/engine/one-hit.lua` writes docs/pob-map/one-hit.md again. It stops when its result is not the Hit DPS of PoB.
 
 ## Needs Opus High
 Nothing.
@@ -47,3 +56,8 @@ Nothing.
 - 23/12/2026, step 1: the Sources page is live too, because lesson 0.0 has sources. Topic checks and Exams come with their content.
 - 23/12/2026, step 1: the check also stops a lesson when an earlier screen shows the answer of question 1 or 2.
 - 23/12/2026, step 1: tools/ci/check.sh now runs the case builds and the install at the same time. It checks the same things.
+- 23/12/2026, step 2: level 97 starts from builds/source/guide-uber.xml, so it uses Chaos Inoculation. The low life and Chaos Inoculation versions are at level 92, so he can compare them with the life version at one level.
+- 23/12/2026, step 2: the Effect of Shock is worked out from the average critical strike and the formula of the game. It is not typed.
+- 23/12/2026, step 2: Convergence is on in the level 92 and 97 builds. It is on for only a part of a fight, so their Hit DPS is the best moment. builds/README.md says this.
+- 23/12/2026, step 2: the prices of the unique items are in tools/builds/prices.lua, from poe.ninja on that day. Rare items have no list, so the cost level is a judgement. Exam 1 has the mark "under 20 divine": price the rare items before that exam.
+- 23/12/2026, step 2: tools/ci/check.sh also runs tools/builds/check.sh.
