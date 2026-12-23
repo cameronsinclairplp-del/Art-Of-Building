@@ -1,0 +1,462 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.1",
+ "topic": 3,
+ "title": "Base damage and added damage",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "next": {
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils of Eccentricity",
+     7
+    ]
+   ]
+  },
+  "noGem": {
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "noRing": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A spell gem has its own **base damage**. Items and support gems can add damage to it.",
+  "more": [
+   "**Added damage** is a line like “Adds 1 to 65 Lightning Damage”.",
+   "The gem does not take all of it. The **damage effectiveness** of the gem says how much counts.",
+   "At 50%, half of the added damage joins the hit. At 200%, it counts double."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two sources make the start of a hit",
+  "intro": "This is the level 92 build with a lower gem level. Raise it, then take the support gem out.",
+  "alt": "Base damage, added damage and Hit DPS of the level 92 build at five gem levels, with and without Added Lightning Damage.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Gem level",
+    "options": [
+     {
+      "label": "10",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        10
+       ]
+      ]
+     },
+     {
+      "label": "12",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        12
+       ]
+      ]
+     },
+     {
+      "label": "14",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        14
+       ]
+      ]
+     },
+     {
+      "label": "16",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        16
+       ]
+      ]
+     },
+     {
+      "label": "18",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Added Lightning Damage",
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "The support gem gives nothing. Only her items add damage now."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "A higher gem level raises both numbers: the base damage and the damage effectiveness."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Base damage of the gem",
+    "stat": "gem.own"
+   },
+   {
+    "label": "Added damage that counts",
+    "stat": "gem.added"
+   },
+   {
+    "label": "Damage effectiveness",
+    "stat": "gem.effectiveness",
+    "unit": "%"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "One gem level at level {base.level}",
+  "lines": [
+   "The gem has level {base.gem.set}. Its base damage is {base.gem.own|1} for a normal pulse, in the middle of its range.",
+   "The added damage that counts is {base.gem.added|1}. So most of the hit comes from her items.",
+   "Raise the gem to level {next.gem.set}. The base damage becomes {next.gem.own|1}."
+  ],
+  "result": "Hit DPS rises from {base.hitDps} to {next.hitDps}, which is {next.hitDps % base.hitDps}. Early, added damage carries a spell. Later the gem does its part too."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the damage effectiveness of Lightning Tendrils of Eccentricity?",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click the group with Lightning Tendrils of Eccentricity.",
+      "Hold the pointer over the name of Lightning Tendrils of Eccentricity.",
+      "Read the line Effectiveness of Added Damage."
+     ],
+     "answer": {
+      "number": "now.gem.effectiveness",
+      "label": "Damage effectiveness (%)"
+     },
+     "hint": "It is a line in the upper part of the gem text, before the description.",
+     "why": "Each point of added damage counts for {now.gem.effectiveness}% here. This one number prices every line with added damage on her items and gems. It rises with the gem level."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the damage effectiveness of Lightning Tendrils?",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click the group with Lightning Tendrils.",
+      "Hold the pointer over the name of Lightning Tendrils.",
+      "Read the line Effectiveness of Added Damage."
+     ],
+     "answer": {
+      "number": "now.gem.effectiveness",
+      "label": "Damage effectiveness (%)"
+     },
+     "hint": "It is a line in the upper part of the gem text, before the description.",
+     "why": "Each point of added damage counts for {now.gem.effectiveness}% here. This one number prices every line with added damage on her items and gems. It rises with the gem level."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Added Lightning Damage out of her skill. What does Hit DPS become?",
+     "predict": "Before you untick it, write what part of Hit DPS you expect to lose.",
+     "steps": [
+      "Stay in the group of the last question.",
+      "Find the row Added Lightning Damage.",
+      "Remove the tick under “Enabled:” on that row.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Untick the support gem only, not the main skill.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. That is the price of one support gem, measured. The added damage that counts falls from {before.gem.added|1} to {now.gem.added|1}."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Added Lightning Damage out of her skill. What does Hit DPS become?",
+     "predict": "Before you untick it, write what part of Hit DPS you expect to lose.",
+     "steps": [
+      "Stay in the group of the last question.",
+      "Find the row Added Lightning Damage.",
+      "Remove the tick under “Enabled:” on that row.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Untick the support gem only, not the main skill.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. That is the price of one support gem, measured. The added damage that counts falls from {before.gem.added|1} to {now.gem.added|1}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "guide": "I keep … and replace … first, because…",
+   "versions": [
+    {
+     "ask": "Two sources add lightning damage: the gem Added Lightning Damage and Ring 1. Which one can she lose with less harm?",
+     "steps": [
+      "Import the build of this lesson again.",
+      "Untick Added Lightning Damage. Write down Hit DPS and Mana Cost per second.",
+      "Tick it again.",
+      "In the Items tab, set Ring 1 to None. Write down the same numbers, and Effective Hit Pool."
+     ],
+     "key": "Without the gem: Hit DPS {noGem.hitDps}, mana cost {noGem.manaCostPerSecond|1} per second. Without Ring 1: Hit DPS {noRing.hitDps}, mana cost {noRing.manaCostPerSecond|1} per second, Effective Hit Pool {noRing.effectiveHitPool}. The gem is the easier loss: she loses less damage, and her mana cost falls by {noGem.manaCostPerSecond % base.manaCostPerSecond}. The ring gives more damage, costs no mana and protects her a little. A full answer names the gem, with Hit DPS of both and the mana cost."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "versions": [
+    {
+     "ask": "Ring 1 adds 1 to 65 lightning damage. Why does only about half of that join a pulse?",
+     "steps": [
+      "In the Items tab, hold the pointer over Ring 1. Find its line with lightning damage.",
+      "Think of the number of question 1.",
+      "Take the middle of 1 and 65, and multiply it by that number."
+     ],
+     "key": "The damage effectiveness of her gem is {base.gem.effectiveness}%. The middle of 1 and 65 is 33, and {base.gem.effectiveness}% of 33 is about 18. So each pulse gets about 18 from the ring before anything else. The gem pulses many times each second, so each pulse takes less. A full answer names the damage effectiveness and its {base.gem.effectiveness}%."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Arc. Is Added Lightning Damage worth more to Arc than to Lightning Tendrils of Eccentricity? Give two numbers from PoB.",
+     "steps": [
+      "Copy and import the build of this card.",
+      "In the Skills tab, read the damage effectiveness of Arc.",
+      "Untick Added Lightning Damage. Read Hit DPS before and after.",
+      "Compare the loss with question 2, in percent."
+     ],
+     "key": "Yes. Arc has a damage effectiveness of {before.gem.effectiveness}%, and her first gem had {base.gem.effectiveness}%. Hit DPS falls from {before.hitDps} to {now.hitDps}, which is {now.hitDps % before.hitDps}. The level {base.level} build lost {noGem.hitDps % base.hitDps}. A full answer gives the damage effectiveness and the loss in Hit DPS. The gem level of the support gem is higher here too, and an answer that says so is even better."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Hold the pointer over your main skill in the game. Read Effectiveness of Added Damage.",
+  "rule": "Buy added damage for a gem with high damage effectiveness, or for one that hits very often."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "Berek’s Grip in builds/practice/level-36.xml: Adds 1 to 65 Lightning Damage; also the slot name Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "Question 2"
+  },
+  {
+   "number": "10",
+   "from": "A gem level of the slider in the diagram"
+  },
+  {
+   "number": "12",
+   "from": "A gem level of the slider in the diagram"
+  },
+  {
+   "number": "14",
+   "from": "A gem level of the slider in the diagram"
+  },
+  {
+   "number": "16",
+   "from": "A gem level of the slider in the diagram"
+  },
+  {
+   "number": "18",
+   "from": "55% of 33 is 18.15"
+  },
+  {
+   "number": "33",
+   "from": "The middle of 1 and 65"
+  },
+  {
+   "number": "50",
+   "from": "An example of the rule: half of the added damage counts"
+  },
+  {
+   "number": "65",
+   "from": "Berek’s Grip in builds/practice/level-36.xml: Adds 1 to 65 Lightning Damage"
+  },
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  },
+  {
+   "number": "200",
+   "from": "An example of the rule: the added damage counts double"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Base damage",
+   "meaning": "The damage that a gem has by itself. It rises with the gem level."
+  },
+  {
+   "name": "Added damage",
+   "meaning": "Damage that items and support gems add to a hit: “Adds 1 to 65 Lightning Damage”."
+  },
+  {
+   "name": "Damage effectiveness",
+   "meaning": "The part of added damage that a gem takes. PoB calls it Effectiveness of Added Damage."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "poedb: Added Lightning Damage Support",
+   "url": "https://poedb.tw/us/Added_Lightning_Damage_Support"
+  },
+  {
+   "name": "poedb: Lightning Tendrils",
+   "url": "https://poedb.tw/us/Lightning_Tendrils"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
