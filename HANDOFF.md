@@ -33,7 +33,7 @@ Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the referen
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 17 has started. Lesson 14.1 is the last part that is live.
+Step 17 has started. Lesson 14.2 is the last part that is live.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.

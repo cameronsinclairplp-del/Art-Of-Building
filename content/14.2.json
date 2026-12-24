@@ -1,0 +1,444 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "14.2",
+ "topic": 14,
+ "title": "Find answers yourself: poe.ninja, poedb and the wiki",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "fc": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Focused Channelling"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each source answers one kind of question. So ask the right source first.",
+  "more": [
+   "PoB and [poedb](https://poedb.tw/us/) tell you what a thing does, with its numbers.",
+   "[poe.ninja](https://poe.ninja/poe1/builds) tells you what other players choose.",
+   "The [wiki](https://www.poewiki.net/) tells you how a rule of the game works."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Which door?",
+  "intro": "Choose a question. Say which source answers it, and then read the line under the list.",
+  "alt": "Six questions about the level 97 build. Hit DPS changes only for the questions that PoB can answer.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The question",
+    "options": [
+     {
+      "label": "How much damage does she have now?",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Door: PoB. It is a number of your own build."
+     },
+     {
+      "label": "What do strong players of this skill wear?",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Door: poe.ninja. PoB does not know other players."
+     },
+     {
+      "label": "What if she takes Added Lightning Damage for Focused Channelling?",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Focused Channelling",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Door: PoB. Change it, and read the number."
+     },
+     {
+      "label": "How does “channelling” work?",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Door: the wiki. It is a rule, and not a number."
+     },
+     {
+      "label": "At which level can I use Focused Channelling?",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Door: poedb. It is a fact about one gem."
+     },
+     {
+      "label": "What if she loses Infused Channelling?",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "Door: PoB. Turn it off, and read the number."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "“Who plays Divine Retribution?”",
+  "lines": [
+   "PoB cannot say it. This is a question for poe.ninja.",
+   "All players: Gladiator 93%, Reliquarian 7%.",
+   "Now you know what they choose. You do not know why."
+  ],
+  "result": "For the reason, open the notables of the Gladiator in PoB."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Critical Strike Chance",
+    "number": "base.critChance"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "This is a question about what players choose. Use the copied list, because poe.ninja changes each day.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How many of the strong players of Lightning Tendrils of Eccentricity use Controlled Destruction?",
+     "steps": [
+      "Open [the copied list](https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md).",
+      "Go to part 02, and find the line “Strong. Supports”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "89%"
+       },
+       {
+        "text": "74%"
+       },
+       {
+        "text": "21%"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+      }
+     },
+     "hint": "It is the second gem in the line.",
+     "why": "89% of them use it. That is a strong sign, but it is not a reason. Your build can be different from theirs. So the next question goes to PoB."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "Which ascendancy do most strong players of Kinetic Blast of Clustering choose?",
+     "steps": [
+      "Open [the copied list](https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md).",
+      "Go to part 06, and find the line “Strong”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Necromancer"
+       },
+       {
+        "text": "Hierophant"
+       },
+       {
+        "text": "Occultist"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+      }
+     },
+     "hint": "It is the first name in the line.",
+     "why": "74% of them are Necromancer. That is a strong sign, but it is not a reason. So open the notables of the Necromancer in PoB, and look for the match."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Now ask PoB. Do the swap in your own build, and read one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Increased Critical Damage",
+         "Controlled Destruction"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Put Controlled Destruction in place of Increased Critical Damage. What does Hit DPS become?",
+     "predict": "First write if the famous gem is also right for this build.",
+     "steps": [
+      "Skills tab: change the support gem.",
+      "Read Hit DPS and Critical Strike Chance."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. The strong players use Eccentricity, and its large pulses always critically strike. This build uses the normal gem, so it needs its chance."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Increased Critical Damage",
+         "Controlled Destruction"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Controlled Destruction in place of Increased Critical Damage. What does Hit DPS become?",
+     "predict": "First write if the famous gem is also right for this build.",
+     "steps": [
+      "Skills tab: change the support gem.",
+      "Read Hit DPS and Critical Strike Chance."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. Many strong players use this gem, but not on a build that lives from its critical strike chance."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "The two lists answer two different questions. Think of your own goal.",
+   "versions": [
+    {
+     "ask": "Compare the Cyclone lists: all players, and strong players. Which list do you copy for a character that kills bosses?",
+     "steps": [
+      "Open [the copied list](https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md), and go to part 07.",
+      "Compare the first three names of both lines."
+     ],
+     "key": "All players: Champion 24%, Slayer 22%, Occultist 18%. Strong players: Slayer 43%, Champion 26%, Gladiator 13%. For bosses, take the strong list, because it holds only characters with a large pool and enough damage. The list of all players also counts new characters, cheap ones and ones that nobody plays any more. For the first days of a league the list of all players can be right. A full answer has numbers from both lists, and says which goal decides."
+    }
+   ],
+   "guide": "I copy … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Think of who writes a page, and of the day on which they wrote it.",
+   "versions": [
+    {
+     "ask": "This course links to the wiki, but it never takes a number from there. Why?",
+     "steps": [
+      "Open a page of the wiki, and look for the patch that its numbers come from.",
+      "Compare it with the version of your PoB."
+     ],
+     "key": "People write the wiki by hand, so a page can be older than the patch. Then its number is wrong, and you do not see it. PoB and poedb take their numbers from the files of the game, so they fit one patch. The wiki is still very good for rules, because rules change less often. A full answer says that a page can be old, and names a better source for numbers. An answer such as “the wiki is bad” is wrong."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Use three sources for one question. Then decide for this build.",
+   "versions": [
+    {
+     "ask": "74% of the strong players use Focused Channelling. Would you take it for Added Lightning Damage in this build?",
+     "steps": [
+      "Read the text of the gem on [poedb](https://poedb.tw/us/Focused_Channelling_Support).",
+      "Do the swap in PoB. Read Hit DPS and Mana Cost per second.",
+      "Decide, and give one reason."
+     ],
+     "key": "No, not now. Hit DPS falls by {fc.hitDps % base.hitDps}. The mana cost falls from {base.manaCostPerSecond|1} to {fc.manaCostPerSecond|1} each second, but she can already pay: {base.manaRegenPerSecond|1} comes back. So she would pay with damage for something that she does not need. A build with a mana problem can take it. A full answer has one fact from each source: the 74%, the text of the gem and the numbers of PoB. “Most players use it” alone is wrong."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write your next question about the game. Beside it, write the source, before you search.",
+  "rule": "If you copy something, write one line that says why."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The number of the part in the copied list"
+  },
+  {
+   "number": "6",
+   "from": "The number of the part in the copied list"
+  },
+  {
+   "number": "7",
+   "from": "builds/cases/ladder.md, part 04"
+  },
+  {
+   "number": "13",
+   "from": "builds/cases/ladder.md, part 07"
+  },
+  {
+   "number": "18",
+   "from": "builds/cases/ladder.md, part 07"
+  },
+  {
+   "number": "21",
+   "from": "builds/cases/ladder.md, part 02: Increased Critical Damage 21%"
+  },
+  {
+   "number": "22",
+   "from": "builds/cases/ladder.md, part 07"
+  },
+  {
+   "number": "24",
+   "from": "builds/cases/ladder.md, part 07"
+  },
+  {
+   "number": "26",
+   "from": "builds/cases/ladder.md, part 07"
+  },
+  {
+   "number": "43",
+   "from": "builds/cases/ladder.md, part 07"
+  },
+  {
+   "number": "74",
+   "from": "builds/cases/ladder.md: Focused Channelling 74% in part 02, Necromancer 74% in part 06"
+  },
+  {
+   "number": "89",
+   "from": "builds/cases/ladder.md, part 02: Controlled Destruction 89%"
+  },
+  {
+   "number": "93",
+   "from": "builds/cases/ladder.md, part 04"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  },
+  {
+   "number": "02",
+   "from": "The number of the part in the copied list"
+  },
+  {
+   "number": "06",
+   "from": "The number of the part in the copied list"
+  },
+  {
+   "number": "07",
+   "from": "The number of the part in the copied list"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "Who plays these skills: copied from poe.ninja",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+  },
+  {
+   "name": "poedb: Focused Channelling",
+   "url": "https://poedb.tw/us/Focused_Channelling_Support"
+  },
+  {
+   "name": "poedb: Controlled Destruction",
+   "url": "https://poedb.tw/us/Controlled_Destruction_Support"
+  },
+  {
+   "name": "Wiki: Channelling",
+   "url": "https://www.poewiki.net/wiki/Channelling"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Focused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FocusedChannellingSupportGem.webp",
+   "alt": "Focused Channelling"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "Controlled Destruction"
+  },
+  {
+   "name": "Kinetic Blast of Clustering",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/ClusterBurst.webp",
+   "alt": "Kinetic Blast of Clustering"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Cyclone",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Cyclone.webp",
+   "alt": "Picture of Cyclone"
+  }
+ ]
+}
