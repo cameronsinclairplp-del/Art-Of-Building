@@ -20,10 +20,24 @@
   "l": {
    "do": [
     [
+     "equip",
+     "Ring 1",
+     "Rarity: RARE\nNew Ring\nTwo-Stone Ring\nItem Level: 84\nImplicits: 1\n+(12-16)% to Fire and Cold Resistances"
+    ],
+    [
      "setLine",
      "Ring 1",
      "",
      "+70 to maximum Life"
+    ]
+   ]
+  },
+  "e": {
+   "do": [
+    [
+     "equip",
+     "Ring 1",
+     "Rarity: RARE\nNew Ring\nTwo-Stone Ring\nItem Level: 84\nImplicits: 1\n+(12-16)% to Fire and Cold Resistances"
     ]
    ]
   }
@@ -39,7 +53,7 @@
  "diagram": {
   "view": "tiles",
   "title": "What is a line worth?",
-  "intro": "This is the arc build with an empty first ring. Choose one line for the ring.",
+  "intro": "This is the arc build with an empty ring in Ring 1. Choose one line for the ring.",
   "alt": "The stat weight of eight ring modifiers for the arc build, with the Hit DPS and the effective hit pool that each one gives.",
   "controls": [
    {
@@ -54,6 +68,11 @@
         "weight",
         "Ring 1",
         "15% increased Cast Speed"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
        ],
        [
         "setLine",
@@ -73,6 +92,11 @@
         "+20% to Global Critical Strike Multiplier"
        ],
        [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
+       ],
+       [
         "setLine",
         "Ring 1",
         "",
@@ -88,6 +112,11 @@
         "weight",
         "Ring 1",
         "21% increased Lightning Damage"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
        ],
        [
         "setLine",
@@ -107,6 +136,11 @@
         "+25% to Chaos Resistance"
        ],
        [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
+       ],
+       [
         "setLine",
         "Ring 1",
         "",
@@ -122,6 +156,11 @@
         "weight",
         "Ring 1",
         "+40% to Fire Resistance"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
        ],
        [
         "setLine",
@@ -141,6 +180,11 @@
         "+70 to maximum Life"
        ],
        [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
+       ],
+       [
         "setLine",
         "Ring 1",
         "",
@@ -158,6 +202,11 @@
         "+40 to maximum Energy Shield"
        ],
        [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
+       ],
+       [
         "setLine",
         "Ring 1",
         "",
@@ -173,6 +222,11 @@
         "weight",
         "Ring 1",
         "+40 to Dexterity"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nNew Ring\nTopaz Ring\nItem Level: 84\nImplicits: 1\n+(20-30)% to Lightning Resistance"
        ],
        [
         "setLine",
@@ -208,11 +262,11 @@
  "example": {
   "title": "How PoB counts the points",
   "lines": [
-   "Put “+70 to maximum Life” on the first ring of the level 70 build.",
-   "The Effective Hit Pool rises by {l.effectiveHitPool % base.effectiveHitPool}. Hit DPS stays.",
-   "Each 1% of pool gives 5 points, so the weight is {o.weight|1}."
+   "Put an empty ring on the level 70 build: the Effective Hit Pool is {e.effectiveHitPool}.",
+   "Add “+70 to maximum Life” to it: the pool is {l.effectiveHitPool}, so the gain is {l.effectiveHitPool - e.effectiveHitPool}. Hit DPS stays.",
+   "Now find how many per cent that is of her pool today, {base.effectiveHitPool}. Each 1% gives 5 points, so the weight is {o.weight|1}."
   ],
-  "result": "You can check each weight by hand: add the line, read two numbers, and count."
+  "result": "You can check each weight by hand: add the line to an empty ring, read two numbers, and count."
  },
  "build": {
   "file": "builds/practice/level-70.xml",
@@ -288,7 +342,7 @@
      "steps": [
       "Items tab: click “Trade for these items”, then “Find best” in the row Ring 1.",
       "Open the search on the trade site. Read the list of weights.",
-      "Without an account: add each line to the ring, and count the points."
+      "Without an account: add each line to an empty ring, and count the points."
      ],
      "answer": {
       "choices": [
@@ -367,7 +421,7 @@
      "steps": [
       "Items tab: click “Trade for these items”, then “Find best” in the row Ring 2.",
       "Open the search on the trade site. Read the list of weights.",
-      "Without an account: add each line to the ring, and count the points."
+      "Without an account: add each line to an empty ring, and count the points."
      ],
      "answer": {
       "choices": [
@@ -418,7 +472,8 @@
      "predict": "Before you add it, write if it gives more or less pool than 70 life.",
      "steps": [
       "Items tab: open Copper Coil with “Edit...”, and add the line.",
-      "Put the ring in Ring 1. Read Effective Hit Pool."
+      "Put the ring in Ring 1. Read Effective Hit Pool.",
+      "Import the build of this lesson again."
      ],
      "answer": {
       "number": "now.effectiveHitPool",
@@ -469,6 +524,11 @@
       "l": {
        "do": [
         [
+         "equip",
+         "Ring 1",
+         "Rarity: RARE\nNew Ring\nTwo-Stone Ring\nItem Level: 84\nImplicits: 1\n+(12-16)% to Fire and Cold Resistances"
+        ],
+        [
          "setLine",
          "Ring 1",
          "",
@@ -478,6 +538,11 @@
       },
       "c": {
        "do": [
+        [
+         "equip",
+         "Ring 1",
+         "Rarity: RARE\nNew Ring\nTwo-Stone Ring\nItem Level: 84\nImplicits: 1\n+(12-16)% to Fire and Cold Resistances"
+        ],
         [
          "setLine",
          "Ring 1",
@@ -503,14 +568,24 @@
          "+25% to Chaos Resistance"
         ]
        ]
+      },
+      "e": {
+       "do": [
+        [
+         "equip",
+         "Ring 1",
+         "Rarity: RARE\nNew Ring\nTwo-Stone Ring\nItem Level: 84\nImplicits: 1\n+(12-16)% to Fire and Cold Resistances"
+        ]
+       ]
       }
      },
      "ask": "Two rings have the same price. One gives 70 life, the other 25% chaos resistance. Which one for the level 70 build?",
      "steps": [
-      "Add each line to Copper Coil in turn.",
-      "Read the Effective Hit Pool and the chaos maximum hit."
+      "Open Copper Coil with “Edit...”. Delete its life line and its Dexterity line, and save. Now the ring is empty.",
+      "Read the Effective Hit Pool and the chaos maximum hit.",
+      "Add “+70 to maximum Life”, and read them again. Do the same with “+25% to Chaos Resistance” in its place."
      ],
-     "key": "Chaos resistance. It gives {c.effectiveHitPool % base.effectiveHitPool} more pool against {l.effectiveHitPool % base.effectiveHitPool} for life, so {cw.weight|1} points against {lw.weight|1}. Her chaos resistance is {base.resist.chaos}%, and the chaos maximum hit rises from {base.maxHit.chaos} to {c.maxHit.chaos}. Life helps against every kind of hit, but a little. A full answer compares both numbers and names the low chaos resistance."
+     "key": "Chaos resistance. On an empty ring it gives {c.effectiveHitPool % e.effectiveHitPool} more pool, against {l.effectiveHitPool % e.effectiveHitPool} for life, so {cw.weight|1} points against {lw.weight|1}. Her chaos resistance is {base.resist.chaos}%, and the chaos maximum hit rises from {e.maxHit.chaos} to {c.maxHit.chaos}. Life helps against every kind of hit, but a little. A full answer compares both numbers and names the low chaos resistance."
     }
    ],
    "guide": "I buy …, because…"
@@ -541,7 +616,7 @@
      },
      "ask": "“+40 to Dexterity” has the weight 0. But without Ring 1, the build breaks. Why does the search not see this?",
      "steps": [
-      "Items tab: set Ring 1 to None. Read Dexterity and the warning.",
+      "Import the build of this lesson again. Items tab: set Ring 1 to None. Read Dexterity and the warning.",
       "Read which gem needs that Dexterity."
      ],
      "key": "The weight is {w.weight}, because Dexterity changes neither Hit DPS nor the pool in PoB. PoB counts a gem even when an attribute is missing. Without the ring, Dexterity is {x.dex}, and the build needs {base.dexNeeded}. In the game the support gem stops. So after a search he must check attributes and resistances by hand. A full answer says that PoB shows a warning but still counts the gem."
@@ -597,15 +672,40 @@
          1
         ]
        ]
+      },
+      "m": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+20% to Global Critical Strike Multiplier",
+         1,
+         1
+        ]
+       ]
+      },
+      "f": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+70 to maximum Life",
+         1,
+         1
+        ]
+       ]
       }
      },
-     "ask": "For Ring 2 of the level 92 build, cast speed wins. Count the Effective Hit Pool double. Which line wins now?",
+     "ask": "For Ring 2 of the level 92 build, cast speed wins. Now count the Effective Hit Pool double. Does cast speed or chaos resistance win?",
      "steps": [
       "Click “Trade for these items”, then “Adjust search weights”.",
       "Set Effective Hit Pool to the same value as damage.",
-      "Or count by hand: 10 points for each 1% of pool."
+      "Compare the weights of “15% increased Cast Speed” and “+25% to Chaos Resistance”.",
+      "Or count by hand: put each line on an empty ring in Ring 2. Count 10 points for each 1% of pool."
      ],
-     "key": "At first, 15% cast speed has {a.weight|1} points and 25% chaos resistance has {b.weight|1}. With the pool counted double, cast speed keeps {c.weight|1}, and chaos resistance gets {e.weight|1}. So chaos resistance wins by a little. The build did not change. Only the question changed: how much do I want defence? A player who dies often sets the pool higher. A full answer gives the new points and says that he chooses the weights."
+     "key": "At first, 15% cast speed has {a.weight|1} points and 25% chaos resistance has {b.weight|1}. With the pool counted double, cast speed keeps {c.weight|1}, and chaos resistance gets {e.weight|1}. So chaos resistance wins by a little. Life gets only {f.weight|1}, and critical strike multiplier {m.weight|1}. The build did not change. Only the question changed: how much do I want defence? A player who dies often sets the pool higher. A full answer gives the new points and says that he chooses the weights."
     }
    ]
   }
