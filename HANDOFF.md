@@ -1,19 +1,19 @@
 # Handoff
 
 ## Learn now
-Topic 1 has all its lessons, and topic 2 and case study 2 are new. Start with the check of topic 1, about 20 minutes.
+Topics 1, 2 and 3 have all their lessons, and case studies 1, 2 and 3 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
-4. Topic 2, lessons 2.1 to 2.6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/2.1 (about 2 hours). Topic check 2 can come first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/2.
-5. Case study 2, after topic 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C2 (about 35 minutes). It is the main skill of the course in a real ladder build.
+4. Topic check 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/2. Then the lessons of topic 2 that it names, and case study 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C2 (about 35 minutes).
+5. Topic check 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/3. Then the lessons of topic 3 that it names. The new ones start at https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.5. Then case study 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C3 (about 35 minutes).
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 8: topic 3, lessons 3.5 to 3.12, its topic check, and case study 3.
+Step 9: topic 4, lessons 4.1 to 4.8 and 4.10 to 4.12, its topic check, and case study 4.
 - Model: Opus 5.6
-- Effort: Medium
+- Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -22,7 +22,7 @@ Step 8: topic 3, lessons 3.5 to 3.12, its topic check, and case study 3.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 7 is finished. Step 8 has started. Lessons 3.5 to 3.8 are ready. The next one is 3.9.
+Step 8 is finished. Step 9 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -51,6 +51,7 @@ Step 7 is finished. Step 8 has started. Lessons 3.5 to 3.8 are ready. The next o
 - Step 5, the rest of part 1: lessons 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. The starter lesson and case study 1 are pages of the site, and each old address opens the new page.
 - Step 6, changes from the test: each question says what it asks, in the 15 lessons and in case study 1. The learner said that the questions are clear.
 - Step 7: lesson 1.8, the six lessons of topic 2, case study 2, and the checks of topics 1 and 2.
+- Step 8: lessons 3.5 to 3.12, the check of topic 3, and case study 3.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -81,6 +82,7 @@ Step 7 is finished. Step 8 has started. Lessons 3.5 to 3.8 are ready. The next o
 - His case study answers stay under their own browser key (`store` in the file). The backup code holds them too.
 - The text of the starter lesson is in content/starter.json.
 - A topic check is five entries in `check` of its topic in content/course.json. src/Check.tsx makes the page from version 2 of question 1 or 2 of five lessons. docs/PATTERNS.md says how to add one, and `npm run check` says when a finished topic has none.
+- New in step 8: the reading `["chain"]` gives the links of the damage sum for the main damage type: `chain.base`, `increased`, `moreAll`, `moreOwn`, `more`, `enemy`, `resist`, `pen`, `left`, `taken`, `critMultiplier`, `critChance` and `speed`. `["chain", "Fire"]` reads another type. In a diagram, put it in each option of the first control. The diagram has one more view, `circle`.
 - New changes in step 7: `part` sets the Skill Part of the main skill, whatever its name is. `flaskOff` removes the tick of one flask. docs/plan/README.md calls that change "flask".
 
 ## How the practice builds work
@@ -150,3 +152,13 @@ Nothing.
 - 24/12/2026, step 7: the walk was wrong in one place. It expected two filled boxes on the map of each case study, but a written answer with its own box fills a third one. It now counts that box.
 - 24/12/2026, step 7: a number answer of a case study can be times a plain number, because PoB shows a critical strike multiplier of 5.05 as 505%.
 - 24/12/2026, step 7: in case study 2, eight questions are checked and two are written, as the plan says. The keystone question has a fact as its answer: The Agnostic. The engine shows only that the energy shield falls to zero.
+- 24/12/2026, step 8: the diagrams and examples of 3.5 to 3.12 use the Chaos Inoculation build as the third build, so that no screen shows a checked answer.
+- 24/12/2026, step 8: in 3.5, question 2 reads Effective Crit Chance, because Hit DPS moves by only 0.4% there.
+- 24/12/2026, step 8: the rule in the plan of 3.6 was wrong. Penetration still works below zero resistance. The lesson says: the lower the resistance left, the less each further point gives. Its question 1 uses the arc build in version 2.
+- 24/12/2026, step 8: 3.7 question 1 asks for the multiplier for damage taken, because 1.5 already asks for the Effect of Shock. The tick Chilled changes nothing on this build, because Arctic Armour already chills by 16%.
+- 24/12/2026, step 8: 3.8 question 2, version 2, puts Conductivity in the place of Assassin's Mark on the arc build.
+- 24/12/2026, step 8: two plan entries of 3.9 and 3.10 were wrong. Ethereal Knives needs all 4 Power Charges, and PoB shows no golem limit. So 3.10 question 1 asks how much Mana Regen a golem gives. Inspiration loses its charges after 800 mana, and Convergence lasts 4 of every 8 seconds. The lessons say so.
+- 24/12/2026, step 8: 3.11 draws the radius as a circle to scale. The enemies in it are an example, and the page says so. PoB gives only the radius.
+- 24/12/2026, step 8: 3.12 question 5 accepts two swaps. Concentrated Effect in the place of Controlled Destruction gives more than Increased Critical Damage, but the area becomes smaller. The three points in question 3 are tested one at a time, each from a new import.
+- 24/12/2026, step 8: in case study 3, question 4 asks which of the two curses adds more, where the plan asked for the loss without Flammability. Without the amulet, only one curse works, so the amulet holds its gem levels and one curse.
+- 24/12/2026, step 8: the check stops nothing new and no rule became weaker. It works out every run again, so `npm run check` now takes more than two minutes. Run it in the background.
