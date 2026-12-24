@@ -37,7 +37,7 @@
    "do": [
     [
      "takeOff",
-     "Gloves"
+     "Ring 1"
     ],
     [
      "gemOff",
@@ -52,6 +52,14 @@
      "Faster Attacks"
     ]
    ]
+  },
+  "noRing": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
   }
  },
  "idea": {
@@ -59,7 +67,8 @@
   "more": [
    "A Witch starts with much Intelligence and little Strength and Dexterity.",
    "Her ascendancy class, Elementalist, has its own small tree. Eight points go there, and each one is an **ascendancy point**.",
-   "Gems and items need attributes. So she also takes Strength and Dexterity from items and from the tree."
+   "Gems and items need attributes. Only the highest need counts, not the sum.",
+   "Armour asks for Strength, Evasion for Dexterity, energy shield for Intelligence."
   ]
  },
  "diagram": {
@@ -175,7 +184,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -324,15 +333,15 @@
    "about": "Name the gems that stop, and say which numbers in PoB are then too high.",
    "versions": [
     {
-     "ask": "Without the Gloves, she has {noGloves.dex} Dexterity. Which three gems stop working in the game, and what does PoB get wrong?",
+     "ask": "Without Ring 1, she has {noRing.dex} Dexterity. Which three gems stop working in the game, and what does PoB get wrong?",
      "steps": [
-      "Take off the Gloves again.",
+      "In the Items tab, set Ring 1 to None. No gem sits in a ring.",
       "In the Skills tab, hold the pointer over a gem. Read the Dexterity that it needs.",
-      "Find the three gems that need more than {noGloves.dex}.",
+      "Find the three gems that need more than {noRing.dex}.",
       "Untick them. Read Hit DPS and Effective Hit Pool.",
       "Put everything back."
      ],
-     "key": "Arctic Armour and Summon Ice Golem need 98 Dexterity, and Faster Attacks needs 111. With {noGloves.dex}, they stop in the game. PoB still counts them. It shows {noGloves.hitDps} Hit DPS and an Effective Hit Pool of {noGloves.effectiveHitPool}. Without the three gems, the numbers are {stopped.hitDps} and {stopped.effectiveHitPool}. PoB only shows a red line with “Dexterity Required”. A full answer names at least Arctic Armour and says that PoB still counts a gem that does not work."
+     "key": "Arctic Armour and Summon Ice Golem need 98 Dexterity, and Faster Attacks needs 111. With {noRing.dex}, they stop in the game. PoB still counts them. It shows {noRing.hitDps} Hit DPS and an Effective Hit Pool of {noRing.effectiveHitPool}. Without the three gems, the numbers are {stopped.hitDps} and {stopped.effectiveHitPool}. PoB only shows a red line with “Dexterity Required”. A full answer names at least Arctic Armour and says that PoB still counts a gem that does not work."
     }
    ]
   },
@@ -352,7 +361,7 @@
       "Import the build of this question.",
       "Click the Calcs tab. Find the box Attributes.",
       "Read each attribute and its “Required” line.",
-      "Look at the armour in the Items tab."
+      "Look at the armour in the Items tab. Remember too that each class starts with its own attributes."
      ],
      "key": "Strength is {seen.str} and {seen.strNeeded} is needed: {seen.str - seen.strNeeded} to spare. Dexterity is {seen.dex} and {seen.dexNeeded} is needed: {seen.dex - seen.dexNeeded} to spare. Intelligence is {seen.int} and {seen.intNeeded} is needed: {seen.int - seen.intNeeded} to spare. Dexterity is the thinnest. The body armour is an Evasion armour, and it needs the most Dexterity of all the items. A Shadow starts with more Dexterity than a Witch, so another class pays for other things. A full answer gives the three differences and names Dexterity."
     }
@@ -375,6 +384,10 @@
   {
    "number": "111",
    "from": "PoB, breakdown of Dex. Required: Faster Attacks at level 20"
+  },
+  {
+   "number": "1",
+   "from": "The slot Ring 1"
   }
  ],
  "terms": [

@@ -25,7 +25,7 @@
   ],
   [
    {
-    "key": "Arctic Armour and Summon Ice Golem need 98 Dexterity, and Faster Attacks needs 111. With 84, they stop in the game. PoB still counts them. It shows 330,365 Hit DPS and an Effective Hit Pool of 34,553. Without the three gems, the numbers are 320,077 and 28,946. PoB only shows a red line with “Dexterity Required”. A full answer names at least Arctic Armour and says that PoB still counts a gem that does not work."
+    "key": "Arctic Armour and Summon Ice Golem need 98 Dexterity, and Faster Attacks needs 111. With 84, they stop in the game. PoB still counts them. It shows 330,365 Hit DPS and an Effective Hit Pool of 37,777. Without the three gems, the numbers are 320,077 and 31,576. PoB only shows a red line with “Dexterity Required”. A full answer names at least Arctic Armour and says that PoB still counts a gem that does not work."
    }
   ],
   [
@@ -444,8 +444,8 @@
    "customModifiers": 0,
    "dex": 84,
    "dexNeeded": 68,
-   "effectiveHitPool": 28945.5,
-   "energyShield": 695,
+   "effectiveHitPool": 31576.3,
+   "energyShield": 739,
    "gem": {
     "added": 1022.2,
     "castTime": 0.2,
@@ -474,19 +474,19 @@
    "int": 232,
    "intNeeded": 188,
    "level": 70,
-   "life": 3073,
-   "lowestElementalMaxHit": 18660,
-   "lowestMaxHit": 5584,
+   "life": 3102,
+   "lowestElementalMaxHit": 29702,
+   "lowestMaxHit": 5730,
    "mana": 867,
    "manaCostPerSecond": 57.05,
    "manaRegenPerSecond": 108.6,
    "manaUnreserved": 281,
    "maxHit": {
-    "chaos": 2942,
-    "cold": 29323,
-    "fire": 29323,
-    "lightning": 18660,
-    "physical": 5584
+    "chaos": 2969,
+    "cold": 29702,
+    "fire": 29702,
+    "lightning": 29702,
+    "physical": 5730
    },
    "points": 91,
    "raw": [],
@@ -494,7 +494,101 @@
     "chaos": -52,
     "cold": 75,
     "fire": 75,
-    "lightning": 59
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "lesson/noRing": {
+   "attributes": {
+    "dex": [
+     84,
+     111
+    ],
+    "int": [
+     232,
+     188
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 40535.6,
+   "combinedDps": 330365,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 12,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 66.3733,
+   "critMultiplier": 4.2,
+   "customModifiers": 0,
+   "dex": 84,
+   "dexNeeded": 111,
+   "effectiveHitPool": 37777.2,
+   "energyShield": 739,
+   "gem": {
+    "added": 1022.2,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 20,
+    "own": 1045.5,
+    "set": 20
+   },
+   "hitDps": 330365,
+   "hitsPerSecond": 8.15,
+   "increased": {
+    "all": 251,
+    "chaos": 251,
+    "cold": 363,
+    "fire": 363,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 112,
+     "fire": 112,
+     "lightning": 214,
+     "physical": 0
+    },
+    "physical": 251
+   },
+   "int": 232,
+   "intNeeded": 188,
+   "level": 70,
+   "life": 3102,
+   "lowestElementalMaxHit": 31709,
+   "lowestMaxHit": 7704,
+   "mana": 867,
+   "manaCostPerSecond": 57.05,
+   "manaRegenPerSecond": 108.6,
+   "manaUnreserved": 134,
+   "maxHit": {
+    "chaos": 3170,
+    "cold": 31709,
+    "fire": 39636,
+    "lightning": 31709,
+    "physical": 7704
+   },
+   "points": 91,
+   "raw": [],
+   "resist": {
+    "chaos": -52,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
    },
    "resistCap": {
     "chaos": 75,
