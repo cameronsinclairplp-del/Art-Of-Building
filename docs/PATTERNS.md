@@ -16,7 +16,7 @@ The topics are a start. When the plan of a lesson names another diagram, take th
 
 ## The eleven screens
 
-Each screen has 80 words at most. A lesson has one idea.
+Each screen has 80 words at most. A question screen can have 110, because it also holds “What this asks”. A lesson has one idea.
 1. **Idea**: one sentence that he can say aloud, then at most four lines. Each new term is in bold, once.
 2. **Diagram**: he moves a control and reads a number. It shows the idea.
 3. **Example**: three lines with engine numbers, then one result line.
@@ -27,6 +27,24 @@ Each screen has 80 words at most. A lesson has one idea.
 8. **Question 4, Explain**: why, in his words.
 9. **Question 5, Transfer**: the same idea on another build, skill or modifier.
 10. **In your game**: one task and one rule. No number. Screen 11 is the end, and the page makes it.
+
+## A question that says what it asks
+
+The learner tested case study 1 and found one main problem: a question did not make clear what it asked. These five rules come from that test. The check demands the first two.
+
+1. **The question stands in full, above the answers.** The page shows `ask` above the steps, and once more directly above the answers. The band holds only a short title that the page makes, such as “Question 2 of 5: Change”. So write `ask` as a whole question that he can read alone. It names the thing and the number: “Which part of this build deals most of its damage?”, not “What deals most of the damage?”.
+2. **“What this asks” stands under it.** The field is `about`: one for each question of a lesson, and one for each question and each written answer of a case study. It has one or two short sentences. The first says what kind of answer fits: one number that he reads, a choice with two numbers, a reason without a number. The second names the wrong question that he could mix it up with. It never gives the answer away, and the check stops an `about` that holds the answer.
+3. **The steps lead to the thing that the question asks for.** The last reading step reads the number that decides the answer. When a question asks where something comes from, the steps read that thing itself, not a total that it is a part of.
+4. **Each number says what it is, beside the number.** Every `bars` block has a `title`, such as “Ignite DPS: the burn for each second”. A box on the map says “Ignite DPS: 1.76M becomes 5.49M”, not only the two numbers. When two numbers of an explanation have different kinds, say the kind of each one: a chance, an amount, damage for each second, the size of one hit.
+5. **Explain a share with 100.** “Take an explosion of 100 damage. Without this line, only the fire part feeds the ignite: 35 of the 100.” Then compare two rows that differ in one thing only.
+
+**The bad example: question 3 of case study 1, as it was.**
+- The question: “Penance Brand has no fire damage of its own. Where does most of her fire come from?”
+- The steps: untick Herald of Ash, read Ignite DPS, then the same with Anger and with Flammability.
+- What happened: he chose the gem with the biggest fall of Ignite DPS, and needed three tries. Flammability lowers Ignite DPS by 28% and adds no fire at all. The steps answered another question: “what raises Ignite DPS the most?”.
+- The repair: the steps now read “Source Fire” in the box Ignite of the Calcs tab, the fire damage of one explosion. “What this asks” says: “Find what adds fire damage to one explosion. Do not look for the biggest rise in Ignite DPS.” The bars show the same number that he read.
+
+When a lesson or a case study is live, keep its `store` key, the count and the order of its questions, and the order of its choices. His saved answers use these places. The words of a question can change.
 
 ## Three builds in each lesson
 
@@ -87,10 +105,10 @@ Run the commands of CLAUDE.md: answers, check, build, walk with `SHOTS=folder`, 
 
 Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md gives the inputs. content/case.schema.json holds the form.
 - `runs`: each test is a list of changes to the build in `file`. `base` has no change. All the text can use every run: {noShield.raw.TotalEHP}. A raw name is a name in PoB's output.
-- `questions`: 8 to 11 that the page checks. `answer` is `numbers` (one or two boxes to type in) or `choices` with a `rule`. `highest` and `lowest` let the engine decide. A choice can have its own `stat`, and a choice without a run says "the same". `fact` needs a source.
-- `why` is a list of blocks: `text`, `bars`, `mix` (one strip with shares) and `list` (a large number, a name and a reason). `loss` in `bars` shows how much is gone against `base`.
+- `questions`: 8 to 11 that the page checks. Each one has `ask`, the whole question, and `about`, what it asks. `sub` is one optional line of background between them. `answer` is `numbers` (one or two boxes to type in) or `choices` with a `rule`. `highest` and `lowest` let the engine decide. A choice can have its own `stat`, and a choice without a run says "the same". `fact` needs a source.
+- `why` is a list of blocks: `text`, `bars`, `mix` (one strip with shares) and `list` (a large number, a name and a reason). `loss` in `bars` shows how much is gone against `base`. Each `bars` block needs a `title` that says what its numbers are.
 - `boxes` and `map`: one box for each question. `until` is the name before the answer, and `secret` hides the picture. Neither may give the answer away.
-- `written`: two answers at the end. In case studies 2 to 10 they are questions 5 and 10 of the plan, so give each one a `topic` and a `box`. Together with the checked questions that makes ten.
+- `written`: two answers at the end, each with `ask` and `about`. In case studies 2 to 10 they are questions 5 and 10 of the plan, so give each one a `topic` and a `box`. Together with the checked questions that makes ten.
 - `store` is the browser key of his answers. Never change it after the case study is live.
 - Short forms for numbers: |m is 5.49M, |K is 135k, |p is a share in per cent.
 - Then add its line to `cases` in content/course.json, run `npm run answers`, `npm run check`, `npm run build` and `npm run walk -- C2`.

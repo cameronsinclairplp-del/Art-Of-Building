@@ -9,6 +9,9 @@ export const BREAKS = [
   ['a missing question', 'lesson.schema.json', l => { l.questions.splice(3, 1); }],
   ['questions in the wrong order', 'in this order', l => { l.questions.push(l.questions.splice(2, 1)[0]); }],
   ['only one version of a number question', 'lesson.schema.json', l => { l.questions[0].versions.pop(); }],
+  ['a question without “What this asks”', 'lesson.schema.json', l => { delete l.questions[2].about; }],
+  ['“What this asks” that shows the answer', 'shows the answer', (l, m) => { l.questions[0].about = `Type {now.life} in the box.`; }],
+  ['“What this asks” with three sentences', 'two is the most', l => { l.questions[3].about = 'Say one thing. Say a second thing. Say a third thing.'; }],
   ['a stopped word', 'is stopped', l => { l.idea.more[0] = 'This exercise is easy.'; }],
   ['a sentence that is too long', 'words in one sentence', l => { l.idea.more[0] = 'word '.repeat(26).trim() + '.'; }],
 ];
@@ -21,6 +24,8 @@ export const CASE_BREAKS = [
   ['a question without a box on the map', 'place on the map', c => { c.map.damage.pop(); }],
   ['a question without a topic', 'case.schema.json', c => { delete c.questions[3].topic; }],
   ['only one written answer', 'case.schema.json', c => { c.written.pop(); }],
+  ['a question without “What this asks”', 'case.schema.json', c => { delete c.questions[2].about; }],
+  ['“What this asks” that shows the answer', 'shows the answer', c => { c.questions[2].about = 'It is the wand and Herald of Ash.'; }],
   ['bars without a title', 'case.schema.json', c => { delete c.questions[0].why[0].bars.title; }],
   ['a box that shows the answer', 'shows the answer', c => { c.boxes.weak.name = c.questions[1].answer.choices[2].text; }],
 ];

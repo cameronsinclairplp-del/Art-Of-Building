@@ -1,59 +1,37 @@
 # Handoff
 
 ## Learn now
-Part 1 is live: 14 lessons and case study 1. You test it now, about 6 hours in all.
-1. The starter lesson, if it is not done yet: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/starter (about 10 minutes).
-2. Part 1, in this order. "Continue" on Home opens the next one (about 5 hours; one lesson takes 15 to 30 minutes):
-   - 1.1, Import a build and find the nine tabs: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.1
-   - 1.2, Read the eight numbers that matter: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.2
-   - 1.3, Items tab: what does each item give?: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.3
-   - 1.4, Skills tab: a support gem helps only its own group: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.4
-   - 1.5, Configuration tab: tell PoB the truth about the fight: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5
-   - 1.6, Calcs tab: see how PoB gets a number: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.6
-   - 1.7, Tree tab: add points and find the strongest one: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.7
-   - 3.1, Base damage and added damage: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.1
-   - 3.2, “Increased” adds, “more” multiplies: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.2
-   - 3.3, Cast speed and pulses: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.3
-   - 3.4, Critical strike chance: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.4
-   - 4.9, Infused Channelling against Faster Casting: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/4.9
-   - 9.1, Read a swap: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/9.1
-   - 11.1, Levelling sceptre with spell gem levels: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/11.1
-3. Case study 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C1 (about 35 minutes). Your answers from the old page are still there, in the same browser.
-4. Save a note for everything that is wrong or not clear: "I'm stuck", then "Save for the builder".
-5. Press "Learner report" on Home. Paste it under the first line of the next session.
+The questions have a new form. Test it on one lesson and on the rest of case study 1, about 1 hour in all.
+1. Reload the site first, so that the browser shows the new version.
+2. Lesson 1.5, Configuration tab: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5 (about 25 minutes). Each question screen now has the question in full, then "What this asks", then the steps and the answers.
+3. Case study 1, from question 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C1 (about 25 minutes). Your answers to questions 1 to 5 are still there. Open questions 3 and 4 again from the bar at the top, and read the new steps and the new explanation.
+4. Decide one thing: are the questions clear now? Say yes or no in the first message of the next session. For a no, say which question and what you thought it asked.
+5. The other 13 lessons of part 1 come after that, about 5 hours. Their order is in the list on Home. Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 6: changes from the test. It can start now. The input is below, so no learner report is needed.
-- Model: Fable 5.2
+Step 7: lesson 1.8, topic 2 and case study 2. It starts when the learner says that the questions are clear.
+- Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
-- Paste: `Do the next step in HANDOFF.md.`
+- Paste: `The questions are clear. Do the next step in HANDOFF.md.`
+
+When he says that a question is still not clear, that is a repair of step 6 and not step 7. Choose Fable 5.2 on Medium, and paste what he says with: `Repair step 6 from this note. Then stop.`
 
 ## Where the step is
-Step 6. Items 1 and 4 are done. Case study 1 has items 2 and 3. Next: items 2 and 3 for the 15 lessons, one lesson in each commit, from 0.0. Then the field becomes required in both schemas, then item 5.
+Step 6 is finished: the five changes are live. Step 7 has not started.
 
-## Input for step 6
-The learner did the starter lesson and questions 1 to 5 of case study 1. He has not tested the 14 lessons yet. He liked the course and learned a lot. He found one main problem: **the questions do not make clear what they ask.** They need more words and more explanation.
-
-What happened:
-- Question 1: he thought that the page had no question. The question is only the large title in the coloured band. It reads as a title, and it is far from the answers. Lessons use the same form (`titleOf` in src/Lesson.tsx), so all of them have this problem.
-- Question 3 asks where the fire comes from. He answered with what raises Ignite DPS the most, and needed three tries. The steps caused this: they tell him to read Ignite DPS, but the answer depends on which item or gem adds fire.
-- Question 4: he chose right on the first try, but the explanation confused him. He read 1.90M as the size of the hit. He could not see how one explosion goes from 1.90M to 5.06M.
-
-Do these in order:
-1. Put the question in full directly above the answers, on every question screen: lessons, warm-ups and case studies. Keep a short title in the band. An example of the wording: "What is this build's main source of damage?"
-2. Under the question, add one or two short sentences, "What this asks". They say what kind of answer fits, and which wrong question he could mix it up with. For question 3: "Find what adds fire damage. Do not look for the biggest rise in DPS." They must not give the answer away. Add this as a field in both schemas, and let the check demand it.
-3. Go through every question of the 14 lessons, lesson 0.0 and case study 1. Do the steps lead to the thing that the question asks for? Repair each one where they do not. Start with question 3 of case study 1.
-4. Say what each number is, beside the number. The bars of a case study need a title such as "Ignite DPS". Then rewrite the explanation of question 4. "Hits always Ignite" is the chance. "All Damage can Ignite" is how much of the same explosion feeds the ignite. Show it with 100 damage: first 35 counts, then 100. Compare 1.90M with 5.49M, because both always ignite. Say that damage "gained as extra" from a herald is inside the explosion.
-5. Write these rules in docs/PATTERNS.md, with question 3 as the bad example. Add them to docs/SPEC.md (lesson_format and case_studies) and to docs/plan/README.md, so that steps 7 to 17 follow them.
-
-Take care:
-- He is in the middle of case study 1, at question 6. Keep the browser key case-1-penance-brand, the number and order of the questions, and the order of the choices. His saved answers use these positions.
-- The limit of 80 words on a screen can grow to 110 on a question screen. Change the check for this, and nothing else in it.
-
-Finish line for this session: the five changes are live. Then stop. He does lesson 1.5 and the rest of case study 1 in the new form, and says if the questions are clear. Step 7 starts after that. His notes on the other lessons come later, in a learner report.
+## What step 6 changed
+- The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
+- "What this asks" is the field `about`: one for each question of a lesson, and one for each question and each written answer of a case study. Both schemas demand it. The check stops an `about` with more than two sentences, and one that holds the answer.
+- A question screen can hold 110 words. Every other screen stays at 80.
+- Every `bars` block of a case study needs a `title`. The check demands it.
+- Case study 1, question 3: the steps read "Source Fire" in the box Ignite of the Calcs tab. The bars and the answer rule use the same number, the top of that row. The right choice is the same, and so is its place.
+- Case study 1, question 4: the explanation shows chance against amount, with 100 damage as the example. It compares 1.90M with 5.49M.
+- Three lessons have a question with clearer words: 1.3 question 3, 1.5 question 3 and 1.6 question 5. In lesson 3.3, question 2 reads Hit DPS too, and its explanation starts with Cast Rate.
+- The rules are in docs/PATTERNS.md under "A question that says what it asks", with question 3 as the bad example. docs/SPEC.md (lesson_format and case_studies) and docs/plan/README.md point to them.
+- The browser key, the number and order of the questions, and the order of the choices of case study 1 did not change. The walk still opens the old saved form.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
@@ -69,6 +47,7 @@ Finish line for this session: the five changes are live. Then stop. He does less
 - Step 3, the teaching plan: docs/plan/topic-01.md to topic-14.md hold 102 lessons, and docs/plan/cases.md holds case studies 2 to 10. Each of the 72 options has a lesson. docs/plan/README.md says how to read the plan, and what the builders must add to the engine.
 - Step 4, the look and the gold lessons: the design of the site, a diagram that the learner moves, and five gold lessons: 1.5 (PoB), 3.2 (damage), 4.9 (gems), 9.1 (trade-offs) and 11.1 (craft). docs/PATTERNS.md says how to copy them. The walk passes for all six lessons in light and in dark.
 - Step 5, the rest of part 1: lessons 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. The starter lesson and case study 1 are pages of the site, and each old address opens the new page.
+- Step 6, changes from the test: each question says what it asks, in the 15 lessons and in case study 1. The learner has not said yet that the questions are clear.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -81,7 +60,7 @@ Finish line for this session: the five changes are live. Then stop. He does less
 - content/0.0.json is the pattern. content/lesson.schema.json holds the form. content/course.json holds the 102 titles, and content/options.json the 72 Configuration options.
 - A question holds its runs: a build and a list of changes. tools/engine/answers.lua lists the changes: main, gemLevel, gemQuality, gemOff, gemOn, swapGem, level, config, equip, takeOff, click. "click" takes or drops a point on the tree. equip, takeOff and click were tried on the level 36 build, and they work.
 - Text takes its numbers from the runs, such as {base.hitDps}. shared/numbers.js has the rules. The check stops a number that is typed by hand, unless "facts" names its source.
-- npm run check breaks eight copies of lesson 0.0 each time, and it must stop all of them.
+- npm run check breaks eleven copies of lesson 0.0 and eleven of case study 1 each time, and it must stop all of them.
 - npm run walk does a lesson in a browser, in light and in dark. With SITE= it does the same on the live site.
 - src/made/ and dist/ are made by the build. Do not write in them.
 - docs/PATTERNS.md is the guide for a new lesson. It names the gold lesson of each type.
@@ -94,7 +73,7 @@ Finish line for this session: the five changes are live. Then stop. He does less
 - The practice builds open the Calcs tab on socket group 1, not on the main skill. So a Calcs step says: set Socket Group to the group with the skill.
 - New readings in step 5: `points` (points on the tree), `gem` (level, quality, cast time and more of the main skill, with `set` for a gem with parts), `line` (one number of a modifier on an item) and `raw` (any number in PoB's output). A `raw` number that a skill does not have is left out, so a text that asks for it stops the check.
 - An answer can also be the product of two readings. An answer below 10 shows two decimals, as PoB does.
-- A case study is content/cases/C1.json, and its answers are in marking/C1.json. shared/case.js reads it, src/Case.tsx shows it, and content/case.schema.json holds its form. docs/PATTERNS.md says how to make one. `npm run check` breaks eight copies of case study 1 too.
+- A case study is content/cases/C1.json, and its answers are in marking/C1.json. shared/case.js reads it, src/Case.tsx shows it, and content/case.schema.json holds its form. docs/PATTERNS.md says how to make one. `npm run check` breaks copies of case study 1 too.
 - Three changes are only for case studies: `typeModifier` types a line in Custom Modifiers, `takeOffJewel` takes a jewel out by its name, and `ignite` reads what goes into an ignite.
 - His case study answers stay under their own browser key (`store` in the file). The backup code holds them too.
 - The text of the starter lesson is in content/starter.json.
@@ -154,3 +133,8 @@ Nothing.
 - 23/12/2026, step 5: the texts and numbers of case study 1 were compared with the old page. One step changed: Combined DPS shows "about 7,724,130", because an engine number has six figures. The old page had no score code, so the marking text now asks for one, such as C1-RH.
 - 23/12/2026, step 5: tools/cases/case-01.lua stays as a second way to work out the numbers. Both ways gave the same 203 numbers.
 - 23/12/2026, step 5, note for step 7: in the plan, questions 5 and 10 of a case study are written answers. They come at the end of the page, and each one has a box on the map.
+- 24/12/2026, step 6: the band title of a question is made by the page, so no lesson needs a short title of its own. "What this asks" is written once for a question, and both versions show it.
+- 24/12/2026, step 6: the check changed in four places. A question screen may hold 110 words. `about` is demanded, has two sentences at most, and must not hold the answer. A `bars` block needs a title. The broken copies grew from eight to eleven for each file. No other check changed.
+- 24/12/2026, step 6: the walk looks for the question as a heading of level 2, and for the same words above the answers. Before, it looked for the question in the band.
+- 24/12/2026, step 6: after a prediction, the page says "PoB shows Hit DPS: 991,102", with the name of the number.
+- 24/12/2026, step 6: the learner had tested only the starter lesson and five questions of case study 1. So the 14 lessons got the new form without his notes on them. His learner report on them can still bring repairs.

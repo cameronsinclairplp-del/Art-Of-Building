@@ -23,6 +23,9 @@ A lesson here has at most 200 words, and a case study at most 150. Write the les
 3. Question 3 is a choice for the course character. His reason goes to "My build guide".
 4. Help fades as SPEC.md says: every click in topics 1 to 4 and in part 1, the goal and the tab in topics 5 to 9, the goal only in topics 10 to 14.
 5. The last question of each topic has the mark "(outcome)". It tests the outcome sentence of the topic.
+6. The plan gives the input of a question, not its words. When you build it, write the question in full, and add "What this asks": the kind of answer that fits, and the wrong question that he could mix it up with. The rules and a bad example are in docs/PATTERNS.md, under "A question that says what it asks".
+7. Make the steps read the thing that the question asks for. A question about where damage comes from reads that damage, such as "Source Fire" in the Calcs tab. It does not read a DPS total.
+8. Say what each number is, beside the number. In a case study, each list of bars has a title.
 
 ## What the engine showed in step 3
 

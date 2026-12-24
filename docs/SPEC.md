@@ -87,6 +87,13 @@ Ask the five questions in this order:
 4. Explain: say why the number moved.
 5. Transfer: do the same with a different skill.
 
+Make each question say what it asks. docs/PATTERNS.md has the rules and a bad example:
+- The question stands in full above the steps, and again directly above the answers. The title bar holds only a short title, such as "Question 2 of 5: Change". A warm-up and a case study use the same form.
+- Under the question stand one or two short sentences, "What this asks". They say what kind of answer fits, and which wrong question he could mix it up with. They never give the answer away.
+- The steps lead to the thing that the question asks for. The last reading step reads the number that decides the answer.
+- Each number says what it is, beside the number: which DPS, a chance or an amount, one hit or one second.
+- A question screen has 110 words at most. Every other screen has 80.
+
 Make the questions harder inside each lesson and across the course. Help fades:
 - Topics 1 to 4, and every lesson in part 1: write out every click.
 - Topics 5 to 9: give the goal and the PoB tab.
@@ -137,6 +144,8 @@ The builds are in builds/cases/. Read its README.md first. ladder.md shows which
 4. Case study 1 comes after part 1. Numbers 2 to 6 come after topics 2 to 6, number 7 after topic 8, and numbers 8, 9 and 10 after topics 9, 10 and 11. "Continue" on Home offers each one there.
 5. Each question builds on the one before. The page checks it at once, as in marking. The copied block for the two written answers holds the facts from the engine. Their score code has two letters, such as C1-RH.
 6. A build map fills in, one box for each question: the damage chain on one side, the defence chain on the other. Give no answer away in a box, a title or an earlier screen.
+7. The rules for a clear question in lesson_format hold here too. Each question and each written answer has "What this asks". Each list of bars has a title that says what its numbers are, such as "Ignite DPS". An explanation shows a share with 100 as the example amount.
+8. After a case study is live, keep its browser key, the count and order of its questions, and the order of its choices. His saved answers use these places.
 Start each one with tools/engine/worth.lua and tools/engine/ticks.lua. They show what to ask.
 </case_studies>
 

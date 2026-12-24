@@ -38,7 +38,7 @@
   "see": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["label", "value"], "properties": {"label": {"$ref": "#/definitions/text"}, "value": {"$ref": "#/definitions/text"}}}},
   "steps": {"$ref": "#/definitions/names"},
   "runs": {"type": "object", "required": ["base"], "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"do": {"type": "array", "items": {"type": "array", "minItems": 1}}}}},
-  "questions": {"type": "array", "minItems": 8, "maxItems": 11, "items": {"type": "object", "additionalProperties": false, "required": ["topic", "box", "ask", "steps", "answer", "hint", "why"], "properties": {
+  "questions": {"type": "array", "minItems": 8, "maxItems": 11, "items": {"type": "object", "additionalProperties": false, "required": ["topic", "box", "ask", "about", "steps", "answer", "hint", "why"], "properties": {
    "topic": {"type": "integer", "minimum": 1, "maximum": 14}, "box": {"$ref": "#/definitions/text"}, "ask": {"$ref": "#/definitions/text"}, "sub": {"$ref": "#/definitions/text"}, "about": {"$ref": "#/definitions/text"},
    "steps": {"$ref": "#/definitions/names"}, "answer": {"$ref": "#/definitions/answer"}, "hint": {"$ref": "#/definitions/text"}, "why": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/block"}}}}},
   "map": {"type": "object", "additionalProperties": false, "required": ["top", "damage", "defence", "foot"], "properties": {"top": {"$ref": "#/definitions/names"}, "damage": {"$ref": "#/definitions/names"}, "defence": {"$ref": "#/definitions/names"}, "foot": {"$ref": "#/definitions/names"}}},
@@ -46,7 +46,7 @@
    "name": {"$ref": "#/definitions/text"}, "value": {"$ref": "#/definitions/text"}, "until": {"$ref": "#/definitions/text"}, "secret": {"const": true},
    "picture": {"type": "object", "additionalProperties": false, "required": ["src", "alt"], "properties": {"src": {"type": "string", "pattern": "^https://(cdn\\.poedb\\.tw|web\\.poecdn\\.com|www\\.poewiki\\.net)/"}, "alt": {"$ref": "#/definitions/text"}}}}}},
   "worth": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/bars"}},
-  "written": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["ask"], "properties": {"ask": {"$ref": "#/definitions/text"}, "about": {"$ref": "#/definitions/text"}, "topic": {"type": "integer", "minimum": 1, "maximum": 14}, "box": {"$ref": "#/definitions/text"}}, "dependencies": {"box": ["topic"], "topic": ["box"]}}},
+  "written": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["ask", "about"], "properties": {"ask": {"$ref": "#/definitions/text"}, "about": {"$ref": "#/definitions/text"}, "topic": {"type": "integer", "minimum": 1, "maximum": 14}, "box": {"$ref": "#/definitions/text"}}, "dependencies": {"box": ["topic"], "topic": ["box"]}}},
   "marking": {"type": "object", "additionalProperties": false, "required": ["build", "rules", "facts"], "properties": {"build": {"$ref": "#/definitions/text"}, "rules": {"$ref": "#/definitions/names"}, "facts": {"$ref": "#/definitions/names"}}},
   "note": {"$ref": "#/definitions/text"},
   "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["name", "url"], "properties": {"name": {"$ref": "#/definitions/text"}, "url": {"type": "string", "pattern": "^https://"}}}},
