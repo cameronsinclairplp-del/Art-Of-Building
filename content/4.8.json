@@ -232,7 +232,8 @@
       }
      },
      "hint": "Shock, ignite and freeze have one name together.",
-     "why": "Shock is an elemental ailment. So with this gem her hits can no longer shock, and the tick Shocked in the Configuration tab is no longer true."
+     "why": "Shock is an elemental ailment. So with this gem her hits can no longer shock, and the tick Shocked in the Configuration tab is no longer true.",
+     "about": "Choose the line that is on the gem Elemental Focus."
     },
     {
      "runs": {
@@ -268,7 +269,8 @@
       }
      },
      "hint": "The line is about the chance, and not about the damage type.",
-     "why": "The gem has a large “less” line for the critical strike chance. So a build that lives from critical strikes loses more than it gains."
+     "why": "The gem has a large “less” line for the critical strike chance. So a build that lives from critical strikes loses more than it gains.",
+     "about": "Choose the line that is on the gem Controlled Destruction. Another gem can have one of the other lines."
     }
    ]
   },
@@ -403,7 +405,7 @@
      "steps": [
       "Import the build of this question. Read the critical strike chance and Hit DPS.",
       "Untick Faster Casting. Read Hit DPS.",
-      "Put Controlled Destruction in that socket. Read both numbers again."
+      "Tick the box again. Put Controlled Destruction in that socket, and read both numbers again."
      ],
      "key": "The build has a critical strike chance of {ek.critChance|0}%. An empty socket gives {emp.hitDps} Hit DPS. Controlled Destruction gives {bad.hitDps}, which is {bad.hitDps % emp.hitDps} less, and the chance falls to {bad.critChance|1}%. So almost every hit loses its critical strike, and the “more” damage of the gem cannot pay for that. The gem fits only a build that does not use critical strikes. A full answer names the critical strike chance and compares with the empty socket."
     }
