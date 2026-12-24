@@ -324,6 +324,32 @@ None.
 - Trade site prices, the poedb pages and the Maxroll page.
 - PoB clicks and boxes (Craft item window, item editor, Socketed in box, tree search, jewel circle). I made the changes in the engine. The C10 keystone I read from the engine's tree.
 
+## Topic 12: Playing it and bosses
+Lessons done: 12.1, 12.2, 12.3, 12.4. Case study: none.
+Answers that matched the key: 27 of 28. (All typed numbers matched the engine. The one difference is 12.1 question 5.)
+### Wrong
+- 12.1, See it move, "She walks": nothing changes. Level 97 build: Hit DPS 25,653,400 and pool 589,627 before and after. It has no Sigil of Power, and "Time spent stationary" is already not set. The screen still says "Some things work only while she stands still". This also clashes with the idea "she stands still" for the "Nothing" state. Repair: use the level 92 build (walking gives 3,999,450 and 80,771 with Stages 0 too), or remove the option.
+- 12.1, question 5: the screen says "The largest loss comes first". By Hit DPS the order is Sigil (-27%), Arcane Surge (-12%), Golem (-9%). The key puts the Golem first "because it stays" and for Mana Regen, which is another rule. Repair: say what "loss" means, for example "First: which loss stops her skill? Then order the other two by Hit DPS."
+- 12.1, question 5 (and the idea): Arcane Surge is called a button. It is a support gem that starts by itself when she spends mana (lessons 1 and 3 teach this). The learner cannot press it or prepare it. Repair: use a real button or a flask in its place.
+- 12.1, question 4, key: "she attacks more slowly". Her skill is a spell. Write "casts more slowly".
+- 12.2, question 3: "when each hit has 20,000 damage" is false with these steps. The other damage boxes keep PoB's own numbers, so the hit is 27,619 damage (28,964 for the chaos run). Chaos still wins (pool 90,544). With the other boxes at 0 the pools are 61,345 chaos, 125,349 lightning and cold, 156,891 fire. Repair: say "add 20,000 of one type to the hit", or make the steps set the other boxes to 0 and remake the numbers.
+- 12.2, question 4, key: "What helps is resistance". Cortex Ground Degen is physical damage over time (PoB BossSkills.lua), and resistance does not lower it. Repair: "resistance helps against the Shaper Beam (elemental), not against the Cortex ground (physical)".
+### Unclear
+- 12.1, question 1, version 2: "What this asks" says "the option that is about where she stands". That is the description of "Time spent stationary", which is also a choice, but the key is "Stages". Repair: "Find the option that holds the Sigil's power".
+- 12.1 questions 2 to 4, 12.3 questions 2 to 4: changes are not set back, and no step says to import again (earlier topics do say it). Examples: Stages stays 0 into question 3 of 12.1 (Hit DPS starts at 3,999,450, not 5,578,230); Granite Flask stays unticked and the Golem stays off; in 12.3, question 3 leaves "Uber Pinnacle Boss" set, so question 4 reads Phys. Dmg. Reduct 23% where the key says 32%. Cold Pen 40 (12.3) and Lightning Pen 25 (12.4) stay typed. Repair: add a "set it back" step.
+- 12.2 question 2, 12.3 questions 3 and 5, 12.4 question 5: the step says read "Hits before death" but not in which box. The Calcs tab has two rows with this name (Damaging Hits, and Effective "Health" Pool) with other values. Level 92, Atziri Flameblast: 0.43 and 1.14, so in 12.2 question 2 the other row shows no hit under 1. In 12.3 question 5 the other row shows only Shaper Slam under 1. Repair: name "the box Damaging Hits" in each step.
+- 12.2, one lesson shows two physical maximum hits: 20,926 (practice build) and 20,976 (worked example, with the preset). No line says why.
+- 12.3, the title names Venarius. No text, hit or question in the lesson is about Venarius. Repair: remove the name, or add the Cortex hit.
+- 12.3: for Atziri Flameblast, PoB already uses the Uber values with Pinnacle, so the Uber switch in See it move hardly changes it (damage 77,374 to 81,200, penetration 10 both). The lesson does not say this.
+- 12.4, worked example: "the pool is not 119,698. It is 80,081" compares two different hits (PoB's mixed default hit and a fire ball), so not all of the gap is block. The same fire damage as a spell that can be blocked gives 189,196. Repair: compare with that, or say the two hits differ.
+- 12.4, question 4, key: "No defence" and "more life is wrong". The key also quotes the tooltip: more than 3 Hits before death to survive, which is a defence target. Repair: "no block helps, and these two builds are far from 3, so learn the game".
+### Too hard
+None.
+### Could not test
+- Tooltips of the presets (12.2 question 4, 12.4 question 4): read from the PoB code, not from the window.
+- Where the boxes, ticks and rows are in the PoB window, and what the "Damage Taken" box shows for Sirus Meteor. The engine gave the numbers only.
+- The See it move pictures in the browser. I ran their changes in the engine.
+
 ## Topic 13: Choose the core
 Lessons done: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6. Case study: none.
 Answers that matched the key: 24 of 24 (numbers and choices, both versions, done in lesson order). The written answers agree too, except where noted below. Two of the 24 fail when version 2 stands alone (first two items).
