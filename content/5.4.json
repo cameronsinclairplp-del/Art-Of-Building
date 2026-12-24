@@ -68,7 +68,7 @@
    "The share has a name in PoB: physical damage reduction.",
    "It is not one number. It changes with the size of the hit.",
    "So Armour is strong against many small hits, and weak against the one large hit that kills.",
-   "Life, less damage taken and a chance to block help against the large hit."
+   "Life and less damage taken help against the large hit."
   ]
  },
  "diagram": {
@@ -289,7 +289,7 @@
      "steps": [
       "Configuration tab: tick “Are you Fortified?”. Read Effective Hit Pool and Phys Max Hit, then untick it.",
       "Items tab: remove the tick of the Granite Flask. Read the same two numbers.",
-      "Look through her gems and items for a source of Fortified."
+      "Look through her gems and items for a source of Fortified, such as the support gem Fortify."
      ],
      "key": "Fortified: the pool goes from {base.effectiveHitPool} to {fort.effectiveHitPool}, which is {fort.effectiveHitPool % base.effectiveHitPool} more, and all maximum hits rise. The flask: without it the pool is {noGran.effectiveHitPool}, which is {noGran.effectiveHitPool % base.effectiveHitPool} less. So Fortified is stronger, because it works against all hits. But nothing in this build gives Fortified, so the tick is not honest. The Granite Flask is real, and it fills when she takes a hit. A full answer keeps the flask in the plan, and says that Fortified needs a source first. An answer that names such a source and what it costs also passes."
     }
@@ -374,6 +374,10 @@
   {
    "number": "20,000",
    "from": "The size of the hit in the test"
+  },
+  {
+   "number": "20",
+   "from": "PoB: the largest Fortification, 20% less damage from hits"
   }
  ],
  "terms": [
@@ -384,6 +388,10 @@
   {
    "name": "Physical damage reduction",
    "meaning": "The share of a physical hit that does not reach her. PoB shows it for one size of hit."
+  },
+  {
+   "name": "Fortified",
+   "meaning": "A buff that makes all hits on her 20% smaller. The support gem Fortify gives it to melee attack skills."
   }
  ],
  "sources": [
