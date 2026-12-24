@@ -1,0 +1,667 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.8",
+ "topic": 9,
+ "title": "Mageblood: one belt, whole build changes",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "m": {
+   "do": [
+    [
+     "unique",
+     "Belt",
+     "Mageblood, Heavy Belt"
+    ],
+    [
+     "setLine",
+     "Belt",
+     "Leftmost",
+     "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Mageblood keeps up to four magic utility flasks working all the time.",
+  "more": [
+   "The belt itself gives little. The flasks give the power, so you must change them too.",
+   "With enough resistance from flasks, other items need no resistance lines. Then these items can change as well.",
+   "So plan it as steps: the belt, the flasks, the items. Read the sheet after each step."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Three steps with Mageblood",
+  "intro": "This is the Arc build. Do the three steps one after the other, and read the sheet each time.",
+  "alt": "A swap sheet of the Arc build at three steps: the belt alone, then two new flasks, then a new amulet.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The step",
+    "options": [
+     {
+      "label": "Before",
+      "build": "builds/practice/arc.xml",
+      "do": []
+     },
+     {
+      "label": "Step 1: the belt alone",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Belt",
+        "Mageblood, Heavy Belt"
+       ],
+       [
+        "setLine",
+        "Belt",
+        "Leftmost",
+        "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+       ]
+      ],
+      "say": "She lost the lines of the old belt. This step alone is bad."
+     },
+     {
+      "label": "Step 2: also a Bismuth and an Amethyst Flask",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Belt",
+        "Mageblood, Heavy Belt"
+       ],
+       [
+        "setLine",
+        "Belt",
+        "Leftmost",
+        "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+       ],
+       [
+        "takeOff",
+        "Flask 3"
+       ],
+       [
+        "equip",
+        "Flask 3",
+        "Rarity: MAGIC\nBismuth Flask\n--------\n"
+       ],
+       [
+        "equip",
+        "Flask 5",
+        "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+       ]
+      ],
+      "say": "The flasks bring resistance. Read chaos resistance too."
+     },
+     {
+      "label": "Step 3: also Ashes of the Stars",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Belt",
+        "Mageblood, Heavy Belt"
+       ],
+       [
+        "setLine",
+        "Belt",
+        "Leftmost",
+        "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+       ],
+       [
+        "takeOff",
+        "Flask 3"
+       ],
+       [
+        "equip",
+        "Flask 3",
+        "Rarity: MAGIC\nBismuth Flask\n--------\n"
+       ],
+       [
+        "equip",
+        "Flask 5",
+        "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+       ],
+       [
+        "unique",
+        "Amulet",
+        "Ashes of the Stars, Onyx Amulet"
+       ]
+      ],
+      "say": "Now an item without resistance can come in."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Step one, in the level 92 build",
+  "lines": [
+   "Mageblood takes the place of Iron Knot. Hit DPS stays the same.",
+   "Life falls from {base.life} to {m.life}, and chaos resistance from {base.resist.chaos}% to {m.resist.chaos}%.",
+   "The pool falls by {m.effectiveHitPool % base.effectiveHitPool}."
+  ],
+  "result": "A very expensive belt, and the build got worse. The next steps must pay for it."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Resistance above the cap is room for a swap. PoB shows it in brackets after the resistance.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Mageblood. How much lightning resistance is above the cap now?",
+     "steps": [
+      "Items tab: find Mageblood in the list of unique items. Hold Ctrl and click it.",
+      "Move the slider of the line “Leftmost” to 4.",
+      "On the left side of PoB, read the number in brackets after Lightning Resistance."
+     ],
+     "answer": {
+      "number": "now.raw.LightningResistOverCap",
+      "label": "Lightning resistance over the cap"
+     },
+     "hint": "It was {base.raw.LightningResistOverCap}% before, and it is much lower now.",
+     "why": "Iron Knot had lightning resistance, and Mageblood has only fire and cold. So {now.raw.LightningResistOverCap}% is all the room that is left for lightning."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Mageblood. How much cold resistance is above the cap now?",
+     "steps": [
+      "Items tab: find Mageblood in the list of unique items. Hold Ctrl and click it.",
+      "Move the slider of the line “Leftmost” to 4.",
+      "On the left side of PoB, read the number in brackets after Cold Resistance."
+     ],
+     "answer": {
+      "number": "now.raw.ColdResistOverCap",
+      "label": "Cold resistance over the cap"
+     },
+     "hint": "It was {base.raw.ColdResistOverCap}% before, and it is higher now.",
+     "why": "Mageblood has fire and cold resistance. So {now.raw.ColdResistOverCap}% is above the cap, and it does nothing. That is room: another item can lose its cold resistance."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Step two. Add one flask in the empty slot, and type one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ]
+       ]
+      },
+      "m": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Mageblood, and put an Amethyst Flask in the slot Flask 5. What does Chaos Max Hit become?",
+     "predict": "Before you do it, write if one flask can bring back what the belt took.",
+     "steps": [
+      "Wear Mageblood, with “Leftmost 4”.",
+      "Items tab: press “Craft item”. Choose Magic, Flask and Amethyst Flask, and wear it in Flask 5.",
+      "Read Chaos Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.chaos",
+      "label": "Chaos Max Hit"
+     },
+     "hint": "It is higher than {base.maxHit.chaos}.",
+     "why": "Chaos resistance goes from {m.resist.chaos}% to {now.resist.chaos}%. The pool is {now.effectiveHitPool}, almost the same as before the belt. The flask needs no tick: Mageblood keeps it on."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nSilver Flask\n--------\n"
+        ]
+       ]
+      },
+      "m": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Mageblood, and put a Silver Flask in the slot Flask 5. What does Hit DPS become?",
+     "predict": "Before you do it, write what a Silver Flask gives a build that channels.",
+     "steps": [
+      "Wear Mageblood, with “Leftmost 4”.",
+      "Items tab: press “Craft item”. Choose Magic, Flask and Silver Flask, and wear it in Flask 5.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is above six million.",
+     "why": "A Silver Flask gives Onslaught: more attack, cast and movement speed. Hit DPS rises by {now.hitDps % base.hitDps}. The flask needs no tick: Mageblood keeps it on."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "One slot is free, and two flasks want it. Decide what this build needs.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nSilver Flask\n--------\n"
+        ]
+       ]
+      }
+     },
+     "ask": "The fourth flask: Amethyst or Silver? Choose one for this build.",
+     "steps": [
+      "Wear Mageblood. Try both flasks in Flask 5.",
+      "Read Hit DPS, the pool, chaos resistance and the mana cost."
+     ],
+     "key": "Amethyst: chaos resistance {a.resist.chaos}%, pool {a.effectiveHitPool}, Hit DPS {a.hitDps}. Silver: chaos resistance {s.resist.chaos}%, pool {s.effectiveHitPool}, Hit DPS {s.hitDps}, and mana cost {s.manaCostPerSecond} per second, below her regeneration of {s.manaRegenPerSecond}. Both answers pass with a reason. Amethyst brings back what the old belt gave. Silver gives {s.hitDps % base.hitDps} more damage, but leaves the hole in chaos resistance open. A full answer gives both gains, and says what this build needs. A third way also passes: Silver in the place of her Quicksilver Flask, and both are on."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "PoB shows a number for a moment. Think about how long a normal flask works.",
+   "versions": [
+    {
+     "runs": {
+      "n": {
+       "do": [
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ]
+       ]
+      },
+      "m": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ]
+       ]
+      }
+     },
+     "ask": "Without Mageblood, PoB shows nearly the same pool when every flask is ticked. So why do players pay so much for the belt?",
+     "steps": [
+      "Take the belt out, and wear Iron Knot again. Look at the ticks of the flasks.",
+      "Think: how long does a flask work, and where do its charges come from?"
+     ],
+     "key": "The build without the belt has a pool of {base.effectiveHitPool}, with her flasks ticked. With Mageblood and the Amethyst Flask it is {m.effectiveHitPool}. PoB counts a ticked flask as always on. In the game, a flask works for some seconds and then needs charges. Charges come from killing enemies, so a long boss fight can leave her without flasks. With Mageblood the effect never stops, and no button is needed. A full answer says that a tick is not the same as always on."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "This is the test of the whole topic. Write a swap sheet: gain, loss, repair, price and decision.",
+   "versions": [
+    {
+     "runs": {
+      "two": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "takeOff",
+         "Flask 3"
+        ],
+        [
+         "equip",
+         "Flask 3",
+         "Rarity: MAGIC\nBismuth Flask\n--------\n"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ]
+       ]
+      },
+      "a": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "takeOff",
+         "Flask 3"
+        ],
+        [
+         "equip",
+         "Flask 3",
+         "Rarity: MAGIC\nBismuth Flask\n--------\n"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Ashes of the Stars, Onyx Amulet"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "takeOff",
+         "Flask 3"
+        ],
+        [
+         "equip",
+         "Flask 3",
+         "Rarity: MAGIC\nBismuth Flask\n--------\n"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ],
+        [
+         "borrow",
+         "Ring 2",
+         "builds/practice/level-97.xml"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "takeOff",
+         "Flask 3"
+        ],
+        [
+         "equip",
+         "Flask 3",
+         "Rarity: MAGIC\nBismuth Flask\n--------\n"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Ashes of the Stars, Onyx Amulet"
+        ],
+        [
+         "borrow",
+         "Ring 2",
+         "builds/practice/level-97.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Step three. With a Bismuth Flask too, she has much resistance above the cap. Change one or two items, and write the whole swap sheet. Is it worth the price today?",
+     "steps": [
+      "Put a Bismuth Flask in Flask 3, and an Amethyst Flask in Flask 5. Read what is above the cap.",
+      "Change one or two items that held resistance. Read all numbers and the warnings.",
+      "Look up the price of Mageblood on poe.ninja, and write it with the date."
+     ],
+     "key": "After step two: {two.raw.FireResistOverCap}%, {two.raw.ColdResistOverCap}% and {two.raw.LightningResistOverCap}% above the cap for fire, cold and lightning. One way is Ashes of the Stars: Hit DPS {a.hitDps}, pool {a.effectiveHitPool}, chaos resistance {a.resist.chaos}%. Another is Death Coil in Ring 2: Hit DPS {b.hitDps}, pool {b.effectiveHitPool}. Both together: Hit DPS {c.hitDps}, which is {c.hitDps % base.hitDps} above the start, and pool {c.effectiveHitPool}, which is {c.effectiveHitPool % base.effectiveHitPool} below it. A full answer has five parts: the gain, the loss, what must be repaired, the price with a date, and a decision with a reason. “Not worth it now” is a good decision: the same currency can buy several smaller swaps. The marker does not know the price today, and must not judge it."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "For a very expensive item, write all the steps before you buy it.",
+  "rule": "Add up the price of the item, the flasks and each repair. That sum is the real price."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The number of a step"
+  },
+  {
+   "number": "2",
+   "from": "The number of a step, or the name of the slot"
+  },
+  {
+   "number": "3",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "4",
+   "from": "The highest roll of the line on Mageblood"
+  },
+  {
+   "number": "5",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Mageblood",
+   "url": "https://poedb.tw/us/Mageblood"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "poe.ninja economy",
+   "url": "https://poe.ninja/economy"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Mageblood",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/InjectorBelt.webp",
+   "alt": "Mageblood"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
