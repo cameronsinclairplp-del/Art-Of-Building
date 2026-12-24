@@ -16,6 +16,20 @@
      "Focused Channelling"
     ]
    ]
+  },
+  "f3": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Focused Channelling"
+    ],
+    [
+     "config",
+     "multiplierChannelling",
+     3
+    ]
+   ]
   }
  },
  "idea": {
@@ -49,7 +63,7 @@
       "say": "Door: poe.ninja. PoB does not know other players."
      },
      {
-      "label": "What if she takes Added Lightning Damage for Focused Channelling?",
+      "label": "What if she uses Added Lightning Damage in the place of Focused Channelling?",
       "build": "builds/practice/level-97.xml",
       "do": [
        [
@@ -222,7 +236,7 @@
       "label": "Hit DPS"
      },
      "hint": "It was {o.hitDps}.",
-     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. The strong players use Eccentricity, and its large pulses always critically strike. This build uses the normal gem, so it needs its chance."
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. This build lives from its critical strikes, so it loses more than the gem gives. Other players have other items. So test a gem in your own build."
     },
     {
      "runs": {
@@ -241,7 +255,7 @@
        "do": []
       }
      },
-     "ask": "Put Controlled Destruction in place of Increased Critical Damage. What does Hit DPS become?",
+     "ask": "89% of the strong players of Lightning Tendrils of Eccentricity use Controlled Destruction. Put it in place of Increased Critical Damage in this Arc build. What does Hit DPS become?",
      "predict": "First write if the famous gem is also right for this build.",
      "steps": [
       "Skills tab: change the support gem.",
@@ -252,7 +266,7 @@
       "label": "Hit DPS"
      },
      "hint": "It was {o.hitDps}.",
-     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. Many strong players use this gem, but not on a build that lives from its critical strike chance."
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. This build lives from its critical strikes. So a gem that is right for one skill can be wrong for another."
     }
    ]
   },
@@ -290,13 +304,13 @@
    "about": "Use three sources for one question. Then decide for this build.",
    "versions": [
     {
-     "ask": "74% of the strong players use Focused Channelling. Would you take it for Added Lightning Damage in this build?",
+     "ask": "74% of the strong players use Focused Channelling. Would you use it in the place of Added Lightning Damage in this build?",
      "steps": [
-      "Read the text of the gem on [poedb](https://poedb.tw/us/Focused_Channelling_Support).",
-      "Do the swap in PoB. Read Hit DPS and Mana Cost per second.",
-      "Decide, and give one reason."
+      "Read the text of the gem on [poedb](https://poedb.tw/us/Focused_Channelling_Support). What grows while she channels?",
+      "Do the swap in PoB. Configuration tab: set “Channeling for # seconds” to 3.",
+      "Read Hit DPS, Mana Cost per second and Mana Regen. Then decide, and give one reason."
      ],
-     "key": "No, not now. Hit DPS falls by {fc.hitDps % base.hitDps}. The mana cost falls from {base.manaCostPerSecond|1} to {fc.manaCostPerSecond|1} each second, but she can already pay: {base.manaRegenPerSecond|1} comes back. So she would pay with damage for something that she does not need. A build with a mana problem can take it. A full answer has one fact from each source: the 74%, the text of the gem and the numbers of PoB. “Most players use it” alone is wrong."
+     "key": "Yes, if she can channel for some seconds and pay for it. With the box at 3 seconds, Hit DPS rises by {f3.hitDps % base.hitDps}. With an empty box it falls by {fc.hitDps % base.hitDps}, because the gem gets stronger while she channels. The mana cost rises from {base.manaCostPerSecond|1} to {f3.manaCostPerSecond|1} each second, and {base.manaRegenPerSecond|1} comes back. So almost no mana is left. No is right too, when the reason is the mana or a fight with much walking. A full answer has one fact from each source: the 74%, the text of the gem and the numbers of PoB. “Most players use it” alone is wrong."
     }
    ]
   }
@@ -373,6 +387,10 @@
   {
    "number": "07",
    "from": "The number of the part in the copied list"
+  },
+  {
+   "number": "3",
+   "from": "The seconds that the learner types into the box; the level 97 build has the same number"
   }
  ],
  "terms": [],
