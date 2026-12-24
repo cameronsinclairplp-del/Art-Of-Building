@@ -1,0 +1,814 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C9",
+ "title": "Dominating Blow of Inspiring, taken apart",
+ "store": "case-9-dominating-blow",
+ "file": "builds/cases/09-dominating-blow.xml",
+ "topic": 10,
+ "lead": "This is a real level {base.level} Guardian from the Covens ladder. The player hits with a sword that somebody crafted line by line. Find out what the weapon is worth, and which numbers are all or nothing.",
+ "see": [
+  {
+   "label": "Hit DPS",
+   "value": "{base.raw.TotalDPS|m}"
+  },
+  {
+   "label": "armour",
+   "value": "secret"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Hit DPS must show about {base.raw.TotalDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noAuras": {
+   "do": [
+    [
+     "config",
+     "summonElementalRelicEnableAngerAura",
+     false
+    ],
+    [
+     "config",
+     "summonElementalRelicEnableHatredAura",
+     false
+    ],
+    [
+     "config",
+     "summonElementalRelicEnableWrathAura",
+     false
+    ]
+   ]
+  },
+  "noAnger": {
+   "do": [
+    [
+     "config",
+     "summonElementalRelicEnableAngerAura",
+     false
+    ]
+   ]
+  },
+  "noHatred": {
+   "do": [
+    [
+     "config",
+     "summonElementalRelicEnableHatredAura",
+     false
+    ]
+   ]
+  },
+  "noWrath": {
+   "do": [
+    [
+     "config",
+     "summonElementalRelicEnableWrathAura",
+     false
+    ]
+   ]
+  },
+  "noRage": {
+   "do": [
+    [
+     "config",
+     "multiplierRage",
+     0
+    ]
+   ]
+  },
+  "noRes": {
+   "do": [
+    [
+     "config",
+     "configResonanceCount",
+     0
+    ]
+   ]
+  },
+  "noWeapon": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noLine": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "Hits can",
+     ""
+    ]
+   ]
+  },
+  "noTrinity": {
+   "do": [
+    [
+     "gemOff",
+     "Trinity"
+    ]
+   ]
+  },
+  "noMulti": {
+   "do": [
+    [
+     "gemOff",
+     "Greater Multistrike"
+    ]
+   ]
+  },
+  "noInvert": {
+   "do": [
+    [
+     "gemOff",
+     "Invert the Rules"
+    ]
+   ]
+  },
+  "noCrit": {
+   "do": [
+    [
+     "gemOff",
+     "Increased Critical Damage"
+    ]
+   ]
+  },
+  "noJewel": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Brutal Restraint"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noCI": {
+   "do": [
+    [
+     "click",
+     "Chaos Inoculation"
+    ]
+   ]
+  },
+  "noTempest": {
+   "do": [
+    [
+     "gemOff",
+     "Tempest Shield"
+    ]
+   ]
+  },
+  "noStone": {
+   "do": [
+    [
+     "gemOff",
+     "Flesh and Stone"
+    ]
+   ]
+  },
+  "noDet": {
+   "do": [
+    [
+     "gemOff",
+     "Determination"
+    ]
+   ]
+  },
+  "gain": {
+   "do": [
+    [
+     "config",
+     "DisableEHPGainOnBlock",
+     false
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 2,
+   "box": "ascendancy",
+   "ask": "Which notable of the ascendancy brings the Elemental Relic?",
+   "about": "Read the ascendancy on the tree. One notable grants this skill.",
+   "steps": [
+    "Tree tab: look at the Guardian ascendancy.",
+    "Point at its notables, and read what each one grants."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 0,
+     "source": "https://poedb.tw/us/Guardian"
+    },
+    "choices": [
+     {
+      "text": "Unwavering Crusade"
+     },
+     {
+      "text": "Radiant Crusade"
+     },
+     {
+      "text": "Primal Roar"
+     }
+    ]
+   },
+   "hint": "The three notables grant different skills. Look for the word Relic.",
+   "why": [
+    {
+     "text": "Unwavering Crusade grants Summon Elemental Relic. Each relic has one of three auras: Anger, Hatred or Wrath."
+    },
+    {
+     "text": "You see no gem for it, because the skill comes from the tree. So read the ascendancy before you look for a missing gem."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "auras",
+   "ask": "Configuration tab: untick the three auras of the Elemental Relic. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Then ask how many relics stand there in a real fight.",
+   "steps": [
+    "Configuration tab: find Anger, Hatred and Wrath of the relic.",
+    "Remove the three ticks, and read Hit DPS.",
+    "Set the ticks again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without the three auras",
+      "number": "noAuras.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "Less than a third is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that one tick or number holds",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "All three relic auras",
+        "run": "noAuras",
+        "main": true
+       },
+       {
+        "label": "Wrath aura",
+        "run": "noWrath"
+       },
+       {
+        "label": "Resonance",
+        "run": "noRes"
+       },
+       {
+        "label": "Rage",
+        "run": "noRage"
+       },
+       {
+        "label": "Anger aura",
+        "run": "noAnger"
+       },
+       {
+        "label": "Hatred aura",
+        "run": "noHatred"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The auras come from minions. They stand only while a rare or unique enemy is there, or after a kill."
+    },
+    {
+     "text": "So this Hit DPS is a number for a boss fight that has run for some seconds."
+    }
+   ]
+  },
+  {
+   "topic": 8,
+   "box": "weapon",
+   "ask": "Take off Weapon 1, the sword Rapture Gutter. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. An attack without its weapon has little left.",
+   "steps": [
+    "Items tab: set the slot Weapon 1 to None.",
+    "Read Hit DPS, and put the sword back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without the weapon",
+      "number": "noWeapon.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "Only a few percent are left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that the build loses without it",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Rapture Gutter, the sword",
+        "run": "noWeapon",
+        "main": true
+       },
+       {
+        "label": "Greater Multistrike",
+        "run": "noMulti"
+       },
+       {
+        "label": "Trinity",
+        "run": "noTrinity"
+       },
+       {
+        "label": "Increased Critical Damage",
+        "run": "noCrit"
+       },
+       {
+        "label": "Invert the Rules",
+        "run": "noInvert"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Hit DPS falls by {noWeapon.raw.TotalDPS % base.raw.TotalDPS|0}. An attack uses the damage, the speed and the critical strike chance of the weapon."
+    },
+    {
+     "text": "A spell does not do that. So an attack build pays for its weapon first."
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "box": "line",
+   "ask": "Which line on the sword was crafted at the bench?",
+   "about": "PoB shows a crafted line in its own colour. Find it on the sword.",
+   "steps": [
+    "Items tab: click “Rapture Gutter”, and read it.",
+    "Look for the line that PoB marks as crafted."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 1,
+     "source": "https://poedb.tw/us/Crafting_Bench"
+    },
+    "choices": [
+     {
+      "text": "71% increased Physical Damage"
+     },
+     {
+      "text": "Hits can’t be Evaded"
+     },
+     {
+      "text": "21% increased Attack Speed"
+     }
+    ]
+   },
+   "hint": "It is the last line of the item.",
+   "why": [
+    {
+     "text": "“Hits can’t be Evaded” is the crafted line. Without it the chance to hit falls from {base.raw.HitChance}% to {noLine.raw.HitChance}%, and Hit DPS falls by {noLine.raw.TotalDPS % base.raw.TotalDPS|0}."
+    },
+    {
+     "text": "The build has almost no Accuracy. So one place on the sword saves many lines and points."
+    }
+   ]
+  },
+  {
+   "topic": 6,
+   "box": "jewel",
+   "ask": "Take out the jewel Brutal Restraint. What does the Effective Hit Pool become?",
+   "about": "Type the new pool, and read the energy shield too. A timeless jewel changes the passive skills around it.",
+   "steps": [
+    "Tree tab: click the jewel socket with Brutal Restraint, and set it to None.",
+    "Read Energy Shield and Effective Hit Pool.",
+    "Put the jewel back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the jewel",
+      "number": "noJewel.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "Read it again if you do not believe it.",
+   "why": [
+    {
+     "text": "The keystone under the jewel is The Agnostic: “Removes all Energy Shield”. Brutal Restraint changes it into Second Sight."
+    },
+    {
+     "text": "So the player pays one point for Second Sight at a good place. Without the jewel, the same point takes the energy shield: it falls to {noJewel.raw.EnergyShield}. So almost no pool is left."
+    },
+    {
+     "text": "This is a line, not a slope. Never put this jewel into another socket without a look at the keystones."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "shield",
+   "ask": "Take off Weapon 2, the shield Aegis Aurora. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Then look which layer is gone.",
+   "steps": [
+    "Items tab: set the slot Weapon 2 to None.",
+    "Read Effective Hit Pool, Block Chance and Spell Block Chance.",
+    "Put the shield back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the shield",
+      "number": "noShield.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "Less than a quarter is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that the build loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Brutal Restraint, the jewel",
+        "run": "noJewel"
+       },
+       {
+        "label": "Chaos Inoculation",
+        "run": "noCI"
+       },
+       {
+        "label": "Aegis Aurora, the shield",
+        "run": "noShield",
+        "main": true
+       },
+       {
+        "label": "Onslaught Cloak, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Tempest Shield",
+        "run": "noTempest"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The build blocks {base.raw.EffectiveBlockChance}% of attacks and {base.raw.EffectiveSpellBlockChance}% of spells. Without a shield, block is almost gone."
+    },
+    {
+     "text": "The shield also gives back {base.raw.EnergyShieldOnBlock} energy shield at each block, because it counts the armour."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "armour",
+   "ask": "How much armour does this build have?",
+   "about": "Read the armour on the left side. This build uses it two times: against hits, and for the shield.",
+   "steps": [
+    "Look at the defences on the left side of PoB.",
+    "Read Armour."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Armour",
+      "number": "base.raw.Armour"
+     }
+    ]
+   },
+   "hint": "It has five digits.",
+   "why": [
+    {
+     "text": "Determination alone holds more than a half of it. Without this aura the armour is {noDet.raw.Armour}."
+    },
+    {
+     "text": "The shield gives back energy shield equal to 2% of the armour at each block. So more armour is more recovery too."
+    },
+    {
+     "text": "The Physical Max Hit is {base.raw.PhysicalMaximumHitTaken}. Armour helps less against one very big hit."
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "box": "fractured",
+   "ask": "Which line on the Body Armour is fractured?",
+   "about": "PoB marks a fractured line. The rest of this item was crafted around it.",
+   "steps": [
+    "Items tab: click “Onslaught Cloak”, and read it.",
+    "Look for the line that PoB marks as fractured."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 2,
+     "source": "https://poedb.tw/us/Fractured_item"
+    },
+    "choices": [
+     {
+      "text": "92% increased Energy Shield"
+     },
+     {
+      "text": "+44% to Cold Resistance"
+     },
+     {
+      "text": "+48% to Fire Resistance"
+     }
+    ]
+   },
+   "hint": "It is the first line under the implicit modifiers.",
+   "why": [
+    {
+     "text": "“+48% to Fire Resistance” can never leave this item. So the player could craft again and again, and lose only the other lines."
+    },
+    {
+     "text": "A fractured resistance is a cheap base. The good lines for energy shield came later."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "ascendancy"
+  ],
+  "damage": [
+   "auras",
+   "weapon",
+   "line",
+   "craft"
+  ],
+  "defence": [
+   "jewel",
+   "shield",
+   "armour",
+   "recovery"
+  ],
+  "foot": [
+   "fractured"
+  ]
+ },
+ "boxes": {
+  "ascendancy": {
+   "name": "Unwavering Crusade",
+   "value": "It grants the relic with three auras",
+   "until": "Ascendancy"
+  },
+  "auras": {
+   "name": "Relic auras",
+   "value": "Without them: −{noAuras.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Configuration"
+  },
+  "weapon": {
+   "name": "Rapture Gutter",
+   "value": "Without it: −{noWeapon.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Weapon 1"
+  },
+  "line": {
+   "name": "Hits can’t be Evaded",
+   "value": "It comes from the crafting bench",
+   "until": "Item"
+  },
+  "craft": {
+   "name": "Make this sword",
+   "value": "One method for each line",
+   "until": "Reason"
+  },
+  "jewel": {
+   "name": "Brutal Restraint",
+   "value": "Without it: energy shield {noJewel.raw.EnergyShield}",
+   "until": "Jewel"
+  },
+  "shield": {
+   "name": "Aegis Aurora",
+   "value": "Without it: −{noShield.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Weapon 2"
+  },
+  "armour": {
+   "name": "Armour",
+   "value": "{base.raw.Armour}, and physical maximum hit {base.raw.PhysicalMaximumHitTaken}",
+   "until": "Side bar"
+  },
+  "recovery": {
+   "name": "A pool without end",
+   "value": "Why does PoB show it?",
+   "until": "Reason"
+  },
+  "fractured": {
+   "name": "Fire resistance",
+   "value": "This line can never leave the item",
+   "until": "Body Armour"
+  }
+ },
+ "worth": [
+  {
+   "title": "Hit DPS that the build loses without it",
+   "stat": "raw.TotalDPS",
+   "rows": [
+    {
+     "label": "Rapture Gutter, the sword",
+     "run": "noWeapon",
+     "main": true
+    },
+    {
+     "label": "The three relic auras",
+     "run": "noAuras",
+     "main": true
+    },
+    {
+     "label": "Greater Multistrike",
+     "run": "noMulti"
+    },
+    {
+     "label": "Trinity",
+     "run": "noTrinity"
+    },
+    {
+     "label": "Resonance",
+     "run": "noRes"
+    },
+    {
+     "label": "Rage",
+     "run": "noRage"
+    },
+    {
+     "label": "Increased Critical Damage",
+     "run": "noCrit"
+    },
+    {
+     "label": "Invert the Rules",
+     "run": "noInvert"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that the build loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Brutal Restraint",
+     "run": "noJewel",
+     "main": true
+    },
+    {
+     "label": "Chaos Inoculation",
+     "run": "noCI"
+    },
+    {
+     "label": "Aegis Aurora",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Onslaught Cloak",
+     "run": "noBody"
+    },
+    {
+     "label": "Tempest Shield",
+     "run": "noTempest"
+    },
+    {
+     "label": "Wrath Veil, the helmet",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Flesh and Stone",
+     "run": "noStone"
+    },
+    {
+     "label": "Determination",
+     "run": "noDet"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 10,
+   "box": "craft",
+   "ask": "You want to make this sword. Name a method for the physical lines, for Attack Speed, and for the last crafted line.",
+   "about": "Say for each method what is sure and what is luck. Say in which order you work."
+  },
+  {
+   "topic": 5,
+   "box": "recovery",
+   "ask": "Untick “Disable EHP gain when hit” in the Configuration. PoB then shows a hit pool without end. Why, and do you believe it?",
+   "about": "Look at the shield, at the block chance, and at one very big hit."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Guardian with Dominating Blow of Inspiring, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS}, critical strike chance {base.critChance|0}%, energy shield {base.raw.EnergyShield}, life {base.raw.Life}, armour {base.raw.Armour}, block {base.raw.EffectiveBlockChance}%, spell block {base.raw.EffectiveSpellBlockChance}%, effective hit pool {base.raw.TotalEHP}, physical maximum hit {base.raw.PhysicalMaximumHitTaken}.",
+  "rules": [
+   "Written 1 passes when it gives a method that can make each group of lines, and says what is luck. Physical lines: a physical essence, Harvest reforge physical, or a fossil. Attack Speed: an essence, Harvest reforge speed, or luck beside the first step. The last line: the crafting bench, or a veiled modifier. It must put the crafted line last. Two good methods of three is half.",
+   "Written 2 passes when it says that each block gives back energy shield, and that the build blocks most hits, so PoB counts that the pool fills faster than it empties. It must also say that one hit above the maximum hit still kills. An answer without the second part is half.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "The lines on the sword: +30 to Dexterity, 71% increased Physical Damage, Adds 20 to 32 Physical Damage, 21% increased Attack Speed, 38% increased Critical Strike Chance, and the crafted line “Hits can’t be Evaded”. Without the sword Hit DPS is {noWeapon.raw.TotalDPS}.",
+   "Without the three relic auras Hit DPS is {noAuras.raw.TotalDPS}. Without Rage it is {noRage.raw.TotalDPS}. Without Resonance it is {noRes.raw.TotalDPS}.",
+   "Aegis Aurora gives back energy shield equal to 2% of the armour at each block. That is {base.raw.EnergyShieldOnBlock} of {base.raw.EnergyShield} energy shield. Without the shield the pool is {noShield.raw.TotalEHP}.",
+   "With the tick “Disable EHP gain when hit” PoB shows a pool of {base.raw.TotalEHP}. Without the tick it shows no end. The physical maximum hit is {base.raw.PhysicalMaximumHitTaken} in both cases.",
+   "Without Brutal Restraint the energy shield is {noJewel.raw.EnergyShield} and the pool is {noJewel.raw.TotalEHP}."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Dominating Blow of Inspiring",
+   "url": "https://poedb.tw/us/Dominating_Blow_of_Inspiring"
+  },
+  {
+   "name": "Aegis Aurora",
+   "url": "https://poedb.tw/us/Aegis_Aurora"
+  },
+  {
+   "name": "Brutal Restraint",
+   "url": "https://poedb.tw/us/Brutal_Restraint"
+  },
+  {
+   "name": "Guardian",
+   "url": "https://poedb.tw/us/Guardian"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1",
+   "source": "The name of the slot. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "2",
+   "source": "The text of the shield, and the name of the slot. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "20",
+   "source": "The text of the sword. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "21",
+   "source": "The text of the sword. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "30",
+   "source": "The text of the sword. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "32",
+   "source": "The text of the sword. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "38",
+   "source": "The text of the sword. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "44",
+   "source": "The text of the Body Armour. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "48",
+   "source": "The text of the Body Armour. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "71",
+   "source": "The text of the sword. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  },
+  {
+   "number": "92",
+   "source": "The text of the Body Armour. PoB v2.69.1, builds/cases/09-dominating-blow.xml"
+  }
+ ]
+}
