@@ -23,16 +23,37 @@ Part 1 is live: 14 lessons and case study 1. You test it now, about 6 hours in a
 5. Press "Learner report" on Home. Paste it under the first line of the next session.
 
 ## Next session
-Step 6: changes from the test. It starts when you have done part 1.
+Step 6: changes from the test. It can start now. The input is below, so no learner report is needed.
 - Model: Fable 5.2
 - Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
-- Paste: `Do the next step in HANDOFF.md.` Paste the learner report under it.
+- Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 6 has not started. Step 5 is finished.
+Step 6, item 1. Nothing is started. Step 5 is finished.
+
+## Input for step 6
+The learner did the starter lesson and questions 1 to 5 of case study 1. He has not tested the 14 lessons yet. He liked the course and learned a lot. He found one main problem: **the questions do not make clear what they ask.** They need more words and more explanation.
+
+What happened:
+- Question 1: he thought that the page had no question. The question is only the large title in the coloured band. It reads as a title, and it is far from the answers. Lessons use the same form (`titleOf` in src/Lesson.tsx), so all of them have this problem.
+- Question 3 asks where the fire comes from. He answered with what raises Ignite DPS the most, and needed three tries. The steps caused this: they tell him to read Ignite DPS, but the answer depends on which item or gem adds fire.
+- Question 4: he chose right on the first try, but the explanation confused him. He read 1.90M as the size of the hit. He could not see how one explosion goes from 1.90M to 5.06M.
+
+Do these in order:
+1. Put the question in full directly above the answers, on every question screen: lessons, warm-ups and case studies. Keep a short title in the band. An example of the wording: "What is this build's main source of damage?"
+2. Under the question, add one or two short sentences, "What this asks". They say what kind of answer fits, and which wrong question he could mix it up with. For question 3: "Find what adds fire damage. Do not look for the biggest rise in DPS." They must not give the answer away. Add this as a field in both schemas, and let the check demand it.
+3. Go through every question of the 14 lessons, lesson 0.0 and case study 1. Do the steps lead to the thing that the question asks for? Repair each one where they do not. Start with question 3 of case study 1.
+4. Say what each number is, beside the number. The bars of a case study need a title such as "Ignite DPS". Then rewrite the explanation of question 4. "Hits always Ignite" is the chance. "All Damage can Ignite" is how much of the same explosion feeds the ignite. Show it with 100 damage: first 35 counts, then 100. Compare 1.90M with 5.49M, because both always ignite. Say that damage "gained as extra" from a herald is inside the explosion.
+5. Write these rules in docs/PATTERNS.md, with question 3 as the bad example. Add them to docs/SPEC.md (lesson_format and case_studies) and to docs/plan/README.md, so that steps 7 to 17 follow them.
+
+Take care:
+- He is in the middle of case study 1, at question 6. Keep the browser key case-1-penance-brand, the number and order of the questions, and the order of the choices. His saved answers use these positions.
+- The limit of 80 words on a screen can grow to 110 on a question screen. Change the check for this, and nothing else in it.
+
+Finish line for this session: the five changes are live. Then stop. He does lesson 1.5 and the rest of case study 1 in the new form, and says if the questions are clear. Step 7 starts after that. His notes on the other lessons come later, in a learner report.
 
 ## Done
 - The plan: the spec, the steps, the glossary, five decisions in docs/adr/.
