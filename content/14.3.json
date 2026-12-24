@@ -1,0 +1,567 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "14.3",
+ "topic": 14,
+ "title": "From an empty PoB to a finished plan",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "sh": {
+   "do": [
+    [
+     "borrow",
+     "Weapon 2",
+     "builds/practice/level-92.xml"
+    ],
+    [
+     "borrow",
+     "Body Armour",
+     "builds/practice/level-92.xml"
+    ]
+   ]
+  },
+  "sg": {
+   "do": [
+    [
+     "swapGem",
+     "Summon Stone Golem",
+     "Sigil of Power"
+    ],
+    [
+     "config",
+     "sigilOfPowerStages",
+     4
+    ]
+   ]
+  },
+  "sc": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Storm Call"
+    ]
+   ]
+  },
+  "ec": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "swapGem",
+     "Spell Echo",
+     "Infused Channelling"
+    ]
+   ]
+  },
+  "m": {
+   "do": [
+    [
+     "swapGem",
+     "Summon Stone Golem",
+     "Sigil of Power"
+    ],
+    [
+     "config",
+     "sigilOfPowerStages",
+     4
+    ],
+    [
+     "click",
+     34098
+    ]
+   ]
+  },
+  "f": {
+   "do": [
+    [
+     "swapGem",
+     "Summon Stone Golem",
+     "Sigil of Power"
+    ],
+    [
+     "config",
+     "sigilOfPowerStages",
+     4
+    ],
+    [
+     "swapGem",
+     "Arc",
+     "Storm Call"
+    ],
+    [
+     "click",
+     34098
+    ],
+    [
+     "click",
+     18769
+    ],
+    [
+     "click",
+     65108
+    ],
+    [
+     "click",
+     18865
+    ],
+    [
+     "click",
+     25989
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Build in one order, and check your marks after each stage.",
+  "more": [
+   "The order is: core, support gems, ascendancy, tree, items, Configuration.",
+   "A mark is a number that you want to reach, for damage and for defence.",
+   "After each stage, ask which mark is still far away. The next change goes there."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Which stage is missing?",
+  "intro": "This finished level 97 build loses one stage at a time. See which mark falls.",
+  "alt": "Combined DPS and the lowest elemental maximum hit of the level 97 build, complete and with one stage missing.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Missing stage",
+    "options": [
+     {
+      "label": "None: the finished plan",
+      "build": "builds/practice/level-97.xml",
+      "do": []
+     },
+     {
+      "label": "The core skill: Arc in its place",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Arc"
+       ]
+      ],
+      "say": "The support gems stay, but they were chosen for the core skill."
+     },
+     {
+      "label": "Support gems",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "gemOff",
+        "Power Charge On Critical"
+       ],
+       [
+        "gemOff",
+        "Empower"
+       ],
+       [
+        "gemOff",
+        "Inspiration"
+       ],
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "Four support gems are off."
+     },
+     {
+      "label": "Ascendancy",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Mastermind of Discord"
+       ],
+       [
+        "click",
+        "Shaper of Winter"
+       ],
+       [
+        "click",
+        "Liege of the Primordial"
+       ]
+      ],
+      "say": "All ascendancy notables are out."
+     },
+     {
+      "label": "One item: the Shield",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ],
+      "say": "Only one slot is empty."
+     },
+     {
+      "label": "Configuration",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "usePowerCharges",
+        false
+       ],
+       [
+        "config",
+        "conditionConvergence",
+        false
+       ]
+      ],
+      "say": "Power Charges and Convergence are not ticked."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Combined DPS",
+    "stat": "combinedDps",
+    "digits": 0
+   },
+   {
+    "label": "Lowest elemental maximum hit",
+    "stat": "lowestElementalMaxHit",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "The marks of exam 2",
+  "lines": [
+   "You choose the skill. The marks are level 80, 1.3 million Combined DPS and 40,000 lowest elemental maximum hit.",
+   "The Arc build has {base.combinedDps} Combined DPS. That is near.",
+   "Its lowest elemental maximum hit is {base.lowestElementalMaxHit}. That is only a little more than a half."
+  ],
+  "result": "So the next change goes to defence."
+ },
+ "build": {
+  "file": "builds/practice/arc.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Combined DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Combined DPS",
+    "number": "base.combinedDps"
+   },
+   {
+    "label": "Lowest elemental maximum hit",
+    "number": "base.lowestElementalMaxHit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Take the number of the build away from the mark. The answer is the size of the work.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much Combined DPS is missing to the mark of 1,300,000?",
+     "steps": [
+      "Read Combined DPS on the left side.",
+      "Take it away from 1,300,000."
+     ],
+     "answer": {
+      "number": "1300000 - now.combinedDps",
+      "label": "Missing Combined DPS"
+     },
+     "hint": "It is less than a quarter of a million.",
+     "why": "She has {now.combinedDps}, so one good support gem or some points can close this gap. The defence needs {40000 - now.lowestElementalMaxHit} more. Always write both gaps before you start."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "How much is missing to the mark of 40,000 for the lowest elemental maximum hit?",
+     "steps": [
+      "Calcs tab: in the box Maximum Hit Taken, find the lowest of fire, cold and lightning.",
+      "Take it away from 40,000."
+     ],
+     "answer": {
+      "number": "40000 - now.lowestElementalMaxHit",
+      "label": "Missing maximum hit"
+     },
+     "hint": "The build has only about a half of the mark.",
+     "why": "She has {now.lowestElementalMaxHit}, so the defence must almost double. Her Combined DPS is {now.combinedDps}, so that is not half of its mark. This build needs work in both places."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Change one gem, and read one mark. Then look at the other mark too.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Summon Stone Golem",
+         "Sigil of Power"
+        ],
+        [
+         "config",
+         "sigilOfPowerStages",
+         4
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Put Sigil of Power in the place of Summon Stone Golem, with 4 Stages. What does Combined DPS become?",
+     "predict": "First write if one gem can help both marks.",
+     "steps": [
+      "Skills tab: change Summon Stone Golem to Sigil of Power.",
+      "Configuration tab: set Stages to 4.",
+      "Read Combined DPS."
+     ],
+     "answer": {
+      "number": "now.combinedDps",
+      "label": "Combined DPS"
+     },
+     "hint": "It is over the mark of 1,300,000 now.",
+     "why": "Combined DPS rises by {now.combinedDps % o.combinedDps}, and the lowest elemental maximum hit rises by {now.lowestElementalMaxHit % o.lowestElementalMaxHit}. One button moves both marks. But it works only while she stands on it, so 4 Stages need a cause."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Summon Stone Golem",
+         "Sigil of Power"
+        ],
+        [
+         "config",
+         "sigilOfPowerStages",
+         4
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Sigil of Power in the place of Summon Stone Golem, with 4 Stages. What does the lowest elemental maximum hit become?",
+     "predict": "First write if one gem can help both marks.",
+     "steps": [
+      "Skills tab: change Summon Stone Golem to Sigil of Power.",
+      "Configuration tab: set Stages to 4.",
+      "Calcs tab: read the lowest of fire, cold and lightning."
+     ],
+     "answer": {
+      "number": "now.lowestElementalMaxHit",
+      "label": "Lowest elemental maximum hit"
+     },
+     "hint": "It was {o.lowestElementalMaxHit}.",
+     "why": "It rises by {now.lowestElementalMaxHit % o.lowestElementalMaxHit}, but Combined DPS does not move. The Sigil adds lightning damage to spells, and support gem Brutality lets this build deal only physical damage. So the same gem helps only one mark here."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two skills reach the damage mark. Look at what each one needs.",
+   "versions": [
+    {
+     "ask": "Storm Call or Lightning Tendrils of Eccentricity: which skill do you take for the damage mark on this build?",
+     "steps": [
+      "Put Storm Call in place of Arc, and read Combined DPS and the mana cost.",
+      "Do the same with Lightning Tendrils of Eccentricity, and with Infused Channelling for Spell Echo."
+     ],
+     "key": "Both reach the mark of 1,300,000. Storm Call shows {sc.combinedDps}. It costs {sc.manaCostPerSecond|1} mana each second, and {sc.manaRegenPerSecond|1} comes back. Its lightning comes late. Eccentricity shows {ec.combinedDps} and costs {ec.manaCostPerSecond|1}. She must stand still to channel it. Both answers are right with a reason. More damage than the mark is useful, because she can take damage points out and put them into defence. A full answer has both numbers, and one price for the chosen skill."
+    }
+   ],
+   "guide": "I take … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Ask which kind of damage armour can stop.",
+   "versions": [
+    {
+     "ask": "She wears the Shield and the Body Armour of the level 92 build. The lowest elemental maximum hit goes only to {sh.lowestElementalMaxHit}. Why so little?",
+     "steps": [
+      "Compare armour, life and the resistances before and after.",
+      "Think of the damage types of this mark."
+     ],
+     "key": "Armour does not stop elemental hits, and the new items bring mostly armour. It rises from {base.raw.Armour} to {sh.raw.Armour}. Life even falls from {base.life} to {sh.life}. The resistances are at 75% before and after, so they do not help more. An elemental maximum hit rises with life, energy shield, a higher maximum resistance and less damage taken. A full answer says that armour is for physical hits, and names one thing that works. An answer such as “the items are bad” is wrong."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Plan a way to the mark. Write one line for each change.",
+   "versions": [
+    {
+     "ask": "Bring the lowest elemental maximum hit of this build to 40,000. Which changes do you make, and what does each one cost?",
+     "steps": [
+      "Make one change, and read both marks.",
+      "Write the change, its number and its price.",
+      "Go on until you reach 40,000, or until you know what is missing."
+     ],
+     "key": "There is more than one way. One way: Sigil of Power gives {sg.lowestElementalMaxHit}. The keystone Mind Over Matter then gives {m.lowestElementalMaxHit}. After that come life notables, and a notable with maximum resistance: Written in Blood, Tireless, Melding and Nomadic Teachings. Together they reach {f.lowestElementalMaxHit}. The price is 25 points more than she has. So 25 damage points must leave, and Storm Call pays for them: with it Combined DPS is {f.combinedDps} before they leave. A full answer has a number and a price for each change. It is right too when it stops under the mark, and says what is missing."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the six stages for your next character. Put one mark beside each stage.",
+  "rule": "Check the marks when you finish a stage, and not at the end."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The number of the exam"
+  },
+  {
+   "number": "4",
+   "from": "The number to type: the most stages of Sigil of Power"
+  },
+  {
+   "number": "25",
+   "from": "PoB: the passive points of the five clicks, 128 against 103"
+  },
+  {
+   "number": "75",
+   "from": "PoB: the resistances of the Arc build"
+  },
+  {
+   "number": "80",
+   "from": "docs/SPEC.md, exams: level 80"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  },
+  {
+   "number": "1.3",
+   "from": "docs/SPEC.md, exams: 1.3 million Combined DPS"
+  },
+  {
+   "number": "1,300,000",
+   "from": "docs/SPEC.md, exams: 1.3 million Combined DPS"
+  },
+  {
+   "number": "40,000",
+   "from": "docs/SPEC.md, exams: 40,000 lowest elemental maximum hit"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "The exams: docs/SPEC.md",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/docs/SPEC.md"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "The practice builds",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Power Charge On Critical",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/PowerCharges.webp",
+   "alt": "Power Charge On Critical"
+  },
+  {
+   "name": "Empower",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Empower.webp",
+   "alt": "Picture of Empower"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Mastermind of Discord",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PrimevalForce.webp",
+   "alt": "Mastermind of Discord"
+  },
+  {
+   "name": "Summon Stone Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RockGolem.webp",
+   "alt": "Summon Stone Golem"
+  },
+  {
+   "name": "Sigil of Power",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/CircleofPowerSkillGem.webp",
+   "alt": "Sigil of Power"
+  },
+  {
+   "name": "Brutality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Brutality.webp",
+   "alt": "Brutality"
+  },
+  {
+   "name": "Storm Call",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Stormcall.webp",
+   "alt": "Storm Call"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  }
+ ]
+}
