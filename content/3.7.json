@@ -94,7 +94,7 @@
  "diagram": {
   "view": "tiles",
   "title": "Three effects on the boss",
-  "intro": "This is the energy shield build. Move the shock first, then the two switches.",
+  "intro": "This is another level {base.level} character, with energy shield. She is only in this picture. Move the shock first, then the two switches.",
   "alt": "The multiplier for damage that the boss takes, and Hit DPS. One slider sets the effect of the shock, and two switches add Unnerved and Covered in Ash.",
   "controls": [
    {
@@ -373,7 +373,7 @@
      "key": "Covered in Ash: Hit DPS {ash.hitDps}, a rise of {ash.hitDps % early.hitDps}. Covered in Frost: Hit DPS {frost.hitDps}, a rise of {frost.hitDps % early.hitDps}. Ash gives more, because she deals more fire damage than cold damage. But nothing in the build covers an enemy in Ash or Frost. So neither tick is honest, and she keeps neither. A full answer gives both numbers, and says that no tick stays without a cause."
     }
    ],
-   "guide": "On my enemy I may tick …, because … causes it."
+   "guide": "On my enemy I may (not) tick …, because …"
   },
   {
    "kind": "explain",
@@ -384,9 +384,9 @@
      "steps": [
       "Import the build of this lesson again. Read Effective Hit Pool.",
       "In the Configuration tab, tick “Is the enemy Chilled?”. Read the number.",
-      "Type 20 at “Effect of Chill”. Read the number again.",
-      "In the Tree tab, read the lines of Shaper of Winter.",
-      "In the Skills tab, read the line about chill on Arctic Armour."
+      "Type 20 at “Effect of Chill”. Read it again.",
+      "In the Tree tab, read Shaper of Winter.",
+      "In the Skills tab, read the chill line of Arctic Armour. Only the strongest chill counts."
      ],
      "key": "Shaper of Winter says that enemies chilled by her hits deal less damage, by half of the chill effect. So a chill protects her, and the Effective Hit Pool rises from {chill.effectiveHitPool} to {chill20.effectiveHitPool}. The tick alone moves nothing, because Arctic Armour already chills an enemy near her, and PoB counts that chill of 16. A chill of 20 is stronger than 16, so only then the number moves. Chill adds nothing to Hit DPS here. A full answer names Shaper of Winter. It is a very good answer when it also names Arctic Armour."
     }
@@ -394,7 +394,7 @@
   },
   {
    "kind": "transfer",
-   "about": "Give Total DoT DPS before and after, and name one real item. A tick without an item is not a full answer.",
+   "about": "Give Ignite DPS before and after, and name one real item. A tick without an item is not a full answer.",
    "versions": [
     {
      "runs": {
@@ -415,12 +415,12 @@
      },
      "ask": "This build uses Penance Brand and burns the enemy. What does Covered in Ash give it, and which item could cause it?",
      "steps": [
-      "Copy and import the build of this card. Read Total DoT DPS on the side bar.",
-      "In the Configuration tab, tick “Is the enemy covered in Ash?”. Read the number again.",
+      "Copy and import the build of this card. Read Ignite DPS on the side bar.",
+      "In the Configuration tab, tick “Is the enemy covered in Ash?”. Read it again.",
       "In the Items tab, type Covered in Ash in the Search box of the unique items.",
       "Click an item in the list, and read its lines."
      ],
-     "key": "Total DoT DPS rises from {before.raw.TotalDotDPS} to {now.raw.TotalDotDPS}, a rise of {now.raw.TotalDotDPS % before.raw.TotalDotDPS}. The whole 20% for fire damage arrives, because the burn is all fire damage and no other effect of this kind is on the enemy. Xoph's Heart can cause it: enemies within 3 metres are Covered in Ash. It is an Amulet, so she would give up her own Amulet for it. A full answer has both numbers, and names an item with a line about Ash."
+     "key": "Ignite DPS rises from {before.raw.TotalDotDPS} to {now.raw.TotalDotDPS}, a rise of {now.raw.TotalDotDPS % before.raw.TotalDotDPS}. The whole 20% for fire damage arrives, because the burn is all fire damage and no other effect of this kind is on the enemy. Xoph's Heart can cause it: enemies within 3 metres are Covered in Ash. It is an Amulet, so she would give up her own Amulet for it. A full answer has both numbers, and names an item with a line about Ash."
     }
    ]
   }
@@ -486,7 +486,7 @@
   },
   {
    "name": "Chill",
-   "meaning": "An ailment from cold damage. It makes an enemy slower."
+   "meaning": "An ailment from cold damage. It makes an enemy slower. Only the strongest chill on an enemy counts."
   }
  ],
  "sources": [
