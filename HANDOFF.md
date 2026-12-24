@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 5 have all their lessons, and case studies 1 to 5 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 6 have all their lessons, and case studies 1 to 6 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -10,11 +10,12 @@ Topics 1 to 5 have all their lessons, and case studies 1 to 5 are ready. Start w
    - Topic 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/3, case study 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C3
    - Topic 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/4, case study 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C4
    - Topic 5: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/5, case study 5: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C5
+   - Topic 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/6, case study 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C6
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 11: topic 6, its nine lessons, its topic check, and case study 6.
+Step 12: topics 7 and 8, their eight lessons, their topic checks, and case study 7.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
@@ -25,7 +26,7 @@ Step 11: topic 6, its nine lessons, its topic check, and case study 6.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 11 has started. Case study 6 is the last part that is live.
+Step 11 is finished. Step 12 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -57,6 +58,7 @@ Step 11 has started. Case study 6 is the last part that is live.
 - Step 8: lessons 3.5 to 3.12, the check of topic 3, and case study 3.
 - Step 9: lessons 4.1 to 4.8 and 4.10 to 4.12, the check of topic 4, and case study 4.
 - Step 10: topic 5 (lessons 5.1 to 5.9), its check, and case study 5.
+- Step 11: topic 6 (lessons 6.1 to 6.9), its check, and case study 6.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -92,6 +94,8 @@ Step 11 has started. Case study 6 is the last part that is live.
 
 - New in step 9: `sockets` gives an item other socket colours and links (`["sockets", "Body Armour", "B-R-B-B-B W"]`), `imbued` sets the box "Imbued Support" of a slot, and the reading `gemLine` gives one number of a line on a gem (`["gemLine", "Added Lightning Damage", "Lightning Damage", 2]`).
 - In a session, `npm run answers` and `npm run check` keep each engine result in /opt/aob/memory. The name of a result is made from the run, the build file, the engine files and the setup. So a change in one of them makes the engine work it out again. GitHub has no memory and works out every run. `AOB_FRESH=1 npm run check` does the same here, in about 7 minutes.
+- New in step 11, for topics 6 to 14. Changes: `setLine` (change, add or remove one modifier on an item), `base` (another item base), `catalyst`, `borrow` (an item from another build file), `variant` (one form of a unique item), `set` (another tree, item, skill or Configuration set), `move` (use the item slots of the other weapon set), `fullDps` (count a skill in Full DPS) and `boss` (a boss preset and its skill).
+- New readings in step 11: `["weight", slot, line]` (what one modifier is worth in PoB's trade weights), `["filled"]` (the numbers that a boss preset fills in) and `["gemData", gem]` (cast time, critical strike chance and more of any gem). `pool` can take an influence and a tag.
 
 ## How the practice builds work
 - tools/builds/defs.lua holds each build: gems, items, ticks, the cause of each tick, purpose, cost level and one good choice. tools/builds/trees.lua holds the trees. `bash tools/builds/make.sh` makes everything again in about 20 seconds.
@@ -180,3 +184,9 @@ Nothing.
 - 24/12/2026, step 10: 5.8 shows Average Hit in its diagram, because question 2 asks for Hit DPS.
 - 24/12/2026, step 10: topic check 5 takes its questions from 5.1, 5.3, 5.5, 5.6 and 5.9.
 - 24/12/2026, step 10: case study 5 reads DoT DPS, because Righteous Fire never hits. Its checked questions follow the plan, and questions 5 and 10 of the plan are the two written answers.
+- 24/12/2026, step 11: the plan of 6.3 was wrong. Heart of Destruction stands behind Mastermind of Discord on the wheel, so the loss of 40.1% was for both. Mastermind of Discord alone holds 22% on level-92, and its partner is the exposure on the Gloves. Question 3 compares only the two notables that two points can buy.
+- 24/12/2026, step 11: in 6.3 question 5, PoB does not check the golem limit. She has four golem gems, and without Liege of the Primordial she could keep two.
+- 24/12/2026, step 11: 6.4 names the sockets as PoB does: Socket #1, #2 and #3 of the level 92 build.
+- 24/12/2026, step 11: 6.5 question 1 asks for the points that the tree still uses, because PoB shows no count for the points inside the jewels.
+- 24/12/2026, step 11: in case study 6, one question asks for the Large cluster jewel Empyrean Hope. The plan asked for the keystones there, and Chaos Inoculation is in the written answer.
+- 24/12/2026, step 11: topic check 6 takes its questions from 6.1, 6.2, 6.4, 6.6 and 6.7.
