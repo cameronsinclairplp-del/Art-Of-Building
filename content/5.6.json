@@ -45,7 +45,7 @@
    "Life regeneration works all the time.",
    "Leech gives back a part of the damage of a hit. It works while she hits.",
    "Recharge fills energy shield, but only after 2 seconds without a hit.",
-   "A flask fills life at once, but it needs charges."
+   "A flask fills life fast, but it needs charges."
   ]
  },
  "diagram": {
@@ -297,7 +297,7 @@
      "ask": "Zealot’s Oath moves life regeneration to energy shield. When is that a gain?",
      "steps": [
       "Tree tab: search for “Zealot’s Oath”, and take it.",
-      "Read Life Regen and ES Regen on the side bar.",
+      "Read ES Regen on the side bar. The line Life Regen is gone, because it is 0 now.",
       "Undo it with Ctrl + Z."
      ],
      "key": "Life regeneration goes from {base.raw.LifeRegenRecovery} to {zeal.raw.LifeRegenRecovery}, and energy shield regeneration becomes {zeal.raw.EnergyShieldRegenRecovery}. For her it is a loss. Life is {base.life} and energy shield only {base.energyShield}, so the larger pool then gets nothing. It is a gain when energy shield is the main pool, such as with Chaos Inoculation, where life is 1 and needs no recovery. Then the regeneration also works during a fight, while recharge needs a pause. A full answer names the main pool."
@@ -369,6 +369,10 @@
   {
    "number": "1,900",
    "from": "About 1,026 and 921 together"
+  },
+  {
+   "number": "0",
+   "from": "Life regeneration with the keystone, in the engine"
   }
  ],
  "terms": [
