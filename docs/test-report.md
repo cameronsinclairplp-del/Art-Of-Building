@@ -33,3 +33,32 @@ Answers that matched the key: 50 of 50 (24 lesson numbers, 8 case numbers, 18 op
 - C2 question 6: I did not read the keystone's new name on the tree. The engine gave energy shield 0 with the jewel out.
 - The app itself and the marking of written answers. The finding on the raw "{base.raw.TotalEHP}" comes from reading the code and the made file, not from a browser.
 - The game rules in "Wrong" (gems leave with an item, an aura cannot be switched on without mana, chaos and energy shield) come from my knowledge of the game. The engine does not check them. PoB itself keeps the gems of an item that is taken off, which the runs show.
+
+## Topic 3: Damage
+Lessons done: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12. Case study: C3.
+Answers that matched the key: 91 of 92 (56 of 56 number and choice answers, both versions; 35 of 36 open answers; the one difference is 3.12 question 4).
+Note on method: the engine numbers for the lessons were run before the keys were opened. The C3 runs and the answers file were made after.
+
+### Wrong
+- 3.12, worked example and screen 1: the chain leaves out the Stronger Pulse. The listed links give 1,803.8 x 8.26 x 4.99 x 1.98 x (1 - 0.897 + 0.897 x 7.04) = about 947,000 for the average hit, but the text says "That makes 1,148,850". The same gap (about 21%) is in the level 92 practice build (about 445,000 against 539,064). A learner who multiplies the tiles cannot get the result. Repair: add the Stronger Pulse as a link, or say that the listed links make one normal pulse and the Stronger Pulse adds the rest.
+- 3.12, question 4: Arcane Surge changes three links, not "one link, or two". Without it: "increased" 7.22 -> 7.07, "more" x 3.59 -> x 2.66, speed 10.35 -> 9.31. The key names only "more" and speed. A learner who reads "Total Increased" sees it move. Repair: say "one link or more" and add "increased" to the key.
+- 3.7, question 5, step 1 and "What this asks": the side bar of the Penance Brand build has no row "Total DoT DPS". It shows "Ignite DPS 717,796.8" and "Total DPS inc. Ignite". Repair: say "Ignite DPS".
+- 3.11, question 5, step 1: the side bar of the Righteous Fire build has no row "Total DoT DPS". The row is "DoT DPS 269,513.7" (3.2 question 5 has it right). Repair: say "DoT DPS".
+- 3.5 to 3.12, practice build step 5: the screen says "Hit DPS: 5,578,230.0" and the step says to check that PoB shows it. PoB shows 5,578,231.5. The number is rounded to six figures and then printed with ".0". Repair: print it with no decimal and say "about", or keep full precision.
+- 3.2, question 3, step 3: two ringed points touch her path and both say "12% increased Spell Damage". One is "Shield Spell Damage" ("while holding a Shield") and gives nothing: Hit DPS stays 16,174.3. The other gives 16,873.6. A learner who clicks the shield point concludes the wrong way round. Repair: name the point "Spell Damage", not the shield one.
+- 3.12, question 2 ("One gem level raises only the base damage") and screen 2 ("Only the base damage moves"): as a general rule this is false, and 3.1 says the opposite ("A higher gem level raises both numbers: the base damage and the damage effectiveness"). PoB data for Lightning Tendrils: effectiveness 110% at level 8, 180% at 19, 190% at 20 to 22. It is only true for this step, above level 20. The mana cost rises too (93.1 -> 103.5 at question 2). Repair: "At this level, one more gem level raises only the base damage."
+
+### Unclear
+- 3.5 to 3.12, screen 2 and several worked examples: "the energy shield build" is a different character from the practice build "level 92" (diagrams start at 12,149,000 Hit DPS, the practice build at 5,578,231). The learner cannot import it, and the practice build also has energy shield (1,961). In 3.9 the diagram says "Five is her maximum", then question 1 on the level 92 build gives 4. Repair: say once "another level 92 character, only in this picture".
+- 3.1, question 2, version 2 (shown alone as a warm-up in a later lesson): step 1 says "Stay in the group of the last question". There is no last question there. Repair: say "Click the Skills tab. Click the group with Lightning Tendrils."
+- 3.1, question 4: question 3 ends with Ring 1 set to None, and question 4 step 1 says to hold the pointer over Ring 1. Nothing puts it back. Repair: add "Import the build of this lesson again" to question 4.
+- 3.7, question 3: the guide line "On my enemy I may tick …, because … causes it" expects a tick, but the right answer is that she keeps neither. Repair: "I may (not) tick …, because …".
+- 3.3, question 2, step 3: "the ringed point one step from her path" matches more than one point (Fire Walker and Frost Walker also have a cast speed line). The name "Cast Speed" is only in the question, not in the step.
+- 3.4, question 4: the text says Weapon 1 has "135% increased Critical Strike Chance"; the item line says "Spell Critical Strike Chance".
+
+### Too hard
+- 3.7, question 4: "why only then" needs the rule that only the strongest chill on the enemy counts (Arctic Armour already gives one). No lesson teaches it. The key passes an answer without it, but the learner cannot know that. Repair: add one sentence to the lesson.
+
+### Could not test
+- Everything that needs the PoB window: tooltips on gems and items, breakdown boxes (3.3 question 1, 3.6 and 3.7 "Effective DPS Mod" box), Calcs box and row names, search rings on the tree, the unique item list, "Craft item..." (3.10), the Configuration search box and whether "Have you Hit Recently?" shows (3.10 question 4). For 3.3 question 1 I worked out the multiplier as Cast Rate divided by 5. For 3.10 question 3 I equipped a Silver Flask from text.
+- The diagrams were not clicked. I checked the 3.9 and 3.12 states in the engine, not all the others. The 3.5 worked example pulse numbers were not run.
