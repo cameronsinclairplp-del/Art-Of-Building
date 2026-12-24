@@ -41,6 +41,7 @@ end
 
 -- L.rare{ name = "Storm Needle", base = "Prophecy Wand", ilvl = 80, mods = { "SpellDamage5", { "IncreasedLife7", 1 } },
 --         bench = "+(16-20)% to Fire Resistance", eater = id, exarch = id, anoint = "Heart of Thunder" }
+-- essence is the name of a modifier that only an essence makes: exam.lua proves that the essence exists.
 -- A number after a modifier name is its roll: 0 is the lowest, 1 is the highest. Without a number the roll is in the middle.
 function L.rare(t)
   t.name = t.name or t.base
@@ -64,7 +65,7 @@ function L.rare(t)
     if type(m) == "table" then id, roll = m[1], m[2] end
     local mod = assert(item.affixes[id], "no modifier: " .. id)
     assert(mod.level <= t.ilvl, id .. " needs item level " .. mod.level .. " on " .. (t.name or t.base))
-    assert(normal(item, id) and item:GetModSpawnWeight(mod) > 0, id .. " cannot be on " .. t.base)
+    assert(id == t.essence or normal(item, id) and item:GetModSpawnWeight(mod) > 0, id .. " cannot be on " .. t.base)
     add(mod, id)
     table.insert(mod.type == "Prefix" and pre or suf, { id = id, roll = roll })
   end
@@ -304,14 +305,15 @@ function L.config(t)
   end
 end
 
-function L.save(id, notes)
+function L.save(id, notes) L.saveTo(aob .. "/builds/practice/" .. id .. ".xml", notes) end
+function L.saveTo(path, notes)
   E.refresh()
   build.notesTab.controls.edit:SetText(notes or "")
   build.notesTab.lastContent = nil
   build.viewMode = "TREE"
   local xml = build:SaveDB("code")
   xml = xml:gsub(' lastUpdate="[^"]*"', "")
-  local f = assert(io.open(aob .. "/builds/practice/" .. id .. ".xml", "w")); f:write(xml); f:close()
+  local f = assert(io.open(path, "w")); f:write(xml); f:close()
 end
 
 -- Every text in the build that can be the cause of a tick: gems, points on the tree, and lines on the items that it wears.

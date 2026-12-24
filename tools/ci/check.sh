@@ -14,6 +14,8 @@ npm ci --no-audit --no-fund || stop "npm ci failed. Is package-lock.json in the 
 wait $cases; grep "CASES READY" /tmp/aob-cases.txt || { cat /tmp/aob-cases.txt; stop "check-cases.lua did not print CASES READY."; }
 wait $builds; grep "BUILDS READY" /tmp/aob-builds.txt || { cat /tmp/aob-builds.txt; stop "tools/builds/check.sh did not print BUILDS READY."; }
 
+bash tools/engine/run.sh tools/builds/exam.lua 2>&1 | tee /tmp/aob-exam.txt | grep "EXAM READY" || { cat /tmp/aob-exam.txt; stop "tools/builds/exam.lua did not print EXAM READY."; }
+
 rm -rf dist
 npm run check || stop "npm run check failed."
 npm run build || stop "npm run build failed."
