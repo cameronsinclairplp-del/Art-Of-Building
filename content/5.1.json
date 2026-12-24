@@ -1,0 +1,478 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.1",
+ "topic": 5,
+ "title": "Resistances and the penalty",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noBoots": {
+   "do": [
+    [
+     "takeOff",
+     "Boots"
+    ]
+   ]
+  },
+  "act5": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "resistancePenalty",
+     -30
+    ]
+   ]
+  },
+  "act10": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "resistancePenalty",
+     -60
+    ]
+   ]
+  },
+  "low": {
+   "build": "builds/practice/level-36.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A resistance takes a share of every hit of its type, and near the cap each point is worth more.",
+  "more": [
+   "The normal resistance cap is 75%. A few points and gems raise it.",
+   "Points above the cap are the overcap. They help when something lowers a resistance.",
+   "The campaign takes resistance away two times: 30 points after Act 5, and 60 points in total after Act 10.",
+   "So plan for the last penalty, and not for today."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "compare": "last",
+  "title": "Take 10 points away, again and again",
+  "intro": "This is the level 70 build. Its cap is 75%. Lower the fire resistance step by step. Watch the largest fire hit that she survives.",
+  "alt": "Fire resistance and the fire maximum hit of the level 70 build, while the modifiers for fire resistance get worse.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Fire resistance on her items",
+    "options": [
+     {
+      "label": "As it is",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "24 points stand above the cap. They do nothing today."
+     },
+     {
+      "label": "20 less",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "typeModifier",
+        "-20% to Fire Resistance"
+       ]
+      ],
+      "say": "Nothing moves. The overcap took the whole loss."
+     },
+     {
+      "label": "30 less",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "typeModifier",
+        "-30% to Fire Resistance"
+       ]
+      ],
+      "say": "Only a few points below the cap, and the maximum hit already falls a lot."
+     },
+     {
+      "label": "40 less",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "typeModifier",
+        "-40% to Fire Resistance"
+       ]
+      ],
+      "say": "10 points more are gone. The maximum hit falls again, but less than before."
+     },
+     {
+      "label": "50 less",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "typeModifier",
+        "-50% to Fire Resistance"
+       ]
+      ],
+      "say": "The first points below the cap cost the most."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Fire resistance",
+    "stat": "resist.fire",
+    "digits": 0,
+    "unit": "%"
+   },
+   {
+    "label": "Fire above the cap",
+    "stat": "raw.FireResistOverCap",
+    "digits": 0,
+    "unit": "%"
+   },
+   {
+    "label": "Fire maximum hit",
+    "stat": "maxHit.fire"
+   }
+  ]
+ },
+ "example": {
+  "title": "The level 92 build without its Boots",
+  "lines": [
+   "Her fire resistance falls from {base.resist.fire}% to {noBoots.resist.fire}%.",
+   "The fire maximum hit falls from {base.maxHit.fire} to {noBoots.maxHit.fire}. That is {noBoots.maxHit.fire % base.maxHit.fire} less.",
+   "At {base.resist.fire}% she takes 21 of 100 damage. At {noBoots.resist.fire}% she takes 48 of 100."
+  ],
+  "result": "So she takes more than two times the damage. That is what 27 points mean near the cap."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Fire Resistance",
+    "number": "base.resist.fire"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the points above the cap, not the resistance. Compare all three elements first.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Fire, cold and lightning resistance are all at the cap. How many points of overcap does the thinnest one have?",
+     "steps": [
+      "Read the resistances on the side bar.",
+      "PoB writes the points above the cap in brackets, such as (+20%). Compare the three."
+     ],
+     "answer": {
+      "number": "now.raw.FireResistOverCap",
+      "label": "Points above the cap"
+     },
+     "hint": "Cold and lightning have more than 30. Look at the third one.",
+     "why": "Fire has {now.raw.FireResistOverCap} points above the cap. Cold has {now.raw.ColdResistOverCap} and lightning has {now.raw.LightningResistOverCap}. So fire is the first one that breaks."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Fire, cold and lightning resistance are all at the cap. How many points of overcap does the thinnest one have?",
+     "steps": [
+      "Read the resistances on the side bar.",
+      "PoB writes the points above the cap in brackets, such as (+20%). Compare the three."
+     ],
+     "answer": {
+      "number": "now.raw.LightningResistOverCap",
+      "label": "Points above the cap"
+     },
+     "hint": "Fire and cold have more than 20. Look at the third one.",
+     "why": "Lightning has {now.raw.LightningResistOverCap} points above the cap. Fire has {now.raw.FireResistOverCap} and cold has {now.raw.ColdResistOverCap}. So lightning is the first one that breaks."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new maximum hit for the element in the question. The penalty is in the Configuration tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "typeModifier",
+         "-20% to all Elemental Resistances"
+        ]
+       ]
+      }
+     },
+     "ask": "A map takes 20 points from all elemental resistances. What does Fire Max Hit become?",
+     "predict": "Before you change it, use the overcap of fire. Write how many points she falls below the cap.",
+     "steps": [
+      "Configuration tab: type “-20% to all Elemental Resistances” in Custom Modifiers.",
+      "Read Fire Max Hit on the side bar.",
+      "Read Cold Max Hit. Then delete the line."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire Max Hit"
+     },
+     "hint": "It must be lower than {base.maxHit.fire}. Cold Max Hit does not move.",
+     "why": "Fire resistance falls to {now.resist.fire}%, and the fire maximum hit falls by {now.maxHit.fire % base.maxHit.fire}. The cold maximum hit stays at {now.maxHit.cold}, because cold has more than 20 points of overcap."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -60
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the Resistance penalty to Act 10. What does Cold Max Hit become?",
+     "predict": "Before you change it, use the overcap of cold. Write how many points she falls below the cap.",
+     "steps": [
+      "Configuration tab: set “Resistance penalty” to “Act 10 (-60%)”.",
+      "Read Cold Max Hit on the side bar.",
+      "Read Lightning Max Hit too."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Cold Max Hit"
+     },
+     "hint": "It must be lower than {before.maxHit.cold}.",
+     "why": "Cold resistance falls to {now.resist.cold}%, and the cold maximum hit falls by {now.maxHit.cold % before.maxHit.cold}. The game does this to every character after Act 10."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give the resistances for both penalties. Then say when you repair them, and on which slot.",
+   "versions": [
+    {
+     "ask": "The level 36 build is at the cap. The penalty of Act 5 comes, and then Act 10. When do you repair the resistances?",
+     "steps": [
+      "Import the level 36 build.",
+      "Configuration tab: set “Resistance penalty” to Act 5. Read all three elements and the overcap.",
+      "Set it to Act 10. Read them again."
+     ],
+     "key": "With the penalty of Act 5 she still has {act5.resist.fire}% fire, {act5.resist.cold}% cold and {act5.resist.lightning}% lightning. The overcap is then {act5.raw.FireResistOverCap}, {act5.raw.ColdResistOverCap} and {act5.raw.LightningResistOverCap} points. With Act 10 she has {act10.resist.fire}%, {act10.resist.cold}% and {act10.resist.lightning}%, and her cold maximum hit is {act10.maxHit.cold} in place of {low.maxHit.cold}. So nothing is urgent now, but she must find about 47 points for fire and cold before the end of Act 10. A good answer collects items with resistance during Acts 6 to 10. To repair everything now also passes when the answer names what it costs in damage or life."
+    }
+   ],
+   "guide": "I repair the resistances …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Use the damage that gets through, not the resistance. No new number is needed.",
+   "versions": [
+    {
+     "ask": "Without the Boots she loses 27 points of fire resistance. Why does the fire maximum hit fall by more than half?",
+     "steps": [
+      "Take off the Boots. Read Fire Resistance and Fire Max Hit.",
+      "For both cases, work out 100 minus the resistance."
+     ],
+     "key": "The resistance goes from {base.resist.fire}% to {noBoots.resist.fire}%. So the part that gets through goes from 21 of 100 to 48 of 100, which is more than two times as much. The fire maximum hit falls from {base.maxHit.fire} to {noBoots.maxHit.fire}. The Boots also give life, and that is a small part of the loss. A full answer compares the damage that gets through. It says that a point near the cap is worth more than a point far below it."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the element, its overcap and the item that gives most of that resistance.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "ring": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "boots": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Boots"
+        ]
+       ]
+      },
+      "helm": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      },
+      "body": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      }
+     },
+     "ask": "In the Ethereal Knives build, which element breaks first, and which item may she not lose?",
+     "steps": [
+      "Read the overcap of all three elements.",
+      "Items tab: take off one item at a time. Watch the thinnest element."
+     ],
+     "key": "Lightning is the thinnest: {ek.raw.LightningResistOverCap} point above the cap. Fire has {ek.raw.FireResistOverCap} and cold has {ek.raw.ColdResistOverCap}. Lightning resistance without one item: Body Armour {body.resist.lightning}%, Helmet {helm.resist.lightning}%, Boots {boots.resist.lightning}%, First ring {ring.resist.lightning}%. So each item with lightning resistance is needed, and the one with the largest loss may not go without a new source. A full answer names lightning, the overcap of {ek.raw.LightningResistOverCap} and one item with its loss."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down your three elemental resistances and the overcap of each one.",
+  "rule": "Repair the thinnest resistance first. Then check what the next penalty or map takes."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The overcap in the answer"
+  },
+  {
+   "number": "5",
+   "from": "The act"
+  },
+  {
+   "number": "6",
+   "from": "The act"
+  },
+  {
+   "number": "10",
+   "from": "The act, and the step of the slide"
+  },
+  {
+   "number": "20",
+   "from": "The loss of the test, and 20 of the slide"
+  },
+  {
+   "number": "21",
+   "from": "100 minus 79"
+  },
+  {
+   "number": "24",
+   "from": "The overcap of fire in the level 70 build"
+  },
+  {
+   "number": "27",
+   "from": "79 minus 52"
+  },
+  {
+   "number": "30",
+   "from": "The penalty after Act 5: PoB ConfigOptions.lua"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "40",
+   "from": "The step of the slide"
+  },
+  {
+   "number": "47",
+   "from": "About the points that she needs for fire and cold: 75 minus 49 and 75 minus 54, together"
+  },
+  {
+   "number": "48",
+   "from": "100 minus 52"
+  },
+  {
+   "number": "50",
+   "from": "The step of the slide"
+  },
+  {
+   "number": "60",
+   "from": "The penalty after Act 10: PoB ConfigOptions.lua"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "75",
+   "from": "The normal resistance cap: PoB Data.lua"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "100",
+   "from": "Of 100 damage"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Resistance cap",
+   "meaning": "The highest value that a resistance can use. It is 75%, and some points and items raise it."
+  },
+  {
+   "name": "Overcap",
+   "meaning": "Points of a resistance above the cap. They do nothing until something lowers the resistance."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "Wiki: Resistance",
+   "url": "https://www.poewiki.net/wiki/Resistance"
+  }
+ ],
+ "options": [
+  "Resistance penalty"
+ ],
+ "pictures": [
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}

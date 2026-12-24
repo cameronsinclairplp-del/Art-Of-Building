@@ -1,13 +1,13 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-25 of 72 options have a lesson.
+26 of 72 options have a lesson.
 
 ## General
 
 | Option | Lesson |
 | - | - |
-| Resistance penalty | none yet |
+| Resistance penalty | 5.1 |
 | Bandit quest | none yet |
 | Major God | none yet |
 | Minor God | none yet |
