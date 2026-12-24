@@ -1,0 +1,512 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.8",
+ "topic": 10,
+ "title": "Corruption and tainted currency",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "w": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "",
+     "+1 to Level of all Lightning Spell Skill Gems",
+     "implicit"
+    ]
+   ]
+  },
+  "g": {
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     21
+    ]
+   ]
+  },
+  "g19": {
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     19
+    ]
+   ]
+  },
+  "r": {
+   "do": [
+    [
+     "setLine",
+     "Ring 2",
+     "+35 to Dex",
+     "+35 to Dexterity\n16% increased Cast Speed"
+    ]
+   ]
+  },
+  "h": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+39% to Cold",
+     "+39% to Fire Resistance"
+    ]
+   ]
+  },
+  "m": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+1 to Level",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A Vaal Orb changes an item once, at random. After that the item is corrupted, and normal currency does nothing to it.",
+  "more": [
+   "The result can be a new implicit modifier, new random lines, a coloured socket, or nothing.",
+   "Only **tainted currency** still works on a corrupted item. It is random too.",
+   "So a corruption is the last step of a craft, never the first."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Ten wands, ten Vaal Orbs",
+  "intro": "A Vaal Orb can give the wand one of these implicit modifiers. Pick one, and read what it does for her.",
+  "alt": "Hit DPS, critical strike chance and mana cost of the level 92 build with one of five implicit modifiers from a corruption on the wand.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Implicit modifier",
+    "options": [
+     {
+      "label": "No change",
+      "do": [],
+      "say": "This happens often. The wand is corrupted and has nothing new."
+     },
+     {
+      "label": "16% Cast Speed",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "",
+        "16% increased Cast Speed",
+        "implicit"
+       ]
+      ],
+      "say": "More pulses, and more mana."
+     },
+     {
+      "label": "+28% Critical Multiplier",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "",
+        "+28% to Global Critical Strike Multiplier",
+        "implicit"
+       ]
+      ],
+      "say": "A good line for a build with many critical strikes."
+     },
+     {
+      "label": "10% Penetration",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "",
+        "Damage Penetrates 10% Elemental Resistances",
+        "implicit"
+       ]
+      ],
+      "say": "She hits as if the enemy had less resistance."
+     },
+     {
+      "label": "16% Critical Chance",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "",
+        "16% increased Critical Strike Chance",
+        "implicit"
+       ]
+      ],
+      "say": "This is the critical strike chance of attacks with the wand. A spell gets nothing."
+     },
+     {
+      "label": "4% Attack Speed",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "",
+        "4% increased Attack Speed",
+        "implicit"
+       ]
+      ],
+      "say": "She casts, so this line does nothing."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "A gem can be corrupted too",
+  "lines": [
+   "Lightning Tendrils is level 20. A Vaal Orb can make it level 21, or level 19.",
+   "At level 21, Hit DPS rises by {g.hitDps % base.hitDps}.",
+   "At level 19, Hit DPS falls by {g19.hitDps % base.hitDps}."
+  ],
+  "result": "So buy a second gem first, and corrupt that one."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "PoB knows every line that a corruption can give an item. Find the one for this item.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which of these implicit modifiers can a Vaal Orb give a wand?",
+     "steps": [
+      "Items tab: edit “Storm Needle”, and click “Corrupt...”.",
+      "Read the list, and look for the four lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "+1 to Maximum Power Charges"
+       },
+       {
+        "text": "+2% to maximum Lightning Resistance"
+       },
+       {
+        "text": "+1 to Level of all Lightning Spell Skill Gems"
+       },
+       {
+        "text": "Unwavering Stance"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModCorrupted.lua"
+      }
+     },
+     "hint": "The other three belong to rings, shields and boots.",
+     "why": "A wand can get “+1 to Level of all Lightning Spell Skill Gems”. This line can stand beside the prefix with the same text, so a wand can have both. Each slot has its own list."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Which of these implicit modifiers can a Vaal Orb give a ring?",
+     "steps": [
+      "Items tab: edit Ring 1, and click “Corrupt...”.",
+      "Read the list, and look for the four lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "+1 to Maximum Power Charges"
+       },
+       {
+        "text": "+2% to maximum Lightning Resistance"
+       },
+       {
+        "text": "+1 to Level of all Lightning Spell Skill Gems"
+       },
+       {
+        "text": "Unwavering Stance"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModCorrupted.lua"
+      }
+     },
+     "hint": "The other three belong to shields, wands and boots.",
+     "why": "A ring can get “+1 to Maximum Power Charges”. Each slot has its own list, so read it before you use the orb."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Add or remove one implicit modifier, and type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "+1 to Level of all Lightning Spell Skill Gems",
+         "implicit"
+        ]
+       ]
+      }
+     },
+     "ask": "The Vaal Orb gives the wand “+1 to Level of all Lightning Spell Skill Gems”. What does Hit DPS become?",
+     "predict": "First write what else the higher gem level will move.",
+     "steps": [
+      "Items tab: edit “Storm Needle”, and click “Corrupt...”. Choose the line.",
+      "Read Hit DPS and the mana cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}. The wand now has the line two times.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second, because a higher gem level costs more. This is one of the best results. Most Vaal Orbs do not give it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "+1 to Level of all Lightning",
+         "",
+         "implicit"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Weapon 1 has the corrupted line “+1 to Level of all Lightning Spell Skill Gems”. Remove it. What does Hit DPS become?",
+     "predict": "First write what else the lower gem level will move.",
+     "steps": [
+      "Items tab: edit Weapon 1, and remove the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}. Weapon 2 keeps its own line.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. That part of the damage came from the corruption alone. The other line on Weapon 1, for Attack Speed, does nothing for her."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Look at the best result of both. Then look at what you can lose.",
+   "versions": [
+    {
+     "ask": "You have one Vaal Orb. Do you use it on her wand, or on a spare Lightning Tendrils gem of level 20?",
+     "steps": [
+      "Add “+1 to Level” to the wand as an implicit modifier. Read Hit DPS.",
+      "Undo it. Set Lightning Tendrils to level 21, and read Hit DPS."
+     ],
+     "key": "The best result for the wand: Hit DPS rises by {w.hitDps % base.hitDps}. The best result for the gem: Hit DPS rises by {g.hitDps % base.hitDps}. The wand gains more at best, but the orb can also give it new random lines. Then a wand with four good lines is gone. A spare gem costs little, and the gem that she uses stays safe. So the gem is the better place for one orb. The wand is right only with a second wand of the same worth. A full answer gives both gains and says what can be lost."
+    }
+   ],
+   "guide": "I would corrupt…, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Read what the item must be before the currency works on it.",
+   "versions": [
+    {
+     "ask": "A corrupted rare wand has four modifiers, and two are weak. Can a normal Exalted Orb help? Can a Tainted Exalted Orb?",
+     "steps": [
+      "Read the text of the [Exalted Orb](https://poedb.tw/us/Exalted_Orb).",
+      "Read the text of the [Tainted Exalted Orb](https://poedb.tw/us/Tainted_Exalted_Orb)."
+     ],
+     "key": "The normal Exalted Orb does nothing, because the wand is corrupted. The Tainted Exalted Orb works only on a corrupted rare item. It adds a modifier or removes one, and you cannot choose. So it can fill an open place with a random line, or take one of the four lines away. With two good and two weak lines, a removal is good half of the time. The crafting bench adds no modifier to a corrupted item either. A full answer says that only tainted currency works, and names both results."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "This is the outcome of topic 10. Name one method for each need, and one reason.",
+   "versions": [
+    {
+     "ask": "She needs three things: a wand with “+1 to Level”, Cast Speed on a ring, and fire resistance in place of spare cold resistance. Name a method for each.",
+     "steps": [
+      "Write one method for each need. Use lessons 10.1 to 10.8.",
+      "Say for each method what is sure and what is luck."
+     ],
+     "key": "The wand: Harvest reforge with a Lightning modifier, an Aetheric Fossil, or Orbs of Alteration on a base with a low item level. The line is luck, so choose the best odds for the price. The ring: Deafening Essence of Zeal gives Cast Speed for sure, and the other lines are luck. With 16% Cast Speed, Hit DPS rises by {r.hitDps % base.hitDps}. The resistance: Harvest changes a cold line into a fire line, and that is sure. But it needs enough spare cold resistance: the Helmet line of 39% leaves {h.resist.cold}% cold resistance. A full answer has three methods that can give the line, and says what is luck. Two of three is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Corrupt a spare gem of level 20 in the game. Keep the gem that you use.",
+  "rule": "Corrupt only what you can replace."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier"
+  },
+  {
+   "number": "2",
+   "from": "PoB src/Data/ModCorrupted.lua: a line for shields, and a slot name"
+  },
+  {
+   "number": "4",
+   "from": "PoB src/Data/ModCorrupted.lua: a line in the tier 3 to 5"
+  },
+  {
+   "number": "10",
+   "from": "PoB src/Data/ModCorrupted.lua: the top of the tier 8 to 10, and the number of the topic"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModCorrupted.lua: a line in the tier 14 to 18, and the top of the essence line"
+  },
+  {
+   "number": "19",
+   "from": "The gem level after a bad result"
+  },
+  {
+   "number": "20",
+   "from": "The gem level in the practice build"
+  },
+  {
+   "number": "21",
+   "from": "The gem level after a good result"
+  },
+  {
+   "number": "28",
+   "from": "PoB src/Data/ModCorrupted.lua: a line in the tier 25 to 30"
+  },
+  {
+   "number": "39",
+   "from": "The line on the Helmet of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "10.1",
+   "from": "The number of a lesson"
+  },
+  {
+   "number": "10.8",
+   "from": "The number of a lesson"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Tainted currency",
+   "meaning": "Currency that works only on corrupted items. Its result is random."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModCorrupted.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModCorrupted.lua"
+  },
+  {
+   "name": "poedb: Vaal Orb",
+   "url": "https://poedb.tw/us/Vaal_Orb"
+  },
+  {
+   "name": "poedb: Tainted Exalted Orb",
+   "url": "https://poedb.tw/us/Tainted_Exalted_Orb"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Vaal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyVaal.webp",
+   "alt": "Vaal Orb"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Exalted Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp",
+   "alt": "Exalted Orb"
+  },
+  {
+   "name": "Tainted Exalted Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Hellscape/HellscapeExaltedOrb.webp",
+   "alt": "Tainted Exalted Orb"
+  },
+  {
+   "name": "Aetheric Fossil",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Delve/AethericFossil.webp",
+   "alt": "Aetheric Fossil"
+  },
+  {
+   "name": "Deafening Essence of Zeal",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Zeal7.webp",
+   "alt": "Deafening Essence of Zeal"
+  }
+ ]
+}
