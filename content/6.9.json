@@ -1,0 +1,613 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.9",
+ "topic": 6,
+ "title": "Plan your next 20 points",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "t": {
+   "do": [
+    [
+     "click",
+     "Tireless"
+    ]
+   ]
+  },
+  "rt": {
+   "do": [
+    [
+     "click",
+     "Roiling Tempest"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A plan is a list of points in order, and each step has a test.",
+  "more": [
+   "Damage and defence take turns. A step of defence comes when the lowest maximum hit is too low.",
+   "The best step now is the best gain for each point, not the largest gain.",
+   "Test the steps in order, because each step changes the worth of the next one."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three ways to use new points",
+  "intro": "She has new points. Choose a way, and see where it leads.",
+  "alt": "Hit DPS, effective hit pool, total life and points of the level 70 build after three different ways to use new points.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Where the points go",
+    "options": [
+     {
+      "label": "No new point",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "She has all of the points of her level."
+     },
+     {
+      "label": "Damage, first half",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        "Roiling Tempest"
+       ],
+       [
+        "click",
+        "Heart of Thunder"
+       ],
+       [
+        "click",
+        "Divine Wrath"
+       ],
+       [
+        "click",
+        "Crackling Speed"
+       ]
+      ],
+      "say": "Hit DPS grows fast. Life stays the same."
+     },
+     {
+      "label": "Damage, all",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        "Roiling Tempest"
+       ],
+       [
+        "click",
+        "Heart of Thunder"
+       ],
+       [
+        "click",
+        "Divine Wrath"
+       ],
+       [
+        "click",
+        "Crackling Speed"
+       ],
+       [
+        "click",
+        "Storm Weaver"
+       ],
+       [
+        "click",
+        "Precision"
+       ]
+      ],
+      "say": "The best damage, and a character that one hit can kill."
+     },
+     {
+      "label": "Defence, first half",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        "Tireless"
+       ],
+       [
+        "click",
+        "Discipline and Training"
+       ]
+      ],
+      "say": "Life grows. The enemies live almost as long as before."
+     },
+     {
+      "label": "Defence, all",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        "Tireless"
+       ],
+       [
+        "click",
+        "Discipline and Training"
+       ],
+       [
+        "click",
+        "Arcane Sanctuary"
+       ],
+       [
+        "click",
+        "Asylum"
+       ]
+      ],
+      "say": "The largest pool, and little new damage."
+     },
+     {
+      "label": "In turns, first half",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        "Roiling Tempest"
+       ],
+       [
+        "click",
+        "Heart of Thunder"
+       ],
+       [
+        "click",
+        "Discipline and Training"
+       ]
+      ],
+      "say": "Two steps of damage, then one step of defence."
+     },
+     {
+      "label": "In turns, all",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "click",
+        "Roiling Tempest"
+       ],
+       [
+        "click",
+        "Heart of Thunder"
+       ],
+       [
+        "click",
+        "Discipline and Training"
+       ],
+       [
+        "click",
+        "Divine Wrath"
+       ],
+       [
+        "click",
+        "Arcane Sanctuary"
+       ],
+       [
+        "click",
+        "Crackling Speed"
+       ]
+      ],
+      "say": "Almost the damage of the first way, and a larger pool."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Points on the tree",
+    "stat": "points"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two steps with different prices",
+  "lines": [
+   "Roiling Tempest: {rt.hitDps % base.hitDps} more Hit DPS for {rt.points - base.points} point.",
+   "Tireless: {t.life % base.life} more life for {t.points - base.points} points, or about 2% for each point.",
+   "The first one is a damage step for one point, so it comes first."
+  ],
+  "result": "Then she looks at the maximum hits again."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   },
+   {
+    "label": "Points on the tree",
+    "number": "base.points"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the points that she used. The Tree tab shows them.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How many points does this build use on the main tree?",
+     "steps": [
+      "Open the Tree tab.",
+      "Read the number of points that she uses."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Points used"
+     },
+     "hint": "It is a little higher than her level.",
+     "why": "She uses {now.points} points at level {now.level}. Quests give points too, so the number is higher than the level. The next 20 levels give 20 points more."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "How many points does this build use on the main tree?",
+     "steps": [
+      "Open the Tree tab.",
+      "Read the number of points that she uses."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Points used"
+     },
+     "hint": "It is a little higher than her level.",
+     "why": "She uses {now.points} points at level {now.level}. Quests give points too, so the number is higher than the level. The next 20 levels give 20 points more."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after one step of the plan.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Heart of Thunder"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Heart of Thunder with its path. What does Hit DPS become?",
+     "predict": "Before you click, write the gain for each point that you expect.",
+     "steps": [
+      "Tree tab: search for “Heart of Thunder”, and click it.",
+      "Read Hit DPS and the points."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}.",
+     "why": "She gains {now.hitDps % base.hitDps} for {now.points - base.points} points, about 7% for each point. It gives penetration too, and that works against the resistance of a boss."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "click",
+         "Heart of Thunder"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Take Heart of Thunder with its path. What does Hit DPS become?",
+     "predict": "Before you click, write the gain for each point that you expect.",
+     "steps": [
+      "Tree tab: search for “Heart of Thunder”, and click it.",
+      "Read Hit DPS and the points."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}.",
+     "why": "She gains {now.hitDps % before.hitDps} for {now.points - before.points} points, about 7% for each point. It gives penetration too, and that works against the resistance of a boss."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the next step for five points. Look at her lowest maximum hit before you choose.",
+   "versions": [
+    {
+     "runs": {
+      "p": {
+       "do": [
+        [
+         "click",
+         "Precision"
+        ]
+       ]
+      },
+      "d": {
+       "do": [
+        [
+         "click",
+         "Discipline and Training"
+        ]
+       ]
+      }
+     },
+     "ask": "Precision or Discipline and Training: which one comes first for her?",
+     "steps": [
+      "Test each one alone. Each costs five points.",
+      "Read Hit DPS, life and the maximum hits.",
+      "Find her lowest maximum hit."
+     ],
+     "key": "Precision gives {p.hitDps % base.hitDps} Hit DPS. Discipline and Training gives {d.hitDps % base.hitDps} Hit DPS and {d.life % base.life} life. Her lowest maximum hit is chaos, with only {base.maxHit.chaos}, and it rises to {d.maxHit.chaos}. So Discipline and Training comes first: it gives both, and her defence is thin. Precision first passes when the answer says that she does not die, and that kills are too slow. A full answer has the numbers of both, and her lowest maximum hit."
+    }
+   ],
+   "guide": "… comes first, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Find the point that counts other points. It is not on the main tree.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "do": [
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      },
+      "x": {
+       "do": [
+        [
+         "click",
+         "Bastion of Elements"
+        ]
+       ]
+      },
+      "y": {
+       "do": [
+        [
+         "click",
+         "Bastion of Elements"
+        ],
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "Divine Wrath gives only damage. But the Effective Hit Pool rises by {h.effectiveHitPool % base.effectiveHitPool} too. Why?",
+     "steps": [
+      "Take Divine Wrath. Read Effective Hit Pool.",
+      "Read the ascendancy notables of this build.",
+      "Find the words “per Allocated Notable”."
+     ],
+     "key": "The pool goes from {base.effectiveHitPool} to {h.effectiveHitPool}. Her ascendancy notable Bastion of Elements gives a shield that takes 75 elemental damage for each notable on her tree. So every notable makes the shield larger, also a damage notable. Without Bastion of Elements, the pool is {x.effectiveHitPool}, and Divine Wrath leaves it at {y.effectiveHitPool}. A full answer names Bastion of Elements and says that it counts notables."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write the steps in order, with the gain and the points of each one. Then write the three totals at the end.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ]
+       ]
+      },
+      "d": {
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "Discipline and Training"
+        ]
+       ]
+      },
+      "e": {
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "Discipline and Training"
+        ],
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      },
+      "f": {
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "Discipline and Training"
+        ],
+        [
+         "click",
+         "Divine Wrath"
+        ],
+        [
+         "click",
+         "Arcane Sanctuary"
+        ]
+       ]
+      },
+      "g": {
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "Discipline and Training"
+        ],
+        [
+         "click",
+         "Divine Wrath"
+        ],
+        [
+         "click",
+         "Arcane Sanctuary"
+        ],
+        [
+         "click",
+         "Crackling Speed"
+        ]
+       ]
+      }
+     },
+     "ask": "Plan her next 20 points in order. Which steps do you take, and what are the three totals at the end?",
+     "steps": [
+      "Take the best step. Write its points and its gain.",
+      "Go on from there, until you have used about 20 points.",
+      "Write Hit DPS, Effective Hit Pool and life at the end."
+     ],
+     "key": "One good plan: Roiling Tempest ({a.points - base.points} point, Hit DPS {a.hitDps}). Heart of Thunder ({b.points - a.points} points, {b.hitDps}). Discipline and Training ({d.points - b.points} points, life {d.life}). Divine Wrath ({e.points - d.points} points, {e.hitDps}). Arcane Sanctuary ({f.points - e.points} points, pool {f.effectiveHitPool}). Crackling Speed ({g.points - f.points} points, {g.hitDps}). The end: Hit DPS {g.hitDps}, Effective Hit Pool {g.effectiveHitPool}, life {g.life}, with {g.points - base.points} points. Another plan passes when it has 18 to 20 points, the gain of each step from a test, and the three totals. It needs at least one step of defence, because her chaos maximum hit is low. An answer without the order is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write your next 20 points as a list, with the gain of each step.",
+  "rule": "Save the plan as a second tree in PoB. Test it before you gain the levels."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The gain divided by the points, rounded"
+  },
+  {
+   "number": "7",
+   "from": "The gain divided by the points, rounded"
+  },
+  {
+   "number": "18",
+   "from": "The lower limit of the plan"
+  },
+  {
+   "number": "20",
+   "from": "The size of the plan"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "75",
+   "from": "The line of Bastion of Elements: PoB tree data"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: TreeTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/TreeTab.lua"
+  },
+  {
+   "name": "Guide starter build",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/guide-starter.xml"
+  },
+  {
+   "name": "poe.ninja builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "Roiling Tempest"
+  }
+ ]
+}
