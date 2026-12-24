@@ -228,16 +228,16 @@
         ],
         [
          "click",
-         19008
+         43061
         ]
        ]
       }
      },
-     "ask": "Take the point “Shield Spell Block” and the point behind it. What does the Effective Hit Pool become?",
+     "ask": "Take both points “Shield Spell Block”. What does the Effective Hit Pool become?",
      "predict": "Before you change it, write how much more pool you expect, in per cent.",
      "steps": [
       "Tree tab: search for “Shield Spell Block”.",
-      "Take the point that touches her tree. Then take “Shield Spell Damage and Spell Block” behind it.",
+      "Take the ringed point that touches her tree. Then take the second one with the same name, next to it.",
       "Read Effective Hit Pool on the side bar."
      ],
      "answer": {
@@ -245,7 +245,7 @@
       "label": "Effective Hit Pool"
      },
      "hint": "It must be higher than {base.effectiveHitPool}, by about a tenth.",
-     "why": "The chance against spells goes from {base.raw.EffectiveSpellBlockChance}% to {now.raw.EffectiveSpellBlockChance}%, and the pool rises by {now.effectiveHitPool % base.effectiveHitPool}. Block grows in worth: from 62 to 69 of 100, the hits that arrive fall from 38 to 31."
+     "why": "The chance against spells goes from {base.raw.EffectiveSpellBlockChance}% to {now.raw.EffectiveSpellBlockChance}%, and the pool rises by {now.effectiveHitPool % base.effectiveHitPool}. Block grows in worth: from 62 to 70 of 100, the hits that arrive fall from 38 to 30."
     },
     {
      "runs": {
@@ -355,8 +355,8 @@
    "from": "The line of the gem: PoB act_dex.lua"
   },
   {
-   "number": "31",
-   "from": "100 minus 69"
+   "number": "30",
+   "from": "100 minus 70"
   },
   {
    "number": "38",
@@ -371,7 +371,7 @@
    "from": "The line of the keystone Glancing Blows: PoB tree data"
   },
   {
-   "number": "69",
+   "number": "70",
    "from": "The chance after the two points"
   },
   {
