@@ -129,3 +129,35 @@ None.
 - The course diagrams in a browser. Their start values and key claims I ran in the engine.
 
 Checked in the engine: every number and choice question in all versions, the written question tests, all "See it move" and worked example numbers, gem tooltips, and the C4 questions.
+
+## Topic 5: Staying alive
+Lessons done: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9. Case study: C5.
+Answers that matched the key: 43 of 44. (Numbers and choices only. Written answers were compared by hand; their numbers agree with the engine. The one miss is 5.5 question 2, version 1.)
+
+### Wrong
+- 5.5, question 2, version 1: the step "take 'Shield Spell Damage and Spell Block' behind it" cannot be done. Neither "Shield Spell Block" point (27323, 43061) links to any "Shield Spell Damage and Spell Block" point (19008, 11689). Those two are far across the tree, behind "Shield Spell Damage". The key uses 27323 + 19008 = 130,226. A learner who takes only what is behind "Shield Spell Block" has 125,448. One who searches and takes the other point (11689) has 135,310. Repair: name the real points and their place, or ask for one "Shield Spell Block" point only, as version 2 does.
+- 5.8, question 1, version 2: after Discipline is off, free life is 1,706 = Total Life. PoB shows "Unreserved Life" only when it is below Total Life, so the line in step 2 is not there. Repair: say "the line goes away; then all of her life is free".
+- 5.8, question 2, version 1, step 3: the same. "Read Unreserved Life" after Arrogance is off, but the line is gone (free 1,706 of 1,706).
+- 5.6, question 4, step 2: "Read Life Regen" after Zealot's Oath. Life regeneration is 0 and PoB hides the line at 0. Repair: "Life Regen is gone. Read ES Regen." (Both line rules are from PoB's side bar code, not seen on screen.)
+- 5.2, question 2, version 2: "What this asks: Type the new number for fire", but the question and the box ask for Phys Max Hit (6,346). Repair: "for physical".
+- 5.2, question 2, version 2, step 2: "Read ... Fire Max Hit". With stationary 0, fire, cold and lightning are all 32,525, so PoB shows "Elemental Max Hit" and no "Fire Max Hit" line. Version 1 says this correctly.
+- 5.1, See it move, "40 less": "The maximum hit falls again, but less than before." It falls more. 30 less: 40,656 to 33,481 (7,175). 40 less: 33,481 to 25,872 (7,609). Only the loss for each point is smaller. Repair: "each point costs less than before".
+- 5.2, See it move, Arctic Armour "Off": "Without it, all numbers are near each other." They are physical 5,944, fire 30,466, cold 30,466, chaos 3,110. Repair: say that fire and cold are equal.
+- 5.3, See it move, "Very Unlucky": "What is left does not need luck." A chance still counts after four rolls: 60% to block a spell is then still about 13%. Level 70: the pool is 21,773 with Very Unlucky. Repair: "Very little of what is left needs luck".
+- 5.4, The idea: "Life, less damage taken and a chance to block help against the large hit." This disagrees with 5.3 and 5.5: block raises no maximum hit and does not help against one hit that is not blocked. Repair: take out "a chance to block".
+- 5.6, The idea: "A flask fills life at once." False for the game: a life flask gives its life over some seconds; only some modifiers make all or part of it instant (the flask on the level 92 build: "50% of Recovery applied Instantly"). Repair: "A flask fills life fast, and it needs charges."
+
+### Unclear
+- 5.7, question 4, step 2: the pointer text of "Poacher's Mark" is only "Sets the level of Poacher's Mark to apply to the player." It says nothing about what the curse does, and no lesson says it. The learner cannot answer from the step. Repair: give one line of the gem text in the question.
+- 5.7, worked example: it does not name the build or the curse level. The numbers are for level 92 with level 10 curses; the picture above uses the Arc build.
+- 5.2, worked example: "Cold and lightning are near fire." They are 56,080 and fire is 70,100.
+- 5.3, question 3: the loss without Weapon 2 is read as the worth of block, but the shield also gives 137 life and 39% cold resistance (cold maximum hit 56,080 to 45,473).
+- 5.9, question 1, version 1: only one choice gives a reason ("No limit: she cannot take chaos damage"), and the idea says the keystone stops all chaos damage. It can be picked without PoB.
+- C5, question 1: the head of the case and import step 4 already say "DoT DPS", so the choice gives nothing to find out.
+
+### Too hard
+- 5.4, question 3: "Fortified" is not explained in this topic or an earlier one, and it is not in GLOSSARY.md. Step 3 asks the learner to find a source of it in gems and items, and they do not know what a source looks like. Repair: one line in the idea (what it does, what gives it).
+
+### Could not test
+- Pointer texts, finding boxes and lines on the real screen, Ctrl+Z, the import of codes, and the look of the pictures. Side bar line rules and box labels were read in PoB's source.
+All numbers of the questions, the worked examples, most picture states and all of C5 were run in the engine.
