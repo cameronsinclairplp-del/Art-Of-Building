@@ -70,7 +70,7 @@ export function pack(lesson, marking) {
   const {runs: _runs, $schema: _schema, questions, diagram, build, facts: _facts, ...rest} = lesson;
   const out = deep(rest, t => fill(t, base));
   out.build = {...deep({name: build.name, steps: build.steps}, t => fill(t, base)), code: build.file.replace(/^builds\//, '').replace(/\.xml$/, ''),
-    see: build.see.map(s => ({label: s.label, value: fill(`{${s.number}}`, base)}))};
+    see: build.see.map(s => ({label: s.label, value: (look(s.number.split('|')[0], base) >= 1e6 && !/\|[kKmMp]/.test(s.number) ? 'about ' : '') + fill(`{${s.number}}`, base)}))};
   const states = group(marking.runs, 'diagram');
   out.diagram = {view: diagram.view, compare: diagram.compare || 'start', title: diagram.title, intro: fill(diagram.intro, base), alt: diagram.alt, start: startOf(diagram),
     controls: diagram.controls.map(c => ({kind: c.kind, label: c.label, options: c.options.map(o => ({label: o.label, ...(o.say ? {say: fill(o.say, base)} : {})}))})),
@@ -80,18 +80,23 @@ export function pack(lesson, marking) {
         ...(diagram.view === 'sheet' ? {sheet: Object.fromEntries(SHEET.map(k => [k, r[k]]))} : {}),
         ...(diagram.view === 'pool' ? {pool: {weights: r.pool.weights, at: r.pool.at}} : {})}]; }))};
   out.questions = questions.map((q, i) => ({kind: q.kind, ...(q.guide ? {guide: q.guide} : {}), versions: q.versions.map((v, j) => {
-    // "What this asks" is written once for a question, and each version shows it.
-    const own = {...base, ...group(marking.runs, `q${i + 1}v${j + 1}`)}, {runs: _r, answer, key: _k, copy, ...text} = v;
+    // "What this asks" is written once for a question, and each version shows it. Version 2 can have its own.
+    const own = {...base, ...group(marking.runs, `q${i + 1}v${j + 1}`)}, {runs: _r, answer, key: _k, copy, builds, ...text} = v;
     const first = Object.values(v.runs || {}).find(isRun);
-    const o = {...deep(text, t => fill(t, own)), ...(q.about ? {about: fill(q.about, own)} : {}), ...marking.answers[i][j]};
+    const o = {...deep(text, t => fill(t, own)), ...(v.about || q.about ? {about: fill(v.about || q.about, own)} : {}), ...marking.answers[i][j]};
     if (answer?.choices) o.choices = answer.choices.map(c => fill(c.text, own));
     if (answer?.label) o.label = answer.label;
     if (copy) o.copy = copy;
+    if (builds) o.builds = builds.map(f => ({label: `Copy ${buildName(f)}`, code: f.replace(/^builds\//, '').replace(/\.xml$/, '')}));
     if (first?.build && first.build !== build.file) o.code = first.build.replace(/^builds\//, '').replace(/\.xml$/, '');
     return o;
   })}));
   return out;
 }
+
+/** The name of a build on its copy button: "level-92" is "the level 92 build". */
+export const buildName = file => { const n = file.replace(/^.*\//, '').replace(/\.xml$/, ''), c = /cases\/0*(\d+)-/.exec(file);
+  return c ? `case build ${c[1]}` : file.includes('/source/') ? n : `the ${n === 'arc' ? 'Arc' : n.startsWith('level') ? n.replace('-', ' ') : n.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')} build`; };
 
 const list = a => a.map((s, i) => `${i + 1}. ${s}`).join('\n');
 export const SCREENS = ['Warm-up', 'The idea', 'See it move', 'Worked example', 'Practice build', ...KINDS.map((k, i) => `Question ${i + 1}: ${KIND_NAMES[k]}`), 'Mark your answers', 'In your game'];

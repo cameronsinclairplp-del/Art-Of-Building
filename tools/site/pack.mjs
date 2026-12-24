@@ -12,7 +12,7 @@ const write = (name, x) => writeFileSync(join(made, name), JSON.stringify(x));
 const live = lessons().map(x => pack(x.lesson, markingOf(x.lesson.id))), files = new Map();
 for (const {lesson} of lessons()) {
   files.set(lesson.build.file, 1);
-  for (const q of lesson.questions) for (const v of q.versions) for (const r of Object.values(v.runs || {})) if (r.build) files.set(r.build, 1);
+  for (const q of lesson.questions) for (const v of q.versions) { for (const r of Object.values(v.runs || {})) if (r.build) files.set(r.build, 1); for (const f of v.builds || []) files.set(f, 1); }
 }
 for (const l of live) write(`lessons/${l.id}.json`, l);
 const studies = cases().map(x => { files.set(x.study.file, 1); return packCase(x.study, markingOf(x.study.id)); });

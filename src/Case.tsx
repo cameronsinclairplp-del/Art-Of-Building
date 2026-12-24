@@ -81,7 +81,7 @@ function Player({c, screen}: {c: C; screen?: number}) {
     <Band over={over} title={title} focus={`${c.id}/${n}`}>{under}</Band>
     <main className="wrap play case" key={n}>
       <div className="casework">
-        {q ? <><Ask ask={q.ask} sub={q.sub} about={q.about} /><Card><Heading level={2}>Do this in PoB</Heading><Steps steps={q.steps} /><div className="again"><Text type="supporting" color="secondary">Did you change something else? Import the build again.</Text><Copy label="Copy build code" text={code} /></div></Card><Answer key={n} c={c} q={q} i={n - 1} next={() => go(n + 1)} /></>
+        {q ? <><Ask ask={q.ask} sub={q.sub} about={q.about} /><Card><Heading level={2}>Do this in PoB</Heading><Steps steps={q.steps} /><div className="again"><Text type="supporting" color="secondary">Did an earlier question change this build? Import it again before step 1.</Text><Copy label="Copy build code" text={code} /></div></Card><Answer key={n} c={c} q={q} i={n - 1} next={() => go(n + 1)} /></>
         : n === 0 ? <Card><Heading level={2}>Open the build</Heading><dl className="see casefacts">{c.see.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}<div><dt>easy to hard</dt><dd>{c.questions.length} questions</dd></div></dl>
           <Copy label="Copy build code" text={code} /><Steps steps={c.steps} /><Button label={all ? 'See your results' : count ? `Continue with question ${next}` : 'Start question 1'} variant="primary" onClick={() => go(next)} /></Card>
         : <><Card><Heading level={2}>What each piece is worth</Heading><div className="worth">{c.worth.map(b => <Bars key={b.title} b={b} />)}</div></Card>

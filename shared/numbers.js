@@ -10,7 +10,9 @@ export function show(n, f) {
   if (f === 'K') return show(n / 1e3, 0) + 'k';
   if (f === 'm') return n === 0 ? '0' : show(n / 1e6, 2) + 'M';
   if (f === 'p') return show(n * 100, 0) + '%';
-  const digits = f !== undefined ? Number(f) : Math.abs(n) >= 100 ? 0 : 1;
+  // marking/ keeps six figures, so 5578230 with one decimal must not become "5,578,230.0". PoB shows 5,578,231.5 there.
+  const known = Math.max(0, 5 - Math.floor(Math.log10(Math.abs(n) || 1)));
+  const digits = f !== undefined ? Math.min(Number(f), known) : Math.abs(n) >= 100 ? 0 : 1;
   return n.toLocaleString('en-AU', {maximumFractionDigits: digits, minimumFractionDigits: f !== undefined ? digits : 0});
 }
 

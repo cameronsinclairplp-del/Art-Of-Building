@@ -26,7 +26,7 @@ for (const c of studies) { const p = caseProblems(c, markingOf(c.id), fresh[c.id
 report('content/', together(good));
 
 // Every build code of a lesson opens and gives the same file. No practice build has a custom modifier.
-for (const file of new Set([...studies.map(c => c.file), ...good.flatMap(l => [l.build.file, ...Object.values(l.runs).map(r => r.build), ...l.questions.flatMap(q => q.versions.flatMap(v => Object.values(v.runs || {}).map(r => r.build)))])].filter(Boolean))) {
+for (const file of new Set([...studies.map(c => c.file), ...good.flatMap(l => [l.build.file, ...Object.values(l.runs).map(r => r.build), ...l.questions.flatMap(q => q.versions.flatMap(v => [...Object.values(v.runs || {}).map(r => r.build), ...(v.builds || [])]))])].filter(Boolean))) {
   const xml = readFileSync(join(ROOT, file), 'utf8');
   if (inflateSync(Buffer.from(buildCode(file), 'base64url')).toString('utf8') !== xml) report(file, ['its build code does not open']);
   if (!file.startsWith('builds/cases/') && /<Input name="customMods" string="[^"]*\S/.test(xml)) report(file, ['it has a custom modifier']);

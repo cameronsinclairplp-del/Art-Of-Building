@@ -26,7 +26,7 @@ function texts(l) {
   add('build', l.build.name); l.build.steps.forEach(t => add('build step', t, 20)); l.build.see.forEach(s => add('build', s.label));
   l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); add(`question ${i + 1}, what this asks`, q.about); q.versions.forEach((v, j) => {
     const at = `question ${i + 1} version ${j + 1}`;
-    for (const k of ['ask', 'predict', 'hint', 'why', 'key']) add(at, v[k]);
+    for (const k of ['ask', 'about', 'predict', 'hint', 'why', 'key']) add(at, v[k]);
     v.steps.forEach(t => add(at + ' step', t, 20)); v.answer?.choices?.forEach(c => add(at, c.text)); add(at, v.answer?.label); add(at, v.copy?.label);
   }); });
   add('in your game', l.game.task, 20); add('in your game', l.game.rule);
@@ -57,6 +57,9 @@ function wording(all, facts) {
   }
   return bad;
 }
+
+// The site prints a place such as {base.hitDps} as it stands, when shared/ does not fill that text.
+const unfilled = packed => [...new Set([...JSON.stringify(packed).matchAll(/\{\w+\.[^{}"]+\}/g)].map(m => m[0]))].map(p => `the page shows the raw text ${p}, because this text is not filled`);
 
 /** Everything that is wrong with one lesson. An empty list means that it can go live. */
 export function problems(l, marking, fresh) {
@@ -89,6 +92,8 @@ export function problems(l, marking, fresh) {
     packed = pack(l, {...marking, answers: now, runs: fresh});
   } catch (e) { return [...bad, `a number in the text does not work: ${e.message}`]; }
 
+  for (const p of unfilled(packed)) say(p);
+
   // Words.
   const all = texts(l), facts = new Set(l.facts.map(f => f.number)), whole = all.map(x => x.t).join('\n');
   bad.push(...wording(all, facts));
@@ -99,9 +104,10 @@ export function problems(l, marking, fresh) {
   }
   packed.questions.slice(0, 2).forEach((q, i) => { if (words(versionText(q.versions[1])) > 110) say(`question ${i + 1} version 2 has more than 110 words`); });
   // "What this asks": one or two sentences, and never the answer.
-  packed.questions.forEach((q, i) => { const about = q.versions[0].about; if (!about) return;
-    if (sentences(about).length > 2) say(`question ${i + 1}: "What this asks" has ${sentences(about).length} sentences, and two is the most`);
-    q.versions.forEach((v, j) => { const a = v.number !== undefined ? (v.number >= 100 ? show(v.number) : null) : v.choices?.[v.choice];
+  packed.questions.forEach((q, i) => { let last;
+    q.versions.forEach((v, j) => { const about = v.about; if (!about) return;
+      if (about !== last && sentences(about).length > 2) say(`question ${i + 1}: "What this asks" has ${sentences(about).length} sentences, and two is the most`); last = about;
+      const a = v.number !== undefined ? (v.number >= 100 ? show(v.number) : null) : v.choices?.[v.choice];
       if (a && about.toLowerCase().includes(a.toLowerCase())) say(`question ${i + 1} version ${j + 1}: "What this asks" shows the answer, ${a}`); }); });
   // Screens 1 to 4 must not show the answer of question 1 or 2.
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
@@ -160,6 +166,7 @@ export function caseProblems(c, marking, fresh) {
       // A box that waits must not show the right choice.
       const b = c.boxes[c.questions[i].box]; if (a.text && b && (b.until || b.name).toLowerCase() === a.text.toLowerCase()) say(`question ${i + 1}: its box on the map shows the answer`); });
     const p = packCase(c, {...marking, answers: now, runs: fresh});
+    for (const x of unfilled(p)) say(x);
     p.questions.forEach((q, i) => { (q.numbers || []).forEach(n => { if ([q.ask, q.sub, q.about, q.hint, ...q.steps].join('\n').includes(show(n.number))) say(`question ${i + 1} shows its answer, ${show(n.number)}`); });
       // "What this asks": one or two sentences, and never the right choice.
       if (q.about && sentences(q.about).length > 2) say(`question ${i + 1}: "What this asks" has ${sentences(q.about).length} sentences, and two is the most`);

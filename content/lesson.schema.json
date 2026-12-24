@@ -236,6 +236,21 @@
        "minLength": 1
       }
      }
+    },
+    "about": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Only for version 2, when \"What this asks\" of the question does not fit it."
+    },
+    "builds": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "pattern": "^builds/.*\\.xml$"
+     },
+     "description": "Other builds that the steps use. The page shows a button for the code of each one."
     }
    },
    "description": "The page checks it."
@@ -287,6 +302,16 @@
        "minLength": 1
       }
      }
+    },
+    "builds": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "pattern": "^builds/.*\\.xml$"
+     },
+     "description": "Other builds that the steps use. The page shows a button for the code of each one."
     }
    },
    "description": "Claude marks it."

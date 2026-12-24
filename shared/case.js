@@ -49,7 +49,7 @@ export function packCase(c, marking) {
       ...(q.answer.numbers ? {numbers: q.answer.numbers.map((n, j) => ({label: n.label, number: marking.answers[i].numbers[j]}))} : {choices: q.answer.choices.map(x => x.text), choice: marking.answers[i].choice}),
     })),
     map: c.map, boxes: Object.fromEntries(Object.entries(c.boxes).map(([k, b]) => [k, {...b, value: t(b.value)}])),
-    worth: c.worth.map(w => bars({...w, loss: true}, runs)), written: c.written,
-    marking: {build: t(c.marking.build), rules: c.marking.rules, facts: c.marking.facts.map(t)}, note: c.note, sources: c.sources,
+    worth: c.worth.map(w => bars({...w, loss: true}, runs)), written: c.written.map(w => ({...w, ask: t(w.ask), ...(w.about ? {about: t(w.about)} : {})})),
+    marking: {build: t(c.marking.build), rules: c.marking.rules.map(t), facts: c.marking.facts.map(t)}, note: c.note, sources: c.sources,
   };
 }

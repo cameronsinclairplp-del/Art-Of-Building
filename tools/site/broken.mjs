@@ -12,6 +12,7 @@ export const BREAKS = [
   ['a question without “What this asks”', 'lesson.schema.json', l => { delete l.questions[2].about; }],
   ['“What this asks” that shows the answer', 'shows the answer', (l, m) => { l.questions[0].about = `Type {now.life} in the box.`; }],
   ['“What this asks” with three sentences', 'two is the most', l => { l.questions[3].about = 'Say one thing. Say a second thing. Say a third thing.'; }],
+  ['“What this asks” of version 2 that shows the answer', 'version 2: "What this asks" shows the answer', l => { l.questions[0].versions[1].about = `Type {${l.questions[0].versions[1].answer.number}} in the box.`; }],
   ['a stopped word', 'is stopped', l => { l.idea.more[0] = 'This exercise is easy.'; }],
   ['a sentence that is too long', 'words in one sentence', l => { l.idea.more[0] = 'word '.repeat(26).trim() + '.'; }],
 ];
@@ -27,6 +28,7 @@ export const CASE_BREAKS = [
   ['a question without “What this asks”', 'case.schema.json', c => { delete c.questions[2].about; }],
   ['“What this asks” that shows the answer', 'shows the answer', c => { c.questions[2].about = 'It is the wand and Herald of Ash.'; }],
   ['bars without a title', 'case.schema.json', c => { delete c.questions[0].why[0].bars.title; }],
+  ['a text that the page does not fill', 'is not filled', c => { c.note += ' {base.raw.TotalEHP}'; }],
   ['a box that shows the answer', 'shows the answer', c => { c.boxes.weak.name = c.questions[1].answer.choices[2].text; }],
 ];
 
