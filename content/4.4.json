@@ -140,7 +140,7 @@
         21
        ]
       ],
-      "say": "Only a Vaal Orb or a few other methods give a gem this level."
+      "say": "Only a Vaal Orb or a few other methods give a gem this level. A Vaal Orb is a currency item that changes a thing at random."
      }
     ]
    }
@@ -168,7 +168,7 @@
    "That is {mid19.gem.own % mid.gem.own} less base damage.",
    "Hit DPS falls from {mid.hitDps} to {mid19.hitDps}, which is {mid19.hitDps % mid.hitDps} less."
   ],
-  "result": "Added damage does not fall with the gem level. So Hit DPS falls less than the base damage does."
+  "result": "Added damage falls only a little: the damage effectiveness goes from {mid.gem.effectiveness|0}% to {mid19.gem.effectiveness|0}%. So Hit DPS falls less than the base damage does."
  },
  "build": {
   "file": "builds/practice/level-92.xml",
@@ -411,11 +411,15 @@
      },
      "ask": "Raise Arc to gem level 21 and read Hit DPS. In the Righteous Fire build, level 21 gives no more damage. Why?",
      "steps": [
-      "Import the build of this question. Read Hit DPS with Arc at level 20 and at level 21.",
+      "Import the build of this question. Read Hit DPS at Arc level 20 and 21.",
       "Hold the pointer over the gem Arc. Find the line that grew.",
+      "Import the Righteous Fire build. Read DoT DPS with its gem at level 20 and at level 21.",
       "Read the text of [Righteous Fire](https://poedb.tw/us/Righteous_Fire). Find what its burn is made of."
      ],
-     "key": "Arc goes from {arc.hitDps} to {arc21.hitDps}, which is {arc21.hitDps % arc.hitDps} more, because its base damage grows. Righteous Fire stays at {rf.raw.TotalDotDPS} DoT DPS with gem level 20 and shows {rf21.raw.TotalDotDPS} with level 21. Its burn is a share of the maximum life and energy shield of the character. So life raises it, and a gem level does not. A full answer says that a gem level helps only when the damage comes from the gem."
+     "key": "Arc goes from {arc.hitDps} to {arc21.hitDps}, which is {arc21.hitDps % arc.hitDps} more, because its base damage grows. Righteous Fire stays at {rf.raw.TotalDotDPS} DoT DPS with gem level 20 and shows {rf21.raw.TotalDotDPS} with level 21. Its burn is a share of the maximum life and energy shield of the character. So life raises it, and a gem level does not. A full answer says that a gem level helps only when the damage comes from the gem.",
+     "builds": [
+      "builds/practice/righteous-fire.xml"
+     ]
     }
    ]
   }
