@@ -1,0 +1,468 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.5",
+ "topic": 11,
+ "title": "Armour and energy shield body armour",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s": {
+   "do": [
+    [
+     "base",
+     "Body Armour",
+     "Sacred Chainmail"
+    ]
+   ]
+  },
+  "x": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "86%",
+     ""
+    ]
+   ]
+  },
+  "sx": {
+   "do": [
+    [
+     "base",
+     "Body Armour",
+     "Sacred Chainmail"
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "86%",
+     ""
+    ]
+   ]
+  },
+  "up": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "86%",
+     "110% increased Armour and Energy Shield"
+    ]
+   ]
+  },
+  "b": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "+261",
+     "+261 to Armour\n+85 to maximum Life"
+    ]
+   ]
+  },
+  "l": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "+261",
+     "+261 to Armour\n+159 to maximum Life"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Choose the base type before the modifiers. You cannot change it later.",
+  "more": [
+   "A line such as “86% increased Armour and Energy Shield” multiplies the numbers of the base.",
+   "So the same line gives more on a stronger base.",
+   "Then choose the currency that brings your lines more often. That can be a Fossil."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "The same lines on another base",
+  "intro": "Put the lines of “Grey Mantle” on another base. The strongest one is not in this list.",
+  "alt": "A swap sheet of the level 92 build. The six lines of its Body Armour are on five different bases.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Base",
+    "options": [
+     {
+      "label": "Saintly Chainmail, as it is",
+      "build": "builds/practice/level-92.xml",
+      "do": []
+     },
+     {
+      "label": "Conquest Chainmail",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "base",
+        "Body Armour",
+        "Conquest Chainmail"
+       ]
+      ],
+      "say": "A weaker base. All six lines are the same."
+     },
+     {
+      "label": "Saint’s Hauberk",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "base",
+        "Body Armour",
+        "Saint's Hauberk"
+       ]
+      ],
+      "say": "More armour, but less energy shield."
+     },
+     {
+      "label": "Paladin’s Hauberk",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "base",
+        "Body Armour",
+        "Paladin's Hauberk"
+       ]
+      ],
+      "say": "Both numbers rise."
+     },
+     {
+      "label": "Grand Ringmail",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "base",
+        "Body Armour",
+        "Grand Ringmail"
+       ]
+      ],
+      "say": "Better than her base, but it needs a higher level."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Six lines, two bases",
+  "lines": [
+   "“Grey Mantle” is a Saintly Chainmail. Put its six lines on a Sacred Chainmail.",
+   "Armour goes from {base.raw.Armour} to {s.raw.Armour}, and energy shield from {base.energyShield} to {s.energyShield}.",
+   "The pool rises by {s.effectiveHitPool % base.effectiveHitPool}, and no line is better than before."
+  ],
+  "result": "That is the worth of the base alone."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   },
+   {
+    "label": "Armour",
+    "number": "base.raw.Armour"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Check what the base needs before you pay for it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "base",
+         "Body Armour",
+         "Sacred Chainmail"
+        ]
+       ]
+      }
+     },
+     "ask": "“Grey Mantle” becomes a Sacred Chainmail. How much Strength does the build need then?",
+     "steps": [
+      "Items tab: edit “Grey Mantle”, and change its base.",
+      "Read the Strength that the build needs."
+     ],
+     "answer": {
+      "number": "now.strNeeded",
+      "label": "Strength needed"
+     },
+     "hint": "It is more than {base.strNeeded}, the number before.",
+     "why": "Sacred Chainmail needs {now.strNeeded} Strength. She has {now.str}, so she can wear it. It also needs level 84. A base that you cannot wear is no upgrade, so check this first."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "base",
+         "Body Armour",
+         "Sacred Chainmail"
+        ]
+       ]
+      }
+     },
+     "ask": "Which level does Sacred Chainmail need?",
+     "steps": [
+      "Items tab: make a new item with the base Sacred Chainmail.",
+      "Read “Requires Level”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Level 70"
+       },
+       {
+        "text": "Level 84"
+       },
+       {
+        "text": "Level 92"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/body.lua"
+      }
+     },
+     "hint": "It is more than the level of her own base.",
+     "why": "It needs level 84. Her own base, Saintly Chainmail, needs level 70. So the level 92 build can wear it, and a level 80 character cannot. The strongest base is not for every character."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Give the percent line its highest tier, and type the new pool.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "base",
+         "Body Armour",
+         "Sacred Chainmail"
+        ],
+        [
+         "setLine",
+         "Body Armour",
+         "86%",
+         "110% increased Armour and Energy Shield"
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "base",
+         "Body Armour",
+         "Sacred Chainmail"
+        ]
+       ]
+      }
+     },
+     "ask": "On a Sacred Chainmail, the line becomes “110% increased Armour and Energy Shield”. What is the Effective Hit Pool?",
+     "predict": "First write if this gives more or less than the new base alone.",
+     "steps": [
+      "Items tab: edit “Grey Mantle”. Change the base, and the line of 86%.",
+      "Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "With the new base and the old line it is {s.effectiveHitPool}.",
+     "why": "The pool is {now.effectiveHitPool}. The base gave {s.effectiveHitPool % base.effectiveHitPool}, and the better tier adds {now.effectiveHitPool % s.effectiveHitPool}. The tier needs item level 86. The base alone is the larger step."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Body Armour",
+         "86%",
+         "110% increased Armour and Energy Shield"
+        ]
+       ]
+      }
+     },
+     "ask": "“Grey Mantle” keeps its base. Its line becomes “110% increased Armour and Energy Shield”. What is the Effective Hit Pool?",
+     "predict": "First write if a better tier or a better base gives more.",
+     "steps": [
+      "Items tab: edit “Grey Mantle”, and change the line of 86%.",
+      "Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {base.effectiveHitPool}.",
+     "why": "The pool rises by {now.effectiveHitPool % base.effectiveHitPool}. The better base, with the old line, gives more than that. And the tier needs item level 86. So the base is the first thing to choose."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "One prefix of the item is open. The bench can fill it with life, but look at the total life.",
+   "versions": [
+    {
+     "ask": "“Grey Mantle” has an open prefix. Is “+85 to maximum Life” from the Crafting bench a good use of it?",
+     "steps": [
+      "Items tab: add the line. Read Life and Effective Hit Pool.",
+      "Try “+159 to maximum Life” in its place."
+     ],
+     "key": "No. With +85 the life of the build falls from {base.life} to {b.life}. With +159 it rises to {l.life}, and the pool by only {l.effectiveHitPool % base.effectiveHitPool}. The reason is one passive skill, a Life Mastery: “15% increased maximum Life if there are no Life Modifiers on Equipped Body Armour”. Any life line turns it off. So a small life line costs more than it gives. A full answer has the new life, and names the mastery. Always read the total, not the line."
+    }
+   ],
+   "guide": "I leave it open or fill it, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "A Dense Fossil brings some lines more often, and blocks others. Compare this with what she needs.",
+   "versions": [
+    {
+     "ask": "Dense Fossil: “More Defence modifiers, No Life Modifiers”. Why is it right for this item?",
+     "steps": [
+      "Read the prefixes of “Grey Mantle”.",
+      "Tree tab: search for “Life Modifiers”. Read the text."
+     ],
+     "key": "Both of her prefixes are defence: armour with energy shield, and the percent line. The Fossil makes them come more often. It also blocks life, and for most builds that is a loss. Not for her: her Life Mastery works only while the Body Armour has no Life modifier. So the Fossil removes a line that she does not want. A full answer names the defence lines, and says that no life is good for her. An answer that forgets the mastery is half."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Compare two currencies, then the price of a finished item.",
+   "versions": [
+    {
+     "ask": "You have a Sacred Chainmail with item level 86. You want both defence prefixes. Which currency, and craft or buy?",
+     "steps": [
+      "Open [the calculator with Dense Fossil](https://beta.craftofexile.com/?game=poe1&group=1&class=7&item=1211&method=4%2C6&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9Cb2R5U3RySW50MjAiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODYsInIiOiJyYXJlIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIyMDI5IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiMjAyNyIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9XX1d), then [with Chaos Orbs](https://beta.craftofexile.com/?game=poe1&group=1&class=7&item=1211&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9Cb2R5U3RySW50MjAiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODYsInIiOiJyYXJlIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIyMDI5IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiMjAyNyIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9XX1d). Choose the Chaos Orb.",
+      "On the [trade site](https://www.pathofexile.com/trade), read the price of the empty base and of a finished one."
+     ],
+     "key": "Dense Fossil: 1 out of 2 tries, each with one Fossil and one Resonator. Chaos Orb: 1 out of 14. So the Fossil is the right tool, and both prefixes come fast. This counts any tier. A high tier and good resistances take more tries. The base is the dear part: vendors do not sell a Sacred Chainmail, and item level 86 is rare. Add the base and the tries, and compare that with a finished one. A full answer has both odds, the price of the base and the price of a finished item."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Compare the base of your Body Armour with the best one that you can wear.",
+  "rule": "Search your passive tree for “Life Modifiers” before you put life on a Body Armour."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "One success"
+  },
+  {
+   "number": "2",
+   "from": "Craft of Exile calculator on 24 December 2026: Sacred Chainmail, Dense Fossil, both prefixes"
+  },
+  {
+   "number": "6",
+   "from": "The lines of “Grey Mantle”"
+  },
+  {
+   "number": "14",
+   "from": "Craft of Exile calculator on 24 December 2026: Sacred Chainmail, Chaos Orb, both prefixes"
+  },
+  {
+   "number": "15",
+   "from": "PoB: the text of the Life Mastery"
+  },
+  {
+   "number": "70",
+   "from": "PoB src/Data/Bases/body.lua: the level of Saintly Chainmail"
+  },
+  {
+   "number": "80",
+   "from": "A level below 84"
+  },
+  {
+   "number": "84",
+   "from": "PoB src/Data/Bases/body.lua: the level of Sacred Chainmail"
+  },
+  {
+   "number": "85",
+   "from": "PoB src/Data/ModMaster.lua: the best life line of the bench for a Body Armour"
+  },
+  {
+   "number": "86",
+   "from": "PoB: the line of “Grey Mantle”, and the item level of the best tier in ModExplicit.lua"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "110",
+   "from": "PoB src/Data/ModExplicit.lua: the best tier of the line"
+  },
+  {
+   "number": "159",
+   "from": "PoB src/Data/ModExplicit.lua: a high tier of life"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: bases, body.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/body.lua"
+  },
+  {
+   "name": "poedb: Dense Fossil",
+   "url": "https://poedb.tw/us/Dense_Fossil"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Saintly Chainmail",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt3C.webp",
+   "alt": "Saintly Chainmail"
+  },
+  {
+   "name": "Sacred Chainmail",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt3C.webp",
+   "alt": "Sacred Chainmail"
+  },
+  {
+   "name": "Dense Fossil",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Delve/DenseFossil.webp",
+   "alt": "Dense Fossil"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  }
+ ]
+}
