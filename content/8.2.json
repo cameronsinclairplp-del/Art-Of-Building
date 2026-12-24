@@ -1,0 +1,566 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "8.2",
+ "topic": 8,
+ "title": "What each slot must give you",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "w": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "b": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each slot has a job. A slot can do a job well, or not at all.",
+  "more": [
+   "The weapon carries damage. The shield and the Body Armour carry defence.",
+   "Gloves, boots, rings and belt fill the holes: resistance, life and attributes.",
+   "So first ask what the slot must do. Then search for an item that does it."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take off one item",
+  "intro": "This is the Chaos Inoculation build. Take off one item, and read what that slot did.",
+  "alt": "Hit DPS, effective hit pool, energy shield and lowest elemental maximum hit of the Chaos Inoculation build with one of ten items taken off.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Take off",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": []
+     },
+     {
+      "label": "Weapon 1",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ]
+     },
+     {
+      "label": "Weapon 2",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ]
+     },
+     {
+      "label": "Helmet",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ]
+     },
+     {
+      "label": "Body Armour",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ]
+     },
+     {
+      "label": "Gloves",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Gloves"
+       ]
+      ]
+     },
+     {
+      "label": "Boots",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Boots"
+       ]
+      ]
+     },
+     {
+      "label": "Amulet",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ]
+     },
+     {
+      "label": "Ring 1",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ]
+     },
+     {
+      "label": "Ring 2",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ]
+     },
+     {
+      "label": "Belt",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Lowest elemental maximum hit",
+    "stat": "lowestElementalMaxHit"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two slots of the level 92 build",
+  "lines": [
+   "Without the Helmet: the pool falls by {w.effectiveHitPool % base.effectiveHitPool}, and Hit DPS falls by {w.hitDps % base.hitDps}.",
+   "Without the Body Armour: the pool falls by {b.effectiveHitPool % base.effectiveHitPool}, and fire resistance falls to {b.resist.fire}%.",
+   "So the Body Armour has two jobs: armour and resistance."
+  ],
+  "result": "A new one must do both, or another slot must help."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Take off one item at a time. Find the slot with the greatest loss.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      },
+      "a": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "e": {
+       "do": [
+        [
+         "takeOff",
+         "Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "Which of these four slots holds the most Hit DPS in this build?",
+     "steps": [
+      "Items tab: set one slot to None. Read Hit DPS, and put the item back.",
+      "Do this for each of the four slots."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Weapon 1",
+        "run": "a"
+       },
+       {
+        "text": "Gloves",
+        "run": "b"
+       },
+       {
+        "text": "Ring 1",
+        "run": "c"
+       },
+       {
+        "text": "Amulet",
+        "run": "e"
+       }
+      ],
+      "rule": {
+       "lowest": "hitDps"
+      }
+     },
+     "hint": "One of them has four lines, and all four are for damage.",
+     "why": "Without Weapon 1, Hit DPS falls by {a.hitDps % now.hitDps}. Damage starts there, because every line of the wand is for spells. Ring 1 and the Gloves follow, because each of them has one very strong line."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "a": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      }
+     },
+     "ask": "Which of these four slots holds the most Effective Hit Pool in this build?",
+     "steps": [
+      "Items tab: set one slot to None. Read Effective Hit Pool, and put the item back.",
+      "Do this for each of the four slots."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Weapon 2",
+        "run": "a"
+       },
+       {
+        "text": "Body Armour",
+        "run": "b"
+       },
+       {
+        "text": "Belt",
+        "run": "c"
+       },
+       {
+        "text": "Helmet",
+        "run": "e"
+       }
+      ],
+      "rule": {
+       "lowest": "effectiveHitPool"
+      }
+     },
+     "hint": "One of them gives block.",
+     "why": "Without Weapon 2, the pool falls by {a.effectiveHitPool % now.effectiveHitPool}. The shield gives block, life and resistance. No other slot can give so much block."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type one maximum hit after you take off one item.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Boots"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off the Boots. What does Fire Max Hit become?",
+     "predict": "Before you do it, write if boots without a damage line can matter much.",
+     "steps": [
+      "Items tab: set Boots to None.",
+      "Read Fire Max Hit and Fire Resistance."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire Max Hit"
+     },
+     "hint": "It must be lower than {base.maxHit.fire}.",
+     "why": "Fire Max Hit falls by {now.maxHit.fire % base.maxHit.fire}, because fire resistance falls from {base.resist.fire}% to {now.resist.fire}%. Hit DPS falls by only {now.hitDps % base.hitDps}. This slot does its job without damage."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off the Belt. What does Lightning Max Hit become?",
+     "predict": "Before you do it, write if a belt without a damage line can matter much.",
+     "steps": [
+      "Items tab: set Belt to None.",
+      "Read Lightning Max Hit and Lightning Resistance."
+     ],
+     "answer": {
+      "number": "now.maxHit.lightning",
+      "label": "Lightning Max Hit"
+     },
+     "hint": "It must be lower than {o.maxHit.lightning}.",
+     "why": "Lightning Max Hit falls by {now.maxHit.lightning % o.maxHit.lightning}, because lightning resistance falls from {o.resist.lightning}% to {now.resist.lightning}%. Hit DPS stays the same. This slot does its job without damage."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare what two slots hold. Then think about finding another item for each.",
+   "versions": [
+    {
+     "runs": {
+      "g": {
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "r": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "The Gloves and Ring 1 hold almost the same Hit DPS. Which one is harder to replace?",
+     "steps": [
+      "Take off the Gloves. Read Hit DPS, Effective Hit Pool and Dexterity.",
+      "Put them back, and take off Ring 1. Read the same numbers."
+     ],
+     "key": "The Gloves: Hit DPS {g.hitDps % base.hitDps}, pool {g.effectiveHitPool % base.effectiveHitPool}, and Dexterity falls to {g.dex}. Ring 1: Hit DPS {r.hitDps % base.hitDps}, pool {r.effectiveHitPool % base.effectiveHitPool}. The Gloves are harder to replace. They give damage through Lightning Exposure and defence through life, resistance and Dexterity. A new pair must do all of that. Ring 1 has one job, a second curse, and any Doedre’s Damning does it for a small price. A full answer says that the Gloves have two jobs and the ring has one."
+    }
+   ],
+   "guide": "… is harder to replace, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Look at the attributes, not at damage. PoB shows a missing attribute in red.",
+   "versions": [
+    {
+     "runs": {
+      "r": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      }
+     },
+     "ask": "Without Ring 2, Hit DPS stays the same. But something stops in the game. What?",
+     "steps": [
+      "Items tab: set Ring 2 to None.",
+      "Look at the attributes in the side bar, and at the warnings below.",
+      "Skills tab: find the gem that needs the most Dexterity."
+     ],
+     "key": "Dexterity falls from {base.dex} to {r.dex}, and the build needs {base.dexNeeded} for a support gem, Faster Attacks. The game turns that support off, and she moves slower with Shield Charge. PoB still counts the gem and only shows a warning. She also loses chaos resistance, from {base.resist.chaos}% to {r.resist.chaos}%, and life. A full answer names Dexterity and a gem that stops."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Use the same method on another build and another job.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      },
+      "g": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "In the level 70 build, which slots hold the lightning resistance? Say what happens when each one goes.",
+     "steps": [
+      "Read the items, and find each line with Lightning Resistance.",
+      "Take them off one at a time. Read Lightning Resistance and Lightning Max Hit.",
+      "Write which one you would change last."
+     ],
+     "key": "Three slots hold it: Body Armour, Gloves and Belt. Without the Body Armour lightning resistance is {b.resist.lightning}%, without the Belt {e.resist.lightning}%, and without the Gloves {g.resist.lightning}%, where {o.resist.lightning}% is the cap. Lightning Max Hit falls from {o.maxHit.lightning} to {b.maxHit.lightning}, {e.maxHit.lightning} and {g.maxHit.lightning}. So a new item in one of these slots must bring lightning resistance, or another slot must. A full answer finds all three and gives the numbers. Two of three is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the job of each of your ten slots, in three words for each.",
+  "rule": "Then search for one item that does the job of the weakest slot."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of a slot"
+  },
+  {
+   "number": "2",
+   "from": "The name of a slot"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "poedb: README",
+   "url": "https://poedb.tw/us/README"
+  },
+  {
+   "name": "poe.ninja builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "Faster Attacks"
+  }
+ ]
+}
