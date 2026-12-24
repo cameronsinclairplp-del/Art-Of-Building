@@ -57,16 +57,6 @@
      "+35 to Strength"
     ]
    ]
-  },
-  "both": {
-   "do": [
-    [
-     "setLine",
-     "Ring 2",
-     "+35 to Dex",
-     "+35 to Dexterity\n16% increased Cast Speed\n47% increased Mana Regeneration Rate"
-    ]
-   ]
   }
  },
  "idea": {
@@ -280,23 +270,30 @@
          "setLine",
          "Ring 2",
          "+35 to Dex",
-         "+35 to Dexterity\n16% increased Cast Speed\n47% increased Mana Regeneration Rate"
+         "16% increased Cast Speed"
+        ],
+        [
+         "setLine",
+         "Ring 2",
+         "Chaos Res",
+         "47% increased Mana Regeneration Rate"
         ]
        ]
       }
      },
-     "ask": "“Twin Coil” gets two lines of “Death Coil”: 16% Cast Speed and 47% Mana Regeneration Rate. What does Mana Regen become?",
+     "ask": "“Twin Coil” loses its two suffixes for two of “Death Coil”: 16% Cast Speed and 47% Mana Regeneration Rate. What does Mana Regen become?",
      "predict": "First write if it will pay for the extra Cast Speed.",
      "steps": [
-      "Items tab: edit “Twin Coil”, and add both lines.",
-      "Read Mana Regen, the mana cost and Hit DPS."
+      "Items tab: edit “Twin Coil”. Change the Dexterity line into “16% increased Cast Speed”.",
+      "Change the Chaos Resistance line into “47% increased Mana Regeneration Rate”.",
+      "Read Mana Regen, the mana cost, Hit DPS and Dexterity."
      ],
      "answer": {
       "number": "now.manaRegenPerSecond",
       "label": "Mana Regen"
      },
      "hint": "It was {base.manaRegenPerSecond|1}.",
-     "why": "Mana Regen rises to {now.manaRegenPerSecond|1} each second, and the mana cost only to {now.manaCostPerSecond|1}. Hit DPS rises by {now.hitDps % base.hitDps}. So the new ring pays for its own Cast Speed. That is why a recombinator is worth a try with these two rings."
+     "why": "Mana Regen rises to {now.manaRegenPerSecond|1} each second, and the mana cost only to {now.manaCostPerSecond|1}. Hit DPS rises by {now.hitDps % base.hitDps}. So the ring pays for its own Cast Speed. But Dexterity falls to {now.dex}, and her gems need {now.dexNeeded}. A recombinator keeps three suffixes at most, so count what goes."
     },
     {
      "runs": {
