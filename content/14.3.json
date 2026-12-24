@@ -128,7 +128,7 @@
  "diagram": {
   "view": "tiles",
   "title": "Which stage is missing?",
-  "intro": "This finished level 97 build loses one stage at a time. See which mark falls.",
+  "intro": "This finished level 97 build loses one stage at a time. The tree is not in this list. See which number falls.",
   "alt": "Combined DPS and the lowest elemental maximum hit of the level 97 build, complete and with one stage missing.",
   "controls": [
    {
@@ -249,7 +249,7 @@
  },
  "build": {
   "file": "builds/practice/arc.xml",
-  "name": "Elementalist, level {base.level}",
+  "name": "Inquisitor, level {base.level}",
   "steps": [
    "Copy the build code.",
    "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
@@ -306,7 +306,7 @@
       "label": "Missing maximum hit"
      },
      "hint": "The build has only about a half of the mark.",
-     "why": "She has {now.lowestElementalMaxHit}, so the defence must almost double. Her Combined DPS is {now.combinedDps}, so that is not half of its mark. This build needs work in both places."
+     "why": "She has {now.lowestElementalMaxHit}, so the defence must almost double. Her Combined DPS is {now.combinedDps}, which is less than half of that mark. This build needs work in both places."
     }
    ]
   },
@@ -408,10 +408,15 @@
     {
      "ask": "She wears the Shield and the Body Armour of the level 92 build. The lowest elemental maximum hit goes only to {sh.lowestElementalMaxHit}. Why so little?",
      "steps": [
-      "Compare armour, life and the resistances before and after.",
+      "Import the level 92 build. Copy its Shield and its Body Armour with Ctrl + C.",
+      "Import the build of this lesson again. Paste both, and wear them.",
+      "Compare armour, life, energy shield and the resistances before and after.",
       "Think of the damage types of this mark."
      ],
-     "key": "Armour does not stop elemental hits, and the new items bring mostly armour. It rises from {base.raw.Armour} to {sh.raw.Armour}. Life even falls from {base.life} to {sh.life}. The resistances are at 75% before and after, so they do not help more. An elemental maximum hit rises with life, energy shield, a higher maximum resistance and less damage taken. A full answer says that armour is for physical hits, and names one thing that works. An answer such as “the items are bad” is wrong."
+     "key": "Armour does not stop elemental hits, and the new items bring mostly armour. It rises from {base.raw.Armour} to {sh.raw.Armour}. Life falls from {base.life} to {sh.life}, and energy shield rises from {base.energyShield} to {sh.energyShield}. Together they are almost the same. The resistances are at 75% before and after, so they do not help more. An elemental maximum hit rises with life, energy shield, a higher maximum resistance and less damage taken. A full answer says that armour is for physical hits, and names one thing that works. An answer such as “the items are bad” is wrong.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
