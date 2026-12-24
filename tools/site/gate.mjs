@@ -170,7 +170,7 @@ export function caseProblems(c, marking, fresh) {
   return bad;
 }
 
-/** Everything that is wrong with the topic checks in content/course.json. ids are the live lessons. */
+/** Everything that is wrong with the topic checks in content/course.json. ids are the live lessons. A topic with fewer than five lessons uses a lesson for two questions. */
 export function checkProblems(ids, topics = map.topics) {
   const bad = [];
   for (const t of topics) {
@@ -178,7 +178,8 @@ export function checkProblems(ids, topics = map.topics) {
     const say = x => bad.push(`the check of topic ${t.id}: ${x}`), all = t.lessons.map((_, i) => `${t.id}.${i + 1}`), shown = t.check.flatMap(c => c.lessons);
     if (t.check.length !== 5) say(`it has ${t.check.length} questions, and it needs five`);
     for (const c of t.check) { if (!all.includes(c.from) || !ids.includes(c.from)) say(`lesson ${c.from} is not a live lesson of this topic`); if (![1, 2].includes(c.question)) say('the page can only check question 1 or 2 of a lesson'); if (!c.lessons.includes(c.from)) say(`the question from ${c.from} does not send him to ${c.from}`); }
-    for (const id of all) { const n = shown.filter(x => x === id).length; if (n !== 1) say(`lesson ${id} stands under ${n} questions, and it needs one`); if (!ids.includes(id)) say(`lesson ${id} is not live yet`); }
+    for (const id of all) { const n = shown.filter(x => x === id).length; if (n < 1 || n > 1 && all.length >= 5) say(`lesson ${id} stands under ${n} questions, and it needs one`); if (!ids.includes(id)) say(`lesson ${id} is not live yet`); }
+    t.check.forEach((c, i) => t.check.slice(0, i).some(x => x.from === c.from && x.question === c.question) && say(`it asks question ${c.question} of lesson ${c.from} two times`));
     for (const id of shown) if (!all.includes(id)) say(`${id} is not a lesson of this topic`);
   }
   return bad;
