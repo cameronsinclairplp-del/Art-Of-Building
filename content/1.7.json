@@ -195,6 +195,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type one number: the passive points that she used. Do not type the ascendancy points.",
    "versions": [
     {
      "runs": {
@@ -239,6 +240,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Total Life, with the notable taken. Do not type what the notable adds.",
    "versions": [
     {
      "runs": {
@@ -304,7 +306,7 @@
   },
   {
    "kind": "compare",
-   "guide": "My next tree points go to …, because…",
+   "about": "Name one notable. Give what each one adds, and how many points each one costs.",
    "versions": [
     {
      "ask": "Test Fire Walker against Deep Wisdom. Which one does she take first? Count the points that each one costs.",
@@ -316,10 +318,12 @@
      ],
      "key": "Fire Walker costs {fire.points - base.points} point: Hit DPS {fire.hitDps}, a rise of {fire.hitDps % base.hitDps}. The Effective Hit Pool stays. Deep Wisdom costs {wise.points - base.points} points: Effective Hit Pool {wise.effectiveHitPool}, a rise of {wise.effectiveHitPool % base.effectiveHitPool}. Hit DPS stays. Divide each rise by its points. Deep Wisdom still gives more for each point, and with {base.life} life she needs defence. So Deep Wisdom comes first. Fire Walker passes too, if the reason is damage and the answer uses the numbers and the cost."
     }
-   ]
+   ],
+   "guide": "My next tree points go to …, because…"
   },
   {
    "kind": "explain",
+   "about": "Say who the lines of this notable are for. You need no new number.",
    "versions": [
     {
      "ask": "Take the notable Lord of the Dead. Hit DPS stays at {lord.hitDps}, and Total Life stays at {lord.life}. Why does it give nothing here?",
@@ -335,6 +339,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Name one point, give Hit DPS before and after, and say what she loses with it. The report finds the point for you.",
    "versions": [
     {
      "runs": {
