@@ -1,0 +1,485 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.9",
+ "topic": 3,
+ "title": "Power, frenzy and endurance charges",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noPower": {
+   "do": [
+    [
+     "config",
+     "usePowerCharges",
+     false
+    ]
+   ]
+  },
+  "frenzy": {
+   "do": [
+    [
+     "config",
+     "useFrenzyCharges",
+     true
+    ]
+   ]
+  },
+  "endurance": {
+   "do": [
+    [
+     "config",
+     "useEnduranceCharges",
+     true
+    ]
+   ]
+  },
+  "noInsp": {
+   "do": [
+    [
+     "config",
+     "overrideInspirationCharges",
+     0
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A charge is a small bonus that she gains in a fight and soon loses again.",
+  "more": [
+   "A Power Charge gives critical strike chance. A **frenzy charge** gives speed and damage. An **endurance charge** makes the hits on her smaller.",
+   "She can hold only a few of each kind, up to a maximum.",
+   "With a tick, PoB counts the maximum.",
+   "The tick is honest only when something in the build gives the charge again and again."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three kinds of charge",
+  "intro": "This is the energy shield build. Move the Power Charges, then test the other two kinds.",
+  "alt": "Crit Chance, hits per second, Hit DPS and Effective Hit Pool of the energy shield build. One slider sets the Power Charges, and two switches add Frenzy Charges and Endurance Charges.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Power Charges",
+    "start": 2,
+    "options": [
+     {
+      "label": "One",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "config",
+        "overridePowerCharges",
+        1
+       ]
+      ],
+      "say": "One charge is always there, from Disciple of the Forbidden."
+     },
+     {
+      "label": "Three",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "config",
+        "overridePowerCharges",
+        3
+       ]
+      ],
+      "say": "More charges raise the chance, the multiplier and the damage of this build."
+     },
+     {
+      "label": "Five",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [],
+      "say": "Five is her maximum. Her tree gives one each second while she uses her skill."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Frenzy Charges",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "No tick, so PoB counts none."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "config",
+        "useFrenzyCharges",
+        true
+       ]
+      ],
+      "say": "More speed and more damage. But nothing in her build gives a Frenzy Charge."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Endurance Charges",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "No tick, so PoB counts none."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "config",
+        "useEnduranceCharges",
+        true
+       ]
+      ],
+      "say": "Only the defence moves. Nothing in her build gives an Endurance Charge."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Crit Chance",
+    "stat": "raw.PreEffectiveCritChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "Her Power Charges at level {base.level}",
+  "lines": [
+   "With all her Power Charges, Hit DPS is {base.hitDps} and Crit Chance is {base.raw.PreEffectiveCritChance|1}%.",
+   "Without the tick, Hit DPS is {noPower.hitDps} and Crit Chance is {noPower.raw.PreEffectiveCritChance|1}%.",
+   "That is a fall of {noPower.hitDps % base.hitDps} in Hit DPS."
+  ],
+  "result": "Her tick is honest. A tree point gives her a Power Charge each second while she uses her skill."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the maximum of one kind of charge. It is a count of charges, not seconds.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How many Power Charges can she have at most?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Charges”. Click its title to open it.",
+      "Click “Power” in that box to open it too.",
+      "Read the row “Max”."
+     ],
+     "answer": {
+      "number": "now.raw.PowerChargesMax",
+      "label": "Power, Max"
+     },
+     "hint": "It is a small whole number. The row “Duration” shows seconds, so do not read that one.",
+     "why": "Every character can have 3 Power Charges. The tree point Instability adds one, so she can have {now.raw.PowerChargesMax}."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "How many Power Charges can she have at most?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Charges”. Click its title to open it.",
+      "Click “Power” in that box to open it too.",
+      "Read the row “Max”."
+     ],
+     "answer": {
+      "number": "now.raw.PowerChargesMax",
+      "label": "Power, Max"
+     },
+     "hint": "It is a small whole number. The row “Duration” shows seconds, so do not read that one.",
+     "why": "Every character can have 3 Power Charges. The tree points Overcharge and Instability add one each, so she can have {now.raw.PowerChargesMax}."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS with fewer charges. Do not type the fall in per cent.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "config",
+         "overridePowerCharges",
+         2
+        ]
+       ]
+      }
+     },
+     "ask": "Set the number of Power Charges to 2. What does Hit DPS become?",
+     "predict": "Before you type it, write what you expect: a fall of a half, or a smaller one.",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find “# of Power Charges (if not maximum)”. It stands below “Do you use Power Charges?”.",
+      "Type 2 in the box.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Keep the tick at “Do you use Power Charges?”.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Each lost charge takes some critical strike chance and some spell damage. An empty box means the maximum, so type a number only for a fight with fewer charges."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "overridePowerCharges",
+         2
+        ]
+       ]
+      }
+     },
+     "ask": "Set the number of Power Charges to 2. What does Hit DPS become?",
+     "predict": "Before you type it, write what you expect: a fall of a half, or a smaller one.",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find “# of Power Charges (if not maximum)”. It stands below “Do you use Power Charges?”.",
+      "Type 2 in the box.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Keep the tick at “Do you use Power Charges?”.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. This tree has many points that count each Power Charge, so each lost charge costs more. An empty box means the maximum."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one kind of charge, and say what it gives. Then say what is missing before she can tick it.",
+   "versions": [
+    {
+     "ask": "She has no Frenzy Charges and no Endurance Charges. Which would you look for first, and what makes its tick honest?",
+     "steps": [
+      "Empty the box of question 2. Write down Hit DPS and Effective Hit Pool.",
+      "Tick “Do you use Frenzy Charges?”. Read both numbers, then untick it.",
+      "Tick “Do you use Endurance Charges?”. Read both numbers, then untick it.",
+      "In the Tree tab, search for Frenzy Charge, then for Endurance Charge. Does a point give one?"
+     ],
+     "key": "Frenzy Charges: Hit DPS {frenzy.hitDps}, a rise of {frenzy.hitDps % base.hitDps}, and the Effective Hit Pool stays. Endurance Charges: Effective Hit Pool {endurance.effectiveHitPool}, a rise of {endurance.effectiveHitPool % base.effectiveHitPool}, and Hit DPS stays. Both choices can pass. Nothing in her build gives either charge, so both ticks are wrong today. She needs a source that works in a boss fight. A source that needs a kill gives nothing against one boss. A full answer names one charge with its number, and says that she needs a source first."
+    }
+   ],
+   "guide": "The next charge that I look for is …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say how she gains these charges, how she loses them, and why the full number is almost right. A number alone is not enough.",
+   "versions": [
+    {
+     "ask": "Inspiration gives its own charges. With 0 of them, Hit DPS falls by {noInsp.hitDps % base.hitDps}. Why may PoB count the full number for her?",
+     "steps": [
+      "In the Configuration tab, type 0 at “# of Inspiration Charges (if not maximum)”. Read Hit DPS, then empty the box.",
+      "In the Skills tab, hold the pointer over Inspiration. Read how she gains the charges, and when she loses them.",
+      "Read “Mana Cost per second” and Cast Rate on the side bar."
+     ],
+     "key": "Inspiration gives a charge each time that she spends mana on the skill. She spends mana with every pulse, {base.hitsPerSecond|1} times each second, so she has all 5 charges after about half a second. She loses them all after she has spent 800 mana. She spends {base.manaCostPerSecond|0} mana each second, so that happens about every {800 / base.manaCostPerSecond|0} seconds, and then they come back at once. So the full number is almost right, and 0 charges, with Hit DPS {noInsp.hitDps}, is almost never true. A full answer says that each pulse spends mana and gives a charge. It is a very good answer when it also names the short loss."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Answer with one whole number of charges, and prove it with Crit Chance. Hit DPS shows the same.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "p2": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "config",
+         "overridePowerCharges",
+         2
+        ]
+       ]
+      },
+      "p3": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "config",
+         "overridePowerCharges",
+         3
+        ]
+       ]
+      },
+      "none": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "config",
+         "usePowerCharges",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Ethereal Knives, with Crit Chance {before.raw.PreEffectiveCritChance}%. How many Power Charges does it need to keep that chance?",
+     "steps": [
+      "Copy and import the build of this card. Read Crit Chance and Hit DPS.",
+      "In the Configuration tab, type 1 at “# of Power Charges (if not maximum)”. Read Crit Chance.",
+      "Type 2, then 3, then 4, and read Crit Chance each time."
+     ],
+     "key": "It needs 4, and 4 is its maximum. With 3 charges, Crit Chance is {p3.raw.PreEffectiveCritChance|1}%. With 2 it is {p2.raw.PreEffectiveCritChance|1}%. Without any it is {none.raw.PreEffectiveCritChance|1}%, and Hit DPS falls from {before.hitDps} to {none.hitDps}. So this build has nothing to spare: it needs all its charges in the whole fight. Its own critical strikes give the charges, through the tree point Unstable Infusion. A full answer says 4, and gives the lower chance with 3 charges."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "For each charge that you tick, write what gives it to you. Then write how often that happens.",
+  "rule": "First the source, then the tick. A charge that needs a kill does not count against one boss."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "A test value for the number of Power Charges, and the number of a question"
+  },
+  {
+   "number": "3",
+   "from": "PoB src/Data/Misc.lua: a character can have 3 Power Charges without help"
+  },
+  {
+   "number": "0",
+   "from": "A test value for the number of Inspiration Charges"
+  },
+  {
+   "number": "1",
+   "from": "A test value for the number of Power Charges"
+  },
+  {
+   "number": "5",
+   "from": "PoB src/Modules/CalcPerform.lua: InspirationChargesMax is 5"
+  },
+  {
+   "number": "800",
+   "from": "PoB src/Data/Skills/sup_str.lua: Inspiration at level 20, Lose all Inspiration Charges after Spending a total of 800 Mana"
+  },
+  {
+   "number": "4",
+   "from": "The engine: PowerChargesMax of builds/practice/ethereal-knives.xml"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Frenzy charge",
+   "meaning": "A charge that gives a little more speed and a little more damage for some seconds."
+  },
+  {
+   "name": "Endurance charge",
+   "meaning": "A charge that makes physical hits on her smaller for some seconds, and raises her resistances to the elements."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "poedb: Endurance charge",
+   "url": "https://poedb.tw/us/Endurance_charge"
+  },
+  {
+   "name": "poedb: Inspiration Support",
+   "url": "https://poedb.tw/us/Inspiration_Support"
+  }
+ ],
+ "options": [
+  "Number of Power Charges",
+  "Frenzy Charges",
+  "Endurance Charges",
+  "Number of Endurance Charges",
+  "Number of Inspiration Charges"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
