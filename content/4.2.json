@@ -1,0 +1,483 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.2",
+ "topic": 4,
+ "title": "Good numbers: base damage, cast time, critical strike chance",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "fp": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Freezing Pulse"
+    ]
+   ]
+  },
+  "lt": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Lightning Tendrils"
+    ]
+   ]
+  },
+  "sb": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Storm Burst"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Three lines on a spell gem set how much damage it can reach: base damage, cast time and critical strike chance.",
+  "more": [
+   "Base damage works together with damage effectiveness, the share of added damage that the spell takes.",
+   "A short cast time gives more hits. So each hit can be smaller.",
+   "A high critical strike chance on the gem makes every bonus to that chance larger.",
+   "Read all three lines. One good line alone proves nothing."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four spells in one build",
+  "intro": "The support gems, items and tree stay the same. Only the spell changes. See which line makes each spell strong or weak.",
+  "alt": "Hit DPS, average hit, hits per second and critical strike chance for four spells in one build with the same items.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Spell",
+    "options": [
+     {
+      "label": "Freezing Pulse",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Arc",
+        "Freezing Pulse"
+       ]
+      ],
+      "say": "Freezing Pulse has the best critical strike chance on the gem: 7.5%."
+     },
+     {
+      "label": "Spark",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Arc",
+        "Spark"
+       ]
+      ],
+      "say": "Spark has more damage effectiveness than Arc: 190% against 120%."
+     },
+     {
+      "label": "Ball Lightning",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Arc",
+        "Ball Lightning"
+       ]
+      ],
+      "say": "Ball Lightning has small base damage and only 60% damage effectiveness. PoB counts one hit for each cast."
+     },
+     {
+      "label": "Ice Nova",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Arc",
+        "Ice Nova"
+       ]
+      ],
+      "say": "Ice Nova has a good critical strike chance, but a slow cast of 0.70 seconds."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Average hit",
+    "stat": "averageHit"
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "Arc against Freezing Pulse, in the same build",
+  "lines": [
+   "Freezing Pulse has a critical strike chance of 7.5% on the gem. Arc has 6%.",
+   "Its base damage is also larger: {fp.gem.own|0} against {base.gem.own|0}.",
+   "But this build has {base.increased.lightning|0}% “increased” damage for lightning, and only {base.increased.cold|0}% for cold.",
+   "Hit DPS is {fp.hitDps} with Freezing Pulse, and {base.hitDps} with Arc."
+  ],
+  "result": "The gem lines set what is possible. The build decides if the spell gets there."
+ },
+ "build": {
+  "file": "builds/practice/arc.xml",
+  "name": "Inquisitor with Arc, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the highest damage in the line “Deals … Lightning Damage” on the gem. Do not type Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemLine",
+         "Arc",
+         "Deals",
+         2
+        ]
+       ]
+      }
+     },
+     "ask": "The gem Arc has a line with its base damage. What is the highest number in that line?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Arc.",
+      "Hold the pointer over the gem Arc.",
+      "Find the line “Deals … to … Lightning Damage”.",
+      "Read Cast Time, Critical Strike Chance and “Effectiveness of Added Damage” too."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Highest base damage on the gem"
+     },
+     "hint": "The line has two numbers. Type the second one, which has four digits.",
+     "why": "One hit of Arc starts between a small number and {now.gemLine}, so the average is {now.gem.own|0}. Its damage effectiveness is {now.gem.effectiveness|0}%. Its cast time is {now.gem.castTime|2} seconds, and its critical strike chance is 6%. These three lines are the start of every comparison."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemLine",
+         "Lightning Tendrils",
+         "Deals",
+         2
+        ]
+       ]
+      }
+     },
+     "ask": "The gem Lightning Tendrils has a line with its base damage. What is the highest number in that line?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over the gem Lightning Tendrils.",
+      "Find the line “Deals … to … Lightning Damage”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Highest base damage on the gem"
+     },
+     "hint": "The line has two numbers. Type the second one, which has four digits.",
+     "why": "One pulse starts between a small number and {now.gemLine}, so the average is {now.gem.own|0}. The cast time is only {now.gem.castTime|1} seconds, so she deals this many times each second."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS, after you swap the skill gem. Keep the same gem level.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Lightning Tendrils"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Lightning Tendrils in the place of Arc. What does Hit DPS become?",
+     "predict": "Look at the lines of both gems first. Then write higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Arc.",
+      "Click the name Arc. Type Lightning Tendrils, and choose the normal gem.",
+      "Check that its Level is 20.",
+      "Read Hit DPS and Cast Rate on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be higher than {base.hitDps}. Take the normal gem, without “of Eccentricity”.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The cast time falls from 0.60 to 0.20 seconds. So she hits {now.hitsPerSecond|2} times each second, and not {base.hitsPerSecond|2} times."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Arc"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Arc in the place of Lightning Tendrils. What does Hit DPS become?",
+     "predict": "Look at the lines of both gems first. Then write higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click the name Lightning Tendrils. Type Arc, and choose it.",
+      "Check that its Level is 20 and its Quality is 20.",
+      "Read Hit DPS and Cast Rate on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be lower than {before.hitDps}. Check the Level and the Quality.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Arc has a cast time of 0.60 seconds, so she hits {now.hitsPerSecond|2} times each second and not {before.hitsPerSecond|2} times."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name one skill for a boss and one for a map full of enemies. Give Hit DPS, the mana cost and one line about her place.",
+   "versions": [
+    {
+     "ask": "In this build, Arc jumps between many enemies. Lightning Tendrils hits only close in front. Which one is for a boss, and which one is for a map?",
+     "steps": [
+      "With Arc, write down Hit DPS and “Mana Cost per second”.",
+      "With Lightning Tendrils, write down the same two numbers.",
+      "Read the text of both gems. Look for how far each one reaches."
+     ],
+     "key": "Arc: Hit DPS {base.hitDps}, mana cost {base.manaCostPerSecond|1} each second. Lightning Tendrils: Hit DPS {lt.hitDps}, mana cost {lt.manaCostPerSecond|1}. Lightning Tendrils is stronger against one boss and costs about half the mana. But the character must stand close and hold the button. Arc reaches far, jumps from enemy to enemy, and needs no aim. So Lightning Tendrils fits a boss, and Arc fits a map. Another choice passes when the reason uses Hit DPS and the place where the character must stand."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name what the gem gives too little of. Its cast time and critical strike chance are not the reason.",
+   "versions": [
+    {
+     "ask": "Storm Burst has the same cast time and critical strike chance as Lightning Tendrils. Why does it show so little Hit DPS here?",
+     "steps": [
+      "Put Storm Burst in the place of the skill gem. Read Hit DPS.",
+      "Hold the pointer over the gem. Read “Effectiveness of Added Damage”.",
+      "Compare it with Lightning Tendrils, which has {lt.gem.effectiveness|0}%."
+     ],
+     "key": "Storm Burst shows {sb.hitDps}, and Lightning Tendrils shows {lt.hitDps}. Both have a cast time of 0.20 seconds and a critical strike chance of 6%. But Storm Burst has a damage effectiveness of {sb.gem.effectiveness|0}%, where Lightning Tendrils has {lt.gem.effectiveness|0}%. Its base damage is small too: {sb.gem.own|0} for one hit, against {lt.gem.own|0}. So each hit starts from very little, and every bonus multiplies that small start. Storm Burst also turns only half of its physical damage into lightning, so half of it misses the lightning bonuses. A full answer names the damage effectiveness or the base damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write your guess before you test: above or below Arc. Then give Hit DPS and the line that decided it.",
+   "versions": [
+    {
+     "runs": {
+      "fb": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Fireball"
+        ]
+       ]
+      }
+     },
+     "ask": "Fireball has a cast time of 0.75 seconds, 5% critical strike chance and 480% damage effectiveness. Is it above or below Arc in this build?",
+     "steps": [
+      "Write down your guess and one reason.",
+      "Put Fireball in the place of the skill gem. Set its Level to 20.",
+      "Read Hit DPS, Cast Rate and Effective Crit Chance."
+     ],
+     "key": "Fireball shows {fb.hitDps}, which is {fb.hitDps % base.hitDps} below Arc. Its damage effectiveness is four times as high, and its base damage is {fb.gem.own|0} against {base.gem.own|0}. But it hits {fb.hitsPerSecond|2} times each second against {base.hitsPerSecond|2}. Its critical strike chance is {fb.critChance|1}% against {base.critChance|1}%. And it deals fire damage, so it gets {fb.increased.fire|0}% “increased” damage and not {base.increased.lightning|0}%. A wrong guess passes when the answer then names the slow cast, the critical strike chance or the damage type as the reason."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take your main skill and one other skill that you like. Write down their three lines.",
+  "rule": "Compare the three lines before you compare two builds. Then ask which damage type your items help."
+ },
+ "facts": [
+  {
+   "number": "5",
+   "from": "PoB act_int.lua: the critical strike chance of Fireball"
+  },
+  {
+   "number": "6",
+   "from": "PoB src/Data/Skills/act_int.lua: the critical strike chance of Arc, Lightning Tendrils and Storm Burst"
+  },
+  {
+   "number": "20",
+   "from": "The gem level and quality of the builds"
+  },
+  {
+   "number": "60",
+   "from": "PoB act_int.lua: the damage effectiveness of Ball Lightning"
+  },
+  {
+   "number": "120",
+   "from": "PoB act_int.lua: the damage effectiveness of Arc"
+  },
+  {
+   "number": "190",
+   "from": "PoB act_int.lua: the damage effectiveness of Spark"
+  },
+  {
+   "number": "480",
+   "from": "PoB act_int.lua: the damage effectiveness of Fireball at gem level 20"
+  },
+  {
+   "number": "7.5",
+   "from": "PoB act_int.lua: the critical strike chance of Freezing Pulse"
+  },
+  {
+   "number": "0.60",
+   "from": "PoB act_int.lua: the cast time of Arc"
+  },
+  {
+   "number": "0.20",
+   "from": "PoB act_int.lua: the cast time of Lightning Tendrils and Storm Burst"
+  },
+  {
+   "number": "0.75",
+   "from": "PoB act_int.lua: the cast time of Fireball"
+  },
+  {
+   "number": "0.70",
+   "from": "PoB act_int.lua: the cast time of Ice Nova"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "poedb: Arc",
+   "url": "https://poedb.tw/us/Arc"
+  },
+  {
+   "name": "poedb: Spark",
+   "url": "https://poedb.tw/us/Spark"
+  },
+  {
+   "name": "poedb: Ball Lightning",
+   "url": "https://poedb.tw/us/Ball_Lightning"
+  },
+  {
+   "name": "poedb: Ice Nova",
+   "url": "https://poedb.tw/us/Ice_Nova"
+  },
+  {
+   "name": "poedb: Freezing Pulse",
+   "url": "https://poedb.tw/us/Freezing_Pulse"
+  },
+  {
+   "name": "poedb: Storm Burst",
+   "url": "https://poedb.tw/us/Storm_Burst"
+  },
+  {
+   "name": "poedb: Fireball",
+   "url": "https://poedb.tw/us/Fireball"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Freezing Pulse",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FreezingPulse.webp",
+   "alt": "Freezing Pulse"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Spark",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Spark.webp",
+   "alt": "Picture of Spark"
+  },
+  {
+   "name": "Ball Lightning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BallLightning.webp",
+   "alt": "Ball Lightning"
+  },
+  {
+   "name": "Ice Nova",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceNova.webp",
+   "alt": "Ice Nova"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Storm Burst",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/StormBurst.webp",
+   "alt": "Storm Burst"
+  },
+  {
+   "name": "Fireball",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Fireball.webp",
+   "alt": "Fireball"
+  }
+ ]
+}
