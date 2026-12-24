@@ -1,0 +1,387 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.6",
+ "topic": 11,
+ "title": "Ring around a fractured modifier",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "c": {
+   "do": [
+    [
+     "setLine",
+     "Ring 2",
+     "+23% to Chaos",
+     "+35% to Chaos Resistance"
+    ]
+   ]
+  },
+  "f": {
+   "do": [
+    [
+     "setLine",
+     "Ring 2",
+     "+23% to Chaos",
+     "+35% to Chaos Resistance\n16% increased Cast Speed"
+    ]
+   ]
+  },
+  "nd": {
+   "do": [
+    [
+     "setLine",
+     "Ring 2",
+     "+35 to Dex",
+     "16% increased Cast Speed"
+    ],
+    [
+     "setLine",
+     "Ring 2",
+     "+23% to Chaos",
+     "+35% to Chaos Resistance"
+    ]
+   ]
+  },
+  "nl": {
+   "do": [
+    [
+     "setLine",
+     "Ring 2",
+     "+92 to max",
+     "16% increased Cast Speed"
+    ],
+    [
+     "setLine",
+     "Ring 2",
+     "+23% to Chaos",
+     "+35% to Chaos Resistance"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A ring has three prefixes and three suffixes. Good rings need several rare lines at once.",
+  "more": [
+   "So buy the rarest line first, as a Fractured modifier. It never leaves the ring.",
+   "Then use an Essence for the second line, because an Essence always brings its own line.",
+   "Now chance has to find only the easy lines, and the bench can add the last one."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Build a ring, line by line",
+  "intro": "This is Ring 1 of the level 70 build. Add the lines in the order of the craft.",
+  "alt": "A swap sheet of the level 70 build. Its Ring 1 gets chaos resistance, cast speed and Dexterity, one step after the other.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Step",
+    "options": [
+     {
+      "label": "The ring as it is",
+      "build": "builds/practice/level-70.xml",
+      "do": []
+     },
+     {
+      "label": "Chaos line, no Dexterity",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Ring 1",
+        "+30 to Dex",
+        "+35% to Chaos Resistance"
+       ]
+      ],
+      "say": "Look at the repair list. A requirement is not met."
+     },
+     {
+      "label": "Chaos line and cast speed, no Dexterity",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Ring 1",
+        "+30 to Dex",
+        "+35% to Chaos Resistance\n16% increased Cast Speed"
+       ]
+      ],
+      "say": "Two strong lines, but the same hole."
+     },
+     {
+      "label": "All lines",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Ring 1",
+        "+30 to Dex",
+        "+35% to Chaos Resistance\n16% increased Cast Speed\n+30 to Dexterity"
+       ]
+      ],
+      "say": "The hole is closed. Both strong lines stay."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "The ring that she wants",
+  "lines": [
+   "“Twin Coil” has Dexterity, life and a middle tier of chaos resistance.",
+   "The best tier of the chaos line lifts Chaos Max Hit by {c.maxHit.chaos % base.maxHit.chaos}.",
+   "A cast speed line lifts Hit DPS by {f.hitDps % c.hitDps} more."
+  ],
+  "result": "She has an open suffix. So all four lines fit on one ring."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Chaos Resistance on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Chaos Resistance",
+    "number": "base.resist.chaos"
+   },
+   {
+    "label": "Dexterity",
+    "number": "base.dex"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Take a line away, and read what the build misses. That line has to be on the new ring.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+35 to Dex",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "The new ring has no Dexterity line. How much Dexterity does she have then?",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and remove the Dexterity line.",
+      "Read Dexterity."
+     ],
+     "answer": {
+      "number": "now.dex",
+      "label": "Dexterity"
+     },
+     "hint": "She needs {base.dexNeeded}, and this is less.",
+     "why": "She has {now.dex}, and she needs {base.dexNeeded}. So a gem or an item stops working. The new ring must bring Dexterity too, or another item must. That is a line to plan before the craft."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+23% to Chaos",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "The new ring has no chaos line. How much Chaos Resistance does she have then?",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and remove the chaos line.",
+      "Read Chaos Resistance."
+     ],
+     "answer": {
+      "number": "now.resist.chaos",
+      "label": "Chaos Resistance"
+     },
+     "hint": "It was {base.resist.chaos}%.",
+     "why": "She has {now.resist.chaos}%, and Chaos Max Hit falls by {now.maxHit.chaos % base.maxHit.chaos}. So the ring has to bring chaos resistance again. The best tier is rare, and that makes it the line to buy as a Fractured modifier."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Put one better line on the ring, and type the number that it changes.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+23% to Chaos",
+         "+23% to Chaos Resistance\n16% increased Cast Speed"
+        ]
+       ]
+      }
+     },
+     "ask": "“Twin Coil” gets “16% increased Cast Speed” in its open suffix. What does Hit DPS become?",
+     "predict": "First write if a ring can bring more than 5% damage.",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and add the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises to {now.manaCostPerSecond|1} each second, and she gets back {now.manaRegenPerSecond|1}. So she can still pay. A Deafening Essence of Zeal always brings a line like this."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+23% to Chaos",
+         "+35% to Chaos Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "The chaos line of “Twin Coil” becomes “+35% to Chaos Resistance”. What does Chaos Max Hit become?",
+     "predict": "First write if 12% more resistance gives about 12% more, or far more.",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and change the line.",
+      "Read Chaos Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.chaos",
+      "label": "Chaos Max Hit"
+     },
+     "hint": "It was {base.maxHit.chaos}.",
+     "why": "Chaos Max Hit rises by {now.maxHit.chaos % base.maxHit.chaos}. She goes from {base.resist.chaos}% to {now.resist.chaos}%. Near the cap each point is worth more, because it takes a larger part of what still hits her."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Count how many lines chance has to find. The bench line is certain, and a locked line is certain.",
+   "versions": [
+    {
+     "ask": "The base has the chaos line locked. You use Deafening Essences of Zeal. Should chance bring life and Dexterity, or only life?",
+     "steps": [
+      "Open [the calculator for life only](https://beta.craftofexile.com/?game=poe1&group=13&class=94&item=764&method=3%2C15&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvUmluZ3MvUmluZzEyIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoicmFyZSIsImlmIjpbXSwiaXAiOltbMTZdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIxMTk4IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Choose Zeal, then Deafening. Read “Success chance”.",
+      "Do the same [for life and Dexterity](https://beta.craftofexile.com/?game=poe1&group=13&class=94&item=764&method=3%2C15&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvUmluZ3MvUmluZzEyIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoicmFyZSIsImlmIjpbXSwiaXAiOltbMTZdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIxMTk4IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiOTUxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D)."
+     ],
+     "key": "Only life: 1 out of 5 tries. Life and Dexterity: 1 out of 30, and that is with two free suffixes. On her ring the locked line and the Essence line take two suffixes, so only one is free. So chance should bring life, and the Crafting bench adds Dexterity in the last suffix. Stop only when that suffix is still open. The site does not count the locked line, so real numbers are a little higher. A full answer has both odds and names the bench."
+    }
+   ],
+   "guide": "I leave … to chance, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare what she pays each second with what she gets back.",
+   "versions": [
+    {
+     "ask": "The finished ring makes the skill faster, so it costs more mana. Is that safe for her?",
+     "steps": [
+      "Put all four lines on the ring. Read Mana Cost per second and Mana Regen.",
+      "Write the space between the two numbers."
+     ],
+     "key": "Yes. The cost goes from {base.manaCostPerSecond|1} to {f.manaCostPerSecond|1} each second, and she gets back {f.manaRegenPerSecond|1}. So {f.manaRegenPerSecond - f.manaCostPerSecond|1} is left. That is less space than before, but it is enough. The next cast speed line would take more of it. A full answer has both numbers and the space between them. An answer that only says “she has much mana” is half."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Compare the long way, the short way and the shop. Each one needs a number.",
+   "versions": [
+    {
+     "ask": "You want the ring with all lines: chaos resistance, cast speed, life and Dexterity. Craft it from any base, craft it on a locked base, or buy it?",
+     "steps": [
+      "Open [the calculator for a plain base](https://beta.craftofexile.com/?game=poe1&group=13&class=94&item=764&method=3%2C15&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvUmluZ3MvUmluZzEyIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoicmFyZSIsImlmIjpbXSwiaXAiOltbMTZdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIxMTk4IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiMTIxNyIsInQiOjEsImIiOnRydWUsInMiOm51bGx9XX1d). Choose Zeal, then Deafening. Read “Expected costs”.",
+      "On the [trade site](https://www.pathofexile.com/trade), read two prices: the base with a Fractured chaos line, and a finished ring."
+     ],
+     "key": "From a plain base: 1 out of 1,093 tries, so more than a thousand Essences. On a locked base: about 5 tries or a few more, and one bench craft. So the locked base is worth up to the price of a thousand Essences. Now add the price of the base and about ten Essences, and compare with a finished ring. Take the lower one. A full answer has three numbers: the plain craft, the locked craft and the finished ring. An answer without a price is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Search the trade site for your rarest ring line as a Fractured modifier.",
+  "rule": "Write the four lines of your next ring, and mark the one that is hardest to get."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of the slot, and one success"
+  },
+  {
+   "number": "5",
+   "from": "Craft of Exile calculator on 24 December 2026: Two-Stone Ring, Deafening Essence of Zeal, life"
+  },
+  {
+   "number": "12",
+   "from": "35 less 23"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModExplicit.lua: cast speed on a ring"
+  },
+  {
+   "number": "30",
+   "from": "Craft of Exile calculator on 24 December 2026: the same ring, life and Dexterity"
+  },
+  {
+   "number": "35",
+   "from": "PoB src/Data/ModExplicit.lua: the best tier of chaos resistance"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "1,093",
+   "from": "Craft of Exile calculator on 24 December 2026: the same ring, life, Dexterity and the best chaos tiers"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Essence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Essence.lua"
+  },
+  {
+   "name": "poedb: Fractured item",
+   "url": "https://poedb.tw/us/Fractured_item"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Deafening Essence of Zeal",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Zeal7.webp",
+   "alt": "Deafening Essence of Zeal"
+  }
+ ]
+}
