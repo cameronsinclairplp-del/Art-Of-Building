@@ -72,8 +72,8 @@
    "build": "builds/practice/level-70.xml",
    "do": [
     [
-     "gemOff",
-     "Arcane Surge"
+     "flaskOff",
+     "Flask 1"
     ]
    ]
   },
@@ -88,7 +88,7 @@
   }
  },
  "idea": {
-  "sentence": "PoB shows one second of a fight: she stands still, each flask works, and each button is pressed.",
+  "sentence": "PoB shows one second of a fight: she stands still, each flask works, and each button works.",
   "more": [
    "A real fight has other seconds. Then both numbers are lower.",
    "So your numbers depend on your feet and on your buttons too.",
@@ -111,16 +111,15 @@
       "do": []
      },
      {
-      "label": "She walks",
+      "label": "Her Lightning Golem is dead",
       "build": "builds/practice/level-97.xml",
       "do": [
        [
-        "config",
-        "conditionStationary",
-        0
+        "gemOff",
+        "Summon Lightning Golem"
        ]
       ],
-      "say": "Some things work only while she stands still."
+      "say": "The golem gave her Cast Speed."
      },
      {
       "label": "Her first flask is empty",
@@ -232,7 +231,8 @@
       }
      },
      "hint": "“Stationary” is another word for standing still.",
-     "why": "“Time spent stationary” tells PoB that she stands still. Arctic Armour needs it: “take less Fire and Physical damage while stationary”. When she walks, this protection is gone."
+     "why": "“Time spent stationary” tells PoB that she stands still. Arctic Armour needs it: “take less Fire and Physical damage while stationary”. When she walks, this protection is gone.",
+     "about": "Find the option that is about where she stands. Look at the Configuration tab only."
     },
     {
      "runs": {
@@ -264,7 +264,8 @@
       }
      },
      "hint": "The number is 4 now.",
-     "why": "“Stages” holds it. The Sigil gets stages while she spends mana on it. When she leaves the Sigil, the number is 0 for her. So PoB is right only while she stays there."
+     "why": "“Stages” holds it. The Sigil gets stages while she spends mana on it. When she leaves the Sigil, the number is 0 for her. So PoB is right only while she stays there.",
+     "about": "Find the option that holds the strength of the Sigil. Look at the Configuration tab only."
     }
    ]
   },
@@ -288,7 +289,8 @@
      "predict": "First write if this button gives damage, defence or both.",
      "steps": [
       "Configuration tab: set Stages of Sigil of Power to 0.",
-      "Read Effective Hit Pool and Hit DPS."
+      "Read Effective Hit Pool and Hit DPS.",
+      "Set Stages back to 4."
      ],
      "answer": {
       "number": "now.effectiveHitPool",
@@ -318,7 +320,8 @@
      "predict": "First write if this button gives damage, defence or both.",
      "steps": [
       "Configuration tab: set Stages of Sigil of Power to 0.",
-      "Read Hit DPS and Effective Hit Pool."
+      "Read Hit DPS and Effective Hit Pool.",
+      "Set Stages back to 4."
      ],
      "answer": {
       "number": "now.hitDps",
@@ -337,7 +340,7 @@
      "ask": "You can press only one flask before the boss hits. Diamond Flask or Granite Flask?",
      "steps": [
       "Items tab: untick the Diamond Flask. Read Hit DPS and the pool.",
-      "Tick it, and do the same with the Granite Flask."
+      "Tick it, and do the same with the Granite Flask. Tick that one again too."
      ],
      "key": "Without the Diamond Flask, Hit DPS falls by {d.hitDps % base.hitDps}, and the pool does not move. Without the Granite Flask, the pool falls by {g.effectiveHitPool % base.effectiveHitPool}, and Hit DPS does not move. Both answers can be right. Before a large physical hit, the Granite Flask comes first. While the boss does nothing, the Diamond Flask comes first. A full answer has both numbers, and names the moment. An answer without a moment is half."
     }
@@ -352,23 +355,24 @@
      "ask": "Her Lightning Golem dies in the fight. What happens to her skill after some seconds?",
      "steps": [
       "Skills tab: turn Summon Lightning Golem off.",
-      "Read Mana Cost per second and Mana Regen."
+      "Read Mana Cost per second and Mana Regen.",
+      "Turn the golem on again."
      ],
-     "key": "The skill stops. Without the golem, the mana cost is {go.manaCostPerSecond|1} each second, and only {go.manaRegenPerSecond|1} comes back. With the golem it is {base.manaCostPerSecond|1} against {base.manaRegenPerSecond|1}. The cost falls a little, because she attacks more slowly. But the mana that comes back falls by a half. So her mana runs out, and a skill without mana does nothing. She has to summon the golem again. A full answer has both pairs of numbers, and says that the skill stops."
+     "key": "The skill stops. Without the golem, the mana cost is {go.manaCostPerSecond|1} each second, and only {go.manaRegenPerSecond|1} comes back. With the golem it is {base.manaCostPerSecond|1} against {base.manaRegenPerSecond|1}. The cost falls a little, because she casts more slowly. But the mana that comes back falls by a half. So her mana runs out, and a skill without mana does nothing. She has to summon the golem again. A full answer has both pairs of numbers, and says that the skill stops."
     }
    ]
   },
   {
    "kind": "transfer",
-   "about": "Order the buttons by what they hold. The largest loss comes first.",
+   "about": "First comes the button whose loss stops her skill. Order the other two by Hit DPS.",
    "versions": [
     {
-     "ask": "On the level 70 build: in which order do you prepare a fight? Use Sigil of Power, Arcane Surge and Summon Lightning Golem.",
+     "ask": "On the level 70 build: in which order do you prepare a fight? Use Sigil of Power, the Diamond Flask and Summon Lightning Golem.",
      "steps": [
-      "Import the level 70 build. Turn one button off, and read Hit DPS and Mana Regen.",
-      "Do this for each of the three. Write your order."
+      "Import the level 70 build. Take one of the three away, and read Hit DPS and Mana Regen.",
+      "Give it back, and do the same with the next. Write your order."
      ],
-     "key": "First the golem, before the fight starts, because it stays. Without it Mana Regen falls to {g7.manaRegenPerSecond|1}, and the skill costs {g7.manaCostPerSecond|1}. Then Sigil of Power: without it Hit DPS falls by {s7.hitDps % o7.hitDps}, and the pool by {s7.effectiveHitPool % o7.effectiveHitPool}. Then Arcane Surge: without it Hit DPS falls by {a7.hitDps % o7.hitDps}. A full answer has an order, and one number for each button. Another order is right when its reason has a number."
+     "key": "First the golem, before the fight starts, because it stays. Without it Mana Regen falls to {g7.manaRegenPerSecond|1}, and the skill costs {g7.manaCostPerSecond|1}. Then Sigil of Power: without it Hit DPS falls by {s7.hitDps % o7.hitDps}, and the pool by {s7.effectiveHitPool % o7.effectiveHitPool}. The Diamond Flask comes last: without it Hit DPS falls by {a7.hitDps % o7.hitDps}. A full answer has an order, and one number for each button. Another order is right when its reason has a number."
     }
    ]
   }
