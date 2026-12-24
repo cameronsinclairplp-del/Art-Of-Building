@@ -1,26 +1,28 @@
 # Handoff
 
 ## Learn now
-The questions have a new form. Test it on one lesson and on the rest of case study 1, about 1 hour in all.
+Topic 1 has all its lessons, and topic 2 and case study 2 are new. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
-2. Lesson 1.5, Configuration tab: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5 (about 25 minutes). Each question screen now has the question in full, then "What this asks", then the steps and the answers.
-3. Case study 1, from question 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C1 (about 25 minutes). Your answers to questions 1 to 5 are still there. Open questions 3 and 4 again from the bar at the top, and read the new steps and the new explanation.
-4. Decide one thing: are the questions clear now? Say yes or no in the first message of the next session. For a no, say which question and what you thought it asked.
-5. The other 13 lessons of part 1 come after that, about 5 hours. Their order is in the list on Home. Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
+2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
+3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
+4. Topic 2, lessons 2.1 to 2.6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/2.1 (about 2 hours). Topic check 2 can come first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/2.
+5. Case study 2, after topic 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C2 (about 35 minutes). It is the main skill of the course in a real ladder build.
+
+Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 7: lesson 1.8, topic 2 and case study 2. It starts when the learner says that the questions are clear.
+Step 8: topic 3, lessons 3.5 to 3.12, its topic check, and case study 3.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
-- Paste: `The questions are clear. Do the next step in HANDOFF.md.`
+- Paste: `Do the next step in HANDOFF.md.`
 
-When he says that a question is still not clear, that is a repair of step 6 and not step 7. Choose Fable 5.2 on Medium, and paste what he says with: `Repair step 6 from this note. Then stop.`
+With a learner report, paste it below that line. Its repairs come first.
 
 ## Where the step is
-Step 6 is finished, and the learner said that the questions are clear. Step 7 has started. Done: lesson 1.8, lessons 2.1 to 2.6, and the topic checks of topics 1 and 2. Next: case study 2.
+Step 7 is finished. Step 8 has not started. Its first lesson is 3.5.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -48,6 +50,7 @@ Step 6 is finished, and the learner said that the questions are clear. Step 7 ha
 - Step 4, the look and the gold lessons: the design of the site, a diagram that the learner moves, and five gold lessons: 1.5 (PoB), 3.2 (damage), 4.9 (gems), 9.1 (trade-offs) and 11.1 (craft). docs/PATTERNS.md says how to copy them. The walk passes for all six lessons in light and in dark.
 - Step 5, the rest of part 1: lessons 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. The starter lesson and case study 1 are pages of the site, and each old address opens the new page.
 - Step 6, changes from the test: each question says what it asks, in the 15 lessons and in case study 1. The learner said that the questions are clear.
+- Step 7: lesson 1.8, the six lessons of topic 2, case study 2, and the checks of topics 1 and 2.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -77,6 +80,8 @@ Step 6 is finished, and the learner said that the questions are clear. Step 7 ha
 - Three changes are only for case studies: `typeModifier` types a line in Custom Modifiers, `takeOffJewel` takes a jewel out by its name, and `ignite` reads what goes into an ignite.
 - His case study answers stay under their own browser key (`store` in the file). The backup code holds them too.
 - The text of the starter lesson is in content/starter.json.
+- A topic check is five entries in `check` of its topic in content/course.json. src/Check.tsx makes the page from version 2 of question 1 or 2 of five lessons. docs/PATTERNS.md says how to add one, and `npm run check` says when a finished topic has none.
+- New changes in step 7: `part` sets the Skill Part of the main skill, whatever its name is. `flaskOff` removes the tick of one flask. docs/plan/README.md calls that change "flask".
 
 ## How the practice builds work
 - tools/builds/defs.lua holds each build: gems, items, ticks, the cause of each tick, purpose, cost level and one good choice. tools/builds/trees.lua holds the trees. `bash tools/builds/make.sh` makes everything again in about 20 seconds.
@@ -138,3 +143,10 @@ Nothing.
 - 24/12/2026, step 6: the walk looks for the question as a heading of level 2, and for the same words above the answers. Before, it looked for the question in the band.
 - 24/12/2026, step 6: after a prediction, the page says "PoB shows Hit DPS: 991,102", with the name of the number.
 - 24/12/2026, step 6: the learner had tested only the starter lesson and five questions of case study 1. So the 14 lessons got the new form without his notes on them. His learner report on them can still bring repairs.
+- 24/12/2026, step 7: PoB v2.69.1 gives the Hit DPS of one Skill Part of normal Lightning Tendrils the wrong share: a third for the normal pulse and two thirds for the Stronger Pulse. The average is right. So no lesson asks for the Hit DPS of one part. They ask for Skill Average Hit.
+- 24/12/2026, step 7: a topic check uses the second version of questions that the lessons have already. The page asks five of them, and only the first try counts. "Skip the topic" marks its lessons as done. A lesson in a check must make sense alone, so two steps of lesson 1.6 no longer say "the last question".
+- 24/12/2026, step 7: under a "Copy build code" button, the page says when the code is for the Compare tab. A tile of a diagram shows "49 times the start" when the change is above 1,000%.
+- 24/12/2026, step 7: the check grew. It stops four broken copies of a topic check. No rule became weaker.
+- 24/12/2026, step 7: the walk was wrong in one place. It expected two filled boxes on the map of each case study, but a written answer with its own box fills a third one. It now counts that box.
+- 24/12/2026, step 7: a number answer of a case study can be times a plain number, because PoB shows a critical strike multiplier of 5.05 as 505%.
+- 24/12/2026, step 7: in case study 2, eight questions are checked and two are written, as the plan says. The keystone question has a fact as its answer: The Agnostic. The engine shows only that the energy shield falls to zero.

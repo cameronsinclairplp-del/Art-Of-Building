@@ -1,0 +1,942 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C2",
+ "title": "Lightning Tendrils, taken apart",
+ "store": "case-2-lightning-tendrils",
+ "file": "builds/cases/02-lightning-tendrils.xml",
+ "topic": 2,
+ "lead": "This is a real level 95 Elementalist from the Covens ladder. She uses the main skill of this course. Find what makes her strong, and what a careless swap would break.",
+ "see": [
+  {
+   "label": "Hit DPS",
+   "value": "{base.raw.TotalDPS|m}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Hit DPS must show about {base.raw.TotalDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "normal": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils of Eccentricity",
+     "Lightning Tendrils"
+    ]
+   ]
+  },
+  "normalNoAmulet": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils of Eccentricity",
+     "Lightning Tendrils"
+    ],
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "weak": {
+   "do": [
+    [
+     "part",
+     2
+    ]
+   ]
+  },
+  "strong": {
+   "do": [
+    [
+     "part",
+     3
+    ]
+   ]
+  },
+  "noConvergence": {
+   "do": [
+    [
+     "config",
+     "conditionConvergence",
+     false
+    ]
+   ]
+  },
+  "noShock": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyShocked",
+     false
+    ]
+   ]
+  },
+  "noFrenzy": {
+   "do": [
+    [
+     "config",
+     "useFrenzyCharges",
+     false
+    ]
+   ]
+  },
+  "noPower": {
+   "do": [
+    [
+     "config",
+     "usePowerCharges",
+     false
+    ]
+   ]
+  },
+  "noEndurance": {
+   "do": [
+    [
+     "config",
+     "useEnduranceCharges",
+     false
+    ]
+   ]
+  },
+  "noJewel": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Brutal Restraint"
+    ]
+   ]
+  },
+  "noElixir": {
+   "do": [
+    [
+     "flaskOff",
+     "Flask 1"
+    ]
+   ]
+  },
+  "noStaff": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noBoots": {
+   "do": [
+    [
+     "takeOff",
+     "Boots"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "noArrogance": {
+   "do": [
+    [
+     "gemOff",
+     "Arrogance"
+    ]
+   ]
+  },
+  "noSurge": {
+   "do": [
+    [
+     "gemOff",
+     "Arcane Surge"
+    ]
+   ]
+  },
+  "noControlled": {
+   "do": [
+    [
+     "gemOff",
+     "Controlled Destruction"
+    ]
+   ]
+  },
+  "noInspiration": {
+   "do": [
+    [
+     "gemOff",
+     "Inspiration"
+    ]
+   ]
+  },
+  "noWrath": {
+   "do": [
+    [
+     "gemOff",
+     "Wrath"
+    ]
+   ]
+  },
+  "noDiscipline": {
+   "do": [
+    [
+     "gemOff",
+     "Discipline"
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 3,
+   "box": "amulet",
+   "ask": "Take off the Amulet, Marylene’s Fallacy. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Do not type the difference or the loss in per cent.",
+   "steps": [
+    "Items tab: find the slot Amulet, and set it to None.",
+    "Read Hit DPS on the left side of PoB.",
+    "Put the amulet back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without the amulet",
+      "number": "noAmulet.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "The amulet is the most important item for her damage. The number falls to about half.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that she loses without it",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Marylene’s Fallacy, the amulet",
+        "run": "noAmulet",
+        "main": true
+       },
+       {
+        "label": "Duskdawn, the staff",
+        "run": "noStaff"
+       },
+       {
+        "label": "The gloves",
+        "run": "noGloves"
+       },
+       {
+        "label": "The body armour",
+        "run": "noBody"
+       }
+      ]
+     }
+    },
+    {
+     "text": "One amulet holds {noAmulet.raw.TotalDPS % base.raw.TotalDPS|0} of her damage. No other item holds more."
+    },
+    {
+     "text": "So a new amulet must beat this one alone. A small gain in life or attributes is not enough."
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "box": "gem",
+   "ask": "Put normal Lightning Tendrils in place of Eccentricity. What does Hit DPS become?",
+   "about": "Type Hit DPS after the swap. Keep the same level and quality, so that only the gem changes.",
+   "steps": [
+    "Skills tab: open the group in the Body Armour.",
+    "Click the name of the first gem. Type Lightning Tendrils, and choose the normal gem.",
+    "Set its Level to 20 and its Quality to 20.",
+    "Read Hit DPS. Then put Eccentricity back, with the same level and quality."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS with the normal gem",
+      "number": "normal.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "Check the Level and the Quality of the new gem. The number falls.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS with each gem",
+      "stat": "raw.TotalDPS",
+      "show": "m",
+      "rows": [
+       {
+        "label": "Eccentricity",
+        "run": "base",
+        "main": true
+       },
+       {
+        "label": "Normal gem",
+        "run": "normal"
+       },
+       {
+        "label": "Eccentricity, no amulet",
+        "run": "noAmulet"
+       },
+       {
+        "label": "Normal gem, no amulet",
+        "run": "normalNoAmulet"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The normal gem loses {normal.raw.TotalDPS % base.raw.TotalDPS|0} here. In lesson 2.4 the two gems were almost equal."
+    },
+    {
+     "text": "Her critical strikes are much larger than in the practice build. So the gem with one very strong critical strike gains more."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "crit",
+   "ask": "How often does she get a critical strike, and how large is it?",
+   "about": "Type two numbers from PoB: Effective Crit Chance, and Crit Multiplier. Both are in per cent.",
+   "steps": [
+    "Stay on the left side of PoB.",
+    "Read Effective Crit Chance.",
+    "Read Crit Multiplier."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Crit Chance, in per cent",
+      "number": "base.raw.CritChance"
+     },
+     {
+      "label": "Crit Multiplier, in per cent",
+      "number": "base.raw.CritMultiplier * 100"
+     }
+    ]
+   },
+   "hint": "The chance is low, below 25%. The multiplier is a number with three digits.",
+   "why": [
+    {
+     "text": "Her chance is low: {base.raw.CritChance|1}%. It is an average. The four weak pulses have only {weak.raw.CritChance|1}%, and the Stronger Pulse always has 100%."
+    },
+    {
+     "bars": {
+      "title": "Average hit of one pulse",
+      "stat": "averageHit",
+      "show": "0",
+      "rows": [
+       {
+        "label": "A weak pulse",
+        "run": "weak"
+       },
+       {
+        "label": "The Stronger Pulse",
+        "run": "strong",
+        "main": true
+       }
+      ]
+     }
+    },
+    {
+     "text": "So almost all her damage lies in one pulse of five. That pulse needs no chance, only a large multiplier."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "ticks",
+   "ask": "Which tick in the Configuration tab adds the most Hit DPS?",
+   "about": "Find the tick whose loss lowers Hit DPS the most. Do not go by what the name promises.",
+   "steps": [
+    "Configuration tab: remove the tick of “Do you have Convergence?”. Read Hit DPS, and tick it again.",
+    "Do the same with “Is the enemy Shocked?”.",
+    "Do the same with “Do you use Frenzy Charges?”."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.TotalDPS"
+    },
+    "choices": [
+     {
+      "text": "The enemy is Shocked",
+      "run": "noShock"
+     },
+     {
+      "text": "Frenzy Charges",
+      "run": "noFrenzy"
+     },
+     {
+      "text": "Convergence",
+      "run": "noConvergence"
+     }
+    ]
+   },
+   "hint": "Look for the lowest Hit DPS after you remove one tick.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that she loses without the tick",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Convergence",
+        "run": "noConvergence",
+        "main": true
+       },
+       {
+        "label": "The enemy is Shocked",
+        "run": "noShock"
+       },
+       {
+        "label": "Frenzy Charges",
+        "run": "noFrenzy"
+       },
+       {
+        "label": "Power Charges",
+        "run": "noPower"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Convergence comes from her ascendancy notable Heart of Destruction. It gives 30% more elemental damage."
+    },
+    {
+     "text": "But it lasts 4 seconds, and she gets it once in 8 seconds. So in a long fight she has it about half of the time. PoB counts it all the time."
+    },
+    {
+     "text": "An honest Hit DPS lies between {noConvergence.raw.TotalDPS|m} and {base.raw.TotalDPS|m}."
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "box": "mana",
+   "ask": "How much mana is unreserved, so that she can pay for her pulses?",
+   "about": "Type a number of mana. Do not type Total Mana or a share in per cent.",
+   "steps": [
+    "Look below Total Mana on the left side of PoB.",
+    "Read Unreserved Mana."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Unreserved Mana",
+      "number": "base.manaUnreserved"
+     }
+    ]
+   },
+   "hint": "It is a small part of Total Mana, about one tenth.",
+   "why": [
+    {
+     "text": "Only {base.manaUnreserved} of {base.mana} mana is free. Her auras and heralds hold the rest."
+    },
+    {
+     "text": "One pulse costs {base.raw.ManaCost} mana. She pays {base.manaCostPerSecond|1} each second, and {base.manaRegenPerSecond|1} comes back. So a small free part is enough."
+    },
+    {
+     "text": "Without Inspiration, she would pay {noInspiration.manaCostPerSecond|1} each second. That still works, but Hit DPS falls by {noInspiration.raw.TotalDPS % base.raw.TotalDPS|0}."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "jewel",
+   "ask": "Take out the jewel Brutal Restraint. Her energy shield falls to zero. Which keystone comes back to her tree and does this?",
+   "about": "Name the keystone that the jewel had replaced. It is not a keystone that she has now.",
+   "steps": [
+    "Tree tab: find the jewel Brutal Restraint. Look at the keystone The Traitor inside its circle.",
+    "Items tab: find the socket with Brutal Restraint, and set it to None.",
+    "Read Energy Shield and Effective Hit Pool.",
+    "Tree tab: hold the pointer over the same keystone. Read its new name and text."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 1,
+     "source": "https://poedb.tw/us/The_Agnostic"
+    },
+    "choices": [
+     {
+      "text": "Zealot’s Oath"
+     },
+     {
+      "text": "The Agnostic"
+     },
+     {
+      "text": "Pain Attunement"
+     }
+    ]
+   },
+   "hint": "Look for a keystone whose text starts with “Removes all Energy Shield”.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective Hit Pool",
+      "stat": "raw.TotalEHP",
+      "show": "0",
+      "rows": [
+       {
+        "label": "With Brutal Restraint",
+        "run": "base",
+        "main": true
+       },
+       {
+        "label": "Without it",
+        "run": "noJewel"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Brutal Restraint changes the keystones in its circle. It turned The Agnostic into The Traitor."
+    },
+    {
+     "text": "Without the jewel, The Agnostic is back. It removes all energy shield: {base.raw.EnergyShield} becomes {noJewel.raw.EnergyShield}. The Effective Hit Pool falls by {noJewel.raw.TotalEHP % base.raw.TotalEHP|0}."
+    },
+    {
+     "text": "So a jewel can hold a whole defence, and its text does not say so. Read the tree near a jewel before you take it out."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "flask",
+   "ask": "Switch off Flask 1, Coruscating Elixir. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Do not type the loss in per cent.",
+   "steps": [
+    "Items tab: find Flask 1. Remove its tick, and leave the flask in the slot.",
+    "Read Effective Hit Pool. Look at Chaos Max Hit too.",
+    "Tick the flask again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the flask",
+      "number": "noElixir.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls below 10% of the number before.",
+   "why": [
+    {
+     "text": "The hit pool falls by {noElixir.raw.TotalEHP % base.raw.TotalEHP|0}. Only one maximum hit causes this. Her Chaos Max Hit falls from {base.raw.ChaosMaximumHitTaken} to {noElixir.raw.ChaosMaximumHitTaken}."
+    },
+    {
+     "text": "Chaos damage goes past energy shield and hits life. The flask stops that. It also removes all but one life, so without its effect a small chaos hit kills her."
+    },
+    {
+     "text": "Her physical maximum hit stays at {noElixir.raw.PhysicalMaximumHitTaken}. So look at each maximum hit, and not only at the Effective Hit Pool."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "weak",
+   "ask": "What is the largest physical hit that she survives?",
+   "about": "Type the physical maximum hit. Do not type the Effective Hit Pool.",
+   "steps": [
+    "Check that Flask 1 has its tick again.",
+    "On the left side of PoB, read Phys Max Hit.",
+    "Compare it with the maximum hits of the other damage types."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Phys Max Hit",
+      "number": "base.raw.PhysicalMaximumHitTaken"
+     }
+    ]
+   },
+   "hint": "It is the lowest of the five maximum hits.",
+   "why": [
+    {
+     "bars": {
+      "title": "Maximum hit: the biggest single hit that she survives",
+      "stat": "raw.TotalDPS",
+      "show": "0",
+      "rows": [
+       {
+        "label": "Physical",
+        "run": "base",
+        "stat": "raw.PhysicalMaximumHitTaken",
+        "main": true
+       },
+       {
+        "label": "Chaos",
+        "run": "base",
+        "stat": "raw.ChaosMaximumHitTaken"
+       },
+       {
+        "label": "Fire",
+        "run": "base",
+        "stat": "raw.FireMaximumHitTaken"
+       },
+       {
+        "label": "Cold",
+        "run": "base",
+        "stat": "raw.ColdMaximumHitTaken"
+       },
+       {
+        "label": "Lightning",
+        "run": "base",
+        "stat": "raw.LightningMaximumHitTaken"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Physical is her weak point. It is also far below the Effective Hit Pool of {base.raw.TotalEHP}."
+    },
+    {
+     "text": "The Effective Hit Pool counts many smaller hits, and she blocks {base.raw.EffectiveBlockChance|0}% of attacks. A hit that she does not block must still stay below her maximum hit."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "gem"
+  ],
+  "damage": [
+   "amulet",
+   "why",
+   "crit",
+   "ticks"
+  ],
+  "defence": [
+   "jewel",
+   "flask",
+   "weak",
+   "honest"
+  ],
+  "foot": [
+   "mana"
+  ]
+ },
+ "boxes": {
+  "gem": {
+   "name": "Eccentricity",
+   "value": "The normal gem deals {normal.raw.TotalDPS % base.raw.TotalDPS|0} less",
+   "until": "Main skill",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+    "alt": "Lightning Tendrils of Eccentricity"
+   }
+  },
+  "amulet": {
+   "name": "Marylene’s Fallacy",
+   "value": "Without it: −{noAmulet.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Amulet",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+    "alt": "Marylene’s Fallacy"
+   }
+  },
+  "why": {
+   "name": "Why they fit",
+   "value": "One pulse of five always gets the whole multiplier",
+   "until": "Amulet and skill"
+  },
+  "crit": {
+   "name": "Critical strikes",
+   "value": "{base.raw.CritChance|1}% chance, and one large multiplier",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/SolarisLunarisStaff.webp",
+    "alt": "Duskdawn, the staff"
+   }
+  },
+  "ticks": {
+   "name": "Heart of Destruction",
+   "value": "Its tick holds {noConvergence.raw.TotalDPS % base.raw.TotalDPS|0} of Hit DPS",
+   "until": "Configuration",
+   "secret": true,
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+    "alt": "Heart of Destruction"
+   }
+  },
+  "mana": {
+   "name": "Auras and mana",
+   "value": "{base.manaCostPerSecond|0} mana out and {base.manaRegenPerSecond|0} back each second",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+    "alt": "Wrath"
+   }
+  },
+  "jewel": {
+   "name": "Brutal Restraint",
+   "value": "It holds the whole energy shield of {base.raw.EnergyShield}",
+   "until": "A jewel",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/MarakethCivilization.webp",
+    "alt": "Brutal Restraint"
+   }
+  },
+  "flask": {
+   "name": "Coruscating Elixir",
+   "value": "It keeps chaos damage out of her life",
+   "until": "Flask 1",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/CorusElixir.webp",
+    "alt": "Coruscating Elixir"
+   }
+  },
+  "weak": {
+   "name": "Weak point",
+   "value": "Physical maximum hit: {base.raw.PhysicalMaximumHitTaken}",
+   "secret": true
+  },
+  "honest": {
+   "name": "Is it honest?",
+   "value": "Without Endurance Charges: {noEndurance.raw.TotalEHP}",
+   "until": "Hit pool"
+  }
+ },
+ "worth": [
+  {
+   "title": "Hit DPS that she loses without it",
+   "stat": "raw.TotalDPS",
+   "rows": [
+    {
+     "label": "Marylene’s Fallacy",
+     "run": "noAmulet",
+     "main": true
+    },
+    {
+     "label": "Duskdawn",
+     "run": "noStaff",
+     "main": true
+    },
+    {
+     "label": "Arrogance",
+     "run": "noArrogance"
+    },
+    {
+     "label": "Arcane Surge",
+     "run": "noSurge"
+    },
+    {
+     "label": "Controlled Destruction",
+     "run": "noControlled"
+    },
+    {
+     "label": "Convergence",
+     "run": "noConvergence"
+    },
+    {
+     "label": "Wrath",
+     "run": "noWrath"
+    },
+    {
+     "label": "Inspiration",
+     "run": "noInspiration"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Brutal Restraint",
+     "run": "noJewel",
+     "main": true
+    },
+    {
+     "label": "Coruscating Elixir",
+     "run": "noElixir",
+     "main": true
+    },
+    {
+     "label": "Duskdawn, which blocks",
+     "run": "noStaff"
+    },
+    {
+     "label": "Body armour",
+     "run": "noBody"
+    },
+    {
+     "label": "Helmet",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Boots",
+     "run": "noBoots"
+    },
+    {
+     "label": "Endurance Charges",
+     "run": "noEndurance"
+    },
+    {
+     "label": "Discipline",
+     "run": "noDiscipline"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 2,
+   "box": "why",
+   "ask": "Read the text of Marylene’s Fallacy. It gives 40% less Critical Strike Chance. Why does it still fit Lightning Tendrils of Eccentricity so well?",
+   "about": "Use the order of the five pulses in your reason. Name what the amulet takes, and what it gives."
+  },
+  {
+   "topic": 1,
+   "box": "honest",
+   "ask": "PoB shows an Effective Hit Pool of {base.raw.TotalEHP}. Is this number honest? Say what must be true in the fight.",
+   "about": "Name two things that PoB takes as true all the time. Give the number that is left without each one."
+  }
+ ],
+ "marking": {
+  "build": "The build: level 95 Elementalist with Lightning Tendrils of Eccentricity, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS}, Effective Crit Chance {base.raw.CritChance|1}%, critical strike multiplier 505%, effective hit pool {base.raw.TotalEHP}, energy shield {base.raw.EnergyShield}, life {base.raw.Life}, unreserved mana {base.manaUnreserved} of {base.mana}, maximum hits {base.raw.PhysicalMaximumHitTaken} physical, {base.raw.ChaosMaximumHitTaken} chaos, {base.raw.FireMaximumHitTaken} fire, block {base.raw.EffectiveBlockChance|0}% attacks and {base.raw.EffectiveSpellBlockChance|0}% spells.",
+  "rules": [
+   "Written 1 passes when the answer says that the Stronger Pulse is always a critical strike, so less chance costs it nothing, and that this pulse then gets the whole +220% multiplier.",
+   "Written 2 passes when the answer names two conditions with a number for each, and says that the hit pool is only true while both hold. Coruscating Elixir and Endurance Charges are the best two. The physical maximum hit is a good extra point.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Marylene’s Fallacy: +220% to Global Critical Strike Multiplier and 40% less Critical Strike Chance. Without it, the multiplier falls to 285%, the Effective Crit Chance goes from {base.raw.CritChance|1}% to {noAmulet.raw.CritChance|1}%, and Hit DPS falls to {noAmulet.raw.TotalDPS}.",
+   "Average hit: a weak pulse {weak.averageHit}, the Stronger Pulse {strong.averageHit}. Four weak pulses come before each strong one.",
+   "With the normal gem, Hit DPS is {normal.raw.TotalDPS}. Without the amulet it is {normalNoAmulet.raw.TotalDPS}. So the amulet helps the normal gem too, but less.",
+   "Effective hit pool without Coruscating Elixir {noElixir.raw.TotalEHP}, without Endurance Charges {noEndurance.raw.TotalEHP}, without Brutal Restraint {noJewel.raw.TotalEHP}.",
+   "Hit DPS without the tick: Convergence {noConvergence.raw.TotalDPS}, Shocked {noShock.raw.TotalDPS}, Frenzy Charges {noFrenzy.raw.TotalDPS}, Power Charges {noPower.raw.TotalDPS}. Convergence lasts 4 seconds and comes once in 8 seconds.",
+   "On the ladder, 94% of the strong builds with this skill wear Marylene’s Fallacy, 56% use Coruscating Elixir and 53% have Brutal Restraint."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. Her name is removed. Ladder shares are from the same day.",
+ "sources": [
+  {
+   "name": "Marylene’s Fallacy",
+   "url": "https://poedb.tw/us/Marylenes_Fallacy"
+  },
+  {
+   "name": "Heart of Destruction",
+   "url": "https://poedb.tw/us/Heart_of_Destruction"
+  },
+  {
+   "name": "The Agnostic",
+   "url": "https://poedb.tw/us/The_Agnostic"
+  },
+  {
+   "name": "Coruscating Elixir",
+   "url": "https://poedb.tw/us/Coruscating_Elixir"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1",
+   "source": "A slot: Flask 1. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "2.4",
+   "source": "The lesson about the two gems. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "4",
+   "source": "Convergence lasts 4 seconds. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "5",
+   "source": "The body of the build: one pulse of five. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "8",
+   "source": "Heart of Destruction: once in 8 seconds. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "10",
+   "source": "The hint of the flask question: noElixir against base. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "20",
+   "source": "The level and quality of the main gem. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "25",
+   "source": "The hint of the critical strike question. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "30",
+   "source": "Convergence: 30% more elemental damage. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "40",
+   "source": "Marylene’s Fallacy: less Critical Strike Chance. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "95",
+   "source": "The level of the character. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "100",
+   "source": "The Stronger Pulse is always a critical strike. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "220",
+   "source": "Marylene’s Fallacy: Critical Strike Multiplier. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "285",
+   "source": "Crit Multiplier without the amulet. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "505",
+   "source": "Crit Multiplier. PoB v2.69.1, builds/cases/02-lightning-tendrils.xml"
+  },
+  {
+   "number": "94",
+   "source": "Marylene’s Fallacy. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "56",
+   "source": "Coruscating Elixir. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "53",
+   "source": "Brutal Restraint. poe.ninja, 23/12/2026"
+  }
+ ]
+}

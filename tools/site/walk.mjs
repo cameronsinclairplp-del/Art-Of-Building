@@ -142,7 +142,8 @@ async function study(id, scheme) {
     // The form of the first page: {at, done, first, tried, w}. It must open at the same question, with the same answers.
     const old = {at: 2, done: {0: 1, 1: 1}, first: {0: true, 1: false}, tried: {1: [0]}, w: ['my first answer', '']};
     await page.evaluate(([k, o]) => localStorage.setItem(k, JSON.stringify(o)), [c.store, old]); await page.goto(`${SITE}#/case/${id}`); await page.reload();
-    await page.getByRole('heading', {level: 2, name: c.questions[2].ask}).waitFor(); if (await page.locator('.mapbox.on').count() !== 2) say('the saved answers do not fill the map');
+    await page.getByRole('heading', {level: 2, name: c.questions[2].ask}).waitFor(); // Two answers are done. A written answer fills a box too, when it has one.
+    if (await page.locator('.mapbox.on').count() !== (c.written[0].box ? 3 : 2)) say('the saved answers do not fill the map');
     if (JSON.stringify(await saved()) !== JSON.stringify(old)) say(`the saved answers changed: ${JSON.stringify(await saved())}`);
     await page.goto(`${SITE}#/case/${id}/${c.questions.length + 1}`); if (await page.getByLabel('Your answer 1').inputValue() !== 'my first answer') say('a saved written answer is gone');
     await page.goto(`${SITE}#/`); await page.getByRole('button', {name: 'Back up progress'}).waitFor(); let code;

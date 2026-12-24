@@ -12,11 +12,14 @@ function runsFor(numbers) {
   return runs;
 }
 
+// A number can be times a plain number: "base.raw.CritMultiplier * 100", because PoB shows 5.05 as 505%.
+const value = (x, runs) => { const m = /^(\S+) \* (\d+)$/.exec(x); return m ? look(m[1], runs) * m[2] : look(x, runs); };
+
 /** The answer of each question: numbers, or the place of the right choice. */
 export function answersOfCase(c, numbers) {
   const runs = runsFor(numbers);
   return c.questions.map(({answer}) => {
-    if (answer.numbers) return {numbers: answer.numbers.map(n => look(n.number, runs))};
+    if (answer.numbers) return {numbers: answer.numbers.map(n => value(n.number, runs))};
     const choice = rightChoice(answer, runs);
     return {choice, text: answer.choices[choice].text};
   });
