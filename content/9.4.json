@@ -1,0 +1,418 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.4",
+ "topic": 9,
+ "title": "Rare against rare",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "o": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "m": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "borrow",
+     "Body Armour",
+     "builds/practice/level-92.xml"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Two rare items for the same slot are two lists of lines. Compare the lists, not the names.",
+  "more": [
+   "Write first the lines that leave. The gain is easy to see, and the loss is not.",
+   "Each lost line held something: life, a resistance or an attribute.",
+   "The new item is better only when its lines are worth more than the repair."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Four rare items for one build",
+  "intro": "This is the Arc build. Give it a rare item from another build, and read what leaves.",
+  "alt": "A swap sheet of the Arc build with one of four rare items from the level 92 build, with gains, losses and repairs.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The new item",
+    "options": [
+     {
+      "label": "The build as it is",
+      "build": "builds/practice/arc.xml",
+      "do": []
+     },
+     {
+      "label": "The Helmet of the level 92 build",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "borrow",
+        "Helmet",
+        "builds/practice/level-92.xml"
+       ]
+      ],
+      "say": "Nothing breaks, because this build has enough resistance above the cap."
+     },
+     {
+      "label": "The Gloves of the level 92 build",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "borrow",
+        "Gloves",
+        "builds/practice/level-92.xml"
+       ]
+      ],
+      "say": "One line of these Gloves is for damage."
+     },
+     {
+      "label": "The Boots of the level 92 build",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "borrow",
+        "Boots",
+        "builds/practice/level-92.xml"
+       ]
+      ]
+     },
+     {
+      "label": "The Ring 2 of the level 92 build",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "borrow",
+        "Ring 2",
+        "builds/practice/level-92.xml"
+       ]
+      ],
+      "say": "Read chaos resistance and Life."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "A new Body Armour for the level 70 build",
+  "lines": [
+   "Plain Coat has cold and lightning resistance. Grey Mantle has fire, lightning and chaos resistance.",
+   "With Grey Mantle, the pool rises by {m.effectiveHitPool % o.effectiveHitPool}, and Hit DPS by {m.hitDps % o.hitDps}.",
+   "Cold resistance above the cap falls from {o.raw.ColdResistOverCap}% to {m.raw.ColdResistOverCap}%. That is still above the line."
+  ],
+  "result": "So one line left, and nothing broke. This is a good swap."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Two rings, line against line. Look for a line of the old ring that the new ring does not have.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Twin Coil leaves, and Death Coil comes. Which of these lines does she lose?",
+     "steps": [
+      "Items tab: hold the pointer over Twin Coil, and write its lines.",
+      "Import the level 97 build, and hold the pointer over Death Coil.",
+      "Find the line that only Twin Coil has."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Life"
+       },
+       {
+        "text": "Fire resistance"
+       },
+       {
+        "text": "Cast speed"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+      }
+     },
+     "hint": "One of the three is on both rings. One is only on the new ring.",
+     "why": "Twin Coil has “+92 to maximum Life”, and Death Coil has no life. Both have fire resistance, and only Death Coil has cast speed. She also loses Dexterity and chaos resistance."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "The Helmet Tin Brow leaves, and the Helmet of the level 92 build comes. Which line does the level 70 build lose?",
+     "steps": [
+      "Items tab: hold the pointer over Tin Brow, and write its lines.",
+      "Import the level 92 build, and hold the pointer over Still Crown.",
+      "Find the line that only Tin Brow has."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Life"
+       },
+       {
+        "text": "Cold resistance"
+       },
+       {
+        "text": "Fire resistance"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+      }
+     },
+     "hint": "Two of the three are on both items.",
+     "why": "Tin Brow has “+33% to Fire Resistance”, and Still Crown has none. Both have life and cold resistance, and Still Crown has more of both. So the better item still leaves a hole."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type one maximum hit after the swap. It shows what one lost line is worth.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "borrow",
+         "Ring 2",
+         "builds/practice/level-97.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Death Coil from the level 97 build in Ring 2. What does Chaos Max Hit become?",
+     "predict": "Before you do it, write how much one line of chaos resistance is worth.",
+     "steps": [
+      "Import the level 97 build. Copy Death Coil with Ctrl + C in the Items tab.",
+      "Go back to this build. Paste it, press “Add to build”, and put it in Ring 2.",
+      "Read Chaos Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.chaos",
+      "label": "Chaos Max Hit"
+     },
+     "hint": "It is much lower than {base.maxHit.chaos}.",
+     "why": "It falls by {now.maxHit.chaos % base.maxHit.chaos}. Chaos resistance goes from {base.resist.chaos}% to {now.resist.chaos}%, because one line left. Life went down too. And {now.dex} Dexterity is under the {now.dexNeeded} that her gems need."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Helmet",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear Still Crown from the level 92 build as the Helmet. What does Fire Max Hit become?",
+     "predict": "Before you do it, write if a much better helmet can make fire hits worse.",
+     "steps": [
+      "Import the level 92 build. Copy Still Crown with Ctrl + C in the Items tab.",
+      "Go back to this build. Paste it, press “Add to build”, and wear it.",
+      "Read Fire Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire Max Hit"
+     },
+     "hint": "It is lower than {o.maxHit.fire}.",
+     "why": "It falls by {now.maxHit.fire % o.maxHit.fire}. Fire resistance goes from {o.resist.fire}% to {now.resist.fire}%, because Tin Brow held it. Armour more than doubles, and life rises, but this hole is open."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "The new shield gives defence and takes damage. Decide with the numbers of this build.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "do": [
+        [
+         "borrow",
+         "Weapon 2",
+         "builds/practice/level-97.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Give her the shield Dragon Charm from the level 97 build. Would you take it?",
+     "steps": [
+      "Write the lines of Quiet Wall, the shield that leaves.",
+      "Swap the shields. Read Hit DPS, Effective Hit Pool and Life."
+     ],
+     "key": "Hit DPS falls by {s.hitDps % base.hitDps}, and the Effective Hit Pool rises by {s.effectiveHitPool % base.effectiveHitPool}. Life falls from {base.life} to {s.life}. Quiet Wall has spell damage and critical strike chance, and Dragon Charm has energy shield and more block. Both answers pass with a reason. Yes: when her damage is above what her content needs, and she dies too often. No: when bosses take too long already. A full answer gives both changes, names the lost damage lines, and says what this build needs now."
+    }
+   ],
+   "guide": "She takes it, or not, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The Helmet is better in three lines. Find the one line that decides.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "h": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Helmet",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "On the level 70 build, the Helmet of the level 92 build gives more armour, more life and more Hit DPS. Why can it still be a bad swap?",
+     "steps": [
+      "Import the level 70 build, and give it Still Crown.",
+      "Read Armour, Fire Resistance and Fire Max Hit before and after."
+     ],
+     "key": "Armour rises from {o.raw.Armour} to {h.raw.Armour}, and Hit DPS rises by {h.hitDps % o.hitDps}. But fire resistance falls from {o.resist.fire}% to {h.resist.fire}%, and the cap is {o.resist.fire}%. Fire Max Hit falls by {h.maxHit.fire % o.maxHit.fire}. The old Helmet held fire resistance, and the new one has none. So the swap is good only together with a repair, such as fire resistance on another item. A full answer names the line that left and the resistance that fell under the cap."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Rank two swaps for one build. Use the gain, and also what must be repaired.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      },
+      "w": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Weapon 1",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 70 build can have the Gloves or the wand of the level 92 build, one now and one later. Which one first?",
+     "steps": [
+      "Give it the Gloves. Read Hit DPS, the resistances and the attributes. Then put its own Gloves back.",
+      "Give it Storm Needle in Weapon 1. Read Hit DPS and the mana cost."
+     ],
+     "key": "The Gloves: Hit DPS rises by {g.hitDps % o.hitDps}, and the pool by {g.effectiveHitPool % o.effectiveHitPool}. No resistance falls under the cap, and Dexterity rises to {g.dex}. The wand: Hit DPS rises by {w.hitDps % o.hitDps}, and the mana cost goes from {o.manaCostPerSecond} to {w.manaCostPerSecond} per second, still below {w.manaRegenPerSecond}. Both orders pass with a reason. The wand gives more damage and breaks nothing. The Gloves give almost as much, and some defence too. A full answer gives both gains and checks that nothing breaks. The price can decide too."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you buy a rare item, write the lines of your old item on paper.",
+  "rule": "Cross out each line that the new item also has. What stays is the loss."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "33",
+   "from": "A line of Tin Brow"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "A line of Twin Coil, and the level of a practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "The practice builds of this course",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  },
+  {
+   "name": "Trade site",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
