@@ -17,13 +17,17 @@
    "do": [
     [
      "level",
-     12
+     16
     ]
    ]
   },
   "gem": {
    "build": "builds/practice/level-1.xml",
    "do": [
+    [
+     "level",
+     16
+    ],
     [
      "gemLevel",
      "Lightning Tendrils",
@@ -169,8 +173,8 @@
   "title": "Which one gives the damage?",
   "lines": [
    "At level 1 she has {one.hitDps|0} Hit DPS and {one.life} life.",
-   "Her level goes to 12, and the gem stays: Hit DPS {ch.hitDps|0}, life {ch.life}.",
-   "Only the gem goes to level 6: Hit DPS {gem.hitDps|0}, life {gem.life}."
+   "Her level goes to 16, and the gem stays: Hit DPS {ch.hitDps|0}, life {ch.life}.",
+   "Now the gem goes to level 6 too, which needs level 16: Hit DPS {gem.hitDps|0}, life {gem.life}."
   ],
   "result": "So the gem gives the damage, and her level gives the life. She needs both."
  },
@@ -362,11 +366,11 @@
      },
      "ask": "Bandit quest in this build: “Help Oak”, or “Kill all” for one more passive point?",
      "steps": [
-      "Configuration tab: set the Bandit quest to “Help Oak”. Read Total Life, and set it back.",
+      "Configuration tab: set the Bandit quest to “Help Oak”. Read Total Life, and set it back. His life is a fixed number.",
       "Tree tab: take one more point for life. Read Total Life, and undo it.",
-      "Take one more point for spell damage. Read Hit DPS."
+      "Take one more point for spell damage. Read Hit DPS. A point can move to another place later."
      ],
-     "key": "“Help Oak” gives {oak.life} life in the place of {base.life}. One point with 5% increased maximum Life gives {lf.life}. One point with 12% increased Spell Damage gives {dm.hitDps % base.hitDps} Hit DPS. At level 36 Oak gives more life. But his life is a fixed amount, and a point can move to a better place later. So “Kill all” is the usual choice for a build that goes on, and Oak passes for someone who dies often now. A full answer compares two numbers and says that the choice is lasting."
+     "key": "“Help Oak” gives {oak.life} life in the place of {base.life}. One point with 5% increased maximum Life gives {lf.life}. One point with 12% increased Spell Damage gives {dm.hitDps % base.hitDps} Hit DPS. At level 36 Oak gives more life. But his life is a fixed amount, and a point can move to a better place later. So “Kill all” is the usual choice for a build that goes on. Oak passes too, when the reason is the life that she needs now. A full answer compares two numbers and says that the choice is lasting."
     }
    ],
    "guide": "I choose …, because…"
@@ -387,11 +391,11 @@
        ]
       }
      },
-     "ask": "“Help Alira” gives resistances, but no number of this build moves. Why?",
+     "ask": "“Help Alira” gives resistances, but no resistance and no maximum hit of this build moves. Why?",
      "steps": [
       "Configuration tab: set the Bandit quest to “Help Alira”.",
       "Hold the pointer over the option. Read what she gives.",
-      "Read the elemental resistances and the numbers in brackets."
+      "Read the elemental resistances. Then read the numbers in brackets: they are the points above the cap."
      ],
      "key": "Alira gives resistance to all elements. The build has {al.resist.fire}% fire, {al.resist.cold}% cold and {al.resist.lightning}% lightning already, and that is the cap. So the new points are only overcap, and the maximum hits stay the same. In a build below the cap, the same choice gives a lot. A full answer names the cap of 75%."
     }
@@ -483,6 +487,10 @@
   {
    "number": "75",
    "from": "The resistance cap"
+  },
+  {
+   "number": "16",
+   "from": "PoB act_int.lua: gem level 6 needs level 16"
   }
  ],
  "terms": [],
