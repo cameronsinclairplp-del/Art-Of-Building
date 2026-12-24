@@ -308,7 +308,8 @@
       "label": "Hit DPS"
      },
      "hint": "It must be lower than {before.hitDps}. An empty socket gives the same number.",
-     "why": "The critical strike chance was {before.critChance|0}% before the change, so the sum is full. The gem gives nothing, and the build loses the speed of Faster Casting."
+     "why": "The critical strike chance was {before.critChance|0}% before the change, so the sum is full. The gem gives nothing, and the build loses the speed of Faster Casting.",
+     "about": "Type Hit DPS after the change. Then compare it with Hit DPS before the change."
     }
    ]
   },
@@ -319,7 +320,7 @@
     {
      "ask": "Test Increased Critical Strikes in the socket of Added Lightning Damage. The chance grows a lot. Why does Hit DPS not grow?",
      "steps": [
-      "Write down Hit DPS and the critical strike chance.",
+      "Import the build of this lesson again. Write down Hit DPS and the critical strike chance.",
       "Put Increased Critical Strikes in the socket of Added Lightning Damage.",
       "Read both numbers again. Then put the old gem back."
      ],
@@ -347,7 +348,7 @@
        ]
       }
      },
-     "ask": "Two gems with “more” damage do not share a sum, so both keep their full worth. But one price grows each time. Which one?",
+     "ask": "Increased Critical Damage and Added Lightning Damage do two different jobs, so both keep their worth. But one price grows with each gem. Which one?",
      "steps": [
       "Read “Mana Cost per second”.",
       "Untick Added Lightning Damage. Read it again.",
@@ -359,7 +360,7 @@
   },
   {
    "kind": "transfer",
-   "about": "Give Hit DPS after each change. Then say why the second speed gem does not help.",
+   "about": "Give Hit DPS after each change. Then say what she loses with the second change.",
    "versions": [
     {
      "runs": {
@@ -399,7 +400,7 @@
       "Put Spell Echo in the socket of Faster Casting. Read Hit DPS and hits per second.",
       "Put Faster Casting in the socket of Arcane Surge. Read both numbers again."
      ],
-     "key": "Now: {ek.hitDps}. With Spell Echo for Faster Casting: {one.hitDps}, which is {one.hitDps % ek.hitDps} more. With Faster Casting for Arcane Surge as well: {two.hitDps}, which is {two.hitDps % one.hitDps} less again. Hits per second goes from {one.hitsPerSecond|2} to {two.hitsPerSecond|2}. So the second build is best. Arcane Surge gives “more” spell damage, cast speed and mana regeneration. Faster Casting gives only “increased” cast speed, and that adds to a sum that is there already. A full answer says that the second speed gem took the place of a “more” gem."
+     "key": "Now: {ek.hitDps}. With Spell Echo for Faster Casting: {one.hitDps}, which is {one.hitDps % ek.hitDps} more. With Faster Casting for Arcane Surge as well: {two.hitDps}, which is {two.hitDps % one.hitDps} less again. Hits per second goes from {one.hitsPerSecond|2} to {two.hitsPerSecond|2}. So the build with Spell Echo and Arcane Surge is best. Arcane Surge gives “more” spell damage, cast speed and mana regeneration. Faster Casting gives only “increased” cast speed, and that adds to a sum that is there already. A full answer says that the second speed gem took the place of a “more” gem, and gives the numbers."
     }
    ]
   }
