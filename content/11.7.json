@@ -342,7 +342,7 @@
   },
   {
    "kind": "change",
-   "about": "Work with a Helmet that has two support lines, and type the damage.",
+   "about": "Type the damage with both lines.",
    "versions": [
     {
      "runs": {
@@ -360,16 +360,17 @@
         ],
         [
          "gemOff",
-         "Added Lightning Damage"
+         "Infused Channelling"
         ]
        ]
       }
      },
-     "ask": "Lightning Tendrils and three supports sit in a Helmet with both lines. Added Lightning Damage is off. What is Hit DPS?",
+     "ask": "Lightning Tendrils and three supports sit in a Helmet with both lines. Infused Channelling is off. What is Hit DPS?",
      "predict": "First write if four sockets can be better than her five links.",
      "steps": [
-      "Items tab: add both “Supported by Level 20” lines: Innervate and Concentrated Effect. Add “25% increased Area Damage” and “20% increased Effect of Lightning Ailments”.",
-      "Skills tab: set the skill to Helmet. Turn Added Lightning Damage off.",
+      "Items tab: edit the Helmet. Add “Socketed Gems are Supported by Level 20 Innervate”.",
+      "Add “Socketed Gems are Supported by Level 20 Concentrated Effect”. Add “25% increased Area Damage” and “20% increased Effect of Lightning Ailments”.",
+      "Skills tab: set “Socketed in” to Helmet for the skill, and to Body Armour for the golems. Turn Infused Channelling off.",
       "Read Hit DPS."
      ],
      "answer": {
@@ -419,7 +420,8 @@
     {
      "ask": "The Helmet has both lines, but only four sockets. Which support gem leaves: Added Lightning Damage, Inspiration, Infused Channelling or Increased Critical Damage?",
      "steps": [
-      "With the skill in the Helmet, turn one support off. Read Hit DPS and the mana cost.",
+      "Turn all supports of the skill on.",
+      "Turn one off. Read Hit DPS and the mana cost, and turn it on again.",
       "Do this for all four. Compare the mana cost with Mana Regen."
      ],
      "key": "Added Lightning Damage leaves. Hit DPS without it is {a.hitDps}, without Inspiration {i.hitDps}, without Infused Channelling {f.hitDps}, and without Increased Critical Damage {c.hitDps}. Without Inspiration the skill costs {i.manaCostPerSecond|1} each second, and she gets back {i.manaRegenPerSecond|1}. So she could not pay for it. A full answer names the gem, and gives its Hit DPS and the mana cost. An answer that looks only at damage is half."
