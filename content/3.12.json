@@ -110,7 +110,7 @@
  "diagram": {
   "view": "tiles",
   "title": "Change one thing, and see which link moves",
-  "intro": "This is the energy shield build with Concentrated Effect for a boss. Each button changes one source. Look for the tile that moves first.",
+  "intro": "This is another level {base.level} character, with Concentrated Effect for a boss. She is only on this page. Each button changes one source. Look for the tile that moves first.",
   "alt": "Eight tiles: base damage, increased, more, enemy, critical strike multiplier, critical strike chance, hits per second and Hit DPS. Seven buttons change one source each.",
   "controls": [
    {
@@ -150,7 +150,7 @@
         19
        ]
       ],
-      "say": "One gem level less. Only the base damage moves."
+      "say": "One gem level less. Here only the base damage moves. The damage effectiveness of the gem moves at lower levels."
      },
      {
       "label": "One “increased” point",
@@ -281,7 +281,7 @@
    },
    {
     "label": "“More”: times",
-    "stat": "chain.more",
+    "stat": "chain.moreWhole",
     "digits": 2
    },
    {
@@ -312,9 +312,9 @@
   ]
  },
  "example": {
-  "title": "The chain of the energy shield build with Concentrated Effect",
+  "title": "The chain of the character of the picture",
   "lines": [
-   "The base damage is {c.chain.base}. “Increased” makes it {c.chain.increased|2} times as large, “more” {c.chain.more|2} times, and the enemy {c.chain.enemy|2} times.",
+   "The base damage is {c.chain.base}. “Increased” makes it {c.chain.increased|2} times as large, “more” {c.chain.moreWhole|2} times, and the enemy {c.chain.enemy|2} times.",
    "{c.chain.critChance|1}% of the hits are critical strikes, and each one deals {c.chain.critMultiplier|2} times the damage.",
    "That makes {c.averageHit} for the average hit. She hits {c.chain.speed|1} times each second."
   ],
@@ -365,7 +365,7 @@
       "label": "Product of the two “more” numbers"
      },
      "hint": "Do not add the two numbers. Turn each one into a multiplier first, and then multiply.",
-     "why": "PoB shows {now.chain.moreAll|0}% for all her damage and {now.chain.moreOwn|0}% for lightning damage. As multipliers they give x {now.chain.more|2}. This one link holds every “more” line of her gems, her aura and her tree."
+     "why": "PoB shows {now.chain.moreAll|0}% for all her damage and {now.chain.moreOwn|0}% for lightning damage. As multipliers they give x {now.chain.more|2}. Roiling Tempest on her tree is not in this row. It gives 25% more to her largest damage and 50% less to her smallest, about x {now.chain.range|2}."
     },
     {
      "runs": {
@@ -391,7 +391,7 @@
       "label": "Product of the two “more” numbers"
      },
      "hint": "Do not add the two numbers. Turn each one into a multiplier first, and then multiply.",
-     "why": "PoB shows {now.chain.moreAll|0}% for all her damage and {now.chain.moreOwn|0}% for lightning damage. As multipliers they give x {now.chain.more|2}. This one link holds every “more” line of her gems, her aura and her tree."
+     "why": "PoB shows {now.chain.moreAll|0}% for all her damage and {now.chain.moreOwn|0}% for lightning damage. As multipliers they give x {now.chain.more|2}. This one link holds the “more” lines of her gems and her aura."
     }
    ]
   },
@@ -415,7 +415,7 @@
       }
      },
      "ask": "Set the Level of the gem Lightning Tendrils to 21. What does Hit DPS become?",
-     "predict": "One gem level raises only the base damage. Before you type it, write the rise that you expect.",
+     "predict": "At this gem level, one more level raises only the base damage. Before you type it, write the rise that you expect.",
      "steps": [
       "In the Skills tab, click the group with Lightning Tendrils.",
       "Type 21 in the box Level of Lightning Tendrils.",
@@ -426,7 +426,7 @@
       "label": "Hit DPS"
      },
      "hint": "It must be higher than {before.hitDps}. Change the skill gem, not a support gem.",
-     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. The level changes the first link, the base damage. All the other links then multiply the new base."
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. The level changes the first link, the base damage. All the other links then multiply the new base. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
     },
     {
      "runs": {
@@ -446,7 +446,7 @@
       }
      },
      "ask": "Set the Level of the gem Lightning Tendrils to 21. What does Hit DPS become?",
-     "predict": "One gem level raises only the base damage. Before you type it, write the rise that you expect.",
+     "predict": "At this gem level, one more level raises only the base damage. Before you type it, write the rise that you expect.",
      "steps": [
       "In the Skills tab, click the group with Lightning Tendrils.",
       "Type 21 in the box Level of Lightning Tendrils.",
@@ -480,7 +480,7 @@
   },
   {
    "kind": "explain",
-   "about": "Name one link, or two links, for each of the four sources. Use the names of the links from screen 1.",
+   "about": "Name every link that moves, for each of the four sources. Use the names of the links from screen 1.",
    "versions": [
     {
      "ask": "Which link of the chain does each of these change: Wrath, Conductivity, Arcane Surge and a shock on the enemy?",
@@ -490,7 +490,7 @@
       "Do it for Wrath, Conductivity and Arcane Surge.",
       "For the shock, untick “Is the enemy Shocked?” in the Configuration tab."
      ],
-     "key": "Wrath changes “more”: without it the link falls from x {k.chain.more|2} to x {noWrath.chain.more|2}. Conductivity changes the enemy: from x {k.chain.enemy|2} to x {noCond.chain.enemy|2}. A shock also changes the enemy: x {noShock.chain.enemy|2} without it. Arcane Surge changes two links: “more”, which falls to x {noSurge.chain.more|2}, and the speed, which falls from {k.chain.speed|1} to {noSurge.chain.speed|1} hits each second. A full answer puts Wrath on “more”, Conductivity and the shock on the enemy, and Arcane Surge on “more” or the speed. The best answer names both links of Arcane Surge."
+     "key": "Wrath changes “more”: without it the link falls from x {k.chain.more|2} to x {noWrath.chain.more|2}. Conductivity changes the enemy: from x {k.chain.enemy|2} to x {noCond.chain.enemy|2}. A shock also changes the enemy: x {noShock.chain.enemy|2} without it. Arcane Surge changes three links. “More” falls to x {noSurge.chain.more|2}, and the speed from {k.chain.speed|1} to {noSurge.chain.speed|1} hits each second. “Increased” moves a little, from x {k.chain.increased|2} to x {noSurge.chain.increased|2}. A full answer puts Wrath on “more”, Conductivity and the shock on the enemy, and Arcane Surge on “more” or the speed. The best answer names more than one link for Arcane Surge."
     }
    ]
   },
@@ -592,6 +592,10 @@
   {
    "number": "19",
    "from": "The gem level of the diagram"
+  },
+  {
+   "number": "25",
+   "from": "The keystone Roiling Tempest in PoB: 25% more Maximum Lightning Damage"
   }
  ],
  "terms": [],

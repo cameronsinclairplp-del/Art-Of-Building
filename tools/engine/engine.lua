@@ -302,6 +302,11 @@ function M.chain(kind)
     end
   end
   t.left = t.resist - t.pen; t.arrives = 100 - t.left
+  -- Roiling Tempest and lines like it change only the smallest or the largest damage. The row "Total More" leaves them out.
+  -- "range" is what they do to the middle, and "moreWhole" is the whole link "more". With it, the links make the average hit.
+  local low, high = o[kind .. "MinBase"] or 0, o[kind .. "MaxBase"] or 0
+  t.range = low + high > 0 and (low * mods:More(cfg, "Min" .. kind .. "Damage") + high * mods:More(cfg, "Max" .. kind .. "Damage")) / (low + high) or 1
+  t.moreWhole = t.more * t.range
   return t
 end
 
