@@ -22,7 +22,7 @@
   "more": [
    "The line works only when that aura is on.",
    "So search for the lines of your own auras. All others are empty for you.",
-   "The jewel is unique, so she can wear only one."
+   "The jewel has the line “Limited to: 1”, so she can wear only one."
   ]
  },
  "diagram": {
@@ -333,6 +333,9 @@
    "versions": [
     {
      "runs": {
+      "here": {
+       "do": []
+      },
       "h": {
        "build": "builds/practice/level-92.xml",
        "do": []
@@ -355,7 +358,10 @@
       "Import the level 92 build. Paste with Ctrl + V in the Items tab, and press “Add to build”.",
       "Choose it in Socket #2. Read Hit DPS."
      ],
-     "key": "Hit DPS goes from {h.hitDps} to {n.hitDps}, which is {n.hitDps % h.hitDps} more, after the loss of the Cobalt Jewel. The Wrath line works, because that build uses Wrath. The Discipline line is empty: that build has no Discipline. The plain lines work, and life changes from {h.life} to {n.life}. A full answer names Discipline as the missing aura."
+     "key": "Hit DPS goes from {h.hitDps} to {n.hitDps}, which is {n.hitDps % h.hitDps} more, after the loss of the Cobalt Jewel. The Wrath line works, because that build uses Wrath. The Discipline line is empty: that build has no Discipline. The plain lines work, and life changes from {h.life} to {n.life}. A full answer names Discipline as the missing aura.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   }
@@ -400,6 +406,10 @@
   {
    "number": "100",
    "from": "The line on poedb, Watcher’s Eye"
+  },
+  {
+   "number": "1",
+   "from": "The line “Limited to: 1” on Watcher’s Eye, PoB src/Data/Uniques/Special"
   }
  ],
  "terms": [],
