@@ -1,0 +1,506 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.10",
+ "topic": 4,
+ "title": "Why a second support of one type is weaker",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "ics": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Increased Critical Strikes"
+    ]
+   ]
+  },
+  "icd": {
+   "do": [
+    [
+     "gemOff",
+     "Increased Critical Damage"
+    ]
+   ]
+  },
+  "mf": {
+   "do": [
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "arc": {
+   "build": "builds/practice/arc.xml",
+   "do": []
+  },
+  "arcIcs": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Increased Critical Strikes"
+    ]
+   ]
+  },
+  "arcOff": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A support gem gives most when it adds to a small sum, and least when that sum is already large.",
+  "more": [
+   "Critical strike chance is one sum, and Critical Strike Multiplier is another one.",
+   "A second gem for the same sum adds to a larger number, so it gives a smaller share.",
+   "A sum can also be full. More critical strike chance above 100% gives nothing.",
+   "A “more” line is not a part of a sum. It multiplies alone."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Add to a small sum or to a large one",
+  "intro": "This is the level 70 build. First take Increased Critical Damage in or out. Then try a gem in the socket of Added Lightning Damage. Compare the gains.",
+  "alt": "Hit DPS, critical strike chance and Critical Strike Multiplier of the level 70 build with different support gems.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Increased Critical Damage",
+    "start": 1,
+    "options": [
+     {
+      "label": "Out",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Increased Critical Damage"
+       ]
+      ],
+      "say": "Critical strikes are weak now. So more critical strike chance is worth less too."
+     },
+     {
+      "label": "In",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "Critical strikes are strong now. More critical strike chance is worth more."
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "The other socket",
+    "start": 1,
+    "options": [
+     {
+      "label": "Empty",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Compare each gem with this number."
+     },
+     {
+      "label": "Added Lightning Damage",
+      "do": [],
+      "say": "Added damage. It does not need critical strikes."
+     },
+     {
+      "label": "Increased Critical Strikes",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Increased Critical Strikes"
+       ]
+      ],
+      "say": "It adds to the critical strike chance, which is one sum."
+     },
+     {
+      "label": "Lightning Penetration",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Lightning Penetration"
+       ]
+      ],
+      "say": "It works on the resistance of the enemy, and no other gem here does that."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   },
+   {
+    "label": "Critical Strike Multiplier",
+    "stat": "critMultiplier",
+    "digits": 2
+   }
+  ]
+ },
+ "example": {
+  "title": "The Arc build is almost full",
+  "lines": [
+   "In the Arc build, put Increased Critical Strikes in the socket of Added Lightning Damage.",
+   "The critical strike chance goes from {arc.critChance|1}% to {arcIcs.critChance|0}%, and it cannot go higher.",
+   "Hit DPS is {arcIcs.hitDps}. With Added Lightning Damage it is {arc.hitDps}."
+  ],
+  "result": "So the chance is full, and Hit DPS still falls by {arcIcs.hitDps % arc.hitDps}."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number on the gem. It is the amount that the gem adds to Critical Strike Multiplier.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLine",
+         "Increased Critical Damage",
+         "to Critical Strike Multiplier"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Critical Strike Multiplier does Increased Critical Damage add in this build?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over Increased Critical Damage.",
+      "Read the line “Supported Skills have … to Critical Strike Multiplier”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Critical Strike Multiplier, %"
+     },
+     "hint": "It is more than 100, and it has a plus in front.",
+     "why": "The gem adds {now.gemLine}% to one sum. Items and passive points add to the same sum. Without the gem she loses {icd.hitDps % base.hitDps} of Hit DPS, so this sum is not too large yet."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemLine",
+         "Increased Critical Damage",
+         "to Critical Strike Multiplier"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Critical Strike Multiplier does Increased Critical Damage add in this Arc build?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Arc.",
+      "Hold the pointer over Increased Critical Damage.",
+      "Read the line “Supported Skills have … to Critical Strike Multiplier”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Critical Strike Multiplier, %"
+     },
+     "hint": "It is more than 100, and it has a plus in front.",
+     "why": "The gem adds {now.gemLine}% to the sum. This copy of the gem has less quality than the one in the level 92 build."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type Hit DPS after both changes. Then compare the loss with the loss before the new item.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ],
+        [
+         "gemOff",
+         "Increased Critical Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Put on the amulet Marylene’s Fallacy. Then untick Increased Critical Damage. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: does the gem lose worth, or gain worth?",
+     "steps": [
+      "Click the Items tab. Choose Uniques in the list on the right, and search for Marylene.",
+      "Double-click Marylene’s Fallacy. Click “Add to build”, and then put it in the Amulet slot.",
+      "Read Hit DPS. In the Skills tab, untick Increased Critical Damage.",
+      "Read Hit DPS again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {mf.hitDps}, the number with the amulet and the gem.",
+     "why": "With the amulet, the gem gives less: she loses {now.hitDps % mf.hitDps} without it. With her own amulet she loses {icd.hitDps % base.hitDps}. The amulet has a large bonus to Critical Strike Multiplier. So the sum was larger before the gem came."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Increased Critical Strikes"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Increased Critical Strikes in the socket of Faster Casting. What does Hit DPS become?",
+     "predict": "Before you change it, read the critical strike chance. Write what you expect.",
+     "steps": [
+      "In the Skills tab, click the group with Ethereal Knives.",
+      "Click the name Faster Casting. Type Increased Critical Strikes, and choose it.",
+      "Read Hit DPS and the critical strike chance."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. An empty socket gives the same number.",
+     "why": "The critical strike chance was {before.critChance|0}% before the change, so the sum is full. The gem gives nothing, and the build loses the speed of Faster Casting."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give the critical strike chance and Hit DPS for both gems. Then name the gem that stays, and say why.",
+   "versions": [
+    {
+     "ask": "Test Increased Critical Strikes in the socket of Added Lightning Damage. The chance grows a lot. Why does Hit DPS not grow?",
+     "steps": [
+      "Write down Hit DPS and the critical strike chance.",
+      "Put Increased Critical Strikes in the socket of Added Lightning Damage.",
+      "Read both numbers again. Then put the old gem back."
+     ],
+     "key": "With Added Lightning Damage: Hit DPS {base.hitDps}, critical strike chance {base.critChance|1}%. With Increased Critical Strikes: Hit DPS {ics.hitDps}, which is {ics.hitDps % base.hitDps} less, and critical strike chance {ics.critChance|1}%. The chance was already high, so the new gem makes only one fifth of the hits stronger. Added Lightning Damage makes every hit stronger. Both numbers are almost the same, so either gem passes with a reason that uses the numbers. She keeps Added Lightning Damage, because more chance cannot help again after 100%. A full answer says that the sum of the critical strike chance was already large."
+    }
+   ],
+   "guide": "… stays, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what every support gem changes, whatever its job is. One reading on the side bar shows it.",
+   "versions": [
+    {
+     "runs": {
+      "two": {
+       "do": [
+        [
+         "gemOff",
+         "Increased Critical Damage"
+        ],
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Two gems with “more” damage do not share a sum, so both keep their full worth. But one price grows each time. Which one?",
+     "steps": [
+      "Read “Mana Cost per second”.",
+      "Untick Added Lightning Damage. Read it again.",
+      "Untick Increased Critical Damage too. Read it again."
+     ],
+     "key": "The price is the mana cost. Each support gem has a cost multiplier, and these multiply too. With all gems she pays {base.manaCostPerSecond|1} mana each second. Without the two gems she pays {two.manaCostPerSecond|1}. So the sixth gem costs more mana than the second one, because it multiplies a larger number. She regenerates {base.manaRegenPerSecond|1} each second, and that is her limit. A full answer names the mana cost and says that the multipliers multiply each other."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give Hit DPS after each change. Then say why the second speed gem does not help.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "one": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Spell Echo"
+        ]
+       ]
+      },
+      "two": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Spell Echo"
+        ],
+        [
+         "swapGem",
+         "Arcane Surge",
+         "Faster Casting"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Spell Echo in the socket of Faster Casting. Then put Faster Casting in the socket of Arcane Surge. Which build is best?",
+     "steps": [
+      "Import the build of this question. Read Hit DPS.",
+      "Put Spell Echo in the socket of Faster Casting. Read Hit DPS and hits per second.",
+      "Put Faster Casting in the socket of Arcane Surge. Read both numbers again."
+     ],
+     "key": "Now: {ek.hitDps}. With Spell Echo for Faster Casting: {one.hitDps}, which is {one.hitDps % ek.hitDps} more. With Faster Casting for Arcane Surge as well: {two.hitDps}, which is {two.hitDps % one.hitDps} less again. Hits per second goes from {one.hitsPerSecond|2} to {two.hitsPerSecond|2}. So the second build is best. Arcane Surge gives “more” spell damage, cast speed and mana regeneration. Faster Casting gives only “increased” cast speed, and that adds to a sum that is there already. A full answer says that the second speed gem took the place of a “more” gem."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Name the sum that each of your support gems adds to. Look for two gems with the same sum.",
+  "rule": "Find the smallest sum of your build first. Then choose the gem that adds to it."
+ },
+ "facts": [
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "100",
+   "from": "The game rule: a chance cannot be higher than 100%"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: sup_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_int.lua"
+  },
+  {
+   "name": "poedb: Increased Critical Strikes Support",
+   "url": "https://poedb.tw/us/Increased_Critical_Strikes_Support"
+  },
+  {
+   "name": "poedb: Marylenes Fallacy",
+   "url": "https://poedb.tw/us/Marylenes_Fallacy"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Increased Critical Strikes",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalStrikes.webp",
+   "alt": "Increased Critical Strikes"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Marylene’s Fallacy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+   "alt": "Marylene’s Fallacy"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  }
+ ]
+}
