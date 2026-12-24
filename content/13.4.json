@@ -1,0 +1,375 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "13.4",
+ "topic": 13,
+ "title": "Core unique items: Nimis, and what it breaks",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "r1": {
+   "do": [
+    [
+     "unique",
+     "Ring 1",
+     "Nimis, Topaz Ring"
+    ]
+   ]
+  },
+  "r2": {
+   "do": [
+    [
+     "unique",
+     "Ring 2",
+     "Nimis, Topaz Ring"
+    ]
+   ]
+  },
+  "k": {
+   "build": "builds/cases/06-kinetic-blast.xml",
+   "do": []
+  },
+  "kr": {
+   "build": "builds/cases/06-kinetic-blast.xml",
+   "do": [
+    [
+     "gemOff",
+     "Returning Projectiles"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A core unique item gives one strong line, and it breaks something.",
+  "more": [
+   "PoB counts only a part of both. Some lines change how the skill moves, and PoB cannot see that.",
+   "So a famous item can show a small gain in PoB.",
+   "Then read each line, and mark the ones that PoB does not count."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Nimis on a build without projectiles",
+  "intro": "The level 70 build has a lightning skill that is not a projectile. Put Nimis on, and see what is left of it.",
+  "alt": "Hit DPS and lightning resistance of the level 70 build with its own Rings, and with Nimis in one of the two slots.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Where Nimis goes",
+    "options": [
+     {
+      "label": "Nowhere",
+      "build": "builds/practice/level-70.xml",
+      "do": []
+     },
+     {
+      "label": "Ring 1",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 1",
+        "Nimis, Topaz Ring"
+       ]
+      ],
+      "say": "“Increased Projectile Damage” does nothing for this skill."
+     },
+     {
+      "label": "Ring 2",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 2",
+        "Nimis, Topaz Ring"
+       ]
+      ],
+      "say": "“Projectiles Return to you” does nothing for this skill."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Nimis in Ring 2",
+  "lines": [
+   "Hit DPS rises by only {r2.hitDps % base.hitDps|1}. That looks poor for a famous Ring.",
+   "And her old Ring 2 leaves with its mana line. Mana regeneration falls to {r2.manaRegenPerSecond|1}, and the skill costs {r2.manaCostPerSecond|1} each second."
+  ],
+  "result": "So she runs out of mana, and PoB does not stop her."
+ },
+ "build": {
+  "file": "builds/practice/ethereal-knives.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Critical Strike Chance",
+    "number": "base.critChance"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read all lines of the item. Look for the line that is only a number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which line of Nimis can PoB count in Hit DPS?",
+     "steps": [
+      "Items tab: find Nimis in the list of unique items.",
+      "Hold the pointer over it, and read its lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "increased Projectile Damage"
+       },
+       {
+        "text": "Projectiles Return to you"
+       },
+       {
+        "text": "Projectiles are fired in random directions"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/ring.lua"
+      }
+     },
+     "hint": "PoB is good with per cent.",
+     "why": "PoB adds the projectile damage to each knife. The other two lines are about the way that a projectile flies. PoB does not know how many knives come back and hit again. So it leaves both out."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/06-kinetic-blast.xml",
+       "do": []
+      }
+     },
+     "ask": "This build uses the support gem Returning Projectiles. Which line of Nimis gives the same effect?",
+     "steps": [
+      "Skills tab: hold the pointer over Returning Projectiles, and read it.",
+      "Items tab: read the lines of Nimis."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Projectiles Return to you"
+       },
+       {
+        "text": "increased Projectile Damage"
+       },
+       {
+        "text": "Projectiles are fired in random directions"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/ring.lua"
+      }
+     },
+     "hint": "The name of the gem says it.",
+     "why": "With both, a projectile flies back and can hit the same enemy a second time. Nimis gives this without a support gem, but it makes the direction random. The gem needs a socket in the group."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Put Nimis into one slot, and read one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Nimis, Topaz Ring"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Put Nimis into Ring 1. What does Hit DPS become?",
+     "predict": "First write what her old Ring 1 gave her.",
+     "steps": [
+      "Items tab: find Nimis in the list of unique items.",
+      "Put it into the slot Ring 1, and read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is a little less than with Nimis in Ring 2.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps|1}. Critical strike chance falls from {o.critChance|1}% to {now.critChance|1}%, because her old Ring was a Diamond Ring. Another slot has another price."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/06-kinetic-blast.xml",
+       "do": [
+        [
+         "unique",
+         "Ring 2",
+         "Nimis, Topaz Ring"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/cases/06-kinetic-blast.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Nimis into Ring 2 of this build. What does Hit DPS become?",
+     "predict": "First write what the old Ring 2 gives this build.",
+     "steps": [
+      "Items tab: find Nimis in the list of unique items.",
+      "Put it into the slot Ring 2, and read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It falls, because the old Ring 2 is a part of this core.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. The old Ring is Shavronne’s Revelation, with a lot of mana and Intelligence. This build makes damage from them. So a good item can break another core."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare damage, mana and critical strikes for both slots.",
+   "versions": [
+    {
+     "ask": "Where does this Ethereal Knives build wear Nimis: Ring 1 or Ring 2?",
+     "steps": [
+      "Put Nimis into Ring 1. Read Hit DPS, Mana Regen and Mana Cost per second.",
+      "Do the same with Ring 2."
+     ],
+     "key": "Ring 1. In Ring 2 Hit DPS is a little higher: {r2.hitDps} against {r1.hitDps}. But there Mana Regen falls to {r2.manaRegenPerSecond|1}, and the skill costs {r2.manaCostPerSecond|1} each second. So she stops after some seconds. In Ring 1 Mana Regen stays at {r1.manaRegenPerSecond|1}, and only {base.critChance - r1.critChance|1}% critical strike chance is lost. Ring 2 is also right if she repairs the mana, for example with another line on an item. An answer that looks only at Hit DPS is half."
+    }
+   ],
+   "guide": "I put it into … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Turn the gem off in PoB. Then think about the way that the projectile flies.",
+   "versions": [
+    {
+     "ask": "In the Kinetic Blast build, turn Returning Projectiles off. Hit DPS does not move. But 94% of the strong players use this gem. Why?",
+     "steps": [
+      "Import the build. Untick Returning Projectiles, and read Hit DPS.",
+      "Read the text of the gem."
+     ],
+     "key": "Hit DPS is {k.hitDps} with the gem and {kr.hitDps} without it. PoB shows the damage of one hit of each cast. With the gem, the projectile comes back and can hit the same enemy again. PoB does not count this second hit, so the gem looks useless. The strong players see it in the game. A full answer says that the projectile hits again, and that PoB leaves it out. An answer such as “they all copy each other” is wrong."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "One line can be a price for one skill and no price for another.",
+   "versions": [
+    {
+     "ask": "Ethereal Knives fires {base.raw.ProjectileCount} projectiles here. Is “fired in random directions” a price for this skill? And for a skill with one projectile?",
+     "steps": [
+      "Think where the knives go now, and where they go with Nimis.",
+      "Then think of one large projectile and one boss."
+     ],
+     "key": "For Ethereal Knives the price is small. {base.raw.ProjectileCount} knives already fly in many directions, and near a boss a part of them hits anyway. With Nimis they also come back. For a skill with one projectile the price is high. The one projectile flies to a random side, and often it misses the boss. So the player needs more projectiles, or must stand very near. A full answer has both skills, and a reason for each."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "When a famous item shows a small gain in PoB, find the line that PoB does not count.",
+  "rule": "Then watch a video of the skill with that item. It shows what PoB cannot show."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "The slot Ring 2"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "94",
+   "from": "builds/cases/ladder.md: Returning Projectiles 94% of the strong players"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ring.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/ring.lua"
+  },
+  {
+   "name": "poedb: Nimis",
+   "url": "https://poedb.tw/us/Nimis"
+  },
+  {
+   "name": "Who plays these skills: copied from poe.ninja",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Nimis",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/UberEaterofWorlds.webp",
+   "alt": "Picture of Nimis"
+  },
+  {
+   "name": "Returning Projectiles",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReturnProjectiles.webp",
+   "alt": "Returning Projectiles"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Kinetic Blast",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/ClusterBurst.webp",
+   "alt": "Kinetic Blast"
+  }
+ ]
+}
