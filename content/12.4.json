@@ -1,0 +1,539 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "12.4",
+ "topic": 12,
+ "title": "Exarch, Eater and Maven",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "ex": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Exarch Ball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "fp": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Maven Fireball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "fu": {
+   "do": [
+    [
+     "boss",
+     "Uber",
+     "Maven Fireball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "mg": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Maven Memory Game"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "m7": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Maven Memory Game"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "a": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Atziri Flameblast"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "s": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Shaper Slam"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "i": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Sirus Meteor"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "m": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Maven Memory Game"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Some boss hits cannot be blocked. Then the large hit pool of a build that blocks is not real.",
+  "more": [
+   "PoB knows these hits. The preset turns block off for them.",
+   "So the hit pool against one boss can be much smaller than the number on the left side.",
+   "Against such a hit, only two things count: the maximum hit, and your feet."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "With block and without it",
+  "intro": "This is the level 97 build. She lives with block. Look at the pool, not only at the hits.",
+  "alt": "The hit pool and Hits before death of the level 97 build against four hits of the Exarch, the Eater and the Maven.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The hit",
+    "options": [
+     {
+      "label": "Exarch Ball",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Exarch Ball"
+       ]
+      ],
+      "say": "This hit cannot be blocked."
+     },
+     {
+      "label": "Eater Beam",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Eater Beam"
+       ]
+      ],
+      "say": "She can block this hit."
+     },
+     {
+      "label": "Maven Fireball",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Maven Fireball"
+       ]
+      ],
+      "say": "She can block this hit."
+     },
+     {
+      "label": "Maven Memory Game",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Maven Memory Game"
+       ]
+      ],
+      "say": "This hit cannot be blocked."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   },
+   {
+    "label": "Hits before death",
+    "stat": "raw.NumberOfDamagingHits",
+    "digits": 2
+   }
+  ]
+ },
+ "example": {
+  "title": "Exarch Ball",
+  "lines": [
+   "She blocks {base.raw.SpellBlockChance|0}% of the spells that hit her. But PoB says that Exarch Ball cannot be blocked.",
+   "So the pool is not {base.effectiveHitPool}. It is {ex.effectiveHitPool} against this hit.",
+   "Hits before death: {ex.raw.NumberOfDamagingHits|2}."
+  ],
+  "result": "Exarch Ball comes many times, so she still has to walk between the balls."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   },
+   {
+    "label": "Chance to block spells",
+    "number": "base.raw.SpellBlockChance"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the preset, and read one number in the Calcs tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "cr": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "config",
+         "enemyCritChance",
+         100
+        ],
+        [
+         "config",
+         "enemyCritDamage",
+         100
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Eater Beam. How many Hits before death does she have?",
+     "steps": [
+      "Configuration tab: choose the preset Eater Beam.",
+      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "She can take more than one.",
+     "why": "The beam has {now.filled.enemyLightningDamage} lightning damage, and her lightning maximum hit is {now.maxHit.lightning}. So she can take two beams, but not three. Some maps give bosses critical strikes. With both boxes, Critical strike chance and Critical strike multiplier, at 100, only {cr.raw.NumberOfDamagingHits|2} are left."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "cr": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "config",
+         "enemyCritChance",
+         100
+        ],
+        [
+         "config",
+         "enemyCritDamage",
+         100
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Eater Beam. How many Hits before death does she have?",
+     "steps": [
+      "Configuration tab: choose the preset Eater Beam.",
+      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "She can take one, but not two.",
+     "why": "The beam has {now.filled.enemyLightningDamage} lightning damage, and her lightning maximum hit is {now.maxHit.lightning}. So she can take one beam, but not two. Some maps give bosses critical strikes. With both boxes, Critical strike chance and Critical strike multiplier, at 100, only {cr.raw.NumberOfDamagingHits|2} are left."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Penetration is one number in the Configuration tab. Change it, and read her defence again.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ],
+        [
+         "config",
+         "enemyLightningPen",
+         25
+        ]
+       ]
+      },
+      "o": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Keep Eater Beam, and set Lightning Pen to 25. What is her lightning maximum hit?",
+     "predict": "First write if you think that she still lives.",
+     "steps": [
+      "Configuration tab: set Lightning Pen to 25.",
+      "Calcs tab: in the box Maximum Hit Taken, read the number for lightning."
+     ],
+     "answer": {
+      "number": "now.maxHit.lightning",
+      "label": "Lightning maximum hit"
+     },
+     "hint": "It is less than a half of the number before.",
+     "why": "It falls from {o.maxHit.lightning} to {now.maxHit.lightning}. Hits before death fall to {now.raw.NumberOfDamagingHits|2}. So one line “penetrates lightning resistance” would halve her defence. Some map modifiers do this for all monsters."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ],
+        [
+         "config",
+         "enemyLightningPen",
+         25
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Keep Eater Beam, and set Lightning Pen to 25. How many Hits before death are left?",
+     "predict": "First write if you think that she still lives.",
+     "steps": [
+      "Configuration tab: set Lightning Pen to 25.",
+      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "One beam is too much now.",
+     "why": "It falls from {o.raw.NumberOfDamagingHits|2} to {now.raw.NumberOfDamagingHits|2}, so one beam kills her. Her lightning maximum hit falls from {o.maxHit.lightning} to {now.maxHit.lightning}. Some map modifiers give penetration to all monsters."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Read the damage, the penetration and the result for both forms.",
+   "versions": [
+    {
+     "ask": "Compare Maven Fireball of a Pinnacle boss and of an Uber Pinnacle boss. Can she fight both?",
+     "steps": [
+      "Choose Maven Fireball with Guardian/Pinnacle Boss. Read “Hits before death”.",
+      "Do the same with Uber Pinnacle Boss.",
+      "Look at Fire Pen in the Configuration tab both times."
+     ],
+     "key": "The Pinnacle form deals {fp.filled.enemyFireDamage} fire damage with no penetration: {fp.raw.NumberOfDamagingHits|2} Hits before death. The Uber form deals {fu.filled.enemyFireDamage} with {fu.filled.enemyFirePen}% fire penetration: {fu.raw.NumberOfDamagingHits|2}. So she can take some fireballs of the Pinnacle form, and none of the Uber form. She can fight the first one now. For the second one she must avoid each fireball, or she needs more fire defence. A full answer has both numbers and a choice."
+    }
+   ],
+   "guide": "I would go to … first, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Look at two very different builds. Then ask what the number tells you.",
+   "versions": [
+    {
+     "ask": "Maven Memory Game is at {mg.raw.NumberOfDamagingHits|2} for this build, and at {m7.raw.NumberOfDamagingHits|2} for the level 97 build. Which defence is the answer to it?",
+     "steps": [
+      "Choose the preset Maven Memory Game, and read its tooltip.",
+      "Compare the two numbers in the question."
+     ],
+     "key": "No defence. The hit cannot be blocked, dodged or suppressed. The tooltip also says that it is three separate hits, and that Hits before death should be more than 3 to survive. Two very different builds are both far under that number. So the answer is to play the game right: remember the order of the places, and stand in them in that order. A full answer says that no defence helps, and names the move. An answer such as “more life” is wrong here."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Collect the hits that are under 1. For each of them, write a change in PoB or a move.",
+   "versions": [
+    {
+     "ask": "Test the level 70 build against all presets. Which hits kill her with one hit, and how does she live?",
+     "steps": [
+      "Import the level 70 build, and choose one preset after the other.",
+      "Write down each hit that is under 1.",
+      "Beside each, write one change in PoB or one move."
+     ],
+     "key": "Four hits kill her: Atziri Flameblast {a.raw.NumberOfDamagingHits|2}, Sirus Meteor {i.raw.NumberOfDamagingHits|2}, Maven Memory Game {m.raw.NumberOfDamagingHits|2} and Shaper Slam {s.raw.NumberOfDamagingHits|2}. For the first three, the answer is a move: leave the circle, leave the place of the meteor, and play the memory game. No small change in PoB is enough for them. For Shaper Slam both can work. She can leave its place, or she can get more life and a higher physical maximum hit. A full answer has the four names with numbers, and one answer for each. An answer without numbers is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down the boss hits that kill you. Beside each one, write “build” or “move”.",
+  "rule": "Start with the hits that say “build”. PoB can repair those today."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "PoB: Hits before death under 1 means that one hit kills"
+  },
+  {
+   "number": "3",
+   "from": "PoB BossSkills.lua: Hits before death should be more than 3 to survive"
+  },
+  {
+   "number": "25",
+   "from": "The number to type"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  },
+  {
+   "number": "100",
+   "from": "The number to type in both boxes"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: BossSkills.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/BossSkills.lua"
+  },
+  {
+   "name": "poedb: The Searing Exarch",
+   "url": "https://poedb.tw/us/The_Searing_Exarch"
+  },
+  {
+   "name": "Wiki: The Maven",
+   "url": "https://www.poewiki.net/wiki/The_Maven"
+  }
+ ],
+ "options": [
+  "Boss Skill Preset",
+  "Lightning Pen",
+  "Critical strike multiplier"
+ ],
+ "pictures": []
+}
