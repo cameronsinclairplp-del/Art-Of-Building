@@ -1,0 +1,534 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.4",
+ "topic": 4,
+ "title": "What one gem level gives",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "l21": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     21
+    ]
+   ]
+  },
+  "l19": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     19
+    ]
+   ]
+  },
+  "emp": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Empower",
+     3
+    ],
+    [
+     "gemLevel",
+     "Empower",
+     4
+    ]
+   ]
+  },
+  "emp3": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Empower",
+     3
+    ]
+   ]
+  },
+  "mid": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "mid19": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     19
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "One gem level raises the base damage of a spell, and every bonus multiplies that base damage.",
+  "more": [
+   "So “+1 to Level” on an item is a strong modifier for a spell.",
+   "Items can add levels above the level on the gem. PoB shows both levels when you hold the pointer over the gem.",
+   "Each level can also raise the cost.",
+   "Empower is a support gem that does only one job: it adds levels to the skill gem."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What each gem level adds",
+  "intro": "This is the level 70 build. Move the gem level. Watch the base damage of one pulse, and what Hit DPS does with it.",
+  "alt": "Hit DPS, base damage of one pulse and mana cost each second for five gem levels of Lightning Tendrils in the level 70 build.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Gem level",
+    "start": 3,
+    "options": [
+     {
+      "label": "Twelve",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        12
+       ]
+      ],
+      "say": "Eight levels below the top. Most of the damage is gone."
+     },
+     {
+      "label": "Sixteen",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        16
+       ]
+      ],
+      "say": "Four levels gave more than half of the start again."
+     },
+     {
+      "label": "Eighteen",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        18
+       ]
+      ],
+      "say": "Each level gives a large step."
+     },
+     {
+      "label": "Twenty",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "The highest normal level of the gem."
+     },
+     {
+      "label": "Twenty-one",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        21
+       ]
+      ],
+      "say": "Only a Vaal Orb or a few other methods give a gem this level."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Base damage of one pulse",
+    "stat": "gem.own"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "One level less, in the level 70 build",
+  "lines": [
+   "At gem level 20 one pulse has {mid.gem.own|0} base damage. At level 19 it has {mid19.gem.own|0}.",
+   "That is {mid19.gem.own % mid.gem.own} less base damage.",
+   "Hit DPS falls from {mid.hitDps} to {mid19.hitDps}, which is {mid19.hitDps % mid.hitDps} less."
+  ],
+  "result": "Added damage does not fall with the gem level. So Hit DPS falls less than the base damage does."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the level that PoB uses for the damage. Do not type the level in the box beside the gem.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemLine",
+         "Lightning Tendrils",
+         "Level:"
+        ]
+       ]
+      }
+     },
+     "ask": "The box beside Lightning Tendrils says 20. At which level does the gem really work?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over the gem Lightning Tendrils.",
+      "Read the line “Level” near the top, and the two lines below it.",
+      "Items tab: find the modifier on Weapon 1 that gives the extra level."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Level of the gem in PoB"
+     },
+     "hint": "The gem says how many levels come from the gem, and how many come from Global Modifiers. Add them.",
+     "why": "The gem works at level {now.gemLine}. The wand in Weapon 1 has “+1 to Level of all Lightning Spell Skill Gems”. Lightning Tendrils is a spell with lightning damage, so the line reaches it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "gemLine",
+         "Lightning Tendrils",
+         "Level:"
+        ]
+       ]
+      }
+     },
+     "ask": "At which level does the gem Lightning Tendrils really work in this build?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over the gem Lightning Tendrils.",
+      "Read the line “Level” near the top, and the lines below it."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Level of the gem in PoB"
+     },
+     "hint": "The gem says how many levels come from the gem, and how many come from Global Modifiers. Add them.",
+     "why": "The gem works at level {now.gemLine}, because her items add levels to it."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new mana cost each second. Do not type the cost of one pulse.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         21
+        ]
+       ]
+      }
+     },
+     "ask": "Set the gem level of Lightning Tendrils to 21. What does “Mana Cost per second” become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, change the Level of Lightning Tendrils from 20 to 21.",
+      "Read “Mana Cost per second” on the side bar. Read Hit DPS too.",
+      "Set the Level to 20 again."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {base.manaCostPerSecond|1}, and still below her Mana Regen.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. She regenerates {now.manaRegenPerSecond|1}, so she can still pay."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         10
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the gem level of Lightning Tendrils of Eccentricity to 10. What does “Mana Cost per second” become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, change the Level of the skill gem from 6 to 10.",
+      "Read “Mana Cost per second” on the side bar. Read Mana Regen too."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {before.manaCostPerSecond|1}, and still below her Mana Regen.",
+     "why": "The mana cost rises to {now.manaCostPerSecond|1} each second. She regenerates {now.manaRegenPerSecond|1}, so she can just pay for the stronger gem."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS and the mana cost of both plans, and one price for each. Then name the plan that you take.",
+   "versions": [
+    {
+     "ask": "She can buy a level 21 gem, or put a level 4 Empower in the socket of Added Lightning Damage. Which plan do you take?",
+     "steps": [
+      "Set the Level of Lightning Tendrils to 21. Write down Hit DPS and the mana cost. Set it to 20 again.",
+      "Put Empower in the socket of Added Lightning Damage. Set its Level to 4.",
+      "Write down the same two numbers.",
+      "Find the price of both gems on [the trade site](https://www.pathofexile.com/trade)."
+     ],
+     "key": "Level 21 gem: Hit DPS {l21.hitDps}, which is {l21.hitDps % base.hitDps} more, and mana cost {l21.manaCostPerSecond|1} each second. Empower at level 4: Hit DPS {emp.hitDps}, which is {emp.hitDps % base.hitDps} more, and mana cost {emp.manaCostPerSecond|1}. So the damage is almost the same, and Empower costs more mana. She regenerates {base.manaRegenPerSecond|1}, so she can pay for both. An Empower at level 3 gives {emp3.hitDps}, which is lower than now. The price is read on the day, so mark the method: the same gem, the same level, and the cheapest real offers. The level 21 gem is the usual choice, because it keeps the socket and costs less mana. She can later do both."
+    }
+   ],
+   "guide": "I raise the gem level with …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what happens to the base damage at low gem levels. Use the two numbers from the gem.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "b7": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         7
+        ]
+       ]
+      },
+      "b10": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         10
+        ]
+       ]
+      }
+     },
+     "ask": "In the level 36 build, gem level 10 gives far more than four times the gain of level 7. Why?",
+     "steps": [
+      "Import the build of this question.",
+      "Read Hit DPS with the skill gem at level 6, 7 and 10.",
+      "Hold the pointer over the gem at each level. Read its “Deals … Lightning Damage” line."
+     ],
+     "key": "Hit DPS is {a.hitDps} at level 6, {b7.hitDps} at level 7 and {b10.hitDps} at level 10. That is {b7.hitDps % a.hitDps} for one level, and {b10.hitDps % a.hitDps} for four levels. The base damage of a pulse goes from {a.gem.own|1} to {b7.gem.own|1} and then to {b10.gem.own|1}. So each level adds more than the level before it. The damage effectiveness grows too, so each pulse takes more of the added damage. A full answer says that the steps of the base damage get larger."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Say where the damage of each skill comes from. One skill does not use the line that grows with the gem.",
+   "versions": [
+    {
+     "runs": {
+      "arc": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "arc21": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Arc",
+         21
+        ]
+       ]
+      },
+      "rf": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Righteous Fire",
+         20
+        ]
+       ]
+      },
+      "rf21": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Righteous Fire",
+         21
+        ]
+       ]
+      }
+     },
+     "ask": "Raise Arc to gem level 21 and read Hit DPS. In the Righteous Fire build, level 21 gives no more damage. Why?",
+     "steps": [
+      "Import the build of this question. Read Hit DPS with Arc at level 20 and at level 21.",
+      "Hold the pointer over the gem Arc. Find the line that grew.",
+      "Read the text of [Righteous Fire](https://poedb.tw/us/Righteous_Fire). Find what its burn is made of."
+     ],
+     "key": "Arc goes from {arc.hitDps} to {arc21.hitDps}, which is {arc21.hitDps % arc.hitDps} more, because its base damage grows. Righteous Fire stays at {rf.raw.TotalDotDPS} DoT DPS with gem level 20 and shows {rf21.raw.TotalDotDPS} with level 21. Its burn is a share of the maximum life and energy shield of the character. So life raises it, and a gem level does not. A full answer says that a gem level helps only when the damage comes from the gem."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Hold the pointer over your main skill gem. Compare its level with the level that you paid for.",
+  "rule": "Check the level of your main skill gem first. Then look for “+1 to Level” on your items."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The modifier text: +1 to Level"
+  },
+  {
+   "number": "3",
+   "from": "The highest normal level of Empower: PoB sup_str.lua"
+  },
+  {
+   "number": "4",
+   "from": "Empower at level 4, which needs a Vaal Orb"
+  },
+  {
+   "number": "6",
+   "from": "The gem level in the level 36 build"
+  },
+  {
+   "number": "7",
+   "from": "The gem level of the test"
+  },
+  {
+   "number": "10",
+   "from": "The gem level of the test"
+  },
+  {
+   "number": "19",
+   "from": "The gem level of the example"
+  },
+  {
+   "number": "20",
+   "from": "The gem level in the practice build"
+  },
+  {
+   "number": "21",
+   "from": "The gem level of the test"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "poedb: Empower Support",
+   "url": "https://poedb.tw/us/Empower_Support"
+  },
+  {
+   "name": "poedb: Righteous Fire",
+   "url": "https://poedb.tw/us/Righteous_Fire"
+  },
+  {
+   "name": "poedb: Vaal Orb",
+   "url": "https://poedb.tw/us/Vaal_Orb"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Empower",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Empower.webp",
+   "alt": "Picture of Empower"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Vaal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyVaal.webp",
+   "alt": "Vaal Orb"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  }
+ ]
+}
