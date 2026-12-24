@@ -1,0 +1,504 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.8",
+ "topic": 11,
+ "title": "Primordial Staff",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "f": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ],
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems\n149% increased Spell Damage\n37% increased Cast Speed\n134% increased Spell Critical Strike Chance\n+34% to Global Critical Strike Multiplier"
+    ]
+   ]
+  },
+  "two": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ],
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  },
+  "three": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ],
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems\n149% increased Spell Damage"
+    ]
+   ]
+  },
+  "four": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ],
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems\n149% increased Spell Damage\n37% increased Cast Speed"
+    ]
+   ]
+  },
+  "n": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "h": {
+   "build": "builds/practice/level-97.xml",
+   "do": []
+  },
+  "hf": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ],
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems\n149% increased Spell Damage\n37% increased Cast Speed\n134% increased Spell Critical Strike Chance\n+34% to Global Critical Strike Multiplier"
+    ]
+   ]
+  },
+  "hn": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The dearest craft can be the wrong item. A Staff takes the place of your weapon and of your Shield.",
+  "more": [
+   "So it has to give more than both of them, not more than the weapon alone.",
+   "Put the finished item in PoB before you craft it. That costs nothing.",
+   "Then you know what the craft is worth, and you can stop in time."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "A Staff takes two slots",
+  "intro": "The level 70 build takes off its weapon and its Shield. Then it wears a Primordial Staff.",
+  "alt": "A swap sheet of the level 70 build. A Primordial Staff with two, three or four lines takes the place of the weapon and the Shield.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The Staff",
+    "options": [
+     {
+      "label": "Weapon and Shield, as they are",
+      "build": "builds/practice/level-70.xml",
+      "do": []
+     },
+     {
+      "label": "Staff with two lines for gem levels",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ],
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The pool falls, because the Shield is gone."
+     },
+     {
+      "label": "The same, and Spell Damage",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ],
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems\n149% increased Spell Damage"
+       ]
+      ],
+      "say": "Hit DPS rises again. The pool does not."
+     },
+     {
+      "label": "The same, and Cast Speed",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ],
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems\n149% increased Spell Damage\n37% increased Cast Speed"
+       ]
+      ],
+      "say": "More damage, and still the same small pool."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "A perfect Staff",
+  "lines": [
+   "Six strong lines: gem levels, Spell Damage, Cast Speed and critical strikes.",
+   "Hit DPS rises by {f.hitDps % base.hitDps}.",
+   "The pool falls by {f.effectiveHitPool % base.effectiveHitPool}, from {base.effectiveHitPool} to {f.effectiveHitPool}."
+  ],
+  "result": "The Shield held half of what keeps her alive."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Compare the weights of the two lines for gem levels. You need one of the numbers.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Primordial Staff",
+         84,
+         "Prefix",
+         "+2 to Level of all Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the weight of “+2 to Level of all Spell Skill Gems” on a Primordial Staff?",
+     "steps": [
+      "Open [Craft of Exile: Primordial Staff](https://beta.craftofexile.com/?game=poe1&group=20&class=142&item=663&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvU3RhZmYxNCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W1swXV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDIiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "In “Base Prefixes”, open the tiers of the line. Read the weight of +2."
+     ],
+     "answer": {
+      "number": "now.pool.weight",
+      "label": "Weight"
+     },
+     "hint": "The line for one element comes more often.",
+     "why": "The weight is {now.pool.weight}, of {now.pool.total} for all prefixes. That is {now.pool.share|2}%. The +3 line for lightning has four times as much. So the +2 line is the one to buy as a Fractured modifier."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Primordial Staff",
+         84,
+         "Prefix",
+         "+3 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the weight of “+3 to Level of all Lightning Spell Skill Gems” on a Primordial Staff?",
+     "steps": [
+      "Open [Craft of Exile: Primordial Staff](https://beta.craftofexile.com/?game=poe1&group=20&class=142&item=663&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvU3RhZmYxNCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W1swXV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "In “Base Prefixes”, open the tiers of the line. Read the weight of +3."
+     ],
+     "answer": {
+      "number": "now.pool.weight",
+      "label": "Weight"
+     },
+     "hint": "The line for all spells comes less often.",
+     "why": "The weight is {now.pool.weight}, of {now.pool.total} for all prefixes. That is {now.pool.share|2}%. The +2 line for all spells has only a quarter of that. So this is the line that chance can find for you."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Wear a Staff with only the two lines for gem levels, and type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ],
+        [
+         "takeOff",
+         "Weapon 1"
+        ],
+        [
+         "equip",
+         "Weapon 1",
+         "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "She wears a Primordial Staff with “+2 to Level of all Spell Skill Gems” and “+3 to Level of all Lightning Spell Skill Gems”. What is Hit DPS?",
+     "predict": "First write if five gem levels are more than her weapon gives.",
+     "steps": [
+      "Items tab: take off the weapon and the Shield.",
+      "Make a Primordial Staff with both lines, and wear it.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}, and it goes down a little.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. Five gem levels do not replace the lines of her wand. The pool falls by {now.effectiveHitPool % base.effectiveHitPool} too. So with two lines the Staff is worse in every way."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ],
+        [
+         "takeOff",
+         "Weapon 1"
+        ],
+        [
+         "equip",
+         "Weapon 1",
+         "Rarity: RARE\nGrim Pole\nPrimordial Staff\nItem Level: 84\nImplicits: 1\n+25% Chance to Block Spell Damage\n+2 to Level of all Spell Skill Gems\n+3 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "The build wears a Primordial Staff with “+2 to Level of all Spell Skill Gems” and “+3 to Level of all Lightning Spell Skill Gems”. What is Hit DPS?",
+     "predict": "First write if five gem levels are more than Shimmeron gives.",
+     "steps": [
+      "Items tab: take off the weapon and the Shield.",
+      "Make a Primordial Staff with both lines, and wear it.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}, and it goes up.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. But the pool falls by {now.effectiveHitPool % o.effectiveHitPool}. So the Staff looks good on one line of the side bar, and it is terrible on another."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Put the gain of each line beside the cost of each line. Look where the cost jumps.",
+   "versions": [
+    {
+     "ask": "A Staff gets two gem level lines, then “149% increased Spell Damage”, then “37% increased Cast Speed”. Where would you stop with Chaos Orbs?",
+     "steps": [
+      "Add one line at a time. Read Hit DPS.",
+      "Open [the calculator for two lines](https://beta.craftofexile.com/?game=poe1&group=20&class=142&item=663&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvU3RhZmYxNCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbWzBdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDIiLCJ0IjoxLCJiIjp0cnVlLCJzIjpudWxsfSx7ImkiOiI0NDUiLCJ0IjoyLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D), then [for three lines](https://beta.craftofexile.com/?game=poe1&group=20&class=142&item=663&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvU3RhZmYxNCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbWzBdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDIiLCJ0IjoxLCJiIjp0cnVlLCJzIjpudWxsfSx7ImkiOiI0NDUiLCJ0IjoyLCJiIjp0cnVlLCJzIjpudWxsfSx7ImkiOiI0MzQiLCJ0IjozLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose the Chaos Orb."
+     ],
+     "key": "Hit DPS against now: with two lines it falls by {two.hitDps % base.hitDps}. With Spell Damage it rises by {three.hitDps % base.hitDps}, and with Cast Speed by {four.hitDps % base.hitDps}. Two lines cost 1 out of 6,264 tries, and three lines 1 out of 787,188. So the Staff is worth nothing with two lines, and nobody can pay for three with Chaos Orbs. The answer is: do not start this way. A Fractured line and an Essence make it possible, but it is still a large craft. A full answer has the gain at each step, and both costs."
+    }
+   ],
+   "guide": "I stop at …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The damage rises more here than for the other build, and the pool falls much more. Look at the Shield.",
+   "versions": [
+    {
+     "ask": "On the level 97 build, the perfect Staff raises Hit DPS by {hf.hitDps % h.hitDps}, but the pool falls by {hf.effectiveHitPool % h.effectiveHitPool}. Why so much?",
+     "steps": [
+      "Import the level 97 build. Read Block Chance and Effective Hit Pool.",
+      "Take off only the Shield. Read both again."
+     ],
+     "key": "The Shield alone holds nearly all of it. Without the Shield, the pool goes from {h.effectiveHitPool} to {hn.effectiveHitPool}. Block Chance goes from {h.raw.EffectiveBlockChance}% to {hn.raw.EffectiveBlockChance}%. The Shield also gives energy shield, and this build lives on energy shield alone. So with a Staff it loses its block and a part of its pool. A full answer names the Shield, and gives the pool or the block with and without it. An answer that blames the Staff is half."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "This is the goal of topic 11. Use three things: the cost, the price and the swap sheet.",
+   "versions": [
+    {
+     "ask": "Should the level 92 build craft a perfect Primordial Staff, buy one, or do neither?",
+     "steps": [
+      "Read the gain and the loss of the perfect Staff in the example.",
+      "Write the cost of the craft, and look at the price of a finished Staff on the [trade site](https://www.pathofexile.com/trade).",
+      "Compare both with a smaller upgrade from topic 11."
+     ],
+     "key": "Neither. The Staff gives {f.hitDps % base.hitDps} more Hit DPS, but the pool falls by {f.effectiveHitPool % base.effectiveHitPool}. She would need a new defence before she can use it. The craft is far too dear, and a finished one costs what its buyers pay for that damage. A ring with cast speed, or a better base for the Body Armour, brings a gain with no such loss. A player who wants only damage could buy one. A full answer has the gain, the loss, a cost or a price, and one clear choice."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before a big craft, put the finished item in PoB and wear it.",
+  "rule": "Write the most that you will pay before you start. Stop when you reach it."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "One success"
+  },
+  {
+   "number": "2",
+   "from": "PoB src/Data/ModExplicit.lua: the line for all spells"
+  },
+  {
+   "number": "3",
+   "from": "PoB src/Data/ModExplicit.lua: the line for lightning spells"
+  },
+  {
+   "number": "11",
+   "from": "The number of the topic"
+  },
+  {
+   "number": "37",
+   "from": "PoB src/Data/ModExplicit.lua: Cast Speed on a Staff"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  },
+  {
+   "number": "149",
+   "from": "PoB src/Data/ModExplicit.lua: Spell Damage on a Staff"
+  },
+  {
+   "number": "6,264",
+   "from": "Craft of Exile calculator on 24 December 2026: Primordial Staff, Chaos Orb, both gem level lines"
+  },
+  {
+   "number": "787,188",
+   "from": "Craft of Exile calculator on 24 December 2026: Primordial Staff, Chaos Orb, both gem level lines and 121% Spell Damage or more"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "PoB code: bases, staff.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/staff.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Primordial Staff",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Staff2.webp",
+   "alt": "Primordial Staff"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  }
+ ]
+}
