@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 10 have all their lessons, and case studies 1 to 9 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 11 have all their lessons, and case studies 1 to 10 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -15,13 +15,14 @@ Topics 1 to 10 have all their lessons, and case studies 1 to 9 are ready. Start 
    - Topic 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/8, case study 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C7
    - Topic 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/9, case study 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C8
    - Topic 10: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/10, case study 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C9
+   - Topic 11: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/11, case study 10: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C10
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 15: topic 11, lessons 11.2 to 11.8, its topic check, and case study 10.
+Step 16: topics 12 and 13 (10 lessons) and their topic checks.
 - Model: Opus 5.6
-- Effort: Medium
+- Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -30,7 +31,7 @@ Step 15: topic 11, lessons 11.2 to 11.8, its topic check, and case study 10.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 15 has started. Case study 10 is the last part that is live.
+Step 15 is finished. Step 16 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -66,6 +67,7 @@ Step 15 has started. Case study 10 is the last part that is live.
 - Step 12: topics 7 and 8 (lessons 7.1 to 7.4 and 8.1 to 8.4), their two checks, and case study 7.
 - Step 13: topic 9 (lessons 9.2 to 9.8), its topic check, and case study 8.
 - Step 14: topic 10 (lessons 10.1 to 10.8), its topic check, and case study 9.
+- Step 15: topic 11 (lessons 11.2 to 11.8), its topic check, and case study 10.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -215,3 +217,9 @@ Nothing.
 - 24/12/2026, step 14: Case study 9 asks which notable gives the Dominating Blow relic, and not for the Hit DPS without it. PoB changes the main skill when that notable goes, so the number would be wrong.
 - 24/12/2026, step 14: Case study 9 found The Agnostic under Brutal Restraint. The pool of the build stands on it.
 - 24/12/2026, step 14: bash tools/ci/live.sh now waits 20 minutes at most, not 10. The check on main takes about 9 minutes, so 10 were too few.
+- 24/12/2026, step 15: 11.1 now names the PoB file ModExplicit.lua. The older name in the plan, ModItem.lua, does not exist in PoB v2.69.1.
+- 24/12/2026, step 15: 11.5: "Grey Mantle" has two defence prefixes and one open prefix, not three. Her Life Mastery stops when the Body Armour has a life line, so the question about life has another answer than the plan.
+- 24/12/2026, step 15: 11.6: the odds count a plain ring, because the Craft of Exile link cannot hold the locked line. The key says so.
+- 24/12/2026, step 15: 11.7: the skill moves into the Helmet, and the four gems there are measured again. The gain is 28%, and the plan had 22%.
+- 24/12/2026, step 15: All odds of topic 11 come from Craft of Exile on 24 December 2026. They stand in the answer keys, with the day in "facts".
+- 24/12/2026, step 15: Case study 9, question 5 asks for the Effective Hit Pool. The answer of the first question was 0, and the page cannot test an answer of 0.
