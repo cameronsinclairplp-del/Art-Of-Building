@@ -36,7 +36,7 @@ Step 20: repair what the test learners found. The list is docs/test-report.md.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 19 is finished. Step 20 has not started.
+Step 20: all repairs of topics 1 to 14 are pushed. Still to do: npm run answers, npm run check, the walk, tools/ci/check.sh, the final text of "Next session", and live.sh.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -77,6 +77,7 @@ Step 19 is finished. Step 20 has not started.
 - Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build of exam 1.
 - Step 18: the 14 Quizlet decks in public/decks/ (60 to 90 cards each), and one broken source link in lesson 8.2.
 - Step 19: 14 test learners did 102 lessons and ten case studies. docs/test-report.md has 109 wrong, 99 unclear and 11 too hard. No lesson changed.
+- Step 20: every fault of docs/test-report.md is repaired, one commit for each lesson. The final check has not run yet.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -125,6 +126,16 @@ Step 19 is finished. Step 20 has not started.
 
 ## Needs Opus High
 Nothing.
+
+## Still open
+No fault of docs/test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
+1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
+2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
+3. Prices, the trade site and poe.ninja: they change each day. A key never marks a price.
+4. Facts that only the game shows: the bench price in lesson 10.4, the results of a recombinator, and what a golem or a flask does in a long fight.
+5. Lesson 14.4, question 5: no test learner built a whole character for it.
+
+When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
 ## Choices made inside a step
 - 23/12/2026, plan review: the page checks numbers and choices, and Claude marks reasons (ADR 0001). A warm-up opens each lesson. The next lesson is always open. The learner report carries his notes into the next session. The check stops only the words listed at the end of GLOSSARY.md, because "tick" and "cast" have a second use.
@@ -252,3 +263,11 @@ Nothing.
 - 24/12/2026, steps 18 and 19: the learner asked for both steps in one session, so "One step in each session" does not hold for them.
 - 24/12/2026, step 19: each test learner got a file with the text of the screens of its topic, made from the packed lessons without answers and hints. No learner used a browser, so layout and pointer texts are not tested.
 - 24/12/2026, step 19: the parts of the report went into the branch in the order that the agents finished. The head of the report names four faults that come back in many topics. One of them is in the code, and step 19 did not repair it.
+- 24/12/2026, step 20, code: a case study now fills the numbers in its written questions (shared/case.js). A number never shows more digits than marking/ knows, and a sum with "|1" uses its numbers with one decimal (shared/numbers.js). A version of a question can have its own `about` and up to three extra copy buttons (`builds`).
+- 24/12/2026, step 20, checks: two are new. The check stops a text that still shows a place such as {base.hitDps}, and it reads the `about` of each version. No check is weaker.
+- 24/12/2026, step 20, engine: `chain` also gives `range` and `moreWhole`. The keystone Roiling Tempest moves the middle of the lightning damage, and this explains the gap in lesson 3.12. It is not the Stronger Pulse. New readings are `lifeUnreserved`, `itemLevelNeeded` and `level`.
+- 24/12/2026, step 20, swap sheets: "You must repair" now also names unreserved mana or life under zero, and an item that she cannot wear yet.
+- 24/12/2026, step 20, topics 1 and 2: the guide in 1.8 question 2 version 2 uses the shock of 38 that the formula gives. 1.6 question 3 asks for damage only, and 1.7 question 5 leaves masteries out. 2.1 question 4 uses Ring 1, and 2.2 question 3 leaves the gems out.
+- 24/12/2026, step 20, topics 3 to 8: some pictures use another build than the lesson, and they say so. 5.5 question 2 version 1 asks for both points "Shield Spell Block". 7.2 question 3 accepts both gods, and 8.2 question 3 accepts Ring 1. 8.3 reads weights on an empty ring. New words with a meaning are Fortified, Pantheon and Hex.
+- 24/12/2026, step 20, topics 9 to 11: 9.4 question 5 puts the Gloves first, because the wand needs more Intelligence. In 10.8 a corruption takes the old implicit modifier away, so all its numbers are new, and the gem gains more than the wand. In 10.7 and 11.3 a new line takes the place of an old one, because an item holds only so many prefixes and suffixes.
+- 24/12/2026, step 20, topics 12 to 14: the title of 12.3 is now "Shaper, Sirus and Atziri", because the lesson has no Venarius hit. 12.1 question 5 uses the Diamond Flask in the place of Arcane Surge. 13.5 swaps whole branches, so the points fit. 14.2 question 5 now says yes to Focused Channelling, because it counts three seconds of channelling.
