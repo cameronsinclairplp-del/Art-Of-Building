@@ -1,0 +1,530 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "12.3",
+ "topic": 12,
+ "title": "Shaper, Sirus, Venarius and Atziri",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "sb": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Shaper Ball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "sl": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Shaper Slam"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "su": {
+   "do": [
+    [
+     "boss",
+     "Uber",
+     "Shaper Slam"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "me": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Sirus Meteor"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "a7": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "boss",
+     "Uber",
+     "Atziri Flameblast"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "m7": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "boss",
+     "Uber",
+     "Sirus Meteor"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "s7": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "boss",
+     "Uber",
+     "Shaper Slam"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "b7": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "boss",
+     "Uber",
+     "Shaper Ball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each boss has one hit that tests one defence.",
+  "more": [
+   "Penetration lowers her resistance, but only for that hit. So a good resistance can still be too low.",
+   "An Uber Pinnacle boss is a harder form. Its hits are larger, and some of them have more penetration.",
+   "So learn the largest hit of a boss before you go."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four hits, two forms",
+  "intro": "This is the level 70 build. Choose a hit, and then the harder form of the boss.",
+  "alt": "Hits before death of the level 70 build against four boss hits, for a Pinnacle boss and for an Uber Pinnacle boss.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The hit",
+    "options": [
+     {
+      "label": "Shaper Ball",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Shaper Ball"
+       ]
+      ]
+     },
+     {
+      "label": "Shaper Slam",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Shaper Slam"
+       ]
+      ]
+     },
+     {
+      "label": "Sirus Meteor",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Sirus Meteor"
+       ]
+      ]
+     },
+     {
+      "label": "Atziri Flameblast",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Atziri Flameblast"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Uber Pinnacle boss",
+    "options": [
+     {
+      "label": "Off",
+      "do": []
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "boss",
+        "Uber"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hits before death",
+    "stat": "raw.NumberOfDamagingHits",
+    "digits": 2
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Shaper Ball and cold resistance",
+  "lines": [
+   "The preset types {sb.filled.enemyColdPen} into Cold Pen.",
+   "Her cold resistance is {base.resist.cold}%, so for this hit it is {base.resist.cold - sb.filled.enemyColdPen}%.",
+   "The cold maximum hit falls to {sb.maxHit.cold}. The lightning maximum hit is still {sb.maxHit.lightning}."
+  ],
+  "result": "So penetration takes more than a half of her cold defence."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   },
+   {
+    "label": "Cold resistance",
+    "number": "base.resist.cold"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "The preset fills the box Fire Pen for you. Read what is left of her fire defence.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Atziri Flameblast"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Atziri Flameblast. What is her fire maximum hit now?",
+     "steps": [
+      "Configuration tab: choose the preset Atziri Flameblast.",
+      "Calcs tab: in the box Maximum Hit Taken, read the number for fire."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire maximum hit"
+     },
+     "hint": "It is less than a half of the number without the preset.",
+     "why": "The preset adds {now.filled.enemyFirePen}% fire penetration, and 60% increased damage from the map of Atziri. So the fire maximum hit falls from {base.maxHit.fire} to {now.maxHit.fire}. The hit has {now.filled.enemyFireDamage} fire damage, so it is much too large."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Atziri Flameblast"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "Choose Atziri Flameblast. What is her fire maximum hit now?",
+     "steps": [
+      "Configuration tab: choose the preset Atziri Flameblast.",
+      "Calcs tab: in the box Maximum Hit Taken, read the number for fire."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire maximum hit"
+     },
+     "hint": "It is less than a half of the number without the preset.",
+     "why": "The preset adds {now.filled.enemyFirePen}% fire penetration, and 60% increased damage from the map of Atziri. So the fire maximum hit falls from {o.maxHit.fire} to {now.maxHit.fire}. The hit has {now.filled.enemyFireDamage} fire damage, so it is much too large."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Change the penetration only, and read the same number again.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Shaper Ball"
+        ],
+        [
+         "filled"
+        ],
+        [
+         "config",
+         "enemyColdPen",
+         40
+        ]
+       ]
+      },
+      "z": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Shaper Ball"
+        ],
+        [
+         "filled"
+        ],
+        [
+         "config",
+         "enemyColdPen",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Shaper Ball, and set Cold Pen to 40. How many Hits before death are left?",
+     "predict": "First write if the number falls a little or a lot.",
+     "steps": [
+      "Configuration tab: choose the preset Shaper Ball.",
+      "Set Cold Pen to 40.",
+      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "It is under 2.",
+     "why": "With 0 penetration she has {z.raw.NumberOfDamagingHits|2}, and with 40 she has {now.raw.NumberOfDamagingHits|2}. The damage of the hit is the same. Only her resistance is lower for this hit. Each point of resistance is worth a lot when it is high, so penetration hurts a lot."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Shaper Ball"
+        ],
+        [
+         "filled"
+        ],
+        [
+         "config",
+         "enemyColdPen",
+         40
+        ]
+       ]
+      },
+      "z": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Shaper Ball"
+        ],
+        [
+         "filled"
+        ],
+        [
+         "config",
+         "enemyColdPen",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Choose Shaper Ball, and set Cold Pen to 40. How many Hits before death are left?",
+     "predict": "First write if the number falls a little or a lot.",
+     "steps": [
+      "Configuration tab: choose the preset Shaper Ball.",
+      "Set Cold Pen to 40.",
+      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "It is under 2.",
+     "why": "With 0 penetration she has {z.raw.NumberOfDamagingHits|2}, and with 40 she has {now.raw.NumberOfDamagingHits|2}. The damage of the hit is the same. Only her resistance is lower for this hit. Each point of resistance is worth a lot when it is high, so penetration hurts a lot."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the same hit for two kinds of boss. The build stays the same.",
+   "versions": [
+    {
+     "ask": "Compare Shaper Slam of a Pinnacle boss and of an Uber Pinnacle boss. What changes in the way she plays?",
+     "steps": [
+      "Choose Shaper Slam, and set “Is the enemy a Boss?” to Guardian/Pinnacle Boss. Read “Hits before death”.",
+      "Set it to Uber Pinnacle Boss, and read it again."
+     ],
+     "key": "The Pinnacle form deals {sl.filled.enemyPhysicalDamage} damage: {sl.raw.NumberOfDamagingHits|2} Hits before death. The Uber form deals {su.filled.enemyPhysicalDamage}: {su.raw.NumberOfDamagingHits|2}. So one slam of the Uber form kills her, and she can never take it. Block does not help there either, because PoB says that the Uber slam cannot be blocked. A full answer has both numbers, and says that she must leave the place of the slam. An answer without a move is half."
+    }
+   ],
+   "guide": "I need to change … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Armour works against one damage type only. Look at how much of the hit it can touch.",
+   "versions": [
+    {
+     "ask": "She has {base.raw.Armour} armour, and PoB types physical damage for Sirus Meteor. Why does the armour do so little?",
+     "steps": [
+      "Choose Sirus Meteor.",
+      "Calcs tab: in the box Damage Taken, look at the damage types of the hit.",
+      "In the box Armour, read “Phys. Dmg. Reduct”."
+     ],
+     "key": "There are two reasons. First, only a quarter of the meteor stays physical. The other three quarters become chaos, fire and lightning damage, and armour does nothing against these. Second, armour gets weaker against a large hit. For the physical part of the meteor it takes away only {me.raw.PhysicalDamageReduction}%. So more armour saves very little here. A full answer names both reasons. An answer with only one of them is half. The move is still the best defence: leave the place of the meteor."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Use the harder form of each boss. Write down every hit that is under 1.",
+   "versions": [
+    {
+     "ask": "The level 97 build has a much larger pool. Which of the four hits of the Uber form still kill her with one hit?",
+     "steps": [
+      "Import the level 97 build, and set “Is the enemy a Boss?” to Uber Pinnacle Boss.",
+      "Choose the four hits, and read “Hits before death” each time."
+     ],
+     "key": "Three of them. Atziri Flameblast is at {a7.raw.NumberOfDamagingHits|2}, Sirus Meteor at {m7.raw.NumberOfDamagingHits|2} and Shaper Slam at {s7.raw.NumberOfDamagingHits|2}. Only Shaper Ball is over 1, at {b7.raw.NumberOfDamagingHits|2}. So a pool that counts many small hits does not stop one very large hit. A full answer has the three names with their numbers. Shaper Slam is so near to 1 that a small change would save her. Say that too for a very good answer."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before a boss, write two numbers: its largest hit, and your maximum hit of that type.",
+  "rule": "If its number is larger, learn to see that attack first."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The number to type"
+  },
+  {
+   "number": "1",
+   "from": "PoB: Hits before death under 1 means that one hit kills"
+  },
+  {
+   "number": "2",
+   "from": "A round number for a hint: the engine shows less than this"
+  },
+  {
+   "number": "40",
+   "from": "The number to type"
+  },
+  {
+   "number": "60",
+   "from": "PoB ConfigOptions.lua: Alluring Abyss Map Mod, 60% increased Damage"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Uber Pinnacle boss",
+   "meaning": "The harder form of a Pinnacle boss, with more life and larger hits."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: BossSkills.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/BossSkills.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: The Shaper",
+   "url": "https://poedb.tw/us/The_Shaper"
+  },
+  {
+   "name": "Wiki: Sirus, Awakener of Worlds",
+   "url": "https://www.poewiki.net/wiki/Sirus,_Awakener_of_Worlds"
+  }
+ ],
+ "options": [
+  "Boss Skill Preset",
+  "Cold Pen",
+  "Fire Pen"
+ ],
+ "pictures": []
+}
