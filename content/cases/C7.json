@@ -1,0 +1,784 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C7",
+ "title": "Cyclone, taken apart",
+ "store": "case-7-cyclone",
+ "file": "builds/cases/07-cyclone.xml",
+ "topic": 8,
+ "lead": "This is a real level {base.level} Slayer from the Covens ladder. The skill is an attack: the character spins, and the weapon hits everything near. Find out what the weapon and the charges carry.",
+ "see": [
+  {
+   "label": "Hit DPS",
+   "value": "{base.raw.TotalDPS|m}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Hit DPS must show about {base.raw.TotalDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noWeapon": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "noTincture": {
+   "do": [
+    [
+     "takeOff",
+     "Flask 2"
+    ]
+   ]
+  },
+  "noFrenzy": {
+   "do": [
+    [
+     "config",
+     "useFrenzyCharges",
+     false
+    ]
+   ]
+  },
+  "noRage": {
+   "do": [
+    [
+     "config",
+     "multiplierRage",
+     0
+    ]
+   ]
+  },
+  "noPower": {
+   "do": [
+    [
+     "config",
+     "usePowerCharges",
+     false
+    ]
+   ]
+  },
+  "noEndurance": {
+   "do": [
+    [
+     "config",
+     "useEnduranceCharges",
+     false
+    ]
+   ]
+  },
+  "noChill": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyChilled",
+     false
+    ]
+   ]
+  },
+  "noFort": {
+   "do": [
+    [
+     "config",
+     "buffFortification",
+     false
+    ]
+   ]
+  },
+  "blood": {
+   "do": [
+    [
+     "config",
+     "bloodSandStance",
+     "BLOOD"
+    ]
+   ]
+  },
+  "noInfusion": {
+   "do": [
+    [
+     "config",
+     "infusedChannellingInfusion",
+     false
+    ]
+   ]
+  },
+  "noForm": {
+   "do": [
+    [
+     "click",
+     "Masterful Form"
+    ]
+   ]
+  },
+  "noVersatile": {
+   "do": [
+    [
+     "click",
+     "Versatile Combatant"
+    ]
+   ]
+  },
+  "noKraken": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Kraken Glimmer"
+    ]
+   ]
+  },
+  "noIce": {
+   "do": [
+    [
+     "gemOff",
+     "Ice Bite"
+    ]
+   ]
+  },
+  "noMark": {
+   "do": [
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "box": "speed",
+   "ask": "How many times does this build hit each second?",
+   "about": "Read one line of the side bar. For an attack, the line has another name than for a spell.",
+   "steps": [
+    "Look at the left side of PoB.",
+    "Read Attack Rate. A spell shows Cast Rate or Hit Rate there."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Attack Rate",
+      "number": "base.hitsPerSecond"
+     }
+    ]
+   },
+   "hint": "It is more than ten, and it has decimals.",
+   "why": [
+    {
+     "text": "The build attacks {base.hitsPerSecond} times each second. So the damage comes in many small hits."
+    },
+    {
+     "text": "Many hits also mean much life back: each hit of the claw gives life, and each hit can leech."
+    },
+    {
+     "text": "The speed comes from the claw, from the Frenzy Charges and from the shield."
+    }
+   ]
+  },
+  {
+   "topic": 8,
+   "box": "weapon",
+   "ask": "Take off Weapon 1. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Do not type the loss in per cent.",
+   "steps": [
+    "Items tab: find the slot Weapon 1, and set it to None.",
+    "Read Hit DPS on the left side of PoB.",
+    "Put the claw back. Hit DPS must be right again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Weapon 1",
+      "number": "noWeapon.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "Almost nothing is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that the build loses without it",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "The Covetous Dark, the claw",
+        "run": "noWeapon",
+        "main": true
+       },
+       {
+        "label": "Kraken Glimmer, a cluster jewel",
+        "run": "noKraken"
+       },
+       {
+        "label": "Tempest Shelter, the helmet",
+        "run": "noHelmet"
+       },
+       {
+        "label": "The tincture in Flask 2",
+        "run": "noTincture"
+       },
+       {
+        "label": "Oblivion Pendant, the amulet",
+        "run": "noAmulet"
+       }
+      ]
+     }
+    },
+    {
+     "text": "An attack takes its base damage, its critical strike chance and its speed from the weapon."
+    },
+    {
+     "text": "Without the claw, critical strike chance falls from {base.critChance|1}% to {noWeapon.critChance|1}%, because an empty hand is a weak weapon."
+    }
+   ]
+  },
+  {
+   "topic": 8,
+   "box": "item",
+   "ask": "Weapon 1 is a unique item. Which base type does it have?",
+   "about": "Read the second line of the item. The first line is the name of the unique item.",
+   "steps": [
+    "Items tab: hold the pointer over the item in Weapon 1.",
+    "Read the name, and then the base type below it.",
+    "Read the item level and the lines too."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 0,
+     "source": "https://poedb.tw/us/The_Covetous_Dark"
+    },
+    "choices": [
+     {
+      "text": "Eye Gouger"
+     },
+     {
+      "text": "Imperial Skean"
+     },
+     {
+      "text": "Prophecy Wand"
+     }
+    ]
+   },
+   "hint": "The skill gem in the Body Armour works with this kind of weapon.",
+   "why": [
+    {
+     "text": "The Covetous Dark is always an Eye Gouger, which is a claw. The base type gives the first damage, the speed and the critical strike chance."
+    },
+    {
+     "text": "Then the lines work: 128% increased Physical Damage, and 30% chance to deal Triple Damage."
+    },
+    {
+     "text": "A unique item has fixed lines. Only the numbers in them can differ from copy to copy."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "charges",
+   "ask": "Configuration tab: untick “Do you use Frenzy Charges?”. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Then look for the items that raise the number of charges.",
+   "steps": [
+    "Configuration tab: remove the tick “Do you use Frenzy Charges?”.",
+    "Read Hit DPS, and set the tick again.",
+    "Items tab: read the Gloves and the Amulet."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Frenzy Charges",
+      "number": "noFrenzy.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "It is less than half of {base.raw.TotalDPS|m}.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that the tick holds",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Frenzy Charges",
+        "run": "noFrenzy",
+        "main": true
+       },
+       {
+        "label": "Rage",
+        "run": "noRage"
+       },
+       {
+        "label": "Endurance Charges",
+        "run": "noEndurance"
+       },
+       {
+        "label": "The enemy is Chilled",
+        "run": "noChill"
+       },
+       {
+        "label": "Power Charges",
+        "run": "noPower"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The build has {base.raw.FrenzyChargesMax} Frenzy Charges, where most builds have 3. The gloves, the amulet and the notable Masterful Form add some."
+    },
+    {
+     "text": "Each charge gives “more” damage and attack speed. So ask if the charges stay in a long fight."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "layers",
+   "ask": "How high are the chance to suppress spells and the chance to block attacks?",
+   "about": "Type two numbers from the side bar: Spell Suppression Chance first, then Block Chance.",
+   "steps": [
+    "Read Spell Suppression Chance on the left side of PoB.",
+    "Read Block Chance below it. It is for attacks."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Spell Suppression Chance in %",
+      "number": "base.raw.EffectiveSpellSuppressionChance"
+     },
+     {
+      "label": "Block Chance in %",
+      "number": "base.raw.EffectiveBlockChance"
+     }
+    ]
+   },
+   "hint": "Both are between a half and three quarters.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that the build loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Gale Duty, the shield",
+        "run": "noShield",
+        "main": true
+       },
+       {
+        "label": "Tempest Shelter, the helmet",
+        "run": "noHelmet"
+       },
+       {
+        "label": "Entropy Curtain, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "The keystone Versatile Combatant",
+        "run": "noVersatile"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The build evades {base.raw.MeleeEvadeChance}% of melee attacks, blocks many of the others, and suppresses spells. That is three kinds of luck."
+    },
+    {
+     "text": "Versatile Combatant turns the extra block against attacks into block against spells."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "fortified",
+   "ask": "Configuration tab: untick “Are you Fortified?”. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Then think about when the tick is honest.",
+   "steps": [
+    "Configuration tab: remove the tick “Are you Fortified?”.",
+    "Read Effective Hit Pool on the left side of PoB.",
+    "Set the tick again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without Fortified",
+      "number": "noFort.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls by about a fifth.",
+   "why": [
+    {
+     "text": "The pool falls by {noFort.raw.TotalEHP % base.raw.TotalEHP|0}. Fortification takes a part away from the damage of each hit."
+    },
+    {
+     "text": "It comes from melee hits, and it stays for some seconds. So in the fight the tick is honest."
+    },
+    {
+     "text": "Before the first hit it is not there, and the body armour gives only a chance for it."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "stance",
+   "ask": "Change the Stance from Sand to Blood. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. The stance belongs to the gem Flesh and Stone.",
+   "steps": [
+    "Configuration tab: find Stance. Set it to Blood.",
+    "Read Effective Hit Pool and Hit DPS.",
+    "Set Stance back to Sand."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool in Blood Stance",
+      "number": "blood.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls by about as much as without Fortified.",
+   "why": [
+    {
+     "text": "The pool falls by {blood.raw.TotalEHP % base.raw.TotalEHP|0}, and Hit DPS rises by only {blood.raw.TotalDPS % base.raw.TotalDPS}."
+    },
+    {
+     "text": "In Sand Stance, Flesh and Stone lowers the damage from enemies inside its area. The nearer the enemy, the less damage."
+    },
+    {
+     "text": "So the gem has two sides, and this build uses the side for defence."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "physical",
+   "ask": "What is the largest physical hit that this build survives?",
+   "about": "Type the physical maximum hit. Do not type the Effective Hit Pool.",
+   "steps": [
+    "Check that all items, points and ticks are back.",
+    "Read Phys Max Hit on the left side of PoB.",
+    "Compare it with the maximum hits for the elements."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Physical maximum hit",
+      "number": "base.raw.PhysicalMaximumHitTaken"
+     }
+    ]
+   },
+   "hint": "It has five digits, and it is the smallest maximum hit.",
+   "why": [
+    {
+     "bars": {
+      "title": "Maximum hit: the biggest single hit that the build survives",
+      "stat": "raw.TotalDPS",
+      "show": "0",
+      "rows": [
+       {
+        "label": "Physical",
+        "run": "base",
+        "stat": "raw.PhysicalMaximumHitTaken",
+        "main": true
+       },
+       {
+        "label": "Chaos",
+        "run": "base",
+        "stat": "raw.ChaosMaximumHitTaken"
+       },
+       {
+        "label": "Fire, cold and lightning",
+        "run": "base",
+        "stat": "raw.FireMaximumHitTaken"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The build has {base.raw.Life} life and only {base.raw.Armour} Armour. All of the Endurance Charges and Fortification are in this number already."
+    },
+    {
+     "text": "Without the Endurance Charges it is only {noEndurance.raw.PhysicalMaximumHitTaken}."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "speed"
+  ],
+  "damage": [
+   "weapon",
+   "item",
+   "charges",
+   "attack"
+  ],
+  "defence": [
+   "layers",
+   "fortified",
+   "stance",
+   "luck"
+  ],
+  "foot": [
+   "physical"
+  ]
+ },
+ "boxes": {
+  "speed": {
+   "name": "Many small hits",
+   "value": "{base.hitsPerSecond} attacks each second",
+   "until": "Side bar",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Cyclone.webp",
+    "alt": "Cyclone"
+   }
+  },
+  "weapon": {
+   "name": "The Covetous Dark",
+   "value": "Without it: −{noWeapon.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Weapon 1"
+  },
+  "item": {
+   "name": "Base type",
+   "value": "A claw: speed and critical strikes",
+   "until": "Item text"
+  },
+  "charges": {
+   "name": "Frenzy Charges",
+   "value": "They hold {noFrenzy.raw.TotalDPS % base.raw.TotalDPS|0} of Hit DPS",
+   "until": "Configuration"
+  },
+  "attack": {
+   "name": "An attack, not a spell",
+   "value": "The base damage is on the weapon",
+   "until": "Attack"
+  },
+  "layers": {
+   "name": "Suppress and block",
+   "value": "{base.raw.EffectiveSpellSuppressionChance}% and {base.raw.EffectiveBlockChance}%",
+   "until": "Luck"
+  },
+  "fortified": {
+   "name": "Fortified",
+   "value": "Without it: −{noFort.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Configuration"
+  },
+  "stance": {
+   "name": "Sand Stance",
+   "value": "In Blood Stance: −{blood.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Skill gem",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BloodSandArmourGem.webp",
+    "alt": "Flesh and Stone"
+   }
+  },
+  "luck": {
+   "name": "Four layers",
+   "value": "Which one helps against one large hit?",
+   "until": "Reason"
+  },
+  "physical": {
+   "name": "Weak point",
+   "value": "Physical maximum hit: {base.raw.PhysicalMaximumHitTaken}",
+   "secret": true
+  }
+ },
+ "worth": [
+  {
+   "title": "Hit DPS that the build loses without it",
+   "stat": "raw.TotalDPS",
+   "rows": [
+    {
+     "label": "The Covetous Dark",
+     "run": "noWeapon",
+     "main": true
+    },
+    {
+     "label": "Frenzy Charges",
+     "run": "noFrenzy",
+     "main": true
+    },
+    {
+     "label": "Kraken Glimmer",
+     "run": "noKraken"
+    },
+    {
+     "label": "Tempest Shelter",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Ice Bite",
+     "run": "noIce"
+    },
+    {
+     "label": "The tincture",
+     "run": "noTincture"
+    },
+    {
+     "label": "Rage",
+     "run": "noRage"
+    },
+    {
+     "label": "Assassin's Mark",
+     "run": "noMark"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that the build loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Gale Duty, the shield",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Tempest Shelter",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Entropy Curtain",
+     "run": "noBody"
+    },
+    {
+     "label": "Endurance Charges",
+     "run": "noEndurance",
+     "main": true
+    },
+    {
+     "label": "Versatile Combatant",
+     "run": "noVersatile"
+    },
+    {
+     "label": "Fortified",
+     "run": "noFort"
+    },
+    {
+     "label": "Sand Stance",
+     "run": "blood"
+    },
+    {
+     "label": "Infusion",
+     "run": "noInfusion"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 8,
+   "box": "attack",
+   "ask": "Cyclone is an attack. Your Lightning Tendrils is a spell. What must the weapon slot give here that a wand for spells does not?",
+   "about": "Compare what the skill takes from the weapon. Give one number from your tests."
+  },
+  {
+   "topic": 5,
+   "box": "luck",
+   "ask": "This build evades, suppresses, blocks and has Fortification. Which of the four still help against one large hit that lands?",
+   "about": "Sort the four into luck and no luck. Then use the physical maximum hit in your reason."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Slayer with Cyclone, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS}, Attack Rate {base.hitsPerSecond}, critical strike chance {base.critChance|1}%, life {base.raw.Life}, {base.raw.FrenzyChargesMax} Frenzy Charges, evade chance {base.raw.MeleeEvadeChance}%, spell suppression {base.raw.EffectiveSpellSuppressionChance}%, block {base.raw.EffectiveBlockChance}%, effective hit pool {base.raw.TotalEHP}, physical maximum hit {base.raw.PhysicalMaximumHitTaken}.",
+  "rules": [
+   "Written 1 passes when the answer says that an attack takes its base damage from the weapon, and names speed or critical strike chance of the weapon too. It must also give one number, such as the loss of Hit DPS without Weapon 1.",
+   "Written 2 passes when the answer says that evasion, block and suppression need luck, and that Fortification always works while it is on. Suppression passes as a layer against a spell hit only when the answer says that it stops a part of the damage, by luck. The answer must use the physical maximum hit.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "The Covetous Dark is an Eye Gouger, item level 85: 128% increased Physical Damage, adds 32 to 57 Physical Damage, 30% chance to deal Triple Damage. Without it Hit DPS is {noWeapon.raw.TotalDPS} and critical strike chance is {noWeapon.critChance|1}%.",
+   "Without Frenzy Charges {noFrenzy.raw.TotalDPS}. Without Rage {noRage.raw.TotalDPS}. Without Endurance Charges the pool is {noEndurance.raw.TotalEHP}.",
+   "Masterful Form: the maximum of Endurance Charges is equal to the maximum of Frenzy Charges, and one more Frenzy Charge. Without the notable: Hit DPS {noForm.raw.TotalDPS}, pool {noForm.raw.TotalEHP}.",
+   "Without the shield Gale Duty the pool is {noShield.raw.TotalEHP}. Without Versatile Combatant it is {noVersatile.raw.TotalEHP}.",
+   "Without Fortified the pool is {noFort.raw.TotalEHP}, and the physical maximum hit is {noFort.raw.PhysicalMaximumHitTaken}. In Blood Stance the pool is {blood.raw.TotalEHP}.",
+   "On the ladder, 43% of the strong players of Cyclone are Slayers, and 26% are Champions."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "The Covetous Dark",
+   "url": "https://poedb.tw/us/The_Covetous_Dark"
+  },
+  {
+   "name": "Cyclone",
+   "url": "https://poedb.tw/us/Cyclone"
+  },
+  {
+   "name": "Flesh and Stone",
+   "url": "https://poedb.tw/us/Flesh_and_Stone"
+  },
+  {
+   "name": "Slayer",
+   "url": "https://poedb.tw/us/Slayer"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1",
+   "source": "The name of the slot. PoB v2.69.1, builds/cases/07-cyclone.xml"
+  },
+  {
+   "number": "2",
+   "source": "The name of the slot. PoB v2.69.1, builds/cases/07-cyclone.xml"
+  },
+  {
+   "number": "3",
+   "source": "The normal maximum of Frenzy Charges. PoB v2.69.1, builds/cases/07-cyclone.xml"
+  },
+  {
+   "number": "30",
+   "source": "A line of The Covetous Dark. PoB v2.69.1, builds/cases/07-cyclone.xml"
+  },
+  {
+   "number": "128",
+   "source": "A line of The Covetous Dark. PoB v2.69.1, builds/cases/07-cyclone.xml"
+  }
+ ]
+}
