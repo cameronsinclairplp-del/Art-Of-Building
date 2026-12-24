@@ -1,0 +1,459 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.4",
+ "topic": 10,
+ "title": "Crafting bench and meta-methods",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "c": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "47% inc",
+     "47% increased Spell Damage\n17% increased Cast Speed"
+    ]
+   ]
+  },
+  "m": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "47% inc",
+     "47% increased Spell Damage\n+24% to Global Critical Strike Multiplier"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The **crafting bench** adds one modifier that you choose, into an open place. The price is fixed, so no luck is needed.",
+  "more": [
+   "An item holds one crafted modifier. You can remove it and pay for another.",
+   "A **meta-modifier** protects one half of the item while you change the other half.",
+   "A **veiled modifier** is hidden. When you unveil it, you choose one of three lines."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One line from the crafting bench",
+  "intro": "The wand “Reed Point” has open places. Add one line, and read what it does.",
+  "alt": "Hit DPS, critical strike chance and mana cost with one of five lines from the crafting bench on the wand of the level 70 build.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Line from the bench",
+    "options": [
+     {
+      "label": "None",
+      "do": []
+     },
+     {
+      "label": "+14% Cast Speed",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "47% inc",
+        "47% increased Spell Damage\n14% increased Cast Speed"
+       ]
+      ],
+      "say": "A suffix. She casts faster and pays more mana."
+     },
+     {
+      "label": "+20% Critical Multiplier",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "47% inc",
+        "47% increased Spell Damage\n+20% to Global Critical Strike Multiplier"
+       ]
+      ],
+      "say": "A suffix. The mana cost stays."
+     },
+     {
+      "label": "+44% Lightning Damage",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "47% inc",
+        "47% increased Spell Damage\n44% increased Lightning Damage"
+       ]
+      ],
+      "say": "A prefix. It stands beside her other increased damage."
+     },
+     {
+      "label": "Adds 2 to 80 Lightning",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "47% inc",
+        "47% increased Spell Damage\nAdds 2 to 80 Lightning Damage to Spells"
+       ]
+      ],
+      "say": "A prefix. She has a line of this kind already, so the game refuses it."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike multiplier",
+    "stat": "critMultiplier",
+    "digits": 2
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "One sure line on the wand",
+  "lines": [
+   "“(14-17)% increased Cast Speed” costs a fixed price at the crafting bench.",
+   "At 17%, Hit DPS rises by {c.hitDps % base.hitDps}.",
+   "The mana cost rises from {base.manaCostPerSecond|1} to {c.manaCostPerSecond|1} each second."
+  ],
+  "result": "No orb gives this line for sure. The bench does, because a suffix is open."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "A meta-modifier stands on the item like any other line. So it needs a place too.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which place does “Suffix Modifiers cannot be changed” take on the item?",
+     "steps": [
+      "Items tab: edit “Reed Point”, and click “Add modifier...”.",
+      "Set Source to Crafting Bench. Find the line, and read the word behind it."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "A suffix"
+       },
+       {
+        "text": "A prefix"
+       },
+       {
+        "text": "Both"
+       },
+       {
+        "text": "No place"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMaster.lua"
+      }
+     },
+     "hint": "PoB writes the kind of the line in brackets.",
+     "why": "It takes a prefix. So it stands on the half that you will change, and it protects the other half. When the prefixes go, this line goes with them."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Which place does “Prefix Modifiers cannot be changed” take on the item?",
+     "steps": [
+      "Items tab: edit “Storm Needle”, and click “Add modifier...”.",
+      "Set Source to Crafting Bench. Find the line, and read the word behind it."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "A suffix"
+       },
+       {
+        "text": "A prefix"
+       },
+       {
+        "text": "Both"
+       },
+       {
+        "text": "No place"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMaster.lua"
+      }
+     },
+     "hint": "PoB writes the kind of the line in brackets.",
+     "why": "It takes a suffix. So it stands on the half that you will change, and it protects the other half. When the suffixes go, this line goes with them."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Add one line to a ring, and type the mana cost each second.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+30 to Str",
+         "+30 to Strength\nChannelling Skills have -2 to Total Mana Cost"
+        ]
+       ]
+      }
+     },
+     "ask": "The bench adds “Channelling Skills have -2 to Total Mana Cost” to Ring 2. What does the mana cost each second become?",
+     "predict": "First write if a line of only 2 mana can matter.",
+     "steps": [
+      "Items tab: edit “Blue Loop”. Add the line from the Crafting Bench list.",
+      "Read the mana cost each second."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It was {base.manaCostPerSecond|1}. She pays for each pulse.",
+     "why": "The cost falls from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. The line saves only 2 mana, but she casts {base.hitsPerSecond|1} times each second. So a small line on a cheap ring pays for more Cast Speed."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+35 to Dex",
+         "+35 to Dexterity\nChannelling Skills have -2 to Total Mana Cost"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "The bench adds “Channelling Skills have -2 to Total Mana Cost” to Ring 2. What does the mana cost each second become?",
+     "predict": "First write if a line of only 2 mana can matter.",
+     "steps": [
+      "Items tab: edit “Twin Coil”. Add the line from the Crafting Bench list.",
+      "Read the mana cost each second."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It was {o.manaCostPerSecond|1}. She pays for each pulse.",
+     "why": "The cost falls from {o.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. The line saves only 2 mana, but she casts {o.hitsPerSecond|1} times each second. So a small line on a cheap ring pays for more Cast Speed."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "The wand has room for one crafted line. Look at the damage and at the mana.",
+   "versions": [
+    {
+     "ask": "One suffix from the bench: “17% increased Cast Speed”, or “+24% to Global Critical Strike Multiplier”?",
+     "steps": [
+      "Add the first line to “Reed Point”. Read Hit DPS, the mana cost and Mana Regen.",
+      "Remove it, and add the second. Read the same numbers."
+     ],
+     "key": "Cast Speed: Hit DPS rises by {c.hitDps % base.hitDps}, and the mana cost rises from {base.manaCostPerSecond|1} to {c.manaCostPerSecond|1} each second. Critical Strike Multiplier: Hit DPS rises by {m.hitDps % base.hitDps}, and the mana cost stays. She gets {base.manaRegenPerSecond|1} mana back each second, so she can pay for Cast Speed. So Cast Speed is the better line here. In a build that runs out of mana, the other line would win. A full answer gives both gains and checks the mana."
+    }
+   ],
+   "guide": "I would craft…, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Think about which half is good, and which half you want to lose.",
+   "versions": [
+    {
+     "ask": "A wand has three good suffixes and two bad prefixes. You craft “Suffix Modifiers cannot be changed”, and then use an Orb of Scouring. What stays, and why pay for it?",
+     "steps": [
+      "Read the line again in the Crafting Bench list.",
+      "Say what an Orb of Scouring does without the line."
+     ],
+     "key": "The three suffixes stay. All prefixes go, and the meta-modifier goes too, because it is a prefix. Without the line, the Orb of Scouring removes everything. So the price is for safety: three good suffixes together are far harder to roll than the prefixes. After that the prefixes are open, and new ones can come from an Exalted Orb or from the bench. For a weapon the line costs 4 Divine Orbs and 1 Sacred Orb since patch 3.30. A full answer says that the suffixes stay, and that the line itself goes."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Look for the line that is only there to allow other lines. Then count what is left.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "The shield of the level 97 build has “Can have up to 3 Crafted Modifiers”. What did that line cost the item, and was it worth it?",
+     "steps": [
+      "Import the level 97 build. Read the crafted lines of “Dragon Charm”.",
+      "Count the suffixes and prefixes that the bench filled."
+     ],
+     "key": "The line costs one suffix. It lets the item hold two more crafted lines beside it. Here both are for energy shield: “+67 to maximum Energy Shield” and “58% increased Energy Shield”. Without the line, only one of the two could be there. So the shield gave one suffix for one more sure prefix. That is good when the prefixes are empty and the suffix has nothing better. A full answer names the lost place and the two lines it allows."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look for an open place on each item that you wear. Fill one at the crafting bench today.",
+  "rule": "An open place is free damage or free resistance. Fill it."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "PoB src/Data/ModMaster.lua, and the count of a price"
+  },
+  {
+   "number": "2",
+   "from": "PoB src/Data/ModMaster.lua: the text of the line"
+  },
+  {
+   "number": "3",
+   "from": "The text of the line on the shield"
+  },
+  {
+   "number": "4",
+   "from": "Patch notes 3.30: the price of the meta-modifier on a weapon"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModMaster.lua: Cast Speed on a wand"
+  },
+  {
+   "number": "17",
+   "from": "PoB src/Data/ModMaster.lua: Cast Speed on a wand"
+  },
+  {
+   "number": "20",
+   "from": "PoB src/Data/ModMaster.lua: the bottom of the tier 20 to 24"
+  },
+  {
+   "number": "24",
+   "from": "PoB src/Data/ModMaster.lua: the top of the tier 20 to 24"
+  },
+  {
+   "number": "44",
+   "from": "PoB src/Data/ModMaster.lua: the top of the tier 35 to 44"
+  },
+  {
+   "number": "58",
+   "from": "The line on the shield of the level 97 build"
+  },
+  {
+   "number": "67",
+   "from": "The line on the shield of the level 97 build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "80",
+   "from": "PoB src/Data/ModMaster.lua: added Lightning Damage to Spells"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "3.30",
+   "from": "The patch notes with the new price"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Crafting bench",
+   "meaning": "A place in your hideout that adds one modifier that you choose, for a fixed price."
+  },
+  {
+   "name": "Meta-modifier",
+   "meaning": "A crafted line that changes how the next craft works. For example, it protects all suffixes."
+  },
+  {
+   "name": "Veiled modifier",
+   "meaning": "A hidden modifier. When you unveil it, you choose one of three lines."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModMaster.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMaster.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "Path of Exile: patch notes 3.30",
+   "url": "https://poedb.tw/us/Curse_of_the_Allflame"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Orb of Scouring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyConvertToNormal.webp",
+   "alt": "Orb of Scouring"
+  },
+  {
+   "name": "Exalted Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp",
+   "alt": "Exalted Orb"
+  },
+  {
+   "name": "Divine Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyModValues.webp",
+   "alt": "Divine Orb"
+  }
+ ]
+}
