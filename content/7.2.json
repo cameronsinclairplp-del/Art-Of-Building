@@ -63,7 +63,7 @@
         -30
        ]
       ],
-      "say": "The first mark costs her nothing: she had enough above the cap."
+      "say": "Her elemental resistances stay at the cap. Only her chaos resistance falls, and the pool with it."
      },
      {
       "label": "After Act 10",
@@ -182,7 +182,7 @@
       }
      },
      "hint": "At level 36, most players are in Act 4 or Act 5.",
-     "why": "It has no penalty, because she has not finished Act 5. Set this option to your own place in the story. If you forget it, all of your resistances in PoB are too high."
+     "why": "It has no penalty, because she has not finished Act 5. Set this option to your own place in the story. If you forget it, all of your resistances in PoB are too low, because PoB starts with Act 10."
     },
     {
      "runs": {
@@ -282,19 +282,10 @@
   },
   {
    "kind": "compare",
-   "about": "Compare two gods for one kind of fight. The number of near enemies matters for one of them.",
+   "about": "Compare two gods for one kind of fight. One line of each god asks if she was hit a moment ago.",
    "versions": [
     {
      "runs": {
-      "l": {
-       "do": [
-        [
-         "config",
-         "pantheonMajorGod",
-         "Lunaris"
-        ]
-       ]
-      },
       "l8": {
        "do": [
         [
@@ -309,23 +300,81 @@
         ]
        ]
       },
-      "s": {
+      "l1": {
+       "do": [
+        [
+         "config",
+         "pantheonMajorGod",
+         "Lunaris"
+        ],
+        [
+         "config",
+         "multiplierNearbyEnemies",
+         1
+        ]
+       ]
+      },
+      "s1": {
        "do": [
         [
          "config",
          "pantheonMajorGod",
          "Solaris"
+        ],
+        [
+         "config",
+         "multiplierNearbyEnemies",
+         1
+        ]
+       ]
+      },
+      "lh": {
+       "do": [
+        [
+         "config",
+         "pantheonMajorGod",
+         "Lunaris"
+        ],
+        [
+         "config",
+         "multiplierNearbyEnemies",
+         1
+        ],
+        [
+         "config",
+         "conditionBeenHitRecently",
+         true
+        ]
+       ]
+      },
+      "sh": {
+       "do": [
+        [
+         "config",
+         "pantheonMajorGod",
+         "Solaris"
+        ],
+        [
+         "config",
+         "multiplierNearbyEnemies",
+         1
+        ],
+        [
+         "config",
+         "conditionBeenHitRecently",
+         true
         ]
        ]
       }
      },
-     "ask": "Major God: Soul of Lunaris or Soul of Solaris? Which one is better for a boss fight?",
+     "ask": "Pantheon: Soul of Lunaris or Soul of Solaris as Major God? Which one is better for a boss fight?",
      "steps": [
-      "Configuration tab: choose Soul of Lunaris. Read Effective Hit Pool.",
-      "Set Nearby Enemies to 8, and read it again. Then set it back.",
-      "Choose Soul of Solaris. Read the pool and the elemental maximum hits."
+      "Configuration tab: set Nearby Enemies to 1, as in a boss fight.",
+      "Read the pool, Phys Max Hit and the elemental maximum hits with Soul of Lunaris, and then with Soul of Solaris.",
+      "Tick “Have you been Hit Recently?”. Read the numbers of both gods again, then remove the tick.",
+      "Set Nearby Enemies to 8 with Lunaris. Read the pool."
      ],
-     "key": "Lunaris gives {l.effectiveHitPool % base.effectiveHitPool} more Effective Hit Pool, and {l8.effectiveHitPool % base.effectiveHitPool} with 8 near enemies. Solaris gives {s.effectiveHitPool % base.effectiveHitPool}, but the lowest elemental maximum hit rises by {s.lowestElementalMaxHit % base.lowestElementalMaxHit}. A boss is one enemy with large hits, so Solaris is better there. Lunaris is better in a map with many enemies. A full answer uses the number of enemies. In the game she can change the god in a town for nothing."
+     "key": "With one near enemy, the pools are almost the same: {l1.effectiveHitPool} with Lunaris and {s1.effectiveHitPool} with Solaris. Solaris has more physical maximum hit: {s1.maxHit.physical} against {l1.maxHit.physical}. While she was not hit in the past seconds, Solaris also has more elemental maximum hit: {s1.lowestElementalMaxHit} against {l1.lowestElementalMaxHit}. After a hit, this turns round: {sh.lowestElementalMaxHit} with Solaris and {lh.lowestElementalMaxHit} with Lunaris. So Solaris fits a boss with few large hits, and Lunaris fits a boss that hits her often. In a map with 8 near enemies, Lunaris gives {l8.effectiveHitPool % base.effectiveHitPool} more pool. Both gods pass with two numbers and a reason about the number of enemies or the time between hits. In the game she can change the god in a town for nothing."
     }
    ],
    "guide": "For a boss I take …, because…"
@@ -358,7 +407,7 @@
   },
   {
    "kind": "transfer",
-   "about": "Compare the swap with the wait. Use the level that the gem needs.",
+   "about": "Compare the swap with a higher gem level. Test the swap at both gem levels.",
    "versions": [
     {
      "runs": {
@@ -400,9 +449,10 @@
      },
      "ask": "The guide swaps to normal Lightning Tendrils later in the story. Is the swap good for the level 36 build now?",
      "steps": [
-      "In the level 36 build, set the gem to level 10. Read Hit DPS, and set it back.",
+      "The gem of this build is low on purpose. Set it to level 10, and read Hit DPS. Set it back.",
       "Swap the skill for normal Lightning Tendrils. Read Hit DPS.",
-      "Compare the two gains."
+      "Set this gem to level 10 too. Read Hit DPS again.",
+      "Compare the three numbers with Hit DPS at the start."
      ],
      "key": "Not yet. Gem level 10 gives {t.hitDps % a.hitDps} more Hit DPS, and level 36 allows it. The swap at the same gem level loses {n.hitDps % a.hitDps}. With both at level 10, normal Lightning Tendrils is still behind: {n10.hitDps} against {t.hitDps}. So she raises the gem first. The swap comes when the build has the supports, the points and the items for it, in the tree “Level 55 - Swap” of the guide. A full answer has both numbers and names what the swap waits for."
     }
@@ -473,9 +523,18 @@
   {
    "number": "1,000",
    "from": "A round number for a guess"
+  },
+  {
+   "number": "1",
+   "from": "One boss is one near enemy"
   }
  ],
- "terms": [],
+ "terms": [
+  {
+   "name": "Pantheon",
+   "meaning": "A choice of one Major God and one Minor God. Quests after Act 5 open them. PoB also counts their upgrades, and these need bosses from maps."
+  }
+ ],
  "sources": [
   {
    "name": "Path of Building v2.69.1",
