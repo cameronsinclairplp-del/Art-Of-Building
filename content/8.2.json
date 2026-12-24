@@ -28,7 +28,7 @@
  "idea": {
   "sentence": "Each slot has a job. A slot can do a job well, or not at all.",
   "more": [
-   "The weapon carries damage. The shield and the Body Armour carry defence.",
+   "A slot can carry damage, such as a weapon or a ring with one strong line. The shield and the Body Armour carry defence.",
    "Gloves, boots, rings and belt fill the holes: resistance, life and attributes.",
    "So first ask what the slot must do. Then search for an item that does it."
   ]
@@ -367,7 +367,8 @@
      "predict": "Before you do it, write if boots without a damage line can matter much.",
      "steps": [
       "Items tab: set Boots to None.",
-      "Read Fire Max Hit and Fire Resistance."
+      "Read Fire Max Hit and Fire Resistance.",
+      "Put the Boots on again."
      ],
      "answer": {
       "number": "now.maxHit.fire",
@@ -396,7 +397,8 @@
      "predict": "Before you do it, write if a belt without a damage line can matter much.",
      "steps": [
       "Items tab: set Belt to None.",
-      "Read Lightning Max Hit and Lightning Resistance."
+      "Read Lightning Max Hit and Lightning Resistance.",
+      "Put the Belt on again."
      ],
      "answer": {
       "number": "now.maxHit.lightning",
@@ -433,9 +435,10 @@
      "ask": "The Gloves and Ring 1 hold almost the same Hit DPS. Which one is harder to replace?",
      "steps": [
       "Take off the Gloves. Read Hit DPS, Effective Hit Pool and Dexterity.",
-      "Put them back, and take off Ring 1. Read the same numbers."
+      "Put them back, and take off Ring 1. Read the same numbers.",
+      "Ring 1 is a unique item, Doedre’s Damning. Think where you find a second one, and where you find such Gloves."
      ],
-     "key": "The Gloves: Hit DPS {g.hitDps % base.hitDps}, pool {g.effectiveHitPool % base.effectiveHitPool}, and Dexterity falls to {g.dex}. Ring 1: Hit DPS {r.hitDps % base.hitDps}, pool {r.effectiveHitPool % base.effectiveHitPool}. The Gloves are harder to replace. They give damage through Lightning Exposure and defence through life, resistance and Dexterity. A new pair must do all of that. Ring 1 has one job, a second curse, and any Doedre’s Damning does it for a small price. A full answer says that the Gloves have two jobs and the ring has one."
+     "key": "The Gloves: Hit DPS {g.hitDps % base.hitDps}, pool {g.effectiveHitPool % base.effectiveHitPool}, and Dexterity falls to {g.dex}. Ring 1: Hit DPS {r.hitDps % base.hitDps}, pool {r.effectiveHitPool % base.effectiveHitPool}. The Gloves are harder to replace. They give damage through Lightning Exposure and defence through life, resistance and Dexterity. A new pair must do all of that. Ring 1 has one job, a second curse, and every Doedre’s Damning on the trade site does it. A full answer says that the Gloves have two jobs and the ring has one. Ring 1 also passes, when the answer says that only this unique gives the second curse."
     }
    ],
    "guide": "… is harder to replace, because…"
@@ -506,7 +509,7 @@
      "ask": "In the level 70 build, which slots hold the lightning resistance? Say what happens when each one goes.",
      "steps": [
       "Read the items, and find each line with Lightning Resistance.",
-      "Take them off one at a time. Read Lightning Resistance and Lightning Max Hit.",
+      "Take one off, and read Lightning Resistance and Lightning Max Hit. Put it back before the next one.",
       "Write which one you would change last."
      ],
      "key": "Three slots hold it: Body Armour, Gloves and Belt. Without the Body Armour lightning resistance is {b.resist.lightning}%, without the Belt {e.resist.lightning}%, and without the Gloves {g.resist.lightning}%, where {o.resist.lightning}% is the cap. Lightning Max Hit falls from {o.maxHit.lightning} to {b.maxHit.lightning}, {e.maxHit.lightning} and {g.maxHit.lightning}. So a new item in one of these slots must bring lightning resistance, or another slot must. A full answer finds all three and gives the numbers. Two of three is half."
