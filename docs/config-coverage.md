@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-15 of 72 options have a lesson.
+25 of 72 options have a lesson.
 
 ## General
 
@@ -50,22 +50,22 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Option | Lesson |
 | - | - |
 | Power Charges | 1.5 |
-| Number of Power Charges | none yet |
-| Frenzy Charges | none yet |
-| Endurance Charges | none yet |
-| Number of Endurance Charges | none yet |
-| Number of Inspiration Charges | none yet |
-| Onslaught | none yet |
+| Number of Power Charges | 3.9 |
+| Frenzy Charges | 3.9 |
+| Endurance Charges | 3.9 |
+| Number of Endurance Charges | 3.9 |
+| Number of Inspiration Charges | 3.9 |
+| Onslaught | 3.10 |
 | Fortified | none yet |
-| Tailwind | none yet |
-| Adrenaline | none yet |
+| Tailwind | 3.10 |
+| Adrenaline | 3.10 |
 | Mana Burn Stacks | none yet |
 | Nearby Enemies | none yet |
 | Channeling for # seconds | none yet |
-| Hit Recently | none yet |
+| Hit Recently | 3.10 |
 | Killed Recently | 3.3 |
 | Movement Skill Recently | none yet |
-| Convergence | none yet |
+| Convergence | 3.10 |
 | Consecrated Ground | none yet |
 
 ## On the enemy

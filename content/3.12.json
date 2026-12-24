@@ -1,0 +1,687 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.12",
+ "topic": 3,
+ "title": "The whole damage sum",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "k": {
+   "do": [
+    [
+     "chain"
+    ]
+   ]
+  },
+  "light": {
+   "do": [
+    [
+     "click",
+     54694
+    ]
+   ]
+  },
+  "prec": {
+   "do": [
+    [
+     "click",
+     6237
+    ]
+   ]
+  },
+  "over": {
+   "do": [
+    [
+     "click",
+     34173
+    ]
+   ]
+  },
+  "noWrath": {
+   "do": [
+    [
+     "chain"
+    ],
+    [
+     "gemOff",
+     "Wrath"
+    ]
+   ]
+  },
+  "noCond": {
+   "do": [
+    [
+     "chain"
+    ],
+    [
+     "gemOff",
+     "Conductivity"
+    ]
+   ]
+  },
+  "noSurge": {
+   "do": [
+    [
+     "chain"
+    ],
+    [
+     "gemOff",
+     "Arcane Surge"
+    ]
+   ]
+  },
+  "noShock": {
+   "do": [
+    [
+     "chain"
+    ],
+    [
+     "config",
+     "conditionEnemyShocked",
+     false
+    ]
+   ]
+  },
+  "c": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "chain"
+    ],
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Concentrated Effect"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Hit DPS is a chain. The links multiply, so test each link before you choose the next upgrade.",
+  "more": [
+   "The links: base damage, “increased”, “more”, the enemy, the critical strike and the speed.",
+   "A change on one link moves Hit DPS by the same share as that link.",
+   "A link that is already large needs more to move by one per cent.",
+   "So the best next change is different for each build. Test it in PoB."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Change one thing, and see which link moves",
+  "intro": "This is the energy shield build with Concentrated Effect for a boss. Each button changes one source. Look for the tile that moves first.",
+  "alt": "Eight tiles: base damage, increased, more, enemy, critical strike multiplier, critical strike chance, hits per second and Hit DPS. Seven buttons change one source each.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Change one source",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ]
+      ],
+      "say": "All links of her chain. Hit DPS is what they make together."
+     },
+     {
+      "label": "Gem level 19",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        19
+       ]
+      ],
+      "say": "One gem level less. Only the base damage moves."
+     },
+     {
+      "label": "One “increased” point",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "click",
+        58604
+       ]
+      ],
+      "say": "One more point of “increased” in a large sum. The link hardly moves."
+     },
+     {
+      "label": "No Infused Channelling",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "A “more” line is gone, so its whole share is gone."
+     },
+     {
+      "label": "No Conductivity",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "gemOff",
+        "Conductivity"
+       ]
+      ],
+      "say": "The boss keeps more resistance. Only the enemy link moves."
+     },
+     {
+      "label": "No Increased Critical Damage",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "gemOff",
+        "Increased Critical Damage"
+       ]
+      ],
+      "say": "Each critical strike is smaller. The chance stays."
+     },
+     {
+      "label": "No Ice golem",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "gemOff",
+        "Summon Ice Golem"
+       ]
+      ],
+      "say": "The chance falls. The size of a critical strike stays."
+     },
+     {
+      "label": "No Lightning golem",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ],
+       [
+        "gemOff",
+        "Summon Lightning Golem"
+       ]
+      ],
+      "say": "Fewer hits each second. Each hit stays the same."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Base damage",
+    "stat": "chain.base"
+   },
+   {
+    "label": "“Increased”: times",
+    "stat": "chain.increased",
+    "digits": 2
+   },
+   {
+    "label": "“More”: times",
+    "stat": "chain.more",
+    "digits": 2
+   },
+   {
+    "label": "The enemy: times",
+    "stat": "chain.enemy",
+    "digits": 2
+   },
+   {
+    "label": "A critical strike: times",
+    "stat": "chain.critMultiplier",
+    "digits": 2
+   },
+   {
+    "label": "Chance for it",
+    "stat": "chain.critChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Hits per second",
+    "stat": "chain.speed",
+    "digits": 1
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "The chain of the energy shield build with Concentrated Effect",
+  "lines": [
+   "The base damage is {c.chain.base}. “Increased” makes it {c.chain.increased|2} times as large, “more” {c.chain.more|2} times, and the enemy {c.chain.enemy|2} times.",
+   "{c.chain.critChance|1}% of the hits are critical strikes, and each one deals {c.chain.critMultiplier|2} times the damage.",
+   "That makes {c.averageHit} for the average hit. She hits {c.chain.speed|1} times each second."
+  ],
+  "result": "The average hit times the speed is Hit DPS: {c.hitDps}."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type one multiplier, the product of two numbers from one row. Do not type a per cent, and do not add the two.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      }
+     },
+     "ask": "By what number do all her “more” lines multiply her lightning damage?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage” and its row “Total More”.",
+      "Read the number under “All Types” and the number under “Lightning”.",
+      "Make each one a multiplier: 50% more is 1.5.",
+      "Multiply the two."
+     ],
+     "answer": {
+      "number": "now.chain.more",
+      "label": "Product of the two “more” numbers"
+     },
+     "hint": "Do not add the two numbers. Turn each one into a multiplier first, and then multiply.",
+     "why": "PoB shows {now.chain.moreAll|0}% for all her damage and {now.chain.moreOwn|0}% for lightning damage. As multipliers they give x {now.chain.more|2}. This one link holds every “more” line of her gems, her aura and her tree."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      }
+     },
+     "ask": "By what number do all her “more” lines multiply her lightning damage?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage” and its row “Total More”.",
+      "Read the number under “All Types” and the number under “Lightning”.",
+      "Make each one a multiplier: 50% more is 1.5.",
+      "Multiply the two."
+     ],
+     "answer": {
+      "number": "now.chain.more",
+      "label": "Product of the two “more” numbers"
+     },
+     "hint": "Do not add the two numbers. Turn each one into a multiplier first, and then multiply.",
+     "why": "PoB shows {now.chain.moreAll|0}% for all her damage and {now.chain.moreOwn|0}% for lightning damage. As multipliers they give x {now.chain.more|2}. This one link holds every “more” line of her gems, her aura and her tree."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS with the higher gem level. Do not type the rise in per cent.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         21
+        ]
+       ]
+      }
+     },
+     "ask": "Set the Level of the gem Lightning Tendrils to 21. What does Hit DPS become?",
+     "predict": "One gem level raises only the base damage. Before you type it, write the rise that you expect.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Type 21 in the box Level of Lightning Tendrils.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Change the skill gem, not a support gem.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. The level changes the first link, the base damage. All the other links then multiply the new base."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         21
+        ]
+       ]
+      }
+     },
+     "ask": "Set the Level of the gem Lightning Tendrils to 21. What does Hit DPS become?",
+     "predict": "One gem level raises only the base damage. Before you type it, write the rise that you expect.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Type 21 in the box Level of Lightning Tendrils.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Change the skill gem, not a support gem.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. The level changes the first link, the base damage. All the other links then multiply the new base."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name one of the three points, with the Hit DPS of all three. Each one costs two passive points.",
+   "versions": [
+    {
+     "ask": "She has two passive points to use. Which one do you take: Light of Divinity, Precision or Overcharge?",
+     "steps": [
+      "Import the build of this lesson again. Write down Hit DPS.",
+      "In the Tree tab, search for Light of Divinity. Click it, and read Hit DPS.",
+      "Import the build again. Do the same with Precision, and read “Mana Cost per second” too.",
+      "Import the build again. Do the same with Overcharge."
+     ],
+     "key": "Light of Divinity: Hit DPS {light.hitDps}, a rise of {light.hitDps % base.hitDps}. Precision: {prec.hitDps}, a rise of {prec.hitDps % base.hitDps}, and the mana cost goes from {base.manaCostPerSecond|1} to {prec.manaCostPerSecond|1} each second. Overcharge: {over.hitDps}, a rise of {over.hitDps % base.hitDps}. Light of Divinity is the strongest answer: it gives the most, it costs no mana, and it moves two links, “increased” and the chance. Precision can pass with a good reason, such as the Dexterity. A full answer names one point and gives all three numbers."
+    }
+   ],
+   "guide": "With my next two passive points I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name one link, or two links, for each of the four sources. Use the names of the links from screen 1.",
+   "versions": [
+    {
+     "ask": "Which link of the chain does each of these change: Wrath, Conductivity, Arcane Surge and a shock on the enemy?",
+     "steps": [
+      "Import the build of this lesson again. In the Calcs tab, look at the box “Skill Hit Damage”.",
+      "Untick one gem in the Skills tab, and look at which row moved. Then tick it again.",
+      "Do it for Wrath, Conductivity and Arcane Surge.",
+      "For the shock, untick “Is the enemy Shocked?” in the Configuration tab."
+     ],
+     "key": "Wrath changes “more”: without it the link falls from x {k.chain.more|2} to x {noWrath.chain.more|2}. Conductivity changes the enemy: from x {k.chain.enemy|2} to x {noCond.chain.enemy|2}. A shock also changes the enemy: x {noShock.chain.enemy|2} without it. Arcane Surge changes two links: “more”, which falls to x {noSurge.chain.more|2}, and the speed, which falls from {k.chain.speed|1} to {noSurge.chain.speed|1} hits each second. A full answer puts Wrath on “more”, Conductivity and the shock on the enemy, and Arcane Surge on “more” or the speed. The best answer names both links of Arcane Surge."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name two gem swaps, in order, with Hit DPS after each. Say which link the first one repairs.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/repair-damage.xml",
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      },
+      "one": {
+       "build": "builds/practice/repair-damage.xml",
+       "do": [
+        [
+         "swapGem",
+         "Controlled Destruction",
+         "Increased Critical Damage"
+        ]
+       ]
+      },
+      "conc": {
+       "build": "builds/practice/repair-damage.xml",
+       "do": [
+        [
+         "swapGem",
+         "Controlled Destruction",
+         "Concentrated Effect"
+        ]
+       ]
+      },
+      "two": {
+       "build": "builds/practice/repair-damage.xml",
+       "do": [
+        [
+         "swapGem",
+         "Controlled Destruction",
+         "Increased Critical Damage"
+        ],
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Concentrated Effect"
+        ]
+       ]
+      }
+     },
+     "ask": "One support gem works against her. Which swap raises her damage most, and what is the next change? Prove both.",
+     "steps": [
+      "Copy and import the build of this card. Compare Hit DPS, Crit Chance and Crit Multiplier with the lesson's build.",
+      "Read the lines of each support gem of Lightning Tendrils.",
+      "Put a better gem in its place, Level 20 and Quality 20. Read Hit DPS.",
+      "Test one more swap in the same group."
+     ],
+     "key": "The bad gem is Controlled Destruction. It gives 39% more spell damage, but it also has 80% less Critical Strike Chance. So Effective Crit Chance is only {before.critChance|1}%. Hit DPS starts at {before.hitDps}. With Increased Critical Damage in its place it is {one.hitDps}, a rise of {one.hitDps % before.hitDps}. With Concentrated Effect in its place it is {conc.hitDps}, a rise of {conc.hitDps % before.hitDps}, with a smaller area. The next change puts the other one of these two gems in the place of Added Lightning Damage: {two.hitDps}. Other second changes can pass with a number. A full answer names Controlled Destruction, gives Hit DPS before and after, says that the critical strike link was weak, and proves one more change."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Choose three things that you could buy or take next. Test each one in PoB before you spend anything.",
+  "rule": "Write down Hit DPS before and after. The test decides, not the length of the line."
+ },
+ "facts": [
+  {
+   "number": "50",
+   "from": "A round number to show how a per cent becomes a multiplier"
+  },
+  {
+   "number": "1.5",
+   "from": "50% more is 1.5 times"
+  },
+  {
+   "number": "21",
+   "from": "The gem level of the test in question 2"
+  },
+  {
+   "number": "1",
+   "from": "The number of a screen of this lesson"
+  },
+  {
+   "number": "20",
+   "from": "The Level and the Quality of the support gems in builds/practice/repair-damage.xml"
+  },
+  {
+   "number": "39",
+   "from": "PoB src/Data/Skills/sup_int.lua: Controlled Destruction at level 20, 39% more Spell Damage"
+  },
+  {
+   "number": "80",
+   "from": "PoB src/Data/Skills/sup_int.lua: Controlled Destruction, 80% less Critical Strike Chance"
+  },
+  {
+   "number": "19",
+   "from": "The gem level of the diagram"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: CalcSections.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcSections.lua"
+  },
+  {
+   "name": "poedb: Controlled Destruction Support",
+   "url": "https://poedb.tw/us/Controlled_Destruction_Support"
+  },
+  {
+   "name": "poedb: Light of Divinity",
+   "url": "https://poedb.tw/us/Light_of_Divinity"
+  },
+  {
+   "name": "poedb: Arcane Surge Support",
+   "url": "https://poedb.tw/us/Arcane_Surge_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Conductivity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Conductivity.webp",
+   "alt": "The curse gem Conductivity"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Summon Ice Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceElementalSummon.webp",
+   "alt": "The skill gem Summon Ice Golem"
+  },
+  {
+   "name": "Summon Lightning Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LightningGolem.webp",
+   "alt": "The skill gem Summon Lightning Golem"
+  },
+  {
+   "name": "Light of Divinity",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightOfDivinity.webp",
+   "alt": "The tree point Light of Divinity"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "The support gem Controlled Destruction"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "The support gem Concentrated Effect"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  }
+ ]
+}
