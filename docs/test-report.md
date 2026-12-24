@@ -294,3 +294,32 @@ Answers that matched the key: 60 of 64.
 - Whether the course page resets PoB between questions (it cannot reset the learner's own PoB).
 - The C8 import code; I loaded builds/cases/08-forbidden-rite.xml.
 - The poe.ninja price in 9.8 Q5.
+
+## Topic 11: Craft projects
+Lessons done: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8. Case study: C10.
+Answers that matched the key: 40 of 40.
+(These are all number and choice answers, every version. My answers were written before I opened the keys. All practice build values and the numbers in the examples and diagrams that I ran came out.)
+
+### Wrong
+- 11.3, question 4 (screen, "why" in the key): the question asks what 35% increased Effect would give "in place of the cast speed". This swap cannot be made. PoB data (ModJewelCluster.lua): the 35% line is a prefix, "also grant: 2% increased Cast Speed" is a suffix. "Fulgent Star" already has two prefixes (Arcane Adept, Practiced Caster) and two suffixes (Thaumophage, cast speed). To take the 35% line, a notable prefix must go, not the cast speed. So the key's 25,468,000 and "cast speed is a little better" compare an impossible jewel. Repair: ask what it costs to give up one of the two prefix notables for the 35% line.
+- 11.6, question 4 (key): "93.1 to 100.6 ... gets back 123.1. So 22.0 is left." 123.1 less 100.62 is 22.5 (engine: cost 100.62, regen 123.1). A learner with 22.5 is right and the key says 22.0. Repair: fix how the key works out this difference.
+- 11.7, question 2 version 1: the screen says to add both "Supported by Level 20" lines, and never gives the whole line. If the learner types "Supported by Level 20 Innervate" and "Supported by Level 20 Concentrated Effect", PoB ignores them: Hit DPS stays 253,455. Only "Socketed Gems are Supported by Level 20 ..." works (key 421,563). Repair: print the four lines in full, ready to copy.
+
+### Unclear
+- 11.7, question 3: the steps say "turn one support off", but Added Lightning Damage is still off from question 2, and no step turns it on again. Then two gems are off: without Inspiration 317,628 (key 392,456), without Infused Channelling 313,322 (key 387,135), without Increased Critical Damage 278,647 (key 344,295). Repair: "Turn all supports on. Turn one off, read, turn it on again."
+- 11.7, question 3: question 2 already says "Added Lightning Damage is off", and that is the answer. The learner can guess it without any test.
+- 11.7, questions 2 and 3: the Helmet of the level 70 build already holds four golem gems in its four sockets. "Four sockets" and "set the skill to Helmet" do not say what happens to the golems. PoB allows all of them, the game does not.
+- 11.8, question 2, both versions: "Make a Primordial Staff with both lines" does not say Rarity Rare. Both lines are prefixes, so a Magic staff cannot hold them. Lesson 11.1 taught Magic as the choice in "Craft item...".
+- 11.2, question 4: it asks to compare the jewel with a wand, but no step or link shows a wand list. The learner can only check the jewel.
+- 11.5, questions 3 and 4: "Grey Mantle has an open prefix", but the item shows three prefix lines ("+261 to Armour", "+67 to maximum Energy Shield", "86% increased ..."). The first two are one modifier. The screen does not say this, so the item looks full.
+- 11.3, 11.4, 11.5, 11.6: several edits are never undone ("undo it" or "import again" is missing). Most important: 11.5 question 2 leaves a new base and a 110% line, so question 3 then gives other pool numbers than the key (118,586). 11.6 question 1 removes a line that question 4 needs. 11.3 question 2 removes lines from "Fulgent Star" before question 5. 11.4 question 4 leaves the Unnerved box unticked.
+- 11.4, question 1 version 1: "the lowest tier. Which Ichor gives this tier?" with Lesser, Grand, Exceptional. The word "Lesser" can be guessed from "lowest".
+
+### Too hard
+None.
+
+### Could not test
+- Craft of Exile pages: success chances, expected costs, the simulator, and whether each link opens the named item and lines. "Type %" and weights I worked out from PoB data, and they match the keys.
+- All odds in the keys that come from Craft of Exile (for example 1 in 9,910 and 1 in 787,188).
+- Trade site prices, the poedb pages and the Maxroll page.
+- PoB clicks and boxes (Craft item window, item editor, Socketed in box, tree search, jewel circle). I made the changes in the engine. The C10 keystone I read from the engine's tree.
