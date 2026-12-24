@@ -1,0 +1,444 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.6",
+ "topic": 9,
+ "title": "Unique against unique",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "r": {
+   "do": [
+    [
+     "unique",
+     "Helmet",
+     "Rime Gaze, Mind Cage"
+    ]
+   ]
+  },
+  "c": {
+   "do": [
+    [
+     "unique",
+     "Helmet",
+     "Crown of the Inward Eye, Prophet Crown"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Two unique items for one slot give two rules. A rule works only with the right parts around it.",
+  "more": [
+   "So do not ask which item is stronger. Ask which rule your build already feeds.",
+   "Read what the rule needs: charges, curses, an element or an ailment.",
+   "Then test both items in your own build."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Four rules for one ring slot",
+  "intro": "This is the Arc build. Try four unique rings in Ring 1. Each ring has its own rule.",
+  "alt": "A swap sheet of the Arc build with one of four unique rings in Ring 1, with gains, losses and repairs.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Ring 1",
+    "options": [
+     {
+      "label": "The ring of the build",
+      "build": "builds/practice/arc.xml",
+      "do": []
+     },
+     {
+      "label": "Doedre’s Damning",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 1",
+        "Doedre's Damning, Paua Ring"
+       ]
+      ],
+      "say": "It has a rule for curses."
+     },
+     {
+      "label": "Anathema",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 1",
+        "Anathema, Moonstone Ring"
+       ]
+      ],
+      "say": "It has a rule for curses too. It also has cast speed."
+     },
+     {
+      "label": "Berek’s Grip",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 1",
+        "Berek's Grip, Two-Stone Ring"
+       ]
+      ],
+      "say": "It gives damage and leech. It has no rule for curses."
+     },
+     {
+      "label": "Call of the Brotherhood",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "unique",
+        "Ring 1",
+        "Call of the Brotherhood, Two-Stone Ring"
+       ]
+      ],
+      "say": "It changes lightning damage to cold damage. Does this build feed cold?"
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Rime Gaze or Crown of the Inward Eye, for the Helmet of this build",
+  "lines": [
+   "Rime Gaze supports the gems inside it. The helmet of this build holds only golems, so the rule helps nothing.",
+   "The Crown lets increased mana and energy shield help spell damage too. This build has some of both.",
+   "Rime Gaze: Hit DPS falls by {r.hitDps % base.hitDps}. The Crown: Hit DPS rises by {c.hitDps % base.hitDps}."
+  ],
+  "result": "The Crown is not a stronger item. Its rule fits."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read the rule of the ring. The other lines are only numbers.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What sets the curse limit when you wear Anathema?",
+     "steps": [
+      "Items tab: find Anathema in the list of unique items.",
+      "Hold the pointer over it, and read the last line."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The number of enemies near you"
+       },
+       {
+        "text": "Your maximum Power Charges"
+       },
+       {
+        "text": "Your level"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Anathema"
+      }
+     },
+     "hint": "Critical strikes often give these.",
+     "why": "“Your Curse Limit is equal to your maximum Power Charges.” She has {now.raw.PowerChargesMax} at most, so she could use {now.raw.PowerChargesMax} curses. She has only two curse gems, so half of the rule is empty."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "What does the rule of Doedre’s Damning give?",
+     "steps": [
+      "Items tab: find Doedre’s Damning in the list of unique items.",
+      "Hold the pointer over it, and read the last line."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "One more curse"
+       },
+       {
+        "text": "Curses for each Power Charge"
+       },
+       {
+        "text": "A stronger curse"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Doedres_Damning"
+      }
+     },
+     "hint": "The rule has no condition.",
+     "why": "“You can apply an additional Curse.” The limit goes from one to two. This build can use {now.raw.EnemyCurseLimit} curses with its own ring, Anathema."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type one number after the swap. Read it on the left side of PoB.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Anathema, Moonstone Ring"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Anathema in Ring 1. What does the mana cost per second become?",
+     "predict": "Before you do it, write why more cast speed changes the mana cost.",
+     "steps": [
+      "Items tab: find Anathema in the list of unique items.",
+      "Hold Ctrl and click it. Check that Ring 1 shows it.",
+      "Read Mana Cost per second and Mana Regen."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It is higher than {base.manaCostPerSecond}, but lower than her regeneration.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}, from cast speed. Each cast costs mana, so the cost rises too. It is still below her regeneration of {now.manaRegenPerSecond}. So here the swap breaks nothing."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "unique",
+         "Weapon 1",
+         "Void Battery, Prophecy Wand"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear Void Battery in Weapon 1. What does the mana cost per second become?",
+     "predict": "Before you do it, write what a wand with cast speed does to the cost.",
+     "steps": [
+      "Items tab: find Void Battery in the list of unique items.",
+      "Hold Ctrl and click it. Check that Weapon 1 shows it.",
+      "Read Mana Cost per second and Mana Regen."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It is a little higher than {o.manaCostPerSecond}.",
+     "why": "Void Battery has cast speed, so the cost rises. Hit DPS falls by {now.hitDps % o.hitDps}. Both wands count Power Charges, but Shimmeron gives critical strikes and lightning damage for them."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Put the four rings in an order for this build. Give one reason for the first and one for the last.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Anathema, Moonstone Ring"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Berek's Grip, Two-Stone Ring"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Call of the Brotherhood, Two-Stone Ring"
+        ]
+       ]
+      }
+     },
+     "ask": "Test Doedre’s Damning, Anathema, Berek’s Grip and Call of the Brotherhood in Ring 1. Which rule fits this build, and which rule hurts it?",
+     "steps": [
+      "Put each ring in Ring 1. Read Hit DPS and the pool.",
+      "For each ring, write its rule and what it needs."
+     ],
+     "key": "Against Doedre’s Damning: Anathema gives {a.hitDps % base.hitDps} more. Berek’s Grip gives {b.hitDps % base.hitDps} less, and Call of the Brotherhood gives {c.hitDps % base.hitDps} less. The first two keep both curses. With Berek’s Grip one curse is gone, and its damage cannot pay for that. Call of the Brotherhood turns a part of the lightning damage into cold damage. Her keystone Roiling Tempest says that she cannot deal non-lightning damage, so that part is gone. The pool changes by less than one per cent in all four cases. A full answer has the order, names the lost curse, and says why cold damage does not fit, for example with Roiling Tempest."
+    }
+   ],
+   "guide": "The best is …, and the worst is …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Count the curses and the charges of the second build. Then compare the two losses.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Doedre's Damning, Paua Ring"
+        ]
+       ]
+      },
+      "a": {
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Anathema, Moonstone Ring"
+        ]
+       ]
+      }
+     },
+     "ask": "In the level 97 build, Doedre’s Damning in the place of Anathema costs far more than here. Why?",
+     "steps": [
+      "Import the level 97 build. Read its curses in the Skills tab.",
+      "Wear Doedre’s Damning in Ring 1. Read Hit DPS and the curse limit in the Calcs tab."
+     ],
+     "key": "There, Hit DPS falls by {n.hitDps % o.hitDps}. Here, the two rings differ by only {a.hitDps % base.hitDps}. The level 97 build has {o.raw.PowerChargesMax} Power Charges, so Anathema gives it a limit of {o.raw.EnemyCurseLimit} curses. It uses four: Conductivity, Elemental Weakness, Enfeeble and Assassin’s Mark. With Doedre’s Damning the limit is {n.raw.EnemyCurseLimit}, so two of them stop. A full answer says that the build has more than two curses, and that Doedre’s Damning allows only two."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Two wands, one build. Look for the line of defence on the wand that leaves.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      },
+      "v": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "unique",
+         "Weapon 1",
+         "Void Battery, Prophecy Wand"
+        ]
+       ]
+      }
+     },
+     "ask": "In the level 97 build, Void Battery takes the place of Shimmeron. The pool falls by almost half. Which line of Shimmeron was defence?",
+     "steps": [
+      "Import the level 97 build. Read the lines of Shimmeron.",
+      "Wear Void Battery. Read Hit DPS, the pool and Spell Block Chance."
+     ],
+     "key": "Hit DPS falls by {v.hitDps % o.hitDps}, and the pool by {v.effectiveHitPool % o.effectiveHitPool}. Shimmeron has “+2% Chance to Block Spell Damage per Power Charge”. Without it, Spell Block Chance falls from {o.raw.EffectiveSpellBlockChance}% to {v.raw.EffectiveSpellBlockChance}%. The last points of block count most: of all spells, {o.raw.EffectiveSpellBlockChance}% blocked means that few get through. A full answer names spell block and gives both chances. It can add that Void Battery also counts Power Charges, but only for spell damage."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the rule of each unique item that you wear, in one sentence.",
+  "rule": "Write next to it which part of your build feeds the rule."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "2",
+   "from": "A line of Shimmeron"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Anathema",
+   "url": "https://poedb.tw/us/Anathema"
+  },
+  {
+   "name": "poedb: Doedres Damning",
+   "url": "https://poedb.tw/us/Doedres_Damning"
+  },
+  {
+   "name": "poedb: Call of the Brotherhood",
+   "url": "https://poedb.tw/us/Call_of_the_Brotherhood"
+  },
+  {
+   "name": "poe.ninja builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Berek's Grip",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/BereksGrip.webp",
+   "alt": "The unique item Berek's Grip"
+  },
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "Roiling Tempest"
+  }
+ ]
+}
