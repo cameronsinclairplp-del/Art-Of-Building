@@ -1,0 +1,504 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.8",
+ "topic": 4,
+ "title": "Supports that do nothing or do harm",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "ef": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Elemental Focus"
+    ]
+   ]
+  },
+  "efReal": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Elemental Focus"
+    ],
+    [
+     "config",
+     "conditionEnemyShocked",
+     false
+    ]
+   ]
+  },
+  "none": {
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "br": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Brutality"
+    ]
+   ]
+  },
+  "cd": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Controlled Destruction"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "PoB accepts every gem in every socket, so a support gem can do nothing or do harm.",
+  "more": [
+   "A gem does nothing when its text does not fit the skill.",
+   "A gem does harm when it has a “less” line, or a line that removes something that the build needs.",
+   "The worst case: a gem can break a tick in the Configuration tab, and PoB does not see it.",
+   "Then Hit DPS shows damage that the game does not give."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One socket, six gems and one tick",
+  "intro": "This is the Arc build. Change the gem in the socket of Added Lightning Damage. Then ask if the tick Shocked is still true.",
+  "alt": "Hit DPS and critical strike chance of the Arc build for different support gems, with and without the tick Shocked.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Gem in the socket",
+    "options": [
+     {
+      "label": "Added Lightning Damage",
+      "build": "builds/practice/arc.xml",
+      "do": [],
+      "say": "The hits deal lightning damage, so they can shock. The tick is honest."
+     },
+     {
+      "label": "Empty",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Compare every other gem with this number."
+     },
+     {
+      "label": "Elemental Focus",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Elemental Focus"
+       ]
+      ],
+      "say": "This gem stops shock. So the tick Shocked is false now. Take it off to see the real number."
+     },
+     {
+      "label": "Controlled Destruction",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Controlled Destruction"
+       ]
+      ],
+      "say": "It removes most of the critical strike chance. This gem does harm."
+     },
+     {
+      "label": "Pierce",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Pierce"
+       ]
+      ],
+      "say": "Arc has no projectiles. The gem does nothing."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Is the enemy shocked?",
+    "start": 1,
+    "options": [
+     {
+      "label": "No tick",
+      "do": [
+       [
+        "config",
+        "conditionEnemyShocked",
+        false
+       ]
+      ],
+      "say": "PoB leaves shock out."
+     },
+     {
+      "label": "Tick",
+      "do": [],
+      "say": "PoB counts shock. It does not check if the build can still do it."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "A gem that looks strong",
+  "lines": [
+   "Elemental Focus in the socket of Added Lightning Damage shows {ef.hitDps}. That is {ef.hitDps % base.hitDps} more.",
+   "But the gem says that supported skills cannot inflict Elemental Ailments. Shock is one of them."
+  ],
+  "result": "Without the tick Shocked, Hit DPS is {efReal.hitDps}. That is {efReal.hitDps % base.hitDps} less than now."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the line that is on the gem Elemental Focus or Controlled Destruction. Only one line is really there.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which line of Elemental Focus does harm in a build that shocks?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Click the name Added Lightning Damage. Type Elemental Focus, and choose it.",
+      "Hold the pointer over the gem. Read each line."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Supported Skills deal no Lightning Damage"
+       },
+       {
+        "text": "Supported Skills cannot inflict Elemental Ailments"
+       },
+       {
+        "text": "Supported Skills deal less Damage with Critical Strikes"
+       },
+       {
+        "text": "Supported Skills have less Area of Effect"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Elemental_Focus_Support"
+      }
+     },
+     "hint": "Shock, ignite and freeze have one name together.",
+     "why": "Shock is an elemental ailment. So with this gem her hits can no longer shock, and the tick Shocked in the Configuration tab is no longer true."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Which line of Controlled Destruction does harm in a build with critical strikes?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Ethereal Knives.",
+      "Click the name Faster Casting. Type Controlled Destruction, and choose it.",
+      "Hold the pointer over the gem. Read each line."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Supported Skills deal no Physical Damage"
+       },
+       {
+        "text": "Supported Skills have less Projectile Speed"
+       },
+       {
+        "text": "Supported Skills have less Critical Strike Chance"
+       },
+       {
+        "text": "Supported Skills cannot inflict Elemental Ailments"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Controlled_Destruction_Support"
+      }
+     },
+     "hint": "The line is about the chance, and not about the damage type.",
+     "why": "The gem has a large “less” line for the critical strike chance. So a build that lives from critical strikes loses more than it gains."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new critical strike chance in per cent, not Hit DPS. It stands on the side bar.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Controlled Destruction"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Controlled Destruction in the socket of Added Lightning Damage. What does the critical strike chance become?",
+     "predict": "Before you change it, write what you expect: more, less or the same Hit DPS.",
+     "steps": [
+      "In the Skills tab, click the name Added Lightning Damage in the group of Lightning Tendrils.",
+      "Type Controlled Destruction, and choose it.",
+      "Read Effective Crit Chance on the side bar. If it is not there, read Crit Chance.",
+      "Read Hit DPS too."
+     ],
+     "answer": {
+      "number": "now.critChance",
+      "label": "Critical strike chance, %"
+     },
+     "hint": "It must be far below {base.critChance|1}%, but above 33%. One pulse of three always is a critical strike.",
+     "why": "The chance falls from {base.critChance|1}% to {now.critChance|1}%. Hit DPS falls by {now.hitDps % base.hitDps}, although the gem gives “more” damage. The “less” line costs more than the “more” line gives."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Controlled Destruction"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Controlled Destruction in the socket of Added Lightning Damage. What does the critical strike chance become?",
+     "predict": "Before you change it, write what you expect: more, less or the same Hit DPS.",
+     "steps": [
+      "In the Skills tab, click the name Added Lightning Damage in the group of Arc.",
+      "Type Controlled Destruction, and choose it.",
+      "Read the critical strike chance on the side bar.",
+      "Read Hit DPS too."
+     ],
+     "answer": {
+      "number": "now.critChance",
+      "label": "Critical strike chance, %"
+     },
+     "hint": "It must be far below {before.critChance|1}%.",
+     "why": "The chance falls from {before.critChance|1}% to {now.critChance|1}%. Hit DPS falls by {now.hitDps % before.hitDps}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give both numbers for Elemental Focus. Then say which one you write in your build guide, and why.",
+   "versions": [
+    {
+     "ask": "Test Elemental Focus with the tick Shocked, and then without it. Which number is true for her?",
+     "steps": [
+      "Put Elemental Focus in the socket of Added Lightning Damage. Read Hit DPS.",
+      "Click the Configuration tab. Find Shocked, and untick it.",
+      "Read Hit DPS again.",
+      "Tick Shocked, and put Added Lightning Damage back."
+     ],
+     "key": "With the tick: {ef.hitDps}, which is {ef.hitDps % base.hitDps} more than now. Without the tick: {efReal.hitDps}, which is {efReal.hitDps % base.hitDps} less than now. The second number is the true one. Elemental Focus says that supported skills cannot inflict elemental ailments, so her hits no longer shock. The enemy could be shocked only by another player or by another skill of hers. So Elemental Focus is out. A full answer gives both numbers and says why the tick is false."
+    }
+   ],
+   "guide": "The real number is …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the gem removes, and what is left of the hit. No number is needed.",
+   "versions": [
+    {
+     "ask": "Brutality in that socket shows 0 Hit DPS. Why does she lose all of her damage?",
+     "steps": [
+      "Put Brutality in the socket of Added Lightning Damage. Read Hit DPS.",
+      "Hold the pointer over the gem. Read the lines with “no”.",
+      "Think of the damage types that Lightning Tendrils deals."
+     ],
+     "key": "Brutality says that supported skills deal no Elemental Damage and no Chaos Damage. Only physical damage is left. Lightning Tendrils deals only lightning damage, which is elemental, so nothing is left. PoB shows {br.hitDps}. The same gem is right for a skill with physical damage. A full answer says that the gem removes the damage type of the skill."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Compare the gem with an empty socket. Then say what the build has now, and what it loses.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "bad": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Controlled Destruction"
+        ]
+       ]
+      },
+      "emp": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemOff",
+         "Faster Casting"
+        ]
+       ]
+      }
+     },
+     "ask": "In the Ethereal Knives build, Controlled Destruction in the socket of Faster Casting is worse than an empty socket. Why?",
+     "steps": [
+      "Import the build of this question. Read the critical strike chance and Hit DPS.",
+      "Untick Faster Casting. Read Hit DPS.",
+      "Put Controlled Destruction in that socket. Read both numbers again."
+     ],
+     "key": "The build has a critical strike chance of {ek.critChance|0}%. An empty socket gives {emp.hitDps} Hit DPS. Controlled Destruction gives {bad.hitDps}, which is {bad.hitDps % emp.hitDps} less, and the chance falls to {bad.critChance|1}%. So almost every hit loses its critical strike, and the “more” damage of the gem cannot pay for that. The gem fits only a build that does not use critical strikes. A full answer names the critical strike chance and compares with the empty socket."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "After you change a support gem in PoB, read each tick in the Configuration tab again.",
+  "rule": "Compare a new gem with an empty socket. Then ask which tick it breaks."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The engine shows it: Brutality removes all lightning damage"
+  },
+  {
+   "number": "33",
+   "from": "One pulse of three is a critical strike: PoB act_int.lua"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: sup_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_int.lua"
+  },
+  {
+   "name": "poedb: Elemental Focus Support",
+   "url": "https://poedb.tw/us/Elemental_Focus_Support"
+  },
+  {
+   "name": "poedb: Controlled Destruction Support",
+   "url": "https://poedb.tw/us/Controlled_Destruction_Support"
+  },
+  {
+   "name": "poedb: Brutality Support",
+   "url": "https://poedb.tw/us/Brutality_Support"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  }
+ ],
+ "options": [
+  "Shocked"
+ ],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Elemental Focus",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ElementalFocus.webp",
+   "alt": "Elemental Focus"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "Controlled Destruction"
+  },
+  {
+   "name": "Pierce",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
+   "alt": "Picture of Pierce"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Brutality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Brutality.webp",
+   "alt": "Brutality"
+  }
+ ]
+}

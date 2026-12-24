@@ -74,7 +74,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | - | - |
 | Chilled | 3.7 |
 | Effect of Chill | 3.7 |
-| Shocked | 1.5 |
+| Shocked | 1.5, 4.8 |
 | Effect of Shock | 1.5 |
 | Unnerved | 3.7 |
 | Covered in Ash | 3.7 |
