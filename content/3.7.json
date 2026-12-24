@@ -1,0 +1,547 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.7",
+ "topic": 3,
+ "title": "Shock and other damage the enemy takes",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noShock": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyShocked",
+     false
+    ]
+   ]
+  },
+  "noUn": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyUnnerved",
+     false
+    ]
+   ]
+  },
+  "early": {
+   "build": "builds/practice/level-36.xml",
+   "do": []
+  },
+  "ash": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "conditionEnemyCoveredInAsh",
+     true
+    ]
+   ]
+  },
+  "frost": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "conditionEnemyCoveredInFrost",
+     true
+    ]
+   ]
+  },
+  "chill": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyChilled",
+     true
+    ]
+   ]
+  },
+  "chill20": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyChilled",
+     true
+    ],
+    [
+     "config",
+     "conditionEnemyChilledEffect",
+     20
+    ]
+   ]
+  },
+  "noArmour": {
+   "do": [
+    [
+     "gemOff",
+     "Arctic Armour"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Some effects sit on the enemy, and make it take more damage from each hit.",
+  "more": [
+   "Shock is an **ailment**: an effect that a hit can leave on an enemy. A cold hit leaves a **chill**.",
+   "Unnerved and Covered in Ash also raise the damage that the enemy takes.",
+   "PoB adds these effects into one sum, and the sum multiplies the whole hit.",
+   "You tick them in PoB, so each tick needs a cause."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three effects on the boss",
+  "intro": "This is the energy shield build. Move the shock first, then the two switches.",
+  "alt": "The multiplier for damage that the boss takes, and Hit DPS. One slider sets the effect of the shock, and two switches add Unnerved and Covered in Ash.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Shock on the boss",
+    "start": 0,
+    "options": [
+     {
+      "label": "No shock",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "config",
+        "conditionEnemyShocked",
+        false
+       ]
+      ],
+      "say": "The boss takes no more damage from a shock."
+     },
+     {
+      "label": "Effect 10",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "config",
+        "conditionShockEffect",
+        10
+       ]
+      ],
+      "say": "A small hit leaves a small shock. Storm Weaver on her tree adds 5 more."
+     },
+     {
+      "label": "Effect 25",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "config",
+        "conditionShockEffect",
+        25
+       ]
+      ],
+      "say": "A larger hit leaves a larger shock. Her own hits reach a little more than this."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Unnerved",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "config",
+        "conditionEnemyUnnerved",
+        false
+       ]
+      ],
+      "say": "No tick for Unnerved."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The boss takes more damage from spells. Her Gloves cause it."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Covered in Ash",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "No tick for Covered in Ash."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "config",
+        "conditionEnemyCoveredInAsh",
+        true
+       ]
+      ],
+      "say": "Nothing moves. Ash counts for fire damage, and this build deals only lightning damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "The boss takes: times",
+    "stat": "chain.taken",
+    "digits": 2
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "What each effect is worth to her at level {base.level}",
+  "lines": [
+   "With all effects of the build, Hit DPS is {base.hitDps}.",
+   "Without the tick for Shocked, it is {noShock.hitDps}: a fall of {noShock.hitDps % base.hitDps}.",
+   "Without the tick for Unnerved, it is {noUn.hitDps}: a fall of {noUn.hitDps % base.hitDps}."
+  ],
+  "result": "Her own lightning hits cause the shock, and her Gloves cause Unnerved. Both ticks are honest."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type one multiplier from a line in the middle of the box. The Effect of Shock in the Configuration tab is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      }
+     },
+     "ask": "By what number do the effects on the enemy multiply her lightning damage?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage” and its row “Effective DPS Mod”.",
+      "Hold the pointer over the number under “Lightning”.",
+      "Find the line that ends with “(increased/reduced damage taken)”. Read the number after “x”."
+     ],
+     "answer": {
+      "number": "now.chain.taken",
+      "label": "The number after “x”"
+     },
+     "hint": "The number is a little above 1. It is not the total at the end of the box.",
+     "why": "Two effects make this number. The shock adds 28 and Unnerved adds 10, so the enemy takes 38% more. PoB writes that as x {now.chain.taken|2}."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      }
+     },
+     "ask": "By what number do the effects on the enemy multiply her lightning damage?",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage” and its row “Effective DPS Mod”.",
+      "Hold the pointer over the number under “Lightning”.",
+      "Find the line that ends with “(increased/reduced damage taken)”. Read the number after “x”."
+     ],
+     "answer": {
+      "number": "now.chain.taken",
+      "label": "The number after “x”"
+     },
+     "hint": "The number is a little above 1. It is not the total at the end of the box.",
+     "why": "Only the shock makes this number here. It adds 12, so PoB writes x {now.chain.taken|2}. Her Gloves at this level do not cause Unnerved."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS with the other shock. Do not type the fall or the rise in per cent.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "config",
+         "conditionShockEffect",
+         15
+        ]
+       ]
+      }
+     },
+     "ask": "Set Effect of Shock to 15. What does Hit DPS become?",
+     "predict": "Before you type it, write what you expect: a small fall, or a large one.",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find “Effect of Shock”. PoB shows it below “Is the enemy Shocked?”.",
+      "Type 15 in the box.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Keep the tick at “Is the enemy Shocked?”.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. A smaller hit leaves a smaller shock. So when her hits shrink, she loses twice: in the hit, and in the shock."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "conditionShockEffect",
+         20
+        ]
+       ]
+      }
+     },
+     "ask": "Set Effect of Shock to 20. What does Hit DPS become?",
+     "predict": "Before you type it, write what you expect: a small fall, or a large one.",
+     "steps": [
+      "Click the Configuration tab.",
+      "Find “Effect of Shock”. PoB shows it below “Is the enemy Shocked?”.",
+      "Type 20 in the box.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Keep the tick at “Is the enemy Shocked?”.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. But the number is not true for her: her hits at this level cause only a shock of 12. A larger shock needs a larger hit."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Judge the two ticks for this build. Say what each one gives, and whether she may keep it.",
+   "versions": [
+    {
+     "ask": "Compare Covered in Ash and Covered in Frost on her level {early.level} build. Which one gives more, and does she keep either tick?",
+     "steps": [
+      "Import the build of lesson 3.2 again. Write down Hit DPS.",
+      "In the Configuration tab, tick “Is the enemy covered in Ash?”. Read Hit DPS, then untick it.",
+      "Tick “Is the enemy covered in Frost?”. Read Hit DPS, then untick it.",
+      "Look at her items and gems. Search for a line that covers an enemy in Ash or Frost."
+     ],
+     "key": "Covered in Ash: Hit DPS {ash.hitDps}, a rise of {ash.hitDps % early.hitDps}. Covered in Frost: Hit DPS {frost.hitDps}, a rise of {frost.hitDps % early.hitDps}. Ash gives more, because she deals more fire damage than cold damage. But nothing in the build covers an enemy in Ash or Frost. So neither tick is honest, and she keeps neither. A full answer gives both numbers, and says that no tick stays without a cause."
+    }
+   ],
+   "guide": "On my enemy I may tick …, because … causes it."
+  },
+  {
+   "kind": "explain",
+   "about": "Name the two things of her build that explain it: one causes the chill, and one uses it.",
+   "versions": [
+    {
+     "ask": "The tick Chilled moves nothing. With 20 at Effect of Chill, the Effective Hit Pool rises by {chill20.effectiveHitPool % base.effectiveHitPool}. Why a defence number, and why only then?",
+     "steps": [
+      "Import the build of this lesson again. Read Effective Hit Pool.",
+      "In the Configuration tab, tick “Is the enemy Chilled?”. Read the number.",
+      "Type 20 at “Effect of Chill”. Read the number again.",
+      "In the Tree tab, read the lines of Shaper of Winter.",
+      "In the Skills tab, read the line about chill on Arctic Armour."
+     ],
+     "key": "Shaper of Winter says that enemies chilled by her hits deal less damage, by half of the chill effect. So a chill protects her, and the Effective Hit Pool rises from {chill.effectiveHitPool} to {chill20.effectiveHitPool}. The tick alone moves nothing, because Arctic Armour already chills an enemy near her, and PoB counts that chill of 16. A chill of 20 is stronger than 16, so only then the number moves. Chill adds nothing to Hit DPS here. A full answer names Shaper of Winter. It is a very good answer when it also names Arctic Armour."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give Total DoT DPS before and after, and name one real item. A tick without an item is not a full answer.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "config",
+         "conditionEnemyCoveredInAsh",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Penance Brand and burns the enemy. What does Covered in Ash give it, and which item could cause it?",
+     "steps": [
+      "Copy and import the build of this card. Read Total DoT DPS on the side bar.",
+      "In the Configuration tab, tick “Is the enemy covered in Ash?”. Read the number again.",
+      "In the Items tab, type Covered in Ash in the Search box of the unique items.",
+      "Click an item in the list, and read its lines."
+     ],
+     "key": "Total DoT DPS rises from {before.raw.TotalDotDPS} to {now.raw.TotalDotDPS}, a rise of {now.raw.TotalDotDPS % before.raw.TotalDotDPS}. The whole 20% for fire damage arrives, because the burn is all fire damage and no other effect of this kind is on the enemy. Xoph's Heart can cause it: enemies within 3 metres are Covered in Ash. It is an Amulet, so she would give up her own Amulet for it. A full answer has both numbers, and names an item with a line about Ash."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down each effect that you put on your enemy. Write its cause beside it.",
+  "rule": "An effect on the enemy multiplies your whole hit. No cause, no tick."
+ },
+ "facts": [
+  {
+   "number": "15",
+   "from": "A test value for Effect of Shock, typed in the Configuration tab"
+  },
+  {
+   "number": "25",
+   "from": "A test value for the diagram, below the 33 of builds/practice/chaos-inoculation.xml"
+  },
+  {
+   "number": "28",
+   "from": "builds/practice/level-92.xml: conditionShockEffect is 28"
+  },
+  {
+   "number": "10",
+   "from": "PoB src/Modules/ConfigOptions.lua: Unnerved enemies take 10% increased Spell Damage"
+  },
+  {
+   "number": "38",
+   "from": "28 from the shock and 10 from Unnerved"
+  },
+  {
+   "number": "5",
+   "from": "The tree point Storm Weaver: Enemies Shocked or Frozen by you take 5% increased Elemental Damage"
+  },
+  {
+   "number": "12",
+   "from": "builds/practice/level-70.xml: conditionShockEffect is 12"
+  },
+  {
+   "number": "20",
+   "from": "PoB src/Modules/ConfigOptions.lua: Covered in Ash gives 20% increased Fire Damage taken. Also the test value for a chill and a shock"
+  },
+  {
+   "number": "16",
+   "from": "The engine: PoB's CurrentChill for builds/practice/level-92.xml, from Arctic Armour"
+  },
+  {
+   "number": "3.2",
+   "from": "The number of the lesson that uses the level 36 build"
+  },
+  {
+   "number": "3",
+   "from": "PoB src/Data/Uniques/amulet.lua: Xoph's Heart, Enemies within 3 metres are Covered in Ash"
+  },
+  {
+   "number": "1",
+   "from": "A multiplier of 1 changes nothing"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Ailment",
+   "meaning": "An effect that a hit can leave on an enemy, such as a shock, a chill or an ignite."
+  },
+  {
+   "name": "Chill",
+   "meaning": "An ailment from cold damage. It makes an enemy slower."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "PoB code: amulet.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/amulet.lua"
+  },
+  {
+   "name": "poedb: Shaper of Winter",
+   "url": "https://poedb.tw/us/Shaper_of_Winter"
+  },
+  {
+   "name": "poedb: Xoph's Heart",
+   "url": "https://poedb.tw/us/Xoph's_Heart"
+  }
+ ],
+ "options": [
+  "Unnerved",
+  "Covered in Ash",
+  "Covered in Frost",
+  "Chilled",
+  "Effect of Chill"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Shaper of Winter",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/ChillSpecialisation.webp",
+   "alt": "The tree point Shaper of Winter"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "The skill gem Penance Brand"
+  },
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  }
+ ]
+}
