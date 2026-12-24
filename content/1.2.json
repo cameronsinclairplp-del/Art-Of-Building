@@ -138,6 +138,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number beside Effective Hit Pool. It is not Total Life.",
    "versions": [
     {
      "runs": {
@@ -182,6 +183,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the number on the line “Mana Cost per second”. The line “Mana Cost” is the cost of one use, and that is a different number.",
    "versions": [
     {
      "runs": {
@@ -247,7 +249,7 @@
   },
   {
    "kind": "compare",
-   "guide": "Her weakest number at level 70 is …, because…",
+   "about": "Name one number for each build, with its value, and say what kills her because of it. The weakest number is not always the smallest one.",
    "versions": [
     {
      "runs": {
@@ -265,10 +267,12 @@
      ],
      "key": "Level {base.level}: her maximum hit for physical damage is {base.maxHit.physical}, with {base.life} life. One large physical hit kills her, so this number or Total Life is the weakest. Level {next.level}: Chaos Resistance is {next.resist.chaos}%, and her maximum hit for chaos damage is only {next.maxHit.chaos}. The next lowest maximum hit is {next.maxHit.physical}. So chaos damage kills her first. Her mana is fine in both: regeneration is above the cost. A full answer names one number for each build and says what kills her. The weakest number decides, not the average."
     }
-   ]
+   ],
+   "guide": "Her weakest number at level 70 is …, because…"
   },
   {
    "kind": "explain",
+   "about": "Name the things that let her survive more damage than her life and energy shield hold. You need no sum.",
    "versions": [
     {
      "ask": "Total Life and Energy Shield together are {base.life + base.energyShield}. The Effective Hit Pool is {base.effectiveHitPool}. Where does the rest come from?",
@@ -282,6 +286,7 @@
   },
   {
    "kind": "transfer",
+   "about": "List the numbers that the side bar no longer shows. Then name the line that shows the damage, with its number.",
    "versions": [
     {
      "runs": {
