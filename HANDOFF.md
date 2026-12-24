@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 4 have all their lessons, and case studies 1 to 4 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 5 have all their lessons, and case studies 1 to 5 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -9,11 +9,12 @@ Topics 1 to 4 have all their lessons, and case studies 1 to 4 are ready. Start w
    - Topic 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/2, case study 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C2
    - Topic 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/3, case study 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C3
    - Topic 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/4, case study 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C4
+   - Topic 5: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/5, case study 5: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C5
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 10: topic 5, its nine lessons, its topic check, and case study 5.
+Step 11: topic 6, its nine lessons, its topic check, and case study 6.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
@@ -24,7 +25,7 @@ Step 10: topic 5, its nine lessons, its topic check, and case study 5.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 10 has started. Case study 5 is the last part that is live.
+Step 10 is finished. Step 11 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -55,6 +56,7 @@ Step 10 has started. Case study 5 is the last part that is live.
 - Step 7: lesson 1.8, the six lessons of topic 2, case study 2, and the checks of topics 1 and 2.
 - Step 8: lessons 3.5 to 3.12, the check of topic 3, and case study 3.
 - Step 9: lessons 4.1 to 4.8 and 4.10 to 4.12, the check of topic 4, and case study 4.
+- Step 10: topic 5 (lessons 5.1 to 5.9), its check, and case study 5.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -173,3 +175,8 @@ Nothing.
 - 24/12/2026, step 9: 4.11 question 5 asks for the quality of Arc, because its quality gives more damage than the gem in the plan. The imbued support comes from a Soul Core in the Temple of Atzoatl (patch 3.30), and the lesson says that the result is random.
 - 24/12/2026, step 9: 4.5 question 4 uses the keystone Roiling Tempest and its line "Cannot deal non-Lightning Damage".
 - 24/12/2026, step 9: no check became weaker. The check now keeps engine results in a memory during a session, and it gives each engine 120 runs at most, because an engine stops after 300 seconds.
+- 24/12/2026, step 10: the lessons use the words of the side bar: "Elemental Max Hit" when fire, cold and lightning are the same, else one line for each. The other lines are "Phys Max Hit", "Chaos Max Hit", "Life Regen" and "Net Life Recovery".
+- 24/12/2026, step 10: 5.2 question 2 sets "Time spent stationary" to 0, because Arctic Armour gives her less damage taken only while she stands still.
+- 24/12/2026, step 10: 5.8 shows Average Hit in its diagram, because question 2 asks for Hit DPS.
+- 24/12/2026, step 10: topic check 5 takes its questions from 5.1, 5.3, 5.5, 5.6 and 5.9.
+- 24/12/2026, step 10: case study 5 reads DoT DPS, because Righteous Fire never hits. Its checked questions follow the plan, and questions 5 and 10 of the plan are the two written answers.
