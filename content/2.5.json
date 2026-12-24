@@ -184,7 +184,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -262,7 +262,7 @@
      "ask": "Take off the Helmet. What does the mana cost each second become?",
      "predict": "Before you take it off, write what you expect: higher, lower or the same.",
      "steps": [
-      "In the Items tab, set Helmet to None.",
+      "In the Items tab, set Helmet to None. PoB keeps the golems of its sockets, and the game does not.",
       "Read “Mana Cost per second” on the side bar.",
       "Read Mana Regen too.",
       "Put the helmet back. Hold the pointer over it and find the line about mana cost."
@@ -272,7 +272,7 @@
       "label": "Mana Cost per second"
      },
      "hint": "It was {before.manaCostPerSecond|1}, and one pulse now costs more.",
-     "why": "One pulse costs {now.raw.ManaCost} mana in place of {before.raw.ManaCost}, so the cost rises to {now.manaCostPerSecond|1} each second. The regeneration falls to {now.manaRegenPerSecond|1}. Now more goes out than comes back. The helmet has Mana Cost Efficiency, and that line held the whole skill."
+     "why": "One pulse costs {now.raw.ManaCost} mana in place of {before.raw.ManaCost}, so the cost rises to {now.manaCostPerSecond|1} each second. PoB shows a regeneration of {now.manaRegenPerSecond|1}, and in the game it is lower still, because the golems leave too. Now more goes out than comes back. The helmet has Mana Cost Efficiency, and that line held the whole skill."
     },
     {
      "runs": {
@@ -334,7 +334,7 @@
       "In the Skills tab, click the group with the golems.",
       "Remove the tick of Summon Lightning Golem.",
       "Read Mana Regen, “Mana Cost per second” and Cast Rate.",
-      "Hold the pointer over the gem and read its text. Tick it again."
+      "Hold the pointer over the gem and read its text. Her own bonuses make that number larger. Tick it again."
      ],
      "key": "While the Lightning Golem lives, it gives her mana regeneration and cast speed. Without it, {noGolem.manaRegenPerSecond|1} mana comes back each second, and the skill costs {noGolem.manaCostPerSecond|1}. Her mana runs out after some seconds, and then she stops. So the golem pays for her skill. When it dies, her damage stops soon after. A full answer says that the golem gives mana regeneration, and that the cost is then higher than what comes back."
     }
