@@ -441,7 +441,8 @@
   {
    "topic": 3,
    "box": "ignite",
-   "ask": "What deals most of the damage?",
+   "ask": "Which part of this build deals most of its damage?",
+   "about": "Compare three DPS numbers, and pick the largest. Do not judge by the name of the skill.",
    "steps": [
     "Look at the numbers on the left side of PoB.",
     "Compare Hit DPS, Ignite DPS and Burning Ground DPS."
@@ -509,6 +510,7 @@
    "topic": 5,
    "box": "weak",
    "ask": "Which damage type kills her with the smallest hit?",
+   "about": "Find her lowest maximum hit. That is not the same as her lowest resistance.",
    "steps": [
     "Stay on the left side of PoB.",
     "Read Phys Max Hit, Fire Max Hit, Cold Max Hit, Lightning Max Hit and Chaos Max Hit."
@@ -577,15 +579,19 @@
   {
    "topic": 3,
    "box": "extra",
-   "ask": "Penance Brand has no fire damage of its own. Where does most of her fire come from?",
+   "ask": "Penance Brand has no fire damage of its own. Where does most of her fire damage come from?",
+   "about": "Find what adds fire damage to one explosion. Do not look for the biggest rise in Ignite DPS.",
    "steps": [
-    "Items tab: hold the mouse over the wand. Read the lines that start with “Gain”.",
-    "Skills tab: untick Herald of Ash. Read Ignite DPS. Then tick it again.",
-    "Do the same with Anger, and then with Flammability."
+    "Calcs tab: check that Socket Group shows the group with Penance Brand.",
+    "Find the box Ignite, and its row “Source Fire”. It shows the fire damage of one explosion.",
+    "Write down the second number of that row.",
+    "Skills tab: untick Herald of Ash. Read “Source Fire” again. Then tick the gem again.",
+    "Do the same with Anger, and then with Flammability.",
+    "Items tab: hold the mouse over the wand. Read the lines that start with “Gain”."
    ],
    "answer": {
     "rule": {
-     "lowest": "inIgnite.Fire"
+     "lowest": "raw.IgniteFireMax"
     },
     "choices": [
      {
@@ -602,17 +608,21 @@
      }
     ]
    },
-   "hint": "Look for the words “as Extra Fire Damage”. Which two texts have them?",
+   "hint": "Which test lowers “Source Fire” the most? Then look for the words “as Extra Fire Damage” on that gem and on the wand.",
    "why": [
     {
      "bars": {
-      "title": "Fire in one explosion",
-      "stat": "inIgnite.Fire",
+      "title": "“Source Fire”, second number: the fire damage of one explosion",
+      "stat": "raw.IgniteFireMax",
       "show": "K",
       "rows": [
        {
         "label": "Everything on",
         "run": "base"
+       },
+       {
+        "label": "Without Flammability",
+        "run": "noCurse"
        },
        {
         "label": "Without Anger",
@@ -632,21 +642,28 @@
      }
     },
     {
-     "text": "This is her damage chain. The gem converts 50% of its physical damage to lightning. The wand adds 48% of physical damage as extra cold, 39% as extra fire and 19% as extra lightning. Herald of Ash adds 49% as extra fire."
+     "text": "The wand and Herald of Ash add most of the fire. Both say “Gain” a part of physical damage “as Extra Fire Damage”: 39% on the wand, and 49% with the herald."
+    },
+    {
+     "text": "Anger adds a little fire of its own. Flammability adds no fire: “Source Fire” stays at {noCurse.raw.IgniteFireMax|K}. It lowers the fire resistance of the enemy."
+    },
+    {
+     "text": "So Ignite DPS falls by {noCurse.raw.IgniteDPS % base.raw.IgniteDPS|0} without Flammability, and the fire damage does not move. A fall in DPS does not show where damage comes from."
+    },
+    {
+     "text": "This is her damage chain. The gem converts 50% of its physical damage to lightning. The wand also adds 48% as extra cold and 19% as extra lightning."
     },
     {
      "text": "**Converted** changes damage that is already there. **Gained as extra** adds new damage and removes nothing. So look for “gain as extra” first."
-    },
-    {
-     "text": "Flammability adds no fire. It lowers the fire resistance of the enemy."
     }
    ]
   },
   {
    "topic": 13,
    "box": "shaper",
-   "ask": "Shaper of Flames has two lines. Which line gives more damage here?",
+   "ask": "Shaper of Flames has two lines. Which line adds more Ignite DPS in this build?",
    "sub": "Many players take it because every hit ignites. Choose first. Then test it.",
+   "about": "Pick the line that gives more Ignite DPS in your own test. Ignite DPS is the burn for each second, not the size of the hit.",
    "steps": [
     "Tree tab: click Shaper of Flames to remove it. Read Ignite DPS.",
     "Configuration tab: find Custom Modifiers. Type **Hits always Ignite** in the box. Read Ignite DPS.",
@@ -737,7 +754,8 @@
   {
    "topic": 5,
    "box": "block",
-   "ask": "Which item holds up her hit pool the most?",
+   "ask": "Which item gives her the most Effective Hit Pool?",
+   "about": "Find the item whose loss lowers Effective Hit Pool the most. Do not go by the armour or the energy shield on the item.",
    "steps": [
     "Items tab: set Weapon 2, the shield, to None. Read Effective Hit Pool.",
     "Put the shield back. Do the same test with the body armour.",
@@ -800,7 +818,8 @@
   {
    "topic": 3,
    "box": "heralds",
-   "ask": "Which group multiplies the damage the most?",
+   "ask": "Which group raises her Ignite DPS the most?",
+   "about": "Find the group whose loss lowers Ignite DPS the most. Count a whole group as one thing.",
    "steps": [
     "Skills tab: untick the five heralds. Four are in the body armour group, and Herald of Agony is in the weapon group. Read Ignite DPS. Then tick them again.",
     "Do the same with the four golems in the gloves group.",
@@ -863,6 +882,7 @@
    "topic": 5,
    "box": "armour",
    "ask": "She blocks one attack. How much energy shield does she get back?",
+   "about": "Type one number that you work out from two things in PoB. It is an amount of energy shield, not a percentage.",
    "steps": [
     "Items tab: hold the mouse over Aegis Aurora. Find the line about block.",
     "Read Armour on the left side of PoB.",
@@ -910,7 +930,8 @@
   {
    "topic": 4,
    "box": "brand",
-   "ask": "Replace Ignite Proliferation. Which support kills a boss faster?",
+   "ask": "Replace Ignite Proliferation. Which support gem kills a boss faster?",
+   "about": "Judge each gem by her main damage against one boss. Clearing packs does not count here.",
    "steps": [
     "Skills tab: open the group with Penance Brand.",
     "Change Ignite Proliferation to one of these gems, at level 20 and quality 20.",
@@ -980,7 +1001,8 @@
   {
    "topic": 1,
    "box": "pool",
-   "ask": "Her hit pool says “Guard”. How far can this number move with the same gear?",
+   "ask": "Her Effective Hit Pool says “Guard”. How low and how high can it go with the same gear?",
+   "about": "Type two Effective Hit Pool numbers: A after the first test, and B after the second test. You work nothing out.",
    "steps": [
     "Skills tab: untick Vaal Molten Shell. Read Effective Hit Pool. This is A. Tick the gem again.",
     "Configuration tab: type **EHP gain** in the search box.",
@@ -1036,6 +1058,7 @@
    "topic": 1,
    "box": "frenzy",
    "ask": "Take off Pit Fighter’s Helm. Ignite DPS does not move. Is this item useless?",
+   "about": "Decide if the helm does something that PoB did not take away with it. Do not judge by Ignite DPS alone.",
    "steps": [
     "Items tab: find Wickerman, then the Head slot. Read the text of Pit Fighter’s Helm.",
     "Set the slot to None. Read Ignite DPS. Then put the item back.",
@@ -1097,6 +1120,7 @@
    "box": "ascendancy",
    "ask": "What can a Deadeye give Ethereal Knives, but not Penance Brand?",
    "sub": "On the ladder, 99% of Penance Brand players are Elementalists. For Ethereal Knives of the Massacre it is 82%, and 7% are Deadeyes.",
+   "about": "Pick what the Deadeye text changes for a skill. Ask if each skill can do what that text needs.",
    "steps": [
     "Read two Deadeye notables. Ricochet: “Skills Chain +1 times”. Endless Munitions: “Skills fire 2 additional Projectiles”.",
     "Use the first check from [the starter lesson](#/starter), the trigger. Can the skill do what the text asks for?"
@@ -1349,10 +1373,12 @@
  ],
  "written": [
   {
-   "ask": "Keep her gear and her tree. Replace Penance Brand with another skill, at level 20 and quality 20. Which skill do you take? What does Ignite DPS become? Why does the skill fit or fail?"
+   "ask": "Keep her gear and her tree. Replace Penance Brand with another skill, at level 20 and quality 20. Which skill do you take? What does Ignite DPS become? Why does the skill fit or fail?",
+   "about": "Name one skill, its Ignite DPS from PoB, and a reason from the four checks. More than one skill can pass."
   },
   {
-   "ask": "What do you take from her for your own build? Name one thing for damage and one for defence. What does each one cost you?"
+   "ask": "What do you take from her for your own build? Name one thing for damage and one for defence. What does each one cost you?",
+   "about": "Name two things, and a real loss for each one. A choice without a cost does not pass."
   }
  ],
  "marking": {
