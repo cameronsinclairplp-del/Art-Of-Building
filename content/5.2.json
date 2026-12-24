@@ -64,7 +64,7 @@
         "Arctic Armour"
        ]
       ],
-      "say": "Arctic Armour works against physical and fire hits, while she stands still. Without it, all numbers are near each other."
+      "say": "Arctic Armour works against physical and fire hits, while she stands still. Without it, fire and cold are equal."
      },
      {
       "label": "On",
@@ -138,7 +138,7 @@
  "example": {
   "title": "Five numbers of the level 92 build",
   "lines": [
-   "Fire {base.maxHit.fire}. Chaos {base.maxHit.chaos}. Physical {base.maxHit.physical}. Cold and lightning are near fire.",
+   "Fire {base.maxHit.fire}. Chaos {base.maxHit.chaos}. Physical {base.maxHit.physical}. Cold and lightning are lower than fire.",
    "Physical is the lowest, because no resistance cap helps there.",
    "A fire hit of 50,000 does not kill her. A physical hit of 25,000 does."
   ],
@@ -291,14 +291,15 @@
      "predict": "Before you change it, write which of the five numbers you expect to move.",
      "steps": [
       "Configuration tab: set “Time spent stationary” to 0.",
-      "Read Phys Max Hit and Fire Max Hit."
+      "Read Phys Max Hit. Fire, cold and lightning are equal now, so PoB shows one line for them: Elemental Max Hit."
      ],
      "answer": {
       "number": "now.maxHit.physical",
       "label": "Phys Max Hit"
      },
      "hint": "It must be lower than {before.maxHit.physical}.",
-     "why": "The physical maximum hit falls by {now.maxHit.physical % before.maxHit.physical}. Arctic Armour works only while she stands still. When she walks, she has the lower number."
+     "why": "The physical maximum hit falls by {now.maxHit.physical % before.maxHit.physical}. Arctic Armour works only while she stands still. When she walks, she has the lower number.",
+     "about": "Type the new number for physical. The setting says how long she stands still."
     }
    ]
   },
