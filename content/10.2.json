@@ -1,0 +1,520 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.2",
+ "topic": 10,
+ "title": "Currencies: white item to rare item",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "w": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: NORMAL\nImbued Wand\nItem Level: 68\nImplicits: 1\n35% increased Spell Damage\n\n"
+    ]
+   ]
+  },
+  "m": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ],
+    [
+     "equip",
+     "Weapon 1",
+     "Rarity: MAGIC\nImbued Wand\nItem Level: 68\nImplicits: 1\n35% increased Spell Damage\n47% increased Spell Damage\n75% increased Spell Critical Strike Chance\n"
+    ]
+   ]
+  },
+  "lo": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "47% inc",
+     "40% increased Spell Damage"
+    ]
+   ]
+  },
+  "hi": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "47% inc",
+     "54% increased Spell Damage"
+    ]
+   ]
+  },
+  "s": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "47% inc",
+     ""
+    ]
+   ]
+  },
+  "a": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "Adds 5 to 102",
+     ""
+    ]
+   ]
+  },
+  "c": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "75% inc",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A white item has no modifiers, a magic item up to two, and a rare item up to six. Each currency does one step.",
+  "more": [
+   "An Orb of Transmutation makes a white item magic. A Regal Orb makes a magic item rare.",
+   "An Orb of Alteration rolls a magic item again. A Chaos Orb rolls a rare item again.",
+   "An Exalted Orb adds one modifier. An Orb of Annulment takes a random one away."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "From white to rare",
+  "intro": "This is the wand of the build, step by step. Use one currency after the other, and read what it gives.",
+  "alt": "Hit DPS and critical strike chance with four states of one wand: white, magic with one line, magic with two, and rare.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Currency",
+    "options": [
+     {
+      "label": "White item",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: NORMAL\nImbued Wand\nItem Level: 68\nImplicits: 1\n35% increased Spell Damage\n\n"
+       ]
+      ],
+      "say": "No modifiers. Only the implicit modifier works."
+     },
+     {
+      "label": "Orb of Transmutation",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: MAGIC\nImbued Wand\nItem Level: 68\nImplicits: 1\n35% increased Spell Damage\n47% increased Spell Damage\n"
+       ]
+      ],
+      "say": "The item is magic now, with one modifier."
+     },
+     {
+      "label": "Orb of Augmentation",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: MAGIC\nImbued Wand\nItem Level: 68\nImplicits: 1\n35% increased Spell Damage\n47% increased Spell Damage\n75% increased Spell Critical Strike Chance\n"
+       ]
+      ],
+      "say": "The second place is full. A magic item takes no more."
+     },
+     {
+      "label": "Regal Orb",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ],
+       [
+        "equip",
+        "Weapon 1",
+        "Rarity: RARE\nReed Point\nImbued Wand\nItem Level: 68\nImplicits: 1\n35% increased Spell Damage\n47% increased Spell Damage\n75% increased Spell Critical Strike Chance\nAdds 5 to 102 Lightning Damage to Spells\n"
+       ]
+      ],
+      "say": "The item is rare now. It kept both modifiers and got a third."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "One wand, three colours",
+  "lines": [
+   "As a white item, the wand gives {w.hitDps} Hit DPS.",
+   "As a magic item with two of its lines, it gives {m.hitDps}.",
+   "As the rare item that she wears, it gives {base.hitDps}."
+  ],
+  "result": "Each step adds a little, and each step costs more than the last one."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Count the lines of the wand, but not the implicit modifier. Then split them into prefixes and suffixes.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Look at “Reed Point”, the wand of this build. Which places are still open?",
+     "steps": [
+      "Items tab: read the lines of “Reed Point” below the implicit modifier.",
+      "Sort them: damage lines are prefixes here. Critical strike chance is a suffix."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "One prefix and two suffixes"
+       },
+       {
+        "text": "One prefix and one suffix"
+       },
+       {
+        "text": "Two prefixes and one suffix"
+       },
+       {
+        "text": "No place is open"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+      }
+     },
+     "hint": "A rare item has three prefixes and three suffixes at most.",
+     "why": "Two prefixes are full: Spell Damage and the added Lightning Damage. One suffix is full: critical strike chance. So three places are open, and an Exalted Orb fills one of them."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Look at “Storm Needle”, the wand of this build. Which places are still open?",
+     "steps": [
+      "Items tab: read the lines of “Storm Needle” below the implicit modifier.",
+      "Sort them: Spell Damage and “+1 to Level” are prefixes here. The other two are suffixes."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "One prefix and two suffixes"
+       },
+       {
+        "text": "One prefix and one suffix"
+       },
+       {
+        "text": "Two prefixes and one suffix"
+       },
+       {
+        "text": "No place is open"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+      }
+     },
+     "hint": "A rare item has three prefixes and three suffixes at most.",
+     "why": "Two prefixes are full: Spell Damage and the “+1” line. Two suffixes are full: Cast Speed and critical strike chance. So two places are open, one of each kind."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Add one line to the wand, as an Exalted Orb would. Type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "47% inc",
+         "47% increased Spell Damage\n20% increased Cast Speed"
+        ]
+       ]
+      }
+     },
+     "ask": "An Exalted Orb adds “20% increased Cast Speed” to the wand. What does Hit DPS become?",
+     "predict": "First write what else must rise with it.",
+     "steps": [
+      "Items tab: edit “Reed Point”, and add the line.",
+      "Read Hit DPS and the mana cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}. Check the name of the line.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises too, from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. This is one result of many, so it shows what a good result is worth."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "77% inc",
+         "77% increased Spell Damage\n+38% to Global Critical Strike Multiplier"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "An Exalted Orb adds “+38% to Global Critical Strike Multiplier” to the wand. What does Hit DPS become?",
+     "predict": "First write if the mana cost will move.",
+     "steps": [
+      "Items tab: edit “Storm Needle”, and add the line.",
+      "Read Hit DPS and the mana cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}. Check the name of the line.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}, and the mana cost stays at {now.manaCostPerSecond|1} each second. This is one result of many, so it shows what a good result is worth."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Look at the best and the worst result of each orb. Then choose the one you would use on a wand that works.",
+   "versions": [
+    {
+     "ask": "A Divine Orb rolls the numbers of the wand again. An Orb of Annulment takes one line away. Which of them would you use on “Reed Point”?",
+     "steps": [
+      "Edit the wand: set Spell Damage to 40%, then to 54%. Read Hit DPS both times.",
+      "Set it back. Remove one line at a time, and read Hit DPS."
+     ],
+     "key": "The Divine Orb: Spell Damage can become 40% to 54%. Hit DPS then falls by {lo.hitDps % base.hitDps} or rises by {hi.hitDps % base.hitDps}. The orb rolls the other two lines too. The Orb of Annulment never raises Hit DPS. It falls by {s.hitDps % base.hitDps} without Spell Damage, {a.hitDps % base.hitDps} without the added damage, and {c.hitDps % base.hitDps} without critical strike chance. So the Divine Orb has a small gain and a small risk, and the Orb of Annulment has only a risk here. It helps only when one line is bad and the others are good. A full answer names the worst result of both."
+    }
+   ],
+   "guide": "I would use…, because the worst result is…"
+  },
+  {
+   "kind": "explain",
+   "about": "Think about what one try costs, and not only about the odds of one try.",
+   "versions": [
+    {
+     "ask": "You want one line only: “+1 to Level of all Lightning Spell Skill Gems” on a Prophecy Wand. Why Orbs of Alteration, and not Chaos Orbs?",
+     "steps": [
+      "Open [the calculator with the Orb of Alteration](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltbMzhdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read “Expected costs”.",
+      "Open [the same page with a rare wand](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJyYXJlIiwiaWYiOltdLCJpcCI6W1szOF1dLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose the Chaos Orb, and read it again."
+     ],
+     "key": "One try with an Orb of Alteration hits 0.285% of the time, so it takes 352 tries. One try with a Chaos Orb hits 0.947% of the time, because a rare item gets more lines: 106 tries. But on that day 352 Orbs of Alteration cost about 28 Chaos Orbs. So the cheaper orb wins, although it needs more tries. A full answer compares the cost of all tries, not the odds of one try. The numbers can differ, because prices move."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Craft by hand on the site, and count your tries. Your count is random, so the comparison matters.",
+   "versions": [
+    {
+     "ask": "Use “Alt + Aug” on a Prophecy Wand until a line with Cast Speed shows. How many tries did it take? Is that near the odds?",
+     "steps": [
+      "Open [Craft of Exile: a white Prophecy Wand](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=15&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbWzM4XV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "Under Meta-methods, choose “Alt + Aug”. Click the picture of the item. Count your clicks.",
+      "Find Cast Speed in “Base Suffixes”. Read its “Type %”."
+     ],
+     "key": "Cast Speed has a “Type %” of about 10.8% on the site. “Alt + Aug” always fills the suffix, so about one try in nine shows Cast Speed. Any count from 1 to 25 is normal. A full answer gives the count and the “Type %”, and says if the two fit. It also sees that a rarer line, such as the “+1” line, would take hundreds of tries."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Count the open places on your own weapon. Write which kind they are.",
+  "rule": "Fill an open place before you replace an item."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier, and the first count"
+  },
+  {
+   "number": "20",
+   "from": "The Cast Speed line: a result of an Exalted Orb"
+  },
+  {
+   "number": "25",
+   "from": "With 10.8% for each try, 94 of 100 learners are done after 25 tries"
+  },
+  {
+   "number": "28",
+   "from": "Craft of Exile on 24 December 2026: the price of 352 Orbs of Alteration in Chaos Orbs"
+  },
+  {
+   "number": "38",
+   "from": "PoB src/Data/ModExplicit.lua: the top of the best tier"
+  },
+  {
+   "number": "40",
+   "from": "PoB src/Data/ModExplicit.lua: the bottom of the tier 40 to 54"
+  },
+  {
+   "number": "54",
+   "from": "PoB src/Data/ModExplicit.lua: the top of the tier 40 to 54"
+  },
+  {
+   "number": "106",
+   "from": "The same calculator result: 1 out of 106 tries"
+  },
+  {
+   "number": "352",
+   "from": "The same calculator result: 1 out of 352 tries"
+  },
+  {
+   "number": "0.285",
+   "from": "Craft of Exile calculator on 24 December 2026: Prophecy Wand, item level 84, Orb of Alteration"
+  },
+  {
+   "number": "0.947",
+   "from": "Craft of Exile calculator on 24 December 2026: the same wand, Chaos Orb"
+  },
+  {
+   "number": "10.8",
+   "from": "Craft of Exile on 24 December 2026: Type % of Cast Speed on a Prophecy Wand"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Currency",
+   "url": "https://poedb.tw/us/Currency"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Orb of Transmutation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp",
+   "alt": "The currency Orb of Transmutation"
+  },
+  {
+   "name": "Regal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
+   "alt": "Regal Orb"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  },
+  {
+   "name": "Exalted Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp",
+   "alt": "Exalted Orb"
+  },
+  {
+   "name": "Orb of Annulment",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/AnnullOrb.webp",
+   "alt": "Orb of Annulment"
+  },
+  {
+   "name": "Imbued Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Wand3.webp",
+   "alt": "Imbued Wand"
+  },
+  {
+   "name": "Orb of Augmentation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp",
+   "alt": "The currency Orb of Augmentation"
+  },
+  {
+   "name": "Divine Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyModValues.webp",
+   "alt": "Divine Orb"
+  },
+  {
+   "name": "Prophecy Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Wand6.webp",
+   "alt": "Prophecy Wand"
+  }
+ ]
+}
