@@ -1,0 +1,440 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.1",
+ "topic": 4,
+ "title": "Read a skill gem line by line",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "lvl10": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils of Eccentricity",
+     10
+    ]
+   ]
+  },
+  "lvl9": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils of Eccentricity",
+     9
+    ]
+   ]
+  },
+  "lvl7": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils of Eccentricity",
+     7
+    ]
+   ]
+  },
+  "lvl20": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils of Eccentricity",
+     20
+    ]
+   ]
+  },
+  "point": {
+   "do": [
+    [
+     "click",
+     36121
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A skill gem has lines that never change and lines that grow with the gem level.",
+  "more": [
+   "At the top stand the **tags**: words such as Spell, Area and Lightning. They decide which modifiers and support gems can help.",
+   "Below them stand the cost, the cast time and the critical strike chance.",
+   "Then come the requirements: a character level and Intelligence.",
+   "Two lines grow most: the base damage and the damage effectiveness."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "The level of the gem",
+  "intro": "This is the level 70 build with normal Lightning Tendrils. Move the gem level. See which numbers grow and which ones stay.",
+  "alt": "Four numbers of the level 70 build: Hit DPS, mana cost of one pulse, critical strike chance and hits per second. Only the first two move with the gem level.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Gem level",
+    "start": 3,
+    "options": [
+     {
+      "label": "Seventeen",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        17
+       ]
+      ],
+      "say": "A lower gem has less base damage. The cast time of the gem is the same."
+     },
+     {
+      "label": "Eighteen",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        18
+       ]
+      ],
+      "say": "Hit DPS grows. The cost of a pulse can stay for a level."
+     },
+     {
+      "label": "Nineteen",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        19
+       ]
+      ],
+      "say": "The cost also grows, but only in some steps."
+     },
+     {
+      "label": "Twenty",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "The highest normal level. The critical strike chance never moved."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Mana cost of one pulse",
+    "stat": "raw.ManaCost",
+    "digits": 0
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   }
+  ]
+ },
+ "example": {
+  "title": "One level more, at level {base.level}",
+  "lines": [
+   "At gem level 6 the gem has {base.gem.own|1} base damage for one pulse, before all bonuses.",
+   "At gem level 7 it has {lvl7.gem.own|1}. That is one line that grows.",
+   "The cast time stays at {lvl7.gem.castTime|1} seconds, and the critical strike chance of the gem stays at 6%."
+  ],
+  "result": "Hit DPS goes from {base.hitDps} to {lvl7.hitDps}."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the mana cost of one pulse that PoB shows. Do not type the cost on the gem or the cost each second.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "The gem says “Cost: 2 Mana”. What does one pulse really cost in this build?",
+     "steps": [
+      "Click the Skills tab. Then click Lightning Tendrils of Eccentricity in the list on the left.",
+      "Hold the pointer over the first gem on the right. Read its lines from top to bottom.",
+      "Read Mana Cost on the side bar."
+     ],
+     "answer": {
+      "number": "now.raw.ManaCost",
+      "label": "Mana Cost"
+     },
+     "hint": "It is a small number, above the 2 on the gem. “Mana Cost per second” is another row.",
+     "why": "One pulse costs {now.raw.ManaCost} mana. The gem says 2, and each support gem multiplies that cost. So the gem gives the start, and PoB gives the price that she pays."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "At this level the gem says “Cost: 6 Mana”. What does one pulse really cost in this build?",
+     "steps": [
+      "Click the Skills tab. Then click Lightning Tendrils in the list on the left.",
+      "Hold the pointer over the first gem on the right. Read its lines from top to bottom.",
+      "Read Mana Cost on the side bar."
+     ],
+     "answer": {
+      "number": "now.raw.ManaCost",
+      "label": "Mana Cost"
+     },
+     "hint": "It is a small number, above the 6 on the gem. “Mana Cost per second” is another row.",
+     "why": "One pulse costs {now.raw.ManaCost} mana. The gem says 6, and the support gems change that cost."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS, after you change the level of the skill gem. Do not change the level of the character.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         10
+        ]
+       ]
+      }
+     },
+     "ask": "Set the gem level of Lightning Tendrils of Eccentricity to 10. What does Hit DPS become?",
+     "predict": "Before you change it, write how much more you expect, in per cent.",
+     "steps": [
+      "In the Skills tab, click Lightning Tendrils of Eccentricity.",
+      "Change the box Level beside the first gem from 6 to 10.",
+      "Read Hit DPS on the side bar.",
+      "Set the Level to 6 again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be higher than {base.hitDps}. Change the skill gem, not a support gem.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. Four gem levels raise the base damage from {base.gem.own|1} to {now.gem.own|1}. Everything else in the build multiplies that larger number."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         18
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the gem level of Lightning Tendrils to 18. What does Hit DPS become?",
+     "predict": "Before you change it, write how much you expect to lose, in per cent.",
+     "steps": [
+      "In the Skills tab, click Lightning Tendrils.",
+      "Change the box Level beside the first gem from 20 to 18.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be lower than {before.hitDps}. Change the skill gem, not a support gem.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Two gem levels lower the base damage from {before.gem.own|0} to {now.gem.own|0}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS for both tests, then name the one that she takes first. Say what each one costs her.",
+   "versions": [
+    {
+     "ask": "She can raise the gem to level 7, or take a point with 16% “increased” Lightning Damage. Which one comes first, and why?",
+     "steps": [
+      "Set the Level of the skill gem to 7. Write down Hit DPS. Set it to 6 again.",
+      "Click the Tree tab. Type “Lightning Damage” in the Search box.",
+      "Click a small point beside her tree with 16% increased Lightning Damage.",
+      "Write down Hit DPS. Then click the point again to remove it."
+     ],
+     "key": "Gem level 7 gives Hit DPS {lvl7.hitDps}, which is {lvl7.hitDps % base.hitDps} more. The passive point gives {point.hitDps}, which is {point.hitDps % base.hitDps} more. The gem level is larger, and it is free: the gem gains levels while she plays, when her character level and Intelligence are high enough. The point costs one of her passive points. Either choice passes when the reason uses both numbers and says what each one costs."
+    }
+   ],
+   "guide": "First I raise…, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name the line of the gem that stops her. The answer is a requirement and not a number of damage.",
+   "versions": [
+    {
+     "ask": "Set the gem to level 20. PoB shows a very high Hit DPS. Why can she not use this gem now?",
+     "steps": [
+      "Set the Level of the skill gem to 20. Read Hit DPS.",
+      "Hold the pointer over the gem. Read the line “Requires Level”.",
+      "Compare it with her level at the top of PoB.",
+      "Set the Level to 6 again."
+     ],
+     "key": "PoB shows {lvl20.hitDps}. But a level 20 gem needs character level 70, and she is level {base.level}. The game does not let her use it. PoB counts the gem in any case, and only shows the requirement in red. The mana cost would also double: {base.raw.ManaCost} becomes {lvl20.raw.ManaCost} for one pulse, and she cannot pay {lvl20.manaCostPerSecond|0} mana each second with {lvl20.manaRegenPerSecond|0} of regeneration. A full answer names the character level."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Say what each of the four lines means for this spell. Compare each one with Lightning Tendrils of Eccentricity.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Read the gem Ethereal Knives in this build. What do its cast time, critical strike chance, damage effectiveness and cost tell you?",
+     "steps": [
+      "Import the build of this question.",
+      "In the Skills tab, click the group with Ethereal Knives.",
+      "Hold the pointer over the first gem. Write down the four lines."
+     ],
+     "key": "Cast time {ek.gem.castTime|2} seconds: about 1.7 casts each second before cast speed, so fewer and larger hits than a channelling skill with 0.20. Critical strike chance 10%: high for a spell, so critical strikes are a good plan. Damage effectiveness {ek.gem.effectiveness|0}%: each hit takes 2.5 times the added damage, where Lightning Tendrils of Eccentricity takes 55% at gem level 6. Cost 20 mana: large for each cast, but she casts less often. A good answer explains all four lines, and compares at least two."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Hold the pointer over your main skill gem, and read every line.",
+  "rule": "Find one line that your build does not use. Then find the line that grows most with the next gem level."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "PoB src/Data/Skills/act_int.lua: Lightning Tendrils of Eccentricity, level 6, costs 2 mana"
+  },
+  {
+   "number": "6",
+   "from": "The gem level in the practice build, the 6% critical strike chance and the cost of 6 mana at level 20: PoB src/Data/Skills/act_int.lua"
+  },
+  {
+   "number": "7",
+   "from": "The gem level of the test"
+  },
+  {
+   "number": "10",
+   "from": "The gem level of the test, and the 10% critical strike chance of Ethereal Knives: PoB src/Data/Skills/act_dex.lua"
+  },
+  {
+   "number": "16",
+   "from": "The passive point: 16% increased Lightning Damage, PoB tree 3.30"
+  },
+  {
+   "number": "18",
+   "from": "The gem level of the test"
+  },
+  {
+   "number": "20",
+   "from": "The gem level of the test, and the cost of Ethereal Knives at level 20: PoB src/Data/Skills/act_dex.lua"
+  },
+  {
+   "number": "55",
+   "from": "PoB act_int.lua: damage effectiveness at gem level 6"
+  },
+  {
+   "number": "70",
+   "from": "PoB act_int.lua: gem level 20 needs level 70. The diagram uses the level 70 build"
+  },
+  {
+   "number": "0.20",
+   "from": "PoB act_int.lua: the cast time of Lightning Tendrils"
+  },
+  {
+   "number": "1.7",
+   "from": "One second divided by 0.6 seconds"
+  },
+  {
+   "number": "2.5",
+   "from": "PoB act_dex.lua: 250% damage effectiveness"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Tags",
+   "meaning": "The words at the top of a gem, such as Spell, Area or Lightning. Modifiers and support gems use them."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "PoB code: act_dex.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_dex.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  },
+  {
+   "name": "poedb: Ethereal Knives",
+   "url": "https://poedb.tw/us/Ethereal_Knives"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
