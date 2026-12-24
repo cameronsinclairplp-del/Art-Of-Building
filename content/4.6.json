@@ -1,0 +1,534 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.6",
+ "topic": 4,
+ "title": "Links, sockets and colours",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "white": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "sockets",
+     "Body Armour",
+     "W-W-W-W-W-W"
+    ]
+   ]
+  },
+  "five": {
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "insp": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "sockets",
+     "Body Armour",
+     "B-W-B-B-B-B"
+    ]
+   ]
+  },
+  "inf": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "sockets",
+     "Body Armour",
+     "B-R-B-B-B-W"
+    ]
+   ]
+  },
+  "skill": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "sockets",
+     "Body Armour",
+     "W-R-B-B-B-B"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Every socket takes every gem, but a socket in the colour of the gem gives that gem +10% quality.",
+  "more": [
+   "A Strength gem is red, a Dexterity gem is green and an Intelligence gem is blue.",
+   "The usual socket colour is white. A white socket works, but it gives no bonus.",
+   "A link joins two sockets. A support gem helps a skill gem only through links.",
+   "PoB reads the colours, but it does not check your links. You must check them."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Colour the sockets",
+  "intro": "This is the level 97 build. Switch the colours of the Body Armour. Then take the sixth gem out.",
+  "alt": "Hit DPS and mana cost of the level 97 build. The colours of the sockets change Hit DPS a little, and the sixth gem changes it much more.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Sockets of the Body Armour",
+    "start": 1,
+    "options": [
+     {
+      "label": "All white",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "sockets",
+        "Body Armour",
+        "W-W-W-W-W-W"
+       ]
+      ],
+      "say": "Every gem works, but no gem has the bonus."
+     },
+     {
+      "label": "Three match",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "This is how the build is. Three sockets have the colour of their gem."
+     },
+     {
+      "label": "All match",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "sockets",
+        "Body Armour",
+        "B-R-B-B-B-B"
+       ]
+      ],
+      "say": "Every gem has +10% quality."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "The sixth link",
+    "start": 1,
+    "options": [
+     {
+      "label": "Five links",
+      "do": [
+       [
+        "gemOff",
+        "Focused Channelling"
+       ]
+      ],
+      "say": "One gem less costs far more than all the colours give."
+     },
+     {
+      "label": "Six links",
+      "do": [],
+      "say": "All five support gems reach the skill."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "What the colours are worth",
+  "lines": [
+   "All six sockets of her Saintly Chainmail match their gems: Hit DPS {base.hitDps}.",
+   "One white socket for the skill gem gives {skill.hitDps}, which is {skill.hitDps % base.hitDps} less.",
+   "A white socket for Inspiration gives {insp.hitDps}. Nothing moves."
+  ],
+  "result": "So start with the socket of the skill gem."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose one support gem. PoB shows the colour of a gem in the name on the Skills tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which gem in the main group is red?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Look at the colours of the gem names on the right.",
+      "Hold the pointer over the red one. Its “Requires” line has the most Strength."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Arcane Surge"
+       },
+       {
+        "text": "Inspiration"
+       },
+       {
+        "text": "Infused Channelling"
+       },
+       {
+        "text": "Added Lightning Damage"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Inspiration_Support"
+      }
+     },
+     "hint": "A red gem needs Strength. Read the “Requires” line of each gem.",
+     "why": "Inspiration is a Strength gem, so it is red. The five other gems are blue. So this group wants one red and five blue sockets."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Which gem in the main group is green?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Ethereal Knives.",
+      "Look at the colours of the gem names on the right.",
+      "Hold the pointer over the green one. Its “Requires” line has the most Dexterity."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Brutality"
+       },
+       {
+        "text": "Faster Casting"
+       },
+       {
+        "text": "Ethereal Knives"
+       },
+       {
+        "text": "Arcane Surge"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Ethereal_Knives"
+      }
+     },
+     "hint": "A green gem needs Dexterity. Read the “Requires” line of each gem.",
+     "why": "Ethereal Knives is a Dexterity gem, so it is green. It is a spell, but the colour comes from the attribute and not from the tag."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after all sockets of the Body Armour are white. The links and the gems stay.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "W-W-W-W-W-W"
+        ]
+       ]
+      }
+     },
+     "ask": "Make all six sockets of the Body Armour white. What does Hit DPS become?",
+     "predict": "Before you change it, write how much you expect to lose, in per cent.",
+     "steps": [
+      "Click the Items tab. Double-click the Body Armour, Saintly Chainmail.",
+      "Under the name, change each of the six colour boxes to W.",
+      "Click Save.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}, but not by much. Click Save before you read it.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. Each gem lost +10% quality. All five support gems still work, because the links did not change."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "W-W-W-W-W"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Make all five sockets of the Body Armour white. What does Hit DPS become?",
+     "predict": "Before you change it, write how much you expect to lose, in per cent.",
+     "steps": [
+      "Click the Items tab. Double-click the Body Armour.",
+      "Under the name, change each of the five colour boxes to W.",
+      "Click Save.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}, but not by much. Click Save before you read it.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Each gem lost +10% quality. All four support gems still work."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS for both items, then name the one that you take. Say what you would do next with it.",
+   "versions": [
+    {
+     "ask": "One Body Armour has five links and every colour right. Another one has six links, and all its sockets are white. Which one do you take?",
+     "steps": [
+      "Five links: import the build again. Untick Added Lightning Damage, and read Hit DPS.",
+      "Tick it again.",
+      "Six white links: change all six colour boxes of the Body Armour to W. Click Save, and read Hit DPS."
+     ],
+     "key": "Five links with the right colours: Hit DPS {five.hitDps}. Six white links: {white.hitDps}, which is {white.hitDps % five.hitDps} more. The build now has {base.hitDps}. So the sixth link is worth more than all the colours. Take the six links first, and colour the sockets later. The first socket to colour is the one of the skill gem. A full answer gives both numbers and says that the links come first."
+    }
+   ],
+   "guide": "I take the Body Armour with …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the quality of these two gems gives. Your answer needs no new number.",
+   "versions": [
+    {
+     "ask": "A white socket for Inspiration or for Infused Channelling does not change Hit DPS. A white socket for the skill gem does. Why?",
+     "steps": [
+      "Hold the pointer over each of the three gems. Hold Alt, and read the quality line if PoB shows it.",
+      "Open the page of [Inspiration](https://poedb.tw/us/Inspiration_Support). Find the line for quality.",
+      "Do the same for [Infused Channelling](https://poedb.tw/us/Infused_Channelling_Support)."
+     ],
+     "key": "The colour gives only quality, and each gem has its own quality line. On Inspiration it lowers the mana cost. On Infused Channelling it lowers the damage that she takes from hits. Neither one adds damage, so Hit DPS stays at {insp.hitDps} and {inf.hitDps}. The quality of Lightning Tendrils adds Critical Strike Multiplier, so there Hit DPS falls to {skill.hitDps}. A full answer says that the bonus is quality, and that the quality lines are different."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the colour that each gem wants. Then name the two sockets that you colour first, with their numbers.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "W-R-B-B-R-B"
+        ]
+       ]
+      },
+      "br": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "G-W-B-B-R-B"
+        ]
+       ]
+      },
+      "fc": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "G-R-W-B-R-B"
+        ]
+       ]
+      },
+      "icd": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "G-R-B-W-R-B"
+        ]
+       ]
+      },
+      "ins": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "G-R-B-B-W-B"
+        ]
+       ]
+      },
+      "as": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "sockets",
+         "Body Armour",
+         "G-R-B-B-R-W"
+        ]
+       ]
+      }
+     },
+     "ask": "This build has six matching sockets. Which colours does it want, and which two sockets matter most for Hit DPS?",
+     "steps": [
+      "Import the build of this question. Write down the colour of each gem.",
+      "In the Items tab, make one socket of the Body Armour white. Click Save, and read Hit DPS.",
+      "Put the colour back. Do the same for the next socket."
+     ],
+     "key": "It wants one green, two red and three blue sockets. With one white socket, Hit DPS falls from {ek.hitDps} to these numbers. Faster Casting: {fc.hitDps}. Increased Critical Damage: {icd.hitDps}. Brutality: {br.hitDps}. Arcane Surge: {as.hitDps}. Ethereal Knives and Inspiration: no change ({g.hitDps}). So Faster Casting and Increased Critical Damage come first. Here the skill gem is not first: its quality gives only faster knives. A full answer tests the sockets, and does not copy the order of the other build."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Hold the pointer over your main item with links. Count the sockets that match the colour of their gem.",
+  "rule": "Get the links first. Then colour the socket whose quality helps your damage most."
+ },
+ "facts": [
+  {
+   "number": "10",
+   "from": "poedb, patch 3.29: a matching socket gives +10% quality"
+  },
+  {
+   "number": "97",
+   "from": "The level of builds/practice/level-97.xml"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Socket colour",
+   "meaning": "The colour of a socket on an item: red, green, blue or white. The colour of the gem gives the gem +10% quality."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Patch 3.29.0",
+   "url": "https://poedb.tw/us/Version_3.29.0"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "Wiki: Item socket",
+   "url": "https://www.poewiki.net/wiki/Item_socket"
+  },
+  {
+   "name": "poedb: Inspiration Support",
+   "url": "https://poedb.tw/us/Inspiration_Support"
+  },
+  {
+   "name": "poedb: Infused Channelling Support",
+   "url": "https://poedb.tw/us/Infused_Channelling_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Focused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FocusedChannellingSupportGem.webp",
+   "alt": "Focused Channelling"
+  },
+  {
+   "name": "Saintly Chainmail",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt3C.webp",
+   "alt": "Saintly Chainmail"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Brutality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Brutality.webp",
+   "alt": "Brutality"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  }
+ ]
+}
