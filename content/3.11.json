@@ -1,0 +1,476 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.11",
+ "topic": 3,
+ "title": "Area of effect",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "conc": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Concentrated Effect"
+    ]
+   ]
+  },
+  "inc": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Increased Area of Effect"
+    ]
+   ]
+  },
+  "noConv": {
+   "do": [
+    [
+     "config",
+     "conditionConvergence",
+     false
+    ]
+   ]
+  },
+  "c": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": []
+  },
+  "e": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "part",
+     2
+    ]
+   ]
+  },
+  "eBig": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "part",
+     3
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The area decides how many enemies one pulse reaches. It adds nothing against one boss.",
+  "more": [
+   "The **area of effect** is the space that a skill covers. The **radius** is the distance from its middle to its edge.",
+   "One pulse hits every enemy in that space with its full damage.",
+   "A boss is one enemy. There, damage is worth more than space.",
+   "The radius grows more slowly than the area."
+  ]
+ },
+ "diagram": {
+  "view": "circle",
+  "title": "How far one pulse reaches",
+  "intro": "This is the energy shield build. Change the gem in one socket, then lose Convergence.",
+  "alt": "A circle to scale with the radius of one pulse, over an example pack of enemies. Below it stand the radius and Hit DPS. One control changes a support gem, and one removes Convergence.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "One socket, three gems",
+    "options": [
+     {
+      "label": "Added Lightning Damage",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [],
+      "say": "More damage, and the normal area."
+     },
+     {
+      "label": "Concentrated Effect",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Concentrated Effect"
+       ]
+      ],
+      "say": "The highest damage, and the smallest circle."
+     },
+     {
+      "label": "Increased Area of Effect",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Increased Area of Effect"
+       ]
+      ],
+      "say": "The widest circle. The socket gives no damage now."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Convergence",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "config",
+        "conditionConvergence",
+        false
+       ]
+      ],
+      "say": "Without the buff, Heart of Destruction makes the area larger, and she loses damage."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The buff gives damage, and the area is at its normal size."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Radius",
+    "stat": "raw.AreaOfEffectRadiusMetres",
+    "unit": " m",
+    "digits": 1
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "The two pulses of Lightning Tendrils of Eccentricity",
+  "lines": [
+   "In the energy shield build, the normal pulse has a radius of {e.raw.AreaOfEffectRadiusMetres|1} metres.",
+   "Its Stronger Pulse has 150% more area of effect. The radius becomes {eBig.raw.AreaOfEffectRadiusMetres|1} metres.",
+   "So the radius is {eBig.raw.AreaOfEffectRadiusMetres / e.raw.AreaOfEffectRadiusMetres|1} times as long, not 2.5 times."
+  ],
+  "result": "Every fifth pulse clears a much wider circle. Between those pulses, she must stand closer."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the distance from the middle of the pulse to its edge. The area in per cent is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the radius of one pulse, in metres?",
+     "answer": {
+      "number": "now.raw.AreaOfEffectRadiusMetres",
+      "label": "Radius (m)"
+     },
+     "hint": "It is a small number with an m behind it, for metres. It is not a per cent.",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill type-specific Stats”.",
+      "Read the row “Radius”."
+     ],
+     "why": "One pulse reaches every enemy within {now.raw.AreaOfEffectRadiusMetres|1} metres of its middle. The side bar shows the same number as AoE Radius."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the radius of one pulse, in metres?",
+     "answer": {
+      "number": "now.raw.AreaOfEffectRadiusMetres",
+      "label": "Radius (m)"
+     },
+     "hint": "It is a small number with an m behind it, for metres. It is not a per cent.",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils of Eccentricity.",
+      "Find the box “Skill type-specific Stats”.",
+      "Read the row “Radius”."
+     ],
+     "why": "One normal pulse reaches every enemy within {now.raw.AreaOfEffectRadiusMetres|1} metres of its middle. The side bar shows the same number as AoE Radius."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after the gem swap. The new radius is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Concentrated Effect"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Concentrated Effect in the place of Added Lightning Damage. What does Hit DPS become?",
+     "predict": "Before the swap, write what you expect: how do Hit DPS and the radius move?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click the name Added Lightning Damage. Type Concentrated Effect, and choose the gem.",
+      "Set its Level to 20 and its Quality to 20.",
+      "Read Hit DPS on the left side of PoB. Read AoE Radius below it too."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Look at the Level and the Quality of the new gem.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}, but the radius falls from {before.raw.AreaOfEffectRadiusMetres|1} to {now.raw.AreaOfEffectRadiusMetres|1} metres. The gem gives 39% more area damage and 30% less area of effect."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Concentrated Effect"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Concentrated Effect in the place of Added Lightning Damage. What does Hit DPS become?",
+     "predict": "Before the swap, write what you expect: how do Hit DPS and the radius move?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click the name Added Lightning Damage. Type Concentrated Effect, and choose the gem.",
+      "Set its Level to 20 and its Quality to 0.",
+      "Read Hit DPS on the left side of PoB. Read AoE Radius below it too."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Look at the Level and the Quality of the new gem.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}, but the radius falls from {before.raw.AreaOfEffectRadiusMetres|1} to {now.raw.AreaOfEffectRadiusMetres|1} metres. The gem gives 39% more area damage and 30% less area of effect."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give one gem for maps and one gem for a boss. Use Hit DPS and the radius of both.",
+   "versions": [
+    {
+     "ask": "One socket can hold Concentrated Effect or Increased Area of Effect. Which one do you use in maps, and which one against a boss?",
+     "steps": [
+      "Write down Hit DPS and AoE Radius with Concentrated Effect.",
+      "Click its name. Type Increased Area of Effect, and choose the gem, Level 20 and Quality 20.",
+      "Write down Hit DPS and AoE Radius again."
+     ],
+     "key": "Concentrated Effect: Hit DPS {conc.hitDps} and a radius of {conc.raw.AreaOfEffectRadiusMetres|1} metres. Increased Area of Effect: Hit DPS {inc.hitDps} and {inc.raw.AreaOfEffectRadiusMetres|1} metres. Against a boss she uses Concentrated Effect, because there is only one enemy to hit. In maps she can use Increased Area of Effect, because one pulse then reaches more of a pack. One gem for both can pass when he says why: Added Lightning Damage stands in the middle, with {base.hitDps} and {base.raw.AreaOfEffectRadiusMetres|1} metres. A full answer has a gem for each job, with both numbers."
+    }
+   ],
+   "guide": "Against a boss I use …, and in maps I use …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name the line that makes the area larger, and say what she pays for it.",
+   "versions": [
+    {
+     "ask": "Untick Convergence. The radius grows from {base.raw.AreaOfEffectRadiusMetres|1} to {noConv.raw.AreaOfEffectRadiusMetres|1} metres. Why does losing a buff make her area larger?",
+     "steps": [
+      "Import the build of this lesson again.",
+      "In the Configuration tab, untick “Do you have Convergence?”. Read AoE Radius and Hit DPS.",
+      "In the Tree tab, search for Heart of Destruction. Read both of its lines."
+     ],
+     "key": "Heart of Destruction has two lines. With Convergence she deals more damage. Without Convergence she has 60% increased Area of Effect. So one tree point gives damage in one state and space in the other. Without the buff, the radius is {noConv.raw.AreaOfEffectRadiusMetres|1} metres, and Hit DPS falls from {base.hitDps} to {noConv.hitDps}. Only a hit on a boss or another unique enemy gives Convergence. So in a map she mostly has the wide area, and against a boss she has the damage for part of the time. A full answer names the 60% line and says that it works only without Convergence."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give the damage and the radius before and after. Then say for which fight the swap is right.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": [
+        [
+         "swapGem",
+         "Inspiration",
+         "Concentrated Effect"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Righteous Fire, which burns every enemy near it. Is Concentrated Effect in the place of Inspiration a good swap?",
+     "steps": [
+      "Copy and import the build of this card. Read Total DoT DPS and AoE Radius on the side bar.",
+      "In the Skills tab, click the group with Righteous Fire.",
+      "Click the name Inspiration. Type Concentrated Effect, and choose the gem, Level 20 and Quality 0.",
+      "Read both numbers again."
+     ],
+     "key": "Total DoT DPS rises from {before.raw.TotalDotDPS} to {now.raw.TotalDotDPS}, a rise of {now.raw.TotalDotDPS % before.raw.TotalDotDPS}. The radius falls from {before.raw.AreaOfEffectRadiusMetres|1} to {now.raw.AreaOfEffectRadiusMetres|1} metres. It is the same trade as on the main build: good against a boss, and worse for a pack. Righteous Fire has its middle on the character. So a smaller radius also means that she must stand closer to every enemy. Yes and no can both pass. A full answer has both pairs of numbers, and names the fight."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read AoE Radius of your main skill. Then watch at which distance your skill really hits.",
+  "rule": "One gem for bosses and one for maps is a plan, not a fault."
+ },
+ "facts": [
+  {
+   "number": "39",
+   "from": "PoB src/Data/Skills/sup_int.lua: Concentrated Effect at level 20, 39% more Area Damage"
+  },
+  {
+   "number": "30",
+   "from": "PoB src/Data/Skills/sup_int.lua: Concentrated Effect, 30% less Area of Effect"
+  },
+  {
+   "number": "150",
+   "from": "PoB src/Data/Skills/act_int.lua: the Stronger Pulse of Lightning Tendrils of Eccentricity has 150% more Area of Effect"
+  },
+  {
+   "number": "2.5",
+   "from": "150% more is 2.5 times the area"
+  },
+  {
+   "number": "60",
+   "from": "The tree point Heart of Destruction: 60% increased Area of Effect while you don't have Convergence"
+  },
+  {
+   "number": "20",
+   "from": "The Level and the Quality of a new support gem in this test"
+  },
+  {
+   "number": "0",
+   "from": "The Quality of the support gems in builds/practice/level-70.xml and righteous-fire.xml"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Area of effect",
+   "meaning": "The space that one use of a skill covers. Every enemy inside takes the full hit."
+  },
+  {
+   "name": "Radius",
+   "meaning": "The distance from the middle of an area to its edge. PoB shows it in metres."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: sup_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_int.lua"
+  },
+  {
+   "name": "poedb: Concentrated Effect Support",
+   "url": "https://poedb.tw/us/Concentrated_Effect_Support"
+  },
+  {
+   "name": "poedb: Increased Area of Effect Support",
+   "url": "https://poedb.tw/us/Increased_Area_of_Effect_Support"
+  },
+  {
+   "name": "poedb: Heart of Destruction",
+   "url": "https://poedb.tw/us/Heart_of_Destruction"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "The support gem Concentrated Effect"
+  },
+  {
+   "name": "Increased Area of Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedAOE.webp",
+   "alt": "The support gem Increased Area of Effect"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Heart of Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+   "alt": "The tree point Heart of Destruction"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  }
+ ]
+}
