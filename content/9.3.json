@@ -29,7 +29,7 @@
  "diagram": {
   "view": "sheet",
   "title": "Cross a line",
-  "intro": "This is the Low Life build. Each choice looks good or harmless in Hit DPS. Look at the third list.",
+  "intro": "This is the Low Life build. Do not stop at Hit DPS. Look at the third list.",
   "alt": "A swap sheet of the Low Life build for four changes, with the lists of gains, losses and repairs.",
   "controls": [
    {
@@ -52,7 +52,7 @@
         "Zealotry"
        ]
       ],
-      "say": "Read unreserved mana."
+      "say": "Hit DPS rises. But Arrogance makes this aura reserve life, and she has too little life for it."
      },
      {
       "label": "Take off the Belt",
@@ -74,7 +74,7 @@
         "Ring 2"
        ]
       ],
-      "say": "Read the resistances and the attributes."
+      "say": "Read the mana cost and the regeneration."
      },
      {
       "label": "Take out Inspiration",
@@ -186,7 +186,8 @@
      "predict": "Before you do it, write if the damage or the cost changes more.",
      "steps": [
       "Skills tab: in the group of Lightning Tendrils, change Inspiration to Lightning Penetration.",
-      "Read Mana Cost per second and Mana Regen on the left side of PoB."
+      "Read Mana Cost per second and Mana Regen on the left side of PoB.",
+      "Put Inspiration back."
      ],
      "answer": {
       "number": "now.manaCostPerSecond",
@@ -216,7 +217,8 @@
      "predict": "Before you do it, write if the cost stays below the regeneration.",
      "steps": [
       "Skills tab: in the group of Lightning Tendrils, change Inspiration to Lightning Penetration.",
-      "Read Mana Cost per second and Mana Regen on the left side of PoB."
+      "Read Mana Cost per second and Mana Regen on the left side of PoB.",
+      "Put Inspiration back."
      ],
      "answer": {
       "number": "now.manaCostPerSecond",
@@ -245,7 +247,7 @@
      },
      "ask": "Make Ring 2 a Moonstone Ring with the same lines. Hit DPS rises. Would you take this ring?",
      "steps": [
-      "Items tab: open Ring 2, and change its base type to Moonstone Ring.",
+      "Open Ring 2 with “Edit...”. Change the base name to Moonstone Ring. Change the implicit line to “(7-10)% increased Cast Speed”.",
       "Read Hit DPS, Fire Resistance and Fire Max Hit.",
       "Compare Fire Resistance with its cap."
      ],
@@ -322,11 +324,14 @@
      },
      "ask": "Give the level 70 build the Ring 2 of the level 92 build. Hit DPS stays equal, and chaos resistance is better. What breaks?",
      "steps": [
-      "Copy the ring with Ctrl + C in the Items tab of this build.",
+      "Import the level 92 build. Copy its Ring 2 with Ctrl + C in the Items tab.",
       "Import the level 70 build. Paste the ring, and put it in Ring 2.",
       "Read chaos resistance, the pool, Strength and the warnings."
      ],
-     "key": "Chaos resistance goes from {o.resist.chaos}% to {n.resist.chaos}%, and the pool rises by {n.effectiveHitPool % o.effectiveHitPool}. But Strength falls from {o.str} to {n.str}, and {o.strNeeded} are needed. So Shield Charge stops in the game, and she cannot move with it. The other three lines are fine. Dexterity even rises. A full answer names Strength and Shield Charge. An answer that names only Strength passes when it says that a gem stops."
+     "key": "Chaos resistance goes from {o.resist.chaos}% to {n.resist.chaos}%, and the pool rises by {n.effectiveHitPool % o.effectiveHitPool}. But Strength falls from {o.str} to {n.str}, and {o.strNeeded} are needed. So Shield Charge stops in the game, and she cannot move with it. The other three lines are fine. Dexterity even rises. A full answer names Strength and Shield Charge. An answer that names only Strength passes when it says that a gem stops.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   }
@@ -355,6 +360,14 @@
   {
    "number": "92",
    "from": "The level of the practice build"
+  },
+  {
+   "number": "7",
+   "from": "The implicit modifier of the Moonstone Ring: PoB Data/Bases/ring.lua"
+  },
+  {
+   "number": "10",
+   "from": "The implicit modifier of the Moonstone Ring: PoB Data/Bases/ring.lua"
   }
  ],
  "terms": [],
