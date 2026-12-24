@@ -190,7 +190,7 @@
      "ask": "Ring 2 of this build is a Foulborn Berek’s Respite. Which line makes it a Foulborn item?",
      "steps": [
       "Items tab: hold the pointer over the ring in Ring 2.",
-      "Open the page of Berek’s Respite on poedb, and compare the lines."
+      "Open the page of Berek’s Respite on poedb, and compare the words. A catalyst makes the numbers of her ring larger."
      ],
      "answer": {
       "choices": [
@@ -222,7 +222,7 @@
      "ask": "Ring 2 of this build is a Foulborn Berek’s Respite. Which line of the normal ring is gone?",
      "steps": [
       "Items tab: hold the pointer over the ring in Ring 2.",
-      "Open the page of Berek’s Respite on poedb, and compare the lines."
+      "Open the page of Berek’s Respite on poedb, and compare the words. A catalyst makes the numbers of her ring larger."
      ],
      "answer": {
       "choices": [
@@ -271,7 +271,8 @@
      "predict": "Before you do it, write if PoB will show the lost explosion.",
      "steps": [
       "Items tab: on the right, search Berek’s Respite in the list of unique items.",
-      "Drag it to Ring 2. Read Hit DPS."
+      "Drag it to Ring 2. Read Hit DPS.",
+      "Import the level 36 build again."
      ],
      "answer": {
       "number": "now.hitDps",
@@ -299,7 +300,8 @@
      "steps": [
       "Items tab: open Storm Needle with “Edit...”.",
       "Replace the implicit modifier with “16% increased Cast Speed”. Save, and wear it.",
-      "Read Hit DPS."
+      "Read Hit DPS.",
+      "Import the build of this lesson again."
      ],
      "answer": {
       "number": "now.hitDps",
@@ -356,7 +358,7 @@
      },
      "ask": "Which wand do you want: the corrupted copy with +1 to the gem level, or her own wand with one prefix and one suffix open?",
      "steps": [
-      "Test the corrupted implicit modifier. Read Hit DPS.",
+      "Replace the implicit modifier of the wand with “+1 to Level of all Lightning Spell Skill Gems”. Read Hit DPS.",
       "Undo it. Add “Adds 9 to 135 Lightning Damage to Spells”. Read Hit DPS.",
       "Add “+32% to Global Critical Strike Multiplier” too. Read it again."
      ],
