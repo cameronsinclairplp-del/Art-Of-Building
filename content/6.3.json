@@ -143,7 +143,7 @@
      },
      "ask": "How many ascendancy points can this build still use?",
      "steps": [
-      "Tree tab: read the second number pair at the bottom, or open the ascendancy wheel.",
+      "Tree tab: read the second number pair at the top, or open the ascendancy wheel.",
       "Count the points that she took.",
       "Subtract them from eight."
      ],
@@ -326,7 +326,10 @@
       "Look at the wheel: Heart of Destruction stands behind Mastermind of Discord.",
       "In the level 92 build, put Shaper of Storms in the place of Shaper of Winter."
      ],
-     "key": "At level 70, Shaper of Storms gives {ss.hitDps % base.hitDps} and Mastermind of Discord only {md.hitDps % base.hitDps}. Heart of Destruction needs four points, and she has two. So Shaper of Storms is the best now. At level 92 it gives only {sw.hitDps % h.hitDps}, and it costs {sw.effectiveHitPool % h.effectiveHitPool} of the pool. That build shocks better already, and it has exposure for Mastermind of Discord. A full answer has two gains and names one thing that changed: the shock or the exposure. The points can move later, for a price."
+     "key": "At level 70, Shaper of Storms gives {ss.hitDps % base.hitDps} and Mastermind of Discord only {md.hitDps % base.hitDps}. Heart of Destruction needs four points, and she has two. So Shaper of Storms is the best now. At level 92 it gives only {sw.hitDps % h.hitDps}, and it costs {sw.effectiveHitPool % h.effectiveHitPool} of the pool. That build shocks better already, and it has exposure for Mastermind of Discord. A full answer has two gains and names one thing that changed: the shock or the exposure. The points can move later, for a price.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ],
    "guide": "At level 70 I take …, but at level 92 …"
@@ -398,13 +401,16 @@
        ]
       }
      },
-     "ask": "Mastermind of Discord gives only {md.hitDps % base.hitDps} here. In the level 92 build it holds {hm.hitDps % h.hitDps}. What is its partner?",
+     "ask": "Mastermind of Discord and the small point before it give {md.hitDps % base.hitDps} here. The notable alone gives nothing. In the level 92 build it holds {hm.hitDps % h.hitDps}. What is its partner?",
      "steps": [
       "Read the notable. Which effect does it need?",
       "Search the items of the level 92 build for that effect.",
       "Take that item off. Remove Heart of Destruction first, and then this notable."
      ],
-     "key": "The notable makes her exposure stronger: “Exposure you inflict applies an extra −25%”. So it needs exposure. The level 92 build has it on its Gloves: “Inflict Lightning Exposure on Hit”. Without the Gloves, removing the notable costs only {gm.hitDps % g.hitDps}, and that comes from the small point before it. The level 70 build has no exposure, so there only the small point works. A full answer names exposure and the Gloves."
+     "key": "The notable makes her exposure stronger: “Exposure you inflict applies an extra −25%”. So it needs exposure. The level 92 build has it on its Gloves: “Inflict Lightning Exposure on Hit”. Without the Gloves, removing the notable costs only {gm.hitDps % g.hitDps}, and that comes from the small point behind it, which goes too. The level 70 build has no exposure, so there only the small point before it works. A full answer names exposure and the Gloves.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
