@@ -1,0 +1,467 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "14.1",
+ "topic": 14,
+ "title": "Read a new skill",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "st": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Storm Call"
+    ]
+   ]
+  },
+  "sn": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Shock Nova"
+    ]
+   ]
+  },
+  "bl": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Ball Lightning"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Read a new skill in the same order each time: tags, cast time, damage effectiveness, skill parts.",
+  "more": [
+   "The tags tell you which support gems can work.",
+   "Cast time and damage effectiveness tell you if it wants many small hits or a few large ones.",
+   "The skill parts tell you what PoB counts as one hit. So read them before you trust Hit DPS."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four fields of a skill gem",
+  "intro": "The level 97 build puts another skill into the same group. Read the fields before you look at Hit DPS.",
+  "alt": "Cast time, damage effectiveness and Hit DPS of the level 97 build with six different lightning, cold and fire skills.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The skill",
+    "options": [
+     {
+      "label": "Lightning Tendrils",
+      "build": "builds/practice/level-97.xml",
+      "do": []
+     },
+     {
+      "label": "Crackling Lance",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Crackling Lance"
+       ]
+      ],
+      "say": "Spell, area, lightning."
+     },
+     {
+      "label": "Orb of Storms",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Orb of Storms"
+       ]
+      ],
+      "say": "Spell, area, lightning. The orb hits, and not the cast."
+     },
+     {
+      "label": "Ice Nova",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Ice Nova"
+       ]
+      ],
+      "say": "Spell, area, cold. Her lightning damage does nothing for it."
+     },
+     {
+      "label": "Fireball",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Fireball"
+       ]
+      ],
+      "say": "Spell, projectile, area, fire. PoB has two skill parts."
+     },
+     {
+      "label": "Freezing Pulse",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Freezing Pulse"
+       ]
+      ],
+      "say": "Spell, projectile, cold."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Cast time",
+    "stat": "gem.castTime",
+    "digits": 2
+   },
+   {
+    "label": "Damage effectiveness",
+    "stat": "gem.effectiveness",
+    "digits": 0,
+    "unit": "%"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Storm Call in place of Arc",
+  "lines": [
+   "Tags: Spell, area, duration, lightning. So the same support gems still work.",
+   "Cast time {st.gem.castTime|1} for {base.gem.castTime|1} seconds. Damage effectiveness {st.gem.effectiveness}% for {base.gem.effectiveness}%.",
+   "So it is faster, and each hit is larger. You can expect more damage."
+  ],
+  "result": "PoB agrees: Hit DPS rises by {st.hitDps % base.hitDps}."
+ },
+ "build": {
+  "file": "builds/practice/arc.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Compare the tags of two gems. The tags stand under the name of the gem.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Spark"
+        ]
+       ]
+      }
+     },
+     "ask": "Which tag does Spark have, and Arc does not?",
+     "steps": [
+      "Skills tab: hold the pointer over Arc, and read its tags.",
+      "Change Arc to Spark, and read the tags of Spark."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Projectile"
+       },
+       {
+        "text": "Lightning"
+       },
+       {
+        "text": "Chaining"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+      }
+     },
+     "hint": "Think of the way that Spark moves.",
+     "why": "Spark is Spell, Projectile, Duration, Lightning. So support gems for projectiles and for duration work now. Arc is Spell, Chaining, Lightning. One tag opens a new list of support gems."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Ethereal Knives",
+         "Exsanguinate"
+        ]
+       ]
+      }
+     },
+     "ask": "Which tag does Exsanguinate have, and Ethereal Knives does not?",
+     "steps": [
+      "Skills tab: hold the pointer over Ethereal Knives, and read its tags.",
+      "Change it to Exsanguinate, and read the tags again."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Chaining"
+       },
+       {
+        "text": "Projectile"
+       },
+       {
+        "text": "Physical"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+      }
+     },
+     "hint": "Think of the way that its blood moves from enemy to enemy.",
+     "why": "Exsanguinate is Spell, Chaining, Physical, Duration. It is no projectile, so support gems for projectiles stop working. Ethereal Knives is Spell, Projectile, Physical. Read the tags before you keep a support gem."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Put the new skill into the group. Then look at the skill part that PoB uses.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Spark"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Put Spark in place of Arc. What does Hit DPS become with the skill part “1 Hit”?",
+     "predict": "First compare cast time and damage effectiveness. Then write higher or lower.",
+     "steps": [
+      "Skills tab: change Arc to Spark.",
+      "Leave the skill part at “1 Hit”, and read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps} with Arc.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. But Spark fires more than one projectile, and each one can hit again. The part “1 Hit” counts only one hit of each cast. So this number is the lowest that Spark can do."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Ethereal Knives",
+         "Exsanguinate"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Exsanguinate in place of Ethereal Knives. What does Hit DPS become?",
+     "predict": "First compare cast time and damage effectiveness. Then write higher or lower.",
+     "steps": [
+      "Skills tab: change Ethereal Knives to Exsanguinate.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps} with Ethereal Knives.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. The cast time is longer, and critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%. The skill also deals physical damage over time, and Hit DPS does not count that."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two skills give more damage. Look at what they cost each second.",
+   "versions": [
+    {
+     "ask": "Compare Storm Call and Shock Nova in this build. Which one is safe to play?",
+     "steps": [
+      "Put Storm Call in place of Arc. Read Hit DPS, Mana Cost per second and Mana Regen.",
+      "Do the same with Shock Nova."
+     ],
+     "key": "Shock Nova is safe, and it has more damage. Hit DPS rises by {sn.hitDps % base.hitDps}, and with Storm Call by {st.hitDps % base.hitDps}. Shock Nova costs {sn.manaCostPerSecond|1} each second, and {base.manaRegenPerSecond|1} comes back. Storm Call costs {st.manaCostPerSecond|1}, so less than one mana is left each second. One map modifier would stop it. But Shock Nova starts at her feet, so she must stand near the boss. So Storm Call is right too when the player repairs the mana and names the distance. A full answer has the costs of both."
+    }
+   ],
+   "guide": "I take … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Read the text of the skill, and look for the word “after”.",
+   "versions": [
+    {
+     "ask": "The text of Storm Call says “After a short duration, lightning strikes the marker”. What does its Hit DPS leave out?",
+     "steps": [
+      "Read the text of Storm Call.",
+      "Think of a boss that walks."
+     ],
+     "key": "It leaves out the delay. PoB counts each lightning as a hit on the enemy. In the game the lightning comes later, and it strikes the marker and not the enemy. A boss that walks away is not hit. So the real damage is lower against an enemy that moves. Against a boss that stands still, the number is nearly right. A full answer names the delay, and says that the enemy can leave. An answer such as “PoB is wrong” is half."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Read the list of skill parts before you judge the number.",
+   "versions": [
+    {
+     "ask": "Put Ball Lightning in place of Arc. Hit DPS falls by {bl.hitDps % base.hitDps}. Is the skill weak?",
+     "steps": [
+      "Read the skill part that PoB uses.",
+      "Read the text of the skill, and look for the word “repeatedly”."
+     ],
+     "key": "You cannot say that from this number. PoB uses the skill part “One Bolt”. The text says “damages each enemy in an area around it repeatedly with bolts of lightning”. So one ball hits many times while it flies past, and PoB shows only one of these hits. The other skill part, “All Bolts in Range”, counts more. A full answer names the skill part, and says that one ball hits many times. The learner should look at the other part before the decision."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "When you read about a new skill, look at its skill parts in PoB first.",
+  "rule": "Then play it for five minutes on a low level character. Your hands also have a vote."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "PoB act_int.lua: the skill part “1 Hit” of Spark"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "poedb: Storm Call",
+   "url": "https://poedb.tw/us/Storm_Call"
+  },
+  {
+   "name": "poedb: Spark",
+   "url": "https://poedb.tw/us/Spark"
+  },
+  {
+   "name": "poedb: Ball Lightning",
+   "url": "https://poedb.tw/us/Ball_Lightning"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Crackling Lance",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/DisentegrateGem.webp",
+   "alt": "Crackling Lance"
+  },
+  {
+   "name": "Orb of Storms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/StormCloudGem.webp",
+   "alt": "Orb of Storms"
+  },
+  {
+   "name": "Ice Nova",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceNova.webp",
+   "alt": "Ice Nova"
+  },
+  {
+   "name": "Fireball",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Fireball.webp",
+   "alt": "Fireball"
+  },
+  {
+   "name": "Freezing Pulse",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FreezingPulse.webp",
+   "alt": "Freezing Pulse"
+  },
+  {
+   "name": "Storm Call",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Stormcall.webp",
+   "alt": "Storm Call"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Spark",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Spark.webp",
+   "alt": "Picture of Spark"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Exsanguinate",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BloodTendrilsSkillGem.webp",
+   "alt": "Exsanguinate"
+  },
+  {
+   "name": "Shock Nova",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/ShockNova.webp",
+   "alt": "Shock Nova"
+  },
+  {
+   "name": "Ball Lightning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BallLightning.webp",
+   "alt": "Ball Lightning"
+  }
+ ]
+}
