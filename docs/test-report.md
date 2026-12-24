@@ -323,3 +323,40 @@ None.
 - All odds in the keys that come from Craft of Exile (for example 1 in 9,910 and 1 in 787,188).
 - Trade site prices, the poedb pages and the Maxroll page.
 - PoB clicks and boxes (Craft item window, item editor, Socketed in box, tree search, jewel circle). I made the changes in the engine. The C10 keystone I read from the engine's tree.
+
+## Topic 13: Choose the core
+Lessons done: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6. Case study: none.
+Answers that matched the key: 24 of 24 (numbers and choices, both versions, done in lesson order). The written answers agree too, except where noted below. Two of the 24 fail when version 2 stands alone (first two items).
+
+### Wrong
+- 13.6, question 2, version 2 (this is also the topic check question): the steps never take Shaper of Storms, but the key needs it. "Keep Shaper of Storms" comes from question 1, and version 2 is shown alone (topic check, warm-up). Level 70 import plus the listed steps gives 441,732. The key is 582,285. Repair: add the step "Tree tab: click Shaper of Storms."
+- 13.1, question 2, version 2 (warm-up): "Keep the Amulet on" comes from question 1. On a fresh level 70 import the one listed step gives 340,954. The key is 441,732. Repair: add the step that puts Marylene's Fallacy on.
+- 13.2, 13.4, 13.6, practice build title: it says "Elementalist" for all three. 13.2 (cases/09) is a Guardian, 13.4 (ethereal-knives) is an Assassin, 13.6 (arc) is an Inquisitor. 13.6 then asks "This Inquisitor plays Arc". The build name is typed as "Elementalist, level {base.level}" in content/13.N.json.
+- 13.3, question 4 key: "the radius grows from 41 to 50". PoB's Calcs tab, where the step sends the learner, shows 4.1m and 5m. The key uses raw.AreaOfEffectRadius; use raw.AreaOfEffectRadiusMetres.
+- 13.4, question 1, version 2: the "What this asks" line says "Look for the line that is only a number". The right answer is "Projectiles Return to you", which has no number, so the line leads to the wrong choice. It was copied from version 1.
+- 13.6, question 1, version 2: "What this asks: Use an Inquisitor that you have, and give it the new skill." This version is an Elementalist that takes a notable. Copied from version 1 (question 2, version 2 has its own wrong line too: it speaks only of adding the unique item, but the step also changes the gem).
+- 13.2, question 1, version 2: "Look for the words after “when”". Shaper of Winter has no "when" in its text (All Damage with Hits can Chill / Your Chills can reduce Action Speed... / Enemies Chilled by your Hits lessen their Damage...).
+- 13.5, question 2 (both versions) and question 3 key: the swap takes out only the notable and keeps its small passive, so the tree has 9 ascendancy points of 8. A legal swap gives: for Forbidden Power DoT DPS 6,854,195 (key 6,867,620); for Vile Bastion a pool of 192,879 (key 195,640, so the loss is 15%, not 14%). Repair: add a step that takes out the small passive too, and new numbers.
+- 13.4, question 3: after question 2 version 1, Nimis is still in Ring 1. "Do the same with Ring 2" then gives two Nimis: Hit DPS 646,498, not 626,439. Repair: add "Put the old Ring 1 back".
+- 13.3, worked example: "Elemental Overload on this build" (72% chance, falls 69%) stands right after the Low Life panel, which also offers "Take Elemental Overload". On the Low Life build the chance is 88% and Hit DPS falls 77%. The numbers are the level 92 build. Repair: say "On the level 92 build".
+
+### Unclear
+- 13.2, See it move, and question 3: clicking Mastermind of Discord also takes out Heart of Destruction (8 ascendancy points become 5). The panel text for Mastermind does not say so, so its loss (25,653,400 to 16,183,500) looks like Mastermind alone. The question 3 steps do not warn either; only the key does.
+- 13.2, question 4: no build is named for "her Hit DPS". The practice build of this lesson is a Guardian without Heart of Destruction. The 23% is from the level 92 (or 97) build.
+- 13.2, question 2: "First write if one aura of three is worth a third of the example" is hard to understand. Better: "First write how much of the 73% this one aura holds."
+- 13.4, See it move: the note for Ring 1 says only the damage line does nothing, and the note for Ring 2 says only the return line does nothing. Both lines do nothing in both slots.
+- 13.4, question 1, version 1: the answer can be guessed. The line says to look for "the line that is only a number", and only one choice can be a number. The hint says "PoB is good with per cent".
+- 13.5, question 1, version 2: the answer can be guessed from the wording ("chaos damage" and only one choice has "Chaos Resistance").
+- 13.6, question 3: "gives this skill more" and "Compare the two losses" do not say per cent or damage and defence. In plain numbers the Elementalist loses more (about 2.2 million against 1.0 million); in per cent the Inquisitor does (45% against 40%). It also does not say if the Amulet stays on (with it the Inquisitor loses 43%), and the level 92 build keeps the normal skill.
+- 13.6, question 4: the steps do not say if Marylene's Fallacy stays on. After question 2 it is on, and Conductivity then gives 2,371,400 against 2,258,340 (5.0%), while the key says 1,972,650 against 1,911,540 (3.2%). No step says how to get "no curse at all" (untick the curse gem).
+- 13.1, question 5 key: "No other single thing of a build is often worth so much" is not shown anywhere, and 13.2 shows one notable's auras worth 73%. Cut the sentence.
+- 13.3, See it move: "Turn Arcane Surge off" removes a support gem. It is not clear which of the four checks can "fail" for a removal, and no text answers it for any of the three choices.
+
+### Too hard
+None.
+
+### Could not test
+- Tooltips, finding items in the unique list, the Import/Export code and the Calcs tab by eye. I read node, gem and item texts from PoB data, and the radius format from PoB's CalcSections.
+- The course pages in a browser (panels, how the warm-up and the topic check show version 2). I read this from src/Lesson.tsx, src/Check.tsx and content/course.json.
+- The poe.ninja shares (checked only against builds/cases/ladder.md, not the site) and the "In your game" tasks.
+- Engine checked: all practice build values, all See it move start values, the worked examples, and every number and choice question in every version.
