@@ -115,7 +115,7 @@
         "Mastermind of Discord"
        ]
       ],
-      "say": "Gives stronger exposure. Needs a skill that inflicts exposure."
+      "say": "Gives stronger exposure. Needs a skill that inflicts exposure. Heart of Destruction stands behind it, so it leaves too."
      },
      {
       "label": "Shaper of Winter",
@@ -155,7 +155,7 @@
  },
  "build": {
   "file": "builds/cases/09-dominating-blow.xml",
-  "name": "Elementalist, level {base.level}",
+  "name": "Guardian, level {base.level}",
   "steps": [
    "Copy the build code.",
    "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
@@ -206,7 +206,8 @@
       }
      },
      "hint": "Rare and unique enemies have their own rule.",
-     "why": "The text says “25% chance to Trigger … when you or Allies within 6 metres Kill an Enemy, or Hit a Rare or Unique Enemy”. A boss is a unique enemy, so hits are enough. She hits {now.hitsPerSecond|1} times each second, so the relic comes fast."
+     "why": "The text says “25% chance to Trigger … when you or Allies within 6 metres Kill an Enemy, or Hit a Rare or Unique Enemy”. A boss is a unique enemy, so hits are enough. She hits {now.hitsPerSecond|1} times each second, so the relic comes fast.",
+     "about": "Read the text of the notable. Look for the words after “when”."
     },
     {
      "runs": {
@@ -238,7 +239,8 @@
       }
      },
      "hint": "It is a word about cold.",
-     "why": "The text says “Enemies Chilled by your Hits lessen their Damage dealt by half of Chill Effect”. It also says “All Damage with Hits can Chill”. So her lightning hits are enough. The need is easy for a skill that hits all the time."
+     "why": "The text says “Enemies Chilled by your Hits lessen their Damage dealt by half of Chill Effect”. It also says “All Damage with Hits can Chill”. So her lightning hits are enough. The need is easy for a skill that hits all the time.",
+     "about": "Read all lines of the notable. Look for what must happen to the enemy first."
     }
    ]
   },
@@ -262,7 +264,7 @@
       }
      },
      "ask": "Untick Wrath Aura. What does Hit DPS become?",
-     "predict": "First write if one aura of three is worth a third of the example.",
+     "predict": "First write how much of the {no3.hitDps % base.hitDps} this one aura holds.",
      "steps": [
       "Configuration tab: untick “Wrath Aura”.",
       "Read Hit DPS."
@@ -290,7 +292,7 @@
       }
      },
      "ask": "Untick Anger Aura. What does Hit DPS become?",
-     "predict": "First write if one aura of three is worth a third of the example.",
+     "predict": "First write how much of the {no3.hitDps % base.hitDps} this one aura holds.",
      "steps": [
       "Configuration tab: untick “Anger Aura”.",
       "Read Hit DPS."
@@ -312,7 +314,7 @@
      "ask": "On the level 92 build, compare Shaper of Winter and Mastermind of Discord. Which one gives defence, and which one gives damage?",
      "steps": [
       "Import the level 92 build. Click Shaper of Winter, and read Hit DPS and the pool.",
-      "Put it back, and do the same with Mastermind of Discord."
+      "Put it back, and do the same with Mastermind of Discord. Look at the tree: count the notables that leave."
      ],
      "key": "Shaper of Winter gives defence. Without it the pool falls by {ws.effectiveHitPool % w.effectiveHitPool}, and Hit DPS does not move. Mastermind of Discord gives damage. Without it Hit DPS falls by {wm.hitDps % w.hitDps}, and the pool does not move. A part of this is Heart of Destruction, because it stands behind Mastermind of Discord and leaves too. A full answer has one number for each notable. The learner who sees that two notables left at once has a very good answer."
     }
@@ -324,12 +326,15 @@
    "about": "PoB has one tick for this notable: it is on or off. The game has a clock.",
    "versions": [
     {
-     "ask": "PoB shows that Heart of Destruction holds {wh.hitDps % w.hitDps|0} of her Hit DPS. What does this number leave out?",
+     "ask": "On the level 92 build, PoB shows that Heart of Destruction holds {wh.hitDps % w.hitDps|0} of her Hit DPS. What does this number leave out?",
      "steps": [
-      "Read the text of Heart of Destruction.",
+      "Import the level 92 build. Read the text of Heart of Destruction.",
       "Look for the number of seconds."
      ],
-     "key": "It leaves out the time. Convergence comes “no more than once every 8 seconds”, and it lasts 4 seconds. So she has it for about a half of the fight. PoB counts it all the time, because its tick is on. The real gain over a long fight is about a half of what PoB shows. Against normal and magic enemies she never gets it, because it needs a hit on a unique enemy. A full answer names the 8 seconds, and says that PoB counts it all the time."
+     "key": "It leaves out the time. Convergence comes “no more than once every 8 seconds”, and it lasts 4 seconds. So she has it for about a half of the fight. PoB counts it all the time, because its tick is on. The real gain over a long fight is about a half of what PoB shows. Against normal and magic enemies she never gets it, because it needs a hit on a unique enemy. A full answer names the 8 seconds, and says that PoB counts it all the time.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
