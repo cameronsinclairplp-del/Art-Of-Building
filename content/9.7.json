@@ -1,0 +1,490 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.7",
+ "topic": 9,
+ "title": "Cluster jewel against the same tree points",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "f": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Fulgent Star"
+    ]
+   ]
+  },
+  "s": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Fulgent Star"
+    ],
+    [
+     "click",
+     "Steeped in the Profane"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A cluster jewel does not only cost currency. It also costs the points that you spend behind it.",
+  "more": [
+   "So do not compare the build with the jewel and the build without it. That test is not fair.",
+   "The fair test: take the jewel out, and spend the same points on the best of the main tree.",
+   "Only what is left then is the worth of the jewel."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "The same points, two places",
+  "intro": "The large cluster jewel Fulgent Star is in or out. When it is out, spend its points on the main tree.",
+  "alt": "A swap sheet of the level 97 build with a cluster jewel, without it, and with its points spent on notables of the main tree.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The points",
+    "options": [
+     {
+      "label": "Behind Fulgent Star",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "This is the build as it is."
+     },
+     {
+      "label": "Free, and not spent",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Fulgent Star"
+       ]
+      ],
+      "say": "This is the test that most players do. It makes the jewel look too good."
+     },
+     {
+      "label": "Steeped in the Profane, five points",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Fulgent Star"
+       ],
+       [
+        "click",
+        "Steeped in the Profane"
+       ]
+      ],
+      "say": "The pool is back, and some points are still free."
+     },
+     {
+      "label": "Steeped in the Profane, High Voltage and Doom Cast",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Fulgent Star"
+       ],
+       [
+        "click",
+        "Steeped in the Profane"
+       ],
+       [
+        "click",
+        "High Voltage"
+       ],
+       [
+        "click",
+        "Doom Cast"
+       ]
+      ],
+      "say": "Now all points are spent. Compare Hit DPS and the pool with the jewel."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Fulgent Star, the unfair test",
+  "lines": [
+   "The jewel out, and the points free: Hit DPS falls by {f.hitDps % base.hitDps}, and the pool by {f.effectiveHitPool % base.effectiveHitPool}.",
+   "That looks like a very strong jewel.",
+   "Now one notable of the main tree, Steeped in the Profane: the pool is {s.effectiveHitPool} again."
+  ],
+  "result": "And more points are still free. So the first test said too much."
+ },
+ "build": {
+  "file": "builds/practice/level-97.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Count the points behind one jewel. PoB counts them for you at the top of the Tree tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "How many points come free when you take out Fulgent Star?",
+     "steps": [
+      "Look at the points at the top of PoB, and write the number.",
+      "Items tab: find the socket with Fulgent Star. Set it to None.",
+      "Write the number again, and take it away from the first one."
+     ],
+     "answer": {
+      "number": "o.points - now.points",
+      "label": "Points behind the jewel"
+     },
+     "hint": "It is more than ten.",
+     "why": "The build uses {o.points} points with the jewel, and {now.points} without it. One other notable in reach costs one to five points. So this jewel must beat three or four notables."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "How many points come free when you take out Entropy Eye?",
+     "steps": [
+      "Look at the points at the top of PoB, and write the number.",
+      "Items tab: find the socket with Entropy Eye. Set it to None.",
+      "Write the number again, and take it away from the first one."
+     ],
+     "answer": {
+      "number": "o.points - now.points",
+      "label": "Points behind the jewel"
+     },
+     "hint": "It is less than twenty.",
+     "why": "The build uses {o.points} points with the jewel, and {now.points} without it. Two medium cluster jewels sit behind Entropy Eye, and their points come free too."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type Hit DPS after the points are spent on the main tree.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "High Voltage"
+        ],
+        [
+         "click",
+         "Lightning Walker"
+        ],
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "Take out Fulgent Star. Take Heart of Thunder, High Voltage, Lightning Walker and Divine Wrath. What does Hit DPS become?",
+     "predict": "Before you do it, write if four plain notables can beat the jewel.",
+     "steps": [
+      "Items tab: set the socket with Fulgent Star to None.",
+      "Tree tab: search each of the four names, and click it.",
+      "Read Hit DPS, and check that no point is left."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is above {base.hitDps}.",
+     "why": "With the same points, Hit DPS is {now.hitDps % base.hitDps} above the build with the jewel. But the pool stays {now.effectiveHitPool % base.effectiveHitPool} lower. So for damage only, the jewel loses the fair test."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "High Voltage"
+        ]
+       ]
+      },
+      "a": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ]
+       ]
+      }
+     },
+     "ask": "Take out Entropy Eye. Take Heart of Thunder and High Voltage. What does Hit DPS become?",
+     "predict": "Before you do it, write if two notables can pay for this jewel.",
+     "steps": [
+      "Items tab: set the socket with Entropy Eye to None.",
+      "Tree tab: search the two names, and click each one.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is a little below {base.hitDps}.",
+     "why": "Without the jewel, Hit DPS is {a.hitDps}. The two notables bring it to {now.hitDps}, and they use only {now.points - a.points} points. The other points are still free. But look at the pool: {now.effectiveHitPool}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare three builds with the same number of points. Look at damage and at the pool.",
+   "versions": [
+    {
+     "runs": {
+      "d": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "High Voltage"
+        ],
+        [
+         "click",
+         "Lightning Walker"
+        ],
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ],
+        [
+         "click",
+         "Steeped in the Profane"
+        ],
+        [
+         "click",
+         "High Voltage"
+        ],
+        [
+         "click",
+         "Doom Cast"
+        ]
+       ]
+      }
+     },
+     "ask": "Would you keep Fulgent Star? Use the fair test, not the first one.",
+     "steps": [
+      "Take the jewel out, and spend its points on damage. Read both numbers.",
+      "Take those points back. Spend them on Steeped in the Profane, High Voltage and Doom Cast.",
+      "Compare both with the build that has the jewel."
+     ],
+     "key": "With the jewel: Hit DPS {base.hitDps}, pool {base.effectiveHitPool}. Points on damage: {d.hitDps} and {d.effectiveHitPool}. Points on Steeped in the Profane, High Voltage and Doom Cast: {s.hitDps} and {s.effectiveHitPool}. The third build has more damage than the jewel and the same pool. So on these numbers, the jewel can go. A learner may keep it with a reason that PoB does not show, such as leech or cast speed for comfort. A full answer uses the same number of points in each build, and looks at both numbers."
+    }
+   ],
+   "guide": "I would …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The same test, but one number falls very far. Find out what sits behind the jewel.",
+   "versions": [
+    {
+     "runs": {
+      "y": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ],
+        [
+         "click",
+         "Heart of Thunder"
+        ],
+        [
+         "click",
+         "High Voltage"
+        ],
+        [
+         "click",
+         "Lightning Walker"
+        ],
+        [
+         "click",
+         "Doom Cast"
+        ],
+        [
+         "click",
+         "Annihilation"
+        ]
+       ]
+      }
+     },
+     "ask": "Do the fair test for Entropy Eye, with five damage notables. Hit DPS rises. Why is it still a bad swap?",
+     "steps": [
+      "Take out Entropy Eye. Take Heart of Thunder, High Voltage, Lightning Walker, Doom Cast and Annihilation.",
+      "Read Hit DPS, Effective Hit Pool and Spell Block Chance.",
+      "Put the jewel back, and read the notables behind it."
+     ],
+     "key": "Hit DPS rises by {t.hitDps % base.hitDps}, but the pool falls by {t.effectiveHitPool % base.effectiveHitPool}. Spell Block Chance falls from {base.raw.EffectiveSpellBlockChance}% to {t.raw.EffectiveSpellBlockChance}%. Two medium cluster jewels sit behind Entropy Eye. Their notable Stoic Focus gives chance to block while channelling. So this jewel is the way to a layer of defence, and not only damage. A full answer names block, or Stoic Focus, and gives the fall of the pool."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Now the other direction. Name notables, count their points, and say what the build loses.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Heart and Soul"
+        ],
+        [
+         "click",
+         "Discipline and Training"
+        ],
+        [
+         "click",
+         "Barbarism"
+        ],
+        [
+         "click",
+         33287
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 build has no cluster jewel. To get a large one, she must free eleven points. Which points would you take, and what do they hold?",
+     "steps": [
+      "Import the level 92 build. Look for notables with little loss when you take them out.",
+      "Take out eleven points in total. Read Life, the pool and Hit DPS."
+     ],
+     "key": "One good answer: Heart and Soul, Discipline and Training, Barbarism and Juggernaut. That is {o.points - n.points} points. Life falls from {o.life} to {n.life}, the pool by {n.effectiveHitPool % o.effectiveHitPool}, and Hit DPS stays the same. So the points hold life. The cluster jewel must then give more than that. Other points pass too. A full answer has about eleven points, says what they held, and gives the loss in numbers. An answer that frees damage notables should say that the jewel must first give that damage back."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you buy a cluster jewel, count the points that it needs.",
+  "rule": "Then spend the same points on the main tree in PoB. Buy the jewel only when it wins."
+ },
+ "facts": [
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: PassiveSpec.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PassiveSpec.lua"
+  },
+  {
+   "name": "poedb: Cluster Jewel",
+   "url": "https://poedb.tw/us/Cluster_Jewel"
+  },
+  {
+   "name": "poe.ninja builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  }
+ ]
+}
