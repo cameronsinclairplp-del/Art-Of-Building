@@ -1,17 +1,20 @@
 # Test report (step 19)
 
-14 test learners, one for each topic, did all 102 lessons and ten case studies from the text of the screens, worked out the answers in the engine, and then compared them with the key. No lesson was changed. Step 20 repairs what is here.
+14 test learners, one for each topic, did all 102 lessons and ten case studies from the text of the screens, worked out the answers in the engine, and then compared them with the key. Step 19 changed no lesson.
+
+**Status after step 20 (24/12/2026): closed.** Every line under "Wrong", "Unclear" and "Too hard" has a repair, one commit for each lesson. The lines under "Could not test" need the PoB window, the game or another site. They stand in HANDOFF.md under "Still open". The text below is the report as the test learners wrote it, so it describes the old lessons.
 
 Totals: 109 wrong, 99 unclear, 11 too hard. "Could not test" lists what needs the PoB window or a browser.
 
 ## Faults that come back in many topics
-Repair each of these as one job, then go through the topics.
+Status: all four are repaired (step 20).
 1. A step changes the build and does not set it back, so a later question reads other numbers (topics 4, 8, 9, 11, 12, 13, case study 2).
 2. A question needs a second build and has no button to copy its code (topics 6 and 7).
 3. "What this asks" of version 2 is the text of version 1, or version 2 needs something from an earlier question (topics 4, 9, 13).
 4. A fault in the code, not in a lesson: the second written question of case study 2 shows the text "{base.raw.TotalEHP}". packCase in shared/case.js does not fill the written questions. Checked in src/made/cases/C2.json.
 
 ## Topic 1: Path of Building
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8. Case study: C1.
 Answers that matched the key: 66 of 67. (The one difference is 1.7 question 5. The two open C1 written answers have no single key and are not counted.)
 ### Wrong
@@ -39,6 +42,7 @@ Answers that matched the key: 66 of 67. (The one difference is 1.7 question 5. T
 - All other numbers of the questions, and the practice build values, came out in the engine as the screen and key say.
 
 ## Topic 2: Character and skill
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6. Case study: C2.
 Answers that matched the key: 50 of 50 (24 lesson numbers, 8 case numbers, 18 open answers matched in substance). Some keys match PoB but are wrong about the game (below). The "See it move" start values and worked example numbers I ran also matched.
 
@@ -71,6 +75,7 @@ Answers that matched the key: 50 of 50 (24 lesson numbers, 8 case numbers, 18 op
 - The game rules in "Wrong" (gems leave with an item, an aura cannot be switched on without mana, chaos and energy shield) come from my knowledge of the game. The engine does not check them. PoB itself keeps the gems of an item that is taken off, which the runs show.
 
 ## Topic 3: Damage
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12. Case study: C3.
 Answers that matched the key: 91 of 92 (56 of 56 number and choice answers, both versions; 35 of 36 open answers; the one difference is 3.12 question 4).
 Note on method: the engine numbers for the lessons were run before the keys were opened. The C3 runs and the answers file were made after.
@@ -100,6 +105,7 @@ Note on method: the engine numbers for the lessons were run before the keys were
 - The diagrams were not clicked. I checked the 3.9 and 3.12 states in the engine, not all the others. The 3.5 worked example pulse numbers were not run.
 
 ## Topic 4: Skill gems and supports
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12. Case study: C4.
 Answers that matched the key: 56 of 56 (all number and choice answers). The written keys also agree with the engine numbers. The problems are in the screen texts and steps.
 
@@ -140,6 +146,7 @@ None.
 Checked in the engine: every number and choice question in all versions, the written question tests, all "See it move" and worked example numbers, gem tooltips, and the C4 questions.
 
 ## Topic 5: Staying alive
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9. Case study: C5.
 Answers that matched the key: 43 of 44. (Numbers and choices only. Written answers were compared by hand; their numbers agree with the engine. The one miss is 5.5 question 2, version 1.)
 
@@ -172,6 +179,7 @@ Answers that matched the key: 43 of 44. (Numbers and choices only. Written answe
 All numbers of the questions, the worked examples, most picture states and all of C5 were run in the engine.
 
 ## Topic 6: Tree, ascendancy and jewels
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9. Case study: C6.
 Answers that matched the key: 44 of 44 (every number and choice). Problems in written keys and texts are below.
 
@@ -207,6 +215,7 @@ Answers that matched the key: 44 of 44 (every number and choice). Problems in wr
 - The See it move totals of 6.9 (the screen text shows no numbers for each choice), and the app's buttons.
 
 ## Topic 7: Level plan
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 7.1, 7.2, 7.3, 7.4. Case study: none.
 Answers that matched the key: 26 of 28.
 All 16 number and choice answers matched (both versions). The 2 differences are 7.1 Q3 (I chose Oak) and 7.4 Q5 (I gave only part). The values on the four practice build screens came out in the engine.
@@ -239,6 +248,7 @@ All 16 number and choice answers matched (both versions). The 2 differences are 
 - In-game facts that PoB does not hold: whether the bandit choice can never be changed, and how a map is rolled again.
 
 ## Topic 8: Gear and trade
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 8.1, 8.2, 8.3, 8.4. Case study: C7.
 Answers that matched the key: 34 of 35.
 (24 of 24 typed numbers and choices, 10 of 11 written answers. Not counted: 8.4 question 5, which needs the trade site, and the two C7 written answers.)
@@ -267,6 +277,7 @@ Answers that matched the key: 34 of 35.
 - Checked in the engine and right: all practice build numbers, all "See it move" start values, worked examples of 8.1, 8.2, 8.4, all typed answers, all C7 numbers.
 
 ## Topic 9: Trade-offs
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8. Case study: C8.
 Answers that matched the key: 60 of 64.
 (The 4 others: 9.1 Q1 v2, a tooltip roll that I guessed 12, engine 13; 9.1 Q3, my own slip; 9.7 Q5 and 9.8 Q5, open questions that I did not finish.) Every typed number in the key came out in the engine.
@@ -305,6 +316,7 @@ Answers that matched the key: 60 of 64.
 - The poe.ninja price in 9.8 Q5.
 
 ## Topic 10: Craft methods
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8. Case study: C9.
 Answers that matched the key: 62 of 64.
 (Differences: 10.8 question 2 version 1, a course fault, see below. C9 question 1: my own unchecked guess; the key agrees with the tree data.)
@@ -333,6 +345,7 @@ Checked on Craft of Exile in a headless browser: the weights of 10.1 question 1 
 - Game facts that need the game: the bench price in the 10.4 question 4 key (4 Divine Orbs and 1 Sacred Orb), Bestiary imprint use, recombinator results.
 
 ## Topic 11: Craft projects
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8. Case study: C10.
 Answers that matched the key: 40 of 40.
 (These are all number and choice answers, every version. My answers were written before I opened the keys. All practice build values and the numbers in the examples and diagrams that I ran came out.)
@@ -362,6 +375,7 @@ None.
 - PoB clicks and boxes (Craft item window, item editor, Socketed in box, tree search, jewel circle). I made the changes in the engine. The C10 keystone I read from the engine's tree.
 
 ## Topic 12: Playing it and bosses
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 12.1, 12.2, 12.3, 12.4. Case study: none.
 Answers that matched the key: 27 of 28. (All typed numbers matched the engine. The one difference is 12.1 question 5.)
 ### Wrong
@@ -388,6 +402,7 @@ None.
 - The See it move pictures in the browser. I ran their changes in the engine.
 
 ## Topic 13: Choose the core
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6. Case study: none.
 Answers that matched the key: 24 of 24 (numbers and choices, both versions, done in lesson order). The written answers agree too, except where noted below. Two of the 24 fail when version 2 stands alone (first two items).
 
@@ -425,6 +440,7 @@ None.
 - Engine checked: all practice build values, all See it move start values, the worked examples, and every number and choice question in every version.
 
 ## Topic 14: Build any skill
+Status: every fault is repaired (step 20). "Could not test" is open.
 Lessons done: 14.1, 14.2, 14.3, 14.4. Case study: none.
 Answers that matched the key: 25 of 25 answered (all 16 numbers and choices match). Not answered before reading the key: 14.3 Q5, 14.4 Q4, 14.4 Q5.
 ### Wrong
