@@ -1,0 +1,838 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C10",
+ "title": "Essence Drain, taken apart",
+ "store": "case-10-essence-drain",
+ "file": "builds/cases/10-essence-drain.xml",
+ "topic": 11,
+ "lead": "This is a real level {base.level} Occultist from the Covens ladder. The build kills with damage over time, and it wears a Staff that somebody built around one locked line. Find out what the Staff is worth, and how the build pays for its skill.",
+ "see": [
+  {
+   "label": "DoT DPS",
+   "value": "{base.raw.TotalDotDPS|m}"
+  },
+  {
+   "label": "energy shield",
+   "value": "secret"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. DoT DPS must show about {base.raw.TotalDotDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noStaff": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noTwo": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+2 to Level",
+     ""
+    ]
+   ]
+  },
+  "noThree": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+3 to Level",
+     ""
+    ]
+   ]
+  },
+  "noSpell": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "125%",
+     ""
+    ]
+   ]
+  },
+  "noMulti": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+74%",
+     ""
+    ]
+   ]
+  },
+  "noEmpower": {
+   "do": [
+    [
+     "gemOff",
+     "Empower"
+    ]
+   ]
+  },
+  "noVoid": {
+   "do": [
+    [
+     "gemOff",
+     "Void Manipulation"
+    ]
+   ]
+  },
+  "noSwift": {
+   "do": [
+    [
+     "gemOff",
+     "Swift Affliction"
+    ]
+   ]
+  },
+  "noControl": {
+   "do": [
+    [
+     "gemOff",
+     "Controlled Destruction"
+    ]
+   ]
+  },
+  "noEfficacy": {
+   "do": [
+    [
+     "gemOff",
+     "Efficacy"
+    ]
+   ]
+  },
+  "noWither": {
+   "do": [
+    [
+     "config",
+     "multiplierWitheredStackCount",
+     0
+    ]
+   ]
+  },
+  "noPower": {
+   "do": [
+    [
+     "config",
+     "usePowerCharges",
+     false
+    ]
+   ]
+  },
+  "noDespair": {
+   "do": [
+    [
+     "gemOff",
+     "Despair"
+    ]
+   ]
+  },
+  "noMale": {
+   "do": [
+    [
+     "gemOff",
+     "Malevolence"
+    ]
+   ]
+  },
+  "noJewel": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Militant Faith"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noChaos": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "of Physical Damage",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "noMax": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "maximum Resistances",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noDisc": {
+   "do": [
+    [
+     "gemOff",
+     "Discipline"
+    ]
+   ]
+  },
+  "noManaStaff": {
+   "do": [
+    [
+     "gemOff",
+     "Mana-Infused Staff"
+    ]
+   ]
+  },
+  "noInf": {
+   "do": [
+    [
+     "config",
+     "infusedChannellingInfusion",
+     false
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 11,
+   "box": "staff",
+   "ask": "Take off Weapon 1, the Staff Carrion Gnarl. What does DoT DPS become?",
+   "about": "Type the new DoT DPS. Look at the pool too, because this Staff does two jobs.",
+   "steps": [
+    "Items tab: set the slot Weapon 1 to None.",
+    "Read DoT DPS and Effective Hit Pool.",
+    "Put the Staff back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "DoT DPS without the Staff",
+      "number": "noStaff.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "Less than a half is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "DoT DPS that one line of the Staff holds",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "+3 to Level of all Chaos Spell Skill Gems",
+        "run": "noThree"
+       },
+       {
+        "label": "+74% to Chaos Damage over Time Multiplier",
+        "run": "noMulti"
+       },
+       {
+        "label": "+2 to Level of all Spell Skill Gems",
+        "run": "noTwo"
+       },
+       {
+        "label": "125% increased Spell Damage",
+        "run": "noSpell"
+       }
+      ]
+     }
+    },
+    {
+     "text": "DoT DPS falls by {noStaff.raw.TotalDotDPS % base.raw.TotalDotDPS|0}, and the pool by {noStaff.raw.TotalEHP % base.raw.TotalEHP|0}."
+    },
+    {
+     "text": "No line alone is large. Four good lines for the same skill are."
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "box": "fractured",
+   "ask": "Which line on the Staff is fractured?",
+   "about": "PoB marks a fractured line. The other lines were crafted around it.",
+   "steps": [
+    "Items tab: click “Carrion Gnarl”, and read it.",
+    "Look for the line that PoB marks as fractured."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 0,
+     "source": "https://poedb.tw/us/Fractured_item"
+    },
+    "choices": [
+     {
+      "text": "+2 to Level of all Spell Skill Gems"
+     },
+     {
+      "text": "+3 to Level of all Chaos Spell Skill Gems"
+     },
+     {
+      "text": "125% increased Spell Damage"
+     }
+    ]
+   },
+   "hint": "It is the first line under the implicit modifiers.",
+   "why": [
+    {
+     "text": "“+2 to Level of all Spell Skill Gems” can never leave the Staff. It has a small weight, so chance would rarely bring it."
+    },
+    {
+     "text": "The player bought the rarest line first. After that, every try had to find only the lines that come more often."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "empower",
+   "ask": "Turn off the support gem Empower. What does DoT DPS become?",
+   "about": "Type the new DoT DPS. Empower gives no damage of its own, so ask where the loss comes from.",
+   "steps": [
+    "Skills tab: open the group of Essence Drain.",
+    "Untick Empower, and read DoT DPS.",
+    "Tick it again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "DoT DPS without Empower",
+      "number": "noEmpower.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "It is lower than without any other support of this skill.",
+   "why": [
+    {
+     "bars": {
+      "title": "DoT DPS that the build loses without the support gem",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Empower",
+        "run": "noEmpower",
+        "main": true
+       },
+       {
+        "label": "Swift Affliction",
+        "run": "noSwift"
+       },
+       {
+        "label": "Controlled Destruction",
+        "run": "noControl"
+       },
+       {
+        "label": "Void Manipulation",
+        "run": "noVoid"
+       },
+       {
+        "label": "Efficacy",
+        "run": "noEfficacy"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Empower gives levels to the skill gem. The level of Essence Drain falls from {base.gem.level} to {noEmpower.gem.level}."
+    },
+    {
+     "text": "Each level of this gem raises its base damage by a lot. So levels are the best damage for this skill."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "withered",
+   "ask": "Configuration tab: set the number of Withered on the enemy from 15 to 0. What does DoT DPS become?",
+   "about": "Type the new DoT DPS. It shows how much damage one number in the Configuration tab holds.",
+   "steps": [
+    "Configuration tab: find “# of Withered Stacks”.",
+    "Set it to 0, and read DoT DPS.",
+    "Set it to 15 again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "DoT DPS without Withered",
+      "number": "noWither.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "Less than a half is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "DoT DPS that one thing on the enemy or on the player holds",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Withered, 15 times",
+        "run": "noWither",
+        "main": true
+       },
+       {
+        "label": "Despair, the curse",
+        "run": "noDespair"
+       },
+       {
+        "label": "Power Charges",
+        "run": "noPower"
+       },
+       {
+        "label": "Malevolence, the aura",
+        "run": "noMale"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Each Withered makes the enemy take more chaos damage. Fifteen of them more than double the damage."
+    },
+    {
+     "text": "The build brings them itself: Withering Step, and the notable Withering Presence. It inflicts one each second on near enemies. So the full number needs some seconds beside the boss."
+    }
+   ]
+  },
+  {
+   "topic": 6,
+   "box": "jewel",
+   "ask": "Militant Faith changes the keystone The Agnostic, which removes all energy shield. Which keystone stands there now?",
+   "about": "A timeless jewel changes the keystones in its area. Find the one that it made.",
+   "steps": [
+    "Tree tab: find the jewel socket with Militant Faith.",
+    "Look at the keystone in its circle, and read its new name."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 1,
+     "source": "https://poedb.tw/us/Militant_Faith"
+    },
+    "choices": [
+     {
+      "text": "Chaos Inoculation"
+     },
+     {
+      "text": "Inner Conviction"
+     },
+     {
+      "text": "Zealot’s Oath"
+     }
+    ]
+   },
+   "hint": "The new keystone works with Power Charges.",
+   "why": [
+    {
+     "text": "It is Inner Conviction: “3% more Spell Damage per Power Charge”. The build has {base.raw.PowerChargesMax} of them."
+    },
+    {
+     "text": "Without the jewel, The Agnostic comes back. The energy shield falls to {noJewel.raw.EnergyShield}, and the pool to {noJewel.raw.TotalEHP}."
+    },
+    {
+     "text": "So one jewel turns the worst keystone for this build into a good one. Never move it before you look at the tree."
+    }
+   ]
+  },
+  {
+   "topic": 10,
+   "box": "implicit",
+   "ask": "The Body Armour has two implicit modifiers from the Exarch and the Eater. Which one holds more of the hit pool?",
+   "about": "Remove one line, read the pool, and put it back. Then do the same with the other one.",
+   "steps": [
+    "Items tab: edit “Dread Suit”, and remove one implicit modifier.",
+    "Read Effective Hit Pool, and undo it.",
+    "Do the same with the other line."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.TotalEHP"
+    },
+    "choices": [
+     {
+      "text": "Physical damage taken as chaos damage",
+      "run": "noChaos"
+     },
+     {
+      "text": "+1% to all maximum Resistances",
+      "run": "noMax"
+     },
+     {
+      "text": "Both hold the same",
+      "run": "base"
+     }
+    ]
+   },
+   "hint": "Think of the keystone Chaos Inoculation.",
+   "why": [
+    {
+     "text": "Without the chaos line the pool falls by {noChaos.raw.TotalEHP % base.raw.TotalEHP}. Without the other line it falls by {noMax.raw.TotalEHP % base.raw.TotalEHP}."
+    },
+    {
+     "text": "Chaos Inoculation makes the build immune to chaos damage. So the part that is taken as chaos damage is simply gone."
+    },
+    {
+     "text": "The same line on a build without that keystone could be bad."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "pool",
+   "ask": "How much energy shield does this build have?",
+   "about": "Read the energy shield on the left side. The build has 1 life, so this is all of it.",
+   "steps": [
+    "Look at the defences on the left side of PoB.",
+    "Read Energy Shield."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Energy Shield",
+      "number": "base.raw.EnergyShield"
+     }
+    ]
+   },
+   "hint": "It has five digits.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that the build loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Militant Faith, the jewel",
+        "run": "noJewel"
+       },
+       {
+        "label": "Carrion Gnarl, the Staff",
+        "run": "noStaff"
+       },
+       {
+        "label": "Dread Suit, the Body Armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Mana-Infused Staff",
+        "run": "noManaStaff"
+       },
+       {
+        "label": "Crown of the Inward Eye, the Helmet",
+        "run": "noHelmet"
+       }
+      ]
+     }
+    },
+    {
+     "text": "It also comes back fast: {base.raw.EnergyShieldRegenRecovery} each second. Keep this number for the last question."
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "box": "mana",
+   "ask": "What does the skill cost each second, and how much mana comes back each second?",
+   "about": "Type both numbers. Then ask if this build can pay with mana.",
+   "steps": [
+    "Read “Mana Cost per second” on the left side.",
+    "Read “Mana Regen” on the left side."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Mana Cost per second",
+      "number": "base.raw.ManaPerSecondCost"
+     },
+     {
+      "label": "Mana Regen",
+      "number": "base.raw.ManaRegenRecovery"
+     }
+    ]
+   },
+   "hint": "The first number is more than twice the second one.",
+   "why": [
+    {
+     "text": "The skill costs {base.raw.ManaPerSecondCost} each second, and {base.raw.ManaRegenRecovery} comes back. Only {base.raw.ManaUnreserved} mana is free, because the auras hold the rest."
+    },
+    {
+     "text": "So mana alone would last less than two seconds. PoB is not wrong, but it does not tell the whole story. Look for another way to pay."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "pool"
+  ],
+  "damage": [
+   "staff",
+   "empower",
+   "withered",
+   "craft"
+  ],
+  "defence": [
+   "jewel",
+   "implicit"
+  ],
+  "foot": [
+   "fractured",
+   "mana",
+   "cost"
+  ]
+ },
+ "boxes": {
+  "pool": {
+   "name": "Energy shield",
+   "value": "{base.raw.EnergyShield}, and hit pool {base.raw.TotalEHP}",
+   "until": "Side bar"
+  },
+  "staff": {
+   "name": "Carrion Gnarl",
+   "value": "Without it: −{noStaff.raw.TotalDotDPS % base.raw.TotalDotDPS|0} DoT DPS",
+   "until": "Weapon 1"
+  },
+  "empower": {
+   "name": "Empower",
+   "value": "Without it: −{noEmpower.raw.TotalDotDPS % base.raw.TotalDotDPS|0} DoT DPS",
+   "until": "Support gem"
+  },
+  "withered": {
+   "name": "Withered, 15 times",
+   "value": "Without it: −{noWither.raw.TotalDotDPS % base.raw.TotalDotDPS|0} DoT DPS",
+   "until": "Configuration"
+  },
+  "craft": {
+   "name": "Craft or buy this Staff",
+   "value": "What is luck, and what is sure?",
+   "until": "Reason"
+  },
+  "jewel": {
+   "name": "Militant Faith",
+   "value": "Without it: energy shield {noJewel.raw.EnergyShield}",
+   "until": "Jewel"
+  },
+  "implicit": {
+   "name": "Two implicit modifiers",
+   "value": "One of them uses Chaos Inoculation",
+   "until": "Body Armour"
+  },
+  "fractured": {
+   "name": "+2 to all spells",
+   "value": "This line can never leave the Staff",
+   "until": "Item"
+  },
+  "mana": {
+   "name": "Mana",
+   "value": "Cost {base.raw.ManaPerSecondCost}, back {base.raw.ManaRegenRecovery} each second",
+   "until": "Side bar"
+  },
+  "cost": {
+   "name": "Another way to pay",
+   "value": "Which line of the Staff pays?",
+   "until": "Reason"
+  }
+ },
+ "worth": [
+  {
+   "title": "DoT DPS that the build loses without it",
+   "stat": "raw.TotalDotDPS",
+   "rows": [
+    {
+     "label": "Carrion Gnarl, the Staff",
+     "run": "noStaff",
+     "main": true
+    },
+    {
+     "label": "Withered, 15 times",
+     "run": "noWither",
+     "main": true
+    },
+    {
+     "label": "Empower",
+     "run": "noEmpower",
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "run": "noDespair"
+    },
+    {
+     "label": "Swift Affliction",
+     "run": "noSwift"
+    },
+    {
+     "label": "Controlled Destruction",
+     "run": "noControl"
+    },
+    {
+     "label": "Power Charges",
+     "run": "noPower"
+    },
+    {
+     "label": "Malevolence",
+     "run": "noMale"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that the build loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Militant Faith",
+     "run": "noJewel",
+     "main": true
+    },
+    {
+     "label": "Carrion Gnarl",
+     "run": "noStaff",
+     "main": true
+    },
+    {
+     "label": "Dread Suit",
+     "run": "noBody"
+    },
+    {
+     "label": "Mana-Infused Staff",
+     "run": "noManaStaff"
+    },
+    {
+     "label": "Crown of the Inward Eye",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Infusion",
+     "run": "noInf"
+    },
+    {
+     "label": "Discipline",
+     "run": "noDisc"
+    },
+    {
+     "label": "Physical damage taken as chaos damage",
+     "run": "noChaos",
+     "main": true
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 11,
+   "box": "craft",
+   "ask": "You want this Staff. Would you craft it or buy it? Say how you would start, and which number decides.",
+   "about": "Name the first thing to buy, the line that is luck, and the price that you compare with."
+  },
+  {
+   "topic": 9,
+   "box": "cost",
+   "ask": "Mana cannot pay for this skill, but the build plays well. Which line of the Staff solves this, and what does it cost the build?",
+   "about": "Read the implicit modifiers of the Staff. Then compare two numbers for each second."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Occultist with Essence Drain, patch 3.30, from the ladder. PoB v2.69.1 shows DoT DPS {base.raw.TotalDotDPS}, energy shield {base.raw.EnergyShield}, 1 life with Chaos Inoculation, effective hit pool {base.raw.TotalEHP}, physical maximum hit {base.raw.PhysicalMaximumHitTaken}, mana cost {base.raw.ManaPerSecondCost} each second and mana regeneration {base.raw.ManaRegenRecovery} each second.",
+  "rules": [
+   "Written 1 passes when it starts with a base that has the fractured +2 line, says that the other prefixes are luck, and compares the full cost of the craft with the price of a finished Staff. Craft and buy are both right when a number decides. An answer that names no price or no cost is half.",
+   "Written 2 passes when it names the implicit modifier “Spend Energy Shield before Mana for Costs of Socketed Skills”. It must compare the cost each second with the energy shield that comes back each second. It must also say the price: the skill takes from the same pool that keeps the build alive. The line without a number is half.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "The Staff is a Battery Staff. Implicit modifiers: Spend Energy Shield before Mana for Costs of Socketed Skills, and +165 to maximum Energy Shield. Lines: +2 to Level of all Spell Skill Gems (fractured), 125% increased Spell Damage, +74% to Chaos Damage over Time Multiplier, 38% increased Critical Strike Chance, 38% increased Mana Regeneration Rate, +3 to Level of all Chaos Spell Skill Gems, and a crafted +13% Chance to Block Attack Damage.",
+   "Without the Staff, DoT DPS is {noStaff.raw.TotalDotDPS} and the pool is {noStaff.raw.TotalEHP}.",
+   "Essence Drain sits in the Staff. It costs {base.raw.ManaPerSecondCost} each second. Mana gives back {base.raw.ManaRegenRecovery} each second, and energy shield {base.raw.EnergyShieldRegenRecovery} each second.",
+   "Without the +2 line DoT DPS is {noTwo.raw.TotalDotDPS}. Without the +3 line it is {noThree.raw.TotalDotDPS}. Without the chaos multiplier it is {noMulti.raw.TotalDotDPS}. Without the Spell Damage it is {noSpell.raw.TotalDotDPS}.",
+   "Without Militant Faith the energy shield is {noJewel.raw.EnergyShield}. Without Withered DoT DPS is {noWither.raw.TotalDotDPS}."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Essence Drain",
+   "url": "https://poedb.tw/us/Essence_Drain"
+  },
+  {
+   "name": "Militant Faith",
+   "url": "https://poedb.tw/us/Militant_Faith"
+  },
+  {
+   "name": "Battery Staff",
+   "url": "https://poedb.tw/us/Battery_Staff"
+  },
+  {
+   "name": "Fractured item",
+   "url": "https://poedb.tw/us/Fractured_item"
+  }
+ ],
+ "facts": [
+  {
+   "number": "0",
+   "source": "The number to type in the Configuration tab. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "1",
+   "source": "The name of the slot, and the life with Chaos Inoculation. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "2",
+   "source": "The text of the Staff. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "3",
+   "source": "The text of the Staff, and of Inner Conviction. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "13",
+   "source": "The text of the Staff. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "15",
+   "source": "PoB: the Configuration tab of the build. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "38",
+   "source": "The text of the Staff. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "74",
+   "source": "The text of the Staff. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "125",
+   "source": "The text of the Staff. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  },
+  {
+   "number": "165",
+   "source": "The text of the Staff. PoB v2.69.1, builds/cases/10-essence-drain.xml"
+  }
+ ]
+}
