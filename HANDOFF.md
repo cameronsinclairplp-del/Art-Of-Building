@@ -1,19 +1,21 @@
 # Handoff
 
 ## Learn now
-Topics 1, 2 and 3 have all their lessons, and case studies 1, 2 and 3 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 4 have all their lessons, and case studies 1 to 4 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
-4. Topic check 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/2. Then the lessons of topic 2 that it names, and case study 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C2 (about 35 minutes).
-5. Topic check 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/3. Then the lessons of topic 3 that it names. The new ones start at https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/3.5. Then case study 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C3 (about 35 minutes).
+4. Then one topic at a time, in this order: the check, the lessons that it names, then the case study (about 35 minutes).
+   - Topic 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/2, case study 2: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C2
+   - Topic 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/3, case study 3: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C3
+   - Topic 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/4, case study 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C4
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 9: topic 4, lessons 4.1 to 4.8 and 4.10 to 4.12, its topic check, and case study 4.
+Step 10: topic 5, its nine lessons, its topic check, and case study 5.
 - Model: Opus 5.6
-- Effort: High
+- Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -22,7 +24,7 @@ Step 9: topic 4, lessons 4.1 to 4.8 and 4.10 to 4.12, its topic check, and case 
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 9 has started. Case study 4 is the last part that is live.
+Step 9 is finished. Step 10 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -52,6 +54,7 @@ Step 9 has started. Case study 4 is the last part that is live.
 - Step 6, changes from the test: each question says what it asks, in the 15 lessons and in case study 1. The learner said that the questions are clear.
 - Step 7: lesson 1.8, the six lessons of topic 2, case study 2, and the checks of topics 1 and 2.
 - Step 8: lessons 3.5 to 3.12, the check of topic 3, and case study 3.
+- Step 9: lessons 4.1 to 4.8 and 4.10 to 4.12, the check of topic 4, and case study 4.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -165,3 +168,8 @@ Nothing.
 - 24/12/2026, step 8: 3.12 question 5 accepts two swaps. Concentrated Effect in the place of Controlled Destruction gives more than Increased Critical Damage, but the area becomes smaller. The three points in question 3 are tested one at a time, each from a new import.
 - 24/12/2026, step 8: in case study 3, question 4 asks which of the two curses adds more, where the plan asked for the loss without Flammability. Without the amulet, only one curse works, so the amulet holds its gem levels and one curse.
 - 24/12/2026, step 8: the check stops nothing new and no rule became weaker. It works out every run again, so `npm run check` now takes more than two minutes. Run it in the background.
+- 24/12/2026, step 9: the learner approved one session for steps 9 to 17, one step at a time in order. Each step closes in this file as before.
+- 24/12/2026, step 9: the plan of 4.6 used the old socket rule. Since patch 3.29 any socket takes any gem, and a socket of the same colour gives the gem +10% quality. The lesson teaches that rule. PoB counts it.
+- 24/12/2026, step 9: 4.11 question 5 asks for the quality of Arc, because its quality gives more damage than the gem in the plan. The imbued support comes from a Soul Core in the Temple of Atzoatl (patch 3.30), and the lesson says that the result is random.
+- 24/12/2026, step 9: 4.5 question 4 uses the keystone Roiling Tempest and its line "Cannot deal non-Lightning Damage".
+- 24/12/2026, step 9: no check became weaker. The check now keeps engine results in a memory during a session, and it gives each engine 120 runs at most, because an engine stops after 300 seconds.
