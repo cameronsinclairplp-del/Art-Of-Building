@@ -85,7 +85,8 @@
         "click",
         "Elemental Overload"
        ]
-      ]
+      ],
+      "say": "Trigger: pass, because she has many critical strikes. Damage: fail."
      },
      {
       "label": "Wear Marylene’s Fallacy",
@@ -96,17 +97,20 @@
         "Amulet",
         "Marylene's Fallacy, Lapis Amulet"
        ]
-      ]
+      ],
+      "say": "Damage: fail. She loses critical strike chance, and her skill needs it."
      },
      {
-      "label": "Turn Arcane Surge off",
+      "label": "Controlled Destruction for Arcane Surge",
       "build": "builds/practice/low-life.xml",
       "do": [
        [
-        "gemOff",
-        "Arcane Surge"
+        "swapGem",
+        "Arcane Surge",
+        "Controlled Destruction"
        ]
-      ]
+      ],
+      "say": "Damage: fail. Price: fail too, because the mana does not come back fast enough."
      }
     ]
    }
@@ -114,7 +118,7 @@
   "show": []
  },
  "example": {
-  "title": "Elemental Overload on this build",
+  "title": "Elemental Overload on the level 92 build",
   "lines": [
    "The text asks for a critical strike. She has {base.critChance|0}% chance. Trigger: pass.",
    "But “Your Critical Strikes do not deal extra Damage”. Hit DPS falls by {eo.hitDps % base.hitDps}.",
@@ -335,7 +339,7 @@
       "Configuration tab: untick “Do you have Convergence?”.",
       "Read Hit DPS, and read the radius in the Calcs tab."
      ],
-     "key": "It helps in both places, but in two different ways. Convergence comes from a hit on a unique enemy, so it is for bosses. Without it Hit DPS falls by {nc.hitDps % base.hitDps}. Without Convergence she gets 60% increased area of effect, and the radius grows from {base.raw.AreaOfEffectRadius} to {nc.raw.AreaOfEffectRadius}. That is for packs. So the place check passes twice. A full answer has both numbers, and names the place for each."
+     "key": "It helps in both places, but in two different ways. Convergence comes from a hit on a unique enemy, so it is for bosses. Without it Hit DPS falls by {nc.hitDps % base.hitDps}. Without Convergence she gets 60% increased area of effect, and the radius grows from {base.raw.AreaOfEffectRadiusMetres|1} to {nc.raw.AreaOfEffectRadiusMetres|1} metres. That is for packs. So the place check passes twice. A full answer has both numbers, and names the place for each."
     }
    ]
   },
@@ -434,6 +438,11 @@
    "name": "Heart of Destruction",
    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
    "alt": "Heart of Destruction"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "Controlled Destruction"
   }
  ]
 }
