@@ -1,0 +1,428 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.6",
+ "topic": 6,
+ "title": "Cluster jewels: pick the notables",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "aa": {
+   "do": [
+    [
+     "click",
+     "Arcane Adept"
+    ]
+   ]
+  },
+  "f": {
+   "do": [
+    [
+     "click",
+     "Fasting"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A cluster jewel is worth its notables. The small points between them are mostly the price of the way.",
+  "more": [
+   "Each notable has a condition: channelling, a flask, a shield, a kind of damage.",
+   "When your build does not meet the condition, the notable is empty.",
+   "So read the notables first and the price of the jewel last."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Give up one notable",
+  "intro": "Remove one notable of a cluster jewel. The points behind it go too. Watch damage, defence and points.",
+  "alt": "Hit DPS, effective hit pool and points of the level 97 build without one notable of its cluster jewels.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Remove",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "All twelve notables are taken."
+     },
+     {
+      "label": "Arcane Adept",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Arcane Adept"
+       ]
+      ],
+      "say": "It works while she channels, and her skill is a channelling skill."
+     },
+     {
+      "label": "Thaumophage",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Thaumophage"
+       ]
+      ],
+      "say": "A Medium jewel hangs behind it."
+     },
+     {
+      "label": "Disorienting Display",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Disorienting Display"
+       ]
+      ],
+      "say": "A Medium jewel hangs behind it, and that jewel gives block."
+     },
+     {
+      "label": "Scintillating Idea",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Scintillating Idea"
+       ]
+      ],
+      "say": "It gives penetration, and a Medium jewel hangs behind it."
+     },
+     {
+      "label": "Special Reserve",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Special Reserve"
+       ]
+      ],
+      "say": "It works only while a flask is on."
+     },
+     {
+      "label": "Enduring Composure",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Enduring Composure"
+       ]
+      ],
+      "say": "It gives endurance charges after a hit."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Points on the tree",
+    "stat": "points"
+   }
+  ]
+ },
+ "example": {
+  "title": "Read one notable word by word",
+  "lines": [
+   "Arcane Adept: “Channelling Skills deal 20% increased Damage”, attack and cast speed while channelling, and Arcane Surge after one second.",
+   "Lightning Tendrils is a channelling skill, so all three lines work.",
+   "Without it, and what hangs behind it, Hit DPS falls by {aa.hitDps % base.hitDps} for {base.points - aa.points} points."
+  ],
+  "result": "A build that does not channel would get nothing."
+ },
+ "build": {
+  "file": "builds/practice/level-97.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Find a notable that she can see but did not take. It is on one of her Large jewels.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which notable of Entropy Eye did she not take?",
+     "steps": [
+      "Items tab: read the three notables of Entropy Eye.",
+      "Tree tab: find them outside the round tree.",
+      "Look for the one without a bright frame."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Stormrider"
+       },
+       {
+        "text": "Disorienting Display"
+       },
+       {
+        "text": "Scintillating Idea"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Cluster_Jewel#LargeClusterJewel"
+      }
+     },
+     "hint": "It speaks about shocked and chilled enemies.",
+     "why": "She skipped Stormrider. It needs two more points. So a jewel with three notables can have two good ones and one to skip."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which notable of Entropy Vessel gives no number in PoB for this build?",
+     "steps": [
+      "Items tab: read the notables of Entropy Vessel.",
+      "Tree tab: remove each one alone, and undo it.",
+      "Compare the side bar."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Special Reserve"
+       },
+       {
+        "text": "Fasting"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Cluster_Jewel#MediumClusterJewel"
+      }
+     },
+     "hint": "One of them gives flask charges.",
+     "why": "Fasting gives flask charges, and PoB does not count charges. So a notable can be useful and still move nothing in PoB."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. Then work out the change for each point.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Stormrider"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the notable Stormrider. What does Hit DPS become?",
+     "predict": "She must pay two points. Write if the gain is above or below 5%.",
+     "steps": [
+      "Tree tab: find Stormrider in the group of Entropy Eye. Click it.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}.",
+     "why": "She gains only {now.hitDps % base.hitDps} for {now.points - base.points} points, less than 1% for each point. It gives “increased” damage, and she has much of that already."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Practiced Caster"
+        ]
+       ]
+      }
+     },
+     "ask": "Remove the notable Practiced Caster. What does Hit DPS become?",
+     "predict": "It costs one point. Write if the loss is above or below 5%.",
+     "steps": [
+      "Tree tab: find Practiced Caster in the group of Fulgent Star. Click it to remove it.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}.",
+     "why": "She loses {now.hitDps % base.hitDps}, and gets one point back. It gives cast speed and spell damage, and both work for her. This is a good price for one point."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Judge a choice of this build. Compare two notables by their gain for each point.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "do": [
+        [
+         "click",
+         "Stormrider"
+        ]
+       ]
+      },
+      "p": {
+       "do": [
+        [
+         "click",
+         "Practiced Caster"
+        ]
+       ]
+      }
+     },
+     "ask": "She took Practiced Caster and skipped Stormrider. Was that right?",
+     "steps": [
+      "Take Stormrider alone. Write the gain and the points.",
+      "Undo it. Remove Practiced Caster. Write the loss and the points."
+     ],
+     "key": "Yes. Stormrider gives {s.hitDps % base.hitDps} for {s.points - base.points} points, less than 1% for each point. Practiced Caster holds {p.hitDps % base.hitDps} for one point. The better notable for each point is the one that she took. Stormrider also needs a chilled and a shocked enemy at the same time. A full answer compares the gain for each point. An answer that says “take both when points are left” passes too, when it gives the order."
+    }
+   ],
+   "guide": "The skip was …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the notable does in the game, and why PoB shows nothing.",
+   "versions": [
+    {
+     "ask": "Fasting changes no number in PoB. Why did she take it?",
+     "steps": [
+      "Read the two lines of Fasting.",
+      "Remove it, and compare the side bar.",
+      "Think about her flasks in a long boss fight."
+     ],
+     "key": "Without Fasting, Hit DPS stays {f.hitDps} and the Effective Hit Pool stays {f.effectiveHitPool}. The notable gives 20% increased flask charges. PoB counts a flask that is ticked as always on, and it does not ask if she has the charges. In the game a flask ends, and more charges keep it on for longer. Her numbers use the flasks, so she must keep them on to be as strong as PoB says. A full answer names flask charges, and says that PoB does not count them."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Test the condition of the notable for another skill. Read the tags of that skill.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "typeModifier",
+         "Channelling Skills deal 25% increased Damage"
+        ],
+        [
+         "typeModifier",
+         "+5% Chance to Block Attack Damage while Channelling"
+        ]
+       ]
+      }
+     },
+     "ask": "The notable Stoic Focus helps this build a lot. Would it help the arc build of case study 1?",
+     "steps": [
+      "Read the three lines of Stoic Focus. Find the condition.",
+      "Read the tags of Arc.",
+      "Type one line of the notable in Custom Modifiers of the arc build."
+     ],
+     "key": "No. All three lines need channelling: block chance “while Channelling”, and “Channelling Skills deal 25% increased Damage”. Arc is not a channelling skill. With the lines typed in, Hit DPS stays {b.hitDps} and block chance stays {b.raw.EffectiveBlockChance}%. A full answer names the condition and says that Arc does not have the tag Channelling. The notable is strong only for a build that holds the button."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "On trade, name the condition of each notable before you look at the price of the jewel.",
+  "rule": "Pay for the notables that you will take. A third one that you skip is worth nothing to you."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The gain divided by the points, and the name of the case study"
+  },
+  {
+   "number": "5",
+   "from": "A round number for a guess, and the line of Stoic Focus"
+  },
+  {
+   "number": "20",
+   "from": "The lines of Arcane Adept and Fasting: PoB Data/ClusterJewels.lua"
+  },
+  {
+   "number": "25",
+   "from": "The line of Stoic Focus: PoB Data/ClusterJewels.lua"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ClusterJewels.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ClusterJewels.lua"
+  },
+  {
+   "name": "poedb: Cluster Jewel notables",
+   "url": "https://poedb.tw/us/Cluster_Jewel"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
