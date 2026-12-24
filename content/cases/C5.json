@@ -1,0 +1,783 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C5",
+ "title": "Righteous Fire, taken apart",
+ "store": "case-5-righteous-fire",
+ "file": "builds/cases/05-righteous-fire.xml",
+ "topic": 5,
+ "lead": "This is a real level {base.level} Chieftain from the Covens ladder. The skill burns everything near him, and it burns him too. Find out what keeps him alive.",
+ "see": [
+  {
+   "label": "DoT DPS",
+   "value": "{base.raw.TotalDotDPS|m}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. DoT DPS must show about {base.raw.TotalDotDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noLifetap": {
+   "do": [
+    [
+     "gemOff",
+     "Lifetap"
+    ]
+   ]
+  },
+  "noSwift": {
+   "do": [
+    [
+     "gemOff",
+     "Swift Affliction"
+    ]
+   ]
+  },
+  "noFocus": {
+   "do": [
+    [
+     "gemOff",
+     "Elemental Focus"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "noGround": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyOnConsecratedGround",
+     false
+    ]
+   ]
+  },
+  "noTapTick": {
+   "do": [
+    [
+     "config",
+     "buffLifetap",
+     false
+    ]
+   ]
+  },
+  "gain": {
+   "do": [
+    [
+     "config",
+     "DisableEHPGainOnBlock",
+     false
+    ]
+   ]
+  },
+  "noTasalio": {
+   "do": [
+    [
+     "click",
+     "Tasalio, Cleansing Water"
+    ]
+   ]
+  },
+  "noValako": {
+   "do": [
+    [
+     "click",
+     "Valako, Storm's Embrace"
+    ]
+   ]
+  },
+  "noBlessing": {
+   "do": [
+    [
+     "gemOff",
+     "Eternal Blessing"
+    ]
+   ]
+  },
+  "noAdorned": {
+   "do": [
+    [
+     "takeOffJewel",
+     "The Adorned"
+    ]
+   ]
+  },
+  "noOwnGround": {
+   "do": [
+    [
+     "config",
+     "conditionOnConsecratedGround",
+     false
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 1,
+   "box": "sidebar",
+   "ask": "Which number on the side bar shows the damage of this build?",
+   "about": "Choose one line of the side bar. Two of the lines are zero or missing, and that is a clue.",
+   "steps": [
+    "Look at the left side of PoB.",
+    "Search for Hit DPS and Hit Rate. Then read DoT DPS.",
+    "Read the text of the skill gem in the Helmet."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 1,
+     "source": "https://poedb.tw/us/Righteous_Fire"
+    },
+    "choices": [
+     {
+      "text": "Hit DPS"
+     },
+     {
+      "text": "DoT DPS"
+     },
+     {
+      "text": "Average Hit"
+     }
+    ]
+   },
+   "hint": "Does this skill hit an enemy?",
+   "why": [
+    {
+     "text": "Hit DPS is {base.raw.TotalDPS}, because Righteous Fire never hits. DoT DPS is {base.raw.TotalDotDPS}."
+    },
+    {
+     "text": "The skill burns every enemy in its area each second. That is damage over time, so critical strikes and hits per second do nothing here."
+    },
+    {
+     "text": "The base of the burn is a part of his maximum life. He has {base.raw.Life} life."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "helmet",
+   "ask": "Take off the Helmet. What does DoT DPS become?",
+   "about": "Type the new DoT DPS. Do not type the loss in per cent.",
+   "steps": [
+    "Items tab: find the slot Helmet, and set it to None.",
+    "Read DoT DPS on the left side of PoB.",
+    "Put the helmet back. Read its first three lines."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "DoT DPS without the Helmet",
+      "number": "noHelmet.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "The number falls by more than half.",
+   "why": [
+    {
+     "bars": {
+      "title": "DoT DPS that he loses without it",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "The Helmet",
+        "run": "noHelmet",
+        "main": true
+       },
+       {
+        "label": "Rathpith Globe, the shield",
+        "run": "noShield"
+       },
+       {
+        "label": "Kaom's Heart, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "The jewel The Adorned",
+        "run": "noAdorned"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Two lines of the helmet are support gems: Burning Damage and Concentrated Effect, both at level 20. Each one gives “more” damage and needs no socket."
+    },
+    {
+     "text": "A third line gives 30% more Elemental Damage. So one rare helmet does the work of three links."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "links",
+   "ask": "Three support gems stand beside the skill in the Helmet. Which one of them holds the most DoT DPS?",
+   "about": "Untick one gem at a time. The gem whose loss gives the lowest DoT DPS is the answer.",
+   "steps": [
+    "Skills tab: open the group with Righteous Fire.",
+    "Untick one support gem. Read DoT DPS, and tick it again.",
+    "Do the same for the other two."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.TotalDotDPS"
+    },
+    "choices": [
+     {
+      "text": "Swift Affliction",
+      "run": "noSwift"
+     },
+     {
+      "text": "Elemental Focus",
+      "run": "noFocus"
+     },
+     {
+      "text": "Lifetap",
+      "run": "noLifetap"
+     }
+    ]
+   },
+   "hint": "Do not trust the text alone. One gem has a condition, and a box in the Configuration tab.",
+   "why": [
+    {
+     "bars": {
+      "title": "DoT DPS that he loses without the gem",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Lifetap",
+        "run": "noLifetap",
+        "main": true
+       },
+       {
+        "label": "Swift Affliction",
+        "run": "noSwift"
+       },
+       {
+        "label": "Elemental Focus",
+        "run": "noFocus"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Lifetap gives more damage while he has the Lifetap buff."
+    },
+    {
+     "text": "PoB believes that he always has it. The tick “Do you have Lifetap?” alone holds {noTapTick.raw.TotalDotDPS % base.raw.TotalDotDPS|0} of DoT DPS."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "ticks",
+   "ask": "Configuration tab: untick “Is the enemy on Consecrated Ground?”. What does DoT DPS become?",
+   "about": "Type the new DoT DPS. Then ask what puts this ground under the enemy.",
+   "steps": [
+    "Configuration tab: remove the tick “Is the enemy on Consecrated Ground?”.",
+    "Read DoT DPS. Then set the tick again.",
+    "Items tab: read the text of the flask in Flask 5."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "DoT DPS without the ground",
+      "number": "noGround.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "It falls by less than a fifth.",
+   "why": [
+    {
+     "text": "DoT DPS falls by {noGround.raw.TotalDotDPS % base.raw.TotalDotDPS|0}. The flask Bottled Faith makes the ground, and enemies on it take more damage."
+    },
+    {
+     "text": "The tick is honest when the enemy stands near him. This skill reaches only near enemies anyway."
+    },
+    {
+     "text": "But a boss that walks away leaves the ground and the fire together."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "resist",
+   "ask": "How high are his fire, cold and lightning resistances?",
+   "about": "All three have the same number. Type that one number in per cent.",
+   "steps": [
+    "Read Fire Resistance, Cold Resistance and Lightning Resistance on the left side of PoB.",
+    "Compare them with the normal resistance cap of 75%."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Each elemental resistance in %",
+      "number": "base.resist.fire"
+     }
+    ]
+   },
+   "hint": "It is far above the normal cap.",
+   "why": [
+    {
+     "text": "All three are {base.resist.fire}%. At 75% he takes 25 of 100 damage. At {base.resist.fire}% he takes 10 of 100."
+    },
+    {
+     "text": "That is less than half. So the last 15 points are worth more than two times as much life against elements."
+    },
+    {
+     "text": "The high cap also lowers the burn of his own skill, because that burn is fire damage."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "tasalio",
+   "ask": "Remove the ascendancy notable Tasalio, Cleansing Water. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Read the cold and lightning resistances too.",
+   "steps": [
+    "Tree tab: find the Chieftain points in the middle. Click Tasalio, Cleansing Water.",
+    "Read Effective Hit Pool and the resistances.",
+    "Undo it with Ctrl + Z."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without Tasalio",
+      "number": "noTasalio.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls to about a third.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that he loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Tasalio, Cleansing Water",
+        "run": "noTasalio",
+        "main": true
+       },
+       {
+        "label": "Kaom's Heart, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Valako, Storm's Embrace",
+        "run": "noValako"
+       },
+       {
+        "label": "Rathpith Globe, the shield",
+        "run": "noShield"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Without it, cold resistance is {noTasalio.resist.cold}% and lightning resistance is {noTasalio.resist.lightning}%. The notable gives him cold and lightning resistance from his fire resistance."
+    },
+    {
+     "text": "So his items hold only fire resistance. The free places hold life."
+    },
+    {
+     "text": "Valako does the same for the cap: maximum fire resistance counts for cold and lightning too."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "regen",
+   "ask": "How much life does he regenerate each second, before the burn of his own skill?",
+   "about": "Type Life Regen. Net Life Recovery is another line: it is what is left after the burn.",
+   "steps": [
+    "Read Life Regen on the left side of PoB.",
+    "Read Net Life Recovery below it."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Life Regen",
+      "number": "base.raw.LifeRegenRecovery"
+     }
+    ]
+   },
+   "hint": "It has four digits, and it is higher than Net Life Recovery.",
+   "why": [
+    {
+     "text": "He regenerates {base.raw.LifeRegenRecovery} life each second. The burn of his own skill takes about 1,600. So {base.raw.NetLifeRegen} is left."
+    },
+    {
+     "text": "The skill burns him for 90% of his maximum life each second. His {base.resist.fire}% fire resistance takes most of that away."
+    },
+    {
+     "text": "So regeneration is not extra defence here. Without it, the skill kills him."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "weak",
+   "ask": "What are his largest physical hit and his largest fire hit that he survives?",
+   "about": "Type two maximum hits: physical first, then fire. Do not type the Effective Hit Pool.",
+   "steps": [
+    "Check that all items and points are back.",
+    "Read Phys Max Hit on the left side of PoB.",
+    "Read Elemental Max Hit. It stands for fire, cold and lightning."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Physical maximum hit",
+      "number": "base.raw.PhysicalMaximumHitTaken"
+     },
+     {
+      "label": "Fire maximum hit",
+      "number": "base.raw.FireMaximumHitTaken"
+     }
+    ]
+   },
+   "hint": "The second number is more than six times the first.",
+   "why": [
+    {
+     "bars": {
+      "title": "Maximum hit: the biggest single hit that he survives",
+      "stat": "raw.TotalDotDPS",
+      "show": "0",
+      "rows": [
+       {
+        "label": "Physical",
+        "run": "base",
+        "stat": "raw.PhysicalMaximumHitTaken",
+        "main": true
+       },
+       {
+        "label": "Chaos",
+        "run": "base",
+        "stat": "raw.ChaosMaximumHitTaken"
+       },
+       {
+        "label": "Fire, cold and lightning",
+        "run": "base",
+        "stat": "raw.FireMaximumHitTaken"
+       }
+      ]
+     }
+    },
+    {
+     "text": "His layers are resistances, so elements do not kill him. A large physical hit does."
+    },
+    {
+     "text": "He has {base.raw.Armour} Armour. But Armour does little against one very large hit."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "sidebar"
+  ],
+  "damage": [
+   "helmet",
+   "links",
+   "why",
+   "ticks"
+  ],
+  "defence": [
+   "resist",
+   "tasalio",
+   "weak",
+   "honest"
+  ],
+  "foot": [
+   "regen"
+  ]
+ },
+ "boxes": {
+  "sidebar": {
+   "name": "Damage over time",
+   "value": "DoT DPS: {base.raw.TotalDotDPS}. No hits",
+   "until": "Side bar"
+  },
+  "helmet": {
+   "name": "The Helmet",
+   "value": "Without it: −{noHelmet.raw.TotalDotDPS % base.raw.TotalDotDPS|0} DoT DPS",
+   "until": "Helmet"
+  },
+  "links": {
+   "name": "Lifetap",
+   "value": "Without it: −{noLifetap.raw.TotalDotDPS % base.raw.TotalDotDPS|0} DoT DPS",
+   "until": "Support gem",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LifeTap.webp",
+    "alt": "Lifetap"
+   }
+  },
+  "why": {
+   "name": "Life is damage",
+   "value": "The burn counts his maximum life",
+   "until": "Life and damage"
+  },
+  "ticks": {
+   "name": "Consecrated Ground",
+   "value": "It holds {noGround.raw.TotalDotDPS % base.raw.TotalDotDPS|0} of DoT DPS",
+   "until": "Configuration",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/BottledPurity.webp",
+    "alt": "Bottled Faith"
+   }
+  },
+  "resist": {
+   "name": "Resistances",
+   "value": "{base.resist.fire}% against each element",
+   "until": "Resistances"
+  },
+  "tasalio": {
+   "name": "Tasalio, Cleansing Water",
+   "value": "Without it: −{noTasalio.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Ascendancy"
+  },
+  "regen": {
+   "name": "Regeneration",
+   "value": "{base.raw.LifeRegenRecovery} life each second"
+  },
+  "weak": {
+   "name": "Weak point",
+   "value": "Physical maximum hit: {base.raw.PhysicalMaximumHitTaken}",
+   "secret": true
+  },
+  "honest": {
+   "name": "Is it honest?",
+   "value": "With the gain when hit: {gain.raw.TotalEHP}",
+   "until": "Hit pool",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/HinekoraAmulet.webp",
+    "alt": "Defiance of Destiny"
+   }
+  }
+ },
+ "worth": [
+  {
+   "title": "DoT DPS that he loses without it",
+   "stat": "raw.TotalDotDPS",
+   "rows": [
+    {
+     "label": "The Helmet",
+     "run": "noHelmet",
+     "main": true
+    },
+    {
+     "label": "Rathpith Globe",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Kaom's Heart",
+     "run": "noBody"
+    },
+    {
+     "label": "The Adorned",
+     "run": "noAdorned"
+    },
+    {
+     "label": "Lifetap",
+     "run": "noLifetap"
+    },
+    {
+     "label": "Swift Affliction",
+     "run": "noSwift"
+    },
+    {
+     "label": "Elemental Focus",
+     "run": "noFocus"
+    },
+    {
+     "label": "The enemy on Consecrated Ground",
+     "run": "noGround"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that he loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Eternal Blessing",
+     "run": "noBlessing",
+     "main": true
+    },
+    {
+     "label": "Tasalio, Cleansing Water",
+     "run": "noTasalio",
+     "main": true
+    },
+    {
+     "label": "Kaom's Heart",
+     "run": "noBody"
+    },
+    {
+     "label": "Valako, Storm's Embrace",
+     "run": "noValako"
+    },
+    {
+     "label": "Rathpith Globe",
+     "run": "noShield"
+    },
+    {
+     "label": "Defiance of Destiny, the amulet",
+     "run": "noAmulet"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 5,
+   "box": "why",
+   "ask": "Why does more life give this build more damage? Name the skill line and one item that also counts life.",
+   "about": "Use the text of the skill gem and of the shield. Give one number from your tests."
+  },
+  {
+   "topic": 5,
+   "box": "honest",
+   "ask": "Untick “Disable EHP gain when hit”. The Effective Hit Pool grows a lot. What did this tick hide, and which number do you trust?",
+   "about": "Find the line on an item that gives life when an enemy hits. Then say when that line does not help."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Chieftain with Righteous Fire, patch 3.30, from the ladder. PoB v2.69.1 shows DoT DPS {base.raw.TotalDotDPS} and no Hit DPS, life {base.raw.Life}, Life Regen {base.raw.LifeRegenRecovery}, Net Life Recovery {base.raw.NetLifeRegen}, {base.resist.fire}% for each elemental resistance, effective hit pool {base.raw.TotalEHP}, physical maximum hit {base.raw.PhysicalMaximumHitTaken}, fire maximum hit {base.raw.FireMaximumHitTaken}.",
+  "rules": [
+   "Written 1 passes when the answer says that the burn is a share of maximum life, names one item that also counts life (Rathpith Globe) or gives much life (Kaom’s Heart), and gives one number from a test.",
+   "Written 2 passes when the answer names the amulet Defiance of Destiny or its line, says that the gain needs missing life, so it does not help against one hit that kills from full life, and names a number that he trusts, such as the smaller pool or the physical maximum hit.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Righteous Fire deals 70% of maximum life as base fire damage each second, and burns him for 90% of maximum life each second.",
+   "Rathpith Globe: 3% increased Spell Damage and 3% increased Damage Over Time per 100 maximum life, and 10% increased maximum life. Without it DoT DPS is {noShield.raw.TotalDotDPS}.",
+   "Kaom’s Heart gives 1,090 maximum life before the bonuses. Without it life is {noBody.raw.Life} and DoT DPS is {noBody.raw.TotalDotDPS}.",
+   "Without the gem: Lifetap {noLifetap.raw.TotalDotDPS}, Swift Affliction {noSwift.raw.TotalDotDPS}, Elemental Focus {noFocus.raw.TotalDotDPS}. Without the helmet {noHelmet.raw.TotalDotDPS}.",
+   "Without Tasalio: cold resistance {noTasalio.resist.cold}%, lightning resistance {noTasalio.resist.lightning}%, effective hit pool {noTasalio.raw.TotalEHP}. Without Valako: {noValako.raw.TotalEHP}.",
+   "Defiance of Destiny: gain 24% of missing unreserved life before being hit. With the tick “Disable EHP gain when hit” on, the pool is {base.raw.TotalEHP}. With it off, the pool is {gain.raw.TotalEHP}.",
+   "Eternal Blessing removes the reservation of Malevolence. Without it the aura reserves life, and the pool is {noBlessing.raw.TotalEHP}.",
+   "On the ladder, 94% of the strong builds with this skill use Lifetap, and 91% take Tasalio and Valako."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Righteous Fire",
+   "url": "https://poedb.tw/us/Righteous_Fire"
+  },
+  {
+   "name": "Rathpith Globe",
+   "url": "https://poedb.tw/us/Rathpith_Globe"
+  },
+  {
+   "name": "Kaom's Heart",
+   "url": "https://poedb.tw/us/Kaoms_Heart"
+  },
+  {
+   "name": "Defiance of Destiny",
+   "url": "https://poedb.tw/us/Defiance_of_Destiny"
+  },
+  {
+   "name": "Lifetap",
+   "url": "https://poedb.tw/us/Lifetap_Support"
+  },
+  {
+   "name": "Tasalio, Cleansing Water",
+   "url": "https://poedb.tw/us/Chieftain"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1",
+   "source": "The place of the choice. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "3",
+   "source": "Rathpith Globe: 3% per 100 life. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "5",
+   "source": "The slot Flask 5. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "10",
+   "source": "100 minus 90. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "15",
+   "source": "90 minus 75. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "20",
+   "source": "The level of the support gems on the helmet. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "25",
+   "source": "100 minus 75. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "30",
+   "source": "The line of the helmet: 30% more Elemental Damage. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "75",
+   "source": "The normal resistance cap. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "90",
+   "source": "Righteous Fire: he burns for 90% of his life. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "100",
+   "source": "Of 100 damage. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  },
+  {
+   "number": "1,600",
+   "source": "Life Regen minus Net Life Recovery, rounded. PoB v2.69.1, builds/cases/05-righteous-fire.xml"
+  }
+ ]
+}
