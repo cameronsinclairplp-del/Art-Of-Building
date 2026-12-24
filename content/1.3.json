@@ -260,6 +260,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number on one line of the item. Do not type her total resistance from the side bar.",
    "versions": [
     {
      "runs": {
@@ -316,6 +317,7 @@
   },
   {
    "kind": "change",
+   "about": "Type her resistance on the side bar, with the belt off. Do not type what the belt gave.",
    "versions": [
     {
      "runs": {
@@ -400,10 +402,10 @@
   },
   {
    "kind": "compare",
-   "guide": "I keep this ring longer, because…",
+   "about": "Give Hit DPS and Total Life without each ring, then name the ring that she keeps. Look at both numbers, not only at damage.",
    "versions": [
     {
-     "ask": "She must sell one ring. Take off Ring 1, then Ring 2. Which ring does she keep longer, and why?",
+     "ask": "She must sell one ring. Take off Ring 1, then Ring 2. Which ring does she keep, and why?",
      "steps": [
       "In the Items tab, click the box of Ring 1 and choose None.",
       "Write down Hit DPS and Total Life. Put the ring back.",
@@ -411,10 +413,12 @@
      ],
      "key": "Without Ring 1, Hit DPS is {ring1.hitDps} and Total Life is {ring1.life}. Without Ring 2, Hit DPS is {ring2.hitDps} and Total Life stays at {ring2.life}. The two rings give almost the same damage. Ring 1 also gives {base.life - ring1.life} life, so she keeps Ring 1, Berek's Grip. A full answer gives both numbers for Hit DPS, and uses the life as the reason. When two items give the same damage, the rest of the lines decides."
     }
-   ]
+   ],
+   "guide": "I keep this ring longer, because…"
   },
   {
    "kind": "explain",
+   "about": "Say what the red lines mean for her items and gems in the game. The answer is not a damage number.",
    "versions": [
     {
      "ask": "Take off the Amulet. Hit DPS stays at {noAmulet.hitDps}, but the side bar shows red lines. What happens to her in the game?",
@@ -430,6 +434,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Name one slot, and give Hit DPS with and without its item. Give the same for the other slots that you tested.",
    "versions": [
     {
      "runs": {
