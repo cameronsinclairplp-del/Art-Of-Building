@@ -1,0 +1,422 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "2.1",
+ "topic": 2,
+ "title": "Class, ascendancy and attributes",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "amulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "astra": {
+   "do": [
+    [
+     "unique",
+     "Amulet",
+     "Astramentis, Onyx Amulet"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "stopped": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ],
+    [
+     "gemOff",
+     "Arctic Armour"
+    ],
+    [
+     "gemOff",
+     "Summon Ice Golem"
+    ],
+    [
+     "gemOff",
+     "Faster Attacks"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The class sets where she starts on the tree, and her attributes decide which gems and items she can use.",
+  "more": [
+   "A Witch starts with much Intelligence and little Strength and Dexterity.",
+   "Her ascendancy class, Elementalist, has its own small tree. Eight points go there, and each one is an **ascendancy point**.",
+   "Gems and items need attributes. So she also takes Strength and Dexterity from items and from the tree."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What she has, and what she needs",
+  "intro": "She is level 97 here. Take off one item at a time, and compare each attribute with its requirement.",
+  "alt": "Strength and Dexterity of the level 97 build, each beside its requirement, and Intelligence. They change with three item switches.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Boots",
+    "start": 1,
+    "options": [
+     {
+      "label": "Take them off",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOff",
+        "Boots"
+       ]
+      ],
+      "say": "The boots held Strength. Now she has less than she needs."
+     },
+     {
+      "label": "Wear them",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "With the boots, Strength is just above its requirement."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Gloves",
+    "start": 1,
+    "options": [
+     {
+      "label": "Take them off",
+      "do": [
+       [
+        "takeOff",
+        "Gloves"
+       ]
+      ],
+      "say": "The gloves held Dexterity. Now she has less than she needs."
+     },
+     {
+      "label": "Wear them",
+      "do": [],
+      "say": "With the gloves, she has some Dexterity to spare."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Amulet",
+    "start": 1,
+    "options": [
+     {
+      "label": "Take it off",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "The amulet gives a little of both. Strength falls below its requirement first."
+     },
+     {
+      "label": "Wear it",
+      "do": [],
+      "say": "The amulet gives Strength and Dexterity together."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Strength",
+    "stat": "str"
+   },
+   {
+    "label": "Strength needed",
+    "stat": "strNeeded"
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   },
+   {
+    "label": "Dexterity needed",
+    "stat": "dexNeeded"
+   },
+   {
+    "label": "Intelligence",
+    "stat": "int"
+   }
+  ]
+ },
+ "example": {
+  "title": "How much Strength can she lose?",
+  "lines": [
+   "At level {base.level}, she has {base.str} Strength.",
+   "Her gems and items need {base.strNeeded}.",
+   "So she has {base.str - base.strNeeded} Strength to spare."
+  ],
+  "result": "A new item can take away {base.str - base.strNeeded} Strength and no more. After that, a gem or an item stops."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the difference between two numbers: what she has, minus what she needs. Do not type her whole Dexterity.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much Dexterity does she have to spare?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Find the box Attributes. Read Dexterity.",
+      "In the same box, read “Dex. Required”.",
+      "Take the second number from the first."
+     ],
+     "answer": {
+      "number": "now.dex - now.dexNeeded",
+      "label": "Dexterity to spare"
+     },
+     "hint": "She has {now.dex} Dexterity. Now find what she needs.",
+     "why": "She has {now.dex} Dexterity and needs {now.dexNeeded}, so only {now.dex - now.dexNeeded} are left. Almost every item swap that costs Dexterity breaks something. Look at this number before each swap."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "How much Dexterity does she have to spare?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Find the box Attributes. Read Dexterity.",
+      "In the same box, read “Dex. Required”.",
+      "Take the second number from the first."
+     ],
+     "answer": {
+      "number": "now.dex - now.dexNeeded",
+      "label": "Dexterity to spare"
+     },
+     "hint": "She has {now.dex} Dexterity. Now find what she needs.",
+     "why": "She has {now.dex} Dexterity and needs {now.dexNeeded}, so only {now.dex - now.dexNeeded} are left. Almost every item swap that costs Dexterity breaks something. Look at this number before each swap."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type her new Dexterity, with the gloves off. Do not type what the gloves gave.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      }
+     },
+     "ask": "Take off the Gloves. What does her Dexterity become?",
+     "predict": "Before you take them off, write the Dexterity that you expect.",
+     "steps": [
+      "Click the Items tab. Find the slot Gloves.",
+      "Click its box, and choose None.",
+      "Read Dexterity on the side bar.",
+      "Look at the red line “Dexterity Required” below it.",
+      "Put the gloves back."
+     ],
+     "answer": {
+      "number": "now.dex",
+      "label": "Dexterity"
+     },
+     "hint": "Her Dexterity was {before.dex}, and the gloves gave a part of it.",
+     "why": "Dexterity falls from {before.dex} to {now.dex}, and she needs {before.dexNeeded}. One pair of gloves held the whole requirement. So a better pair of gloves must have Dexterity too, or another item must give it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off the Gloves. What does her Dexterity become?",
+     "predict": "Before you take them off, write the Dexterity that you expect.",
+     "steps": [
+      "Click the Items tab. Find the slot Gloves.",
+      "Click its box, and choose None.",
+      "Read Dexterity on the side bar.",
+      "Look at the red line “Dexterity Required” below it.",
+      "Put the gloves back."
+     ],
+     "answer": {
+      "number": "now.dex",
+      "label": "Dexterity"
+     },
+     "hint": "Her Dexterity was {before.dex}, and the gloves gave a part of it.",
+     "why": "Dexterity falls from {before.dex} to {now.dex}, and she needs {before.dexNeeded}. One pair of gloves held the whole requirement. So a better pair of gloves must have Dexterity too, or another item must give it."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name one amulet. Give what she gains and what she loses, with numbers.",
+   "guide": "I keep my amulet because it gives…",
+   "versions": [
+    {
+     "ask": "Test her own amulet against the unique amulet Astramentis, which gives very many attributes. Which one does she wear, and why?",
+     "steps": [
+      "Write down Hit DPS, Total Life, Total Mana and the three attributes.",
+      "In the Items tab, type Astramentis in the Search box of the unique items.",
+      "Hold Ctrl and click Astramentis.",
+      "Write down the same numbers. Then choose her own amulet again."
+     ],
+     "key": "She keeps her own amulet. With Astramentis, Strength rises from {base.str} to {astra.str} and Dexterity from {base.dex} to {astra.dex}, and mana goes from {base.mana} to {astra.mana}. But Hit DPS falls from {base.hitDps} to {astra.hitDps}, which is {astra.hitDps % base.hitDps}, and life falls from {base.life} to {astra.life}. Her requirements were already met, so more attributes open nothing new. A full answer gives the loss of Hit DPS and says that she did not need the attributes. Astramentis is a good answer only when a requirement is missing."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name the gems that stop, and say which numbers in PoB are then too high.",
+   "versions": [
+    {
+     "ask": "Without the Gloves, she has {noGloves.dex} Dexterity. Which three gems stop working in the game, and what does PoB get wrong?",
+     "steps": [
+      "Take off the Gloves again.",
+      "In the Skills tab, hold the pointer over a gem. Read the Dexterity that it needs.",
+      "Find the three gems that need more than {noGloves.dex}.",
+      "Untick them. Read Hit DPS and Effective Hit Pool.",
+      "Put everything back."
+     ],
+     "key": "Arctic Armour and Summon Ice Golem need 98 Dexterity, and Faster Attacks needs 111. With {noGloves.dex}, they stop in the game. PoB still counts them. It shows {noGloves.hitDps} Hit DPS and an Effective Hit Pool of {noGloves.effectiveHitPool}. Without the three gems, the numbers are {stopped.hitDps} and {stopped.effectiveHitPool}. PoB only shows a red line with “Dexterity Required”. A full answer names at least Arctic Armour and says that PoB still counts a gem that does not work."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give three small differences, one for each attribute. Then name the smallest one.",
+   "versions": [
+    {
+     "runs": {
+      "seen": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "This build is a Shadow. For each attribute, how much does the character have to spare? Which one is the thinnest, and why?",
+     "steps": [
+      "Import the build of this question.",
+      "Click the Calcs tab. Find the box Attributes.",
+      "Read each attribute and its “Required” line.",
+      "Look at the armour in the Items tab."
+     ],
+     "key": "Strength is {seen.str} and {seen.strNeeded} is needed: {seen.str - seen.strNeeded} to spare. Dexterity is {seen.dex} and {seen.dexNeeded} is needed: {seen.dex - seen.dexNeeded} to spare. Intelligence is {seen.int} and {seen.intNeeded} is needed: {seen.int - seen.intNeeded} to spare. Dexterity is the thinnest. The body armour is an Evasion armour, and it needs the most Dexterity of all the items. A Shadow starts with more Dexterity than a Witch, so another class pays for other things. A full answer gives the three differences and names Dexterity."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "For each attribute of your character, write three numbers: have, need and spare.",
+  "rule": "A swap must keep each spare number above zero. If it does not, find the missing attribute first."
+ },
+ "facts": [
+  {
+   "number": "97",
+   "from": "The level of builds/practice/level-97.xml, which the diagram uses"
+  },
+  {
+   "number": "98",
+   "from": "PoB, breakdown of Dex. Required: Arctic Armour and Summon Ice Golem at level 20"
+  },
+  {
+   "number": "111",
+   "from": "PoB, breakdown of Dex. Required: Faster Attacks at level 20"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Ascendancy point",
+   "meaning": "A point for the small tree of the ascendancy class. A character gets eight in all."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "PoB code: PassiveSpec.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PassiveSpec.lua"
+  },
+  {
+   "name": "PoE Wiki: Attribute",
+   "url": "https://www.poewiki.net/wiki/Attribute"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Summon Ice Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceElementalSummon.webp",
+   "alt": "The skill gem Summon Ice Golem"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  }
+ ]
+}
