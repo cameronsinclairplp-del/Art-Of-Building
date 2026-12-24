@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-62 of 72 options have a lesson.
+67 of 72 options have a lesson.
 
 ## General
 
@@ -91,15 +91,15 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Cold Resistance | 3.6 |
 | Fire Resistance | 3.6 |
 | Block Chance | 9.2 |
-| Boss Skill Preset | none yet |
+| Boss Skill Preset | 12.2 |
 | Damage Type | 5.3 |
 | Critical strike chance | 5.3 |
 | Critical strike multiplier | none yet |
 | Skill Physical Damage | 5.4 |
-| Skill Lightning Damage | none yet |
-| Skill Cold Damage | none yet |
-| Skill Fire Damage | none yet |
-| Skill Chaos Damage | none yet |
+| Skill Lightning Damage | 12.2 |
+| Skill Cold Damage | 12.2 |
+| Skill Fire Damage | 12.2 |
+| Skill Chaos Damage | 12.2 |
 | Physical Overwhelm | 5.4 |
 | Lightning Pen | none yet |
 | Cold Pen | none yet |

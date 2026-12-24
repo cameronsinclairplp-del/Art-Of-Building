@@ -1,0 +1,544 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "12.2",
+ "topic": 12,
+ "title": "Which boss hit kills you",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "slam": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Shaper Slam"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "li": {
+   "do": [
+    [
+     "config",
+     "enemyLightningDamage",
+     20000
+    ]
+   ]
+  },
+  "co": {
+   "do": [
+    [
+     "config",
+     "enemyColdDamage",
+     20000
+    ]
+   ]
+  },
+  "fi": {
+   "do": [
+    [
+     "config",
+     "enemyFireDamage",
+     20000
+    ]
+   ]
+  },
+  "ch": {
+   "do": [
+    [
+     "config",
+     "enemyChaosDamage",
+     20000
+    ]
+   ]
+  },
+  "e9": {
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Exarch Ball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "er": {
+   "build": "builds/practice/repair-defence.xml",
+   "do": [
+    [
+     "boss",
+     "Pinnacle",
+     "Exarch Ball"
+    ],
+    [
+     "filled"
+    ]
+   ]
+  },
+  "rd": {
+   "build": "builds/practice/repair-defence.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A boss skill preset puts one hit of a boss into PoB. Then PoB tells you how many of these hits she can take.",
+  "more": [
+   "Read “Hits before death” in the Calcs tab, in the box Damaging Hits.",
+   "Under 1 means that one hit kills her.",
+   "Then she needs a better defence, or she must not be there."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One boss hit at a time",
+  "intro": "This is the level 97 build. Choose a boss hit, and see how many of them she can take.",
+  "alt": "Hits before death of the level 97 build against eight different boss hits.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Boss skill preset",
+    "options": [
+     {
+      "label": "Atziri Flameblast",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Atziri Flameblast"
+       ]
+      ]
+     },
+     {
+      "label": "Shaper Ball",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Shaper Ball"
+       ]
+      ]
+     },
+     {
+      "label": "Shaper Slam",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Shaper Slam"
+       ]
+      ]
+     },
+     {
+      "label": "Sirus Meteor",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Sirus Meteor"
+       ]
+      ]
+     },
+     {
+      "label": "Exarch Ball",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Exarch Ball"
+       ]
+      ]
+     },
+     {
+      "label": "Eater Beam",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Eater Beam"
+       ]
+      ]
+     },
+     {
+      "label": "Maven Fireball",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Maven Fireball"
+       ]
+      ]
+     },
+     {
+      "label": "Maven Memory Game",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "boss",
+        "Pinnacle",
+        "Maven Memory Game"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hits before death",
+    "stat": "raw.NumberOfDamagingHits",
+    "digits": 2
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Can she take a Shaper Slam?",
+  "lines": [
+   "The preset types {slam.filled.enemyPhysicalDamage} physical damage into the Configuration tab.",
+   "Her physical maximum hit is {slam.maxHit.physical}. That is more, so she lives.",
+   "Hits before death: {slam.raw.NumberOfDamagingHits|2}."
+  ],
+  "result": "So one Shaper Slam does not kill her, but two do."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   },
+   {
+    "label": "Physical maximum hit",
+    "number": "base.maxHit.physical"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the preset first. PoB fills the damage boxes for you, so type nothing.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Sirus Meteor"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Choose the preset Sirus Meteor. How many Hits before death does PoB show?",
+     "steps": [
+      "Configuration tab: find “Boss Skill Preset”, and choose the skill.",
+      "Calcs tab: in the box Damaging Hits, read “Hits before death”."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "One hit is too much for her.",
+     "why": "It is under 1, so one meteor kills her. PoB types {now.filled.enemyPhysicalDamage} physical damage, but the meteor deals it as four types: physical, chaos, fire and lightning. So you cannot compare it with one maximum hit. “Hits before death” counts all four."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Sirus Meteor"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Choose the preset Sirus Meteor. How many Hits before death does PoB show?",
+     "steps": [
+      "Configuration tab: find “Boss Skill Preset”, and choose the skill.",
+      "Calcs tab: in the box Damaging Hits, read “Hits before death”."
+     ],
+     "answer": {
+      "number": "now.raw.NumberOfDamagingHits",
+      "label": "Hits before death"
+     },
+     "hint": "One hit is too much for her.",
+     "why": "It is under 1, so one meteor kills her. PoB types {now.filled.enemyPhysicalDamage} physical damage, but the meteor deals it as four types: physical, chaos, fire and lightning. So you cannot compare it with one maximum hit. “Hits before death” counts all four."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Try the presets one after the other. Look for a number under 1.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Atziri Flameblast"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Shaper Ball"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Eater Beam"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Which one of these three boss hits kills her with one hit?",
+     "predict": "First write which one you fear most.",
+     "steps": [
+      "Choose one preset, and read “Hits before death”.",
+      "Do the same with the other two."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Atziri Flameblast",
+        "run": "a"
+       },
+       {
+        "text": "Shaper Ball",
+        "run": "b"
+       },
+       {
+        "text": "Eater Beam",
+        "run": "c"
+       }
+      ],
+      "rule": {
+       "lowest": "raw.NumberOfDamagingHits"
+      }
+     },
+     "hint": "It is the hit with the most damage.",
+     "why": "Atziri Flameblast is at {a.raw.NumberOfDamagingHits|2}, and Shaper Ball at {b.raw.NumberOfDamagingHits|2}. Eater Beam is at {c.raw.NumberOfDamagingHits|2}. So she can take the last two once. For the Flameblast she has to leave the place."
+    },
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Maven Memory Game"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Shaper Slam"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "boss",
+         "Pinnacle",
+         "Maven Fireball"
+        ],
+        [
+         "filled"
+        ]
+       ]
+      }
+     },
+     "ask": "Which one of these three boss hits kills her with one hit?",
+     "predict": "First write which one you fear most.",
+     "steps": [
+      "Choose one preset, and read “Hits before death”.",
+      "Do the same with the other two."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Maven Memory Game",
+        "run": "a"
+       },
+       {
+        "text": "Shaper Slam",
+        "run": "b"
+       },
+       {
+        "text": "Maven Fireball",
+        "run": "c"
+       }
+      ],
+      "rule": {
+       "lowest": "raw.NumberOfDamagingHits"
+      }
+     },
+     "hint": "Block does not help against it.",
+     "why": "Maven Memory Game is at {a.raw.NumberOfDamagingHits|2}, and Shaper Slam at {b.raw.NumberOfDamagingHits|2}. Maven Fireball is at {c.raw.NumberOfDamagingHits|2}. So she can take the last two once. The Memory Game is a hit that nobody should take."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Use no preset now. Type the same number for one damage type at a time.",
+   "versions": [
+    {
+     "ask": "Which damage type gives her the lowest hit pool, when each hit has 20,000 damage? Compare lightning, cold, fire and chaos.",
+     "steps": [
+      "Set “Boss Skill Preset” to None.",
+      "Type 20000 into Skill Lightning Damage. Read Effective Hit Pool, and empty the box.",
+      "Do the same with Skill Cold Damage, Skill Fire Damage and Skill Chaos Damage."
+     ],
+     "key": "Chaos is her weak type. The pool is {ch.effectiveHitPool} against chaos. It is {li.effectiveHitPool} against lightning, {co.effectiveHitPool} against cold, and {fi.effectiveHitPool} against fire. The cause is her chaos resistance: {base.resist.chaos}%, while the other three are {base.resist.cold}%. A full answer has the four numbers, and names the resistance. An answer with only the word chaos is half."
+    }
+   ],
+   "guide": "She is weakest against … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Read the tooltip of the preset. It names the kind of skill.",
+   "versions": [
+    {
+     "ask": "Choose Shaper Beam, and then Cortex Ground Degen. PoB shows no Hits before death. Why?",
+     "steps": [
+      "Choose the preset Shaper Beam, and read its tooltip.",
+      "Do the same with Cortex Ground Degen."
+     ],
+     "key": "Both skills deal damage over time. The tooltip says “Damage Over Time skill”. Such a skill does not hit, so there are no hits to count. Block and a maximum hit do not help either. What helps is resistance, a large life pool, and leaving the place at once. A full answer says that it is damage over time and not a hit. An answer that says “PoB is broken” is wrong."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Compare the same preset on two builds. Then look for the one line that is different.",
+   "versions": [
+    {
+     "ask": "Import the build Repair: defence, and choose Exarch Ball. It shows fewer Hits before death than the level 92 build. Find the fault.",
+     "steps": [
+      "Import the other build, and choose the preset Exarch Ball.",
+      "Compare “Hits before death” of both builds.",
+      "Compare the resistances of both builds."
+     ],
+     "key": "The build Repair: defence has {er.raw.NumberOfDamagingHits|2} Hits before death. The level 92 build has {e9.raw.NumberOfDamagingHits|2}. Exarch Ball deals fire damage. The fire resistance of the broken build is only {rd.resist.fire}%, and the level 92 build has {base.resist.fire}%. So the fault is the fire resistance. The repair is a fire resistance line on an item. A full answer has both Hits before death, the damage type and both resistances."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Try each preset on your own PoB. Write down the hits that are under 1.",
+  "rule": "These are the hits that you must learn to see in the game."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "PoB: Hits before death under 1 means that one hit kills"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  },
+  {
+   "number": "20000",
+   "from": "The number to type"
+  },
+  {
+   "number": "20,000",
+   "from": "The number to type"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Boss skill preset",
+   "meaning": "A choice in the Configuration tab that puts the hit of one boss into PoB."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: BossSkills.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/BossSkills.lua"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  }
+ ],
+ "options": [
+  "Boss Skill Preset",
+  "Skill Lightning Damage",
+  "Skill Cold Damage",
+  "Skill Fire Damage",
+  "Skill Chaos Damage"
+ ],
+ "pictures": []
+}
