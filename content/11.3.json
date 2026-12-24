@@ -1,0 +1,458 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.3",
+ "topic": 11,
+ "title": "Large cluster jewel",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "x": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Fulgent Star"
+    ]
+   ]
+  },
+  "e35": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 7960",
+     "2% increased Cast Speed",
+     "Added Small Passive Skills have 35% increased Effect"
+    ]
+   ]
+  },
+  "e1": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 21984",
+     "Disorienting Display",
+     ""
+    ]
+   ]
+  },
+  "e2": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 21984",
+     "Scintillating Idea",
+     ""
+    ]
+   ]
+  },
+  "e3": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 21984",
+     "Stormrider",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A Cluster jewel craft has three parts: how many passive skills it adds, its notables, and the lines on the small ones.",
+  "more": [
+   "The first part is fixed on the jewel. You craft the other two.",
+   "The type of the jewel gives the list of notables. The item level opens the rare ones.",
+   "A line for the small ones counts once for each small passive skill that you take."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What each notable is worth",
+  "intro": "Take one notable off “Fulgent Star”, and read Hit DPS. A small passive skill takes the place of the notable.",
+  "alt": "Hit DPS and the pool of the level 97 build with one notable taken off a Large Cluster jewel.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Line that goes",
+    "options": [
+     {
+      "label": "Nothing goes",
+      "do": []
+     },
+     {
+      "label": "Arcane Adept goes",
+      "do": [
+       [
+        "setLine",
+        "Jewel 7960",
+        "Arcane Adept",
+        ""
+       ]
+      ],
+      "say": "Some speed and damage go."
+     },
+     {
+      "label": "Practiced Caster goes",
+      "do": [
+       [
+        "setLine",
+        "Jewel 7960",
+        "Practiced Caster",
+        ""
+       ]
+      ],
+      "say": "Some speed and damage go."
+     },
+     {
+      "label": "Thaumophage goes",
+      "do": [
+       [
+        "setLine",
+        "Jewel 7960",
+        "Thaumophage",
+        ""
+       ]
+      ],
+      "say": "Hit DPS rises. A small passive skill gives more damage here. Thaumophage is there for its leech."
+     },
+     {
+      "label": "The whole jewel goes",
+      "do": [
+       [
+        "takeOffJewel",
+        "Fulgent Star"
+       ]
+      ],
+      "say": "All passive skills on it go too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "The worth of “Fulgent Star”",
+  "lines": [
+   "It adds 8 passive skills. Three are notables, and each small one gives 10% Spell Damage.",
+   "Without it, Hit DPS falls by {x.hitDps % base.hitDps}, and {base.points - x.points} points are free.",
+   "So the jewel is strong, but it also costs {base.points - x.points} points."
+  ],
+  "result": "Count both before you craft one."
+ },
+ "build": {
+  "file": "builds/practice/level-97.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Points used",
+    "number": "base.points"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Find the notable that does this job. Read the text of the three notables on the tree.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which notable on “Fulgent Star” works only while she channels?",
+     "steps": [
+      "Items tab: read the three notables on “Fulgent Star”.",
+      "Tree tab: search for each name, and read its text."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Arcane Adept"
+       },
+       {
+        "text": "Practiced Caster"
+       },
+       {
+        "text": "Thaumophage"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelCluster.lua"
+      }
+     },
+     "hint": "Its text has the words “while Channelling”.",
+     "why": "Arcane Adept gives speed while Channelling, and Channelling Skills deal more damage with it. Lightning Tendrils is such a skill, so both parts work. For a build that does not channel, this notable is worth nothing."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ]
+       ]
+      }
+     },
+     "ask": "Which notable on “Entropy Eye” makes damage penetrate Lightning Resistance?",
+     "steps": [
+      "Items tab: read the three notables on “Entropy Eye”.",
+      "Tree tab: search for each name, and read its text."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Disorienting Display"
+       },
+       {
+        "text": "Scintillating Idea"
+       },
+       {
+        "text": "Stormrider"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelCluster.lua"
+      }
+     },
+     "hint": "Its text also gives mana.",
+     "why": "Scintillating Idea gives mana, and damage penetrates 5% Lightning Resistance. It is worth more than the other two here. So it is the notable that you want most when you craft this type."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Change the line for the small passive skills, and type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 7960",
+         "Added Small Passive Skills also grant: 2% increased Cast Speed",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Remove “2% increased Cast Speed” from “Fulgent Star”. What does Hit DPS become?",
+     "predict": "First write if so small a line can matter.",
+     "steps": [
+      "Items tab: edit “Fulgent Star”, and remove the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}. Keep the notables.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. The line counts once for each small passive skill that she took. So 2% becomes more than it looks. A notable alone is not a finished jewel."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 7960",
+         "Practiced Caster",
+         ""
+        ],
+        [
+         "setLine",
+         "Jewel 7960",
+         "Added Small Passive Skills also grant: 2% increased Cast Speed",
+         ""
+        ]
+       ]
+      },
+      "a": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 7960",
+         "Practiced Caster",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Remove Practiced Caster and “2% increased Cast Speed” from “Fulgent Star”. What does Hit DPS become?",
+     "predict": "First write which of the two lines costs more.",
+     "steps": [
+      "Items tab: edit “Fulgent Star”, and remove both lines.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}. Keep the other two notables.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. Practiced Caster alone costs {a.hitDps % base.hitDps}, so the small line is a good part of the loss. It counts once for each small passive skill that she took."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Read the cost of the three notables together. Then look for the same jewel on the trade site.",
+   "versions": [
+    {
+     "ask": "You want the three notables of “Fulgent Star” on a new jewel. Craft or buy?",
+     "steps": [
+      "Open [the calculator for this jewel](https://beta.craftofexile.com/?game=poe1&group=4&class=156&item=2496.9&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25MYXJnZSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI1NzU5IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiNTc2MyIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9LHsiaSI6IjU3NjUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose the Chaos Orb. Read “Expected costs”.",
+      "On the [trade site](https://www.pathofexile.com/trade), search the same three notables. Read the lowest price."
+     ],
+     "key": "Craft: 1 out of 1,904 tries, so about 1,900 Chaos Orbs. That gives the notables only, without a good small line. Buy when the price is lower. There is a second way: buy a jewel with two of the notables and an open place. A full answer has the cost, today’s price, and one choice. An answer without the price is half."
+    }
+   ],
+   "guide": "I craft it or buy it, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare two item levels. Then ask if the line is worth the better base.",
+   "versions": [
+    {
+     "ask": "“Added Small Passive Skills have 35% increased Effect” cannot come on “Fulgent Star”. Why not, and what would it give in place of the cast speed?",
+     "steps": [
+      "Read the item level of “Fulgent Star”.",
+      "Open [the list of this jewel type](https://beta.craftofexile.com/?game=poe1&group=4&class=156&item=2496.9&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25MYXJnZSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI1NzU5IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiNTc2MyIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9LHsiaSI6IjU3NjUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Find the line, and open its tiers."
+     ],
+     "key": "The 35% tier needs item level 84, and “Fulgent Star” has item level 80. It can get the weaker tier only. In place of the cast speed line, 35% gives Hit DPS {e35.hitDps}, against {base.hitDps} now. So here the cast speed is a little better, and a base with item level 84 is not needed. A full answer has both item levels, and says that the line is not worth a new base."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Do the four steps again for the other jewel. Its list of notables is longer.",
+   "versions": [
+    {
+     "ask": "Do the same for “Entropy Eye”, the jewel with Lightning Damage. Which notable is worth most, and craft or buy?",
+     "steps": [
+      "Remove one notable at a time. Read Hit DPS.",
+      "Open [the calculator for this jewel](https://beta.craftofexile.com/?game=poe1&group=4&class=160&item=2496.13&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25MYXJnZSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MSwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI1NzczIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiNTc5NCIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9LHsiaSI6IjU3OTYiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose the Chaos Orb. Compare with the trade price."
+     ],
+     "key": "Hit DPS falls by {e2.hitDps % base.hitDps} without Scintillating Idea, by {e1.hitDps % base.hitDps} without Disorienting Display, and by {e3.hitDps % base.hitDps} without Stormrider. All three together come in 1 out of 32,978 tries with Chaos Orbs. That is far rarer than for “Fulgent Star”, because more notables can come and Stormrider has a small weight. So buy this one. Start with a jewel that has Scintillating Idea. A full answer names the best notable, both costs and the choice."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you buy a Cluster jewel, count the points that it needs.",
+  "rule": "Read the lines for the small passive skills too. They count many times."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "One success"
+  },
+  {
+   "number": "2",
+   "from": "PoB: the cast speed line of “Fulgent Star”"
+  },
+  {
+   "number": "5",
+   "from": "PoB: the text of Scintillating Idea"
+  },
+  {
+   "number": "8",
+   "from": "PoB: the lines of “Fulgent Star”"
+  },
+  {
+   "number": "10",
+   "from": "PoB: the lines of “Fulgent Star”"
+  },
+  {
+   "number": "35",
+   "from": "PoB src/Data/ModJewelCluster.lua: the best tier of this line"
+  },
+  {
+   "number": "80",
+   "from": "PoB: the item level of “Fulgent Star”"
+  },
+  {
+   "number": "84",
+   "from": "PoB src/Data/ModJewelCluster.lua: the item level of that tier"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  },
+  {
+   "number": "1904",
+   "from": "Craft of Exile calculator on 24 December 2026: Large Cluster Jewel with Spell Damage, three notables"
+  },
+  {
+   "number": "1,904",
+   "from": "Craft of Exile calculator on 24 December 2026: Large Cluster Jewel with Spell Damage, Chaos Orb, three notables"
+  },
+  {
+   "number": "1,900",
+   "from": "The same number, rounded"
+  },
+  {
+   "number": "32,978",
+   "from": "Craft of Exile calculator on 24 December 2026: Large Cluster Jewel with Lightning Damage, Chaos Orb, three notables"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModJewelCluster.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelCluster.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  },
+  {
+   "name": "poedb: Cluster Jewel",
+   "url": "https://poedb.tw/us/Cluster_Jewel"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  }
+ ]
+}
