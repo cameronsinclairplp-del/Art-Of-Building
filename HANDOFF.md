@@ -25,9 +25,9 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 19: 14 test learners, one for each topic.
-- Model: Sonnet 5.6
-- Effort: Medium
+Step 20: repair what the test learners found. The list is docs/test-report.md.
+- Model: Opus 5.6
+- Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -36,7 +36,7 @@ Step 19: 14 test learners, one for each topic.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 19 is in progress. docs/test-report.md has the parts of these topics: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14. Start an agent only for a topic that is not in this list.
+Step 19 is finished. Step 20 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -76,6 +76,7 @@ Step 19 is in progress. docs/test-report.md has the parts of these topics: 1, 2,
 - Step 16: topics 12 and 13 (10 lessons) and their topic checks.
 - Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build of exam 1.
 - Step 18: the 14 Quizlet decks in public/decks/ (60 to 90 cards each), and one broken source link in lesson 8.2.
+- Step 19: 14 test learners did 102 lessons and ten case studies. docs/test-report.md has 109 wrong, 99 unclear and 11 too hard. No lesson changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -249,3 +250,5 @@ Nothing.
 - 24/12/2026, step 18: the step 18 session wrote the 14 decks itself from the text of the live lessons, not one Opus chat for each topic as docs/DECK-PROMPT.md says. A script checked the form of each card: one tab, an answer of at most six words that the question does not hold, no question twice, and 60 to 100 cards. It does not check that a card is right or clear. The learner can say which card is wrong.
 - 24/12/2026, step 18: docs/config-coverage.md shows 72 of 72 options, no term is defined twice, and each lesson cites a source. The only broken link was "poedb: README" in lesson 8.2, which now cites the practice builds. GitHub, the wiki, poe.ninja and the trade site refuse a script, so their links were not opened.
 - 24/12/2026, steps 18 and 19: the learner asked for both steps in one session, so "One step in each session" does not hold for them.
+- 24/12/2026, step 19: each test learner got a file with the text of the screens of its topic, made from the packed lessons without answers and hints. No learner used a browser, so layout and pointer texts are not tested.
+- 24/12/2026, step 19: the parts of the report went into the branch in the order that the agents finished. The head of the report names four faults that come back in many topics. One of them is in the code, and step 19 did not repair it.

@@ -1,6 +1,15 @@
 # Test report (step 19)
 
-Test learners did each topic from the screens alone, worked out the answers in the engine, and compared them with the key. No lesson was changed. Step 20 repairs what is here.
+14 test learners, one for each topic, did all 102 lessons and ten case studies from the text of the screens, worked out the answers in the engine, and then compared them with the key. No lesson was changed. Step 20 repairs what is here.
+
+Totals: 109 wrong, 99 unclear, 11 too hard. "Could not test" lists what needs the PoB window or a browser.
+
+## Faults that come back in many topics
+Repair each of these as one job, then go through the topics.
+1. A step changes the build and does not set it back, so a later question reads other numbers (topics 4, 8, 9, 11, 12, 13, case study 2).
+2. A question needs a second build and has no button to copy its code (topics 6 and 7).
+3. "What this asks" of version 2 is the text of version 1, or version 2 needs something from an earlier question (topics 4, 9, 13).
+4. A fault in the code, not in a lesson: the second written question of case study 2 shows the text "{base.raw.TotalEHP}". packCase in shared/case.js does not fill the written questions. Checked in src/made/cases/C2.json.
 
 ## Topic 1: Path of Building
 Lessons done: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8. Case study: C1.
