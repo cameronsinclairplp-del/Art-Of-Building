@@ -1,0 +1,477 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "2.4",
+ "topic": 2,
+ "title": "Eccentricity against normal",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "ecc": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ]
+   ]
+  },
+  "n70": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "e70": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ]
+   ]
+  },
+  "weak70": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     2
+    ]
+   ]
+  },
+  "strong70": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     3
+    ]
+   ]
+  },
+  "eWeak": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     2
+    ]
+   ]
+  },
+  "eStrong": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "main",
+     "Lightning Tendrils of Eccentricity",
+     3
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Eccentricity makes most pulses weak and one pulse very strong, and the two gems still deal almost the same damage.",
+  "more": [
+   "A **transfigured gem** is a skill gem with a changed text. It is the same skill with another plan.",
+   "Normal: two pulses, then one that is always a critical strike.",
+   "Eccentricity: four weak pulses, then one with 500% more damage and a larger area. That one is always a critical strike too."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two gems, pulse by pulse",
+  "intro": "She is level {n70.level} here. Choose a gem, then look at one kind of pulse.",
+  "alt": "Average hit, critical strike chance and hits per second of Lightning Tendrils and of Eccentricity. For the average and each kind of pulse.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The gem",
+    "start": 0,
+    "options": [
+     {
+      "label": "Normal",
+      "build": "builds/practice/level-70.xml",
+      "do": []
+     },
+     {
+      "label": "Eccentricity",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "Which pulse?",
+    "start": 0,
+    "options": [
+     {
+      "label": "The average",
+      "do": [
+       [
+        "part",
+        1
+       ]
+      ],
+      "say": "This is what Hit DPS uses. The two gems are near each other."
+     },
+     {
+      "label": "A normal pulse",
+      "do": [
+       [
+        "part",
+        2
+       ]
+      ],
+      "say": "Most pulses are of this kind. With Eccentricity they are weak."
+     },
+     {
+      "label": "The Stronger Pulse",
+      "do": [
+       [
+        "part",
+        3
+       ]
+      ],
+      "say": "With Eccentricity it comes once in five pulses, and it is much stronger."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Average hit",
+    "stat": "averageHit"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   }
+  ]
+ },
+ "example": {
+  "title": "The same swap at level {n70.level}",
+  "lines": [
+   "With the normal gem, Hit DPS is {n70.hitDps}.",
+   "With Eccentricity, it is {e70.hitDps}. That is {e70.hitDps % n70.hitDps} higher.",
+   "Four pulses of {weak70.averageHit}, then one of {strong70.averageHit}."
+  ],
+  "result": "The total hardly moves. What changes is when the damage comes."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the damage of one hit of the Stronger Pulse. Do not type Hit DPS or the average of all pulses.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "main",
+         "Lightning Tendrils of Eccentricity",
+         3
+        ]
+       ]
+      }
+     },
+     "ask": "Put Eccentricity in place of the normal gem. What is Skill Average Hit of its Stronger Pulse?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click its name. Type Eccentricity, and choose the gem.",
+      "Set its Level to 20 and its Quality to 20.",
+      "In the Calcs tab, set Socket Group to this group.",
+      "Set Skill Part to “Stronger pulse”. Read Skill Average Hit."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "Skill Part must say “Stronger pulse”. With “Average DPS” the number is much lower.",
+     "why": "One Stronger Pulse deals {now.averageHit}. She sends out {now.hitsPerSecond|2} pulses each second, so this hit comes about twice each second. Most of the damage of Eccentricity lies in this one pulse."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "main",
+         "Lightning Tendrils of Eccentricity",
+         3
+        ]
+       ]
+      }
+     },
+     "ask": "What is Skill Average Hit of the Stronger Pulse in this build?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Set Socket Group to the group with Lightning Tendrils of Eccentricity.",
+      "Set Skill Part to “Stronger pulse”.",
+      "Read Skill Average Hit."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "Skill Part must say “Stronger pulse”. With “Average DPS” the number is much lower.",
+     "why": "One Stronger Pulse deals {now.averageHit}. She sends out {now.hitsPerSecond|2} pulses each second, and one of five is this one. Most of the damage of Eccentricity lies in this one pulse."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type Hit DPS of the whole skill after the swap, from the side bar.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      }
+     },
+     "ask": "With Eccentricity in place of the normal gem, what does Hit DPS become?",
+     "predict": "Before you read it, write what you expect: much higher, a little higher or lower.",
+     "steps": [
+      "Keep Eccentricity in the group, with Level 20 and Quality 20.",
+      "Set the main skill on the side bar to Eccentricity.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Before the swap, Hit DPS was {before.hitDps}. Check the Level of the new gem.",
+     "why": "Hit DPS goes from {before.hitDps} to {now.hitDps}. That is a change of only {now.hitDps % before.hitDps}. The strong pulse is much stronger, but the other four pay for it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils of Eccentricity",
+         "Lightning Tendrils"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Put normal Lightning Tendrils in place of Eccentricity. What does Hit DPS become?",
+     "predict": "Before you read it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils of Eccentricity.",
+      "Click its name. Type Lightning Tendrils, and choose the normal gem.",
+      "PoB gives the gem level 20. Change its Level to 6, and its Quality to 0.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Before the swap, Hit DPS was {before.hitDps}. Check the Level of the new gem.",
+     "why": "Hit DPS goes from {before.hitDps} to {now.hitDps}. That is a change of only {now.hitDps % before.hitDps}. Eccentricity is ahead here, because her critical strike chance is still low. The strong pulse needs no luck."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one gem for her. Give what it wins and what it loses in a fight, not only Hit DPS.",
+   "guide": "I choose the … gem, because…",
+   "versions": [
+    {
+     "ask": "Normal Lightning Tendrils or Eccentricity: which one do you put in her body armour, and what do you lose?",
+     "steps": [
+      "Write down Hit DPS and Effective Crit Chance with each gem.",
+      "Read both gem texts in the Skills tab.",
+      "Think of a boss that moves away after a short time."
+     ],
+     "key": "Eccentricity gives {ecc.hitDps} Hit DPS and the normal gem {base.hitDps}: only {ecc.hitDps % base.hitDps} more. Its strong pulse has a much larger area. But four pulses are weak, {eWeak.averageHit} each, and she must channel for five pulses to get one of {eStrong.averageHit}. When she stops early, she loses the best pulse. The normal gem gives the damage evenly, and its Stronger Pulse comes after three. Both choices pass. A full answer gives the small gain, and names one reason from the fight: the larger area, or the lost pulse when she must move."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give a reason from the order of the pulses. Her items and her tree did not change.",
+   "versions": [
+    {
+     "ask": "Eccentricity lowers Effective Crit Chance from {base.critChance|1}% to {ecc.critChance|1}%. Why?",
+     "steps": [
+      "On the side bar, read Crit Chance and Effective Crit Chance with each gem.",
+      "Count: how many pulses of each round are always a critical strike?"
+     ],
+     "key": "Crit Chance is the same with both gems, {base.raw.PreEffectiveCritChance|1}%. The difference is the pulse that is always a critical strike. With the normal gem it is one of three pulses. With Eccentricity it is one of five. So the average falls from {base.critChance|1}% to {ecc.critChance|1}%. The damage does not fall with it, because the sure pulse has 500% more damage. A full answer says one in three against one in five."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give Hit DPS with both gems, and one line of the text that changed.",
+   "versions": [
+    {
+     "runs": {
+      "arc": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "surge": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Arc of Surging"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Arc of Surging in place of Arc in this build. What does the text change, and is the lower Hit DPS the whole truth?",
+     "steps": [
+      "Import the build of this question. Write down Hit DPS.",
+      "In the Skills tab, hold the pointer over Arc. Read its text.",
+      "Click its name. Type Arc of Surging, and choose it.",
+      "Read its text and Hit DPS."
+     ],
+     "key": "Arc jumps from enemy to enemy, one after the other, and each jump that is left adds damage. Arc of Surging does not chain. It splits to several enemies at once. Hit DPS falls from {arc.hitDps} to {surge.hitDps}, which is {surge.hitDps % arc.hitDps}. That number is for one enemy. Against many enemies, the split can hit more of them at the same time, and PoB does not show that in Hit DPS. A full answer gives both numbers, says split in place of chain, and says that Hit DPS counts one enemy."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look up each transfigured form of your main skill on poedb. Read the changed lines.",
+  "rule": "Read what the gem changes before you read its damage. A larger number can need another way to play."
+ },
+ "facts": [
+  {
+   "number": "500",
+   "from": "PoB Data/Skills/act_int.lua: lightning_tendrils_channelled_larger_pulse_damage_+%_final"
+  },
+  {
+   "number": "20",
+   "from": "The Level of the main gem in builds/practice/level-92.xml, and the level that PoB gives a new gem"
+  },
+  {
+   "number": "0",
+   "from": "The Quality of the main gem in builds/practice/level-36.xml"
+  },
+  {
+   "number": "6",
+   "from": "The Level of the main gem in builds/practice/level-36.xml"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Transfigured gem",
+   "meaning": "A skill gem with a changed text. Its name has a second part, such as “of Eccentricity”."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB data: Skills/act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  },
+  {
+   "name": "poedb: Arc of Surging",
+   "url": "https://poedb.tw/us/Arc_of_Surging"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Arc of Surging",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc of Surging"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
