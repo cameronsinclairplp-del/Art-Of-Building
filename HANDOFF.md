@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 11 have all their lessons, and case studies 1 to 10 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 13 have all their lessons, and case studies 1 to 10 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -16,11 +16,13 @@ Topics 1 to 11 have all their lessons, and case studies 1 to 10 are ready. Start
    - Topic 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/9, case study 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C8
    - Topic 10: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/10, case study 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C9
    - Topic 11: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/11, case study 10: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C10
+   - Topic 12: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/12
+   - Topic 13: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/13
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 16: topics 12 and 13 (10 lessons) and their topic checks.
+Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build for exam 1.
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -31,7 +33,7 @@ Step 16: topics 12 and 13 (10 lessons) and their topic checks.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 16 has started. Topic check 13 is the last part that is live.
+Step 16 is finished. Step 17 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -68,6 +70,7 @@ Step 16 has started. Topic check 13 is the last part that is live.
 - Step 13: topic 9 (lessons 9.2 to 9.8), its topic check, and case study 8.
 - Step 14: topic 10 (lessons 10.1 to 10.8), its topic check, and case study 9.
 - Step 15: topic 11 (lessons 11.2 to 11.8), its topic check, and case study 10.
+- Step 16: topics 12 and 13 (10 lessons) and their topic checks.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -223,3 +226,10 @@ Nothing.
 - 24/12/2026, step 15: 11.7: the skill moves into the Helmet, and the four gems there are measured again. The gain is 28%, and the plan had 22%.
 - 24/12/2026, step 15: All odds of topic 11 come from Craft of Exile on 24 December 2026. They stand in the answer keys, with the day in "facts".
 - 24/12/2026, step 15: Case study 9, question 5 asks for the Effective Hit Pool. The answer of the first question was 0, and the page cannot test an answer of 0.
+- 24/12/2026, step 16: 12.1 to 12.4 read "Hits before death" in the Calcs tab, in the box Damaging Hits. PoB has a second line with the same name, which also counts hits that she avoids.
+- 24/12/2026, step 16: 12.2 and 12.3: PoB turns three quarters of Sirus Meteor into chaos, fire and lightning damage. The plan calls it physical damage, so the reason in 12.3 question 4 is another one.
+- 24/12/2026, step 16: 12.3: the preset Atziri Flameblast also adds 60% increased damage from the map, so it lowers every maximum hit.
+- 24/12/2026, step 16: 12.4 also teaches the option "Critical strike multiplier", because no lesson of topic 5 names it.
+- 24/12/2026, step 16: 13.2 question 3: Heart of Destruction stands behind Mastermind of Discord, so both leave with one click. The key says so.
+- 24/12/2026, step 16: 13.6: Conductivity is worth 40% more Hit DPS to the Elementalist, and about 3% to the Inquisitor. The key uses this test.
+- 24/12/2026, step 16: Topic 13 uses the case builds 1, 2, 3, 6, 9 and 10 with their own build codes.
