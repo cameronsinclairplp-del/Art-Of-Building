@@ -19,12 +19,13 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start
    - Topic 12: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/12
    - Topic 13: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/13
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
-5. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
+5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
+6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 18: the missing Quizlet decks, and gaps in the tables.
+Step 19: 14 test learners, one for each topic.
 - Model: Sonnet 5.6
 - Effort: Medium
 - Ultracode: off
@@ -35,7 +36,7 @@ Step 18: the missing Quizlet decks, and gaps in the tables.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 17 is finished. Step 18 has not started.
+Step 18 is finished. Step 19 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -74,6 +75,7 @@ Step 17 is finished. Step 18 has not started.
 - Step 15: topic 11 (lessons 11.2 to 11.8), its topic check, and case study 10.
 - Step 16: topics 12 and 13 (10 lessons) and their topic checks.
 - Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build of exam 1.
+- Step 18: the 14 Quizlet decks in public/decks/ (60 to 90 cards each), and one broken source link in lesson 8.2.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -244,3 +246,6 @@ Nothing.
 - 24/12/2026, step 17: 14.2 uses builds/cases/ladder.md for what players choose, because poe.ninja changes each day.
 - 24/12/2026, step 17: 14.4 uses the old forms of Marylene's Fallacy in PoB to show what a patch did.
 - 24/12/2026, step 17: bash tools/ci/live.sh now waits 30 minutes at most, because the check on main takes about 11 minutes and a second one can stand before it.
+- 24/12/2026, step 18: the step 18 session wrote the 14 decks itself from the text of the live lessons, not one Opus chat for each topic as docs/DECK-PROMPT.md says. A script checked the form of each card: one tab, an answer of at most six words that the question does not hold, no question twice, and 60 to 100 cards. It does not check that a card is right or clear. The learner can say which card is wrong.
+- 24/12/2026, step 18: docs/config-coverage.md shows 72 of 72 options, no term is defined twice, and each lesson cites a source. The only broken link was "poedb: README" in lesson 8.2, which now cites the practice builds. GitHub, the wiki, poe.ninja and the trade site refuse a script, so their links were not opened.
+- 24/12/2026, steps 18 and 19: the learner asked for both steps in one session, so "One step in each session" does not hold for them.
