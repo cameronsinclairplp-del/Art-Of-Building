@@ -73,7 +73,7 @@
         "Nimis, Topaz Ring"
        ]
       ],
-      "say": "“Increased Projectile Damage” does nothing for this skill."
+      "say": "Its lines for projectiles do nothing for this skill."
      },
      {
       "label": "Ring 2",
@@ -85,7 +85,7 @@
         "Nimis, Topaz Ring"
        ]
       ],
-      "say": "“Projectiles Return to you” does nothing for this skill."
+      "say": "Its lines for projectiles do nothing for this skill."
      }
     ]
    }
@@ -113,7 +113,7 @@
  },
  "build": {
   "file": "builds/practice/ethereal-knives.xml",
-  "name": "Elementalist, level {base.level}",
+  "name": "Assassin, level {base.level}",
   "steps": [
    "Copy the build code.",
    "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
@@ -133,7 +133,7 @@
  "questions": [
   {
    "kind": "find",
-   "about": "Read all lines of the item. Look for the line that is only a number.",
+   "about": "Read all lines of the item. Which one can PoB put into a sum?",
    "versions": [
     {
      "runs": {
@@ -163,8 +163,9 @@
        "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/ring.lua"
       }
      },
-     "hint": "PoB is good with per cent.",
-     "why": "PoB adds the projectile damage to each knife. The other two lines are about the way that a projectile flies. PoB does not know how many knives come back and hit again. So it leaves both out."
+     "hint": "Two of the lines say how a projectile flies.",
+     "why": "PoB adds the projectile damage to each knife. The other two lines are about the way that a projectile flies. PoB does not know how many knives come back and hit again. So it leaves both out.",
+     "about": "Read all lines of the item. Which one can PoB put into a sum?"
     },
     {
      "runs": {
@@ -196,7 +197,8 @@
       }
      },
      "hint": "The name of the gem says it.",
-     "why": "With both, a projectile flies back and can hit the same enemy a second time. Nimis gives this without a support gem, but it makes the direction random. The gem needs a socket in the group."
+     "why": "With both, a projectile flies back and can hit the same enemy a second time. Nimis gives this without a support gem, but it makes the direction random. The gem needs a socket in the group.",
+     "about": "Read the support gem first. Then look for the line that does the same."
     }
    ]
   },
@@ -223,7 +225,8 @@
      "predict": "First write what her old Ring 1 gave her.",
      "steps": [
       "Items tab: find Nimis in the list of unique items.",
-      "Put it into the slot Ring 1, and read Hit DPS."
+      "Put it into the slot Ring 1, and read Hit DPS.",
+      "Put the old Ring 1 back."
      ],
      "answer": {
       "number": "now.hitDps",
@@ -272,7 +275,7 @@
      "ask": "Where does this Ethereal Knives build wear Nimis: Ring 1 or Ring 2?",
      "steps": [
       "Put Nimis into Ring 1. Read Hit DPS, Mana Regen and Mana Cost per second.",
-      "Do the same with Ring 2."
+      "Put the old Ring 1 back, and do the same with Ring 2."
      ],
      "key": "Ring 1. In Ring 2 Hit DPS is a little higher: {r2.hitDps} against {r1.hitDps}. But there Mana Regen falls to {r2.manaRegenPerSecond|1}, and the skill costs {r2.manaCostPerSecond|1} each second. So she stops after some seconds. In Ring 1 Mana Regen stays at {r1.manaRegenPerSecond|1}, and only {base.critChance - r1.critChance|1}% critical strike chance is lost. Ring 2 is also right if she repairs the mana, for example with another line on an item. An answer that looks only at Hit DPS is half."
     }
