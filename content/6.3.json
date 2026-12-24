@@ -1,0 +1,495 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.3",
+ "topic": 6,
+ "title": "Elementalist: the eight ascendancy points",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noBe": {
+   "do": [
+    [
+     "click",
+     "Bastion of Elements"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A character gets eight ascendancy points, and a notable with its small point costs two. So she takes four notables.",
+  "more": [
+   "These notables are stronger than those on the main tree.",
+   "But most of them need a partner: a gem, an item or a kind of hit that the rest of the build brings.",
+   "So the same notable is weak in one build and holds half of another build."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take one notable away",
+  "intro": "This is the level 92 build. It has all four notables. Take one away, and see what it holds.",
+  "alt": "Hit DPS, effective hit pool and mana regeneration of the level 92 build without one of its four ascendancy notables.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Without this notable",
+    "options": [
+     {
+      "label": "She keeps all",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "All eight points are used."
+     },
+     {
+      "label": "Shaper of Winter",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Shaper of Winter"
+       ]
+      ],
+      "say": "Her enemies are no longer chilled so much, so they hit harder."
+     },
+     {
+      "label": "Heart of Destruction",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Heart of Destruction"
+       ]
+      ],
+      "say": "No Convergence on a boss, so less elemental damage."
+     },
+     {
+      "label": "Mastermind of Discord",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Mastermind of Discord"
+       ]
+      ],
+      "say": "Heart of Destruction stands behind it, so both are gone."
+     },
+     {
+      "label": "Liege of the Primordial",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Liege of the Primordial"
+       ]
+      ],
+      "say": "No number moves. The last question asks why."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Mana Regen",
+    "stat": "manaRegenPerSecond"
+   }
+  ]
+ },
+ "example": {
+  "title": "Three notables at level 70",
+  "lines": [
+   "She has Liege of the Primordial, Shaper of Winter and Bastion of Elements.",
+   "Bastion of Elements makes a shield against elemental damage. It grows with each notable on her tree."
+  ],
+  "result": "Without it, the Effective Hit Pool falls by {noBe.effectiveHitPool % base.effectiveHitPool}. No other point holds so much for one point."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Count the ascendancy points that are not used yet. Read the ascendancy part of the tree.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How many ascendancy points can this build still use?",
+     "steps": [
+      "Tree tab: read the second number pair at the bottom, or open the ascendancy wheel.",
+      "Count the points that she took.",
+      "Subtract them from eight."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "None"
+       },
+       {
+        "text": "Two"
+       },
+       {
+        "text": "Four"
+       },
+       {
+        "text": "Six"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Elementalist"
+      }
+     },
+     "hint": "She has three notables. Each one costs two points.",
+     "why": "Three notables cost six points, so two are left. The last Labyrinth gives them. They buy one more notable."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "How many ascendancy points can this build still use?",
+     "steps": [
+      "Tree tab: open the ascendancy wheel.",
+      "Count the points that she took.",
+      "Subtract them from eight."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "None"
+       },
+       {
+        "text": "Two"
+       },
+       {
+        "text": "Four"
+       },
+       {
+        "text": "Six"
+       }
+      ],
+      "rule": {
+       "fact": 3,
+       "source": "https://poedb.tw/us/Elementalist"
+      }
+     },
+     "hint": "She has only one notable.",
+     "why": "She has Liege of the Primordial, and it cost two points. So six are left. The next three Labyrinths give two points each."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. The two points of the notable go in together.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Shaper of Storms with her last two points. What does Hit DPS become?",
+     "predict": "Before you click, write if the gain is above or below 20%.",
+     "steps": [
+      "Tree tab: search for “Shaper of Storms”, and click it.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}.",
+     "why": "She gains {now.hitDps % base.hitDps} for two points. Her hits now always shock, and a shock raises all damage that the enemy takes."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Shaper of Winter"
+        ],
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Remove Shaper of Winter and take Shaper of Storms. What does Hit DPS become?",
+     "predict": "Before you click, write if the gain is above or below 20%.",
+     "steps": [
+      "Tree tab: click Shaper of Winter to remove it.",
+      "Click Shaper of Storms.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}.",
+     "why": "She gains {now.hitDps % before.hitDps}. In the level 70 build the same notable gives more, because this build shocks better already. And her Effective Hit Pool falls by {now.effectiveHitPool % before.effectiveHitPool}, because the chill is weaker."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the notable for her last two points. Then say why the level 92 build chose something else.",
+   "versions": [
+    {
+     "runs": {
+      "ss": {
+       "do": [
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      },
+      "hd": {
+       "do": [
+        [
+         "click",
+         "Heart of Destruction"
+        ]
+       ]
+      },
+      "md": {
+       "do": [
+        [
+         "click",
+         "Mastermind of Discord"
+        ]
+       ]
+      },
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "sw": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Shaper of Winter"
+        ],
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      }
+     },
+     "ask": "Shaper of Storms or Mastermind of Discord for her last two points? And why does the level 92 build not have Shaper of Storms?",
+     "steps": [
+      "Test each notable alone in the level 70 build.",
+      "Look at the wheel: Heart of Destruction stands behind Mastermind of Discord.",
+      "In the level 92 build, put Shaper of Storms in the place of Shaper of Winter."
+     ],
+     "key": "At level 70, Shaper of Storms gives {ss.hitDps % base.hitDps} and Mastermind of Discord only {md.hitDps % base.hitDps}. Heart of Destruction needs four points, and she has two. So Shaper of Storms is the best now. At level 92 it gives only {sw.hitDps % h.hitDps}, and it costs {sw.effectiveHitPool % h.effectiveHitPool} of the pool. That build shocks better already, and it has exposure for Mastermind of Discord. A full answer has two gains and names one thing that changed: the shock or the exposure. The points can move later, for a price."
+    }
+   ],
+   "guide": "At level 70 I take …, but at level 92 …"
+  },
+  {
+   "kind": "explain",
+   "about": "Find what the other build has and this one lacks. Look at the items of the level 92 build.",
+   "versions": [
+    {
+     "runs": {
+      "md": {
+       "do": [
+        [
+         "click",
+         "Mastermind of Discord"
+        ]
+       ]
+      },
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Heart of Destruction"
+        ]
+       ]
+      },
+      "hm": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Heart of Destruction"
+        ],
+        [
+         "click",
+         "Mastermind of Discord"
+        ]
+       ]
+      },
+      "g": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ],
+        [
+         "click",
+         "Heart of Destruction"
+        ]
+       ]
+      },
+      "gm": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ],
+        [
+         "click",
+         "Heart of Destruction"
+        ],
+        [
+         "click",
+         "Mastermind of Discord"
+        ]
+       ]
+      }
+     },
+     "ask": "Mastermind of Discord gives only {md.hitDps % base.hitDps} here. In the level 92 build it holds {hm.hitDps % h.hitDps}. What is its partner?",
+     "steps": [
+      "Read the notable. Which effect does it need?",
+      "Search the items of the level 92 build for that effect.",
+      "Take that item off. Remove Heart of Destruction first, and then this notable."
+     ],
+     "key": "The notable makes her exposure stronger: “Exposure you inflict applies an extra −25%”. So it needs exposure. The level 92 build has it on its Gloves: “Inflict Lightning Exposure on Hit”. Without the Gloves, removing the notable costs only {gm.hitDps % g.hitDps}, and that comes from the small point before it. The level 70 build has no exposure, so there only the small point works. A full answer names exposure and the Gloves."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Find what PoB does not count. Read all lines of the notable, and count her golems.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "l": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Liege of the Primordial"
+        ]
+       ]
+      }
+     },
+     "ask": "In the level 92 build, remove Liege of the Primordial. No number moves. What did PoB miss?",
+     "steps": [
+      "Read the lines of the notable, and of Golem Commander on the tree.",
+      "Skills tab: count the golem gems.",
+      "Remove the notable. Look at the golem gems again."
+     ],
+     "key": "Hit DPS stays {l.hitDps}, and the pool stays {l.effectiveHitPool}. The notable gives two more golems. She has four golems, and without it she could keep only two. In the game, the buffs of the other two would be gone. PoB counts the buff of every golem gem that is ticked, and it does not check the limit. So the notable holds more in the game than PoB shows. A full answer names the golem limit. It can also say that the golems come back after they die."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "For each ascendancy notable of your build, write the partner that it needs.",
+  "rule": "When a notable gives almost nothing in PoB, search for the partner that is missing."
+ },
+ "facts": [
+  {
+   "number": "8",
+   "from": "The ascendancy points of a character: poedb, Ascendancy"
+  },
+  {
+   "number": "20",
+   "from": "A round number for a guess"
+  },
+  {
+   "number": "25",
+   "from": "The line of Mastermind of Discord: PoB tree data"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: PassiveSpec.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PassiveSpec.lua"
+  },
+  {
+   "name": "poedb: Elementalist",
+   "url": "https://poedb.tw/us/Elementalist"
+  },
+  {
+   "name": "The levels of the course character",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Heart of Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+   "alt": "Heart of Destruction"
+  }
+ ]
+}
