@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 8 have all their lessons, and case studies 1 to 7 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 9 have all their lessons, and case studies 1 to 8 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -13,13 +13,14 @@ Topics 1 to 8 have all their lessons, and case studies 1 to 7 are ready. Start w
    - Topic 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/6, case study 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C6
    - Topic 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/7
    - Topic 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/8, case study 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C7
+   - Topic 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/9, case study 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C8
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 13: topic 9, lessons 9.2 to 9.8, its topic check, and case study 8.
+Step 14: topic 10 (8 lessons), its topic check, and case study 9.
 - Model: Opus 5.6
-- Effort: High
+- Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -28,7 +29,7 @@ Step 13: topic 9, lessons 9.2 to 9.8, its topic check, and case study 8.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 13 has started. Case study 8 is the last part that is live.
+Step 13 is finished. Step 14 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -62,6 +63,7 @@ Step 13 has started. Case study 8 is the last part that is live.
 - Step 10: topic 5 (lessons 5.1 to 5.9), its check, and case study 5.
 - Step 11: topic 6 (lessons 6.1 to 6.9), its check, and case study 6.
 - Step 12: topics 7 and 8 (lessons 7.1 to 7.4 and 8.1 to 8.4), their two checks, and case study 7.
+- Step 13: topic 9 (lessons 9.2 to 9.8), its topic check, and case study 8.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -201,3 +203,8 @@ Nothing.
 - 24/12/2026, step 12: 8.4 question 2 says that the lower Hit DPS comes from the roll and the catalyst of her ring, not from the explosion line. The prices in its diagram are examples, and the page says so.
 - 24/12/2026, step 12: topic check 7 uses 7.3 for two questions, and topic check 8 uses 8.1 for two questions.
 - 24/12/2026, step 12: one check was wrong. It wanted each lesson under exactly one of the five questions of a topic check, but topics 7, 8 and 14 have only four lessons. Now such a topic may use a lesson for two different questions. For the other topics the rule is the same, and the check also stops the same question two times.
+- 24/12/2026, step 13: 9.2 uses the level 92 build, and asks for the Ignite DPS and the DoT DPS of two other builds. Flame Dash adds 14% to the Full DPS of the Penance Brand build, but this damage is not honest.
+- 24/12/2026, step 13: 9.7 found that the points of Fulgent Star are worth more on the main tree of the level 97 build: more Hit DPS and the same pool. Entropy Eye passes the test, because block sits behind it.
+- 24/12/2026, step 13: 9.8 sets the line of Mageblood to 4 flasks. PoB takes the middle of the roll from 2 to 4, which is 3. The fourth flask goes in Flask 5, the empty slot.
+- 24/12/2026, step 13: 9.8 adds one flask in question 2 and leaves the "25% increased effect" of the plan out, so he has fewer things to craft.
+- 24/12/2026, step 13: case study 8 asks for the energy shield and the unreserved mana, which he only reads.
