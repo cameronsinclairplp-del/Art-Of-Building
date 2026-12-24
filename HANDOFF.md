@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 13 have all their lessons, and case studies 1 to 10 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -18,13 +18,15 @@ Topics 1 to 13 have all their lessons, and case studies 1 to 10 are ready. Start
    - Topic 11: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/11, case study 10: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C10
    - Topic 12: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/12
    - Topic 13: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/13
+   - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
+5. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build for exam 1.
-- Model: Opus 5.6
-- Effort: High
+Step 18: the missing Quizlet decks, and gaps in the tables.
+- Model: Sonnet 5.6
+- Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -33,7 +35,7 @@ Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the referen
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 17 has started. Topic check 14 is the last part that is live.
+Step 17 is finished. Step 18 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -71,6 +73,7 @@ Step 17 has started. Topic check 14 is the last part that is live.
 - Step 14: topic 10 (lessons 10.1 to 10.8), its topic check, and case study 9.
 - Step 15: topic 11 (lessons 11.2 to 11.8), its topic check, and case study 10.
 - Step 16: topics 12 and 13 (10 lessons) and their topic checks.
+- Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build of exam 1.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -233,3 +236,11 @@ Nothing.
 - 24/12/2026, step 16: 13.2 question 3: Heart of Destruction stands behind Mastermind of Discord, so both leave with one click. The key says so.
 - 24/12/2026, step 16: 13.6: Conductivity is worth 40% more Hit DPS to the Elementalist, and about 3% to the Inquisitor. The key uses this test.
 - 24/12/2026, step 16: Topic 13 uses the case builds 1, 2, 3, 6, 9 and 10 with their own build codes.
+- 24/12/2026, step 17: The exams are at #/exams on the site. Their text is in content/exams.json, and the check compares the marks with docs/SPEC.md.
+- 24/12/2026, step 17: docs/EXAMS.md tells the marker what to do. `bash tools/builds/mark.sh 1 code.txt` reads the marks of an exam from a build code.
+- 24/12/2026, step 17: The reference build of exam 1 is builds/exams/exam-1.xml: 5,109,554 Hit DPS, 57,913 lowest elemental maximum hit and about 13.8 divine. tools/ci/check.sh proves it on each push (EXAM READY).
+- 24/12/2026, step 17: Its rare items have a crafting cost, and not a trade price. The trade site refuses a script, so nobody has looked at real offers. The cost uses PoB's modifier weights and the poe.ninja prices of 24/12/2026.
+- 24/12/2026, step 17: tools/builds/lib.lua can now put the modifier of an essence on a rare item, because exam 1 uses it.
+- 24/12/2026, step 17: 14.2 uses builds/cases/ladder.md for what players choose, because poe.ninja changes each day.
+- 24/12/2026, step 17: 14.4 uses the old forms of Marylene's Fallacy in PoB to show what a patch did.
+- 24/12/2026, step 17: bash tools/ci/live.sh now waits 30 minutes at most, because the check on main takes about 11 minutes and a second one can stand before it.
