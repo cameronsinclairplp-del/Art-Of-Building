@@ -58,9 +58,9 @@
  },
  "diagram": {
   "view": "tiles",
-  "title": "Five forms of one Amulet",
+  "title": "Four forms of one Amulet",
   "intro": "This is the level 70 build with Eccentricity. Choose a form of Marylene’s Fallacy, from old to new.",
-  "alt": "Hit DPS and critical strike chance of the level 70 build with no unique Amulet, and with five forms of one Amulet.",
+  "alt": "Hit DPS and critical strike chance of the level 70 build with no unique Amulet, and with four forms of one Amulet.",
   "controls": [
    {
     "kind": "choose",
@@ -75,7 +75,8 @@
         "Lightning Tendrils",
         "Lightning Tendrils of Eccentricity"
        ]
-      ]
+      ],
+      "say": "This is a rare Amulet, and not a form of Marylene’s Fallacy."
      },
      {
       "label": "Pre 1.3.0",
@@ -169,9 +170,9 @@
  "example": {
   "title": "One line of a patch",
   "lines": [
-   "Take Eccentricity in this build, and wear the form “Pre 2.2.0”.",
-   "Hit DPS is {p3.hitDps % base.hitDps|1} higher than at the start.",
-   "With the form “Current” it is {cu.hitDps % base.hitDps|1} higher."
+   "Take the level 92 build. With Eccentricity alone, Hit DPS rises by {e.hitDps % base.hitDps|1}.",
+   "With the form “Pre 2.2.0” too, it is {p3.hitDps % base.hitDps|1} above the start.",
+   "With the form “Current” it is {cu.hitDps % base.hitDps|1} above the start."
   ],
   "result": "One changed number made the Amulet a part of a core."
  },
@@ -342,7 +343,7 @@
        ]
       }
      },
-     "ask": "Put Lightning Tendrils of Eccentricity for Arc, and Infused Channelling for Spell Echo. Wear Marylene’s Fallacy in the form “Pre 1.3.0”. What does Hit DPS become?",
+     "ask": "Put Lightning Tendrils of Eccentricity in the place of Arc, and Infused Channelling in the place of Spell Echo. Wear Marylene’s Fallacy in the form “Pre 1.3.0”. What does Hit DPS become?",
      "predict": "First write if the oldest form helps this build.",
      "steps": [
       "Skills tab: change the two gems.",
@@ -390,7 +391,7 @@
   },
   {
    "kind": "transfer",
-   "about": "This is the goal of the course. Choose freely, and write down each reason.",
+   "about": "This is the goal of the course, and it takes some hours. Do it in several parts, and write down each reason.",
    "versions": [
     {
      "ask": "Pick a skill that you have never played. Build it in an empty PoB, up to the marks of exam 2.",
@@ -485,6 +486,10 @@
   {
    "number": "40,000",
    "from": "docs/SPEC.md, exams: 40,000 lowest elemental maximum hit"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build: builds/README.md"
   }
  ],
  "terms": [],
