@@ -1,0 +1,439 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "12.1",
+ "topic": 12,
+ "title": "Position, flasks and buttons",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "mv": {
+   "do": [
+    [
+     "config",
+     "sigilOfPowerStages",
+     0
+    ],
+    [
+     "config",
+     "conditionStationary",
+     0
+    ]
+   ]
+  },
+  "d": {
+   "do": [
+    [
+     "flaskOff",
+     "Flask 1"
+    ]
+   ]
+  },
+  "g": {
+   "do": [
+    [
+     "flaskOff",
+     "Flask 2"
+    ]
+   ]
+  },
+  "go": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Lightning Golem"
+    ]
+   ]
+  },
+  "aa": {
+   "do": [
+    [
+     "gemOff",
+     "Arctic Armour"
+    ]
+   ]
+  },
+  "s7": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "config",
+     "sigilOfPowerStages",
+     0
+    ]
+   ]
+  },
+  "o7": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "a7": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "gemOff",
+     "Arcane Surge"
+    ]
+   ]
+  },
+  "g7": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "gemOff",
+     "Summon Lightning Golem"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "PoB shows one second of a fight: she stands still, each flask works, and each button is pressed.",
+  "more": [
+   "A real fight has other seconds. Then both numbers are lower.",
+   "So your numbers depend on your feet and on your buttons too.",
+   "Learn which button holds how much. Then you know what to press first."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One button less",
+  "intro": "This is the level 97 build in the middle of a fight. Choose what she forgot.",
+  "alt": "Hit DPS and the pool of the level 97 build with everything working, and with one flask or one button missing.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "What is missing",
+    "options": [
+     {
+      "label": "Nothing: the second that PoB shows",
+      "build": "builds/practice/level-97.xml",
+      "do": []
+     },
+     {
+      "label": "She walks",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "conditionStationary",
+        0
+       ]
+      ],
+      "say": "Some things work only while she stands still."
+     },
+     {
+      "label": "Her first flask is empty",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "flaskOff",
+        "Flask 1"
+       ]
+      ]
+     },
+     {
+      "label": "Her second flask is empty",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "flaskOff",
+        "Flask 2"
+       ]
+      ]
+     },
+     {
+      "label": "She has no Power Charges yet",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "usePowerCharges",
+        false
+       ]
+      ],
+      "say": "A new fight starts like this."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "She has to move",
+  "lines": [
+   "The boss hits the ground, and she walks away. Sigil of Power is not under her now.",
+   "Hit DPS falls from {base.hitDps} to {mv.hitDps}.",
+   "The pool falls from {base.effectiveHitPool} to {mv.effectiveHitPool}."
+  ],
+  "result": "So she is weakest in the second in which she walks."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Find the option that is about where she stands. Look at the Configuration tab only.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which option of the Configuration tab is true only while she stands still?",
+     "steps": [
+      "Open the Configuration tab.",
+      "Read the first group, General."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Time spent stationary"
+       },
+       {
+        "text": "Resistance penalty"
+       },
+       {
+        "text": "Bandit quest"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+      }
+     },
+     "hint": "“Stationary” is another word for standing still.",
+     "why": "“Time spent stationary” tells PoB that she stands still. Arctic Armour needs it: “take less Fire and Physical damage while stationary”. When she walks, this protection is gone."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Sigil of Power gets stronger while she stays on it. Which option holds this?",
+     "steps": [
+      "Open the Configuration tab.",
+      "Find the group Sigil of Power."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Stages"
+       },
+       {
+        "text": "Time spent stationary"
+       },
+       {
+        "text": "Is the enemy Shocked?"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+      }
+     },
+     "hint": "The number is 4 now.",
+     "why": "“Stages” holds it. The Sigil gets stages while she spends mana on it. When she leaves the Sigil, the number is 0 for her. So PoB is right only while she stays there."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Take the Sigil away, and type one number. It shows what this one button does.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "sigilOfPowerStages",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "She has not placed Sigil of Power yet. Set Stages to 0. What is the Effective Hit Pool?",
+     "predict": "First write if this button gives damage, defence or both.",
+     "steps": [
+      "Configuration tab: set Stages of Sigil of Power to 0.",
+      "Read Effective Hit Pool and Hit DPS."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {base.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool}, and Hit DPS by {now.hitDps % base.hitDps}. The Sigil adds lightning damage for her. It also makes enemies in it deal less damage. So one button holds a part of both numbers."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "sigilOfPowerStages",
+         0
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "She has not placed Sigil of Power yet. Set Stages to 0. What does Hit DPS become?",
+     "predict": "First write if this button gives damage, defence or both.",
+     "steps": [
+      "Configuration tab: set Stages of Sigil of Power to 0.",
+      "Read Hit DPS and Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}, and the pool by {now.effectiveHitPool % o.effectiveHitPool}. The Sigil adds lightning damage for her. It also makes enemies in it deal less damage. So one button holds a part of both numbers."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Turn one flask off, read two numbers, and turn it on again. Then do the other one.",
+   "versions": [
+    {
+     "ask": "You can press only one flask before the boss hits. Diamond Flask or Granite Flask?",
+     "steps": [
+      "Items tab: untick the Diamond Flask. Read Hit DPS and the pool.",
+      "Tick it, and do the same with the Granite Flask."
+     ],
+     "key": "Without the Diamond Flask, Hit DPS falls by {d.hitDps % base.hitDps}, and the pool does not move. Without the Granite Flask, the pool falls by {g.effectiveHitPool % base.effectiveHitPool}, and Hit DPS does not move. Both answers can be right. Before a large physical hit, the Granite Flask comes first. While the boss does nothing, the Diamond Flask comes first. A full answer has both numbers, and names the moment. An answer without a moment is half."
+    }
+   ],
+   "guide": "I press … first, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare what she pays each second with what comes back, first with the golem and then without it.",
+   "versions": [
+    {
+     "ask": "Her Lightning Golem dies in the fight. What happens to her skill after some seconds?",
+     "steps": [
+      "Skills tab: turn Summon Lightning Golem off.",
+      "Read Mana Cost per second and Mana Regen."
+     ],
+     "key": "The skill stops. Without the golem, the mana cost is {go.manaCostPerSecond|1} each second, and only {go.manaRegenPerSecond|1} comes back. With the golem it is {base.manaCostPerSecond|1} against {base.manaRegenPerSecond|1}. The cost falls a little, because she attacks more slowly. But the mana that comes back falls by a half. So her mana runs out, and a skill without mana does nothing. She has to summon the golem again. A full answer has both pairs of numbers, and says that the skill stops."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Order the buttons by what they hold. The largest loss comes first.",
+   "versions": [
+    {
+     "ask": "On the level 70 build: in which order do you prepare a fight? Use Sigil of Power, Arcane Surge and Summon Lightning Golem.",
+     "steps": [
+      "Import the level 70 build. Turn one button off, and read Hit DPS and Mana Regen.",
+      "Do this for each of the three. Write your order."
+     ],
+     "key": "First the golem, before the fight starts, because it stays. Without it Mana Regen falls to {g7.manaRegenPerSecond|1}, and the skill costs {g7.manaCostPerSecond|1}. Then Sigil of Power: without it Hit DPS falls by {s7.hitDps % o7.hitDps}, and the pool by {s7.effectiveHitPool % o7.effectiveHitPool}. Then Arcane Surge: without it Hit DPS falls by {a7.hitDps % o7.hitDps}. A full answer has an order, and one number for each button. Another order is right when its reason has a number."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the order of your buttons on paper before the next boss.",
+  "rule": "Watch your golem in a fight. Summon it again when it dies."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The number to type"
+  },
+  {
+   "number": "4",
+   "from": "PoB: the Stages in the Configuration tab of the build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: Sigil of Power",
+   "url": "https://poedb.tw/us/Sigil_of_Power"
+  },
+  {
+   "name": "poedb: Arctic Armour",
+   "url": "https://poedb.tw/us/Arctic_Armour"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Summon Lightning Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LightningGolem.webp",
+   "alt": "The skill gem Summon Lightning Golem"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  }
+ ]
+}
