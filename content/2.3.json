@@ -1,0 +1,459 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "2.3",
+ "topic": 2,
+ "title": "What Lightning Tendrils does",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "gem2": {
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     2
+    ]
+   ]
+  },
+  "char2": {
+   "do": [
+    [
+     "level",
+     2
+    ]
+   ]
+  },
+  "normal": {
+   "do": [
+    [
+     "main",
+     "Lightning Tendrils",
+     2
+    ]
+   ]
+  },
+  "strong": {
+   "do": [
+    [
+     "main",
+     "Lightning Tendrils",
+     3
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "While she holds the button, Lightning Tendrils sends out one pulse after another, and every third pulse is always a critical strike.",
+  "more": [
+   "Each pulse hits every enemy in an **area** in front of her. The enemies must stand near her.",
+   "She cannot walk while she channels. So she stands close to the enemy, and stands still.",
+   "Two pulses use her normal critical strike chance. The third one needs no luck."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One pulse, and how often it comes",
+  "intro": "She is level 92 here. Choose a pulse, then add cast speed.",
+  "alt": "Hits per second, critical strike chance and average hit of Lightning Tendrils, for each kind of pulse. Five steps of cast speed.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Which pulse?",
+    "start": 0,
+    "options": [
+     {
+      "label": "The average",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "main",
+        "Lightning Tendrils",
+        1
+       ]
+      ],
+      "say": "PoB mixes two normal pulses and one Stronger Pulse. The chance lies between the two kinds."
+     },
+     {
+      "label": "A normal pulse",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "main",
+        "Lightning Tendrils",
+        2
+       ]
+      ],
+      "say": "A normal pulse has only the critical strike chance of the gem, the items and the tree."
+     },
+     {
+      "label": "The Stronger Pulse",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "main",
+        "Lightning Tendrils",
+        3
+       ]
+      ],
+      "say": "The third pulse is always a critical strike. So its average hit is much higher."
+     }
+    ]
+   },
+   {
+    "kind": "slide",
+    "label": "More cast speed",
+    "start": 0,
+    "options": [
+     {
+      "label": "None",
+      "do": []
+     },
+     {
+      "label": "+10%",
+      "do": [
+       [
+        "typeModifier",
+        "10% increased Cast Speed"
+       ]
+      ]
+     },
+     {
+      "label": "+20%",
+      "do": [
+       [
+        "typeModifier",
+        "20% increased Cast Speed"
+       ]
+      ]
+     },
+     {
+      "label": "+30%",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Cast Speed"
+       ]
+      ]
+     },
+     {
+      "label": "+40%",
+      "do": [
+       [
+        "typeModifier",
+        "40% increased Cast Speed"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 2
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Average hit",
+    "stat": "averageHit"
+   }
+  ]
+ },
+ "example": {
+  "title": "What happens in the first second?",
+  "lines": [
+   "The gem says: Cast Time {base.gem.castTime|1} seconds. So each pulse takes {base.gem.castTime|1} seconds.",
+   "Pulses one and two each have a critical strike chance of {normal.critChance}%.",
+   "Pulse three is always a critical strike. Then it starts again with a normal pulse."
+  ],
+  "result": "She does the same three pulses again and again. To know her skill, you must know all three."
+ },
+ "build": {
+  "file": "builds/practice/level-1.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type how many pulses come in one second. Do not type the time of one pulse.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How many pulses does Lightning Tendrils send out in one second?",
+     "steps": [
+      "Check that Lightning Tendrils is the main skill on the side bar.",
+      "Read Cast Rate on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitsPerSecond",
+      "label": "Cast Rate"
+     },
+     "hint": "It is the row Cast Rate, near the top of the side bar.",
+     "why": "She sends out {now.hitsPerSecond|2} pulses each second, and each one can hit. Nothing in this build gives cast speed, so the gem alone decides: one second divided by {now.gem.castTime|1}. Hit DPS is the average pulse times this number."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "How many pulses does Lightning Tendrils send out in one second?",
+     "steps": [
+      "Check that Lightning Tendrils is the main skill on the side bar.",
+      "Read Cast Rate on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitsPerSecond",
+      "label": "Cast Rate"
+     },
+     "hint": "It is the row Cast Rate, near the top of the side bar.",
+     "why": "She sends out {now.hitsPerSecond|2} pulses each second, and each one can hit. The gem alone gives one pulse each {now.gem.castTime|1} seconds. The cast speed of her items and her tree makes it faster. Hit DPS is the average pulse times this number."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type Skill Average Hit of the Stronger Pulse alone. Do not type Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "main",
+         "Lightning Tendrils",
+         3
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      }
+     },
+     "ask": "In the Calcs tab, set Skill Part to “Stronger pulse”. What does Skill Average Hit become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Calcs tab.",
+      "Set Socket Group to the group with Lightning Tendrils.",
+      "Set Skill Part to “Stronger pulse”.",
+      "Read Skill Average Hit in the box “Skill Hit Damage”.",
+      "Set Skill Part to “Average DPS” again."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "With “Average DPS”, it was {before.averageHit|1}. The new number must be higher.",
+     "why": "The Stronger Pulse deals {now.averageHit|2}, and the average of all pulses is {before.averageHit|2}. The gem gives this pulse no extra damage. It is higher only because it is always a critical strike."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "main",
+         "Lightning Tendrils",
+         3
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "In the Calcs tab, set Skill Part to “Stronger pulse”. What does Skill Average Hit become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Calcs tab.",
+      "Set Socket Group to the group with Lightning Tendrils.",
+      "Set Skill Part to “Stronger pulse”.",
+      "Read Skill Average Hit in the box “Skill Hit Damage”.",
+      "Set Skill Part to “Average DPS” again."
+     ],
+     "answer": {
+      "number": "now.averageHit",
+      "label": "Skill Average Hit"
+     },
+     "hint": "With “Average DPS”, it was {before.averageHit|1}. The new number must be higher.",
+     "why": "The Stronger Pulse deals {now.averageHit|0}, and the average of all pulses is {before.averageHit|0}. The gem gives this pulse no extra damage. It is higher only because it is always a critical strike."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the two. Name the number that each one moves, with the number before and after.",
+   "guide": "First I level…, because…",
+   "versions": [
+    {
+     "ask": "She can raise the gem to level 2, or gain character level 2. What does each one give, and which does she want first?",
+     "steps": [
+      "In the Skills tab, set the Level of Lightning Tendrils to 2.",
+      "Write down Hit DPS and Total Life. Set the Level to 1 again.",
+      "At the top of PoB, set the character level to 2.",
+      "Write down the same two numbers. Set it to 1 again."
+     ],
+     "key": "Gem level 2 raises Hit DPS from {base.hitDps|1} to {gem2.hitDps|1}, which is {gem2.hitDps % base.hitDps}. Life stays at {base.life}. Character level 2 raises life from {base.life} to {char2.life}, and Hit DPS stays at {char2.hitDps|1}. So a gem level is damage, and a character level is life and a passive point. In the game the character level comes first, because the gem needs it. The gem level is the larger gain for damage. Both choices pass when the answer gives the two numbers and says that the two levels do different things."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the number is made of. The answer is not a setting in PoB.",
+   "versions": [
+    {
+     "ask": "PoB shows an Effective Crit Chance of {base.critChance|1}%. Why does no single pulse have that chance?",
+     "steps": [
+      "On the side bar, read Crit Chance and Effective Crit Chance.",
+      "Think of three pulses, one after the other.",
+      "Add their three chances. Divide by three."
+     ],
+     "key": "Two of three pulses have a chance of {normal.critChance}%. The third has {strong.critChance}%. Add the three, {normal.critChance} and {normal.critChance} and {strong.critChance}, and divide by three: that is {base.critChance|1}%. PoB shows an average, so that Hit DPS is right over a long time. But no pulse in the game has this chance. A full answer says that it is the average of two weak chances and one sure critical strike."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name two causes, and show for each one how much Cast Rate it gives.",
+   "versions": [
+    {
+     "runs": {
+      "arc": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "noEcho": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Spell Echo"
+        ]
+       ]
+      }
+     },
+     "ask": "Arc has a cast time of {arc.gem.castTime|1} seconds, but it hits {arc.hitsPerSecond|2} times each second. Which two things make it so fast?",
+     "steps": [
+      "Import the build of this question.",
+      "In the Skills tab, hold the pointer over Arc. Read Cast Time.",
+      "Divide one second by that time.",
+      "Untick Spell Echo. Read Cast Rate on the side bar. Tick it again."
+     ],
+     "key": "With a cast time of {arc.gem.castTime|1} seconds, the gem alone gives 1.67 casts each second. The first cause is the support gem Spell Echo. Without it, Cast Rate falls from {arc.hitsPerSecond|2} to {noEcho.hitsPerSecond|2}. The second cause is cast speed from items, from the tree and from Arcane Surge. It lifts 1.67 to {noEcho.hitsPerSecond|2}. A full answer names Spell Echo and cast speed. Arc does not channel, so Spell Echo can support it. It cannot support Lightning Tendrils."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read the full text of your main skill gem in the game. Read every line.",
+  "rule": "Say aloud what the skill does in one second. If you cannot say it, you cannot improve it."
+ },
+ "facts": [
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml, which the diagram uses"
+  },
+  {
+   "number": "10",
+   "from": "A step of the slider: a line with this much increased Cast Speed in Custom Modifiers"
+  },
+  {
+   "number": "20",
+   "from": "A step of the slider: a line with this much increased Cast Speed in Custom Modifiers"
+  },
+  {
+   "number": "30",
+   "from": "A step of the slider: a line with this much increased Cast Speed in Custom Modifiers"
+  },
+  {
+   "number": "40",
+   "from": "A step of the slider: a line with this much increased Cast Speed in Custom Modifiers"
+  },
+  {
+   "number": "2",
+   "from": "Question 3: gem level 2 and character level 2"
+  },
+  {
+   "number": "1",
+   "from": "The start level of the gem and of the character"
+  },
+  {
+   "number": "1.67",
+   "from": "One second divided by the cast time of Arc, 0.6 seconds"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Area",
+   "meaning": "The ground that one hit reaches. Every enemy that stands in it takes the hit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB data: Skills/act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils",
+   "url": "https://poedb.tw/us/Lightning_Tendrils"
+  },
+  {
+   "name": "PoE Wiki: Lightning Tendrils",
+   "url": "https://www.poewiki.net/wiki/Lightning_Tendrils"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  }
+ ]
+}
