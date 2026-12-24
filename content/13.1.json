@@ -315,9 +315,10 @@
        "do": []
       }
      },
-     "ask": "Keep the Amulet on. Change the skill gem to Lightning Tendrils of Eccentricity. What does Hit DPS become?",
+     "ask": "Wear Marylene’s Fallacy, and change the skill gem to Lightning Tendrils of Eccentricity. What does Hit DPS become?",
      "predict": "First write if the second half adds more here than it does alone.",
      "steps": [
+      "Items tab: put on Marylene’s Fallacy.",
       "Skills tab: change Lightning Tendrils to Lightning Tendrils of Eccentricity.",
       "Read Hit DPS."
      ],
@@ -369,7 +370,7 @@
       "Import the build. Read Total DoT DPS.",
       "Tree tab: click Shaper of Flames, and read it again."
      ],
-     "key": "Yes. Total DoT DPS falls from {c1.raw.TotalDotDPS} to {f1.raw.TotalDotDPS}, which is {f1.raw.TotalDotDPS % c1.raw.TotalDotDPS|0} less. No other single thing of a build is often worth so much. The text says “All Damage can Ignite”, and this build kills with its ignite. So the skill, the ignite and the notable are one core. A full answer has the number, and says what the notable does for the skill. A yes without a number is half."
+     "key": "Yes. Total DoT DPS falls from {c1.raw.TotalDotDPS} to {f1.raw.TotalDotDPS}, which is {f1.raw.TotalDotDPS % c1.raw.TotalDotDPS|0} less. The text says “All Damage can Ignite”, and this build kills with its ignite. So the skill, the ignite and the notable are one core. A full answer has the number, and says what the notable does for the skill. A yes without a number is half."
     }
    ]
   }
