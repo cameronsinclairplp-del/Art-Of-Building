@@ -1,0 +1,940 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C3",
+ "title": "Ethereal Knives, taken apart",
+ "store": "case-3-ethereal-knives",
+ "file": "builds/cases/03-ethereal-knives.xml",
+ "topic": 3,
+ "lead": "This is a real level 93 Elementalist from the Covens ladder. Her knives hit for little, and the ignite kills the boss. Find which parts of her build feed that one ignite.",
+ "see": [
+  {
+   "label": "life",
+   "value": "{base.raw.Life|0}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Effective Hit Pool must show about {base.raw.TotalEHP}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noShaper": {
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ]
+   ]
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "noLevels": {
+   "do": [
+    [
+     "gemLevel",
+     "Ethereal Knives of the Massacre",
+     17
+    ]
+   ]
+  },
+  "amuletLevels": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ],
+    [
+     "gemLevel",
+     "Ethereal Knives of the Massacre",
+     23
+    ]
+   ]
+  },
+  "noFlam": {
+   "do": [
+    [
+     "gemOff",
+     "Flammability"
+    ]
+   ]
+  },
+  "noWeak": {
+   "do": [
+    [
+     "gemOff",
+     "Elemental Weakness"
+    ]
+   ]
+  },
+  "noCurses": {
+   "do": [
+    [
+     "gemOff",
+     "Flammability"
+    ],
+    [
+     "gemOff",
+     "Elemental Weakness"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noHitRecently": {
+   "do": [
+    [
+     "config",
+     "conditionBeenHitRecently",
+     false
+    ]
+   ]
+  },
+  "noIgnited": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyIgnited",
+     false
+    ]
+   ]
+  },
+  "noAsh": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Ash"
+    ]
+   ]
+  },
+  "noPurity": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Purity"
+    ]
+   ]
+  },
+  "noIce": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Ice"
+    ]
+   ]
+  },
+  "noAgony": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Agony"
+    ]
+   ]
+  },
+  "noThunder": {
+   "do": [
+    [
+     "gemOff",
+     "Herald of Thunder"
+    ]
+   ]
+  },
+  "noMalevolence": {
+   "do": [
+    [
+     "gemOff",
+     "Malevolence"
+    ]
+   ]
+  },
+  "noCruelty": {
+   "do": [
+    [
+     "gemOff",
+     "Cruelty"
+    ]
+   ]
+  },
+  "noSwift": {
+   "do": [
+    [
+     "gemOff",
+     "Swift Affliction"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noRing": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  },
+  "noWand": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noBelt": {
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "noBoots": {
+   "do": [
+    [
+     "takeOff",
+     "Boots"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "noNightmare": {
+   "do": [
+    [
+     "takeOffJewel",
+     "The Red Nightmare"
+    ]
+   ]
+  },
+  "noRumi": {
+   "do": [
+    [
+     "flaskOff",
+     "Flask 4"
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 3,
+   "box": "side",
+   "ask": "What are her Total DoT DPS and her Hit DPS?",
+   "about": "Type two numbers from the left side of PoB. One is damage over time, and the other is the damage of the hits.",
+   "steps": [
+    "Stay on the left side of PoB.",
+    "Read Hit DPS.",
+    "Read Total DoT DPS."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DoT DPS",
+      "number": "base.raw.TotalDotDPS"
+     },
+     {
+      "label": "Hit DPS",
+      "number": "base.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "The damage over time is several times larger than the hits.",
+   "why": [
+    {
+     "text": "Her damage over time is {base.raw.TotalDotDPS / base.raw.TotalDPS|1} times her Hit DPS. The knives are only the match, and the fire does the work."
+    },
+    {
+     "text": "Almost all of it is one **ignite**: {base.raw.IgniteDPS|m} each second. The strongest ignite counts alone, so more hits do not add up."
+    },
+    {
+     "text": "She has Elemental Overload. Her critical strikes deal no extra damage, and the keystone gives 40% more elemental damage in their place."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "shaper",
+   "ask": "Take Shaper of Flames off the tree. What does Total DoT DPS become?",
+   "about": "Type the new Total DoT DPS. Do not type the loss in per cent.",
+   "steps": [
+    "Tree tab: search for Shaper of Flames. Click it to remove it.",
+    "Read Total DoT DPS on the left side of PoB.",
+    "Click it again to take it back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DoT DPS without Shaper of Flames",
+      "number": "noShaper.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "It falls to about half.",
+   "why": [
+    {
+     "bars": {
+      "title": "Total DoT DPS that she loses without it",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Shaper of Flames, the notable",
+        "run": "noShaper",
+        "main": true
+       },
+       {
+        "label": "Grace of the Goddess, the wand",
+        "run": "noWand"
+       },
+       {
+        "label": "Flammability, the curse",
+        "run": "noFlam"
+       },
+       {
+        "label": "Herald of Ash",
+        "run": "noAsh"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Shaper of Flames makes every hit ignite, and it lets all damage feed the ignite. Without it, only her fire damage does."
+    },
+    {
+     "text": "The knives begin as physical damage. So this one notable lets the rest of each hit work for her."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "amulet",
+   "ask": "Take off the Amulet, Replica Dragonfang’s Flight. What does Total DoT DPS become?",
+   "about": "Type the new Total DoT DPS. Two lines of the amulet work together, so look for both.",
+   "steps": [
+    "Items tab: read the lines of the amulet first.",
+    "Find the slot Amulet, and set it to None. Read Total DoT DPS.",
+    "Put the amulet back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DoT DPS without the amulet",
+      "number": "noAmulet.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "It falls to about half again.",
+   "why": [
+    {
+     "bars": {
+      "title": "Total DoT DPS that she loses without it",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "The whole amulet",
+        "run": "noAmulet",
+        "main": true
+       },
+       {
+        "label": "Everything but its 3 gem levels",
+        "run": "amuletLevels"
+       },
+       {
+        "label": "Only its 3 gem levels",
+        "run": "noLevels"
+       }
+      ]
+     }
+    },
+    {
+     "text": "It gives +3 to the level of her skill. Lesson 1.4 shows why that counts: a gem level raises the base damage."
+    },
+    {
+     "text": "It also gives her Whispers of Doom. That notable allows one more curse. Without it only one of her two curses works, so she loses as much as Flammability is worth."
+    },
+    {
+     "text": "So the amulet holds two jobs. A new amulet must do both."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "curse",
+   "ask": "She has two curses on the boss. Which one adds more Total DoT DPS?",
+   "about": "Switch off one curse at a time, and compare the two losses. Pick the curse with the larger loss.",
+   "steps": [
+    "Skills tab: open the group in Weapon 1.",
+    "Untick Flammability. Read Total DoT DPS, and tick it again.",
+    "Untick Elemental Weakness. Read Total DoT DPS, and tick it again."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.TotalDotDPS"
+    },
+    "choices": [
+     {
+      "text": "Elemental Weakness",
+      "run": "noWeak"
+     },
+     {
+      "text": "Flammability",
+      "run": "noFlam"
+     },
+     {
+      "text": "They are worth the same"
+     }
+    ]
+   },
+   "hint": "The curse with the lower Total DoT DPS after you untick it is the stronger one.",
+   "why": [
+    {
+     "bars": {
+      "title": "Total DoT DPS that she loses without it",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Flammability",
+        "run": "noFlam",
+        "main": true
+       },
+       {
+        "label": "Elemental Weakness",
+        "run": "noWeak"
+       },
+       {
+        "label": "Both curses",
+        "run": "noCurses"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Her ignite is fire damage. Both curses lower the fire resistance of the boss, and Flammability lowers it by more."
+    },
+    {
+     "text": "Elemental Weakness still counts. The lower the resistance already is, the less each further point adds."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "shield",
+   "ask": "Take off the shield, Svalinn. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Do not type the loss in per cent.",
+   "steps": [
+    "Items tab: find the slot Weapon 2, and set it to None.",
+    "Read Effective Hit Pool on the left side of PoB.",
+    "Put the shield back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without Svalinn",
+      "number": "noShield.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "Only about one fifth is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective Hit Pool that she loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Svalinn, the shield",
+        "run": "noShield",
+        "main": true
+       },
+       {
+        "label": "Servant of Decay, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "The Red Nightmare, a jewel",
+        "run": "noNightmare"
+       },
+       {
+        "label": "Darkness Enthroned, the belt",
+        "run": "noBelt"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Svalinn makes her chance to block **lucky**: the game rolls twice, and the better roll counts."
+    },
+    {
+     "text": "With it, she blocks {base.raw.EffectiveBlockChance|0}% of attacks and {base.raw.EffectiveSpellBlockChance|0}% of spells. Without a shield, {noShield.raw.EffectiveBlockChance|0}% and {noShield.raw.EffectiveSpellBlockChance|0}%."
+    },
+    {
+     "text": "Her maximum hit hardly changes. The shield stops many hits, but it does not make her bigger."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "hits",
+   "ask": "What is the largest physical hit that she survives?",
+   "about": "Type the physical maximum hit. Do not type the Effective Hit Pool.",
+   "steps": [
+    "On the left side of PoB, find the maximum hits.",
+    "Read Phys Max Hit.",
+    "Compare it with the other damage types."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Phys Max Hit",
+      "number": "base.raw.PhysicalMaximumHitTaken"
+     }
+    ]
+   },
+   "hint": "It is the lowest of the five maximum hits.",
+   "why": [
+    {
+     "bars": {
+      "title": "Maximum hit: the biggest single hit that she survives",
+      "stat": "raw.TotalDotDPS",
+      "show": "0",
+      "rows": [
+       {
+        "label": "Physical",
+        "run": "base",
+        "stat": "raw.PhysicalMaximumHitTaken",
+        "main": true
+       },
+       {
+        "label": "Chaos",
+        "run": "base",
+        "stat": "raw.ChaosMaximumHitTaken"
+       },
+       {
+        "label": "Fire",
+        "run": "base",
+        "stat": "raw.FireMaximumHitTaken"
+       },
+       {
+        "label": "Cold",
+        "run": "base",
+        "stat": "raw.ColdMaximumHitTaken"
+       },
+       {
+        "label": "Lightning",
+        "run": "base",
+        "stat": "raw.LightningMaximumHitTaken"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Physical is the lowest by far. Her resistances help against the elements, but not against this."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "ticks",
+   "ask": "Untick “Have you been Hit Recently?”. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. This tick belongs to her defence, so Total DoT DPS does not move.",
+   "steps": [
+    "Configuration tab: find “Have you been Hit Recently?”, and remove its tick.",
+    "Read Effective Hit Pool.",
+    "Tick it again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the tick",
+      "number": "noHitRecently.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls by about one fifth.",
+   "why": [
+    {
+     "text": "The hit pool falls by {noHitRecently.raw.TotalEHP % base.raw.TotalEHP|0}. Some of her block chance works only after an enemy has hit her."
+    },
+    {
+     "text": "In a long fight, that is often true. But the first hit comes while the tick is false. So the first hit meets the smaller number."
+    },
+    {
+     "text": "Another tick, “Is the enemy Ignited?”, holds {noIgnited.raw.TotalDotDPS % base.raw.TotalDotDPS|0} of her Total DoT DPS. Shaper of Flames makes that one true."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "buffs",
+   "ask": "Switch off Herald of Ash. What does Total DoT DPS become?",
+   "about": "Type the new Total DoT DPS. Only the herald changes, and the other four stay on.",
+   "steps": [
+    "Skills tab: open the group with the heralds, in the Body Armour.",
+    "Untick Herald of Ash. Read Total DoT DPS.",
+    "Tick it again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DoT DPS without Herald of Ash",
+      "number": "noAsh.raw.TotalDotDPS"
+     }
+    ]
+   },
+   "hint": "She loses about one quarter.",
+   "why": [
+    {
+     "bars": {
+      "title": "Total DoT DPS that she loses without it",
+      "stat": "raw.TotalDotDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Herald of Purity",
+        "run": "noPurity",
+        "main": true
+       },
+       {
+        "label": "Herald of Ash",
+        "run": "noAsh"
+       },
+       {
+        "label": "Herald of Thunder",
+        "run": "noThunder"
+       },
+       {
+        "label": "Herald of Ice",
+        "run": "noIce"
+       },
+       {
+        "label": "Herald of Agony",
+        "run": "noAgony"
+       }
+      ]
+     }
+    },
+    {
+     "text": "She has five heralds. Bringer of Ruin gives them 66% increased effect, and it lets her fit them into her mana."
+    },
+    {
+     "text": "Herald of Purity and Herald of Ash are each worth more than twice as much as any other. So when you need free mana, look at the other three first."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "side"
+  ],
+  "damage": [
+   "shaper",
+   "amulet",
+   "curse",
+   "buffs"
+  ],
+  "defence": [
+   "shield",
+   "hits",
+   "ticks",
+   "weak"
+  ],
+  "foot": [
+   "core"
+  ]
+ },
+ "boxes": {
+  "side": {
+   "name": "Ethereal Knives",
+   "value": "{base.raw.TotalDotDPS|m} DoT DPS, and {base.raw.TotalDPS|m} from hits",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+    "alt": "Ethereal Knives of the Massacre"
+   }
+  },
+  "shaper": {
+   "name": "Shaper of Flames",
+   "value": "Without it: −{noShaper.raw.TotalDotDPS % base.raw.TotalDotDPS|0} DoT DPS",
+   "until": "Ascendancy",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/IgniteSpecialisation.webp",
+    "alt": "Shaper of Flames"
+   }
+  },
+  "amulet": {
+   "name": "Replica Dragonfang’s Flight",
+   "value": "+3 gem levels, and one more curse",
+   "until": "Amulet"
+  },
+  "curse": {
+   "name": "Flammability",
+   "value": "The stronger of two curses",
+   "until": "Curse",
+   "secret": true,
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Flammability.webp",
+    "alt": "Flammability"
+   }
+  },
+  "core": {
+   "name": "The core",
+   "value": "Every hit ignites, and all damage feeds the ignite",
+   "until": "What stays?"
+  },
+  "shield": {
+   "name": "Svalinn",
+   "value": "Lucky block holds most of the hit pool",
+   "until": "Shield",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/LayeredBarrierShield.webp",
+    "alt": "Svalinn"
+   }
+  },
+  "hits": {
+   "name": "Maximum hits",
+   "value": "Physical: {base.raw.PhysicalMaximumHitTaken}",
+   "secret": true
+  },
+  "ticks": {
+   "name": "Been Hit Recently",
+   "value": "The tick holds {noHitRecently.raw.TotalEHP % base.raw.TotalEHP|0} of the hit pool",
+   "until": "Configuration"
+  },
+  "buffs": {
+   "name": "Five heralds",
+   "value": "Herald of Ash holds {noAsh.raw.TotalDotDPS % base.raw.TotalDotDPS|0}",
+   "until": "Buffs",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/HeraldofAsh.webp",
+    "alt": "Herald of Ash"
+   }
+  },
+  "weak": {
+   "name": "Weak point",
+   "value": "A large physical hit that she does not block",
+   "until": "Weak point"
+  }
+ },
+ "worth": [
+  {
+   "title": "Total DoT DPS that she loses without it",
+   "stat": "raw.TotalDotDPS",
+   "rows": [
+    {
+     "label": "Pandemonium Crown",
+     "run": "noHelmet",
+     "main": true
+    },
+    {
+     "label": "Shaper of Flames",
+     "run": "noShaper",
+     "main": true
+    },
+    {
+     "label": "Replica Dragonfang’s Flight",
+     "run": "noAmulet"
+    },
+    {
+     "label": "Lost Unity",
+     "run": "noRing"
+    },
+    {
+     "label": "Grace of the Goddess",
+     "run": "noWand"
+    },
+    {
+     "label": "Flammability",
+     "run": "noFlam"
+    },
+    {
+     "label": "Herald of Purity",
+     "run": "noPurity"
+    },
+    {
+     "label": "Cruelty",
+     "run": "noCruelty"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Svalinn",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Servant of Decay",
+     "run": "noBody",
+     "main": true
+    },
+    {
+     "label": "The Red Nightmare",
+     "run": "noNightmare"
+    },
+    {
+     "label": "Darkness Enthroned",
+     "run": "noBelt"
+    },
+    {
+     "label": "Rumi’s Concoction",
+     "run": "noRumi"
+    },
+    {
+     "label": "Gloves",
+     "run": "noGloves"
+    },
+    {
+     "label": "Boots",
+     "run": "noBoots"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 3,
+   "box": "core",
+   "ask": "Case study 1 is Penance Brand on the same ascendancy. This build has another skill. Which parts of the build stay the same, and why can they stay?",
+   "about": "Name three parts that both builds have. For each one, say what it does for an ignite, whatever the skill is."
+  },
+  {
+   "topic": 1,
+   "box": "weak",
+   "ask": "Which hit kills her first? Name the damage type, its size, and what must go wrong before it lands.",
+   "about": "Use the maximum hits and the block chance together. Then name one change that would help against that hit."
+  }
+ ],
+ "marking": {
+  "build": "The build: level 93 Elementalist with Ethereal Knives of the Massacre, patch 3.30, from the ladder. PoB v2.69.1 shows Total DoT DPS {base.raw.TotalDotDPS}, Ignite DPS {base.raw.IgniteDPS}, Hit DPS {base.raw.TotalDPS}, effective hit pool {base.raw.TotalEHP}, life {base.raw.Life}, energy shield {base.raw.EnergyShield}, maximum hits {base.raw.PhysicalMaximumHitTaken} physical, {base.raw.ChaosMaximumHitTaken} chaos and {base.raw.FireMaximumHitTaken} for each element, block {base.raw.EffectiveBlockChance|0}% attacks and {base.raw.EffectiveSpellBlockChance|0}% spells.",
+  "rules": [
+   "Written 1 passes when the answer names three shared parts and says that each one works on the ignite and not on the skill. Both builds have Shaper of Flames, Bringer of Ruin with the heralds, Flammability, the golems, Elemental Overload, Cruelty, Grace of the Goddess and Lost Unity. The gem levels for one skill, such as this amulet, do not carry over.",
+   "Written 2 passes when the answer names physical damage and a size near {base.raw.PhysicalMaximumHitTaken}, and says that the hit must get past her block. A good answer adds that the Effective Hit Pool does not show this. A change passes when it raises the physical maximum hit, such as more life or less physical damage taken.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Without these, Total DoT DPS falls to: Shaper of Flames {noShaper.raw.TotalDotDPS}, the amulet {noAmulet.raw.TotalDotDPS}, the helmet {noHelmet.raw.TotalDotDPS}, Flammability {noFlam.raw.TotalDotDPS}, Elemental Weakness {noWeak.raw.TotalDotDPS}, Herald of Ash {noAsh.raw.TotalDotDPS}, Herald of Purity {noPurity.raw.TotalDotDPS}, Malevolence {noMalevolence.raw.TotalDotDPS}, Swift Affliction {noSwift.raw.TotalDotDPS}.",
+   "The amulet: with only its 3 gem levels gone, Total DoT DPS is {noLevels.raw.TotalDotDPS}. With the levels kept and the rest gone, it is {amuletLevels.raw.TotalDotDPS}.",
+   "Effective hit pool without Svalinn {noShield.raw.TotalEHP}, and without the tick “Have you been Hit Recently?” {noHitRecently.raw.TotalEHP}. Block without a shield: {noShield.raw.EffectiveBlockChance|0}% of attacks and {noShield.raw.EffectiveSpellBlockChance|0}% of spells.",
+   "On the ladder, 82% of the characters with this skill are Elementalists. Of the strong builds, 71% have Shaper of Flames, 86% wear Svalinn and 81% wear Lost Unity. Most of these Elementalists scale the hits, and this one scales the ignite."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. Her name is removed. Ladder shares are from the same day.",
+ "sources": [
+  {
+   "name": "Shaper of Flames",
+   "url": "https://poedb.tw/us/Shaper_of_Flames"
+  },
+  {
+   "name": "Replica Dragonfang’s Flight",
+   "url": "https://poedb.tw/us/Replica_Dragonfangs_Flight"
+  },
+  {
+   "name": "Whispers of Doom",
+   "url": "https://poedb.tw/us/Whispers_of_Doom"
+  },
+  {
+   "name": "Elemental Overload",
+   "url": "https://poedb.tw/us/Elemental_Overload"
+  },
+  {
+   "name": "Svalinn",
+   "url": "https://poedb.tw/us/Svalinn"
+  },
+  {
+   "name": "Bringer of Ruin",
+   "url": "https://poedb.tw/us/Bringer_of_Ruin"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1.4",
+   "source": "The lesson about gem levels. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "1",
+   "source": "A slot name, Weapon 1, and case study 1. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "2",
+   "source": "A slot name, Weapon 2. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "3",
+   "source": "Replica Dragonfang’s Flight: +3 to Level of all Ethereal Knives Gems. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "40",
+   "source": "Elemental Overload: 40% more Elemental Damage. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "66",
+   "source": "Bringer of Ruin: 66% increased Effect of Herald Buffs. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "93",
+   "source": "The level of the character. PoB v2.69.1, builds/cases/03-ethereal-knives.xml"
+  },
+  {
+   "number": "82",
+   "source": "Elementalist. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "71",
+   "source": "Shaper of Flames. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "86",
+   "source": "Svalinn. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "81",
+   "source": "Lost Unity. poe.ninja, 23/12/2026"
+  }
+ ]
+}
