@@ -217,6 +217,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number in the box Level beside the skill gem. It is not the level of the character.",
    "versions": [
     {
      "runs": {
@@ -263,6 +264,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Hit DPS, with the gem off. Do not type the loss in per cent.",
    "versions": [
     {
      "runs": {
@@ -330,7 +332,7 @@
   },
   {
    "kind": "compare",
-   "guide": "I take out … first, because…",
+   "about": "Name the gem that she can lose with less harm. Give Hit DPS and the mana cost of both tests.",
    "versions": [
     {
      "ask": "She finds a better body armour, but it has only five linked sockets. Which gem goes out: Inspiration or Added Lightning Damage? Why?",
@@ -342,10 +344,12 @@
      ],
      "key": "Without Inspiration: Hit DPS {noInsp.hitDps}, mana cost {noInsp.manaCostPerSecond} each second. Without Added Lightning Damage: Hit DPS {noAdded.hitDps}, mana cost {noAdded.manaCostPerSecond}. The damage is almost the same, but the second choice costs much less mana. Her Mana Regen is {base.manaRegenPerSecond|1}, so she can pay for both. Both choices pass with a reason. Inspiration goes out if she wants the last bit of damage. Added Lightning Damage goes out if she wants spare mana for other skills. A full answer uses Hit DPS and the mana cost of both."
     }
-   ]
+   ],
+   "guide": "I take out … first, because…"
   },
   {
    "kind": "explain",
+   "about": "Say which skills this gem can change, and which skill Hit DPS shows. You need no new number.",
    "versions": [
     {
      "ask": "Untick Faster Attacks in the group with Frostblink. Hit DPS stays at {noFaster.hitDps}. Why?",
@@ -361,6 +365,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Give Hit DPS before and after, and name the second number that moved. The second number explains the first.",
    "versions": [
     {
      "runs": {
