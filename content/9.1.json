@@ -155,6 +155,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number on one line of the ring. Do not type her total from the left side of PoB.",
    "versions": [
     {
      "runs": {
@@ -218,6 +219,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Hit DPS, with the new ring on. This number is only the first half of a swap.",
    "versions": [
     {
      "runs": {
@@ -282,7 +284,7 @@
   },
   {
    "kind": "compare",
-   "guide": "Before a swap I read …, because…",
+   "about": "Name one slot, and say what breaks in each slot. Hit DPS does not decide this one.",
    "versions": [
     {
      "ask": "Berek's Grip can go in Ring 1 or in Ring 2. Which slot costs less to repair? Use the requirements.",
@@ -294,10 +296,12 @@
      ],
      "key": "Hit DPS is the same in both slots: {berek1.hitDps}. In Ring 1, Copper Coil leaves. Dexterity falls from {base.dex} to {berek1.dex}, and her gems need {berek1.dexNeeded}. Three gems stop: Arctic Armour, Summon Ice Golem and Faster Attacks. Life is {berek1.life}. In Ring 2, Blue Loop leaves. Strength falls from {base.str} to {berek2.str}, and her gems need {berek2.strNeeded}. One gem stops: Shield Charge. Life is {berek2.life}. Ring 2 costs less to repair, because she misses fewer attribute points and only one gem stops. Either slot passes when the answer gives the attribute numbers and names what stops."
     }
-   ]
+   ],
+   "guide": "Before a swap I read …, because…"
   },
   {
    "kind": "explain",
+   "about": "Give Hit DPS and Effective Hit Pool with the three gems off. Then say what PoB did not do by itself.",
    "versions": [
     {
      "ask": "With Berek's Grip in Ring 1, untick the three gems that stop. Why did a gain in PoB become a loss?",
@@ -312,6 +316,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Give Hit DPS and Life with and without the ring. Then answer yes or no for the gems, with her attributes.",
    "versions": [
     {
      "runs": {
