@@ -319,7 +319,8 @@
       "label": "Mana Cost per second"
      },
      "hint": "It must be higher than {before.manaCostPerSecond|1}.",
-     "why": "The quality of Faster Casting gives cast speed. So Hit DPS rises by {now.hitDps % before.hitDps}, and the mana cost rises to {now.manaCostPerSecond|1} each second."
+     "why": "The quality of Faster Casting gives cast speed. So Hit DPS rises by {now.hitDps % before.hitDps}, and the mana cost rises to {now.manaCostPerSecond|1} each second.",
+     "about": "Type the new mana cost each second. Hit DPS moves too, but do not type it."
     }
    ]
   },
@@ -394,10 +395,13 @@
      "ask": "Give Arc 20% quality. Then give Ethereal Knives 20% quality in its own build. Why does only one of them gain Hit DPS?",
      "steps": [
       "Import the build of this question. Set the Quality of Arc to 20. Read Hit DPS.",
-      "Import the Ethereal Knives build of lesson 4.5. Do the same for Ethereal Knives.",
+      "Import the Ethereal Knives build. Do the same for Ethereal Knives.",
       "Hold the pointer over both gems. Find the line that quality changes."
      ],
-     "key": "Arc goes from {arc.hitDps} to {arcQ.hitDps}, which is {arcQ.hitDps % arc.hitDps} more. Its quality gives more chains, and Arc deals more damage for each chain that is left. Ethereal Knives stays at {ek.hitDps}, and with quality it shows {ekQ.hitDps}. Its quality gives projectile speed, which is no damage. A full answer reads both quality lines, and does not say that PoB is wrong."
+     "key": "Arc goes from {arc.hitDps} to {arcQ.hitDps}, which is {arcQ.hitDps % arc.hitDps} more. Its quality gives more chains, and Arc deals more damage for each chain that is left. Ethereal Knives stays at {ek.hitDps}, and with quality it shows {ekQ.hitDps}. Its quality gives projectile speed, which is no damage. A full answer reads both quality lines, and does not say that PoB is wrong.",
+     "builds": [
+      "builds/practice/ethereal-knives.xml"
+     ]
     }
    ]
   }
@@ -455,7 +459,7 @@
   },
   {
    "name": "Imbued support",
-   "meaning": "A support at level 1 that sits inside a skill gem and needs no socket. The gem is corrupted."
+   "meaning": "A support at level 1 that sits inside a skill gem and needs no socket. The gem is corrupted: normal currency cannot change it any more."
   },
   {
    "name": "Soul Core",
