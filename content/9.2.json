@@ -148,7 +148,7 @@
   "title": "Two builds, and the same two numbers",
   "lines": [
    "The Penance Brand build: Hit DPS is only {pen.hitDps}.",
-   "Its Full DPS is {penf.raw.FullDPS / pen.hitDps|0} times as high, because ignite does nearly all of its damage.",
+   "With only Penance Brand ticked, its Full DPS is {penf.raw.FullDPS / pen.hitDps|0} times as high, because ignite does nearly all of its damage.",
    "The level 92 build: Hit DPS is {base.hitDps}. With the golems, Full DPS is {all.raw.FullDPS}."
   ],
   "result": "For ignite you need Full DPS. For one hitting skill, the two say the same."
@@ -321,7 +321,7 @@
        ]
       }
      },
-     "ask": "Set Delirious Effect to 20%. Then set it back, and set Enemy Block Chance to 30. Which one belongs in a test for a normal Pinnacle boss?",
+     "ask": "Set Delirious Effect to 20%. Then set it back, and set Enemy Block Chance to 30. Does one of them belong in a test for a normal Pinnacle boss?",
      "steps": [
       "Configuration tab: find both options in the part “Enemy Stats”.",
       "Set one, read Hit DPS and Effective Hit Pool, and set it back."
