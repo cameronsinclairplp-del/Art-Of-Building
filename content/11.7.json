@@ -1,0 +1,591 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.7",
+ "topic": 11,
+ "title": "Two-influence helmet with built-in supports",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "b5": {
+   "build": "builds/cases/05-righteous-fire.xml",
+   "do": []
+  },
+  "n5": {
+   "build": "builds/cases/05-righteous-fire.xml",
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "Burning Damage Support",
+     ""
+    ],
+    [
+     "setLine",
+     "Helmet",
+     "Concentrated Effect",
+     ""
+    ]
+   ]
+  },
+  "all": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+27% to Cold",
+     "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+    ],
+    [
+     "move",
+     "Helmet"
+    ]
+   ]
+  },
+  "a": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+27% to Cold",
+     "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+    ],
+    [
+     "move",
+     "Helmet"
+    ],
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "i": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+27% to Cold",
+     "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+    ],
+    [
+     "move",
+     "Helmet"
+    ],
+    [
+     "gemOff",
+     "Inspiration"
+    ]
+   ]
+  },
+  "f": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+27% to Cold",
+     "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+    ],
+    [
+     "move",
+     "Helmet"
+    ],
+    [
+     "gemOff",
+     "Infused Channelling"
+    ]
+   ]
+  },
+  "c": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+27% to Cold",
+     "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+    ],
+    [
+     "move",
+     "Helmet"
+    ],
+    [
+     "gemOff",
+     "Increased Critical Damage"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A Helmet can hold support gems as modifiers. They support every gem in its sockets.",
+  "more": [
+   "One influence gives one such line for your skill. Two influences can give two.",
+   "So four sockets and two lines work like a skill with six links.",
+   "Each line is easy alone. The dear part is to bring both on one Helmet."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four sockets and one line",
+  "intro": "Lightning Tendrils is in the Helmet now, with three support gems. Give the Helmet one line.",
+  "alt": "Hit DPS and mana cost of the level 70 build with its skill in the Helmet. The Helmet has no line, or one of three.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Line on the Helmet",
+    "options": [
+     {
+      "label": "No line",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "move",
+        "Helmet"
+       ],
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Four links. This is less than her Body Armour gives."
+     },
+     {
+      "label": "Increased Area of Effect",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Helmet",
+        "+27% to Cold",
+        "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Increased Area of Effect"
+       ],
+       [
+        "move",
+        "Helmet"
+       ],
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "The area grows, but not Hit DPS."
+     },
+     {
+      "label": "Innervate",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Helmet",
+        "+27% to Cold",
+        "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments"
+       ],
+       [
+        "move",
+        "Helmet"
+       ],
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "A line from the Shaper."
+     },
+     {
+      "label": "Concentrated Effect",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Helmet",
+        "+27% to Cold",
+        "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+       ],
+       [
+        "move",
+        "Helmet"
+       ],
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "A line from the Elder. The area gets smaller."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Mana Cost per second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "A Helmet that does this already",
+  "lines": [
+   "Case build 5 has two support lines on its Helmet: Burning Damage and Concentrated Effect.",
+   "Without both, its damage falls by {n5.raw.TotalDotDPS % b5.raw.TotalDotDPS}.",
+   "No other item of that build has two lines like these."
+  ],
+  "result": "That is why players pay so much for such a Helmet."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "The best tier of a line needs a high item level. Look up one of the two lines.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "“Supported by Level 20 Innervate” is the best tier of a Shaper line. Which item level does the Helmet need?",
+     "steps": [
+      "Open [the calculator for this line](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1082&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0ckludDExIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6WzBdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIyOTMyIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D).",
+      "Open the tiers of the line, and read the level."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "68"
+       },
+       {
+        "text": "75"
+       },
+       {
+        "text": "80"
+       },
+       {
+        "text": "84"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+      }
+     },
+     "hint": "The lower tiers give Level 16 and Level 18.",
+     "why": "It needs item level 80. With a lower item level only the weaker tiers can come. So check the item level of the base first. Both Helmets that you join must be high enough."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "move",
+         "Helmet"
+        ],
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "“Supported by Level 20 Concentrated Effect” is the best tier of an Elder line. Which item level does the Helmet need?",
+     "steps": [
+      "Open [the calculator for this line](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1082&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0ckludDExIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6WzFdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIyOTM5IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D).",
+      "Open the tiers of the line, and read the level."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "68"
+       },
+       {
+        "text": "75"
+       },
+       {
+        "text": "82"
+       },
+       {
+        "text": "86"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+      }
+     },
+     "hint": "The lower tiers give Level 16 and Level 18.",
+     "why": "It needs item level 82. With a lower item level only the weaker tiers can come. So check the item level of the base first. Both Helmets that you join must be high enough."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Work with a Helmet that has two support lines, and type the damage.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+27% to Cold",
+         "+27% to Cold Resistance\nSocketed Gems are Supported by Level 20 Innervate\n20% increased Effect of Lightning Ailments\nSocketed Gems are Supported by Level 20 Concentrated Effect\n25% increased Area Damage"
+        ],
+        [
+         "move",
+         "Helmet"
+        ],
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Lightning Tendrils and three supports sit in a Helmet with both lines. Added Lightning Damage is off. What is Hit DPS?",
+     "predict": "First write if four sockets can be better than her five links.",
+     "steps": [
+      "Items tab: add both “Supported by Level 20” lines: Innervate and Concentrated Effect. Add “25% increased Area Damage” and “20% increased Effect of Lightning Ailments”.",
+      "Skills tab: set the skill to Helmet. Turn Added Lightning Damage off.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "With five links and no lines it was {base.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}, with one gem less. The mana cost is {now.manaCostPerSecond|1} each second, and she gets back {now.manaRegenPerSecond|1}. The two lines count as two more links."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/05-righteous-fire.xml",
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "Concentrated Effect",
+         ""
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/cases/05-righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "Case build 5: remove the support line of Concentrated Effect from the Helmet. What does DoT DPS become?",
+     "predict": "First write how much one line on one item can hold.",
+     "steps": [
+      "Items tab: edit “Victory Crest”, and remove the line.",
+      "Read DoT DPS."
+     ],
+     "answer": {
+      "number": "now.raw.TotalDotDPS",
+      "label": "DoT DPS"
+     },
+     "hint": "It was {o.raw.TotalDotDPS}.",
+     "why": "DoT DPS falls by {now.raw.TotalDotDPS % o.raw.TotalDotDPS}. One line on one item holds more than a quarter of the damage. That is as strong as a sixth link."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Five gems do not fit in four sockets. Test each support gem that could leave.",
+   "versions": [
+    {
+     "ask": "The Helmet has both lines, but only four sockets. Which support gem leaves: Added Lightning Damage, Inspiration, Infused Channelling or Increased Critical Damage?",
+     "steps": [
+      "With the skill in the Helmet, turn one support off. Read Hit DPS and the mana cost.",
+      "Do this for all four. Compare the mana cost with Mana Regen."
+     ],
+     "key": "Added Lightning Damage leaves. Hit DPS without it is {a.hitDps}, without Inspiration {i.hitDps}, without Infused Channelling {f.hitDps}, and without Increased Critical Damage {c.hitDps}. Without Inspiration the skill costs {i.manaCostPerSecond|1} each second, and she gets back {i.manaRegenPerSecond|1}. So she could not pay for it. A full answer names the gem, and gives its Hit DPS and the mana cost. An answer that looks only at damage is half."
+    }
+   ],
+   "guide": "… leaves, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The orb chooses by chance. Give it nothing wrong to choose.",
+   "versions": [
+    {
+     "ask": "An Awakener’s Orb joins two Helmets, and keeps one influence line of each. Why should each Helmet have only one influence line?",
+     "steps": [
+      "Read about the orb in [Maxroll: double influence crafting](https://maxroll.gg/poe/crafting/double-influence-crafting).",
+      "Write what happens when one Helmet has two influence lines."
+     ],
+     "key": "The orb keeps one influence line from each item, and chance picks it. With one line on each, it can only pick the right one. With two lines on one Helmet, it picks the wrong one half of the time. Then both Helmets and the orb are gone. All lines without an influence are new anyway, so they do not matter before this step. A full answer says that chance picks, and that one line leaves no wrong choice."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Add three costs, and look which one is large. Then look at the shop.",
+   "versions": [
+    {
+     "ask": "What do both Helmets and the orb cost, and is a finished Helmet cheaper? Craft or buy?",
+     "steps": [
+      "Open [the calculator for the Shaper line](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1082&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0ckludDExIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6WzBdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIyOTMyIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D), then [for the Elder line](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1082&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0ckludDExIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6WzFdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIyOTM5IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read “Expected costs”.",
+      "On the [trade site](https://www.pathofexile.com/trade), read the price of an Awakener’s Orb and of a finished Helmet."
+     ],
+     "key": "The Shaper line: 1 out of 44 tries with Orbs of Alteration. The Elder line: 1 out of 37. So the two lines together cost fewer than a hundred Orbs of Alteration. The Awakener’s Orb is the dear part, and it comes last. After it, all other lines are new, so life and resistances can be bad. Add the orb and the two bases, and compare with a finished Helmet that has good other lines. A full answer has the two odds, the price of the orb and the choice. An answer without a price is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look for one support line that your own Helmet could hold.",
+  "rule": "Never join two influenced items before you count their influence lines."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "One success"
+  },
+  {
+   "number": "5",
+   "from": "The number of the case build"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModExplicit.lua: the first tier of the support lines"
+  },
+  {
+   "number": "18",
+   "from": "PoB src/Data/ModExplicit.lua: the second tier of the support lines"
+  },
+  {
+   "number": "20",
+   "from": "PoB src/Data/ModExplicit.lua: the best tier of the support lines"
+  },
+  {
+   "number": "25",
+   "from": "PoB src/Data/ModExplicit.lua: the area damage on the same line"
+  },
+  {
+   "number": "37",
+   "from": "Craft of Exile calculator on 24 December 2026: Faithful Helmet, Elder, Orb of Alteration, the Concentrated Effect line"
+  },
+  {
+   "number": "44",
+   "from": "Craft of Exile calculator on 24 December 2026: Faithful Helmet, Shaper, Orb of Alteration, the Innervate line"
+  },
+  {
+   "number": "68",
+   "from": "PoB src/Data/ModExplicit.lua: the level of the first tier"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "75",
+   "from": "PoB src/Data/ModExplicit.lua: the level of the second tier"
+  },
+  {
+   "number": "80",
+   "from": "PoB src/Data/ModExplicit.lua: the level of the best Innervate tier"
+  },
+  {
+   "number": "82",
+   "from": "PoB src/Data/ModExplicit.lua: the level of the best Concentrated Effect tier"
+  },
+  {
+   "number": "84",
+   "from": "A choice that is too high"
+  },
+  {
+   "number": "86",
+   "from": "A choice that is too high"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "Maxroll: double influence crafting",
+   "url": "https://maxroll.gg/poe/crafting/double-influence-crafting"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Innervate",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/OnslaughtOnSlayingShocked.webp",
+   "alt": "Innervate"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "Concentrated Effect"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Awakener’s Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TransferOrb.webp",
+   "alt": "Awakener’s Orb"
+  }
+ ]
+}
