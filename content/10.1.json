@@ -1,0 +1,513 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.1",
+ "topic": 10,
+ "title": "Item level, modifier weights and odds",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "w": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  },
+  "t": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "77% increased Spell",
+     "109% increased Spell Damage"
+    ]
+   ]
+  },
+  "g": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+1 to Level",
+     ""
+    ]
+   ]
+  },
+  "r": {
+   "do": [
+    [
+     "pool",
+     "Two-Stone Ring",
+     84,
+     "Suffix",
+     "+(31-35)% to Chaos Resistance"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each modifier has a **modifier weight**. Its odds are its weight, divided by the weight of all modifiers that can come.",
+  "more": [
+   "The item level decides which modifiers are in the list.",
+   "A strong tier has a small weight, so it is rare.",
+   "So look at two things before you craft: is it in the list, and how large is its share?"
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "The prefixes of a wand",
+  "intro": "Move the item level of a Prophecy Wand. The bright block is “+1 to Level of all Lightning Spell Skill Gems”.",
+  "alt": "Blocks for the prefixes that can come on a Prophecy Wand, at five item levels. The bright block keeps its size, and the list grows around it.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Item level",
+    "options": [
+     {
+      "label": "2",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        2,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "Only the weakest tiers are here."
+     },
+     {
+      "label": "20",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        20,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The second and third tiers are in the list now."
+     },
+     {
+      "label": "40",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        40,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The weight of the list has almost doubled."
+     },
+     {
+      "label": "60",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        60,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The new tiers are strong, and their weights are small."
+     },
+     {
+      "label": "75",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        75,
+        "Prefix",
+        "+1 to Level of all Lightning Spell Skill Gems"
+       ]
+      ],
+      "say": "The list grows, but its weight hardly moves."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Prefixes that can come",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Weight of the list",
+    "stat": "pool.total",
+    "digits": 0
+   },
+   {
+    "label": "Share of the bright block",
+    "stat": "pool.share",
+    "digits": 2,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "A wand with item level 84",
+  "lines": [
+   "{w.pool.count} prefixes can come. Together they weigh {w.pool.total}.",
+   "“+1 to Level of all Lightning Spell Skill Gems” weighs {w.pool.weight}.",
+   "So its share is {w.pool.weight} of {w.pool.total}, or {w.pool.share|2}%."
+  ],
+  "result": "A share below 1% means many tries. So first ask if the modifier is worth them."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Open the row, and read the number under “Weight” for one tier.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         84,
+         "Prefix",
+         "(100-109)% increased Spell Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the weight of “(100-109)% increased Spell Damage” on a Prophecy Wand?",
+     "steps": [
+      "Open [Craft of Exile: Prophecy Wand, item level 84](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbWzM4XV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "In “Base Prefixes”, click “#% increased Spell Damage”. Read the row of the tier."
+     ],
+     "answer": {
+      "number": "now.pool.weight",
+      "label": "Weight"
+     },
+     "hint": "It is the last row of that modifier, and it has the smallest number.",
+     "why": "The best tier weighs {now.pool.weight}, and the whole list weighs {now.pool.total}. So it comes {now.pool.share|2}% of the time. The weakest tiers weigh far more. That is why the best tier costs so much."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         84,
+         "Prefix",
+         "(85-99)% increased Spell Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the weight of “(85-99)% increased Spell Damage” on a Prophecy Wand?",
+     "steps": [
+      "Open [Craft of Exile: Prophecy Wand, item level 84](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbWzM4XV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "In “Base Prefixes”, click “#% increased Spell Damage”. Read the row of the tier."
+     ],
+     "answer": {
+      "number": "now.pool.weight",
+      "label": "Weight"
+     },
+     "hint": "It is the last row but one of that modifier.",
+     "why": "The second tier weighs {now.pool.weight}, and the whole list weighs {now.pool.total}. So it comes {now.pool.share|2}% of the time. It is almost as strong as the best tier, and it comes more often."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Read the row “Totals” of the prefixes, under “Tiers”. PoB and the site can differ by one.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         68,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         84,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Set the item level to 68. How many prefixes can come now?",
+     "predict": "First write which tiers you expect to lose: the weak ones or the strong ones.",
+     "steps": [
+      "On the same page, type 68 in the box “ILvl”.",
+      "Read “Totals” at the bottom of “Base Prefixes”."
+     ],
+     "answer": {
+      "number": "now.pool.count",
+      "label": "Prefixes"
+     },
+     "hint": "It was {b.pool.count} at item level 84.",
+     "why": "{now.pool.count} prefixes can come, not {b.pool.count}. The lost ones are the strongest tiers. The “+1” line stays, and its share rises from {b.pool.share|2}% to {now.pool.share|2}%. So a lower item level helps a craft that needs no top tier."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         55,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         84,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Set the item level to 55. How many prefixes can come now?",
+     "predict": "First write which tiers you expect to lose: the weak ones or the strong ones.",
+     "steps": [
+      "On the same page, type 55 in the box “ILvl”.",
+      "Read “Totals” at the bottom of “Base Prefixes”."
+     ],
+     "answer": {
+      "number": "now.pool.count",
+      "label": "Prefixes"
+     },
+     "hint": "It was {b.pool.count} at item level 84.",
+     "why": "{now.pool.count} prefixes can come, not {b.pool.count}. The lost ones are the strongest tiers. The “+1” line stays, and its share rises from {b.pool.share|2}% to {now.pool.share|2}%. So a lower item level helps a craft that needs no top tier."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Set the odds beside the worth. Read the worth in PoB and the odds on the site.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": [
+        [
+         "pool",
+         "Prophecy Wand",
+         84,
+         "Prefix",
+         "(100-109)% increased Spell Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "She wants a better wand. Which line do you chase: Spell Damage at 109%, or “+1 to Level of all Lightning Spell Skill Gems”?",
+     "steps": [
+      "PoB: edit Weapon 1. Change 77% increased Spell Damage to 109%. Read Hit DPS.",
+      "Undo it. Remove the “+1” line, and read Hit DPS again.",
+      "Site: read the weight of both lines."
+     ],
+     "key": "From 77% to 109% Spell Damage, Hit DPS rises by {t.hitDps % base.hitDps}. Without the “+1” line it falls by {g.hitDps % base.hitDps}. The “+1” line weighs {w.pool.weight} and the best Spell Damage tier {o.pool.weight}. So the “+1” line is worth more and comes more often. It is the better target. A full answer gives the worth and the odds of both lines. One of the two is half."
+    }
+   ],
+   "guide": "… is the better target, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare one item level with the item level that a tier needs. Then think about what currency can change.",
+   "versions": [
+    {
+     "ask": "Ring 2 has item level 75. You want “+(31-35)% to Chaos Resistance” on it. Which currency gives it?",
+     "steps": [
+      "PoB: read the item level of Ring 2.",
+      "Site: choose a Two-Stone Ring. Find Chaos Resistance, and read the “ILvl” of its best tier."
+     ],
+     "key": "None. The best tier needs item level 81, and the ring has 75. The item level never changes, so no currency can add that tier to this ring. The best tier for this ring is “+(26-30)% to Chaos Resistance”, from item level 65. So the answer is another ring, with item level 81 or more. A full answer says that no currency works, and says why."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Make ten rings, and count. Your count can differ, so the reason behind it matters.",
+   "versions": [
+    {
+     "ask": "Make ten rare Two-Stone Rings with item level 84. How many have Chaos Resistance? Say if your count fits the weights.",
+     "steps": [
+      "Open [Craft of Exile: Two-Stone Ring, Generate](https://beta.craftofexile.com/?game=poe1&group=13&class=94&item=764&method=13&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvUmluZ3MvUmluZzEyIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibm9ybWFsIiwiaWYiOltdLCJpcCI6W1sxNl1dLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D). Choose “Rare item”.",
+      "Click the picture of the item ten times. Count the rings with Chaos Resistance.",
+      "Read the weight of Chaos Resistance and the “Totals” of the suffixes."
+     ],
+     "key": "Chaos Resistance has six tiers with {r.pool.weight} each. The suffixes weigh {r.pool.total} together. So one suffix is Chaos Resistance about 1.4% of the time. A rare ring has at most three suffixes, so about one ring in 25 has it. A count of none is normal, and one is good luck. Two or more is rare, but it can happen. A full answer gives the count, the weights, and says if they fit."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before your next craft, read the item level of the item. Then find your modifier on Craft of Exile.",
+  "rule": "Find the weight first, and then decide if you craft."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier"
+  },
+  {
+   "number": "2",
+   "from": "An item level of the diagram, and the slot Ring 2"
+  },
+  {
+   "number": "20",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "25",
+   "from": "Three suffixes at 1.4% each"
+  },
+  {
+   "number": "26",
+   "from": "The text of the second tier of Chaos Resistance"
+  },
+  {
+   "number": "30",
+   "from": "The text of the second tier of Chaos Resistance"
+  },
+  {
+   "number": "31",
+   "from": "The text of the best tier of Chaos Resistance"
+  },
+  {
+   "number": "35",
+   "from": "The text of the best tier of Chaos Resistance"
+  },
+  {
+   "number": "40",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "55",
+   "from": "The item level of version 2 of question 2"
+  },
+  {
+   "number": "60",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "65",
+   "from": "PoB src/Data/ModExplicit.lua: the item level of the tier 26 to 30 of Chaos Resistance"
+  },
+  {
+   "number": "68",
+   "from": "The item level of version 1 of question 2"
+  },
+  {
+   "number": "75",
+   "from": "An item level of the diagram, and the item level of Ring 2 in the practice build"
+  },
+  {
+   "number": "77",
+   "from": "The Spell Damage of the wand in the practice build"
+  },
+  {
+   "number": "81",
+   "from": "PoB src/Data/ModExplicit.lua: the item level of the best tier of Chaos Resistance"
+  },
+  {
+   "number": "84",
+   "from": "The item level of the example"
+  },
+  {
+   "number": "85",
+   "from": "The text of the second tier of Spell Damage"
+  },
+  {
+   "number": "99",
+   "from": "The text of the second tier of Spell Damage"
+  },
+  {
+   "number": "100",
+   "from": "The text of the best tier of Spell Damage"
+  },
+  {
+   "number": "109",
+   "from": "The top of the best tier of Spell Damage"
+  },
+  {
+   "number": "1.4",
+   "from": "Six times the weight of one tier, divided by the weight of all suffixes in the engine"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Modifier weight",
+   "meaning": "A number for how often a modifier comes. Its odds are its weight, divided by the weight of all that can come."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Modifiers",
+   "url": "https://poedb.tw/us/Modifiers"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Prophecy Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Wand6.webp",
+   "alt": "Prophecy Wand"
+  },
+  {
+   "name": "Two-Stone Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/SapphireRuby.webp",
+   "alt": "Two-Stone Ring"
+  }
+ ]
+}
