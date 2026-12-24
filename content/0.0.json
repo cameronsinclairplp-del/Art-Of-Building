@@ -130,6 +130,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number that PoB shows beside Total Life. You work nothing out.",
    "versions": [
     {
      "runs": {
@@ -178,6 +179,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Hit DPS, after the change. Do not type how much it fell.",
    "versions": [
     {
      "runs": {
@@ -238,7 +240,7 @@
   },
   {
    "kind": "compare",
-   "guide": "I keep this support gem, because…",
+   "about": "Give Hit DPS without each gem, then your choice and a reason. A choice without the two numbers does not pass.",
    "versions": [
     {
      "runs": {
@@ -266,10 +268,12 @@
      ],
      "key": "Without Added Lightning Damage, Hit DPS falls to {noAdded.hitDps}, which is {noAdded.hitDps % base.hitDps} lower. Without Increased Critical Damage, it falls to {noCrit.hitDps}, which is {noCrit.hitDps % base.hitDps} lower. So keep Increased Critical Damage. The answer passes when it uses both numbers."
     }
-   ]
+   ],
+   "guide": "I keep this support gem, because…"
   },
   {
    "kind": "explain",
+   "about": "Say where each of the two numbers comes from. You need no new number.",
    "versions": [
     {
      "runs": {
@@ -291,6 +295,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Name the damage number that PoB shows for Frostblink, and give it before and after the change. A name without the two numbers does not pass.",
    "versions": [
     {
      "runs": {
