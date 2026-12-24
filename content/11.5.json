@@ -319,11 +319,12 @@
   },
   {
    "kind": "compare",
-   "about": "One prefix of the item is open. The bench can fill it with life, but look at the total life.",
+   "about": "Two of the three lines on this item are one prefix: “+261 to Armour” and “+67 to maximum Energy Shield”. So one prefix is open.",
    "versions": [
     {
      "ask": "“Grey Mantle” has an open prefix. Is “+85 to maximum Life” from the Crafting bench a good use of it?",
      "steps": [
+      "Import the build of this lesson again.",
       "Items tab: add the line. Read Life and Effective Hit Pool.",
       "Try “+159 to maximum Life” in its place."
      ],
@@ -339,7 +340,7 @@
     {
      "ask": "Dense Fossil: “More Defence modifiers, No Life Modifiers”. Why is it right for this item?",
      "steps": [
-      "Read the prefixes of “Grey Mantle”.",
+      "Read the prefixes of “Grey Mantle”. The lines of 261 and 67 are one prefix.",
       "Tree tab: search for “Life Modifiers”. Read the text."
      ],
      "key": "Both of her prefixes are defence: armour with energy shield, and the percent line. The Fossil makes them come more often. It also blocks life, and for most builds that is a loss. Not for her: her Life Mastery works only while the Body Armour has no Life modifier. So the Fossil removes a line that she does not want. A full answer names the defence lines, and says that no life is good for her. An answer that forgets the mastery is half."
@@ -417,6 +418,14 @@
   {
    "number": "159",
    "from": "PoB src/Data/ModExplicit.lua: a high tier of life"
+  },
+  {
+   "number": "261",
+   "from": "The lines of Grey Mantle: builds/README.md, practice build level 92"
+  },
+  {
+   "number": "67",
+   "from": "The lines of Grey Mantle: builds/README.md, practice build level 92"
   }
  ],
  "terms": [],
