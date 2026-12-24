@@ -154,6 +154,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Pick the name in the second box at the top of PoB. The first box shows the class, and that is a different thing.",
    "versions": [
     {
      "runs": {
@@ -224,6 +225,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Total Life, at the new level. Do not type the difference.",
    "versions": [
     {
      "runs": {
@@ -289,7 +291,7 @@
   },
   {
    "kind": "compare",
-   "guide": "When I compare two builds, I read … first, because…",
+   "about": "Name two numbers, with their values at both levels. Then choose one of them and give a reason.",
    "versions": [
     {
      "ask": "Compare her at level {base.level} with her at level {next.level}. Name one number that rose and one that fell. Which one do you look at first, and why?",
@@ -306,10 +308,12 @@
      },
      "key": "Hit DPS rose from {base.hitDps} to {next.hitDps}, and Total Life from {base.life} to {next.life}. Cast Rate, the hits each second, fell from {base.hitsPerSecond} to {next.hitsPerSecond|2}. Chaos Resistance also fell, from {base.resist.chaos}% to {next.resist.chaos}%. A full answer names one number that rose, one that fell, and a reason for the first look. Hit DPS shows how fast she kills. Total Life shows how much she survives. Both pass with a reason."
     }
-   ]
+   ],
+   "guide": "When I compare two builds, I read … first, because…"
   },
   {
    "kind": "explain",
+   "about": "Say what gives her life, and what gives her skill its damage. You need no new number.",
    "versions": [
     {
      "ask": "In the Change question, her level moved Total Life, but not Hit DPS. Why?",
@@ -320,6 +324,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Write five things that you read in PoB. You explain nothing here.",
    "versions": [
     {
      "runs": {
