@@ -444,7 +444,7 @@
       "Take the belt out, and wear Iron Knot again. Look at the ticks of the flasks.",
       "Think: how long does a flask work, and where do its charges come from?"
      ],
-     "key": "The build without the belt has a pool of {base.effectiveHitPool}, with her flasks ticked. With Mageblood and the Amethyst Flask it is {m.effectiveHitPool}. PoB counts a ticked flask as always on. In the game, a flask works for some seconds and then needs charges. Charges come from killing enemies, so a long boss fight can leave her without flasks. With Mageblood the effect never stops, and no button is needed. A full answer says that a tick is not the same as always on."
+     "key": "With Iron Knot, an Amethyst Flask and every flask ticked, the pool is {n.effectiveHitPool}. With Mageblood and the same flasks it is {m.effectiveHitPool}. PoB counts a ticked flask as always on. In the game, a flask works for some seconds and then needs charges. Charges come from killing enemies, so a long boss fight can leave her without flasks. With Mageblood the effect never stops, and no button is needed. A full answer says that a tick is not the same as always on."
     }
    ]
   },
@@ -593,11 +593,14 @@
      },
      "ask": "Step three. With a Bismuth Flask too, she has much resistance above the cap. Change one or two items, and write the whole swap sheet. Is it worth the price today?",
      "steps": [
-      "Put a Bismuth Flask in Flask 3, and an Amethyst Flask in Flask 5. Read what is above the cap.",
-      "Change one or two items that held resistance. Read all numbers and the warnings.",
+      "Put a Bismuth Flask in Flask 3, and an Amethyst Flask in Flask 5. Read the resistances.",
+      "Try Ashes of the Stars as Amulet, and Death Coil from the other build as Ring 2. Read the numbers and warnings.",
       "Look up the price of Mageblood on poe.ninja, and write it with the date."
      ],
-     "key": "After step two: {two.raw.FireResistOverCap}%, {two.raw.ColdResistOverCap}% and {two.raw.LightningResistOverCap}% above the cap for fire, cold and lightning. One way is Ashes of the Stars: Hit DPS {a.hitDps}, pool {a.effectiveHitPool}, chaos resistance {a.resist.chaos}%. Another is Death Coil in Ring 2: Hit DPS {b.hitDps}, pool {b.effectiveHitPool}. Both together: Hit DPS {c.hitDps}, which is {c.hitDps % base.hitDps} above the start, and pool {c.effectiveHitPool}, which is {c.effectiveHitPool % base.effectiveHitPool} below it. A full answer has five parts: the gain, the loss, what must be repaired, the price with a date, and a decision with a reason. “Not worth it now” is a good decision: the same currency can buy several smaller swaps. The marker does not know the price today, and must not judge it."
+     "key": "After step two: {two.raw.FireResistOverCap}%, {two.raw.ColdResistOverCap}% and {two.raw.LightningResistOverCap}% above the cap for fire, cold and lightning. One way is Ashes of the Stars: Hit DPS {a.hitDps}, pool {a.effectiveHitPool}, chaos resistance {a.resist.chaos}%. Another is Death Coil in Ring 2: Hit DPS {b.hitDps}, pool {b.effectiveHitPool}. Both together: Hit DPS {c.hitDps}, which is {c.hitDps % base.hitDps} above the start, and pool {c.effectiveHitPool}, which is {c.effectiveHitPool % base.effectiveHitPool} below it. A full answer has five parts: the gain, the loss, what must be repaired, the price with a date, and a decision with a reason. “Not worth it now” is a good decision: the same currency can buy several smaller swaps. The marker does not know the price today, and must not judge it.",
+     "builds": [
+      "builds/practice/level-97.xml"
+     ]
     }
    ]
   }
