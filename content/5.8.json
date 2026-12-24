@@ -1,0 +1,381 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.8",
+ "topic": 5,
+ "title": "Low life setup",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noArr": {
+   "do": [
+    [
+     "gemOff",
+     "Arrogance"
+    ]
+   ]
+  },
+  "noPain": {
+   "do": [
+    [
+     "click",
+     "Pain Attunement"
+    ]
+   ]
+  },
+  "noShav": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "life": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A low life setup keeps less than half of her life free, and lives on energy shield.",
+  "more": [
+   "Arrogance makes an aura reserve life in the place of mana. So the mana stays free for another aura.",
+   "On low life, the keystone Pain Attunement gives 30% more Spell Damage.",
+   "But chaos damage goes past energy shield, and her life is small.",
+   "So the setup also needs an answer to chaos damage. Here it is a Body Armour."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three parts, one setup",
+  "intro": "Take one part out at a time. See what each part holds, and what breaks without it.",
+  "alt": "Average hit, hit pool, energy shield and chaos maximum hit of the low life build without Pain Attunement or without the Body Armour.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Pain Attunement",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "click",
+        "Pain Attunement"
+       ]
+      ],
+      "say": "Her average hit falls. She still has only a little free life, but now without a reward."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/low-life.xml",
+      "do": [],
+      "say": "The keystone works only on low life."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Shavronne's Wrappings",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ],
+      "say": "Look at the chaos maximum hit. Almost any chaos hit kills her now."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Chaos damage must break the energy shield first."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Average Hit",
+    "stat": "averageHit"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Chaos Max Hit",
+    "stat": "maxHit.chaos"
+   }
+  ]
+ },
+ "example": {
+  "title": "Three ways to live, all at level 92",
+  "lines": [
+   "The life build: {life.life} life, {life.energyShield} energy shield and {life.hitDps} Hit DPS.",
+   "The low life build: {base.life} life, {base.energyShield} energy shield and {base.hitDps} Hit DPS.",
+   "The Effective Hit Pool falls from {life.effectiveHitPool} to {base.effectiveHitPool}."
+  ],
+  "result": "She buys damage with safety, and with much more expensive items."
+ },
+ "build": {
+  "file": "builds/practice/low-life.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Energy Shield",
+    "number": "base.energyShield"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the life that is free, not Total Life. PoB shows it below Total Life.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much of her life is not reserved?",
+     "steps": [
+      "Find Unreserved Life on the side bar.",
+      "Compare it with Total Life."
+     ],
+     "answer": {
+      "number": "now.raw.LifeUnreserved",
+      "label": "Unreserved life"
+     },
+     "hint": "It is less than half of {now.life}.",
+     "why": "Only {now.raw.LifeUnreserved} of {now.life} life is free. Discipline reserves the rest, because Arrogance makes it use life. Less than half is free, so she is on low life all the time."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Discipline"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick Discipline. How much of her life is not reserved then?",
+     "steps": [
+      "Skills tab: untick Discipline.",
+      "Read Unreserved Life on the side bar. Compare it with Total Life."
+     ],
+     "answer": {
+      "number": "now.raw.LifeUnreserved",
+      "label": "Unreserved life"
+     },
+     "hint": "Nothing else reserves life in this build.",
+     "why": "Now all {now.raw.LifeUnreserved} life is free. So she is not on low life any more, and Hit DPS falls by {now.hitDps % base.hitDps}. One defence aura holds the damage of the whole setup."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. Read Unreserved Mana too, because the explanation uses it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Arrogance"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick Arrogance. What does Hit DPS become?",
+     "predict": "Before you change it, write what a gem without damage can do to Hit DPS.",
+     "steps": [
+      "Skills tab: untick Arrogance in the group with Discipline.",
+      "Read Hit DPS on the side bar.",
+      "Read Unreserved Mana and Unreserved Life too."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. Discipline now reserves mana, so all her life is free, and Pain Attunement stops. Unreserved mana is {now.manaUnreserved}. That is below zero, so the game does not let her use all of these auras."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off the Body Armour. What does Hit DPS become?",
+     "predict": "Before you change it, write what a Body Armour for defence can do to Hit DPS.",
+     "steps": [
+      "Items tab: set Body Armour to None.",
+      "Read Hit DPS on the side bar.",
+      "Read Chaos Max Hit too."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be a little lower than {base.hitDps}.",
+     "why": "Hit DPS falls by only {now.hitDps % base.hitDps}. But the chaos maximum hit falls to {now.maxHit.chaos}. So this item is not for damage. It makes the setup possible."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare damage and safety of the two builds. Then choose one for a purpose that you name.",
+   "versions": [
+    {
+     "runs": {
+      "ci": {
+       "build": "builds/practice/chaos-inoculation.xml",
+       "do": []
+      }
+     },
+     "ask": "The low life build and the Chaos Inoculation build have the same level. Which one does she play?",
+     "steps": [
+      "Low life build: write down Hit DPS, Effective Hit Pool and Chaos Max Hit.",
+      "Copy the build code below. It holds the Chaos Inoculation build. Import it to a new build.",
+      "Read the same three numbers there."
+     ],
+     "key": "Low life: {base.hitDps} Hit DPS, a pool of {base.effectiveHitPool}, and a chaos maximum hit of {base.maxHit.chaos}. Chaos Inoculation: {ci.hitDps} Hit DPS, a pool of {ci.effectiveHitPool}, and no chaos damage at all. So low life gives {base.hitDps % ci.hitDps} more damage, and the other one gives {ci.effectiveHitPool % base.effectiveHitPool} more pool. Low life also needs Shavronne’s Wrappings. Both choices pass. Low life passes with bosses or damage as the purpose. Chaos Inoculation passes with safe maps or a small budget as the purpose. The answer must use numbers of both."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Read the line of the item about chaos damage. Then use the chaos maximum hit.",
+   "versions": [
+    {
+     "ask": "Without Shavronne's Wrappings her chaos maximum hit is almost nothing. What does this item do?",
+     "steps": [
+      "Items tab: hold the pointer over the Body Armour. Read its lines.",
+      "Take it off. Read Chaos Max Hit and Energy Shield. Put it back."
+     ],
+     "key": "With the item the chaos maximum hit is {base.maxHit.chaos}, and without it only {noShav.maxHit.chaos}. Chaos damage goes past energy shield and hits life. She has only {base.raw.LifeUnreserved} free life, and her chaos resistance is {base.resist.chaos}%. The item says that chaos damage does not go past energy shield. So the {base.energyShield} energy shield then protects her from chaos too. A full answer says what chaos damage does normally, and that the item stops it."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name three changes, each with the number or line that makes it necessary.",
+   "versions": [
+    {
+     "runs": {
+      "l92": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "The level 92 build has {base.level} levels too, but it lives on life. Which three things must she change to go low life?",
+     "steps": [
+      "Read her life, energy shield and items.",
+      "Compare each part with the low life build."
+     ],
+     "key": "She has {l92.life} life and only {l92.energyShield} energy shield. The low life build has {base.energyShield} energy shield. The changes: 1. Items with energy shield in the place of life, on almost every slot. 2. Arrogance on an aura, so that more than half of her life is reserved. 3. Pain Attunement on the tree, which costs about 5 points from her path. 4. An answer to chaos damage, such as Shavronne’s Wrappings. 5. Points for energy shield in the place of life points. Any three pass, each with its reason. A full answer also says that one change alone makes her weaker, so the setup comes as one step."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Do not go low life in small steps. Collect all the parts first, and test the whole setup in PoB.",
+  "rule": "A low life build needs an answer to chaos damage before anything else."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The place in the list"
+  },
+  {
+   "number": "2",
+   "from": "The place in the list"
+  },
+  {
+   "number": "3",
+   "from": "The place in the list"
+  },
+  {
+   "number": "4",
+   "from": "The place in the list"
+  },
+  {
+   "number": "5",
+   "from": "The place in the list, and the points to Pain Attunement"
+  },
+  {
+   "number": "30",
+   "from": "The line of Pain Attunement: PoB tree data"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Low life",
+   "meaning": "A state with half of her life or less. Reserved life counts as missing."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Shavronne's Wrappings",
+   "url": "https://poedb.tw/us/Shavronnes_Wrappings"
+  },
+  {
+   "name": "poedb: Pain Attunement",
+   "url": "https://poedb.tw/us/Pain_Attunement"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arrogance",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/BloodMagic.webp",
+   "alt": "Arrogance"
+  },
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  }
+ ]
+}
