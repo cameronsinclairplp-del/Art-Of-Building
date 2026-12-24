@@ -1,5 +1,6 @@
 // Where the lessons are, and how to run the engine for them.
-import {readFileSync, readdirSync, writeFileSync, mkdtempSync, existsSync} from 'node:fs';
+import {readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir, availableParallelism} from 'node:os';
 import {execFile} from 'node:child_process';
@@ -29,6 +30,16 @@ const engine = (jobs, dir, i) => new Promise((done, fail) => {
     stdout.includes('RUNS READY') ? done(json(OUT)) : fail(new Error('The engine stopped: ' + (stdout.trim().slice(-600) || err))));
 });
 
+// In a session, a run that was worked out before comes from a memory outside the repo. Its name is made from everything that can change the result:
+// the run, the build file, the engine files and the PoB version. GitHub has no such memory, so it works out every run. AOB_FRESH=1 does the same here.
+const memory = () => {
+  if (process.env.GITHUB_ACTIONS || process.env.AOB_FRESH) return null;
+  const dir = join(process.env.POB_ROOT || '/opt/aob', 'memory'), files = {};
+  try { mkdirSync(dir, {recursive: true}); } catch { return null; }
+  const read = f => files[f] ||= readFileSync(join(ROOT, f), 'utf8'), tools = ['tools/engine/answers.lua', 'tools/engine/engine.lua', 'tools/engine/run.sh', 'tools/setup.sh'].map(read).join('\n');
+  return job => join(dir, createHash('sha256').update(JSON.stringify([job.build, job.do, job.raw]) + tools + read(job.build)).digest('hex') + '.json');
+};
+
 /** Runs every run of these lessons and case studies in the engine, four at a time. Equal runs are done once. Gives { "0.0": { "lesson/base": numbers } }. */
 export async function runAll(list) {
   const jobs = new Map(), wanted = [];
@@ -41,9 +52,15 @@ export async function runAll(list) {
       wanted.push([l.id, key, job.key]);
     }
   }
-  const all = [...jobs.values()], n = Math.min(4, availableParallelism(), Math.ceil(all.length / 6)) || 1, dir = mkdtempSync(join(tmpdir(), 'aob-'));
-  const parts = await Promise.all(Array.from({length: n}, (_, i) => engine(all.filter((_, k) => k % n === i), dir, i)));
-  const got = Object.assign({}, ...parts), out = {};
+  const place = memory(), got = {}, all = [];
+  for (const job of jobs.values()) { const p = place?.(job); if (p && existsSync(p)) got[job.key] = json(p); else all.push(job); }
+  // Each engine gets at most 120 runs, because run.sh stops an engine after five minutes.
+  const dir = mkdtempSync(join(tmpdir(), 'aob-')), n = Math.min(4, availableParallelism()), size = Math.max(6, Math.min(120, Math.ceil(all.length / n)));
+  const parts = Array.from({length: Math.ceil(all.length / size)}, (_, i) => all.slice(i * size, (i + 1) * size));
+  let next = 0;
+  await Promise.all(Array.from({length: n}, async () => { while (next < parts.length) { const i = next++; Object.assign(got, await engine(parts[i], dir, i)); } }));
+  if (place) for (const job of all) if (!got[job.key].error) save(place(job), got[job.key]);
+  const out = {};
   for (const [id, key, job] of wanted) {
     if (got[job].error) throw new Error(`Lesson ${id}, run ${key}: ${got[job].error}`);
     (out[id] ||= {})[key] = got[job];

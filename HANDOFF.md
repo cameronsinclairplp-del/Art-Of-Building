@@ -22,7 +22,7 @@ Step 9: topic 4, lessons 4.1 to 4.8 and 4.10 to 4.12, its topic check, and case 
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 8 is finished. Step 9 has not started.
+Step 9 has started. The engine changes for topic 4 are in. No lesson of step 9 is live yet.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -84,6 +84,9 @@ Step 8 is finished. Step 9 has not started.
 - A topic check is five entries in `check` of its topic in content/course.json. src/Check.tsx makes the page from version 2 of question 1 or 2 of five lessons. docs/PATTERNS.md says how to add one, and `npm run check` says when a finished topic has none.
 - New in step 8: the reading `["chain"]` gives the links of the damage sum for the main damage type: `chain.base`, `increased`, `moreAll`, `moreOwn`, `more`, `enemy`, `resist`, `pen`, `left`, `taken`, `critMultiplier`, `critChance` and `speed`. `["chain", "Fire"]` reads another type. In a diagram, put it in each option of the first control. The diagram has one more view, `circle`.
 - New changes in step 7: `part` sets the Skill Part of the main skill, whatever its name is. `flaskOff` removes the tick of one flask. docs/plan/README.md calls that change "flask".
+
+- New in step 9: `sockets` gives an item other socket colours and links (`["sockets", "Body Armour", "B-R-B-B-B W"]`), `imbued` sets the box "Imbued Support" of a slot, and the reading `gemLine` gives one number of a line on a gem (`["gemLine", "Added Lightning Damage", "Lightning Damage", 2]`).
+- In a session, `npm run answers` and `npm run check` keep each engine result in /opt/aob/memory. The name of a result is made from the run, the build file, the engine files and the setup. So a change in one of them makes the engine work it out again. GitHub has no memory and works out every run. `AOB_FRESH=1 npm run check` does the same here, in about 7 minutes.
 
 ## How the practice builds work
 - tools/builds/defs.lua holds each build: gems, items, ticks, the cause of each tick, purpose, cost level and one good choice. tools/builds/trees.lua holds the trees. `bash tools/builds/make.sh` makes everything again in about 20 seconds.

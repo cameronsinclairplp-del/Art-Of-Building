@@ -160,6 +160,50 @@ function M.line(slot, text)
   error("no modifier on " .. slot .. " with: " .. text)
 end
 
+-- Sets the colours and links of the sockets of an item: M.sockets("Body Armour", "B-R-B-B-B W"). A space cuts the link. W is a white socket.
+function M.sockets(slot, text)
+  local item = assert(build.itemsTab.items[build.itemsTab.slots[slot].selItemId], "no item in " .. slot)
+  local list, group = {}, 0
+  for colour, sep in text:gmatch("(%a)([- ]?)") do list[#list + 1] = { color = colour, group = group }; if sep ~= "-" then group = group + 1 end end
+  assert(#list > 0, "no sockets: " .. text); item.sockets = list; item:BuildAndParseRaw(); refresh()
+end
+-- The sockets of an item, as text: "B-R-B-B-B-B".
+function M.socketText(slot)
+  local item, t = assert(build.itemsTab.items[build.itemsTab.slots[slot].selItemId], "no item in " .. slot), ""
+  for i, s in ipairs(item.sockets) do t = t .. s.color .. (item.sockets[i + 1] and (item.sockets[i + 1].group == s.group and "-" or " ") or "") end
+  return t
+end
+
+-- Every line that PoB shows when the pointer is over a gem: its tags, cost, times, requirements and texts.
+function M.gemText(name)
+  local found
+  each(function(gem) if gem.nameSpec == name then found = found or gem end end)
+  assert(found, "no gem: " .. name)
+  local tip = new("Tooltip"):Tooltip(); LoadModule("Classes/GemTooltip").AddGemTooltip(tip, build, found)
+  local out = {}
+  for _, l in ipairs(tip.lines) do if l.text then for part in StripEscapes(l.text):gmatch("[^\n]+") do out[#out + 1] = part end end end
+  return out
+end
+
+-- Reads one number of a line on a gem: M.gemLine("Added Lightning Damage", "Lightning Damage", 2) reads its second number.
+function M.gemLine(name, text, n)
+  for _, l in ipairs(M.gemText(name)) do
+    if l:find(text, 1, true) then
+      local at = 0
+      for x in l:gmatch("%d+%.?%d*") do at = at + 1; if at == (n or 1) then return tonumber(x) end end
+    end
+  end
+  error("no number " .. (n or 1) .. " on " .. name .. " with: " .. text)
+end
+
+-- Gives the gems in a slot one more support gem at level 1, the box "Imbued Support" in the Skills tab: M.imbued("Body Armour", "Concentrated Effect").
+function M.imbued(slot, name)
+  local tab = build.skillsTab
+  local gem = assert(tab:FindImbuedSupport(name), "no support gem: " .. name)
+  for _, group in ipairs(tab.socketGroupList) do if group.slot == slot then group.imbuedSupport = gem.name end end
+  tab.imbuedSupportBySlot[slot] = gem.grantedEffect; refresh()
+end
+
 -- Clicks one point on the tree, by its name or its number. PoB also takes the path to it, or drops what is behind it.
 function M.click(which)
   local found

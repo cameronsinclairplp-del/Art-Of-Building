@@ -4,7 +4,7 @@ local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
 local json = require("dkjson")
 local changes = {
-  main = E.main, part = E.part, flaskOff = E.flaskOff, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique,
+  main = E.main, part = E.part, flaskOff = E.flaskOff, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique, sockets = E.sockets, imbued = E.imbued,
   custom = function(how) assert(how == "off", 'write ["custom", "off"]'); E.customOff() end,
   -- A case study lets the learner type one modifier in the Custom Modifiers box. A practice build has none.
   typeModifier = function(text) E.config({ customMods = text }) end,
@@ -37,23 +37,25 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite, chain
+    local pool, line, ignite, chain, gemLine
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
       -- "line" changes nothing. It reads the number of a modifier on an item: ["line", "Belt", "to Lightning Resistance"].
+      -- "gemLine" changes nothing. It reads a number of a line on a gem: ["gemLine", "Added Lightning Damage", "Lightning Damage", 2] is the second number.
       -- "ignite" changes nothing. It reads what goes into the ignite: ["ignite"].
       -- "chain" changes nothing. It reads the links of one hit, and what is left of the enemy's resistance: ["chain"] or ["chain", "Fire"].
       if step[1] == "ignite" then ignite = true
       elseif step[1] == "chain" then chain = step[2] or "Lightning"
       elseif step[1] == "pool" then pool = E.pool(unpack(step, 2))
       elseif step[1] == "line" then line = E.line(unpack(step, 2))
+      elseif step[1] == "gemLine" then gemLine = E.gemLine(unpack(step, 2))
       else
         local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
         change(unpack(step, 2))
       end
     end
     local s, o = E.stats(), E.raw()
-    s.pool, s.line, s.inIgnite = pool, line, ignite and inIgnite(o) or nil
+    s.pool, s.line, s.inIgnite, s.gemLine = pool, line, ignite and inIgnite(o) or nil, gemLine
     s.chain = chain and E.chain(chain) or nil
     -- The numbers in the boxes of the Configuration tab.
     s.config = {}
