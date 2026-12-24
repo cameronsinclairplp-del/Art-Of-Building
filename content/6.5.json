@@ -28,7 +28,7 @@
  "diagram": {
   "view": "tiles",
   "title": "Pull out one jewel",
-  "intro": "Six cluster jewels hang on two Large ones. Pull one out. Everything behind it goes too.",
+  "intro": "She has six cluster jewels: two Large ones, and four that hang on them. Pull one out. Everything behind it goes too.",
   "alt": "Hit DPS, effective hit pool and block chance of the level 97 build without one of its cluster jewels.",
   "controls": [
    {
@@ -214,7 +214,8 @@
       "label": "Effective Hit Pool"
      },
      "hint": "It must be lower than {base.effectiveHitPool}.",
-     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool} for only {base.points - now.points} points. The jewel gives lightning resistance on its small point, and her resistance falls from {base.resist.lightning}% to {now.resist.lightning}%."
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool} for only {base.points - now.points} points. The jewel gives lightning resistance on its small point, and her resistance falls from {base.resist.lightning}% to {now.resist.lightning}%.",
+     "about": "Type the new Effective Hit Pool. Also look at the resistances, because the explanation uses them."
     },
     {
      "runs": {
@@ -238,7 +239,8 @@
       "label": "Effective Hit Pool"
      },
      "hint": "It must be lower than {base.effectiveHitPool}.",
-     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool} for {base.points - now.points} points. A Cobalt Jewel in its socket goes too, and with it a part of her energy shield."
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool} for {base.points - now.points} points. A Cobalt Jewel in its socket goes too, and with it a part of her energy shield.",
+     "about": "Type the new Effective Hit Pool. Also look at Energy Shield, because the explanation uses it."
     }
    ]
   },
@@ -292,7 +294,7 @@
   },
   {
    "kind": "transfer",
-   "about": "Name points on the tree that give little for their number. A Large jewel needs about ten of them.",
+   "about": "Name one group of points, how many points it is, and its loss. A Large jewel needs about ten points in all.",
    "versions": [
     {
      "runs": {
@@ -319,11 +321,11 @@
        ]
       }
      },
-     "ask": "The level 92 build has no cluster jewel. Which points would she give up to use a Large one?",
+     "ask": "The level 92 build has no cluster jewel. Name one group of points that she could give up for a Large one. What does she lose?",
      "steps": [
-      "Tree tab: remove groups of points, one group at a time.",
-      "Write the points and the loss of each group.",
-      "Collect about ten points with small losses."
+      "Tree tab: click a notable at the end of a path, far from her other points. The points behind it go too.",
+      "Write the points and the loss of the group. Undo it with Ctrl + Z.",
+      "Do this with two or three groups. Choose the one with the smallest loss for each point."
      ],
      "key": "A Large jewel costs its socket, the path to it, and about four to eight points inside. So she needs about ten points. The best to give up are far from her other points and give one thing only. Example: without Juggernaut she uses {h.points - y.points} fewer points, and the Effective Hit Pool falls by {y.effectiveHitPool % h.effectiveHitPool}. Without Barbarism it is {h.points - x.points} fewer, for {x.effectiveHitPool % h.effectiveHitPool}. An answer passes with one group of points, their number, and the loss from a test. It must say that the jewel must give more than this loss."
     }
