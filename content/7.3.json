@@ -73,7 +73,7 @@
         "Hexproof"
        ]
       ],
-      "say": "Slower: her curses do nothing."
+      "say": "Slower and more dangerous: her curses do nothing, and one of them, Enfeeble, protects her."
      },
      {
       "label": "Enemy Inc Damage",
@@ -133,7 +133,7 @@
         "of Stasis"
        ]
       ],
-      "say": "Her mana does not come back. Look at the last number."
+      "say": "Her mana and her energy shield do not come back. Look at the last number."
      },
      {
       "label": "Enemy takes red. Extra Crit Damage",
@@ -200,7 +200,7 @@
  "questions": [
   {
    "kind": "find",
-   "about": "Type the Effective Hit Pool with one prefix on the map.",
+   "about": "Type the Effective Hit Pool with one line on the map. PoB sorts the lines into prefixes and suffixes, the two kinds.",
    "versions": [
     {
      "runs": {
@@ -225,7 +225,7 @@
       "label": "Effective Hit Pool"
      },
      "hint": "It must be lower than {base.effectiveHitPool}.",
-     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool}, and Hit DPS stays. The enemies deal 25% more damage in a red map, so each hit takes a larger part of her."
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool}, and Hit DPS stays. The enemies deal 25% more damage in a red map, a map of a high tier. So each hit takes a larger part of her."
     },
     {
      "runs": {
@@ -255,7 +255,7 @@
       "label": "Effective Hit Pool"
      },
      "hint": "It must be lower than {before.effectiveHitPool}.",
-     "why": "The pool falls by {now.effectiveHitPool % before.effectiveHitPool}, and Hit DPS stays. The enemies deal 25% more damage in a red map, so each hit takes a larger part of her."
+     "why": "The pool falls by {now.effectiveHitPool % before.effectiveHitPool}, and Hit DPS stays. The enemies deal 25% more damage in a red map, a map of a high tier. So each hit takes a larger part of her."
     }
    ]
   },
@@ -393,7 +393,10 @@
       "Test the line in both builds.",
       "Skills tab: look for curse gems in both builds."
      ],
-     "key": "The level 70 build stays at {a.hitDps} Hit DPS. The level 92 build falls by {b.hitDps % h.hitDps}. Hexproof enemies cannot get a Hex, and Conductivity of the level 92 build is a Hex. Its other curse, Assassin’s Mark, is a Mark, so it still works. The level 70 build has no curse at all, so it has nothing to lose. A full answer names the curse of the level 92 build."
+     "key": "The level 70 build stays at {a.hitDps} Hit DPS. The level 92 build falls by {b.hitDps % h.hitDps}. Hexproof enemies cannot get a Hex, and Conductivity of the level 92 build is a Hex. Its other curse, Assassin’s Mark, is a Mark, so it still works. The level 70 build has no curse at all, so it has nothing to lose. A full answer names the curse of the level 92 build.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
@@ -434,14 +437,14 @@
       "Read Hit DPS, Effective Hit Pool and the elemental maximum hits.",
       "Compare them with the numbers of the level 70 build."
      ],
-     "key": "Hit DPS falls from {h.hitDps} to {x.hitDps}, the pool from {h.effectiveHitPool} to {x.effectiveHitPool}, and the lowest elemental maximum hit from {h.lowestElementalMaxHit} to {x.lowestElementalMaxHit}. The two defence lines multiply. But she is still far stronger than the level 70 build, with a pool of {base.effectiveHitPool}, and that build runs maps too. So yes, with care for elemental hits of the boss. A “no” passes when it names the lowest elemental maximum hit and a boss that hits harder. A full answer has two numbers after the change and a clear decision."
+     "key": "Hit DPS falls from {h.hitDps} to {x.hitDps}, the pool from {h.effectiveHitPool} to {x.effectiveHitPool}, and the lowest elemental maximum hit from {h.lowestElementalMaxHit} to {x.lowestElementalMaxHit}. The two defence lines multiply. Her pool and her damage are still far above the level 70 build, which has a pool of {base.effectiveHitPool} and runs maps too. But her lowest elemental maximum hit is now below the {base.lowestElementalMaxHit} of that build. So yes, with care for elemental hits of the boss. A “no” passes when it names the lowest elemental maximum hit and a boss that hits harder. A full answer has two numbers after the change and a clear decision."
     }
    ]
   }
  ],
  "game": {
   "task": "Write down the three map lines that your build cannot do. Read each map for them.",
-  "rule": "When only one line is bad, use an orb and roll the map again."
+  "rule": "When one of the three is on the map, use an orb and roll the map again."
  },
  "facts": [
   {
@@ -473,6 +476,10 @@
   {
    "name": "Map modifier",
    "meaning": "A line on a map. It changes the enemies or the player in that map."
+  },
+  {
+   "name": "Hex",
+   "meaning": "A curse that works on every enemy in an area. A Mark is the other kind, for one enemy."
   }
  ],
  "sources": [
