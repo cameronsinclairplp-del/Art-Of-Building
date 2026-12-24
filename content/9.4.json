@@ -21,6 +21,16 @@
      "builds/practice/level-92.xml"
     ]
    ]
+  },
+  "m2": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "borrow",
+     "Helmet",
+     "builds/practice/level-92.xml"
+    ]
+   ]
   }
  },
  "idea": {
@@ -68,7 +78,7 @@
         "builds/practice/level-92.xml"
        ]
       ],
-      "say": "One line of these Gloves is for damage."
+      "say": "Both pairs have the same line for damage, so Hit DPS stays. Read fire resistance."
      },
      {
       "label": "The Boots of the level 92 build",
@@ -91,7 +101,7 @@
         "builds/practice/level-92.xml"
        ]
       ],
-      "say": "Read chaos resistance and Life."
+      "say": "Chaos resistance is better. Read the mana cost and the regeneration."
      }
     ]
    }
@@ -161,7 +171,11 @@
       }
      },
      "hint": "One of the three is on both rings. One is only on the new ring.",
-     "why": "Twin Coil has “+92 to maximum Life”, and Death Coil has no life. Both have fire resistance, and only Death Coil has cast speed. She also loses Dexterity and chaos resistance."
+     "why": "Twin Coil has “+92 to maximum Life”, and Death Coil has no life. Both have fire resistance, and only Death Coil has cast speed. She also loses Dexterity and chaos resistance.",
+     "about": "Two rings, line against line. Look for a line of the old ring that the new ring does not have.",
+     "builds": [
+      "builds/practice/level-97.xml"
+     ]
     },
     {
      "runs": {
@@ -194,7 +208,11 @@
       }
      },
      "hint": "Two of the three are on both items.",
-     "why": "Tin Brow has “+33% to Fire Resistance”, and Still Crown has none. Both have life and cold resistance, and Still Crown has more of both. So the better item still leaves a hole."
+     "why": "Tin Brow has “+33% to Fire Resistance”, and Still Crown has none. Both have life and cold resistance, and Still Crown has more of both. So the better item still leaves a hole. She can wear it from level {m2.itemLevelNeeded}.",
+     "about": "Two helmets, line against line. Look for a line of the old helmet that the new one does not have.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
@@ -226,7 +244,10 @@
       "label": "Chaos Max Hit"
      },
      "hint": "It is much lower than {base.maxHit.chaos}.",
-     "why": "It falls by {now.maxHit.chaos % base.maxHit.chaos}. Chaos resistance goes from {base.resist.chaos}% to {now.resist.chaos}%, because one line left. Life went down too. And {now.dex} Dexterity is under the {now.dexNeeded} that her gems need."
+     "why": "It falls by {now.maxHit.chaos % base.maxHit.chaos}. Chaos resistance goes from {base.resist.chaos}% to {now.resist.chaos}%, because one line left. Life went down too. And {now.dex} Dexterity is under the {now.dexNeeded} that her gems need.",
+     "builds": [
+      "builds/practice/level-97.xml"
+     ]
     },
     {
      "runs": {
@@ -257,7 +278,10 @@
       "label": "Fire Max Hit"
      },
      "hint": "It is lower than {o.maxHit.fire}.",
-     "why": "It falls by {now.maxHit.fire % o.maxHit.fire}. Fire resistance goes from {o.resist.fire}% to {now.resist.fire}%, because Tin Brow held it. Armour more than doubles, and life rises, but this hole is open."
+     "why": "It falls by {now.maxHit.fire % o.maxHit.fire}. Fire resistance goes from {o.resist.fire}% to {now.resist.fire}%, because Tin Brow held it. Armour more than doubles, and life rises, but this hole is open. She also needs level {now.itemLevelNeeded} to wear it.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
@@ -313,7 +337,10 @@
       "Import the level 70 build, and give it Still Crown.",
       "Read Armour, Fire Resistance and Fire Max Hit before and after."
      ],
-     "key": "Armour rises from {o.raw.Armour} to {h.raw.Armour}, and Hit DPS rises by {h.hitDps % o.hitDps}. But fire resistance falls from {o.resist.fire}% to {h.resist.fire}%, and the cap is {o.resist.fire}%. Fire Max Hit falls by {h.maxHit.fire % o.maxHit.fire}. The old Helmet held fire resistance, and the new one has none. So the swap is good only together with a repair, such as fire resistance on another item. A full answer names the line that left and the resistance that fell under the cap."
+     "key": "Armour rises from {o.raw.Armour} to {h.raw.Armour}, and Hit DPS rises by {h.hitDps % o.hitDps}. But fire resistance falls from {o.resist.fire}% to {h.resist.fire}%, and the cap is {o.resist.fire}%. Fire Max Hit falls by {h.maxHit.fire % o.maxHit.fire}. The old Helmet held fire resistance, and the new one has none. So the swap is good only together with a repair, such as fire resistance on another item. She also needs level {h.itemLevelNeeded} to wear it. A full answer names the line that left and the resistance that fell under the cap.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
@@ -351,9 +378,12 @@
      "ask": "The level 70 build can have the Gloves or the wand of the level 92 build, one now and one later. Which one first?",
      "steps": [
       "Give it the Gloves. Read Hit DPS, the resistances and the attributes. Then put its own Gloves back.",
-      "Give it Storm Needle in Weapon 1. Read Hit DPS and the mana cost."
+      "Give it Storm Needle in Weapon 1. Read Hit DPS, the mana cost, Intelligence and the warnings."
      ],
-     "key": "The Gloves: Hit DPS rises by {g.hitDps % o.hitDps}, and the pool by {g.effectiveHitPool % o.effectiveHitPool}. No resistance falls under the cap, and Dexterity rises to {g.dex}. The wand: Hit DPS rises by {w.hitDps % o.hitDps}, and the mana cost goes from {o.manaCostPerSecond} to {w.manaCostPerSecond} per second, still below {w.manaRegenPerSecond}. Both orders pass with a reason. The wand gives more damage and breaks nothing. The Gloves give almost as much, and some defence too. A full answer gives both gains and checks that nothing breaks. The price can decide too."
+     "key": "The Gloves: Hit DPS rises by {g.hitDps % o.hitDps}, and the pool by {g.effectiveHitPool % o.effectiveHitPool}. No resistance falls under the cap, and Dexterity rises to {g.dex}. The wand: Hit DPS rises by {w.hitDps % o.hitDps}, and the mana cost goes from {o.manaCostPerSecond} to {w.manaCostPerSecond} per second, still below {w.manaRegenPerSecond}. But the wand needs {w.intNeeded} Intelligence, and she has {w.int}. So the Gloves come first: they break nothing, and give some defence too. The wand can come first only with a repair for Intelligence. A full answer gives both gains and finds the missing Intelligence. The price can decide too.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   }
