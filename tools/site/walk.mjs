@@ -218,7 +218,7 @@ async function check(t, scheme) {
     await page.getByText(i === miss ? 'Right.' : 'Right, first try.', {exact: true}).waitFor(); await see(`${miss === undefined ? 'again-' : ''}${i + 1}`); await button(i + 1 < t.check.length ? 'Next' : 'See your results').click();
   } };
   try {
-    await page.goto(`${SITE}#/`); await page.getByRole('link', {name: `Topic check ${t.id}`}).click(); await page.getByRole('heading', {level: 1, name: 'Do you know this topic already?'}).waitFor(); await see('0'); await button('Start the check').click();
+    await page.goto(`${SITE}#/`); await page.getByRole('link', {name: `Topic check ${t.id}`, exact: true}).click(); await page.getByRole('heading', {level: 1, name: 'Do you know this topic already?'}).waitFor(); await see('0'); await button('Start the check').click();
     await all(0); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await see('less');
     const shown = await page.locator('main .lessons li').count(); if (shown !== t.check[0].lessons.length) problem(`${who}: it shows ${shown} lessons, and ${t.check[0].lessons.length} are right`);
     await page.reload(); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await button('Do the check again').click();
