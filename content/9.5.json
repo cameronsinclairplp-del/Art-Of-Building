@@ -51,7 +51,7 @@
         "Ashes of the Stars, Onyx Amulet"
        ]
       ],
-      "say": "Hit DPS rises. Read chaos resistance and Life too."
+      "say": "Hit DPS rises. Read Life and Dexterity too."
      },
      {
       "label": "Crown of the Inward Eye, for the Helmet",
@@ -75,7 +75,7 @@
         "The Tides of Time, Vanguard Belt"
        ]
       ],
-      "say": "Read Life and the resistances. The old Belt had both."
+      "say": "Read Life and Strength. She must also wait for the level of this belt."
      },
      {
       "label": "Shavronne’s Wrappings, for the Body Armour",
@@ -277,6 +277,7 @@
      },
      "ask": "Crown of the Inward Eye for the Helmet, or The Tides of Time for the Belt. Which one is easier to repair?",
      "steps": [
+      "Import the build of this lesson again.",
       "Wear one of them. Read Hit DPS, Cold Resistance, Chaos Resistance and the pool.",
       "Put the old item back, and do the same with the other one."
      ],
@@ -322,12 +323,15 @@
        ]
       }
      },
-     "ask": "Shimmeron makes this build weaker. But the level 97 build wears it, and loses much without it. Why?",
+     "ask": "Shimmeron gives this build less damage. But the level 97 build wears it, and loses much without it. Why?",
      "steps": [
       "Wear Shimmeron here. Read Hit DPS and the maximum of Power Charges.",
       "Import the level 97 build. Read its Power Charges, and set Weapon 1 to None."
      ],
-     "key": "Here Hit DPS falls by {s.hitDps % base.hitDps} with Shimmeron. The level 97 build loses {n.hitDps % o.hitDps} without a wand. Nearly every line of Shimmeron says “per Power Charge”. This build has {base.raw.PowerChargesMax} at most, and {s.raw.PowerChargesMax} with the wand. The level 97 build has {o.raw.PowerChargesMax}. So the same line is worth much more there. The rare wand of this build has spell damage and cast speed, which work without charges. A full answer names the Power Charges and gives both counts."
+     "key": "Here Hit DPS falls by {s.hitDps % base.hitDps} with Shimmeron. The level 97 build loses {n.hitDps % o.hitDps} without a wand. Nearly every line of Shimmeron says “per Power Charge”. This build has {base.raw.PowerChargesMax} at most, and {s.raw.PowerChargesMax} with the wand. The level 97 build has {o.raw.PowerChargesMax}. So the same line is worth much more there. The rare wand of this build has spell damage and cast speed, which work without charges. A full answer names the Power Charges and gives both counts.",
+     "builds": [
+      "builds/practice/level-97.xml"
+     ]
     }
    ]
   },
