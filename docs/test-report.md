@@ -89,3 +89,43 @@ Note on method: the engine numbers for the lessons were run before the keys were
 ### Could not test
 - Everything that needs the PoB window: tooltips on gems and items, breakdown boxes (3.3 question 1, 3.6 and 3.7 "Effective DPS Mod" box), Calcs box and row names, search rings on the tree, the unique item list, "Craft item..." (3.10), the Configuration search box and whether "Have you Hit Recently?" shows (3.10 question 4). For 3.3 question 1 I worked out the multiplier as Cast Rate divided by 5. For 3.10 question 3 I equipped a Silver Flask from text.
 - The diagrams were not clicked. I checked the 3.9 and 3.12 states in the engine, not all the others. The 3.5 worked example pulse numbers were not run.
+
+## Topic 4: Skill gems and supports
+Lessons done: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12. Case study: C4.
+Answers that matched the key: 56 of 56 (all number and choice answers). The written keys also agree with the engine numbers. The problems are in the screen texts and steps.
+
+### Wrong
+- 4.5, question 2 version 1, step 4: "Untick the gem" stays. PoB keeps the box unticked when the gem name is changed (read in SkillsTab.lua). Question 3 then puts Concentrated Effect into an unticked socket, so the learner reads 4,557,720 (empty) and not 6,473,380. Question 4 has the same trap. Repair: add "Tick the box again and put Added Lightning Damage back".
+- 4.8, question 5, steps 2 and 3: step 2 unticks Faster Casting, step 3 puts Controlled Destruction in that socket, still unticked. The learner reads 476,127 and 100% crit, not 238,047 and 20.2%. Repair: add "tick the box" to step 3.
+- 4.10, question 2 version 1: the steps leave Marylene's Fallacy on and Increased Critical Damage unticked. Questions 3 and 4 use the original build. Hit DPS is then 4,590,270 and not 5,578,230. Repair: add a step that imports the build again.
+- 4.1, question 1 version 1 (question, hint, why): "The gem says Cost: 2 Mana". The tooltip in PoB says "Cost: 3 Mana" (the gem is level 6 plus 2 from the weapons, so level 8). The answer 5 is right. Repair: take the number from the tooltip of the build (3).
+- 4.4, worked example, last lines: "Added damage does not fall with the gem level." It does. Effectiveness of Added Damage is 190% at level 20 and 180% at level 19, so the added damage in each hit falls by about 5%. Repair: "Added damage falls only a little, because damage effectiveness falls from 190% to 180%."
+- 4.3, worked example (and the steps of question 5): the reason given is "Arc has only 731 base damage, Lightning Tendrils has 1,046". This is not the cause. Per 100% effectiveness Arc has more base (731 / 1.2 = 609) than the level 70 skill (1,046 / 1.9 = 550), and about the same as the level 92 skill (1,192 / 1.9 = 627), yet Arc loses more. The cause (as the question 5 key says) is that other sources add damage in the Tendrils builds (33 to 666 in level 70, 32 to 612 in level 92) and none in the Arc build. The question and its steps point only to base damage, so the learner cannot find the key's reason. Repair: name the added damage from other sources in the example, and add a step in question 5 that shows it.
+- 4.11, question 2 version 2: "Hit DPS does not move here." It moves: 597,927 to 625,608, because Faster Casting quality gives cast speed. The "why" text says it rises. Repair: "Hit DPS moves too. Type the mana cost."
+- 4.6, question 1 version 2: "Choose one support gem", but the right choice is Ethereal Knives, which is the skill gem. No green support gem is in the group. Repair: "Choose one gem."
+- 4.7, question 1 version 2: the question asks which gem lowers the damage she takes, but "What this asks" says "Choose the gem whose text names mana regeneration. The other gems change only the cost." This is the text of version 1. Repair: write its own text.
+- 4.10, question 2 version 2: "Type Hit DPS after both changes. Then compare the loss with the loss before the new item." This version has one change and no item. Repair: write its own text.
+- 4.8, question 1 version 2: "What this asks: Choose the line that is on the gem Elemental Focus or Controlled Destruction. Only one line is really there." Two choices are on those gems: "cannot inflict Elemental Ailments" (Elemental Focus) and "less Critical Strike Chance" (Controlled Destruction). Repair: "Choose the line on Controlled Destruction."
+- 4.12, question 1 version 2 (question and why): "Choose the only gem that can support the skill." Brutality also can: its text is "Supports any skill that deals damage". The why says the others need physical damage, a projectile or channelling, but Brutality needs none of these. It only removes the damage. Repair: ask for "the only gem that helps", or change the choice.
+- 4.2, diagram, Freezing Pulse: "has the best critical strike chance on the gem: 7.5%". Ice Nova, in the same diagram, also has 7.5%. Repair: "Freezing Pulse and Ice Nova have the best: 7.5%."
+
+### Unclear
+- 4.3 question 3 swaps Added Lightning Damage for Faster Casting and never puts it back. Question 5 then says to untick Added Lightning Damage in the level 92 build. Add "import again".
+- 4.2 question 2 leaves Lightning Tendrils in the build; question 3 starts "With Arc". 4.12 question 3 leaves Spell Echo in the socket of Inspiration; question 4 then tests in another socket. Add a restore step to both.
+- 4.1: "At gem level 6" and "Set the gem to level 20", but the tooltip shows "Level: 8" and "Level: 22". Added levels are taught only in 4.4. One line in 4.1 would help.
+- 4.10 question 4: the question speaks of two gems with "more" damage, but the steps untick Added Lightning Damage and Increased Critical Damage. Neither gives "more" damage.
+- 4.10 question 5: the test removes Arcane Surge to add Faster Casting. Hits per second rise (4.42 to 5.03) and the loss comes mostly from Arcane Surge, so the test does not show that a second speed gem is weak. The key says "the second build is best", which can mean the build with both gems; write "the build with Spell Echo only".
+- 4.11 question 5, step 2: "Import the Ethereal Knives build of lesson 4.5". The practice build of 4.5 is level 92, not Ethereal Knives. Point to the build in 4.12, or give a copy button.
+- 4.4 question 5: speaks of "the Righteous Fire build", but no step gives that build. The learner can only reason from the poedb page.
+- 4.4 ("Vaal Orb") and 4.11 ("corrupts the gem"): "corrupted" and "Vaal Orb" are not explained, and I found neither word in topics 0 to 3.
+
+### Too hard
+None.
+
+### Could not test
+- Screen actions in PoB: import box, hover and Alt quality line (4.6 question 4), item colour boxes, the Uniques list and "Add to build", the Imbued Support box and its x.
+- The unticked-box problem is from reading the PoB code, not from clicking.
+- Trade prices (4.4 question 3), poedb pages, and game facts that PoB does not hold (Soul Core, white sockets, price or drop of gems).
+- The course diagrams in a browser. Their start values and key claims I ran in the engine.
+
+Checked in the engine: every number and choice question in all versions, the written question tests, all "See it move" and worked example numbers, gem tooltips, and the C4 questions.
