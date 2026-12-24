@@ -9,6 +9,8 @@ local changes = {
   -- A case study lets the learner type one modifier in the Custom Modifiers box. A practice build has none.
   typeModifier = function(text) E.config({ customMods = text }) end,
   takeOffJewel = E.takeOffJewel,
+  -- One line of an item: ["setLine", "Ring 2", "a part of the old line", "the new line"]. See engine.lua for each of these.
+  setLine = E.setLine, base = E.base, catalyst = E.catalyst, borrow = E.borrow, variant = E.variant, set = E.set, move = E.move, fullDps = E.fullDps, boss = E.boss,
   config = function(name, value) E.config({ [name] = value }) end,
   gemLevel = function(name, n) E.gem(name, { level = n }) end,
   gemQuality = function(name, n) E.gem(name, { quality = n }) end,
@@ -37,7 +39,7 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite, chain, gemLine
+    local pool, line, ignite, chain, gemLine, weight, filled, gemData
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
       -- "line" changes nothing. It reads the number of a modifier on an item: ["line", "Belt", "to Lightning Resistance"].
@@ -49,6 +51,10 @@ for _, job in ipairs(jobs) do
       elseif step[1] == "pool" then pool = E.pool(unpack(step, 2))
       elseif step[1] == "line" then line = E.line(unpack(step, 2))
       elseif step[1] == "gemLine" then gemLine = E.gemLine(unpack(step, 2))
+      -- These three change nothing: ["weight", "Ring 1", "+70 to maximum Life"], ["filled"] and ["gemData", "Spark"].
+      elseif step[1] == "weight" then weight = E.weight(unpack(step, 2))
+      elseif step[1] == "filled" then filled = true
+      elseif step[1] == "gemData" then gemData = E.gemData(step[2])
       else
         local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
         change(unpack(step, 2))
@@ -57,6 +63,7 @@ for _, job in ipairs(jobs) do
     local s, o = E.stats(), E.raw()
     s.pool, s.line, s.inIgnite, s.gemLine = pool, line, ignite and inIgnite(o) or nil, gemLine
     s.chain = chain and E.chain(chain) or nil
+    s.weight, s.filled, s.gemData = weight, filled and E.filled() or nil, gemData
     -- The numbers in the boxes of the Configuration tab.
     s.config = {}
     for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end
