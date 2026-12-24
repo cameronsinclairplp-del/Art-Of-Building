@@ -23,6 +23,14 @@
      "Fasting"
     ]
    ]
+  },
+  "we": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Watcher"
+    ]
+   ]
   }
  },
  "idea": {
@@ -58,7 +66,7 @@
         "Arcane Adept"
        ]
       ],
-      "say": "It works while she channels, and her skill is a channelling skill."
+      "say": "It works while she channels, and her skill is a channelling skill. Watcher’s Eye hangs behind it."
      },
      {
       "label": "Thaumophage",
@@ -138,7 +146,7 @@
   "lines": [
    "Arcane Adept: “Channelling Skills deal 20% increased Damage”, attack and cast speed while channelling, and Arcane Surge after one second.",
    "Lightning Tendrils is a channelling skill, so all three lines work.",
-   "Without it, and what hangs behind it, Hit DPS falls by {aa.hitDps % base.hitDps} for {base.points - aa.points} points."
+   "Without it, Hit DPS falls by {aa.hitDps % base.hitDps} for {base.points - aa.points} points. The jewel Watcher’s Eye hangs behind it, and holds {we.hitDps % base.hitDps} of that."
   ],
   "result": "A build that does not channel would get nothing."
  },
@@ -225,7 +233,8 @@
       }
      },
      "hint": "One of them gives flask charges.",
-     "why": "Fasting gives flask charges, and PoB does not count charges. So a notable can be useful and still move nothing in PoB."
+     "why": "Fasting gives flask charges, and PoB does not count charges. So a notable can be useful and still move nothing in PoB.",
+     "about": "Find the notable that changes no number. PoB cannot count everything that a notable gives."
     }
    ]
   },
