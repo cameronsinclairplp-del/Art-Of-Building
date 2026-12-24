@@ -191,7 +191,7 @@
  "example": {
   "title": "Two curses, and only one of them hurts",
   "lines": [
-   "Conductivity lowers lightning resistance. She has {base.raw.LightningResistOverCap} points of overcap there.",
+   "This is the level {base.level} build, with curses of level 10. Conductivity lowers lightning resistance. She has {base.raw.LightningResistOverCap} points of overcap there.",
    "So her lightning maximum hit stays at {cond.maxHit.lightning}.",
    "Flammability lowers fire resistance. She has only {base.raw.FireResistOverCap} points of overcap.",
    "Fire resistance falls to {flam.resist.fire}%, and the fire maximum hit falls by {flam.maxHit.fire % base.maxHit.fire}."
@@ -347,10 +347,10 @@
    "about": "Think about what PoB does not count. One sentence about the game is enough.",
    "versions": [
     {
-     "ask": "Poacher’s Mark on her changes no number in PoB. Is it safe?",
+     "ask": "Poacher’s Mark on her changes no number in PoB. The gem says: “Attacking the cursed enemy will grant life and mana”. Is the mark safe?",
      "steps": [
       "Set “Poacher’s Mark” to 10. Compare Hit DPS, the pool and the maximum hits.",
-      "Read the line of the option when you hold the pointer over it."
+      "On her, she is the cursed one. Think who gets the life and mana then."
      ],
      "key": "Hit DPS stays at {poach.hitDps}, and the Effective Hit Pool stays at {poach.effectiveHitPool}. That does not mean that the curse does nothing. PoB counts only effects that it has a rule for. A curse on her can also give something to the enemy, and PoB shows no number for that. So “no change” means: PoB does not know, or it is not part of these numbers. A full answer says this difference: no number is not the same as no danger. It then names a way to find out, such as the text of the map or the game itself."
     }
