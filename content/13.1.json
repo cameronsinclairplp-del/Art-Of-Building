@@ -1,0 +1,446 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "13.1",
+ "topic": 13,
+ "title": "What a core is",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "e": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ]
+   ]
+  },
+  "m": {
+   "do": [
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "em": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "c2": {
+   "build": "builds/cases/02-lightning-tendrils.xml",
+   "do": []
+  },
+  "l7": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "s7": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "l9": {
+   "build": "builds/practice/level-97.xml",
+   "do": []
+  },
+  "s9": {
+   "build": "builds/practice/level-97.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "c1": {
+   "build": "builds/cases/01-penance-brand.xml",
+   "do": []
+  },
+  "f1": {
+   "build": "builds/cases/01-penance-brand.xml",
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The core is what you choose first: a skill, an ascendancy and often one unique item.",
+  "more": [
+   "The parts of a good core are worth more together than apart.",
+   "So never test only one part. Test both parts, and then each part alone.",
+   "A core fits one build, and not every build."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two cards",
+  "intro": "This is the level 92 build. Turn each part on alone, and then turn on both.",
+  "alt": "Hit DPS of the level 92 build without the two parts of the core, with each part alone, and with both.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "The skill gem of Eccentricity",
+    "options": [
+     {
+      "label": "Off",
+      "do": []
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Marylene’s Fallacy",
+    "options": [
+     {
+      "label": "Off",
+      "do": []
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "unique",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet"
+       ]
+      ],
+      "say": "The Amulet gives a lot of critical strike multiplier, and takes away critical strike chance."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Critical Strike Chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two parts, alone and together",
+  "lines": [
+   "The gem Lightning Tendrils of Eccentricity alone: Hit DPS rises by {e.hitDps % base.hitDps|1}.",
+   "The Amulet Marylene’s Fallacy alone: it rises by {m.hitDps % base.hitDps|1}.",
+   "Both together: it rises by {em.hitDps % base.hitDps|1}."
+  ],
+  "result": "Alone, both parts look useless. Together they are a core."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Critical Strike Chance",
+    "number": "base.critChance"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Do one change, and read Hit DPS. This is the first half of the core.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": [
+        [
+         "takeOff",
+         "Amulet"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": []
+      }
+     },
+     "ask": "This is a strong build from the ladder. Take off its Amulet. What does Hit DPS become?",
+     "steps": [
+      "Items tab: set the slot Amulet to None.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "About a half is left.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. This is what Marylene’s Fallacy is worth when everything else fits. On the level 92 build the same Amulet alone was worth almost nothing."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Marylene’s Fallacy on the level 70 build. What does Hit DPS become?",
+     "steps": [
+      "Items tab: find Marylene’s Fallacy in the list of unique items. Put it into the slot Amulet.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. Her old Amulet was weak, so this one is good for her also without the other part."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Now do the same with the skill gem. This is the other half of the core.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils of Eccentricity",
+         "Lightning Tendrils"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": []
+      }
+     },
+     "ask": "Put the Amulet back. Change the skill gem to the normal Lightning Tendrils. What does Hit DPS become?",
+     "predict": "First write which half you think is larger.",
+     "steps": [
+      "Items tab: put the Amulet back.",
+      "Skills tab: change Lightning Tendrils of Eccentricity to Lightning Tendrils.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The loss is smaller than the loss without the Amulet.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance rises from {o.critChance|1}% to {now.critChance|1}%, but the damage falls. So this build does not live from its critical strike chance."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Keep the Amulet on. Change the skill gem to Lightning Tendrils of Eccentricity. What does Hit DPS become?",
+     "predict": "First write if the second half adds more here than it does alone.",
+     "steps": [
+      "Skills tab: change Lightning Tendrils to Lightning Tendrils of Eccentricity.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is about a third more than the {o.hitDps} at the start.",
+     "why": "With both parts, Hit DPS is {now.hitDps % o.hitDps} higher than at the start. The gem alone gives her only a little. With the Amulet it gives much more."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Test the same two parts on two builds. Read Hit DPS before and after.",
+   "versions": [
+    {
+     "ask": "Test both parts on the level 70 build and on the level 97 build. For which build is this core right?",
+     "steps": [
+      "Import the level 70 build, and change the gem and the Amulet. Read Hit DPS.",
+      "Do the same with the level 97 build."
+     ],
+     "key": "It is right for the level 70 build. Its Hit DPS rises by {s7.hitDps % l7.hitDps}. On the level 97 build it falls by {s9.hitDps % l9.hitDps}. She has {l9.critChance|0}% critical strike chance, and her old Amulet is already very good. The core takes away the chance that her build is made for. A full answer has both numbers and a reason. A reason such as “the Amulet is bad” is wrong, because it is good on the other build."
+    }
+   ],
+   "guide": "This core is right for … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Read the text of the skill gem. Look for a word about critical strikes.",
+   "versions": [
+    {
+     "ask": "The strong build from question 1 has only {c2.critChance|1}% critical strike chance. Why is an Amulet for critical strikes still worth a half of its damage?",
+     "steps": [
+      "Skills tab: hold the pointer over Lightning Tendrils of Eccentricity.",
+      "Find the line about the Stronger Pulses."
+     ],
+     "key": "The gem has the line “Stronger Pulses always Critically Strike”. The Stronger Pulse also deals much more damage than the other pulses. So the largest hits are always critical strikes, and the critical strike chance does not matter for them. The Amulet gives a very large multiplier, and takes away critical strike chance. The gem does not need what the Amulet takes. A full answer names the line of the gem, and says why the price of the Amulet is small here."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "A core can also be a skill and a notable. Look at damage over time here, not at Hit DPS.",
+   "versions": [
+    {
+     "ask": "Import the Penance Brand build from the ladder, and take out the notable Shaper of Flames. Is this notable a part of the core?",
+     "steps": [
+      "Import the build. Read Total DoT DPS.",
+      "Tree tab: click Shaper of Flames, and read it again."
+     ],
+     "key": "Yes. Total DoT DPS falls from {c1.raw.TotalDotDPS} to {f1.raw.TotalDotDPS}, which is {f1.raw.TotalDotDPS % c1.raw.TotalDotDPS|0} less. No other single thing of a build is often worth so much. The text says “All Damage can Ignite”, and this build kills with its ignite. So the skill, the ignite and the notable are one core. A full answer has the number, and says what the notable does for the skill. A yes without a number is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the core of your character in one line: skill, ascendancy, unique item.",
+  "rule": "Take one part away in PoB. If almost nothing changes, it is not the core."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The number of the question on this page"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "Ten builds from the ladder",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/README.md"
+  },
+  {
+   "name": "PoB code: amulet.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/amulet.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Marylene’s Fallacy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+   "alt": "Marylene’s Fallacy"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "Penance Brand"
+  },
+  {
+   "name": "Shaper of Flames",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/IgniteSpecialisation.webp",
+   "alt": "Shaper of Flames"
+  }
+ ]
+}
