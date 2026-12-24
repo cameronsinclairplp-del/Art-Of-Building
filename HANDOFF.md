@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 6 have all their lessons, and case studies 1 to 6 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 8 have all their lessons, and case studies 1 to 7 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -11,13 +11,15 @@ Topics 1 to 6 have all their lessons, and case studies 1 to 6 are ready. Start w
    - Topic 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/4, case study 4: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C4
    - Topic 5: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/5, case study 5: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C5
    - Topic 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/6, case study 6: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C6
+   - Topic 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/7
+   - Topic 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/8, case study 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C7
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 12: topics 7 and 8, their eight lessons, their topic checks, and case study 7.
+Step 13: topic 9, lessons 9.2 to 9.8, its topic check, and case study 8.
 - Model: Opus 5.6
-- Effort: Medium
+- Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -26,7 +28,7 @@ Step 12: topics 7 and 8, their eight lessons, their topic checks, and case study
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 12 has started. Case study 7 is the last part that is live.
+Step 12 is finished. Step 13 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -59,6 +61,7 @@ Step 12 has started. Case study 7 is the last part that is live.
 - Step 9: lessons 4.1 to 4.8 and 4.10 to 4.12, the check of topic 4, and case study 4.
 - Step 10: topic 5 (lessons 5.1 to 5.9), its check, and case study 5.
 - Step 11: topic 6 (lessons 6.1 to 6.9), its check, and case study 6.
+- Step 12: topics 7 and 8 (lessons 7.1 to 7.4 and 8.1 to 8.4), their two checks, and case study 7.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -190,3 +193,11 @@ Nothing.
 - 24/12/2026, step 11: 6.5 question 1 asks for the points that the tree still uses, because PoB shows no count for the points inside the jewels.
 - 24/12/2026, step 11: in case study 6, one question asks for the Large cluster jewel Empyrean Hope. The plan asked for the keystones there, and Chaos Inoculation is in the written answer.
 - 24/12/2026, step 11: topic check 6 takes its questions from 6.1, 6.2, 6.4, 6.6 and 6.7.
+- 24/12/2026, step 12: 7.1 shows in its diagram the highest gem level that each level can use, from the level requirements of the gem.
+- 24/12/2026, step 12: 7.4 question 4 explains the option by the golem that takes a part of each hit in her place.
+- 24/12/2026, step 12: a ring cannot get critical strike multiplier or global damage lines without an influence, so 8.1 question 2 fills the open suffix with 15% increased Cast Speed.
+- 24/12/2026, step 12: 8.3 says how PoB counts: 10 points for 1% more damage and 5 points for 1% more Effective Hit Pool. So he can count a weight by hand, also without an account on the trade site.
+- 24/12/2026, step 12: 8.3 question 2 adds the line and reads the Effective Hit Pool, because PoB shows no score on its own screens.
+- 24/12/2026, step 12: 8.4 question 2 says that the lower Hit DPS comes from the roll and the catalyst of her ring, not from the explosion line. The prices in its diagram are examples, and the page says so.
+- 24/12/2026, step 12: topic check 7 uses 7.3 for two questions, and topic check 8 uses 8.1 for two questions.
+- 24/12/2026, step 12: one check was wrong. It wanted each lesson under exactly one of the five questions of a topic check, but topics 7, 8 and 14 have only four lessons. Now such a topic may use a lesson for two different questions. For the other topics the rule is the same, and the check also stops the same question two times.
