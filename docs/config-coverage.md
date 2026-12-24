@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-33 of 72 options have a lesson.
+35 of 72 options have a lesson.
 
 ## General
 
@@ -59,14 +59,14 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Fortified | 5.4 |
 | Tailwind | 3.10 |
 | Adrenaline | 3.10 |
-| Mana Burn Stacks | none yet |
+| Mana Burn Stacks | 5.6 |
 | Nearby Enemies | none yet |
 | Channeling for # seconds | none yet |
 | Hit Recently | 3.10 |
 | Killed Recently | 3.3 |
 | Movement Skill Recently | none yet |
 | Convergence | 3.10 |
-| Consecrated Ground | none yet |
+| Consecrated Ground | 5.6 |
 
 ## On the enemy
 

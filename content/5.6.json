@@ -1,0 +1,437 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.6",
+ "topic": 5,
+ "title": "Leech, regeneration, recharge and flasks",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "rf": {
+   "build": "builds/practice/righteous-fire.xml",
+   "do": []
+  },
+  "rfNo": {
+   "build": "builds/practice/righteous-fire.xml",
+   "do": [
+    [
+     "gemOff",
+     "Vitality"
+    ]
+   ]
+  },
+  "burn": {
+   "do": [
+    [
+     "config",
+     "multiplierManaBurnStacks",
+     5
+    ]
+   ]
+  },
+  "zeal": {
+   "do": [
+    [
+     "click",
+     "Zealot's Oath"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Recovery fills the pool again between hits, and each source of it works at a different time.",
+  "more": [
+   "Life regeneration works all the time.",
+   "Leech gives back a part of the damage of a hit. It works while she hits.",
+   "Recharge fills energy shield, but only after 2 seconds without a hit.",
+   "A flask fills life at once, but it needs charges."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Where the recovery comes from",
+  "intro": "This is the low life build. She has life and energy shield. Switch each source and see which number it feeds.",
+  "alt": "Life regeneration and energy shield recharge of the low life build with and without a golem, an aura and Consecrated Ground.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Summon Stone Golem",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "gemOff",
+        "Summon Stone Golem"
+       ]
+      ],
+      "say": "Without the golem, nothing regenerates her life. Recharge falls a little, because the golem also raises energy shield."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/low-life.xml",
+      "do": [],
+      "say": "The golem gives all of her life regeneration."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Discipline",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Discipline"
+       ]
+      ],
+      "say": "The aura holds a part of the recharge. Life regeneration does not move."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Discipline raises energy shield and the speed of its recharge."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Consecrated Ground",
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "Nothing in this build makes this ground."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "config",
+        "conditionOnConsecratedGround",
+        true
+       ]
+      ],
+      "say": "The ground gives life regeneration while she stands on it."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Life regeneration each second",
+    "stat": "raw.LifeRegenRecovery"
+   },
+   {
+    "label": "Recharge each second",
+    "stat": "raw.EnergyShieldRecharge"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   }
+  ]
+ },
+ "example": {
+  "title": "A build that lives from regeneration",
+  "lines": [
+   "Righteous Fire burns the character that uses it. The burn takes life each second.",
+   "The Righteous Fire build has {rf.raw.LifeRegenRecovery} life regeneration. After the burn, {rf.raw.NetLifeRegen} is left each second.",
+   "Without Vitality it has {rfNo.raw.LifeRegenRecovery}. The result is then {rfNo.raw.NetLifeRegen} each second."
+  ],
+  "result": "So without one aura, the skill kills its own character."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Total Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the life that comes back each second. Do not type the energy shield.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much life does she regenerate each second?",
+     "steps": [
+      "Find Life Regen on the side bar, near Total Life.",
+      "Read the number behind it."
+     ],
+     "answer": {
+      "number": "now.raw.LifeRegenRecovery",
+      "label": "Life regeneration each second"
+     },
+     "hint": "It is between 200 and 300.",
+     "why": "She regenerates {now.raw.LifeRegenRecovery} life each second. Her life is {now.life}, so this source alone needs more than 20 seconds to fill it. It helps between fights, and not against one large hit."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "How much life does this character regenerate each second?",
+     "steps": [
+      "Find Life Regen on the side bar, near Total Life.",
+      "Read the number behind it."
+     ],
+     "answer": {
+      "number": "now.raw.LifeRegenRecovery",
+      "label": "Life regeneration each second"
+     },
+     "hint": "It is between 100 and 200.",
+     "why": "It regenerates {now.raw.LifeRegenRecovery} life each second, and the life is {now.life}. This helps between fights, and not against one large hit."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new life regeneration each second, not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "conditionOnConsecratedGround",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "Tick “Are you on Consecrated Ground?”. What does her life regeneration become?",
+     "predict": "Before you change it, write if you think that this tick is honest here.",
+     "steps": [
+      "Configuration tab: tick “Are you on Consecrated Ground?”.",
+      "Read Life Regen on the side bar.",
+      "Look for a source of this ground on her items and gems. Then untick it."
+     ],
+     "answer": {
+      "number": "now.raw.LifeRegenRecovery",
+      "label": "Life regeneration each second"
+     },
+     "hint": "It must be more than two times {base.raw.LifeRegenRecovery}.",
+     "why": "The ground gives a part of her life each second, so life regeneration becomes {now.raw.LifeRegenRecovery}. But nothing in this build makes the ground. So the tick is not honest, and she must not plan with it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "config",
+         "conditionOnConsecratedGround",
+         true
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick “Are you on Consecrated Ground?”. What does the life regeneration become?",
+     "predict": "Before you change it, write if you think that this tick is honest here.",
+     "steps": [
+      "Configuration tab: tick “Are you on Consecrated Ground?”.",
+      "Read Life Regen on the side bar.",
+      "Look for a source of this ground on the items and gems."
+     ],
+     "answer": {
+      "number": "now.raw.LifeRegenRecovery",
+      "label": "Life regeneration each second"
+     },
+     "hint": "It must be more than two times {before.raw.LifeRegenRecovery}.",
+     "why": "Life regeneration becomes {now.raw.LifeRegenRecovery}. But nothing in this build makes the ground, so the tick is not honest."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare what she spends each second with what comes back. Then choose one repair.",
+   "versions": [
+    {
+     "ask": "A map puts Mana Burn on her. Does she repair her mana cost or her mana regeneration?",
+     "steps": [
+      "Read Mana Regen and Mana Cost per second on the side bar.",
+      "Configuration tab: set “Mana Burn Stacks” to 5. Read both numbers again.",
+      "Read Unreserved Mana too."
+     ],
+     "key": "She spends {base.manaCostPerSecond} mana each second. Without Mana Burn {base.manaRegenPerSecond} comes back, so she is safe. With 5 stacks only {burn.manaRegenPerSecond} comes back, so she loses about 30 each second. Each stack takes a part of her largest mana, so more regeneration on an item helps, and so does a lower cost. The cheapest repair is one that she needs only in that map: a mana flask, or no such map. Inspiration already lowers the cost. Any answer passes that shows the gap of about 30 and closes it. An answer that says “skip this map” also passes with a reason."
+    }
+   ],
+   "guide": "I repair …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say where the recovery goes, and which pool needs it. No answer “always” or “never”.",
+   "versions": [
+    {
+     "ask": "Zealot’s Oath moves life regeneration to energy shield. When is that a gain?",
+     "steps": [
+      "Tree tab: search for “Zealot’s Oath”, and take it.",
+      "Read Life Regen and ES Regen on the side bar.",
+      "Undo it with Ctrl + Z."
+     ],
+     "key": "Life regeneration goes from {base.raw.LifeRegenRecovery} to {zeal.raw.LifeRegenRecovery}, and energy shield regeneration becomes {zeal.raw.EnergyShieldRegenRecovery}. For her it is a loss. Life is {base.life} and energy shield only {base.energyShield}, so the larger pool then gets nothing. It is a gain when energy shield is the main pool, such as with Chaos Inoculation, where life is 1 and needs no recovery. Then the regeneration also works during a fight, while recharge needs a pause. A full answer names the main pool."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give each source with its number. Then say when each one works.",
+   "versions": [
+    {
+     "runs": {
+      "end": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "The level 97 build has three sources of recovery. Which ones work while an enemy hits her?",
+     "steps": [
+      "Side bar: read ES Regen.",
+      "Calcs tab: read ES Leech Rate. In the box Energy Shield, read Recharge Rate and Recharge Delay."
+     ],
+     "key": "Energy shield regeneration gives {end.raw.EnergyShieldRegenRecovery} each second, leech gives {end.raw.EnergyShieldLeechGainRate|0}, and recharge gives {end.raw.EnergyShieldRecharge}. Recharge is the largest number, but it starts only after {end.raw.EnergyShieldRechargeDelay} seconds without a hit. So during a fight, regeneration and leech do the work, about 1,900 together. Leech also stops when she stops hitting. A full answer says that recharge is for the pause."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down which source fills your pool during a fight, and which one fills it after the fight.",
+  "rule": "A large recharge does not save you while enemies hit you."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The life with Chaos Inoculation: PoB tree data"
+  },
+  {
+   "number": "2",
+   "from": "The delay in PoB: CalcDefence.lua"
+  },
+  {
+   "number": "5",
+   "from": "The stacks in the test"
+  },
+  {
+   "number": "20",
+   "from": "About 6,276 divided by 262"
+  },
+  {
+   "number": "30",
+   "from": "About 93 minus 63"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "100",
+   "from": "The range in the hint"
+  },
+  {
+   "number": "200",
+   "from": "The range in the hint"
+  },
+  {
+   "number": "300",
+   "from": "The range in the hint"
+  },
+  {
+   "number": "1,900",
+   "from": "About 1,026 and 921 together"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Life regeneration",
+   "meaning": "Life that comes back each second, all the time."
+  },
+  {
+   "name": "Leech",
+   "meaning": "Life, mana or energy shield that comes back from the damage of her hits."
+  },
+  {
+   "name": "Recharge",
+   "meaning": "Energy shield that comes back fast, but only after a short time without a hit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Summon Stone Golem",
+   "url": "https://poedb.tw/us/Summon_Stone_Golem"
+  },
+  {
+   "name": "Wiki: Recovery",
+   "url": "https://www.poewiki.net/wiki/Recovery"
+  }
+ ],
+ "options": [
+  "Consecrated Ground",
+  "Mana Burn Stacks"
+ ],
+ "pictures": [
+  {
+   "name": "Summon Stone Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RockGolem.webp",
+   "alt": "Summon Stone Golem"
+  },
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  },
+  {
+   "name": "Vitality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Vitality.webp",
+   "alt": "Vitality"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  }
+ ]
+}
