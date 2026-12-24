@@ -1,0 +1,530 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.1",
+ "topic": 6,
+ "title": "What one point is worth",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "an": {
+   "do": [
+    [
+     "click",
+     "Annihilation"
+    ]
+   ]
+  },
+  "as": {
+   "do": [
+    [
+     "click",
+     "Arcane Sanctuary"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A notable costs its own point and all the points of the path to it.",
+  "more": [
+   "So divide the gain by all of those points. Only then can you compare two notables.",
+   "PoB does the first half for you: hold the pointer over a notable, and it shows the path and the gain.",
+   "A path that you have already paid makes the next notable cheap."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four notables near her tree",
+  "intro": "Choose one notable. PoB takes the path to it too. Watch the points and the two totals.",
+  "alt": "Hit DPS, effective hit pool and points on the tree of the level 92 build with one of four notables.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Take one notable",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "She has all of her points. Each notable here needs new ones."
+     },
+     {
+      "label": "Breath of Lightning",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Breath of Lightning"
+       ]
+      ],
+      "say": "The highest Hit DPS of these four, and the longest path."
+     },
+     {
+      "label": "Light of Divinity",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Light of Divinity"
+       ]
+      ],
+      "say": "A smaller gain, but the shortest path."
+     },
+     {
+      "label": "Annihilation",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Annihilation"
+       ]
+      ],
+      "say": "It gives critical strikes."
+     },
+     {
+      "label": "Arcane Sanctuary",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Arcane Sanctuary"
+       ]
+      ],
+      "say": "Two gains for one path: damage and block."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Points on the tree",
+    "stat": "points"
+   }
+  ]
+ },
+ "example": {
+  "title": "Same price, different gain",
+  "lines": [
+   "Annihilation costs {an.points - base.points} points and gives {an.hitDps % base.hitDps} Hit DPS.",
+   "Arcane Sanctuary costs {as.points - base.points} points and gives {as.hitDps % base.hitDps} Hit DPS.",
+   "But Arcane Sanctuary also gives {as.effectiveHitPool % base.effectiveHitPool} Effective Hit Pool."
+  ],
+  "result": "For the same points, she takes Arcane Sanctuary. Read both totals before you choose."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS. Then open the Tree tab and read the points at the top."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Points on the tree",
+    "number": "base.points"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Compare the total gain of each notable, with its path. Choose the largest one.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      },
+      "a": {
+       "do": [
+        [
+         "click",
+         "Crackling Speed"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "click",
+         "Storm Weaver"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "click",
+         "Overcharge"
+        ]
+       ]
+      },
+      "d": {
+       "do": [
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "Which of these four notables gives the most Hit DPS in total?",
+     "steps": [
+      "Tree tab: search for each name.",
+      "Hold the pointer over the notable. PoB lists what changes with its path.",
+      "Compare the four gains in Hit DPS."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Storm Weaver",
+        "run": "b"
+       },
+       {
+        "text": "Crackling Speed",
+        "run": "a"
+       },
+       {
+        "text": "Overcharge",
+        "run": "c"
+       },
+       {
+        "text": "Divine Wrath",
+        "run": "d"
+       }
+      ],
+      "rule": {
+       "highest": "hitDps"
+      }
+     },
+     "hint": "It gives two things that she uses: damage and cast speed.",
+     "why": "Crackling Speed gives {a.hitDps % now.hitDps} for {a.points - now.points} points. Divine Wrath gives only {d.hitDps % now.hitDps}, but for {d.points - now.points} points. So for each point they are closer than they look."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "a": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Divine Wrath"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Light of Divinity"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Retribution"
+        ]
+       ]
+      },
+      "d": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Amplify"
+        ]
+       ]
+      }
+     },
+     "ask": "Which of these four notables gives the most Hit DPS in total?",
+     "steps": [
+      "Tree tab: search for each name.",
+      "Hold the pointer over the notable. PoB lists what changes with its path.",
+      "Compare the four gains in Hit DPS."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Light of Divinity",
+        "run": "b"
+       },
+       {
+        "text": "Retribution",
+        "run": "c"
+       },
+       {
+        "text": "Divine Wrath",
+        "run": "a"
+       },
+       {
+        "text": "Amplify",
+        "run": "d"
+       }
+      ],
+      "rule": {
+       "highest": "hitDps"
+      }
+     },
+     "hint": "It has the shortest path of the four.",
+     "why": "Divine Wrath gives {a.hitDps % now.hitDps} for only {a.points - now.points} points. Light of Divinity gives {b.hitDps % now.hitDps} for {b.points - now.points}. So here one notable is the best in total and for each point."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. Also read the mana cost each second, because the explanation uses it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Precision"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the notable Precision with its path. What does Hit DPS become?",
+     "predict": "Before you click, write if the gain is above or below 10%.",
+     "steps": [
+      "Tree tab: search for “Precision”, and click it.",
+      "Read Hit DPS and “Mana Cost per second” on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be a little higher than {base.hitDps}.",
+     "why": "She gains {now.hitDps % base.hitDps} for {now.points - base.points} points. It comes from cast speed. So she also casts more often, and the mana cost rises from {base.manaCostPerSecond} to {now.manaCostPerSecond} each second."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Precision"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the notable Precision with its path. What does Hit DPS become?",
+     "predict": "Before you click, write if the gain is above or below 10%.",
+     "steps": [
+      "Tree tab: search for “Precision”, and click it.",
+      "Read Hit DPS and “Mana Cost per second” on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}.",
+     "why": "She gains {now.hitDps % before.hitDps}. But the path costs {now.points - before.points} points here. It comes from cast speed, so the mana cost rises from {before.manaCostPerSecond} to {now.manaCostPerSecond} each second."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Work out the gain for each point. Then choose the order, and say what could change it.",
+   "versions": [
+    {
+     "runs": {
+      "bl": {
+       "do": [
+        [
+         "click",
+         "Breath of Lightning"
+        ]
+       ]
+      },
+      "ld": {
+       "do": [
+        [
+         "click",
+         "Light of Divinity"
+        ]
+       ]
+      }
+     },
+     "ask": "Breath of Lightning or Light of Divinity: which one does she take first?",
+     "steps": [
+      "Take each notable alone. Write down its gain and its points.",
+      "Divide the gain by the points.",
+      "Choose the order."
+     ],
+     "key": "Breath of Lightning gives {bl.hitDps % base.hitDps} for {bl.points - base.points} points, about 2% for each point. Light of Divinity gives {ld.hitDps % base.hitDps} for {ld.points - base.points} points, about 3% for each point. So Light of Divinity comes first. The largest gain is not the best first step. Breath of Lightning first passes only with one reason: she has all {bl.points - base.points} points now and wants the largest total."
+    }
+   ],
+   "guide": "First …, because each point gives …"
+  },
+  {
+   "kind": "explain",
+   "about": "Say why the same notable has two prices. Use the points of both builds.",
+   "versions": [
+    {
+     "runs": {
+      "noHt": {
+       "do": [
+        [
+         "click",
+         "Heart of Thunder"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "sHt": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Heart of Thunder"
+        ]
+       ]
+      }
+     },
+     "ask": "Heart of Thunder costs this build one point. In the level 70 build it costs four. Why?",
+     "steps": [
+      "Tree tab: click Heart of Thunder to remove it. Read the points, and undo it.",
+      "Do the opposite in the level 70 build."
+     ],
+     "key": "The level 92 build already has the path. Without the notable she has {base.points - noHt.points} point less, and she loses {noHt.hitDps % base.hitDps} Hit DPS. The level 70 build must pay the path too: {sHt.points - s.points} points, for {sHt.hitDps % s.hitDps} more. A path is paid once. Every notable at its end is cheap after that. A full answer says that the path is the difference, and not the level."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Order three notables for another build. Give the gain and the points of each one.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "rt": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ]
+       ]
+      },
+      "ht": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Heart of Thunder"
+        ]
+       ]
+      },
+      "p": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Precision"
+        ]
+       ]
+      }
+     },
+     "ask": "In which order does the level 70 build take Roiling Tempest, Heart of Thunder and Precision?",
+     "steps": [
+      "Test each notable alone. Undo it before the next one.",
+      "Write the gain and the points.",
+      "Order them by the gain for each point."
+     ],
+     "key": "Roiling Tempest gives {rt.hitDps % s.hitDps} for {rt.points - s.points} point. Heart of Thunder gives {ht.hitDps % s.hitDps} for {ht.points - s.points} points, about 7% for each point. Precision gives {p.hitDps % s.hitDps} for {p.points - s.points} points, about 2% for each point. So the order is Roiling Tempest, Heart of Thunder, Precision. A full answer gives the three gains and the three prices."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the gain and the points of each plan that you have now. Take the best gain for each point first.",
+  "rule": "A notable costs its path too. Divide the gain by all of the points."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The gain divided by the points, rounded, and the place in the list"
+  },
+  {
+   "number": "3",
+   "from": "The gain divided by the points, rounded, and the place in the list"
+  },
+  {
+   "number": "7",
+   "from": "The gain divided by the points, rounded"
+  },
+  {
+   "number": "10",
+   "from": "A round number for a guess"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: TreeTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/TreeTab.lua"
+  },
+  {
+   "name": "PoB code: PassiveSpec.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PassiveSpec.lua"
+  },
+  {
+   "name": "poedb: Passive skill tree",
+   "url": "https://poedb.tw/us/passive-skill-tree"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "Roiling Tempest"
+  }
+ ]
+}
