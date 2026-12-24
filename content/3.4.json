@@ -155,6 +155,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number of the row Crit Chance. The row Effective Crit Chance is a different number.",
    "versions": [
     {
      "runs": {
@@ -199,6 +200,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Crit Chance from the side bar. The row Effective Crit Chance is a different number.",
    "versions": [
     {
      "runs": {
@@ -262,7 +264,7 @@
   },
   {
    "kind": "compare",
-   "guide": "I take … before …, because…",
+   "about": "Name one point, and give the Hit DPS of both tests. Then give the reason from her numbers.",
    "versions": [
     {
      "ask": "Test the critical strike point against a point with 16% increased Lightning Damage. Which one does she take first, and why?",
@@ -274,10 +276,12 @@
      ],
      "key": "Critical strike point: Hit DPS {crit.hitDps}, a rise of {crit.hitDps % base.hitDps}. Lightning Damage: Hit DPS {light.hitDps}, a rise of {light.hitDps % base.hitDps}. She takes Lightning Damage first. The point gives a normal pulse only about 1% more chance, and the Stronger Pulse is a critical strike already. Most of her damage comes from the Stronger Pulse, so more chance does little for her. A full answer names Lightning Damage with both numbers, and one reason why more chance does little here."
     }
-   ]
+   ],
+   "guide": "I take … before …, because…"
   },
   {
    "kind": "explain",
+   "about": "Say what the number on the weapon multiplies. Use the line with “x” from the breakdown.",
    "versions": [
     {
      "ask": "Weapon 1 has 135% increased Critical Strike Chance. Without it, Crit Chance only falls from {base.raw.PreEffectiveCritChance|2}% to {noOne.raw.PreEffectiveCritChance|2}%. Why so little?",
@@ -293,6 +297,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Answer yes or no, with Crit Chance and Hit DPS before and after the point. Then say what the test with Ring 1 shows.",
    "versions": [
     {
      "runs": {
