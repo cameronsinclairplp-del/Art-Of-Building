@@ -1,0 +1,460 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.4",
+ "topic": 11,
+ "title": "Gloves with Exarch and Eater modifiers",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "x": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "Lightning Exposure",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "e14": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "Lightning Exposure",
+     "Inflict Lightning Exposure on Hit, applying -14% to Lightning Resistance"
+    ]
+   ]
+  },
+  "u": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "Unnerve",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "uc": {
+   "do": [
+    [
+     "config",
+     "conditionEnemyUnnerved",
+     false
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Eldritch Embers and Eldritch Ichors change only the two implicit modifiers.",
+  "more": [
+   "So the six other lines are safe. You can finish those lines first, on gloves that you wear already.",
+   "A better Ichor gives a higher tier, but it does not make the line come more often.",
+   "Pay for the first tier early. Pay for the high tier last."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "The exposure line on another build",
+  "intro": "The gloves of the level 70 build have no implicit modifier. Use an Eldritch Ichor on them.",
+  "alt": "Hit DPS of the level 70 build with no exposure line, and with the line from each of the four kinds of Eldritch Ichor.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Ichor",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-70.xml",
+      "do": []
+     },
+     {
+      "label": "Lesser: -11%",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Gloves",
+        "",
+        "Inflict Lightning Exposure on Hit, applying -11% to Lightning Resistance",
+        "implicit"
+       ]
+      ],
+      "say": "The first tier brings the most."
+     },
+     {
+      "label": "Greater: -12%",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Gloves",
+        "",
+        "Inflict Lightning Exposure on Hit, applying -12% to Lightning Resistance",
+        "implicit"
+       ]
+      ],
+      "say": "One more point is a small step."
+     },
+     {
+      "label": "Grand: -13%",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Gloves",
+        "",
+        "Inflict Lightning Exposure on Hit, applying -13% to Lightning Resistance",
+        "implicit"
+       ]
+      ],
+      "say": "One more small step."
+     },
+     {
+      "label": "Exceptional: -14%",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Gloves",
+        "",
+        "Inflict Lightning Exposure on Hit, applying -14% to Lightning Resistance",
+        "implicit"
+       ]
+      ],
+      "say": "The last tier that an Ichor gives."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "What the first tier is worth",
+  "lines": [
+   "“Static Grip” has the lowest tier of the exposure line.",
+   "Without the line, Hit DPS falls by {x.hitDps % base.hitDps}.",
+   "From the lowest tier to the one of an Exceptional Eldritch Ichor, it rises by only {e14.hitDps % base.hitDps}."
+  ],
+  "result": "So get the line first, and think about its tier much later."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Regen",
+    "number": "base.manaRegenPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Match a currency with the tier that it gives. Four kinds of Ichor give the first four tiers.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "“Static Grip” has an exposure of -11%, the lowest tier. Which Ichor gives this tier?",
+     "steps": [
+      "Open [poedb: Eldritch Ichor](https://poedb.tw/us/Eldritch_Ichor), and compare the four kinds.",
+      "Open [the calculator for this line](https://beta.craftofexile.com/?game=poe1&group=6&class=33&item=1377&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9HbG92ZXMvR2xvdmVzU3RySW50OCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIzODI2IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the tiers."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Lesser Eldritch Ichor"
+       },
+       {
+        "text": "Grand Eldritch Ichor"
+       },
+       {
+        "text": "Exceptional Eldritch Ichor"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Lesser_Eldritch_Ichor"
+      }
+     },
+     "hint": "The weakest currency gives the weakest tier.",
+     "why": "A Lesser Eldritch Ichor gives the lowest tier. It is the cheapest of the four. Each better kind gives one tier more. For your first gloves the cheap one is enough."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "Lightning Exposure",
+         "Inflict Lightning Exposure on Hit, applying -16% to Lightning Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "The highest normal tier of the exposure line is -16%. Which currency can bring a line that high?",
+     "steps": [
+      "Open [poedb: Orb of Conflict](https://poedb.tw/us/Orb_of_Conflict), and read its text.",
+      "Open [the calculator for this line](https://beta.craftofexile.com/?game=poe1&group=6&class=33&item=1377&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9HbG92ZXMvR2xvdmVzU3RySW50OCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIzODI2IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Compare the four Ichors."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Exceptional Eldritch Ichor"
+       },
+       {
+        "text": "Orb of Conflict"
+       },
+       {
+        "text": "Vaal Orb"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Orb_of_Conflict"
+      }
+     },
+     "hint": "The best Ichor stops two tiers lower.",
+     "why": "An Exceptional Eldritch Ichor stops at -14%. An Orb of Conflict raises one implicit modifier by a tier, and lowers the other. So the two highest tiers come only this way, with a risk."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Give the exposure line its highest normal tier, and type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "Lightning Exposure",
+         "Inflict Lightning Exposure on Hit, applying -16% to Lightning Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "The exposure on “Static Grip” goes from -11% to -16%. What does Hit DPS become?",
+     "predict": "First write if this is more or less than 5%.",
+     "steps": [
+      "Items tab: edit “Static Grip”, and change the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. Five more points of resistance go from the enemy. That is a fair gain, but the first 11 points brought far more. So the high tier is the last step, not the first."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "Lightning Exposure",
+         "Inflict Lightning Exposure on Hit, applying -16% to Lightning Resistance"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "The exposure on “Ghoul Nails” goes from -11% to -16%. What does Hit DPS become?",
+     "predict": "First write if this is more or less than 5%.",
+     "steps": [
+      "Items tab: edit “Ghoul Nails”, and change the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. Five more points of resistance go from the enemy. That is a fair gain, but the first 11 points brought far more. So the high tier is the last step, not the first."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Read the number of tries for two kinds of Ichor. Then multiply each one with the price of one Ichor.",
+   "versions": [
+    {
+     "ask": "You start with new gloves. Which is the better first craft for the exposure line: Lesser or Exceptional Eldritch Ichors?",
+     "steps": [
+      "Open [the calculator for this line](https://beta.craftofexile.com/?game=poe1&group=6&class=33&item=1377&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9HbG92ZXMvR2xvdmVzU3RySW50OCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIzODI2IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Choose Lesser, then Exceptional. Read “Expected costs”.",
+      "On the [trade site](https://www.pathofexile.com/trade), read the price of one Ichor of each kind."
+     ],
+     "key": "Lesser: 1 out of 27 tries. Exceptional: 1 out of 47 tries. So the better Ichor also misses more often, and each one costs far more. It brings {e14.hitDps % base.hitDps} more Hit DPS than the first tier. Start with Lesser Eldritch Ichors. Use the dear ones when no other upgrade is as cheap for the same gain. A full answer has both numbers of tries, both prices and the gain. An answer that only says “cheaper” is half."
+    }
+   ],
+   "guide": "I use the … first, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The line and the tick in the Configuration tab are two different things. Test both.",
+   "versions": [
+    {
+     "ask": "Remove “15% chance to Unnerve Enemies” from “Static Grip”. PoB shows no change. Is the line useless?",
+     "steps": [
+      "Items tab: remove the line. Read Hit DPS, and undo it.",
+      "Configuration tab: untick “Is the enemy Unnerved?”. Read Hit DPS again."
+     ],
+     "key": "No. Without the line, Hit DPS stays {u.hitDps}. Without the tick it falls to {uc.hitDps}, so by {uc.hitDps % base.hitDps}. PoB believes the tick, and it does not ask what causes it. In the game the enemy is Unnerved only when something on the build does it. Here that is this line. So without the line, the tick is false, and the number is too high. A full answer has both numbers, and says that the tick needs a cause."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "The orb changes both lines at the same time. Look at what can happen to the lower one.",
+   "versions": [
+    {
+     "ask": "An Orb of Conflict raises one implicit modifier of “Static Grip” and lowers the other. Both are at the lowest tier. Use it?",
+     "steps": [
+      "Open [poedb: Orb of Conflict](https://poedb.tw/us/Orb_of_Conflict). Read what happens to a lesser modifier.",
+      "Write the worst result for her Hit DPS."
+     ],
+     "key": "No. The text says: “Lesser modifiers that have their strength lowered will be removed”. Both of her lines are at the lowest tier, so one of them goes for certain. If the exposure goes, Hit DPS falls by {x.hitDps % base.hitDps}. If Unnerve goes, the tick has no cause, and that is {uc.hitDps % base.hitDps}. The gain is one tier only. First raise both lines with better Embers and Ichors, and then use the orb. A full answer names the rule for the lowest tier, and the loss."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down both implicit modifiers of your gloves, and their tiers.",
+  "rule": "Use Lesser Ichors on gloves that have none."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "One success"
+  },
+  {
+   "number": "5",
+   "from": "16 less 11, and a gain to compare with"
+  },
+  {
+   "number": "11",
+   "from": "PoB src/Data/ModEldritch.lua: the lowest tier of Lightning Exposure"
+  },
+  {
+   "number": "12",
+   "from": "PoB src/Data/ModEldritch.lua: the second tier"
+  },
+  {
+   "number": "13",
+   "from": "PoB src/Data/ModEldritch.lua: the third tier"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModEldritch.lua: the fourth tier, from an Exceptional Eldritch Ichor"
+  },
+  {
+   "number": "15",
+   "from": "PoB: the Unnerve line of “Static Grip”"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModEldritch.lua: the highest tier of Lightning Exposure"
+  },
+  {
+   "number": "27",
+   "from": "Craft of Exile calculator on 24 December 2026: Crusader Gloves, Lesser Eldritch Ichor, the exposure line"
+  },
+  {
+   "number": "47",
+   "from": "Craft of Exile calculator on 24 December 2026: Crusader Gloves, Exceptional Eldritch Ichor, the exposure line"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModEldritch.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModEldritch.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  },
+  {
+   "name": "poedb: Orb of Conflict",
+   "url": "https://poedb.tw/us/Orb_of_Conflict"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Eldritch Ember",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CleansingFireOrbRank1.webp",
+   "alt": "Eldritch Ember"
+  },
+  {
+   "name": "Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank1.webp",
+   "alt": "Eldritch Ichor"
+  },
+  {
+   "name": "Exceptional Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank4.webp",
+   "alt": "Exceptional Eldritch Ichor"
+  },
+  {
+   "name": "Lesser Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank1.webp",
+   "alt": "Lesser Eldritch Ichor"
+  },
+  {
+   "name": "Orb of Conflict",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/ConflictOrbRank1.webp",
+   "alt": "Orb of Conflict"
+  },
+  {
+   "name": "Vaal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyVaal.webp",
+   "alt": "Vaal Orb"
+  }
+ ]
+}
