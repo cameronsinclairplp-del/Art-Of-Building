@@ -64,6 +64,7 @@ The gate stops a lesson when a screen or a diagram position shows an answer of q
 - `sum`: the first entry of `show` is the bar of the sum. The others are tiles. Use `compare: "last"`, so each move shows what it added.
 - `sheet`: the swap sheet with all fixed rows, and `show: []`. Use it when one change moves many numbers.
 - `pool`: one block for each modifier that can come. Each position needs a `pool` reading.
+- `circle`: the area of one pulse, drawn to scale over an example pack. The first entry of `show` is the radius in metres. All entries of `show` are tiles below it. Lesson 3.11 has it.
 
 ## Numbers and words
 

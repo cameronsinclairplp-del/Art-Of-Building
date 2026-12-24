@@ -93,6 +93,10 @@ body { margin: 0; }
 .pool { display: flex; gap: 1px; height: 44px; border-radius: 12px; overflow: hidden; }
 .pool i { display: block; height: 100%; min-width: 1px; background: color-mix(in srgb, var(--color-accent) 30%, var(--track)); }
 
+.area { display: grid; gap: 12px; padding: 16px 18px; border-radius: 18px; background: light-dark(#F5F5F8, #26262A); }
+.area svg { width: 100%; max-width: 340px; margin-inline: auto; display: block; }
+.area .reach { fill: var(--color-accent); fill-opacity: .22; stroke: var(--color-accent); stroke-width: .08; transition: r .35s var(--spring); } .area .first { fill: none; stroke: var(--color-text-secondary); stroke-width: .05; stroke-dasharray: .25 .2; }
+.area .hit { fill: var(--color-accent); stroke: var(--color-text-primary); stroke-width: .05; } .area .miss { fill: color-mix(in srgb, var(--color-accent) 45%, var(--track)); stroke: var(--color-text-secondary); stroke-width: .05; }
 .sheet { display: grid; gap: 18px; }
 .sheet table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .sheet th, .sheet td { padding: 9px 10px; border-bottom: 1px solid var(--color-border); text-align: right; white-space: nowrap; }

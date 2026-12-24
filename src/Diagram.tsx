@@ -82,6 +82,21 @@ function Pool({d, at, before}: {d: D; at: string; before: string}) {
     <Tiles d={d} at={at} before={before} /></>;
 }
 
+// An example pack: 40 enemies at fixed places around the middle of the pulse, up to 7 metres away. They are not engine numbers, and the page says so.
+const PACK = Array.from({length: 40}, (_, i) => { const r = 7 * Math.sqrt((i + 0.5) / 40), a = i * 2.39996; return {x: r * Math.cos(a), y: r * Math.sin(a), r}; });
+
+/** The area of one pulse, drawn to scale. The first number of `show` is its radius in metres. The dashed ring is the radius at the start. */
+function Circle({d, at, before}: {d: D; at: string; before: string}) {
+  const now = d.states[at].v[0], first = d.states[d.start].v[0];
+  return <><div className="area">
+    <svg viewBox="-7.4 -7.4 14.8 14.8" role="img" aria-label={`A circle with a radius of ${show(now, 1)} metres. The larger the circle, the more enemies of the pack it reaches.`}>
+      <circle className="reach" r={now} /><circle className="first" r={first} />
+      {PACK.map((e, i) => <circle key={i} className={e.r <= now ? 'hit' : 'miss'} cx={e.x} cy={e.y} r={0.22} />)}
+    </svg>
+    <p className="sumtext"><span><i className="key new" />enemies that the pulse reaches</span> <span><i className="key kept" />enemies that it misses</span> <span>The pack is an example. The circle is to scale.</span></p>
+  </div><Tiles d={d} at={at} before={before} /></>;
+}
+
 export function Diagram({d}: {d: D}) {
   const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1);
   const key = at.join('-'), before = d.compare === 'last' ? prev.join('-') : d.start;
@@ -98,7 +113,7 @@ export function Diagram({d}: {d: D}) {
         {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); }}>Back to the start</button>}
       </div>
       <div className="view" role="group" aria-label={d.alt}>
-        {d.view === 'sheet' ? <SwapSheet d={d} at={key} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : <Tiles d={d} at={key} before={before} />}
+        {d.view === 'sheet' ? <SwapSheet d={d} at={key} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : d.view === 'circle' ? <Circle d={d} at={key} before={before} /> : <Tiles d={d} at={key} before={before} />}
       </div>
     </div>
     <p className="told" aria-live="polite">{said ? <Rich>{said}</Rich> : d.view === 'sheet' ? '' : 'Move a control, and watch the numbers.'}</p>
