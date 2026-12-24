@@ -1,0 +1,474 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.4",
+ "topic": 6,
+ "title": "Jewels and Light of Meaning",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "off": {
+   "do": [
+    [
+     "takeOff",
+     "Jewel 26725"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A jewel is a small item for a socket on the tree. The socket costs points, and any jewel fits.",
+  "more": [
+   "Most jewels give their lines and nothing else. So the socket does not matter.",
+   "Some jewels change the points round them, inside a circle. Then the socket decides the worth.",
+   "Before you buy such a jewel, count your points inside the circle of each socket."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One jewel in three sockets",
+  "intro": "The Light of Meaning gives +5 life for each point in its circle. Move it through her three sockets.",
+  "alt": "Total life, hit DPS and effective hit pool of the level 92 build with The Light of Meaning in one of three jewel sockets.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The Light of Meaning is in",
+    "options": [
+     {
+      "label": "No socket",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "Three Cobalt Jewels are in the sockets."
+     },
+     {
+      "label": "The left socket",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "variant",
+        "Jewel 26196",
+        "The Light of Meaning, Prismatic Jewel",
+        "Life"
+       ]
+      ],
+      "say": "She loses one Cobalt Jewel, and the circle gives its life back."
+     },
+     {
+      "label": "The lower socket",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "variant",
+        "Jewel 26725",
+        "The Light of Meaning, Prismatic Jewel",
+        "Life"
+       ]
+      ],
+      "say": "Few of her points are in this circle."
+     },
+     {
+      "label": "The right socket",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "variant",
+        "Jewel 61419",
+        "The Light of Meaning, Prismatic Jewel",
+        "Life"
+       ]
+      ],
+      "say": "Most of her points are in this circle."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What one Cobalt Jewel holds",
+  "lines": [
+   "Take one of her Cobalt Jewels out. Hit DPS falls by {off.hitDps % base.hitDps}.",
+   "Life falls by {off.life % base.life}, from {base.life} to {off.life}."
+  ],
+  "result": "The socket itself gives nothing. So this is the price of any other jewel in that socket."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS and Total Life. Then open the Items tab and find the three sockets below the Belt."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Total Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read the lines of one jewel. Two choices are lines of other jewels.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which line does the Cobalt Jewel in the first socket have?",
+     "steps": [
+      "Items tab: find the sockets below the Belt.",
+      "Hold the pointer over the first jewel.",
+      "Read its three lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "6% increased maximum Life"
+       },
+       {
+        "text": "12% to Lightning Resistance"
+       },
+       {
+        "text": "7% increased maximum Energy Shield"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Cobalt_Jewel"
+      }
+     },
+     "hint": "Two of its lines are about critical strikes. The third one is about defence.",
+     "why": "It has two lines for critical strike multiplier and one for life. A jewel is an item with up to four modifiers, and she can craft it like one."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "Which rule does the jewel Stormshroud change?",
+     "steps": [
+      "Items tab: find the sockets below the Belt.",
+      "Hold the pointer over Stormshroud.",
+      "Read its second line."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Her armour also protects from chaos damage"
+       },
+       {
+        "text": "Her chance to avoid shock works for all elemental ailments"
+       },
+       {
+        "text": "Her maximum life becomes energy shield"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Stormshroud"
+      }
+     },
+     "hint": "The line speaks about being shocked.",
+     "why": "The first line is a plain gift: lightning resistance. The second line changes a rule. So a unique jewel can do what no ordinary jewel does."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after the swap. The jewel goes in the place of a Cobalt Jewel.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "variant",
+         "Jewel 61419",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Put The Light of Meaning, version Lightning Damage, in Socket #3. What does Hit DPS become?",
+     "predict": "Before the swap, write if the gain is above or below 10%.",
+     "steps": [
+      "Items tab: search the unique list for “The Light of Meaning”.",
+      "Double-click it. Choose “Lightning Damage” as its version, and press “Add to build”.",
+      "Choose it in the box Socket #3. Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}.",
+     "why": "She gains {now.hitDps % base.hitDps}, after the loss of the Cobalt Jewel. Each of her points in the circle now also gives 6% increased Lightning Damage. Life falls to {now.life}."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "variant",
+         "Jewel 26196",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Put The Light of Meaning, version Lightning Damage, in Socket #1. What does Hit DPS become?",
+     "predict": "Before the swap, write if the gain is above or below 10%.",
+     "steps": [
+      "Items tab: search the unique list for “The Light of Meaning”.",
+      "Double-click it. Choose “Lightning Damage” as its version, and press “Add to build”.",
+      "Choose it in the box Socket #1. Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}.",
+     "why": "She gains {now.hitDps % base.hitDps}, after the loss of the Cobalt Jewel. Each of her points in the circle now also gives 6% increased Lightning Damage. Another socket holds more of her points."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare two versions in the same socket. Say what each one gives and what it costs.",
+   "versions": [
+    {
+     "runs": {
+      "d": {
+       "do": [
+        [
+         "variant",
+         "Jewel 61419",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      },
+      "l": {
+       "do": [
+        [
+         "variant",
+         "Jewel 61419",
+         "The Light of Meaning, Prismatic Jewel",
+         "Life"
+        ]
+       ]
+      }
+     },
+     "ask": "In Socket #3, she can have the version Lightning Damage or the version Life. Which one does she take?",
+     "steps": [
+      "Test both versions in Socket #3.",
+      "Read Hit DPS, Total Life and Effective Hit Pool."
+     ],
+     "key": "Lightning Damage: Hit DPS +{d.hitDps % base.hitDps}, life −{d.life % base.life}. Life: life +{l.life % base.life}, Hit DPS −{l.hitDps % base.hitDps}, Effective Hit Pool +{l.effectiveHitPool % base.effectiveHitPool}. Lightning Damage is better here: it gives far more than it costs. A choice for Life passes when the answer says that the build dies often and has enough damage. A full answer has one gain and one loss for each version. The jewel has 13 versions, so on trade she must search for the right one."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Use the points inside the circle in your reason, not the jewel itself.",
+   "versions": [
+    {
+     "runs": {
+      "x": {
+       "do": [
+        [
+         "variant",
+         "Jewel 26196",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      },
+      "y": {
+       "do": [
+        [
+         "variant",
+         "Jewel 61419",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      },
+      "z": {
+       "do": [
+        [
+         "variant",
+         "Jewel 26725",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "The same jewel gives much less in Socket #2 than in Socket #3. Why?",
+     "steps": [
+      "Test the version Lightning Damage in all three sockets.",
+      "Tree tab: hold the pointer over each socket. Count her points in the circle."
+     ],
+     "key": "In Socket #3 it gives {y.hitDps % base.hitDps}, in Socket #1 {x.hitDps % base.hitDps} and in Socket #2 {z.hitDps % base.hitDps}. The jewel gives its line once for each point that she has in the circle. Socket #3 is in the middle of her tree, with 23 points in the circle. Socket #2 is at the edge, with only 10. A full answer says that the number of her own points in the circle is different."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give what the jewel holds in numbers. Then explain its second line in your own words.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      },
+      "s": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "takeOffJewel",
+         "Stormshroud"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Stormshroud out of the level 97 build. What does she lose, and what does its second line do for her?",
+     "steps": [
+      "Read lightning resistance and Effective Hit Pool.",
+      "Take Stormshroud out. Read them again.",
+      "Read the second line again."
+     ],
+     "key": "Lightning resistance falls from {h.resist.lightning}% to {s.resist.lightning}%, so the Effective Hit Pool falls by {s.effectiveHitPool % h.effectiveHitPool}. The second line makes each chance to avoid being shocked work for all elemental ailments. So she needs only modifiers against shock, and she avoids chill, freeze and ignite too. A full answer has the loss in resistance or pool, and says that one ailment modifier now does the work for all."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you buy a jewel with a circle, count your points round each socket in PoB.",
+  "rule": "Search a jewel by its version too. The Light of Meaning has 13 of them."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of the socket in PoB"
+  },
+  {
+   "number": "2",
+   "from": "The name of the socket in PoB"
+  },
+  {
+   "number": "3",
+   "from": "The name of the socket in PoB"
+  },
+  {
+   "number": "5",
+   "from": "The line of the jewel: PoB Data/Uniques/jewel.lua"
+  },
+  {
+   "number": "6",
+   "from": "The line of the jewel: PoB Data/Uniques/jewel.lua"
+  },
+  {
+   "number": "7",
+   "from": "A line of another jewel"
+  },
+  {
+   "number": "10",
+   "from": "Her points in the circle, counted in the engine, and a round number for a guess"
+  },
+  {
+   "number": "12",
+   "from": "A line of another jewel"
+  },
+  {
+   "number": "13",
+   "from": "The versions of the jewel: PoB Data/Uniques/jewel.lua"
+  },
+  {
+   "number": "23",
+   "from": "Her points in the circle, counted in the engine"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Jewel",
+   "meaning": "An item that goes into the passive tree. It has its own lines, like a ring."
+  },
+  {
+   "name": "Jewel socket",
+   "meaning": "A round place on the passive tree. One jewel goes into it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "poedb: The Light of Meaning",
+   "url": "https://poedb.tw/us/The_Light_of_Meaning"
+  },
+  {
+   "name": "poedb: Cobalt Jewel",
+   "url": "https://poedb.tw/us/Cobalt_Jewel"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "The Light of Meaning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/AfflictionJewel.webp",
+   "alt": "The Light of Meaning"
+  },
+  {
+   "name": "Cobalt Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/basicint.webp",
+   "alt": "Cobalt Jewel"
+  },
+  {
+   "name": "Stormshroud",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GreenJewel2.webp",
+   "alt": "Stormshroud"
+  }
+ ]
+}
