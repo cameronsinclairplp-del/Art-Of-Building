@@ -22,6 +22,7 @@
   "sentence": "Read an item from the top down: base type, item level, then the lines.",
   "more": [
    "The base type gives the first numbers and the implicit modifier.",
+   "The item level says how strong a modifier an orb can give.",
    "A rare item has three places for prefixes and three for suffixes. An open place is room for one more line.",
    "So a cheap item with two good lines and open places can become the best one."
   ]
@@ -312,7 +313,7 @@
      "ask": "Her Body Armour is a Saintly Chainmail. Would the same lines be better on a Sacred Chainmail?",
      "steps": [
       "Items tab: open “Grey Mantle” with “Edit...”.",
-      "Change the name of the base type to Sacred Chainmail. Save, and wear it.",
+      "Change the name of the base type to Sacred Chainmail. Delete the line “LevelReq”. Save, and wear it.",
       "Read Armour, Energy Shield and Effective Hit Pool. Read the level that it needs."
      ],
      "key": "Yes. Armour goes from {base.raw.Armour} to {s.raw.Armour}, energy shield from {base.energyShield} to {s.energyShield}, and the Effective Hit Pool rises by {s.effectiveHitPool % base.effectiveHitPool}. The line “increased Armour and Energy Shield” works on the numbers of the base type, so a higher base type gains more from it. A Sacred Chainmail needs level 84, and she is level 92. A full answer says that the lines are the same and that the base type is higher. The price also counts: a Sacred Chainmail costs more."
@@ -390,8 +391,8 @@
      "ask": "Take her wand “Storm Needle” apart. Name each part, and find the line that holds the most Hit DPS.",
      "steps": [
       "Name the base type, the implicit modifier and the item level.",
-      "Sort the four other lines into prefixes and suffixes.",
-      "Take out one line at a time with “Edit...”, and read Hit DPS."
+      "Open the wand with “Edit...”. The text has lines that start with “Prefix” and “Suffix”. Sort the four other lines with them.",
+      "Take out one line, save, and read Hit DPS. Import the build again before the next line."
      ],
      "key": "Base type: Prophecy Wand, item level 80. Implicit modifier: increased Spell Damage. Prefixes: 77% increased Spell Damage, and +1 to Level of all Lightning Spell Skill Gems. Suffixes: 23% increased Cast Speed, and 85% increased Spell Critical Strike Chance. So one prefix and one suffix are open. The losses of Hit DPS: cast speed {c.hitDps % base.hitDps}, spell damage {s.hitDps % base.hitDps}, gem level {l.hitDps % base.hitDps}, critical strike chance {k.hitDps % base.hitDps}. So cast speed holds the most, close before spell damage. A full answer sorts the lines correctly and gives the four numbers."
     }
