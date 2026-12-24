@@ -1,0 +1,693 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "8.3",
+ "topic": 8,
+ "title": "Stat weights: let PoB score the market",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "o": {
+   "do": [
+    [
+     "weight",
+     "Ring 1",
+     "+70 to maximum Life"
+    ]
+   ]
+  },
+  "l": {
+   "do": [
+    [
+     "setLine",
+     "Ring 1",
+     "",
+     "+70 to maximum Life"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "PoB can test every modifier for one slot. It puts each one on an empty item and reads the gain.",
+  "more": [
+   "It gives 10 points for 1% more damage, and 5 points for 1% more Effective Hit Pool.",
+   "The sum is the stat weight. A trade search then adds up the weights of each item.",
+   "The weight is only for this build, this slot and today. A new item changes all the weights."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What is a line worth?",
+  "intro": "This is the arc build with an empty first ring. Choose one line for the ring.",
+  "alt": "The stat weight of eight ring modifiers for the arc build, with the Hit DPS and the effective hit pool that each one gives.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The line",
+    "options": [
+     {
+      "label": "15% increased Cast Speed",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "15% increased Cast Speed"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "15% increased Cast Speed"
+       ]
+      ]
+     },
+     {
+      "label": "+20% to Global Critical Strike Multiplier",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "+20% to Global Critical Strike Multiplier"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+20% to Global Critical Strike Multiplier"
+       ]
+      ]
+     },
+     {
+      "label": "21% increased Lightning Damage",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "21% increased Lightning Damage"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "21% increased Lightning Damage"
+       ]
+      ]
+     },
+     {
+      "label": "+25% to Chaos Resistance",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "+25% to Chaos Resistance"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+25% to Chaos Resistance"
+       ]
+      ]
+     },
+     {
+      "label": "+40% to Fire Resistance",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "+40% to Fire Resistance"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+40% to Fire Resistance"
+       ]
+      ]
+     },
+     {
+      "label": "+70 to maximum Life",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "+70 to maximum Life"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+70 to maximum Life"
+       ]
+      ]
+     },
+     {
+      "label": "+40 to maximum Energy Shield",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "+40 to maximum Energy Shield"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+40 to maximum Energy Shield"
+       ]
+      ]
+     },
+     {
+      "label": "+40 to Dexterity",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "weight",
+        "Ring 1",
+        "+40 to Dexterity"
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+40 to Dexterity"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Stat weight",
+    "stat": "weight",
+    "digits": 1
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   }
+  ]
+ },
+ "example": {
+  "title": "How PoB counts the points",
+  "lines": [
+   "Put “+70 to maximum Life” on the first ring of the level 70 build.",
+   "The Effective Hit Pool rises by {l.effectiveHitPool % base.effectiveHitPool}. Hit DPS stays.",
+   "Each 1% of pool gives 5 points, so the weight is {o.weight|1}."
+  ],
+  "result": "You can check each weight by hand: add the line, read two numbers, and count."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Find the line with the most points for one slot of one build.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      },
+      "a": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "15% increased Cast Speed"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "+20% to Global Critical Strike Multiplier"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "+25% to Chaos Resistance"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "+70 to maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "You search a new Ring 1 for this build. Which of these lines has the highest weight?",
+     "steps": [
+      "Items tab: click “Trade for these items”, then “Find best” in the row Ring 1.",
+      "Open the search on the trade site. Read the list of weights.",
+      "Without an account: add each line to the ring, and count the points."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "15% increased Cast Speed",
+        "run": "a"
+       },
+       {
+        "text": "+20% to Global Critical Strike Multiplier",
+        "run": "b"
+       },
+       {
+        "text": "+25% to Chaos Resistance",
+        "run": "c"
+       },
+       {
+        "text": "+70 to maximum Life",
+        "run": "e"
+       }
+      ],
+      "rule": {
+       "highest": "weight"
+      }
+     },
+     "hint": "It works on all of her damage, and few other lines of the same kind are in the build.",
+     "why": "Cast speed gets {a.weight|1} points, critical strike multiplier {b.weight|1}, chaos resistance {c.weight|1} and life {e.weight|1}. The search knows only this build. On another build the order can be different."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": []
+      },
+      "a": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+40% to Fire Resistance"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "15% increased Cast Speed"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+20% to Global Critical Strike Multiplier"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+25% to Chaos Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "You search a new Ring 2 for this build. Which of these lines has the highest weight?",
+     "steps": [
+      "Items tab: click “Trade for these items”, then “Find best” in the row Ring 2.",
+      "Open the search on the trade site. Read the list of weights.",
+      "Without an account: add each line to the ring, and count the points."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "+40% to Fire Resistance",
+        "run": "a"
+       },
+       {
+        "text": "15% increased Cast Speed",
+        "run": "b"
+       },
+       {
+        "text": "+20% to Global Critical Strike Multiplier",
+        "run": "c"
+       },
+       {
+        "text": "+25% to Chaos Resistance",
+        "run": "e"
+       }
+      ],
+      "rule": {
+       "highest": "weight"
+      }
+     },
+     "hint": "One resistance of this build is far below the cap.",
+     "why": "Fire resistance gets {a.weight|1} points, more than cast speed with {b.weight|1}. The hole decides: her fire resistance is only {now.resist.fire}%. When the hole is full, the same line gets almost nothing."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Effective Hit Pool after you add one line to a ring.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "+25% to Chaos Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Add “+25% to Chaos Resistance” to Copper Coil. What does the Effective Hit Pool become?",
+     "predict": "Before you add it, write if it gives more or less pool than 70 life.",
+     "steps": [
+      "Items tab: open Copper Coil with “Edit...”, and add the line.",
+      "Put the ring in Ring 1. Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be higher than {base.effectiveHitPool}.",
+     "why": "The pool rises by {now.effectiveHitPool % base.effectiveHitPool}. Her chaos resistance was {base.resist.chaos}%, so each point there helps much. That is more than 70 life gives."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "",
+         "+40% to Fire Resistance"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": []
+      }
+     },
+     "ask": "Add “+40% to Fire Resistance” to Twin Coil. What does the Effective Hit Pool become?",
+     "predict": "Before you add it, write how much one resistance can change the pool.",
+     "steps": [
+      "Items tab: open Twin Coil with “Edit...”, and add the line.",
+      "Put the ring in Ring 2. Read Effective Hit Pool and Fire Resistance."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be higher than {o.effectiveHitPool}.",
+     "why": "The pool rises by {now.effectiveHitPool % o.effectiveHitPool}. Fire resistance goes from {o.resist.fire}% to {now.resist.fire}%. Not all of the 40 points were needed, because the cap stops them."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two rings, one line each. The weight and the hole in the build decide.",
+   "versions": [
+    {
+     "runs": {
+      "l": {
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "+70 to maximum Life"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "+25% to Chaos Resistance"
+        ]
+       ]
+      },
+      "lw": {
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "+70 to maximum Life"
+        ]
+       ]
+      },
+      "cw": {
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "+25% to Chaos Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Two rings have the same price. One gives 70 life, the other 25% chaos resistance. Which one for the level 70 build?",
+     "steps": [
+      "Add each line to Copper Coil in turn.",
+      "Read the Effective Hit Pool and the chaos maximum hit."
+     ],
+     "key": "Chaos resistance. It gives {c.effectiveHitPool % base.effectiveHitPool} more pool against {l.effectiveHitPool % base.effectiveHitPool} for life, so {cw.weight|1} points against {lw.weight|1}. Her chaos resistance is {base.resist.chaos}%, and the chaos maximum hit rises from {base.maxHit.chaos} to {c.maxHit.chaos}. Life helps against every kind of hit, but a little. A full answer compares both numbers and names the low chaos resistance."
+    }
+   ],
+   "guide": "I buy …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The tool gives a line zero points, but the build cannot wear a ring without it.",
+   "versions": [
+    {
+     "runs": {
+      "x": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "w": {
+       "do": [
+        [
+         "weight",
+         "Ring 1",
+         "+40 to Dexterity"
+        ]
+       ]
+      }
+     },
+     "ask": "“+40 to Dexterity” has the weight 0. But without Ring 1, the build breaks. Why does the search not see this?",
+     "steps": [
+      "Items tab: set Ring 1 to None. Read Dexterity and the warning.",
+      "Read which gem needs that Dexterity."
+     ],
+     "key": "The weight is {w.weight}, because Dexterity changes neither Hit DPS nor the pool in PoB. PoB counts a gem even when an attribute is missing. Without the ring, Dexterity is {x.dex}, and the build needs {base.dexNeeded}. In the game the support gem stops. So after a search he must check attributes and resistances by hand. A full answer says that PoB shows a warning but still counts the gem."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "You set how much defence counts. Then the order of the lines can change.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "15% increased Cast Speed"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+25% to Chaos Resistance"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "15% increased Cast Speed",
+         1,
+         1
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "weight",
+         "Ring 2",
+         "+25% to Chaos Resistance",
+         1,
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "For Ring 2 of the level 92 build, cast speed wins. Count the Effective Hit Pool double. Which line wins now?",
+     "steps": [
+      "Click “Trade for these items”, then “Adjust search weights”.",
+      "Set Effective Hit Pool to the same value as damage.",
+      "Or count by hand: 10 points for each 1% of pool."
+     ],
+     "key": "At first, 15% cast speed has {a.weight|1} points and 25% chaos resistance has {b.weight|1}. With the pool counted double, cast speed keeps {c.weight|1}, and chaos resistance gets {e.weight|1}. So chaos resistance wins by a little. The build did not change. Only the question changed: how much do I want defence? A player who dies often sets the pool higher. A full answer gives the new points and says that he chooses the weights."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before a search, write which job the slot has. Then set the weights for that job.",
+  "rule": "After a search, check attributes and the resistance cap by hand."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "What PoB shows for this line"
+  },
+  {
+   "number": "1",
+   "from": "The step in the count, and the name of the slot"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "5",
+   "from": "The points for 1% of Effective Hit Pool, as it comes: TradeQueryGenerator.lua"
+  },
+  {
+   "number": "10",
+   "from": "The points for 1% of damage in PoB, as it comes: TradeQueryGenerator.lua"
+  },
+  {
+   "number": "15",
+   "from": "The line in the question"
+  },
+  {
+   "number": "20",
+   "from": "The line in the question"
+  },
+  {
+   "number": "21",
+   "from": "The line in the diagram"
+  },
+  {
+   "number": "25",
+   "from": "The line in the question"
+  },
+  {
+   "number": "40",
+   "from": "The line in the question"
+  },
+  {
+   "number": "70",
+   "from": "The line in the question, and the level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Stat weight",
+   "meaning": "The points that one modifier gets in PoB. More points mean a larger gain for this build."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: TradeQueryGenerator.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/TradeQueryGenerator.lua"
+  },
+  {
+   "name": "PoB code: TradeQuery.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/TradeQuery.lua"
+  },
+  {
+   "name": "Trade site",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": []
+}
