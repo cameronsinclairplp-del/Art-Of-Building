@@ -1,0 +1,448 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "13.5",
+ "topic": 13,
+ "title": "Two matches taken apart",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "sf": {
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ]
+   ]
+  },
+  "e": {
+   "build": "builds/cases/10-essence-drain.xml",
+   "do": []
+  },
+  "vb": {
+   "build": "builds/cases/10-essence-drain.xml",
+   "do": [
+    [
+     "click",
+     "Void Beacon"
+    ]
+   ]
+  },
+  "fp": {
+   "build": "builds/cases/10-essence-drain.xml",
+   "do": [
+    [
+     "click",
+     "Forbidden Power"
+    ],
+    [
+     "click",
+     "Profane Bloom"
+    ]
+   ]
+  },
+  "vi": {
+   "build": "builds/cases/10-essence-drain.xml",
+   "do": [
+    [
+     "click",
+     "Vile Bastion"
+    ],
+    [
+     "click",
+     "Profane Bloom"
+    ]
+   ]
+  },
+  "k": {
+   "build": "builds/cases/03-ethereal-knives.xml",
+   "do": []
+  },
+  "ks": {
+   "build": "builds/cases/03-ethereal-knives.xml",
+   "do": [
+    [
+     "click",
+     "Shaper of Flames"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A match is a skill and a notable that fit together.",
+  "more": [
+   "Some matches show in PoB: take the notable out, and the damage falls.",
+   "Others look perfect in the text, but strong players leave them out.",
+   "The ladder shows you what they take. PoB shows you why."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What each notable holds",
+  "intro": "This is the Essence Drain build. Take out one notable. Under it you see how many strong players take it.",
+  "alt": "DoT DPS and the pool of the Essence Drain build with all notables, and without one of four notables.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Notable that leaves",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/cases/10-essence-drain.xml",
+      "do": []
+     },
+     {
+      "label": "Void Beacon",
+      "build": "builds/cases/10-essence-drain.xml",
+      "do": [
+       [
+        "click",
+        "Void Beacon"
+       ]
+      ],
+      "say": "99% of the strong players take it."
+     },
+     {
+      "label": "Withering Presence",
+      "build": "builds/cases/10-essence-drain.xml",
+      "do": [
+       [
+        "click",
+        "Withering Presence"
+       ]
+      ],
+      "say": "99% of the strong players take it."
+     },
+     {
+      "label": "Vile Bastion",
+      "build": "builds/cases/10-essence-drain.xml",
+      "do": [
+       [
+        "click",
+        "Vile Bastion"
+       ]
+      ],
+      "say": "98% of the strong players take it."
+     },
+     {
+      "label": "Forbidden Power",
+      "build": "builds/cases/10-essence-drain.xml",
+      "do": [
+       [
+        "click",
+        "Forbidden Power"
+       ]
+      ],
+      "say": "95% of the strong players take it."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Total DoT DPS",
+    "stat": "raw.TotalDotDPS",
+    "digits": 0
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Penance Brand and Shaper of Flames",
+  "lines": [
+   "This build kills with its ignite. Without the notable, DoT DPS falls by {sf.raw.TotalDotDPS % base.raw.TotalDotDPS}.",
+   "79% of all players of this skill take it."
+  ],
+  "result": "PoB and the ladder say the same. This is a match."
+ },
+ "build": {
+  "file": "builds/cases/01-penance-brand.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Total DoT DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Total DoT DPS",
+    "number": "base.raw.TotalDotDPS"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read the notable, and find the one line that makes the match.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Penance Brand deals physical damage too. Which line of Shaper of Flames lets this damage ignite?",
+     "steps": [
+      "Tree tab: hold the pointer over Shaper of Flames.",
+      "Read its lines one by one."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "All Damage can Ignite"
+       },
+       {
+        "text": "Hits always Ignite"
+       },
+       {
+        "text": "40% of Physical Damage they deal converted to Fire"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Elementalist"
+      }
+     },
+     "hint": "Normally only fire damage can ignite.",
+     "why": "“All Damage can Ignite” opens the door for each damage type. “Hits always Ignite” only gives the chance. The third line is about the damage that enemies deal, so it is defence. The match is one line of the text."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": []
+      }
+     },
+     "ask": "Essence Drain deals chaos damage over time. Which line of Void Beacon raises it?",
+     "steps": [
+      "Tree tab: hold the pointer over Void Beacon.",
+      "Read its lines one by one."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Nearby Enemies have -20% to Chaos Resistance"
+       },
+       {
+        "text": "Nearby Enemies have -20% to Cold Resistance"
+       },
+       {
+        "text": "Nearby Enemies have 100% reduced Life Regeneration rate"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Occultist"
+      }
+     },
+     "hint": "Look for the damage type of the skill.",
+     "why": "Lower chaos resistance means that the enemy takes more chaos damage. The cold line does nothing for this skill. So a notable can be right for you when only one of its lines works."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Do one swap of two notables, and read one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": [
+        [
+         "click",
+         "Forbidden Power"
+        ],
+        [
+         "click",
+         "Profane Bloom"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": []
+      }
+     },
+     "ask": "Essence Drain: take Profane Bloom in place of Forbidden Power. What does DoT DPS become?",
+     "predict": "First read Profane Bloom. Write if PoB can show what it does.",
+     "steps": [
+      "Tree tab: click Forbidden Power to take it out.",
+      "Click Profane Bloom, and read Total DoT DPS."
+     ],
+     "answer": {
+      "number": "now.raw.TotalDotDPS",
+      "label": "Total DoT DPS"
+     },
+     "hint": "It falls, but by less than a fifth.",
+     "why": "DoT DPS falls by {now.raw.TotalDotDPS % o.raw.TotalDotDPS}. Profane Bloom makes dead enemies explode. PoB shows damage against one enemy that lives, so the explosion does not count. In PoB you see only the loss."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": [
+        [
+         "click",
+         "Vile Bastion"
+        ],
+        [
+         "click",
+         "Profane Bloom"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": []
+      }
+     },
+     "ask": "Essence Drain: take Profane Bloom in place of Vile Bastion. What does the Effective Hit Pool become?",
+     "predict": "First read Profane Bloom. Write if PoB can show what it does.",
+     "steps": [
+      "Tree tab: click Vile Bastion to take it out.",
+      "Click Profane Bloom, and read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It falls, but by less than a fifth.",
+     "why": "The pool falls by {now.effectiveHitPool % o.effectiveHitPool}. Profane Bloom makes dead enemies explode. PoB shows damage against one enemy that lives, so the explosion does not count. In PoB you see only the loss."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "The build has four notables, so one has to leave. Compare what each one costs.",
+   "versions": [
+    {
+     "ask": "You want Profane Bloom in the Essence Drain build. Which notable goes: Void Beacon, Forbidden Power or Vile Bastion?",
+     "steps": [
+      "Take out each of the three, one at a time.",
+      "Write down DoT DPS and the pool each time."
+     ],
+     "key": "Without Void Beacon, DoT DPS falls by {vb.raw.TotalDotDPS % e.raw.TotalDotDPS}. That is too much. Profane Bloom for Forbidden Power costs {fp.raw.TotalDotDPS % e.raw.TotalDotDPS} DoT DPS. Profane Bloom for Vile Bastion costs {vi.effectiveHitPool % e.effectiveHitPool} of the pool, and also the energy shield that it gives back each second. Forbidden Power is the smallest loss for a player who wants fast maps. Vile Bastion is also right for a player who never dies. A full answer has three numbers and a choice. Void Beacon is wrong."
+    }
+   ],
+   "guide": "I take out … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Think of the place where strong players need their damage.",
+   "versions": [
+    {
+     "ask": "Profane Bloom makes cursed enemies explode when they die. 95% or more of the strong players still take each of the other four. Why do they leave it out?",
+     "steps": [
+      "Read the text of Profane Bloom again.",
+      "Do the place check: packs, bosses, or both?"
+     ],
+     "key": "The place check gives the answer. An explosion needs a kill, so it helps only against packs. Against a boss nothing dies, and the notable does nothing. The other four help against a boss, and they help in packs too. This build already kills packs, because its damage over time moves on to other enemies. So it does not need more of that. A full answer says “packs, not bosses”. An answer such as “it is a bad notable” is half, because on a fast build for maps it can be right."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Do the same test on a third build, and compare the reason.",
+   "versions": [
+    {
+     "ask": "Import the Ethereal Knives build from the ladder, and take out Shaper of Flames. Is this the same match as with Penance Brand?",
+     "steps": [
+      "Import the build, and read Total DoT DPS.",
+      "Click Shaper of Flames, and read it again."
+     ],
+     "key": "Yes, it is the same match on another skill. DoT DPS falls by {ks.raw.TotalDotDPS % k.raw.TotalDotDPS}. This build also kills with its ignite, and its knives do not deal fire damage alone. So it needs “All Damage can Ignite” too. But the ladder says that most players of Ethereal Knives kill with hits. For them the notable is worth little. So the match is not with the skill. It is with the ignite. A full answer has the number, and says that the ignite is the reason."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look up your skill on poe.ninja. Find one notable that the strong players leave out.",
+  "rule": "Read its text, and do the place check."
+ },
+ "facts": [
+  {
+   "number": "20",
+   "from": "The text of Void Beacon"
+  },
+  {
+   "number": "40",
+   "from": "The text of Shaper of Flames"
+  },
+  {
+   "number": "79",
+   "from": "builds/cases/ladder.md: Shaper of Flames 79%"
+  },
+  {
+   "number": "95",
+   "from": "builds/cases/ladder.md: Forbidden Power 95%, the lowest of the four"
+  },
+  {
+   "number": "98",
+   "from": "builds/cases/ladder.md: Vile Bastion 98%"
+  },
+  {
+   "number": "99",
+   "from": "builds/cases/ladder.md: Void Beacon and Withering Presence 99%"
+  },
+  {
+   "number": "100",
+   "from": "The text of Void Beacon"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "Who plays these skills: copied from poe.ninja",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+  },
+  {
+   "name": "poedb: Elementalist",
+   "url": "https://poedb.tw/us/Elementalist"
+  },
+  {
+   "name": "poedb: Occultist",
+   "url": "https://poedb.tw/us/Occultist"
+  },
+  {
+   "name": "poedb: Profane Bloom",
+   "url": "https://poedb.tw/us/Profane_Bloom"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Essence Drain",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SiphonGem.webp",
+   "alt": "Essence Drain"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "Penance Brand"
+  },
+  {
+   "name": "Shaper of Flames",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/IgniteSpecialisation.webp",
+   "alt": "Shaper of Flames"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
