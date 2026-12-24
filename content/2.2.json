@@ -1,0 +1,438 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "2.2",
+ "topic": 2,
+ "title": "Life, energy shield and mana",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "next": {
+   "do": [
+    [
+     "level",
+     71
+    ]
+   ]
+  },
+  "belt": {
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "body": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "helmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Damage takes her energy shield first and then her life, and mana pays for her skills.",
+  "more": [
+   "Life is the last one that empties. At zero life, she dies.",
+   "Energy shield lies over life. It comes back alone after some seconds without damage.",
+   "Mana does not protect her. When it is empty, she cannot cast.",
+   "Each build chooses which of the three it makes large."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five characters, and the bar that each one uses",
+  "intro": "Choose a character. Then take off an item, and see which bar falls.",
+  "alt": "Life, energy shield, mana and Effective Hit Pool of five builds. They change with the build and with two item switches.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The character",
+    "start": 0,
+    "options": [
+     {
+      "label": "Witch, level 36",
+      "build": "builds/practice/level-36.xml",
+      "do": [],
+      "say": "Low numbers on all three bars. The story is still easy."
+     },
+     {
+      "label": "Inquisitor, level 80",
+      "build": "builds/practice/arc.xml",
+      "do": [],
+      "say": "Much life and mana, and little energy shield."
+     },
+     {
+      "label": "Assassin, level 80",
+      "build": "builds/practice/ethereal-knives.xml",
+      "do": [],
+      "say": "Life protects this character, and mana pays for many casts."
+     },
+     {
+      "label": "Witch with little life",
+      "build": "builds/practice/low-life.xml",
+      "do": [],
+      "say": "This build keeps life low, and energy shield protects her."
+     },
+     {
+      "label": "Witch with one life",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [],
+      "say": "A keystone makes her life one. Energy shield is then her only bar."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Body Armour",
+    "start": 1,
+    "options": [
+     {
+      "label": "Take it off",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ]
+     },
+     {
+      "label": "Wear it",
+      "do": []
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Helmet",
+    "start": 1,
+    "options": [
+     {
+      "label": "Take it off",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ]
+     },
+     {
+      "label": "Wear it",
+      "do": []
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Total Mana",
+    "stat": "mana"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What does one level give?",
+  "lines": [
+   "At level {base.level}, she has {base.life} life and {base.mana} mana.",
+   "At level {next.level}, she has {next.life} life and {next.mana} mana.",
+   "That is {next.life - base.life} life and {next.mana - base.mana} mana more. Her energy shield does not move."
+  ],
+  "result": "Levels raise life and mana a little. Energy shield comes from items and from the tree."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type one number: life and energy shield added. Leave mana out, because it does not protect her.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How large are the two bars that protect her, life and energy shield, together?",
+     "steps": [
+      "On the side bar, read Total Life.",
+      "Read Energy Shield.",
+      "Add the two numbers."
+     ],
+     "answer": {
+      "number": "now.life + now.energyShield",
+      "label": "Life and energy shield"
+     },
+     "hint": "Total Life is {now.life}. Add the number from the row Energy Shield.",
+     "why": "She has {now.life} life and {now.energyShield} energy shield, so {now.life + now.energyShield} in all. Damage empties the energy shield first, and then the life. Her {now.mana} mana is a third bar with another job: it pays for Lightning Tendrils."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "How large are the two bars that protect her, life and energy shield, together?",
+     "steps": [
+      "On the side bar, read Total Life.",
+      "Read Energy Shield.",
+      "Add the two numbers."
+     ],
+     "answer": {
+      "number": "now.life + now.energyShield",
+      "label": "Life and energy shield"
+     },
+     "hint": "Total Life is {now.life}. Add the number from the row Energy Shield.",
+     "why": "She has {now.life} life and {now.energyShield} energy shield, so {now.life + now.energyShield} in all. Damage empties the energy shield first, and then the life. Her {now.mana} mana is a third bar with another job: it pays for Lightning Tendrils."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type her new Total Life, with the helmet off. Do not type the number on the helmet.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      },
+      "line": {
+       "do": [
+        [
+         "line",
+         "Helmet",
+         "to maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "Her Helmet gives +{line.line} to maximum Life. Take it off. What does Total Life become?",
+     "predict": "Before you take it off, write the Total Life that you expect.",
+     "steps": [
+      "Click the Items tab. Find the slot Helmet.",
+      "Click its box, and choose None.",
+      "Read Total Life on the side bar.",
+      "Put the helmet back."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It falls by more than {line.line}. Read Total Life again with the helmet off.",
+     "why": "Total Life falls from {before.life} to {now.life}. That is {before.life - now.life}, and the helmet said only {line.line}. So a line with life is worth more than it says. Question 4 asks you why."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "line": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "line",
+         "Helmet",
+         "to maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "Her Helmet gives +{line.line} to maximum Life. Take it off. What does Total Life become?",
+     "predict": "Before you take it off, write the Total Life that you expect.",
+     "steps": [
+      "Click the Items tab. Find the slot Helmet.",
+      "Click its box, and choose None.",
+      "Read Total Life on the side bar.",
+      "Put the helmet back."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It falls by more than {line.line}. Read Total Life again with the helmet off.",
+     "why": "Total Life falls from {before.life} to {now.life}. That is {before.life - now.life}, and the helmet said only {line.line}. So a line with life is worth more than it says. Question 4 asks you why."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name one item. Give the Effective Hit Pool without each of them, and say which bar fell.",
+   "guide": "My weakest bar is…, because…",
+   "versions": [
+    {
+     "ask": "Take off the Belt, and then the Body Armour. Which loss is worse for her, and why?",
+     "steps": [
+      "In the Items tab, set Belt to None.",
+      "Write down Total Life, Energy Shield, Effective Hit Pool and Hit DPS.",
+      "Put the belt back.",
+      "Do the same with Body Armour."
+     ],
+     "key": "The Body Armour is the worse loss. Without the Belt, life falls from {base.life} to {belt.life}, and the Effective Hit Pool from {base.effectiveHitPool} to {belt.effectiveHitPool}, which is {belt.effectiveHitPool % base.effectiveHitPool}. Without the Body Armour, energy shield falls from {base.energyShield} to {body.energyShield}, and the Effective Hit Pool to {body.effectiveHitPool}, which is {body.effectiveHitPool % base.effectiveHitPool}. Hit DPS also falls, to {body.hitDps}. The two losses are near each other. A full answer gives both hit pools, and says that one item lowers life and the other lowers energy shield. The Belt passes when the reason is that life is the last bar."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason for the larger loss. Use the word that makes a base number grow.",
+   "versions": [
+    {
+     "ask": "The Helmet says +{line.line} life, but she loses {base.life - helmet.life} without it. Why?",
+     "runs": {
+      "line": {
+       "do": [
+        [
+         "line",
+         "Helmet",
+         "to maximum Life"
+        ]
+       ]
+      }
+     },
+     "steps": [
+      "Click the Calcs tab. Find the box Life.",
+      "Read “Base from Gear”. The helmet is a part of that number.",
+      "Read “Inc. from Tree”.",
+      "Read Total."
+     ],
+     "key": "Points on the tree give 91% increased maximum life. “Increased” multiplies all the base life, and the life on items is a part of that base. So {line.line} on the helmet becomes {line.line} times 1.91, which is {base.life - helmet.life}. Each new point with increased life makes every life line on her items worth more. A full answer says that increased life from the tree multiplies the life on the item."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the bar that pays for the skill. Prove it with two numbers for each second.",
+   "versions": [
+    {
+     "runs": {
+      "rf": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "This build uses Righteous Fire, and it has almost no mana regeneration. What pays for the skill, and is that enough?",
+     "steps": [
+      "Import the build of this question.",
+      "On the side bar, read Total Life, Energy Shield and Mana Regen.",
+      "Read Life Regen and Net Life Recovery.",
+      "In the Skills tab, hold the pointer over Righteous Fire. Read what it does to him."
+     ],
+     "key": "Life pays. Righteous Fire burns the character himself, and that takes {rf.raw.TotalBuildDegen} life each second. He gets {rf.raw.LifeRegenRecovery} life back each second, so he stays alive with a little to spare. He has {rf.life} life and {rf.energyShield} energy shield. Mana comes back at only {rf.manaRegenPerSecond} each second, and that is enough, because the skill asks for no mana while it burns. A full answer names life and compares the burn with the life regeneration, or uses Net Life Recovery above zero."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "In the next hard fight, look which of your three bars empties first.",
+  "rule": "Raise the bar that empties first. When two bars protect you, raise the smaller loss first in PoB."
+ },
+ "facts": [
+  {
+   "number": "36",
+   "from": "The level of builds/practice/level-36.xml"
+  },
+  {
+   "number": "80",
+   "from": "The level of the builds arc and ethereal-knives"
+  },
+  {
+   "number": "4",
+   "from": "Question 4 of this lesson"
+  },
+  {
+   "number": "91",
+   "from": "PoB, breakdown of Life in builds/practice/level-70.xml: 91% increased"
+  },
+  {
+   "number": "1.91",
+   "from": "100% and 91% increased give a multiplier of 1.91"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "PoE Wiki: Life",
+   "url": "https://www.poewiki.net/wiki/Life"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  }
+ ]
+}
