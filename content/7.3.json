@@ -1,0 +1,503 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "7.3",
+ "topic": 7,
+ "title": "Levels 69 to 90",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "r": {
+   "do": [
+    [
+     "config",
+     "MapPrefix1",
+     "Resistant"
+    ]
+   ]
+  },
+  "e": {
+   "do": [
+    [
+     "config",
+     "MapSuffix1",
+     "of Exposure"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A map has its own lines, and each line changes the fight in that map.",
+  "more": [
+   "Some lines are harmless for one build and stop another build completely.",
+   "A line against damage makes her slow. A line against defence makes her die.",
+   "So find the two or three lines that your build cannot do. Read each map before you open it."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Put one line on the map",
+  "intro": "This is the level 97 build. Choose one map modifier. The question is always the same: slower, or more dangerous?",
+  "alt": "Hit DPS, effective hit pool, lowest elemental maximum hit and mana regeneration of the level 97 build with one of eight map modifiers.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Map modifier",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "A map without lines."
+     },
+     {
+      "label": "Enemy Resist",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapPrefix1",
+        "Resistant"
+       ]
+      ],
+      "say": "Slower: the enemies have more resistance."
+     },
+     {
+      "label": "Enemy is Hexproof?",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapPrefix1",
+        "Hexproof"
+       ]
+      ],
+      "say": "Slower: her curses do nothing."
+     },
+     {
+      "label": "Enemy Inc Damage",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapPrefix1",
+        "Savage"
+       ]
+      ],
+      "say": "More dangerous: each hit is larger."
+     },
+     {
+      "label": "Enemy Critical Strike",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapSuffix1",
+        "of Deadliness"
+       ]
+      ],
+      "say": "More dangerous: enemies make more critical strikes."
+     },
+     {
+      "label": "-X% maximum Res",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapSuffix1",
+        "of Exposure"
+       ]
+      ],
+      "say": "More dangerous, and only against elements."
+     },
+     {
+      "label": "Reduced Block Chance / less Armour",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapSuffix1",
+        "of Rust"
+       ]
+      ],
+      "say": "The worst line for a build that lives by block."
+     },
+     {
+      "label": "Cannot Regen",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapSuffix1",
+        "of Stasis"
+       ]
+      ],
+      "say": "Her mana does not come back. Look at the last number."
+     },
+     {
+      "label": "Enemy takes red. Extra Crit Damage",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "config",
+        "MapSuffix1",
+        "of Toughness"
+       ]
+      ],
+      "say": "Slower: her critical strikes give less."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Lowest elemental maximum hit",
+    "stat": "lowestElementalMaxHit"
+   },
+   {
+    "label": "Mana Regen",
+    "stat": "manaRegenPerSecond"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two lines on the level 70 build",
+  "lines": [
+   "“Enemy Resist”: Hit DPS falls by {r.hitDps % base.hitDps}. Each boss lives two times as long.",
+   "“-X% maximum Res”: her fire resistance falls from {base.resist.fire}% to {e.resist.fire}%.",
+   "Then the lowest elemental maximum hit falls by {e.lowestElementalMaxHit % base.lowestElementalMaxHit}."
+  ],
+  "result": "The first line costs time. The second one can cost the character."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the Effective Hit Pool with one prefix on the map.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "MapPrefix1",
+         "Savage"
+        ]
+       ]
+      }
+     },
+     "ask": "Set the first map prefix to “Enemy Inc Damage”. What does PoB show for the Effective Hit Pool?",
+     "steps": [
+      "Configuration tab: find “Map Prefix Modifiers”.",
+      "Choose “Enemy Inc Damage” in the first box.",
+      "Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {base.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool}, and Hit DPS stays. The enemies deal 25% more damage in a red map, so each hit takes a larger part of her."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "config",
+         "MapPrefix1",
+         "Savage"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the first map prefix to “Enemy Inc Damage”. What does PoB show for the Effective Hit Pool?",
+     "steps": [
+      "Configuration tab: find “Map Prefix Modifiers”.",
+      "Choose “Enemy Inc Damage” in the first box.",
+      "Read Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {before.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % before.effectiveHitPool}, and Hit DPS stays. The enemies deal 25% more damage in a red map, so each hit takes a larger part of her."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Effective Hit Pool with one suffix. Also read the block chance.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "MapSuffix1",
+         "of Rust"
+        ]
+       ]
+      }
+     },
+     "ask": "Set the first map suffix to “Reduced Block Chance / less Armour”. What does the Effective Hit Pool become?",
+     "predict": "Before you choose it, write if this line is worse for her than more enemy damage.",
+     "steps": [
+      "Configuration tab: set the prefix back to None.",
+      "Choose “Reduced Block Chance / less Armour” in the first suffix box.",
+      "Read Effective Hit Pool and Block Chance."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {base.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool}. Her block chance falls from {base.raw.EffectiveBlockChance}% to {now.raw.EffectiveBlockChance}%. Block is a large part of her defence, so this line is one of the worst for her."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "config",
+         "MapSuffix1",
+         "of Rust"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the first map suffix to “Reduced Block Chance / less Armour”. What does the Effective Hit Pool become?",
+     "predict": "Before you choose it, write if this line is worse for her than more enemy damage.",
+     "steps": [
+      "Configuration tab: set the prefix back to None.",
+      "Choose “Reduced Block Chance / less Armour” in the first suffix box.",
+      "Read Effective Hit Pool and Block Chance."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {before.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % before.effectiveHitPool}. Her block chance falls from {before.raw.EffectiveBlockChance}% to {now.raw.EffectiveBlockChance}%. Block is a large part of her defence, so this line is one of the worst for her."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two maps have one bad line each. Choose the one that she skips.",
+   "versions": [
+    {
+     "runs": {
+      "r": {
+       "do": [
+        [
+         "config",
+         "MapPrefix1",
+         "Resistant"
+        ]
+       ]
+      },
+      "u": {
+       "do": [
+        [
+         "config",
+         "MapSuffix1",
+         "of Rust"
+        ]
+       ]
+      }
+     },
+     "ask": "One map has “Enemy Resist”. Another one has “Reduced Block Chance / less Armour”. Which map does this build skip?",
+     "steps": [
+      "Test each line alone.",
+      "Write what each one takes.",
+      "Say what happens in the map: slow, or dead?"
+     ],
+     "key": "“Enemy Resist” takes {r.hitDps % base.hitDps} of Hit DPS. The block line takes {u.effectiveHitPool % base.effectiveHitPool} of the Effective Hit Pool. She skips the block line. With half of the damage she is slow, but she lives. With less block she dies, and a death costs experience and the map. A choice for the other map passes when the answer says that the damage is already so low that a boss takes too long. A full answer has both numbers and the words slow and dead, or the same idea."
+    }
+   ],
+   "guide": "She skips …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Look for the gem group that this line stops. One of the two builds does not have it.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "config",
+         "MapPrefix1",
+         "Hexproof"
+        ]
+       ]
+      },
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "config",
+         "MapPrefix1",
+         "Hexproof"
+        ]
+       ]
+      }
+     },
+     "ask": "“Enemy is Hexproof?” takes nothing from the level 70 build, but it takes much from the level 92 build. Why?",
+     "steps": [
+      "Test the line in both builds.",
+      "Skills tab: look for curse gems in both builds."
+     ],
+     "key": "The level 70 build stays at {a.hitDps} Hit DPS. The level 92 build falls by {b.hitDps % h.hitDps}. Hexproof enemies cannot get a Hex, and Conductivity of the level 92 build is a Hex. Its other curse, Assassin’s Mark, is a Mark, so it still works. The level 70 build has no curse at all, so it has nothing to lose. A full answer names the curse of the level 92 build."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Read both totals with three lines together. Then decide, and give your limit.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "x": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "config",
+         "MapPrefix1",
+         "Resistant"
+        ],
+        [
+         "config",
+         "MapPrefix2",
+         "Savage"
+        ],
+        [
+         "config",
+         "MapSuffix1",
+         "of Exposure"
+        ]
+       ]
+      }
+     },
+     "ask": "A map has “Enemy Resist”, “Enemy Inc Damage” and “-X% maximum Res”. Does the level 92 build run it?",
+     "steps": [
+      "In the level 92 build, set two prefixes and one suffix.",
+      "Read Hit DPS, Effective Hit Pool and the elemental maximum hits.",
+      "Compare them with the numbers of the level 70 build."
+     ],
+     "key": "Hit DPS falls from {h.hitDps} to {x.hitDps}, the pool from {h.effectiveHitPool} to {x.effectiveHitPool}, and the lowest elemental maximum hit from {h.lowestElementalMaxHit} to {x.lowestElementalMaxHit}. The two defence lines multiply. But she is still far stronger than the level 70 build, with a pool of {base.effectiveHitPool}, and that build runs maps too. So yes, with care for elemental hits of the boss. A “no” passes when it names the lowest elemental maximum hit and a boss that hits harder. A full answer has two numbers after the change and a clear decision."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down the three map lines that your build cannot do. Read each map for them.",
+  "rule": "When only one line is bad, use an orb and roll the map again."
+ },
+ "facts": [
+  {
+   "number": "25",
+   "from": "The line of the map in a red map: PoB Data/ModMap.lua"
+  },
+  {
+   "number": "69",
+   "from": "The first level of this stage"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "90",
+   "from": "The last level of this stage"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Map modifier",
+   "meaning": "A line on a map. It changes the enemies or the player in that map."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModMap.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMap.lua"
+  },
+  {
+   "name": "poedb: map modifiers",
+   "url": "https://poedb.tw/us/Maps#MapsMods"
+  }
+ ],
+ "options": [
+  "Prefix 1",
+  "Prefix 2",
+  "Prefix 3",
+  "Prefix 4",
+  "Suffix 1",
+  "Suffix 2",
+  "Suffix 3",
+  "Suffix 4"
+ ],
+ "pictures": []
+}

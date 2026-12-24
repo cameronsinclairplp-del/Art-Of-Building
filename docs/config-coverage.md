@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-48 of 72 options have a lesson.
+56 of 72 options have a lesson.
 
 ## General
 
@@ -28,14 +28,14 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Prefix 1 | none yet |
-| Prefix 2 | none yet |
-| Prefix 3 | none yet |
-| Prefix 4 | none yet |
-| Suffix 1 | none yet |
-| Suffix 2 | none yet |
-| Suffix 3 | none yet |
-| Suffix 4 | none yet |
+| Prefix 1 | 7.3 |
+| Prefix 2 | 7.3 |
+| Prefix 3 | 7.3 |
+| Prefix 4 | 7.3 |
+| Suffix 1 | 7.3 |
+| Suffix 2 | 7.3 |
+| Suffix 3 | 7.3 |
+| Suffix 4 | 7.3 |
 | Conductivity | 5.7 |
 | Despair | 5.7 |
 | Elemental Weakness | 5.7 |
