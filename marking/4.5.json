@@ -1,0 +1,2270 @@
+{
+ "lesson": "4.5",
+ "engine": "PoB v2.69.1",
+ "answers": [
+  [
+   {
+    "choice": 2,
+    "text": "Channelling"
+   },
+   {
+    "choice": 0,
+    "text": "Projectile"
+   }
+  ],
+  [
+   {
+    "number": 4557720
+   },
+   {
+    "number": 476127
+   }
+  ],
+  [
+   {
+    "key": "Now: Hit DPS 5,578,230, critical strike chance 72.0%. Concentrated Effect: 6,473,380, which is 16% more, and the chance does not move. Controlled Destruction: 4,316,980, which is 23% less, and the chance falls to 41.1%. Both gems reach the skill: one by the tag AoE, one by the tag Spell. But this build lives from critical strikes, and Controlled Destruction takes most of them away. So Concentrated Effect fits. Its price is a smaller area. A full answer says that a tag is only the first test."
+   }
+  ],
+  [
+   {
+    "key": "Hit DPS is 4,557,720 with the gem and 4,557,720 with an empty socket. Her keystone Roiling Tempest says: “Cannot deal non-Lightning Damage”. So the gem adds cold damage, and the keystone removes it. The tag was right, and the damage type was wrong. A full answer names Roiling Tempest and says that only lightning damage is left."
+   }
+  ],
+  [
+   {
+    "key": "Tags: Spell, Projectile, Physical. An empty socket gives 476,127. Infused Channelling: no, the skill is not channelled (476,127). Lightning Penetration: no, the skill deals physical damage (476,127). Concentrated Effect: no, there is no AoE tag (476,127). Spell Echo: yes, it is a spell that is cast (739,391), and this is even more than Faster Casting gives (597,927). A full answer gives a reason from the tags for each gem."
+   }
+  ]
+ ],
+ "runs": {
+  "lesson/base": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 539064,
+   "combinedDps": 5578230,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5578230,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "lesson/mEcho": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     232,
+     188
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 33217.8,
+   "combinedDps": 270725,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 12,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 66.3733,
+   "critMultiplier": 4.2,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 38743.3,
+   "energyShield": 739,
+   "gem": {
+    "added": 664.05,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 20,
+    "own": 1045.5,
+    "set": 20
+   },
+   "hitDps": 270725,
+   "hitsPerSecond": 8.15,
+   "increased": {
+    "all": 251,
+    "chaos": 251,
+    "cold": 363,
+    "fire": 363,
+    "lightning": 460,
+    "own": {
+     "chaos": 0,
+     "cold": 112,
+     "fire": 112,
+     "lightning": 209,
+     "physical": 0
+    },
+    "physical": 251
+   },
+   "int": 232,
+   "intNeeded": 188,
+   "level": 70,
+   "life": 3249,
+   "lowestElementalMaxHit": 32525,
+   "lowestMaxHit": 7993,
+   "mana": 867,
+   "manaCostPerSecond": 48.9,
+   "manaRegenPerSecond": 108.6,
+   "manaUnreserved": 134,
+   "maxHit": {
+    "chaos": 3320,
+    "cold": 32525,
+    "fire": 40656,
+    "lightning": 32525,
+    "physical": 7993
+   },
+   "points": 91,
+   "raw": [],
+   "resist": {
+    "chaos": -52,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "lesson/mNone": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     232,
+     188
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 33217.8,
+   "combinedDps": 270725,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 12,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 66.3733,
+   "critMultiplier": 4.2,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 38743.3,
+   "energyShield": 739,
+   "gem": {
+    "added": 664.05,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 20,
+    "own": 1045.5,
+    "set": 20
+   },
+   "hitDps": 270725,
+   "hitsPerSecond": 8.15,
+   "increased": {
+    "all": 251,
+    "chaos": 251,
+    "cold": 363,
+    "fire": 363,
+    "lightning": 460,
+    "own": {
+     "chaos": 0,
+     "cold": 112,
+     "fire": 112,
+     "lightning": 209,
+     "physical": 0
+    },
+    "physical": 251
+   },
+   "int": 232,
+   "intNeeded": 188,
+   "level": 70,
+   "life": 3249,
+   "lowestElementalMaxHit": 32525,
+   "lowestMaxHit": 7993,
+   "mana": 867,
+   "manaCostPerSecond": 48.9,
+   "manaRegenPerSecond": 108.6,
+   "manaUnreserved": 134,
+   "maxHit": {
+    "chaos": 3320,
+    "cold": 32525,
+    "fire": 40656,
+    "lightning": 32525,
+    "physical": 7993
+   },
+   "points": 91,
+   "raw": [],
+   "resist": {
+    "chaos": -52,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "lesson/none": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 440444,
+   "combinedDps": 4557720,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 611.8,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 4557720,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 607,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 267,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 72.436,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "lesson/conc": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 625568,
+   "combinedDps": 6473380,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 611.8,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 6473380,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 355,
+    "chaos": 355,
+    "cold": 507,
+    "fire": 507,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 267,
+     "physical": 0
+    },
+    "physical": 355
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 103.48,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "lesson/cd": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 417180,
+   "combinedDps": 4316980,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 41.0667,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 611.8,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 4316980,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 355,
+    "chaos": 355,
+    "cold": 507,
+    "fire": 507,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 267,
+     "physical": 0
+    },
+    "physical": 355
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 103.48,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "lesson/cold": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 440444,
+   "combinedDps": 4557720,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 972.8,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 4557720,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 502,
+    "fire": 492,
+    "lightning": 607,
+    "own": {
+     "chaos": 0,
+     "cold": 162,
+     "fire": 152,
+     "lightning": 267,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "diagram/0": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 539064,
+   "combinedDps": 5578230,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5578230,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "diagram/1": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 561462,
+   "combinedDps": 5810010,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 26,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5810010,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 370,
+    "chaos": 370,
+    "cold": 522,
+    "fire": 522,
+    "lightning": 652,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 370
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "diagram/2": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 539064,
+   "combinedDps": 5578230,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 27,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5578230,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "diagram/3": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 561462,
+   "combinedDps": 5810010,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 25,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5810010,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 370,
+    "chaos": 370,
+    "cold": 522,
+    "fire": 522,
+    "lightning": 652,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 370
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "diagram/4": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 539064,
+   "combinedDps": 5578230,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 31,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5578230,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "diagram/5": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 561462,
+   "combinedDps": 5810010,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 30,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5810010,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 522,
+    "fire": 522,
+    "lightning": 652,
+    "own": {
+     "chaos": 0,
+     "cold": 182,
+     "fire": 182,
+     "lightning": 312,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "q1v1/now": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 539064,
+   "combinedDps": 5578230,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 969.95,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 5578230,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 622,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 282,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 93.132,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "q1v2/now": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 597927,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 597927,
+   "hitsPerSecond": 3.6,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 104.4,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q2v1/now": {
+   "attributes": {
+    "dex": [
+     124,
+     111
+    ],
+    "int": [
+     285,
+     245
+    ],
+    "str": [
+     234,
+     155
+    ]
+   },
+   "averageHit": 440444,
+   "combinedDps": 4557720,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 28,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 71.9867,
+   "critMultiplier": 5.8,
+   "customModifiers": 0,
+   "dex": 124,
+   "dexNeeded": 111,
+   "effectiveHitPool": 119698,
+   "energyShield": 1961,
+   "gem": {
+    "added": 611.8,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 21,
+    "own": 1192,
+    "set": 20
+   },
+   "hitDps": 4557720,
+   "hitsPerSecond": 10.348,
+   "increased": {
+    "all": 340,
+    "chaos": 340,
+    "cold": 492,
+    "fire": 492,
+    "lightning": 607,
+    "own": {
+     "chaos": 0,
+     "cold": 152,
+     "fire": 152,
+     "lightning": 267,
+     "physical": 0
+    },
+    "physical": 340
+   },
+   "int": 285,
+   "intNeeded": 245,
+   "level": 92,
+   "life": 6276,
+   "lowestElementalMaxHit": 56080,
+   "lowestMaxHit": 20926,
+   "mana": 1200,
+   "manaCostPerSecond": 72.436,
+   "manaRegenPerSecond": 123.1,
+   "manaUnreserved": 128,
+   "maxHit": {
+    "chaos": 27716,
+    "cold": 56080,
+    "fire": 70100,
+    "lightning": 56080,
+    "physical": 20926
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 63,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 79
+   },
+   "str": 234,
+   "strNeeded": 155
+  },
+  "q2v2/now": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 476127,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 476127,
+   "hitsPerSecond": 2.86667,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 74.5333,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q2v2/before": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 597927,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 597927,
+   "hitsPerSecond": 3.6,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 104.4,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q5v1/ek": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 597927,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 597927,
+   "hitsPerSecond": 3.6,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 104.4,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q5v1/ic": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 476127,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 476127,
+   "hitsPerSecond": 2.86667,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 74.5333,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q5v1/pen": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 476127,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 476127,
+   "hitsPerSecond": 2.86667,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 420,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 40,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 97.4667,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q5v1/con": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 476127,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 476127,
+   "hitsPerSecond": 2.86667,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 74.5333,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q5v1/ech": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 167409,
+   "combinedDps": 739391,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 739391,
+   "hitsPerSecond": 4.41667,
+   "increased": {
+    "all": 385,
+    "chaos": 441,
+    "cold": 395,
+    "fire": 395,
+    "lightning": 420,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 534
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 79.5,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  },
+  "q5v1/emp": {
+   "attributes": {
+    "dex": [
+     215,
+     197
+    ],
+    "int": [
+     314,
+     159
+    ],
+    "str": [
+     256,
+     155
+    ]
+   },
+   "averageHit": 166091,
+   "combinedDps": 476127,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 5.17,
+   "customModifiers": 0,
+   "dex": 215,
+   "dexNeeded": 197,
+   "effectiveHitPool": 18590.9,
+   "energyShield": 469,
+   "gem": {
+    "added": 0,
+    "castTime": 0.6,
+    "effectiveness": 250,
+    "level": 21,
+    "own": 1544,
+    "set": 20
+   },
+   "hitDps": 476127,
+   "hitsPerSecond": 2.86667,
+   "increased": {
+    "all": 380,
+    "chaos": 436,
+    "cold": 390,
+    "fire": 390,
+    "lightning": 415,
+    "own": {
+     "chaos": 56,
+     "cold": 10,
+     "fire": 10,
+     "lightning": 35,
+     "physical": 149
+    },
+    "physical": 529
+   },
+   "int": 314,
+   "intNeeded": 159,
+   "level": 80,
+   "life": 5344,
+   "lowestElementalMaxHit": 20761,
+   "lowestMaxHit": 6342,
+   "mana": 2062,
+   "manaCostPerSecond": 74.5333,
+   "manaRegenPerSecond": 108.3,
+   "manaUnreserved": 515,
+   "maxHit": {
+    "chaos": 4688,
+    "cold": 20761,
+    "fire": 20761,
+    "lightning": 20761,
+    "physical": 6342
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": -14,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 256,
+   "strNeeded": 155
+  }
+ }
+}

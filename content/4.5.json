@@ -1,0 +1,539 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.5",
+ "topic": 4,
+ "title": "Tags: which bonuses reach the skill",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "mEcho": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Spell Echo"
+    ]
+   ]
+  },
+  "mNone": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "none": {
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "conc": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Concentrated Effect"
+    ]
+   ]
+  },
+  "cd": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Controlled Destruction"
+    ]
+   ]
+  },
+  "cold": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Added Cold Damage"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A bonus reaches a skill only when its words fit a tag or a damage type of that skill.",
+  "more": [
+   "The tags stand in the line below the name of the gem.",
+   "Lightning Tendrils is a spell with an area. It is not an attack, and it has no projectiles.",
+   "The same rule holds for passive points, for items and for support gems.",
+   "PoB counts a bonus that does not fit as zero. It gives no warning."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Which words reach Lightning Tendrils?",
+  "intro": "Each button adds one line of 30% “increased” damage to the build. Say yes or no first. Then press it and look at Hit DPS.",
+  "alt": "Hit DPS of the level 92 build with one extra modifier. It rises for spell, area, lightning and elemental damage. It stays the same for attack, projectile and physical damage.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Extra modifier",
+    "options": [
+     {
+      "label": "None",
+      "do": [],
+      "say": "The build as it is."
+     },
+     {
+      "label": "Spell Damage",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Spell Damage"
+       ]
+      ],
+      "say": "Yes. Spell is a tag of the gem."
+     },
+     {
+      "label": "Attack Damage",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Attack Damage"
+       ]
+      ],
+      "say": "No. A spell is not an attack."
+     },
+     {
+      "label": "Area Damage",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Area Damage"
+       ]
+      ],
+      "say": "Yes. The tag AoE means area of effect."
+     },
+     {
+      "label": "Projectile Damage",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Projectile Damage"
+       ]
+      ],
+      "say": "No. The skill has no projectiles."
+     },
+     {
+      "label": "Elemental Damage",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Elemental Damage"
+       ]
+      ],
+      "say": "Yes. Lightning is one of the three elements."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "“Increased” damage that counts",
+    "stat": "increased.lightning",
+    "digits": 0,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "Spell Echo on a channelling skill",
+  "lines": [
+   "The gem has the tags Critical, Spell, AoE, Lightning and Channelling.",
+   "Spell Echo supports spells, but its text says that it cannot support channelling skills.",
+   "In the level 70 build, it gives {mEcho.hitDps} Hit DPS in the socket of Added Lightning Damage."
+  ],
+  "result": "An empty socket gives {mNone.hitDps}. So Spell Echo gives nothing here."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read the line below the name of the gem. Choose the one word that stands there.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which of these is a tag of Lightning Tendrils?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over the gem Lightning Tendrils.",
+      "Read the first line below the name."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Attack"
+       },
+       {
+        "text": "Projectile"
+       },
+       {
+        "text": "Channelling"
+       },
+       {
+        "text": "Duration"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Lightning_Tendrils"
+      }
+     },
+     "hint": "The tag says how the player uses the skill: one press, or hold the button.",
+     "why": "Channelling is a tag of the gem. So bonuses for channelling skills reach it, and gems that refuse channelling skills do nothing."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Which of these is a tag of Ethereal Knives?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Ethereal Knives.",
+      "Hold the pointer over the gem Ethereal Knives.",
+      "Read the first line below the name."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Projectile"
+       },
+       {
+        "text": "AoE"
+       },
+       {
+        "text": "Channelling"
+       },
+       {
+        "text": "Attack"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Ethereal_Knives"
+      }
+     },
+     "hint": "The tag says what the skill sends out.",
+     "why": "Projectile is a tag of the gem, because it throws knives. Bonuses for projectiles reach it, and bonuses for areas do not."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after you put the other support gem in. Then compare it with an empty socket.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Faster Attacks"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Faster Attacks in the socket of Added Lightning Damage. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: more hits, or nothing.",
+     "steps": [
+      "In the Skills tab, click the name Added Lightning Damage in the group of Lightning Tendrils.",
+      "Type Faster Attacks, and choose it.",
+      "Read Hit DPS on the side bar.",
+      "Untick the gem. Hit DPS does not move."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}. Check that you changed the right socket.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}, to the same number as an empty socket. Faster Attacks gives Attack Speed, and a spell uses Cast Speed. PoB accepts the gem and shows no error."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Concentrated Effect"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Concentrated Effect in the socket of Faster Casting. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: more damage, or nothing.",
+     "steps": [
+      "In the Skills tab, click the name Faster Casting in the group of Ethereal Knives.",
+      "Type Concentrated Effect, and choose it.",
+      "Read Hit DPS on the side bar.",
+      "Untick the gem. Hit DPS does not move."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Check that you changed the right socket.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}, to the same number as an empty socket. Concentrated Effect gives area damage. Ethereal Knives has no AoE tag."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS and one other number for each gem. Then name the gem that fits this build, and say why.",
+   "versions": [
+    {
+     "ask": "Concentrated Effect and Controlled Destruction both fit a tag of the skill. Which one fits this build?",
+     "steps": [
+      "Put Concentrated Effect in the socket of Added Lightning Damage. Read Hit DPS and the critical strike chance.",
+      "Put Controlled Destruction in the same socket. Read both numbers again.",
+      "Read the “less” line on each gem."
+     ],
+     "key": "Now: Hit DPS {base.hitDps}, critical strike chance {base.critChance|1}%. Concentrated Effect: {conc.hitDps}, which is {conc.hitDps % base.hitDps} more, and the chance does not move. Controlled Destruction: {cd.hitDps}, which is {cd.hitDps % base.hitDps} less, and the chance falls to {cd.critChance|1}%. Both gems reach the skill: one by the tag AoE, one by the tag Spell. But this build lives from critical strikes, and Controlled Destruction takes most of them away. So Concentrated Effect fits. Its price is a smaller area. A full answer says that a tag is only the first test."
+    }
+   ],
+   "guide": "I take …, because the other gem…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name the keystone that stops the cold damage. Use its words.",
+   "versions": [
+    {
+     "ask": "Added Cold Damage is a support gem that fits a spell. But in this build it gives nothing. Why?",
+     "steps": [
+      "Put Added Cold Damage in the socket of Added Lightning Damage. Read Hit DPS.",
+      "Untick the gem. Read Hit DPS again.",
+      "Click the Tree tab. Hold the pointer over each keystone that she has. Find a line about the damage that she deals."
+     ],
+     "key": "Hit DPS is {cold.hitDps} with the gem and {none.hitDps} with an empty socket. Her keystone Roiling Tempest says: “Cannot deal non-Lightning Damage”. So the gem adds cold damage, and the keystone removes it. The tag was right, and the damage type was wrong. A full answer names Roiling Tempest and says that only lightning damage is left."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "For each of the four gems, say yes or no, and name the tag or the word that decides it. Then test them.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "ic": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Infused Channelling"
+        ]
+       ]
+      },
+      "pen": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Lightning Penetration"
+        ]
+       ]
+      },
+      "con": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Concentrated Effect"
+        ]
+       ]
+      },
+      "ech": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Spell Echo"
+        ]
+       ]
+      },
+      "emp": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemOff",
+         "Faster Casting"
+        ]
+       ]
+      }
+     },
+     "ask": "Ethereal Knives: does Infused Channelling, Lightning Penetration, Concentrated Effect or Spell Echo work in the socket of Faster Casting?",
+     "steps": [
+      "Import the build of this question. Read the tags of Ethereal Knives.",
+      "Write yes or no for each gem.",
+      "Test each gem in the socket of Faster Casting. Read Hit DPS."
+     ],
+     "key": "Tags: Spell, Projectile, Physical. An empty socket gives {emp.hitDps}. Infused Channelling: no, the skill is not channelled ({ic.hitDps}). Lightning Penetration: no, the skill deals physical damage ({pen.hitDps}). Concentrated Effect: no, there is no AoE tag ({con.hitDps}). Spell Echo: yes, it is a spell that is cast ({ech.hitDps}), and this is even more than Faster Casting gives ({ek.hitDps}). A full answer gives a reason from the tags for each gem."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take one item that you wear. For each damage line, name the tag that it needs.",
+  "rule": "Read the tags of your skill before you read any bonus."
+ },
+ "facts": [
+  {
+   "number": "30",
+   "from": "The size of the test modifier"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcActiveSkill.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcActiveSkill.lua"
+  },
+  {
+   "name": "poedb: Lightning Tendrils",
+   "url": "https://poedb.tw/us/Lightning_Tendrils"
+  },
+  {
+   "name": "poedb: Ethereal Knives",
+   "url": "https://poedb.tw/us/Ethereal_Knives"
+  },
+  {
+   "name": "poedb: Spell Echo Support",
+   "url": "https://poedb.tw/us/Spell_Echo_Support"
+  },
+  {
+   "name": "poedb: Roiling Tempest",
+   "url": "https://poedb.tw/us/Roiling_Tempest"
+  },
+  {
+   "name": "Wiki: Gem tag",
+   "url": "https://www.poewiki.net/wiki/Gem_tag"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "Faster Attacks"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "Concentrated Effect"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "Controlled Destruction"
+  },
+  {
+   "name": "Added Cold Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedColdDamage.webp",
+   "alt": "Added Cold Damage"
+  },
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "Roiling Tempest"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  }
+ ]
+}
