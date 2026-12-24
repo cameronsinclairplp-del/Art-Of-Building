@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-59 of 72 options have a lesson.
+62 of 72 options have a lesson.
 
 ## General
 
@@ -84,13 +84,13 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Level | none yet |
+| Level | 9.2 |
 | Boss | 1.5 |
-| Delirious Effect | none yet |
+| Delirious Effect | 9.2 |
 | Lightning Resistance | 3.6 |
 | Cold Resistance | 3.6 |
 | Fire Resistance | 3.6 |
-| Block Chance | none yet |
+| Block Chance | 9.2 |
 | Boss Skill Preset | none yet |
 | Damage Type | 5.3 |
 | Critical strike chance | 5.3 |

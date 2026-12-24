@@ -1,0 +1,515 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.2",
+ "topic": 9,
+ "title": "Full DPS: what it counts and leaves out",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "pen": {
+   "build": "builds/practice/penance-brand.xml",
+   "do": []
+  },
+  "penf": {
+   "build": "builds/practice/penance-brand.xml",
+   "do": [
+    [
+     "fullDps",
+     "Penance Brand"
+    ]
+   ]
+  },
+  "all": {
+   "do": [
+    [
+     "fullDps",
+     "Lightning Tendrils"
+    ],
+    [
+     "fullDps",
+     "Summon Flame Golem"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "**Full DPS** adds every skill group that you tick. Hit DPS is the hits of one skill.",
+  "more": [
+   "Full DPS also adds damage over time, such as ignite.",
+   "PoB does not ask if you can use all these skills at the same time.",
+   "So a high Full DPS can be honest, or it can be a list of things that never happen together."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Tick a skill group",
+  "intro": "This is the Low Life build. Tick its skill groups, and see what Full DPS adds.",
+  "alt": "Hit DPS and Full DPS of the Low Life build, with four skill groups in or out of Full DPS.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Lightning Tendrils",
+    "start": 1,
+    "options": [
+     {
+      "label": "Out",
+      "build": "builds/practice/low-life.xml",
+      "do": [],
+      "say": "Full DPS does not count her main skill now."
+     },
+     {
+      "label": "In",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "fullDps",
+        "Lightning Tendrils"
+       ]
+      ],
+      "say": "This is the skill that she uses all the time."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Tempest Shield",
+    "options": [
+     {
+      "label": "Out",
+      "do": []
+     },
+     {
+      "label": "In",
+      "do": [
+       [
+        "fullDps",
+        "Tempest Shield"
+       ]
+      ],
+      "say": "This damage comes only when she blocks a hit."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "The golems",
+    "options": [
+     {
+      "label": "Out",
+      "do": []
+     },
+     {
+      "label": "In",
+      "do": [
+       [
+        "fullDps",
+        "Summon Flame Golem"
+       ]
+      ],
+      "say": "The golems hit by themselves, so this is honest. But it is very little."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Shield Charge",
+    "options": [
+     {
+      "label": "Out",
+      "do": []
+     },
+     {
+      "label": "In",
+      "do": [
+       [
+        "fullDps",
+        "Shield Charge"
+       ]
+      ],
+      "say": "She cannot charge and channel at the same time."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Full DPS",
+    "stat": "raw.FullDPS"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two builds, and the same two numbers",
+  "lines": [
+   "The Penance Brand build: Hit DPS is only {pen.hitDps}.",
+   "Its Full DPS is {penf.raw.FullDPS / pen.hitDps|0} times as high, because ignite does nearly all of its damage.",
+   "The level 92 build: Hit DPS is {base.hitDps}. With the golems, Full DPS is {all.raw.FullDPS}."
+  ],
+  "result": "For ignite you need Full DPS. For one hitting skill, the two say the same."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read the number that Hit DPS leaves out. It has its own line on the left side of PoB.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": []
+      }
+     },
+     "ask": "This build sets enemies on fire with Penance Brand. How high is its Ignite DPS?",
+     "steps": [
+      "Look at the left side of PoB. Hit DPS is very low.",
+      "Read the line Ignite DPS."
+     ],
+     "answer": {
+      "number": "now.raw.IgniteDPS",
+      "label": "Ignite DPS"
+     },
+     "hint": "It has six digits.",
+     "why": "Hit DPS shows {now.hitDps}, and Ignite DPS shows {now.raw.IgniteDPS}. A player who reads only Hit DPS would call this build broken. Its hit only starts the ignite."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "This build burns enemies near it with Righteous Fire. How high is its DoT DPS?",
+     "steps": [
+      "Look at the left side of PoB. There is no Hit DPS to read.",
+      "Read the line DoT DPS."
+     ],
+     "answer": {
+      "number": "now.raw.TotalDot",
+      "label": "DoT DPS"
+     },
+     "hint": "It has six digits.",
+     "why": "Righteous Fire never hits, so Hit DPS is zero. DoT means damage over time, and DoT DPS shows {now.raw.TotalDot}. Search for the line that fits the skill before you call a build weak."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type Full DPS after you tick two skill groups. The line appears when the first tick is set.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "fullDps",
+         "Penance Brand"
+        ],
+        [
+         "fullDps",
+         "Flame Dash"
+        ]
+       ]
+      },
+      "one": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "fullDps",
+         "Penance Brand"
+        ]
+       ]
+      }
+     },
+     "ask": "Tick the groups of Penance Brand and of Flame Dash. What does Full DPS become?",
+     "predict": "Before you do it, write if a movement skill can add real damage.",
+     "steps": [
+      "Skills tab: click the group of Penance Brand, and tick “Include in Full DPS”.",
+      "Do the same for the group of Flame Dash.",
+      "Read Full DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.raw.FullDPS",
+      "label": "Full DPS"
+     },
+     "hint": "It is above eight hundred thousand.",
+     "why": "With Penance Brand only, Full DPS is {one.raw.FullDPS}. Flame Dash adds {now.raw.FullDPS % one.raw.FullDPS}. But that is true only if you use Flame Dash all the time, and stand still for the brand too. So this tick is not honest."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "fullDps",
+         "Lightning Tendrils"
+        ],
+        [
+         "fullDps",
+         "Tempest Shield"
+        ]
+       ]
+      },
+      "one": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick the groups of Lightning Tendrils and of Tempest Shield. What does Full DPS become?",
+     "predict": "Before you do it, write when Tempest Shield deals damage.",
+     "steps": [
+      "Skills tab: click the group of Lightning Tendrils, and tick “Include in Full DPS”.",
+      "Do the same for the group with Wrath and Tempest Shield.",
+      "Read Full DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.raw.FullDPS",
+      "label": "Full DPS"
+     },
+     "hint": "It is a little higher than Hit DPS.",
+     "why": "Hit DPS is {one.hitDps}, so Tempest Shield adds {now.raw.FullDPS % one.hitDps}. But Tempest Shield answers only when you block. PoB counts it as if you block all the time."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give both changes of both numbers. Then judge each option for one enemy: a boss alone.",
+   "versions": [
+    {
+     "runs": {
+      "d": {
+       "do": [
+        [
+         "config",
+         "deliriousPercentage",
+         "20Percent"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "config",
+         "enemyBlockChance",
+         30
+        ]
+       ]
+      }
+     },
+     "ask": "Set Delirious Effect to 20%. Then set it back, and set Enemy Block Chance to 30. Which one belongs in a test for a normal Pinnacle boss?",
+     "steps": [
+      "Configuration tab: find both options in the part “Enemy Stats”.",
+      "Set one, read Hit DPS and Effective Hit Pool, and set it back."
+     ],
+     "key": "Delirious Effect 20%: Hit DPS falls by {d.hitDps % base.hitDps}, and the Effective Hit Pool by {d.effectiveHitPool % base.effectiveHitPool}. The enemy takes less damage and deals more. Enemy Block Chance 30: Hit DPS falls by {b.hitDps % base.hitDps}, and the pool stays the same. Neither belongs in a test for a normal boss. Delirious Effect is for a map with Delirium. Block Chance is for the few enemies or map modifiers that give block. A full answer gives the numbers and says when each option is true. An answer that chooses one of them passes only when it names such a map or enemy."
+    }
+   ],
+   "guide": "… is honest when…, but not when…"
+  },
+  {
+   "kind": "explain",
+   "about": "Look at both numbers. One of them does not move, and that is the point.",
+   "versions": [
+    {
+     "runs": {
+      "l": {
+       "do": [
+        [
+         "config",
+         "enemyLevel",
+         85
+        ]
+       ]
+      }
+     },
+     "ask": "Set the enemy Level to 85. Hit DPS stays the same. Why does the Effective Hit Pool fall?",
+     "steps": [
+      "Configuration tab: in “Enemy Stats”, set Level to 85.",
+      "Read Hit DPS and Effective Hit Pool."
+     ],
+     "key": "Hit DPS stays {l.hitDps}, and the pool falls from {base.effectiveHitPool} to {l.effectiveHitPool}. The level decides how hard the enemy hits, so the test for the pool uses bigger hits. Her damage does not change, because the resistance of a boss comes from the option Boss, and her spell cannot miss. For an attack, the level also changes the chance to hit. A full answer says that the level sets the damage of the enemy."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Say for each group when it deals damage. Then write the Full DPS that you would show to a friend.",
+   "versions": [
+    {
+     "runs": {
+      "one": {
+       "do": [
+        [
+         "fullDps",
+         "Lightning Tendrils"
+        ]
+       ]
+      },
+      "g": {
+       "do": [
+        [
+         "fullDps",
+         "Lightning Tendrils"
+        ],
+        [
+         "fullDps",
+         "Summon Flame Golem"
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "fullDps",
+         "Lightning Tendrils"
+        ],
+        [
+         "fullDps",
+         "Summon Flame Golem"
+        ],
+        [
+         "fullDps",
+         "Shield Charge"
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "fullDps",
+         "Lightning Tendrils"
+        ],
+        [
+         "fullDps",
+         "Summon Flame Golem"
+        ],
+        [
+         "fullDps",
+         "Shield Charge"
+        ],
+        [
+         "fullDps",
+         "Tempest Shield"
+        ]
+       ]
+      }
+     },
+     "ask": "Tick Lightning Tendrils, the golems, Shield Charge and Tempest Shield. Which ticks are honest in this build?",
+     "steps": [
+      "Tick one group after the other, and write Full DPS each time.",
+      "For each group, ask: does this happen while Lightning Tendrils runs?"
+     ],
+     "key": "Lightning Tendrils only: {one.raw.FullDPS}. With the golems {g.raw.FullDPS}. With Shield Charge {s.raw.FullDPS}. With Tempest Shield {t.raw.FullDPS}. The golems are honest, because they fight by themselves. Shield Charge is not: she channels, so she cannot charge at the same time. Tempest Shield deals damage only when she blocks, so its full number is not honest either. So the honest number is {g.raw.FullDPS}. A full answer gives a reason for each group, and uses the word channel or “same time”."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "In your own build, tick “Include in Full DPS” only for skills that work at the same time.",
+  "rule": "When somebody shows you a Full DPS, ask which groups are ticked."
+ },
+ "facts": [
+  {
+   "number": "20",
+   "from": "A choice of the option Delirious Effect"
+  },
+  {
+   "number": "30",
+   "from": "An example of a block chance"
+  },
+  {
+   "number": "85",
+   "from": "An example of an enemy level"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Full DPS",
+   "meaning": "The damage per second of all skill groups with the tick “Include in Full DPS”, hits and damage over time together."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "Wiki: Path of Building",
+   "url": "https://www.poewiki.net/wiki/Path_of_Building"
+  }
+ ],
+ "options": [
+  "Level",
+  "Delirious Effect",
+  "Block Chance"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Tempest Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/TempestShield.webp",
+   "alt": "The skill gem Tempest Shield"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "Penance Brand"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  },
+  {
+   "name": "Flame Dash",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FlameDash.webp",
+   "alt": "The skill gem Flame Dash"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  }
+ ]
+}
