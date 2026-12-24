@@ -22,7 +22,7 @@ const RESULTS = 14; // the topic colour of the results: "Build any skill"
 // PoB shows millions, so 5.9 passes for 5.9 million.
 const close = (v: number, a: number) => near(v, a) || (v < 1000 && (near(v * 1e3, a) || near(v * 1e6, a)));
 
-const Bars = ({b}: {b: B}) => <div className="barlist">{b.title && <p><strong>{b.title}</strong></p>}
+const Bars = ({b}: {b: B}) => <div className="barlist"><p><strong>{b.title}</strong></p>
   {b.rows.map(r => <div key={r.label} className={r.main ? 'bar main' : 'bar'}><span>{r.label}{r.note && <small>{r.note}</small>}</span><b>{r.value}</b><div className="track"><i style={{width: `${r.width}%`}} /></div></div>)}</div>;
 
 const Why = ({blocks}: {blocks: Block[]}) => <div className="why">{blocks.map((b, i) => b.text ? <p key={i}><Rich>{b.text}</Rich></p> : b.bars ? <Bars key={i} b={b.bars} />

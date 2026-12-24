@@ -21,6 +21,7 @@ export const CASE_BREAKS = [
   ['a question without a box on the map', 'place on the map', c => { c.map.damage.pop(); }],
   ['a question without a topic', 'case.schema.json', c => { delete c.questions[3].topic; }],
   ['only one written answer', 'case.schema.json', c => { c.written.pop(); }],
+  ['bars without a title', 'case.schema.json', c => { delete c.questions[0].why[0].bars.title; }],
   ['a box that shows the answer', 'shows the answer', c => { c.boxes.weak.name = c.questions[1].answer.choices[2].text; }],
 ];
 

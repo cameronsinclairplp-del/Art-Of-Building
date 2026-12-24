@@ -472,6 +472,7 @@
    "why": [
     {
      "bars": {
+      "title": "Damage for each second (DPS)",
       "stat": "raw.IgniteDPS",
       "show": "m",
       "rows": [
@@ -540,6 +541,7 @@
    "why": [
     {
      "bars": {
+      "title": "Maximum hit: the biggest single hit that she survives",
       "show": "0",
       "rows": [
        {
@@ -692,6 +694,7 @@
    "why": [
     {
      "bars": {
+      "title": "Ignite DPS: the burn for each second",
       "stat": "raw.IgniteDPS",
       "show": "m",
       "rows": [
@@ -717,7 +720,13 @@
      }
     },
     {
-     "text": "Normally, only fire damage ignites. This is what one explosion of the brand contains:"
+     "text": "These four numbers are Ignite DPS. That is the damage of the burn for each second. None of them is the size of the hit, and the explosion is the same in all four."
+    },
+    {
+     "text": "**Hits always Ignite** changes the chance. It decides how often an explosion starts an ignite."
+    },
+    {
+     "text": "**All Damage can Ignite** changes the amount. It decides how much of one explosion feeds the ignite. Normally, only the fire part feeds it. This is what one explosion contains:"
     },
     {
      "mix": [
@@ -744,10 +753,16 @@
      ]
     },
     {
-     "text": "The second line lets the other {100 - base.inIgnite.share.Fire|0}% ignite too. That is the real reason for this match."
+     "text": "Take an explosion of 100 damage. Without this line, only the fire part feeds the ignite: {base.inIgnite.share.Fire|0} of the 100. With the line, all 100 feeds it."
     },
     {
-     "text": "The first line adds little. The brand hits {base.raw.Speed|1} times each second, and an ignite lasts {base.raw.IgniteDuration|1} seconds. Even with a {noShaper.raw.IgniteChance}% chance, one ignite is almost always active."
+     "text": "Now compare the two rows where every hit ignites: {shaperAlways.raw.IgniteDPS|m} and {base.raw.IgniteDPS|m}. The explosion is the same, but the ignite is {base.raw.IgniteDPS / shaperAlways.raw.IgniteDPS|1} times stronger."
+    },
+    {
+     "text": "The fire part already holds the extra fire from the wand and from Herald of Ash. Damage that is “gained as extra” is inside the explosion. It is not a second hit."
+    },
+    {
+     "text": "The first line adds little here. The brand hits {base.raw.Speed|1} times each second, and an ignite lasts {base.raw.IgniteDuration|1} seconds. So even with a chance of {noShaper.raw.IgniteChance}%, one ignite is almost always active."
     }
    ]
   },
@@ -784,6 +799,7 @@
    "why": [
     {
      "bars": {
+      "title": "Effective Hit Pool",
       "stat": "raw.TotalEHP",
       "show": "0",
       "rows": [
@@ -848,6 +864,7 @@
    "why": [
     {
      "bars": {
+      "title": "Ignite DPS that she loses",
       "stat": "raw.IgniteDPS",
       "loss": true,
       "rows": [
@@ -903,6 +920,7 @@
     },
     {
      "bars": {
+      "title": "Energy shield that she gets back for each block",
       "stat": "raw.EnergyShieldOnBlock",
       "show": "0",
       "rows": [
@@ -1024,6 +1042,7 @@
    "why": [
     {
      "bars": {
+      "title": "Effective Hit Pool",
       "stat": "raw.TotalEHP",
       "show": "0",
       "rows": [
@@ -1085,6 +1104,7 @@
    "why": [
     {
      "bars": {
+      "title": "Ignite DPS: the burn for each second",
       "stat": "raw.IgniteDPS",
       "show": "m",
       "rows": [
@@ -1221,7 +1241,7 @@
   },
   "heralds": {
    "name": "Six heralds",
-   "value": "Without five: −{noHeralds.raw.IgniteDPS % base.raw.IgniteDPS|0}",
+   "value": "Without five: −{noHeralds.raw.IgniteDPS % base.raw.IgniteDPS|0} Ignite DPS",
    "until": "The multiplier",
    "secret": true,
    "picture": {
@@ -1231,7 +1251,7 @@
   },
   "brand": {
    "name": "Penance Brand",
-   "value": "Swift Affliction: +{swift.raw.IgniteDPS % base.raw.IgniteDPS} on bosses",
+   "value": "Swift Affliction: +{swift.raw.IgniteDPS % base.raw.IgniteDPS} Ignite DPS on bosses",
    "picture": {
     "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
     "alt": "Penance Brand"
@@ -1239,7 +1259,7 @@
   },
   "shaper": {
    "name": "Shaper of Flames",
-   "value": "{noShaper.raw.IgniteDPS|m} becomes {base.raw.IgniteDPS|m}",
+   "value": "Ignite DPS: {noShaper.raw.IgniteDPS|m} becomes {base.raw.IgniteDPS|m}",
    "picture": {
     "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/IgniteSpecialisation.webp",
     "alt": "Shaper of Flames"
@@ -1275,7 +1295,7 @@
   },
   "pool": {
    "name": "Hit pool",
-   "value": "{noShell.raw.TotalEHP|K}, {base.raw.TotalEHP|K} or {blockCounted.raw.TotalEHP|K}",
+   "value": "Effective Hit Pool: {noShell.raw.TotalEHP|K}, {base.raw.TotalEHP|K} or {blockCounted.raw.TotalEHP|K}",
    "picture": {
     "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/EnergisedFortress.webp",
     "alt": "Energy shield"
@@ -1283,7 +1303,7 @@
   },
   "weak": {
    "name": "Weak point",
-   "value": "Physical hit: {base.raw.PhysicalMaximumHitTaken}",
+   "value": "Physical maximum hit: {base.raw.PhysicalMaximumHitTaken}",
    "secret": true
   },
   "frenzy": {
@@ -1502,6 +1522,10 @@
   {
    "number": "99",
    "source": "Penance Brand played by Elementalists. poe.ninja, 23/12/2026"
+  },
+  {
+   "number": "100",
+   "source": "An example amount of damage for the sum, not a number of the build."
   }
  ]
 }

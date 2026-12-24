@@ -60,7 +60,7 @@ export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<
       {odd && <p>{odd}</p>}
       {!a.mark && last && !odd && <><p className="say no">Not yet.</p>{isNumber && <p>You typed {last}.</p>}<p><Rich>{v.hint}</Rich></p><Button label="Show the answer" onClick={() => save({mark: 'W'})} /></>}
       {a.mark && <><p className="say yes">{a.mark === 'R' ? 'Right, first try.' : a.mark === 'H' ? 'Right.' : 'Here is the answer.'}</p>
-        {v.predict && a.predict && <p>You expected {a.predict}. PoB shows {isNumber ? plain(v.number!) : v.choices![v.choice!]}.</p>}
+        {v.predict && a.predict && <p>You expected {a.predict}. PoB shows {isNumber ? `${v.label ? v.label + ': ' : ''}${plain(v.number!)}` : v.choices![v.choice!]}.</p>}
         <p><Rich>{v.why}</Rich></p></>}
     </div>
   </Card>;

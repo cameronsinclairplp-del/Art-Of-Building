@@ -28,7 +28,7 @@ export type Course = {
   terms: {name: string; meaning: string; lesson: string}[]; sources: {name: string; url: string; lesson: string}[];
 };
 
-export type Bars = {title?: string; rows: {label: string; value: string; width: number; main?: boolean; note?: string}[]};
+export type Bars = {title: string; rows: {label: string; value: string; width: number; main?: boolean; note?: string}[]};
 export type Block = {text?: string; bars?: Bars; mix?: {label: string; colour: string; width: number; value: string}[]; list?: {big: string; name: string; text: string}[]};
 export type CaseQuestion = {topic: number; box: string; ask: string; sub?: string; about?: string; steps: string[]; hint: string; why: Block[]; numbers?: {label: string; number: number}[]; choices?: string[]; choice?: number};
 export type Box = {name: string; value: string; until?: string; secret?: boolean; picture?: {src: string; alt: string}};

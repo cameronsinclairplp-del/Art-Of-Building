@@ -32,7 +32,7 @@ Step 6: changes from the test. It can start now. The input is below, so no learn
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 6. Item 1 is done: the question stands in full above the steps and above the answers. Next: item 2, lesson by lesson, with item 3 in the same commit of each lesson.
+Step 6. Items 1 and 4 are done. Case study 1 has items 2 and 3. Next: items 2 and 3 for the 15 lessons, one lesson in each commit, from 0.0. Then the field becomes required in both schemas, then item 5.
 
 ## Input for step 6
 The learner did the starter lesson and questions 1 to 5 of case study 1. He has not tested the 14 lessons yet. He liked the course and learned a lot. He found one main problem: **the questions do not make clear what they ask.** They need more words and more explanation.

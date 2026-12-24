@@ -9,7 +9,7 @@
   "names": {"type": "array", "items": {"$ref": "#/definitions/text"}},
   "rows": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["label", "run"], "properties": {
    "label": {"$ref": "#/definitions/text"}, "run": {"$ref": "#/definitions/text"}, "stat": {"$ref": "#/definitions/text"}, "main": {"const": true}, "note": {"$ref": "#/definitions/text"}, "say": {"$ref": "#/definitions/text"}}}},
-  "bars": {"type": "object", "additionalProperties": false, "required": ["rows"], "properties": {
+  "bars": {"type": "object", "additionalProperties": false, "required": ["title", "rows"], "properties": {
    "title": {"$ref": "#/definitions/text"}, "stat": {"$ref": "#/definitions/text"}, "show": {"enum": ["0", "1", "m", "K", "p"]}, "loss": {"const": true}, "rows": {"$ref": "#/definitions/rows"}}},
   "block": {"oneOf": [
    {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"$ref": "#/definitions/text"}}},

@@ -30,7 +30,7 @@ function bars({title, stat, show: form, loss, rows}, runs) {
     return {n: v, label: r.label, value: r.say ? fill(r.say, runs) : loss ? `−${show(v, 0)}%` : show(v, form), ...(r.main ? {main: true} : {}), ...(r.note ? {note: fill(r.note, runs)} : {})};
   });
   const most = loss ? 100 : Math.max(...out.map(r => r.n));
-  return {...(title ? {title} : {}), rows: out.map(({n, ...r}) => ({...r, width: Math.round(Math.max(0, n / most) * 1000) / 10}))};
+  return {title, rows: out.map(({n, ...r}) => ({...r, width: Math.round(Math.max(0, n / most) * 1000) / 10}))};
 }
 
 /** The case study as the site shows it: text with numbers, answers inside, no runs. */
