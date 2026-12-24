@@ -1,0 +1,542 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "13.6",
+ "topic": 13,
+ "title": "Two ascendancies for one skill: test both and choose",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "i": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "swapGem",
+     "Spell Echo",
+     "Infused Channelling"
+    ]
+   ]
+  },
+  "i0": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "swapGem",
+     "Spell Echo",
+     "Infused Channelling"
+    ],
+    [
+     "click",
+     "Inevitable Judgement"
+    ],
+    [
+     "click",
+     "Righteous Providence"
+    ],
+    [
+     "click",
+     "Augury of Penitence"
+    ]
+   ]
+  },
+  "e": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "e0": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "click",
+     "Mastermind of Discord"
+    ],
+    [
+     "click",
+     "Shaper of Winter"
+    ],
+    [
+     "click",
+     "Liege of the Primordial"
+    ]
+   ]
+  },
+  "ec": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Conductivity"
+    ]
+   ]
+  },
+  "ix": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "swapGem",
+     "Spell Echo",
+     "Infused Channelling"
+    ],
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  },
+  "ic": {
+   "do": [
+    [
+     "swapGem",
+     "Arc",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "swapGem",
+     "Spell Echo",
+     "Infused Channelling"
+    ],
+    [
+     "swapGem",
+     "Assassin's Mark",
+     "Conductivity"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "One skill can fit two ascendancies. Test the second one in the same way as the first.",
+  "more": [
+   "Ask three things: what it gives, what it needs, and what leaves.",
+   "Then compare what all notables together are worth, for damage and for defence.",
+   "If the damage is close, let the defence decide."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What the ascendancy carries",
+  "intro": "First the level 97 Elementalist, then the Arc build, an Inquisitor. Compare each build with and without its notables.",
+  "alt": "Hit DPS and the pool of an Elementalist and of an Inquisitor, each with all ascendancy notables and without them.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Build",
+    "options": [
+     {
+      "label": "Elementalist, all notables",
+      "build": "builds/practice/level-97.xml",
+      "do": []
+     },
+     {
+      "label": "Elementalist, no notables",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Mastermind of Discord"
+       ],
+       [
+        "click",
+        "Shaper of Winter"
+       ],
+       [
+        "click",
+        "Liege of the Primordial"
+       ]
+      ],
+      "say": "Heart of Destruction leaves too."
+     },
+     {
+      "label": "Inquisitor with Arc, all notables",
+      "build": "builds/practice/arc.xml",
+      "do": [],
+      "say": "This build still uses Arc."
+     },
+     {
+      "label": "Inquisitor with Arc, no notables",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "click",
+        "Inevitable Judgement"
+       ],
+       [
+        "click",
+        "Righteous Providence"
+       ],
+       [
+        "click",
+        "Augury of Penitence"
+       ]
+      ],
+      "say": "This build still uses Arc."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Which ascendancies play this skill?",
+  "lines": [
+   "On the ladder, 75% of the strong players of Lightning Tendrils of Eccentricity are Elementalist.",
+   "21% are Inquisitor, and 3% are Hierophant.",
+   "So Inquisitor is a real second choice. The ladder gives you the list."
+  ],
+  "result": "PoB must give you the reason."
+ },
+ "build": {
+  "file": "builds/practice/arc.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Cost per second",
+    "number": "base.manaCostPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Use an Inquisitor that you have, and give it the new skill. Then read one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "swapGem",
+         "Spell Echo",
+         "Infused Channelling"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "This Inquisitor plays Arc. Put in Lightning Tendrils of Eccentricity, and Infused Channelling for Spell Echo. What does Hit DPS become?",
+     "steps": [
+      "Skills tab: change Arc to Lightning Tendrils of Eccentricity.",
+      "Change Spell Echo to Infused Channelling.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is about two times the number of Arc.",
+     "why": "Hit DPS goes from {o.hitDps} to {now.hitDps}. The mana cost falls from {o.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. So the second ascendancy can play the skill, and it can pay for it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "This Elementalist can take one more notable later. Take Shaper of Storms. What does Hit DPS become?",
+     "steps": [
+      "Tree tab: click Shaper of Storms.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is about a third more.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. “Shocks from your Hits always increase Damage taken by at least 25%”. A weak build cannot shock a boss without it. So this notable is worth most when the damage is still low."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Now add the unique item of the core, and read one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "swapGem",
+         "Spell Echo",
+         "Infused Channelling"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      },
+      "o": {
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "swapGem",
+         "Spell Echo",
+         "Infused Channelling"
+        ]
+       ]
+      }
+     },
+     "ask": "Keep the new skill, and wear Marylene’s Fallacy. What does Hit DPS become?",
+     "predict": "First write if the core also works for an Inquisitor.",
+     "steps": [
+      "Items tab: put on Marylene’s Fallacy.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It rises, but by less than a fifth.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. On the level 92 Elementalist the same core gave about as much. So the core is the skill gem and the Amulet, and it moves with her to another ascendancy."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ],
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      }
+     },
+     "ask": "Keep Shaper of Storms. Use Lightning Tendrils of Eccentricity, and wear Marylene’s Fallacy. What does Hit DPS become?",
+     "predict": "First write if the core also works with the new notable.",
+     "steps": [
+      "Skills tab: change the skill gem to Lightning Tendrils of Eccentricity.",
+      "Items tab: put on Marylene’s Fallacy.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is about a third more again.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps} more. The core and the notable do not take the same place, so both gains count. They multiply."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Take out all notables of one build, and read two numbers. Then do the other build.",
+   "versions": [
+    {
+     "ask": "Which ascendancy gives this skill more: Inquisitor or Elementalist? Use the level 92 build for the Elementalist.",
+     "steps": [
+      "Inquisitor with the new skill: take out its three notables. Read Hit DPS and the pool.",
+      "Level 92 build: do the same with its notables.",
+      "Compare the two losses."
+     ],
+     "key": "The Inquisitor loses {i0.hitDps % i.hitDps} of its Hit DPS, and {i0.effectiveHitPool % i.effectiveHitPool} of its pool. The Elementalist loses {e0.hitDps % e.hitDps} of its Hit DPS, and {e0.effectiveHitPool % e.effectiveHitPool} of its pool. So the damage is close, and the Elementalist gets more defence. It also gets more golems, and PoB does not take these away. Elementalist is the safer choice, and the ladder agrees. Inquisitor is right too when the reason is damage. A full answer has four numbers and a choice."
+    }
+   ],
+   "guide": "I choose … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "If critical strikes ignore the resistance, then some other things have nothing to do.",
+   "versions": [
+    {
+     "ask": "You play the Inquisitor with Inevitable Judgement. Which things of the level 92 Elementalist lose their job? Test the curse Conductivity on both.",
+     "steps": [
+      "Level 92 build: turn Conductivity off, and read Hit DPS.",
+      "Inquisitor with the new skill: change Assassin’s Mark to Conductivity.",
+      "Compare it with no curse at all."
+     ],
+     "key": "Curses, exposure and penetration all lower the resistance. The critical strikes of this Inquisitor ignore it already, so these things have almost nothing to do. On the Elementalist, Conductivity holds {ec.hitDps % e.hitDps} of Hit DPS. On the Inquisitor, no curse gives {ix.hitDps}, and Conductivity gives {ic.hitDps}. That is only {ic.hitDps % ix.hitDps|1} more. Assassin’s Mark gives {i.hitDps}, because it helps critical strikes. A full answer names two of the three things, and has one number. So a new ascendancy also changes your gems."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "This is the goal of the topic. Choose freely, but give a number for each check.",
+   "versions": [
+    {
+     "ask": "Choose for a new character: a skill, an ascendancy and one unique item. Do the four checks for your choice.",
+     "steps": [
+      "Write the core in one line.",
+      "Write one line for each check: trigger, damage, place, price.",
+      "Use one PoB number in at least two of them."
+     ],
+     "key": "Each core is right when the four checks are right. Trigger: the skill can do what the notable and the item ask. Damage: Hit DPS or DoT DPS rises when both parts are there, with a number. Place: packs, bosses or both, with a reason. Price: what leaves, for example life or resistance, with a number. Example: Eccentricity, Inquisitor and Marylene’s Fallacy. The Stronger Pulses always critically strike, and the damage of this build doubles with the new skill. A core without a number, or with a trigger that the skill cannot do, is not finished."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find the second ascendancy of your skill on poe.ninja, and test it in PoB.",
+  "rule": "Do not change your character yet. First write what leaves."
+ },
+ "facts": [
+  {
+   "number": "3",
+   "from": "builds/cases/ladder.md: Hierophant 3%"
+  },
+  {
+   "number": "21",
+   "from": "builds/cases/ladder.md: Inquisitor 21%"
+  },
+  {
+   "number": "25",
+   "from": "The text of Shaper of Storms"
+  },
+  {
+   "number": "75",
+   "from": "builds/cases/ladder.md: Elementalist 75%"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "Who plays these skills: copied from poe.ninja",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/ladder.md"
+  },
+  {
+   "name": "poedb: Inquisitor",
+   "url": "https://poedb.tw/us/Inquisitor"
+  },
+  {
+   "name": "poedb: Elementalist",
+   "url": "https://poedb.tw/us/Elementalist"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Mastermind of Discord",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PrimevalForce.webp",
+   "alt": "Mastermind of Discord"
+  },
+  {
+   "name": "Heart of Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+   "alt": "Heart of Destruction"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Marylene’s Fallacy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+   "alt": "Marylene’s Fallacy"
+  },
+  {
+   "name": "Conductivity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Conductivity.webp",
+   "alt": "Conductivity"
+  }
+ ]
+}
