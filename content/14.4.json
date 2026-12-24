@@ -1,0 +1,542 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "14.4",
+ "topic": 14,
+ "title": "A new patch arrives: find what changed",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "e": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ]
+   ]
+  },
+  "p3": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "variant",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet",
+     "Pre 2.2.0"
+    ]
+   ]
+  },
+  "cu": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "variant",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet",
+     "Current"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A patch changes numbers. So a good core can get weak, and a weak item can become a core.",
+  "more": [
+   "First update PoB. An old PoB tests an old game.",
+   "Then read the patch notes, but only the lines about your skill, your notables and your items.",
+   "PoB keeps the old forms of many unique items. So you can test what a change did."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five forms of one Amulet",
+  "intro": "This is the level 70 build with Eccentricity. Choose a form of Marylene’s Fallacy, from old to new.",
+  "alt": "Hit DPS and critical strike chance of the level 70 build with no unique Amulet, and with five forms of one Amulet.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Form of the Amulet",
+    "options": [
+     {
+      "label": "Her own Amulet",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ]
+      ]
+     },
+     {
+      "label": "Pre 1.3.0",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ],
+       [
+        "variant",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet",
+        "Pre 1.3.0"
+       ]
+      ],
+      "say": "60% less critical strike chance."
+     },
+     {
+      "label": "Pre 2.0.0",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ],
+       [
+        "variant",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet",
+        "Pre 2.0.0"
+       ]
+      ],
+      "say": "50% less critical strike chance."
+     },
+     {
+      "label": "Pre 2.2.0",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ],
+       [
+        "variant",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet",
+        "Pre 2.2.0"
+       ]
+      ],
+      "say": "40% less critical strike chance."
+     },
+     {
+      "label": "Current",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ],
+       [
+        "variant",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet",
+        "Current"
+       ]
+      ],
+      "say": "40% less chance, and a much larger critical strike multiplier."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Critical Strike Chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "One line of a patch",
+  "lines": [
+   "Take Eccentricity in this build, and wear the form “Pre 2.2.0”.",
+   "Hit DPS is {p3.hitDps % base.hitDps|1} higher than at the start.",
+   "With the form “Current” it is {cu.hitDps % base.hitDps|1} higher."
+  ],
+  "result": "One changed number made the Amulet a part of a core."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Critical Strike Chance",
+    "number": "base.critChance"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Open the changelog of PoB, and look for a name or a heading. The newest version stands at the top.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which version of PoB brought the skills and unique items of the league Covens of Umbra?",
+     "steps": [
+      "Open [the changelog of PoB](https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/changelog.txt).",
+      "Look for the heading “Covens of Umbra”, and read the version above it."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "2.68.0"
+       },
+       {
+        "text": "2.69.0"
+       },
+       {
+        "text": "2.69.1"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/changelog.txt"
+      }
+     },
+     "hint": "It is not the newest one.",
+     "why": "Version 2.68.0 has the line “Tree, Skills, Uniques, and other mod support”. A PoB that is older than this does not know the new league. So look at your version first, before you believe a number."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "What kind of change stands under version 2.69.1?",
+     "steps": [
+      "Open [the changelog of PoB](https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/changelog.txt).",
+      "Read the first heading under 2.69.1."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Fixed Crashes"
+       },
+       {
+        "text": "New to Path of Building"
+       },
+       {
+        "text": "Fixed Calculations"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/changelog.txt"
+      }
+     },
+     "hint": "It is a small version.",
+     "why": "Version 2.69.1 only repairs two crashes, so your numbers stay the same. When a version has the heading “Fixed Calculations”, read it. Then a number of your build can move without any change by you."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Choose the oldest form of the Amulet, and see what the core was worth then.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "variant",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet",
+         "Pre 1.3.0"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Use Lightning Tendrils of Eccentricity, and wear Marylene’s Fallacy in the form “Pre 1.3.0”. What does Hit DPS become?",
+     "predict": "First write higher or lower than without the core.",
+     "steps": [
+      "Skills tab: change the skill gem.",
+      "Items tab: open Marylene’s Fallacy, and choose the variant “Pre 1.3.0”.",
+      "Put it on, and read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is a little lower than the {o.hitDps} at the start.",
+     "why": "Hit DPS is {now.hitDps % o.hitDps|1} lower than without the core. The old form has “60% less Critical Strike Chance” and a smaller multiplier. So this core would not be worth it in that patch."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "swapGem",
+         "Spell Echo",
+         "Infused Channelling"
+        ],
+        [
+         "variant",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet",
+         "Pre 1.3.0"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Arc",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "swapGem",
+         "Spell Echo",
+         "Infused Channelling"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Lightning Tendrils of Eccentricity for Arc, and Infused Channelling for Spell Echo. Wear Marylene’s Fallacy in the form “Pre 1.3.0”. What does Hit DPS become?",
+     "predict": "First write if the oldest form helps this build.",
+     "steps": [
+      "Skills tab: change the two gems.",
+      "Items tab: open Marylene’s Fallacy, and choose the variant “Pre 1.3.0”.",
+      "Put it on, and read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "With her own Amulet it is {o.hitDps}.",
+     "why": "Critical strike chance falls from {o.critChance|0}% to {now.critChance|0}%, and Hit DPS falls by {now.hitDps % o.hitDps|1}. The old form has “60% less Critical Strike Chance” and a smaller multiplier. So this Amulet would be wrong in that patch."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Read the two forms beside each other. Only one line is different.",
+   "versions": [
+    {
+     "ask": "Compare the forms “Pre 2.2.0” and “Current” of Marylene’s Fallacy, with Eccentricity. Was the Amulet already a core before the change?",
+     "steps": [
+      "Wear the form “Pre 2.2.0”, and read Hit DPS.",
+      "Wear the form “Current”, and read it again.",
+      "Compare both with Eccentricity alone."
+     ],
+     "key": "No, or only a very weak one. Eccentricity alone gives {e.hitDps}. With the form “Pre 2.2.0” it is {p3.hitDps}, so the Amulet added almost nothing, and she lost life and chaos resistance for it. With “Current” it is {cu.hitDps}. The multiplier went from +(140-160)% to +(210-240)%, and nothing else changed. So a patch can make a core with one number. A full answer has the numbers, and names the line that changed."
+    }
+   ],
+   "guide": "Before the patch it was … , because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The list of players shows choices. Ask what a patch does to choices.",
+   "versions": [
+    {
+     "ask": "You read on the ladder which gems the strong players use. A new patch comes. Why must you read the ladder again?",
+     "steps": [
+      "Think of a gem that gets weaker in the patch.",
+      "Think of what the strong players do in the next days."
+     ],
+     "key": "Players change their gems, items and skills after a patch. The old list shows what was good before it. A weaker gem leaves the list after some days, and a stronger one comes in. So an old list can send you to a core that does not work any more. Also look at the date, and at the league. In the first days the new list is small, so it says less. A full answer says that players move, and that the old list describes the old patch."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "This is the goal of the course. Choose freely, and write down each reason.",
+   "versions": [
+    {
+     "ask": "Pick a skill that you have never played. Build it in an empty PoB, up to the marks of exam 2.",
+     "steps": [
+      "Write the core in one line, and do the four checks.",
+      "Build to level 80, 1.3 million Combined DPS and 40,000 lowest elemental maximum hit.",
+      "Write a cause for each tick in the Configuration tab.",
+      "Name one change of the last patch that touches this build."
+     ],
+     "key": "Each skill can be right. Look for five things. One: the core stands in one line, with a skill, an ascendancy and an item. Two: the four checks have at least two PoB numbers. Three: both marks are reached at level 80, or the answer says how much is missing and which change would close the gap. Four: each tick in the Configuration tab has a cause in the build, such as a gem, a notable or a flask. Five: one true change of the last patch is named, with its source. Resistances are at 75%, the attributes are enough, and the skill can pay its cost. A build that a guide made, without reasons, does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "On the day of a new patch, read only the lines about your skill, notables and items.",
+  "rule": "Then open your build in the new PoB, and compare the eight numbers."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The number of the exam"
+  },
+  {
+   "number": "40",
+   "from": "PoB amulet.lua: the forms from Pre 2.2.0 on"
+  },
+  {
+   "number": "50",
+   "from": "PoB amulet.lua: the form Pre 2.0.0"
+  },
+  {
+   "number": "60",
+   "from": "PoB amulet.lua: the form Pre 1.3.0"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "75",
+   "from": "docs/SPEC.md, exams: 75% elemental resistances"
+  },
+  {
+   "number": "80",
+   "from": "docs/SPEC.md, exams: level 80"
+  },
+  {
+   "number": "140",
+   "from": "PoB amulet.lua: the form Pre 2.2.0"
+  },
+  {
+   "number": "160",
+   "from": "PoB amulet.lua: the form Pre 2.2.0"
+  },
+  {
+   "number": "210",
+   "from": "PoB amulet.lua: the form Current"
+  },
+  {
+   "number": "240",
+   "from": "PoB amulet.lua: the form Current"
+  },
+  {
+   "number": "2.68.0",
+   "from": "The changelog of PoB"
+  },
+  {
+   "number": "2.69.0",
+   "from": "The changelog of PoB"
+  },
+  {
+   "number": "2.69.1",
+   "from": "The changelog of PoB"
+  },
+  {
+   "number": "1.3.0",
+   "from": "PoB amulet.lua: the name of the form"
+  },
+  {
+   "number": "2.0.0",
+   "from": "PoB amulet.lua: the name of the form"
+  },
+  {
+   "number": "2.2.0",
+   "from": "PoB amulet.lua: the name of the form"
+  },
+  {
+   "number": "1.3",
+   "from": "docs/SPEC.md, exams: 1.3 million Combined DPS"
+  },
+  {
+   "number": "40,000",
+   "from": "docs/SPEC.md, exams: 40,000 lowest elemental maximum hit"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB: changelog.txt",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/changelog.txt"
+  },
+  {
+   "name": "PoB code: amulet.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/amulet.lua"
+  },
+  {
+   "name": "Path of Exile: patch notes",
+   "url": "https://www.pathofexile.com/forum/view-forum/patch-notes"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Marylene’s Fallacy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+   "alt": "Marylene’s Fallacy"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  }
+ ]
+}
