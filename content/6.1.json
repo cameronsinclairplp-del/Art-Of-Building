@@ -415,9 +415,12 @@
      "ask": "Heart of Thunder costs this build one point. In the level 70 build it costs four. Why?",
      "steps": [
       "Tree tab: click Heart of Thunder to remove it. Read the points, and undo it.",
-      "Do the opposite in the level 70 build."
+      "Import the level 70 build. Do the opposite there."
      ],
-     "key": "The level 92 build already has the path. Without the notable she has {base.points - noHt.points} point less, and she loses {noHt.hitDps % base.hitDps} Hit DPS. The level 70 build must pay the path too: {sHt.points - s.points} points, for {sHt.hitDps % s.hitDps} more. A path is paid once. Every notable at its end is cheap after that. A full answer says that the path is the difference, and not the level."
+     "key": "The level 92 build already has the path. Without the notable she has {base.points - noHt.points} point less, and she loses {noHt.hitDps % base.hitDps} Hit DPS. The level 70 build must pay the path too: {sHt.points - s.points} points, for {sHt.hitDps % s.hitDps} more. A path is paid once. Every notable at its end is cheap after that. A full answer says that the path is the difference, and not the level.",
+     "builds": [
+      "builds/practice/level-70.xml"
+     ]
     }
    ]
   },
