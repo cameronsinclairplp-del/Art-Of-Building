@@ -164,6 +164,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number of the row Skill Average Hit. It is the damage of one hit, not Hit DPS.",
    "versions": [
     {
      "runs": {
@@ -210,6 +211,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Skill Average Hit, with the other skill part. Do not type Hit DPS.",
    "versions": [
     {
      "runs": {
@@ -279,7 +281,7 @@
   },
   {
    "kind": "compare",
-   "guide": "I replace … first, because…",
+   "about": "Give the four numbers without each hand, then name the hand that is worth more. Look at damage and at defence.",
    "versions": [
     {
      "ask": "She holds the same unique item in both hands. Take off Weapon 1, then Weapon 2. Which hand is worth more to her, and why?",
@@ -291,10 +293,12 @@
      ],
      "key": "Without Weapon 1: average hit {noOne.averageHit}, {noOne.hitsPerSecond|2} hits per second, Hit DPS {noOne.hitDps}, Effective Hit Pool {noOne.effectiveHitPool}. Without Weapon 2: average hit {noTwo.averageHit}, {noTwo.hitsPerSecond|2} hits per second, Hit DPS {noTwo.hitDps}, Effective Hit Pool {noTwo.effectiveHitPool}. The average hits are almost the same. Weapon 2 has a little more cast speed, so it gives a little more Hit DPS, and she replaces Weapon 1 first. The Effective Hit Pool needs care. PoB takes her chance to block away only when Weapon 2 is empty, but in the game she needs both weapons for it. A full answer gives Hit DPS for both hands and names Weapon 2, with the cast speed or the Effective Hit Pool as the reason."
     }
-   ]
+   ],
+   "guide": "I replace … first, because…"
   },
   {
    "kind": "explain",
+   "about": "Say how often each kind of pulse comes, and show your sum. A result without the reason does not pass.",
    "versions": [
     {
      "ask": "A normal pulse deals {normal.averageHit}. A Stronger Pulse deals {strong.averageHit}. Why is the average hit only {base.averageHit}, and not the middle of the two?",
@@ -309,6 +313,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Say in your own words how PoB builds Ignite DPS, from the first line of the breakdown. You do not need every number.",
    "versions": [
     {
      "runs": {
@@ -317,7 +322,7 @@
        "do": []
       }
      },
-     "ask": "This build uses Penance Brand. Hit DPS is {seen.hitDps}, but Ignite DPS is {seen.raw.IgniteDPS}. Find in the Calcs tab what makes the second number.",
+     "ask": "This build uses Penance Brand. Hit DPS is {seen.hitDps}, but Ignite DPS is {seen.raw.IgniteDPS}. Read the breakdown of Ignite DPS in the Calcs tab. What does this damage start from?",
      "steps": [
       "Press “Copy build code” on this card, and import that build.",
       "In the Calcs tab, set Socket Group to the group with Penance Brand.",
