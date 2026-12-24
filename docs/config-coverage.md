@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-43 of 72 options have a lesson.
+44 of 72 options have a lesson.
 
 ## General
 
@@ -12,7 +12,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Major God | none yet |
 | Minor God | none yet |
 | Time spent stationary | 1.5, 5.2 |
-| Always on Full Energy Shield | none yet |
+| Always on Full Energy Shield | 5.9 |
 | EHP calc unlucky | 5.3 |
 
 ## Skill

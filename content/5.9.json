@@ -1,0 +1,419 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.9",
+ "topic": 5,
+ "title": "Chaos Inoculation setup",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noCI": {
+   "do": [
+    [
+     "click",
+     "Chaos Inoculation"
+    ]
+   ]
+  },
+  "noDis": {
+   "do": [
+    [
+     "gemOff",
+     "Discipline"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Chaos Inoculation makes her life 1 and stops all chaos damage, so energy shield is the whole pool.",
+  "more": [
+   "One keystone on the tree does both.",
+   "Life on items is then worth nothing. Each slot needs energy shield.",
+   "Recovery must fill energy shield too: recharge, leech or regeneration.",
+   "She is also always on full life, because 1 of 1 is full."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "With and without the keystone",
+  "intro": "This is the level 97 build. It uses the same setup. Switch the keystone and the aura.",
+  "alt": "Life, energy shield and recharge of the level 97 build with and without Chaos Inoculation and Discipline.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Chaos Inoculation",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Chaos Inoculation"
+       ]
+      ],
+      "say": "Life comes back, but chaos damage goes past the energy shield again."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Life is 1. No chaos damage reaches her."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Discipline",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Discipline"
+       ]
+      ],
+      "say": "The aura holds a part of the pool, and more than that of the recharge."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Discipline gives energy shield and faster recharge."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Life",
+    "stat": "life"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Recharge each second",
+    "stat": "raw.EnergyShieldRecharge"
+   },
+   {
+    "label": "Phys Max Hit",
+    "stat": "maxHit.physical"
+   }
+  ]
+ },
+ "example": {
+  "title": "What the keystone does for this build",
+  "lines": [
+   "With it: life {base.life}, energy shield {base.energyShield} and a pool of {base.effectiveHitPool}.",
+   "Without it: life {noCI.life}, the same energy shield, and a pool of {noCI.effectiveHitPool}.",
+   "The chaos maximum hit is then only {noCI.maxHit.chaos}."
+  ],
+  "result": "She gives up {noCI.life} life and gets two times the pool. The reason is chaos damage."
+ },
+ "build": {
+  "file": "builds/practice/chaos-inoculation.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Energy Shield",
+    "number": "base.energyShield"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose what PoB shows for one damage type in this setup. Read the side bar.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What does PoB show for the chaos maximum hit of this build?",
+     "steps": [
+      "Read the five lines “… Max Hit” on the side bar.",
+      "Compare the chaos line with the others."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The lowest number of the five"
+       },
+       {
+        "text": "The same number as physical"
+       },
+       {
+        "text": "No limit: she cannot take chaos damage"
+       },
+       {
+        "text": "Zero, because her life is 1"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Chaos_Inoculation"
+      }
+     },
+     "hint": "Read the second half of the keystone line.",
+     "why": "The keystone says “Immune to Chaos Damage”. So no chaos hit can kill her. The lowest number is now physical, with {now.maxHit.physical}."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Chaos Inoculation"
+        ]
+       ]
+      }
+     },
+     "ask": "Remove Chaos Inoculation from the tree. What does PoB then show for the chaos maximum hit?",
+     "steps": [
+      "Tree tab: search for “Chaos Inoculation”. Click it to remove it.",
+      "Read the five lines “… Max Hit” on the side bar."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The lowest number of the five"
+       },
+       {
+        "text": "The same number as physical"
+       },
+       {
+        "text": "No limit"
+       },
+       {
+        "text": "Zero"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Chaos_Inoculation"
+      }
+     },
+     "hint": "Chaos damage goes past energy shield.",
+     "why": "The chaos maximum hit is {now.maxHit.chaos}, and the next lowest is physical with {now.maxHit.physical}. Her life is {now.life}, and energy shield does not help against chaos."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the recharge each second, not the energy shield itself.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Discipline"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick Discipline. What does the energy shield recharge each second become?",
+     "predict": "Before you change it, write if energy shield or recharge loses more, in per cent.",
+     "steps": [
+      "Skills tab: untick Discipline.",
+      "Read Energy Shield on the side bar.",
+      "Calcs tab: in the box Energy Shield, read Recharge Rate."
+     ],
+     "answer": {
+      "number": "now.raw.EnergyShieldRecharge",
+      "label": "Recharge each second"
+     },
+     "hint": "It must be lower than {base.raw.EnergyShieldRecharge}.",
+     "why": "Recharge falls by {now.raw.EnergyShieldRecharge % base.raw.EnergyShieldRecharge}, but energy shield falls by only {now.energyShield % base.energyShield}. The aura has two lines: more energy shield, and faster recharge. Its second line is worth more here."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/low-life.xml",
+       "do": [
+        [
+         "gemOff",
+         "Discipline"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/low-life.xml",
+       "do": []
+      }
+     },
+     "ask": "Untick Discipline. What does the energy shield recharge each second become?",
+     "predict": "Before you change it, write if energy shield or recharge loses more, in per cent.",
+     "steps": [
+      "Skills tab: untick Discipline.",
+      "Read Energy Shield on the side bar.",
+      "Calcs tab: in the box Energy Shield, read Recharge Rate."
+     ],
+     "answer": {
+      "number": "now.raw.EnergyShieldRecharge",
+      "label": "Recharge each second"
+     },
+     "hint": "It must be lower than {before.raw.EnergyShieldRecharge}.",
+     "why": "Recharge falls by {now.raw.EnergyShieldRecharge % before.raw.EnergyShieldRecharge}, but energy shield falls by only {now.energyShield % before.energyShield}. The aura has two lines, and its second line is worth more here."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give what the tick adds. Then say when in a fight it is true.",
+   "versions": [
+    {
+     "runs": {
+      "end": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      },
+      "full": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "config",
+         "conditionFullEnergyShield",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "In the level 97 build, “Always on Full Energy Shield” raises Hit DPS. Is this tick honest?",
+     "steps": [
+      "Import the level 97 build. Read Hit DPS.",
+      "Configuration tab: tick “Are you always on Full Energy Shield?”. Read Hit DPS again.",
+      "Untick it."
+     ],
+     "key": "Hit DPS goes from {end.hitDps} to {full.hitDps}, which is {full.hitDps % end.hitDps} more. The tick is true only until the first hit. After it the energy shield is not full, and recharge starts only after 2 seconds without a hit. So it is not honest in a boss fight. It can be honest for a build that is never hit, or for the first second of a fight. A full answer names the first hit. An answer that says “honest for maps where everything dies first” passes too, when it says that a boss is different."
+    }
+   ],
+   "guide": "The tick is …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Follow the path of chaos damage. Use life before and after in your reason.",
+   "versions": [
+    {
+     "ask": "Her life falls to 1, and the Effective Hit Pool doubles. Why?",
+     "steps": [
+      "Tree tab: remove Chaos Inoculation. Read Total Life, Chaos Max Hit and Effective Hit Pool.",
+      "Undo it with Ctrl + Z. Read them again."
+     ],
+     "key": "Without the keystone she has {noCI.life} life, {noCI.energyShield} energy shield and a pool of {noCI.effectiveHitPool}. With it the pool is {base.effectiveHitPool}. The average enemy of PoB deals some chaos damage. Chaos goes past energy shield, so it empties her small life while the energy shield is still full. With the keystone this damage is gone, and the whole energy shield counts. The physical maximum hit does fall, from {noCI.maxHit.physical} to {base.maxHit.physical}, because the life is gone there. A full answer says that chaos damage was the short way to kill her."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name one damage type with its number. Then give two repairs, each with the new number.",
+   "versions": [
+    {
+     "runs": {
+      "r": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": []
+      },
+      "boots": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "typeModifier",
+         "+39% to Fire Resistance"
+        ]
+       ]
+      },
+      "ring": {
+       "build": "builds/practice/repair-defence.xml",
+       "do": [
+        [
+         "typeModifier",
+         "+20% to all Elemental Resistances"
+        ]
+       ]
+      }
+     },
+     "ask": "This build has one weak place. Which hit kills her first among the elements, and how do you repair it in two ways?",
+     "steps": [
+      "Read the four resistances and the five maximum hits.",
+      "Look for an item with a modifier that she does not need.",
+      "Test each repair in Custom Modifiers. Read the maximum hit again."
+     ],
+     "key": "Fire kills her first among the elements. Fire resistance is {r.resist.fire}%, and the fire maximum hit is {r.maxHit.fire}, while cold and lightning have {r.maxHit.cold}. The Boots hold Strength, and she has enough of it. Repair 1: a modifier for fire resistance on the Boots in the place of Strength. With 39 points, fire resistance is {boots.resist.fire}% and the fire maximum hit is {boots.maxHit.fire}. Repair 2: another source, such as a ring, a point on the tree or a flask. With 20 points for all elements, fire has {ring.resist.fire}% and {ring.maxHit.fire}. Physical is lower than fire, with {r.maxHit.physical}, but no small change repairs it. A full answer gives the number before, two different repairs, and the number after each one."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find the lowest maximum hit of your character in PoB. Then plan one repair for that hit only.",
+  "rule": "With Chaos Inoculation, choose energy shield on every slot. Life does nothing there."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The life with the keystone, and the place in the list"
+  },
+  {
+   "number": "2",
+   "from": "The delay in PoB, and the place in the list"
+  },
+  {
+   "number": "20",
+   "from": "The size of the test modifier"
+  },
+  {
+   "number": "39",
+   "from": "The largest value in the test: the modifier of the level 92 Boots"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Chaos Inoculation",
+   "url": "https://poedb.tw/us/Chaos_Inoculation"
+  },
+  {
+   "name": "Repairs of the practice builds",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/marking/repairs.md"
+  }
+ ],
+ "options": [
+  "Always on Full Energy Shield"
+ ],
+ "pictures": [
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  }
+ ]
+}
