@@ -32,7 +32,7 @@ Step 6: changes from the test. It can start now. The input is below, so no learn
 - Paste: `Do the next step in HANDOFF.md.`
 
 ## Where the step is
-Step 6, item 1. Nothing is started. Step 5 is finished.
+Step 6. Item 1 is done: the question stands in full above the steps and above the answers. Next: item 2, lesson by lesson, with item 3 in the same commit of each lesson.
 
 ## Input for step 6
 The learner did the starter lesson and questions 1 to 5 of case study 1. He has not tested the 14 lessons yet. He liked the course and learned a lot. He found one main problem: **the questions do not make clear what they ask.** They need more words and more explanation.

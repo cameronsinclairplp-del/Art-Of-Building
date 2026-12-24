@@ -80,9 +80,10 @@ export function pack(lesson, marking) {
         ...(diagram.view === 'sheet' ? {sheet: Object.fromEntries(SHEET.map(k => [k, r[k]]))} : {}),
         ...(diagram.view === 'pool' ? {pool: {weights: r.pool.weights, at: r.pool.at}} : {})}]; }))};
   out.questions = questions.map((q, i) => ({kind: q.kind, ...(q.guide ? {guide: q.guide} : {}), versions: q.versions.map((v, j) => {
+    // "What this asks" is written once for a question, and each version shows it.
     const own = {...base, ...group(marking.runs, `q${i + 1}v${j + 1}`)}, {runs: _r, answer, key: _k, copy, ...text} = v;
     const first = Object.values(v.runs || {}).find(isRun);
-    const o = {...deep(text, t => fill(t, own)), ...marking.answers[i][j]};
+    const o = {...deep(text, t => fill(t, own)), ...(q.about ? {about: fill(q.about, own)} : {}), ...marking.answers[i][j]};
     if (answer?.choices) o.choices = answer.choices.map(c => fill(c.text, own));
     if (answer?.label) o.label = answer.label;
     if (copy) o.copy = copy;
@@ -109,4 +110,4 @@ export function screenText(l, n) {
   if (n === 11) return [l.game.task, l.game.rule].join('\n');
   return '';
 }
-export const versionText = v => [v.ask, v.predict, v.steps?.length ? list(v.steps) : '', v.choices ? 'Choices: ' + v.choices.join(' / ') : ''].filter(Boolean).join('\n');
+export const versionText = v => [v.ask, v.about ? 'What this asks: ' + v.about : '', v.predict, v.steps?.length ? list(v.steps) : '', v.choices ? 'Choices: ' + v.choices.join(' / ') : ''].filter(Boolean).join('\n');

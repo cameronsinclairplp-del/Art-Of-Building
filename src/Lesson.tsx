@@ -12,7 +12,7 @@ import {answerOf, get, saveCodes, set, setAnswer, useStore, type Answer} from '.
 import {course, isDone, loadBuild, loadLesson, topicName} from './course';
 import {markBlock, stuckBlock} from './copy';
 import {Band, Copy, Pictures, Rich, Steps} from './ui';
-import {Checked, Task} from './Question';
+import {Again, Ask, Checked, Task} from './Question';
 import {Stuck} from './Stuck';
 import {Diagram} from './Diagram';
 
@@ -37,12 +37,13 @@ function WarmUp({w}: {w: Warm}) {
     const next = {...a, ...x}; setA(next);
     if (next.mark && !a.mark) set(s => ({warm: {...s.warm, [w.key]: {when: Date.now(), mark: next.mark!}}}));
   };
-  return <><Pictures all={w.pictures} text={versionText(w.v)} /><div className="ask"><Task v={{...w.v, code: w.code}} code={w.code} /><Checked v={w.v} a={a} save={save} /></div></>;
+  return <><Pictures all={w.pictures} text={versionText(w.v)} /><div className="ask two"><Ask ask={w.v.ask} about={w.v.about} /><Task v={{...w.v, code: w.code}} code={w.code} /><Checked v={w.v} a={a} save={save} /></div></>;
 }
 
 function Written({l, i}: {l: L; i: number}) {
   const q = l.questions[i], v = q.versions[0], a = answerOf(l.id, i), s = useStore();
-  return <div className="ask"><Task v={v} code={l.build.code} /><Card>
+  return <div className={v.steps.length ? 'ask two' : 'ask'}><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} /><Card>
+    <Again ask={v.ask} />
     <TextArea label="Your answer" description="Claude marks this answer at the end of the lesson. Give your reason." value={a.text ?? ''} onChange={text => setAnswer(l.id, i, {text})} rows={5} width="100%" />
     {q.guide && <div className="guide"><TextInput label="One line for My build guide" description={q.guide} isOptional value={s.guide[l.id] ?? ''} onChange={t => set(x => ({guide: {...x.guide, [l.id]: t}}))} width="100%" /></div>}
   </Card></div>;
@@ -78,13 +79,13 @@ function Screen({l, n, warm}: {l: L; n: number; warm: Warm | null}) {
   if (n === 3) return <Card><Steps steps={l.example.lines} /><p className="told box"><Rich>{l.example.result}</Rich></p></Card>;
   if (n === 4) return <Card><Copy label="Copy build code" variant="primary" text={() => loadBuild(l.build.code)} /><Steps steps={l.build.steps} />
     <dl className="see">{l.build.see.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></Card>;
-  if (n === 5 || n === 6) { const v = l.questions[n - 5].versions[0]; return <div className="ask"><Task v={v} code={l.build.code} /><Checked v={v} a={answerOf(l.id, n - 5)} save={a => setAnswer(l.id, n - 5, a)} /></div>; }
+  if (n === 5 || n === 6) { const v = l.questions[n - 5].versions[0]; return <div className="ask two"><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} /><Checked v={v} a={answerOf(l.id, n - 5)} save={a => setAnswer(l.id, n - 5, a)} /></div>; }
   if (n <= 9) return <Written l={l} i={n - 5} />;
   if (n === 10) return <Marking l={l} />;
   return <Card><Heading level={2}>Your task</Heading><p className="gap"><Rich>{l.game.task}</Rich></p><Heading level={2}>The rule</Heading><p className="told box"><Rich>{l.game.rule}</Rich></p><p className="mut">This task has no score. You can skip it.</p></Card>;
 }
 
-const titleOf = (l: L, n: number, w: Warm | null) => n === 0 ? w?.v.ask ?? 'Warm-up' : n === 1 ? l.idea.sentence : n === 2 ? l.title : n === 3 ? l.example.title : n === 4 ? `Open the practice build: ${l.build.name}` : n <= 9 ? l.questions[n - 5].versions[0].ask : n === 10 ? 'Let Claude mark your reasons' : 'In your game';
+const titleOf = (l: L, n: number, w: Warm | null) => n === 0 ? 'Warm-up' : n === 1 ? l.idea.sentence : n === 2 ? l.title : n === 3 ? l.example.title : n === 4 ? `Open the practice build: ${l.build.name}` : n <= 9 ? `Question ${n - 4} of 5: ${KIND_NAMES[l.questions[n - 5].kind]}` : n === 10 ? 'Let Claude mark your reasons' : 'In your game';
 
 export function Lesson({id, screen}: {id: string; screen?: number}) {
   useStore();
@@ -100,7 +101,7 @@ export function Lesson({id, screen}: {id: string; screen?: number}) {
   const over = <><span><b>Lesson {l.id}</b> · {topicName(l.topic)}</span><nav className="prog" aria-label="Screens">{SCREENS.map((s, i) => i >= low && <button type="button" key={i} aria-label={s} aria-current={i === n ? 'step' : undefined} className={i === n ? 'now' : i < n ? 'past' : ''} onClick={() => go(i)} />)}<span className="count">{n === 0 ? 'Warm-up' : `${n} of 11`}</span></nav></>;
   const kind = l.questions[n - 5]?.kind;
   return <>
-    <Band over={over} title={titleOf(l, n, warm)} focus={`${id}/${n}`}><p className="where">{kind ? `Question ${n - 4} of 5: ${KIND_NAMES[kind]}` : n === 0 ? `Warm-up from lesson ${warm!.from}` : n === 1 ? `${l.title}. About ${l.minutes} minutes` : n === 11 ? 'Optional, no score' : SCREENS[n]}</p></Band>
+    <Band over={over} title={titleOf(l, n, warm)} focus={`${id}/${n}`}><p className="where">{kind ? l.title : n === 0 ? `One question from lesson ${warm!.from}, with new numbers` : n === 1 ? `${l.title}. About ${l.minutes} minutes` : n === 11 ? 'Optional, no score' : SCREENS[n]}</p></Band>
     <main className="wrap play" key={`${id}/${n}`}>
       <Pictures all={l.pictures} text={text} />
       <Screen l={l} n={n} warm={warm} />

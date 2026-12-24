@@ -42,7 +42,7 @@ export function packCase(c, marking) {
     id: c.id, title: c.title, store: c.store, topic: c.topic, lead: t(c.lead), code: c.file.replace(/^builds\//, '').replace(/\.xml$/, ''),
     see: c.see.map(s => ({label: s.label, value: t(s.value)})), steps: c.steps.map(t),
     questions: c.questions.map((q, i) => ({
-      topic: q.topic, box: q.box, ask: t(q.ask), ...(q.sub ? {sub: t(q.sub)} : {}), steps: q.steps.map(t), hint: t(q.hint), why: q.why.map(block),
+      topic: q.topic, box: q.box, ask: t(q.ask), ...(q.sub ? {sub: t(q.sub)} : {}), ...(q.about ? {about: t(q.about)} : {}), steps: q.steps.map(t), hint: t(q.hint), why: q.why.map(block),
       ...(q.answer.numbers ? {numbers: q.answer.numbers.map((n, j) => ({label: n.label, number: marking.answers[i].numbers[j]}))} : {choices: q.answer.choices.map(x => x.text), choice: marking.answers[i].choice}),
     })),
     map: c.map, boxes: Object.fromEntries(Object.entries(c.boxes).map(([k, b]) => [k, {...b, value: t(b.value)}])),

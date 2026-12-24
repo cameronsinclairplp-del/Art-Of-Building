@@ -1,5 +1,5 @@
 // The shape of the files that tools/site/pack.mjs makes.
-export type Version = {ask: string; steps: string[]; predict?: string; label?: string; number?: number; choice?: number; choices?: string[]; hint: string; why: string; key?: string; code?: string; copy?: {label: string; text: string}};
+export type Version = {ask: string; about?: string; steps: string[]; predict?: string; label?: string; number?: number; choice?: number; choices?: string[]; hint: string; why: string; key?: string; code?: string; copy?: {label: string; text: string}};
 export type Question = {kind: 'find' | 'change' | 'compare' | 'explain' | 'transfer'; guide?: string; versions: Version[]};
 export type Picture = {name: string; src: string; alt: string};
 export type Sheet = {hitDps: number; combinedDps: number; hitsPerSecond: number; critChance: number; life: number; energyShield: number; effectiveHitPool: number; lowestMaxHit: number;
@@ -30,10 +30,10 @@ export type Course = {
 
 export type Bars = {title?: string; rows: {label: string; value: string; width: number; main?: boolean; note?: string}[]};
 export type Block = {text?: string; bars?: Bars; mix?: {label: string; colour: string; width: number; value: string}[]; list?: {big: string; name: string; text: string}[]};
-export type CaseQuestion = {topic: number; box: string; ask: string; sub?: string; steps: string[]; hint: string; why: Block[]; numbers?: {label: string; number: number}[]; choices?: string[]; choice?: number};
+export type CaseQuestion = {topic: number; box: string; ask: string; sub?: string; about?: string; steps: string[]; hint: string; why: Block[]; numbers?: {label: string; number: number}[]; choices?: string[]; choice?: number};
 export type Box = {name: string; value: string; until?: string; secret?: boolean; picture?: {src: string; alt: string}};
 export type Case = {
   id: string; title: string; store: string; topic: number; lead: string; code: string; see: {label: string; value: string}[]; steps: string[];
-  questions: CaseQuestion[]; map: Record<'top' | 'damage' | 'defence' | 'foot', string[]>; boxes: Record<string, Box>; worth: Bars[]; written: {ask: string; topic?: number; box?: string}[];
+  questions: CaseQuestion[]; map: Record<'top' | 'damage' | 'defence' | 'foot', string[]>; boxes: Record<string, Box>; worth: Bars[]; written: {ask: string; about?: string; topic?: number; box?: string}[];
   marking: {build: string; rules: string[]; facts: string[]}; note: string; sources: {name: string; url: string}[];
 };

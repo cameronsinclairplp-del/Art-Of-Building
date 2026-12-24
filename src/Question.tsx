@@ -16,6 +16,16 @@ import {loadBuild} from './course';
 const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : Math.abs(n) < 10 && !Number.isInteger(n) ? show(n, 2) : show(n));
 const inPob = (v: Version) => !v.steps.some(t => t.includes('](http'));
 
+/** The question in full, and what kind of answer fits. It stands above the steps, so that he knows the goal first. */
+export const Ask = ({ask, sub, about}: {ask: string; sub?: string; about?: string}) => <section className="q" aria-label="The question">
+  <p className="qlabel">The question</p>
+  <h2><Rich>{ask}</Rich></h2>
+  {sub && <p><Rich>{sub}</Rich></p>}
+  {about && <p className="qabout"><strong>What this asks:</strong> <Rich>{about}</Rich></p>}
+</section>;
+/** The same question again, directly above the answers. */
+export const Again = ({ask}: {ask: string}) => <p className="qagain"><Rich>{ask}</Rich></p>;
+
 export const Task = ({v, code}: {v: Version; code: string}) => v.steps.length ? <Card>
   <Heading level={2}>{inPob(v) ? 'Do this in PoB' : 'Do this'}</Heading>
   <Steps steps={v.steps} />
@@ -37,6 +47,7 @@ export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<
   };
   const last = a.tries.at(-1);
   return <Card>
+    <Again ask={v.ask} />
     {v.predict && <div className="predict"><TextInput label="What do you expect?" description={v.predict} value={a.predict ?? ''} isReadOnly={Boolean(a.mark)} onChange={t => save({predict: t})} /></div>}
     {isNumber ? <div className="num">
       <TextInput label={v.label ? (inPob(v) ? `${v.label} in PoB` : v.label) : 'Your answer'} value={a.mark ? plain(v.number!) : typed} inputMode="decimal" autoComplete="off" isReadOnly={Boolean(a.mark)} isDisabled={waiting} disabledMessage="Write what you expect first." onChange={setTyped} onEnter={check} />

@@ -78,6 +78,8 @@ async function walk(id, scheme) {
       if (n === 4) { const code = await alone(async () => { await button('Copy build code').click(); await has('Copied.', 'build'); return clip(); }); if (code.length < 1000) say('the build code is not in the clipboard'); }
       if (n === 5 || n === 6) {
         const v = l.questions[n - 5].versions[0];
+        await page.getByRole('heading', {level: 2, name: v.ask.replaceAll('**', '')}).waitFor(); if (!await page.locator('.qagain').count()) say(`question ${n - 4}: the question does not stand above the answers`);
+        if (v.about) await has('What this asks:', `question ${n - 4}`);
         if (v.predict) await page.getByLabel('What do you expect?').fill('less');
         const box = page.getByRole('textbox', {name: v.label ? (v.steps.some(t => t.includes('](http')) ? v.label : `${v.label} in PoB`) : 'Your answer'});
         if (v.number !== undefined) { await box.fill(String(v.number * 1.5 + 7)); await button('Check').click(); } else await button(v.choices.find((_, i) => i !== v.choice)).click();
@@ -85,6 +87,7 @@ async function walk(id, scheme) {
         if (v.number !== undefined) { await box.fill(String(Math.abs(v.number) < 10 ? Number(v.number.toPrecision(3)) : Math.round(v.number * 10) / 10)); await box.press('Enter'); } else await button(v.choices[v.choice]).click();
         await has('Right.', `question ${n - 4}`);
       }
+      if (n >= 7 && n <= 9) await page.getByRole('heading', {level: 2, name: l.questions[n - 5].versions[0].ask.replaceAll('**', '')}).waitFor();
       if (n >= 7 && n <= 9) await page.getByRole('textbox', {name: 'Your answer'}).fill(`Reason ${n - 4}, because of the number.`);
       if (n === 10) {
         const t = await alone(async () => { await button('Copy answers for Claude').click(); await has('Copied. Paste', 'marking'); return clip(); });
@@ -120,7 +123,7 @@ async function study(id, scheme) {
     await button('Start question 1').click();
     for (const [i, q] of c.questions.entries()) {
       const name = String(i + 1).padStart(2, '0'), type = async xs => { for (const [j, x] of xs.entries()) await page.locator('.num input').nth(j).fill(String(x)); await button('Check').click(); }, wrong = q.choices?.findIndex((_, j) => j !== q.choice);
-      await at(i + 1); await page.getByRole('heading', {level: 1, name: q.ask}).waitFor();
+      await at(i + 1); await page.getByRole('heading', {level: 2, name: q.ask}).waitFor(); if (!(await page.locator('.qagain').textContent())?.includes(q.ask)) say(`question ${i + 1}: the question does not stand above the answers`);
       if (await page.locator('.why').count()) say(`question ${i + 1} shows its reason too early`);
       if (i % 3) { // wrong first, then right or shown
         if (q.numbers) await type(q.numbers.map(n => n.number * 1.1)); else await button(q.choices[wrong]).click();
@@ -139,7 +142,7 @@ async function study(id, scheme) {
     // The form of the first page: {at, done, first, tried, w}. It must open at the same question, with the same answers.
     const old = {at: 2, done: {0: 1, 1: 1}, first: {0: true, 1: false}, tried: {1: [0]}, w: ['my first answer', '']};
     await page.evaluate(([k, o]) => localStorage.setItem(k, JSON.stringify(o)), [c.store, old]); await page.goto(`${SITE}#/case/${id}`); await page.reload();
-    await page.getByRole('heading', {level: 1, name: c.questions[2].ask}).waitFor(); if (await page.locator('.mapbox.on').count() !== 2) say('the saved answers do not fill the map');
+    await page.getByRole('heading', {level: 2, name: c.questions[2].ask}).waitFor(); if (await page.locator('.mapbox.on').count() !== 2) say('the saved answers do not fill the map');
     if (JSON.stringify(await saved()) !== JSON.stringify(old)) say(`the saved answers changed: ${JSON.stringify(await saved())}`);
     await page.goto(`${SITE}#/case/${id}/${c.questions.length + 1}`); if (await page.getByLabel('Your answer 1').inputValue() !== 'my first answer') say('a saved written answer is gone');
     await page.goto(`${SITE}#/`); await page.getByRole('button', {name: 'Back up progress'}).waitFor(); let code;
@@ -181,7 +184,7 @@ async function pages(scheme) {
     if (live.length > 1) { // A finished lesson gives the next one a warm-up, with version 2 of a question that he missed.
       const [old, now] = live, l = json(join(ROOT, `src/made/lessons/${old}.json`)), v = l.questions[1].versions[1], miss = {tries: ['1'], mark: 'W'}, ok = {tries: ['1'], mark: 'R'};
       await page.evaluate(([id, a]) => localStorage.setItem('art-of-building', JSON.stringify({done: {[id]: 1}, answers: {[id]: a}})), [old, [ok, miss]]);
-      await page.goto(`${SITE}#/lesson/${now}`); await page.reload(); await page.getByRole('heading', {level: 1, name: v.ask.replaceAll('**', '')}).waitFor({timeout: 8000});
+      await page.goto(`${SITE}#/lesson/${now}`); await page.reload(); await page.getByRole('heading', {level: 2, name: v.ask.replaceAll('**', '')}).waitFor({timeout: 8000}); if (!await page.locator('.qagain').count()) problem(`warm-up ${scheme}: the question does not stand above the answers`);
       if (v.predict) await page.getByLabel('What do you expect?').fill('less');
       if (v.number !== undefined) { await page.locator('.num input').fill(String(v.number)); await page.getByRole('button', {name: 'Check', exact: true}).click(); } else await page.getByRole('button', {name: v.choices[v.choice], exact: true}).click();
       await page.getByText('Right, first try.').waitFor({timeout: 5000}); for (const x of await page.evaluate(look)) problem(`warm-up ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-warm-up.png`), fullPage: true});

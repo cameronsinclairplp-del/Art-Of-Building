@@ -24,7 +24,7 @@ function texts(l) {
   l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.controls.forEach(c => { add('diagram', c.label); c.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); }); });
   add('example', l.example.title); l.example.lines.forEach(t => add('example', t)); add('example', l.example.result);
   add('build', l.build.name); l.build.steps.forEach(t => add('build step', t, 20)); l.build.see.forEach(s => add('build', s.label));
-  l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); q.versions.forEach((v, j) => {
+  l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); add(`question ${i + 1}, what this asks`, q.about); q.versions.forEach((v, j) => {
     const at = `question ${i + 1} version ${j + 1}`;
     for (const k of ['ask', 'predict', 'hint', 'why', 'key']) add(at, v[k]);
     v.steps.forEach(t => add(at + ' step', t, 20)); v.answer?.choices?.forEach(c => add(at, c.text)); add(at, v.answer?.label); add(at, v.copy?.label);
@@ -94,9 +94,15 @@ export function problems(l, marking, fresh) {
   bad.push(...wording(all, facts));
   for (let n = 1; n <= 11; n++) {
     if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => words(`${packed.diagram.intro} ${o.say || ''}`) > 80 && say('screen 2 has more than 80 words'))); continue; }
-    if (words(screenText(packed, n)) > 80) say(`screen ${n} has ${words(screenText(packed, n))} words, and 80 is the most`);
+    const most = n >= 5 && n <= 9 ? 110 : 80; // a question screen also holds "What this asks"
+    if (words(screenText(packed, n)) > most) say(`screen ${n} has ${words(screenText(packed, n))} words, and ${most} is the most`);
   }
-  packed.questions.slice(0, 2).forEach((q, i) => { if (words(versionText(q.versions[1])) > 80) say(`question ${i + 1} version 2 has more than 80 words`); });
+  packed.questions.slice(0, 2).forEach((q, i) => { if (words(versionText(q.versions[1])) > 110) say(`question ${i + 1} version 2 has more than 110 words`); });
+  // "What this asks": one or two sentences, and never the answer.
+  packed.questions.forEach((q, i) => { const about = q.versions[0].about; if (!about) return;
+    if (sentences(about).length > 2) say(`question ${i + 1}: "What this asks" has ${sentences(about).length} sentences, and two is the most`);
+    q.versions.forEach((v, j) => { const a = v.number !== undefined ? (v.number >= 100 ? show(v.number) : null) : v.choices?.[v.choice];
+      if (a && about.toLowerCase().includes(a.toLowerCase())) say(`question ${i + 1} version ${j + 1}: "What this asks" shows the answer, ${a}`); }); });
   // Screens 1 to 4 must not show the answer of question 1 or 2.
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
   const moved = Object.values(packed.diagram.states).flatMap(s => [...s.v, ...Object.values(s.sheet || {}).filter(x => typeof x === 'number')]);
@@ -127,11 +133,11 @@ function caseTexts(c) {
   add('title', c.title); add('start', c.lead); c.see.forEach(s => { add('start', s.label); add('start', s.value); }); c.steps.forEach(t => add('start', t, 20)); add('note', c.note.replace(/\d+\/\d+\/\d+|v?\d+(\.\d+)+/g, '')); // a date and a version are not game numbers
   const bars = (at, b) => { add(at, b.title); b.rows.forEach(r => { add(at, r.label); add(at, r.note); add(at, r.say); }); };
   c.questions.forEach((q, i) => { const at = `question ${i + 1}`;
-    add(at, q.ask); add(at, q.sub); q.steps.forEach(t => add(at + ' step', t, 20)); add(at, q.hint); (q.answer.choices || []).forEach(x => add(at, x.text)); (q.answer.numbers || []).forEach(x => add(at, x.label));
+    add(at, q.ask); add(at, q.sub); add(at + ', what this asks', q.about); q.steps.forEach(t => add(at + ' step', t, 20)); add(at, q.hint); (q.answer.choices || []).forEach(x => add(at, x.text)); (q.answer.numbers || []).forEach(x => add(at, x.label));
     q.why.forEach(b => { add(at, b.text); if (b.bars) bars(at, b.bars); (b.mix || []).forEach(m => add(at, m.label)); (b.list || []).forEach(x => { add(at, x.big); add(at, x.name); add(at, x.text); }); });
   });
   Object.entries(c.boxes).forEach(([k, b]) => { add(`box ${k}`, b.name); add(`box ${k}`, b.value); add(`box ${k}`, b.until); });
-  c.worth.forEach(w => bars('results', w)); c.written.forEach(w => add('written answer', w.ask));
+  c.worth.forEach(w => bars('results', w)); c.written.forEach(w => { add('written answer', w.ask); add('written answer, what this asks', w.about); });
   return out;
 }
 
@@ -154,7 +160,11 @@ export function caseProblems(c, marking, fresh) {
       // A box that waits must not show the right choice.
       const b = c.boxes[c.questions[i].box]; if (a.text && b && (b.until || b.name).toLowerCase() === a.text.toLowerCase()) say(`question ${i + 1}: its box on the map shows the answer`); });
     const p = packCase(c, {...marking, answers: now, runs: fresh});
-    p.questions.forEach((q, i) => (q.numbers || []).forEach(n => { if ([q.ask, q.sub, q.hint, ...q.steps].join('\n').includes(show(n.number))) say(`question ${i + 1} shows its answer, ${show(n.number)}`); }));
+    p.questions.forEach((q, i) => { (q.numbers || []).forEach(n => { if ([q.ask, q.sub, q.about, q.hint, ...q.steps].join('\n').includes(show(n.number))) say(`question ${i + 1} shows its answer, ${show(n.number)}`); });
+      // "What this asks": one or two sentences, and never the right choice.
+      if (q.about && sentences(q.about).length > 2) say(`question ${i + 1}: "What this asks" has ${sentences(q.about).length} sentences, and two is the most`);
+      if (q.about && q.choices && q.about.toLowerCase().includes(q.choices[q.choice].toLowerCase())) say(`question ${i + 1}: "What this asks" shows the answer, ${q.choices[q.choice]}`); });
+    c.written.forEach((w, i) => { if (w.about && sentences(w.about).length > 2) say(`written answer ${i + 1}: "What this asks" has more than two sentences`); });
   } catch (e) { return [...bad, `a number in the text does not work: ${e.message}`]; }
   bad.push(...wording(caseTexts(c), new Set(c.facts.map(f => f.number))));
   return bad;

@@ -46,7 +46,7 @@ const caseName = (c: Case) => `"Case study ${c.id.slice(1)}: ${c.title}" (${ABOU
 
 export function caseStuck(c: Case, i: number, words: string) {
   const q = c.questions[i], s = getCase(c.store), tried = s.tried[i] ?? [];
-  const screen = q ? `Question ${i + 1}: ${plain([q.ask, q.sub].filter(Boolean).join(' '))}\nSteps on the screen: ${q.steps.map((t, n) => `${n + 1}. ${plain(t)}`).join(' ')}\n${q.choices ? `Choices: ${q.choices.join(' / ')}\n` : ''}My tries so far: ${tried.map(t => (typeof t === 'number' ? q.choices?.[t] : t)).join(', ') || 'none'}`
+  const screen = q ? `Question ${i + 1}: ${plain([q.ask, q.sub, q.about && `What this asks: ${q.about}`].filter(Boolean).join(' '))}\nSteps on the screen: ${q.steps.map((t, n) => `${n + 1}. ${plain(t)}`).join(' ')}\n${q.choices ? `Choices: ${q.choices.join(' / ')}\n` : ''}My tries so far: ${tried.map(t => (typeof t === 'number' ? q.choices?.[t] : t)).join(', ') || 'none'}`
     : i < 0 ? `Screen: the start\n${c.steps.map((t, n) => `${n + 1}. ${plain(t)}`).join(' ')}` : `Screen: the results\n${c.written.map((w, n) => `${n + 1}. ${w.ask}`).join('\n')}`;
   return `I am stuck in ${caseName(c)}.\n${screen}\nWhat confuses me: ${words.trim() || '(not written)'}\n\n${c.marking.build}\n\nExplain it in short, plain sentences for someone who is learning, with one small example.${q && !s.done[i] ? ' Do not give me the answer to the question.' : ''}\n`;
 }
@@ -54,7 +54,7 @@ export function caseStuck(c: Case, i: number, words: string) {
 export function caseMark(c: Case) {
   const s = getCase(c.store), rules = [...c.marking.rules, `At the end, give one score code, such as ${c.id}-RH. It has one letter for each written answer: R is right, H is right after the hint, W is wrong.`];
   return `Mark my answers for ${caseName(c)}.\n\n${c.marking.build}\n\nMy ${c.questions.length} questions, first try: ${c.questions.map((q, i) => `${i + 1} ${s.first[i] === true ? 'right' : s.first[i] === undefined ? 'not done' : 'wrong'} (${topicName(q.topic)})`).join(', ')}.\n
-${c.written.map((w, i) => `Written ${i + 1}. ${w.ask}\nMy answer: ${s.w[i]?.trim() || '(empty)'}`).join('\n\n')}\n\nMARKING RULES\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n\nFACTS FROM THE ENGINE\n${c.marking.facts.join('\n')}\n`;
+${c.written.map((w, i) => `Written ${i + 1}. ${w.ask}${w.about ? `\nWhat this asks: ${w.about}` : ''}\nMy answer: ${s.w[i]?.trim() || '(empty)'}`).join('\n\n')}\n\nMARKING RULES\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n\nFACTS FROM THE ENGINE\n${c.marking.facts.join('\n')}\n`;
 }
 
 export async function report() {

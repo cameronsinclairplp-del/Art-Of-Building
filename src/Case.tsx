@@ -16,6 +16,7 @@ import {themes} from './themes';
 import {CodeBox} from './Lesson';
 import {Stuck} from './Stuck';
 import {Band, Copy, Rich, Steps} from './ui';
+import {Again, Ask} from './Question';
 
 const RESULTS = 14; // the topic colour of the results: "Build any skill"
 // PoB shows millions, so 5.9 passes for 5.9 million.
@@ -49,7 +50,7 @@ function Answer({c, q, i, next}: {c: C; q: CaseQuestion; i: number; next: () => 
     setOdd('');
     if (q.numbers!.every((x, j) => close(n[j], x.number))) { setCase(c.store, {tried: {...s.tried, [i]: typed}}); solve(true); } else miss(typed);
   };
-  return <Card><Heading level={2}>{q.numbers ? 'Type what you find' : 'Choose one answer'}</Heading><div className="answer">
+  return <Card><Again ask={q.ask} /><div className="answer">
     {q.numbers ? <div className="num">{q.numbers.map((x, j) => <TextInput key={x.label} label={x.label} value={done ? show(x.number) : typed[j]} inputMode="decimal" autoComplete="off" isReadOnly={done} onChange={t => setTyped(typed.map((o, k) => (k === j ? t : o)))} onEnter={check} />)}{!done && <Button label="Check" variant="primary" onClick={check} />}</div>
       : <div className="choices" role="group" aria-label="Choose one answer">{q.choices!.map((t, j) => <button type="button" key={t} className={done && j === q.choice ? 'yes' : tried.includes(j) ? 'no' : ''} disabled={done || tried.includes(j)} onClick={() => (j === q.choice ? solve(true) : miss([...tried, j]))}>{t}</button>)}</div>}
     <div className="result" aria-live="polite">
@@ -73,19 +74,19 @@ function Player({c, screen}: {c: C; screen?: number}) {
   const topic = q?.topic ?? (n ? RESULTS : c.topic), good = c.questions.filter((_, i) => s.first[i] === true).length;
   const weak = [...new Set(c.questions.filter((x, i) => s.done[i] && s.first[i] !== true).map(x => topicName(x.topic)))];
   const over = <><span><b>Case study {c.id.slice(1)}</b> · {n === 0 ? 'A real ladder build' : topicName(topic)}</span><nav className="prog" aria-label="Questions">{c.questions.map((_, i) => <button type="button" key={i} aria-label={`Question ${i + 1}${s.done[i] ? ', done' : ''}`} aria-current={i === n - 1 ? 'step' : undefined} className={i === n - 1 ? 'now' : s.done[i] ? 'past' : ''} onClick={() => go(i + 1)} />)}<span className="count">{count} of {c.questions.length}</span></nav></>;
-  const title = q?.ask ?? (n === 0 ? c.title : all ? `You got ${good} of ${c.questions.length} on the first try` : 'Finish the questions to fill the map');
-  const under = q ? <><p className="where">Question {n} of {c.questions.length}</p>{q.sub && <p>{q.sub}</p>}</> : n === 0 ? <p>{c.lead}</p> : <p>{weak.length ? `Look at these topics again: ${weak.join(', ')}.` : all ? 'Every topic held. Now use what you found.' : `${count} of ${c.questions.length} done.`}</p>;
+  const title = q ? `Question ${n} of ${c.questions.length}` : (n === 0 ? c.title : all ? `You got ${good} of ${c.questions.length} on the first try` : 'Finish the questions to fill the map');
+  const under = q ? <p className="where">{c.title}</p> : n === 0 ? <p>{c.lead}</p> : <p>{weak.length ? `Look at these topics again: ${weak.join(', ')}.` : all ? 'Every topic held. Now use what you found.' : `${count} of ${c.questions.length} done.`}</p>;
   const code = () => loadBuild(c.code), empty = [0, 1].filter(i => !s.w[i]?.trim());
   return <Theme theme={themes[topic]} mode={mode}>
     <Band over={over} title={title} focus={`${c.id}/${n}`}>{under}</Band>
     <main className="wrap play case" key={n}>
       <div className="casework">
-        {q ? <><Card><Heading level={2}>Do this in PoB</Heading><Steps steps={q.steps} /><div className="again"><Text type="supporting" color="secondary">Did you change something else? Import the build again.</Text><Copy label="Copy build code" text={code} /></div></Card><Answer key={n} c={c} q={q} i={n - 1} next={() => go(n + 1)} /></>
+        {q ? <><Ask ask={q.ask} sub={q.sub} about={q.about} /><Card><Heading level={2}>Do this in PoB</Heading><Steps steps={q.steps} /><div className="again"><Text type="supporting" color="secondary">Did you change something else? Import the build again.</Text><Copy label="Copy build code" text={code} /></div></Card><Answer key={n} c={c} q={q} i={n - 1} next={() => go(n + 1)} /></>
         : n === 0 ? <Card><Heading level={2}>Open the build</Heading><dl className="see casefacts">{c.see.map(x => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}</dd></div>)}<div><dt>easy to hard</dt><dd>{c.questions.length} questions</dd></div></dl>
           <Copy label="Copy build code" text={code} /><Steps steps={c.steps} /><Button label={all ? 'See your results' : count ? `Continue with question ${next}` : 'Start question 1'} variant="primary" onClick={() => go(next)} /></Card>
         : <><Card><Heading level={2}>What each piece is worth</Heading><div className="worth">{c.worth.map(b => <Bars key={b.title} b={b} />)}</div></Card>
           <Card><Heading level={2}>Now you choose</Heading><div className="stack"><p>These two answers need a reason, so Claude marks them.</p>
-            {c.written.map((w, i) => <div key={i} className="written"><p><strong>{i + 1}.</strong> {w.ask}</p><TextArea label={`Your answer ${i + 1}`} value={s.w[i] ?? ''} onChange={t => setCase(c.store, {w: s.w.map((o, k) => (k === i ? t : o))})} rows={4} width="100%" /></div>)}
+            {c.written.map((w, i) => <div key={i} className="written"><p><strong>{i + 1}. {w.ask}</strong></p>{w.about && <p className="qabout"><strong>What this asks:</strong> {w.about}</p>}<TextArea label={`Your answer ${i + 1}`} value={s.w[i] ?? ''} onChange={t => setCase(c.store, {w: s.w.map((o, k) => (k === i ? t : o))})} rows={4} width="100%" /></div>)}
             {empty.length > 0 && <p>Still empty: {empty.map(i => `answer ${i + 1}`).join(', ')}. You can copy anyway.</p>}
             <Copy label="Copy answers for Claude" variant="primary" done="Copied. Paste it into a new chat with Sonnet 5.6 on Medium." text={() => caseMark(c)} /><CodeBox />
             <p><strong>{codes[c.id] ? `Your score: ${c.id}-${codes[c.id]}` : 'Not marked yet.'}</strong></p></div></Card><Reset c={c} go={go} /></>}

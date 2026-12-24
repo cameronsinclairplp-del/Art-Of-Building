@@ -307,6 +307,11 @@
         "change"
        ]
       },
+      "about": {
+       "type": "string",
+       "minLength": 1,
+       "description": "What this asks: one or two short sentences under the question. They say what kind of answer fits, and which wrong question he could mix it up with. They never give the answer away."
+      },
       "versions": {
        "type": "array",
        "items": {
@@ -332,6 +337,11 @@
         "explain",
         "transfer"
        ]
+      },
+      "about": {
+       "type": "string",
+       "minLength": 1,
+       "description": "What this asks: one or two short sentences under the question. They say what kind of answer fits, and which wrong question he could mix it up with. They never give the answer away."
       },
       "versions": {
        "type": "array",

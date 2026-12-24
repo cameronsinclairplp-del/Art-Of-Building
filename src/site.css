@@ -60,7 +60,12 @@ body { margin: 0; }
 
 /* A question: the steps on the left, the answer on the right, so that he reads and types without a scroll. */
 .ask { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 980px) { .ask:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .ask > :nth-child(2) { position: sticky; top: 16px; } }
+@media (min-width: 980px) { .ask.two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .ask.two > :last-child { position: sticky; top: 16px; } .ask.two .qagain { display: none; } }
+/* The question in full: once above the steps, and once more directly above the answers. */
+.q { grid-column: 1 / -1; display: grid; gap: 8px; padding: 18px 22px; border-radius: 18px; background: var(--soft); box-shadow: inset 4px 0 0 var(--color-accent); }
+.q h2 { margin: 0; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -.01em; font-weight: 800; max-width: 30em; text-wrap: pretty; } .q p { max-width: 44em; }
+.qlabel { font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-secondary); }
+.qagain { font-size: 19px; font-weight: 700; line-height: 1.35; margin-bottom: 16px !important; max-width: 32em; }
 
 /* The diagram: the controls on the left, the numbers on the right. The topic colour marks what moves. */
 .dia { display: grid; gap: 4px; }
