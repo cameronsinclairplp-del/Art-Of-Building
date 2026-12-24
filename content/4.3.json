@@ -166,7 +166,7 @@
    "That is a loss of {midOff.hitDps % mid.hitDps}.",
    "In the Arc build, the loss is {arcOff.hitDps % arc.hitDps}: from {arc.hitDps} to {arcOff.hitDps}."
   ],
-  "result": "Arc has only {arc.gem.own|0} base damage of its own, and Lightning Tendrils has {mid.gem.own|0}."
+  "result": "The gem is the only added damage of Arc. The level 70 build has {midOff.gem.added|0} more, from Sigil of Power and a weapon. So there the gem is a smaller part of each hit."
  },
  "build": {
   "file": "builds/practice/level-92.xml",
@@ -371,7 +371,7 @@
   },
   {
    "kind": "transfer",
-   "about": "Compare the base damage of both spells with the damage that is added. Your answer is a reason, and not a new test.",
+   "about": "Look for every source that adds damage to each spell. Your answer is a reason, and not a new test.",
    "versions": [
     {
      "runs": {
@@ -384,9 +384,13 @@
      "steps": [
       "Import the build of this question. Untick Added Lightning Damage. Note the loss in per cent.",
       "Do the same in the level 92 build.",
-      "Hold the pointer over each skill gem. Read its “Deals … Lightning Damage” line."
+      "In both builds, read the lines “Adds … Lightning Damage” on the items.",
+      "Read the text of Sigil of Power in the level 92 build. Look for added damage."
      ],
-     "key": "Arc loses {arcOff.hitDps % arc.hitDps} and Lightning Tendrils loses {off.hitDps % base.hitDps}. One hit of Arc has an average base damage of {arc.gem.own|0}, and all added damage comes from this one gem: {arc.gem.added|0}. So the gem is about a quarter of the hit. One pulse of Lightning Tendrils has {base.gem.own|0} base damage and {off.gem.added|0} added damage from other sources. The gem brings that to {base.gem.added|0}. So its share is smaller, although Lightning Tendrils takes {base.gem.effectiveness|0}% of added damage and Arc only {arc.gem.effectiveness|0}%. A full answer says that Arc has less damage from other places, so the share of the gem is larger."
+     "key": "Arc loses {arcOff.hitDps % arc.hitDps} and Lightning Tendrils loses {off.hitDps % base.hitDps}. One hit of Arc has an average base damage of {arc.gem.own|0}, and all added damage comes from this one gem: {arc.gem.added|0}. So the gem is about a quarter of the hit. One pulse of Lightning Tendrils has {base.gem.own|0} base damage and {off.gem.added|0} added damage from other sources, almost all from Sigil of Power. The gem brings that to {base.gem.added|0}. So its share is smaller, although Lightning Tendrils takes {base.gem.effectiveness|0}% of added damage and Arc only {arc.gem.effectiveness|0}%. A full answer says that Arc has less damage from other places, so the share of the gem is larger.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   }
