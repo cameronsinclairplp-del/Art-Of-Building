@@ -182,7 +182,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -309,18 +309,18 @@
   },
   {
    "kind": "compare",
-   "about": "Choose one of the two. Name the number that each one moves, with the number before and after.",
-   "guide": "First I level…, because…",
+   "about": "Name the number that each level moves, with the number before and after. Test one level at a time.",
+   "guide": "A gem level gives me …, and a character level gives me …",
    "versions": [
     {
-     "ask": "She can raise the gem to level 2, or gain character level 2. What does each one give, and which does she want first?",
+     "ask": "At character level 2, she can also raise the gem to level 2. What does the character level give her, and what does the gem level give her?",
      "steps": [
       "In the Skills tab, set the Level of Lightning Tendrils to 2.",
       "Write down Hit DPS and Total Life. Set the Level to 1 again.",
       "At the top of PoB, set the character level to 2.",
       "Write down the same two numbers. Set it to 1 again."
      ],
-     "key": "Gem level 2 raises Hit DPS from {base.hitDps|1} to {gem2.hitDps|1}, which is {gem2.hitDps % base.hitDps}. Life stays at {base.life}. Character level 2 raises life from {base.life} to {char2.life}, and Hit DPS stays at {char2.hitDps|1}. So a gem level is damage, and a character level is life and a passive point. In the game the character level comes first, because the gem needs it. The gem level is the larger gain for damage. Both choices pass when the answer gives the two numbers and says that the two levels do different things."
+     "key": "Gem level 2 raises Hit DPS from {base.hitDps|1} to {gem2.hitDps|1}, which is {gem2.hitDps % base.hitDps}. Life stays at {base.life}. Character level 2 raises life from {base.life} to {char2.life}, and Hit DPS stays at {char2.hitDps|1}. So a gem level is damage, and a character level is life and a passive point. In the game the character level must come first, because the gem needs it. A full answer gives the two numbers and says that the two levels do different things."
     }
    ]
   },
