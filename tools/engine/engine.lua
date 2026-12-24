@@ -221,6 +221,16 @@ function M.click(which)
   refresh()
 end
 
+-- The highest character level that a worn item asks for. PoB counts an item that she cannot wear yet.
+function M.itemLevelNeeded()
+  local most = 0
+  for name, slot in pairs(build.itemsTab.slots) do
+    local item = not name:find("Swap") and slot.selItemId and build.itemsTab.items[slot.selItemId]
+    if item and not slot.inactive then most = math.max(most, item.requirements and item.requirements.level or 0) end
+  end
+  return most
+end
+
 -- The eight numbers that matter, plus a few that checks need.
 function M.stats()
   local o = build.calcsTab.mainOutput
@@ -240,7 +250,8 @@ function M.stats()
     resistCap = { fire = o.FireResist + (o.MissingFireResist or 0), cold = o.ColdResist + (o.MissingColdResist or 0),
       lightning = o.LightningResist + (o.MissingLightningResist or 0), chaos = o.ChaosResist + (o.MissingChaosResist or 0) },
     str = o.Str, strNeeded = o.ReqStr, dex = o.Dex, dexNeeded = o.ReqDex, int = o.Int, intNeeded = o.ReqInt,
-    manaUnreserved = o.ManaUnreserved, increased = M.increased(),
+    manaUnreserved = o.ManaUnreserved, lifeUnreserved = o.LifeUnreserved, increased = M.increased(),
+    level = build.characterLevel, itemLevelNeeded = M.itemLevelNeeded(),
   }
 end
 

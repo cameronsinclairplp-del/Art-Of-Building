@@ -3,7 +3,8 @@ export type Version = {ask: string; about?: string; steps: string[]; predict?: s
 export type Question = {kind: 'find' | 'change' | 'compare' | 'explain' | 'transfer'; guide?: string; versions: Version[]};
 export type Picture = {name: string; src: string; alt: string};
 export type Sheet = {hitDps: number; combinedDps: number; hitsPerSecond: number; critChance: number; life: number; energyShield: number; effectiveHitPool: number; lowestMaxHit: number;
-  resist: Record<string, number>; resistCap: Record<string, number>; manaCostPerSecond: number; manaRegenPerSecond: number; str: number; strNeeded: number; dex: number; dexNeeded: number; int: number; intNeeded: number};
+  resist: Record<string, number>; resistCap: Record<string, number>; manaCostPerSecond: number; manaRegenPerSecond: number; str: number; strNeeded: number; dex: number; dexNeeded: number; int: number; intNeeded: number;
+  level: number; itemLevelNeeded: number; manaUnreserved: number; lifeUnreserved: number};
 export type Diagram = {
   view: 'tiles' | 'sum' | 'sheet' | 'pool' | 'circle'; compare: 'start' | 'last'; title: string; intro: string; alt: string; start: string;
   controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string}[]}[];

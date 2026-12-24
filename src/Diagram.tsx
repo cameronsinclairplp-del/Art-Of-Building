@@ -60,6 +60,9 @@ function SwapSheet({d, at}: {d: D; at: string}) {
   }
   for (const [k, name] of ELEMENTS.slice(0, 3)) if (b.resist[k] < b.resistCap[k]) repair.push(`${name} Resistance is ${b.resist[k]}%, below the cap of ${b.resistCap[k]}%.`);
   if (b.manaCostPerSecond > b.manaRegenPerSecond) repair.push(`The skill costs ${show(b.manaCostPerSecond)} mana each second, and she regenerates ${show(b.manaRegenPerSecond)}.`);
+  if (b.manaUnreserved < 0) repair.push(`Unreserved mana is ${show(b.manaUnreserved)}. The game does not let her use all of these auras.`);
+  if (b.lifeUnreserved < 0) repair.push(`Unreserved life is ${show(b.lifeUnreserved)}. The game does not let her use all of these auras.`);
+  if (b.itemLevelNeeded > b.level) repair.push(`One item needs level ${b.itemLevelNeeded}, and she is level ${b.level}. PoB still counts it. She must wait.`);
   const res = (s: Sheet) => ELEMENTS.map(([k]) => s.resist[k]).join(' / '), mana = (s: Sheet) => `${show(s.manaCostPerSecond, 1)} / ${show(s.manaRegenPerSecond, 1)}`;
   const row = (name: string, sub: string, x: ReactNode, y: ReactNode, z: ReactNode) => <tr key={name}><th scope="row">{name}{sub && <small>{sub}</small>}</th><td>{x}</td><td>{y}</td><td>{z}</td></tr>;
   const list = (title: string, items: string[], none: string, cls: string) => <div className={`side ${cls}`}><h3>{title}</h3>{items.length ? <ul>{items.map(t => <li key={t}>{t}</li>)}</ul> : <p>{none}</p>}</div>;
