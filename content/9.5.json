@@ -1,0 +1,422 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.5",
+ "topic": 9,
+ "title": "Unique against the rare it replaces",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s": {
+   "do": [
+    [
+     "unique",
+     "Body Armour",
+     "Shavronne's Wrappings, Occultist's Vestment"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A unique item often gives one strong line. The rare item that leaves gave four or five plain lines.",
+  "more": [
+   "Those plain lines held resistance, life and attributes.",
+   "So a unique item has two prices: the currency, and the repair.",
+   "First name the strong line. Then ask if this build can use it."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Four unique items for one build",
+  "intro": "This is the level 70 build. Put on a unique item, and read what the rare item held.",
+  "alt": "A swap sheet of the level 70 build with one of four unique items. Three lists show gains, losses and repairs.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The unique item",
+    "options": [
+     {
+      "label": "The build as it is",
+      "build": "builds/practice/level-70.xml",
+      "do": []
+     },
+     {
+      "label": "Ashes of the Stars, for the Amulet",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "unique",
+        "Amulet",
+        "Ashes of the Stars, Onyx Amulet"
+       ]
+      ],
+      "say": "Hit DPS rises. Read chaos resistance and Life too."
+     },
+     {
+      "label": "Crown of the Inward Eye, for the Helmet",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "unique",
+        "Helmet",
+        "Crown of the Inward Eye, Prophet Crown"
+       ]
+      ],
+      "say": "It gives much armour and energy shield, but no resistance."
+     },
+     {
+      "label": "The Tides of Time, for the Belt",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "unique",
+        "Belt",
+        "The Tides of Time, Vanguard Belt"
+       ]
+      ],
+      "say": "Read Life and the resistances. The old Belt had both."
+     },
+     {
+      "label": "Shavronne’s Wrappings, for the Body Armour",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "unique",
+        "Body Armour",
+        "Shavronne's Wrappings, Occultist's Vestment"
+       ]
+      ],
+      "say": "It is made for energy shield. This build has little of it."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Shavronne’s Wrappings in place of Grey Mantle, level 92 build",
+  "lines": [
+   "The strong line helps builds that live on energy shield. This build lives on life.",
+   "Fire resistance falls from {base.resist.fire}% to {s.resist.fire}%.",
+   "The pool falls by {s.effectiveHitPool % base.effectiveHitPool}, and Hit DPS by {s.hitDps % base.hitDps}."
+  ],
+  "result": "A famous item can be a bad item for this build."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the line that is the reason to wear the item. It is not the attribute line.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the strong line of Ashes of the Stars for this build?",
+     "steps": [
+      "Items tab: find Ashes of the Stars in the list of unique items at the right.",
+      "Hold the pointer over it, and read its lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "More levels and quality for all skill gems"
+       },
+       {
+        "text": "More life"
+       },
+       {
+        "text": "More critical strike chance"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Ashes_of_the_Stars"
+      }
+     },
+     "hint": "The line works on gems.",
+     "why": "It gives “+1 to Level of all Skill Gems”, and quality for all of them too. Every gem of the build gets better, also Wrath and the support gems. The rest of the amulet is weak."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the strong line of The Tides of Time for this build?",
+     "steps": [
+      "Items tab: hold the pointer over the Belt.",
+      "Read its lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "More resistance"
+       },
+       {
+        "text": "Flasks have more effect"
+       },
+       {
+        "text": "More energy shield"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/The_Tides_of_Time"
+      }
+     },
+     "hint": "The line works on flasks.",
+     "why": "“Flasks applied to you have 25% increased Effect”, and the flasks also get charges with time. So each flask gives more, and it is always ready. The belt has no resistance line and no life."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. Then look for the price in the resistances and in life.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Amulet",
+         "Ashes of the Stars, Onyx Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Ashes of the Stars in the slot Amulet. What does Hit DPS become?",
+     "predict": "Before you do it, write which lines of Third Eye she loses.",
+     "steps": [
+      "Items tab: find Ashes of the Stars in the list of unique items.",
+      "Hold Ctrl and click it. Check that it is in the slot Amulet.",
+      "Read Hit DPS, Life and Chaos Resistance."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is above six million.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The price: life falls from {base.life} to {now.life}, and chaos resistance from {base.resist.chaos}% to {now.resist.chaos}%. Chaos Max Hit falls by {now.maxHit.chaos % base.maxHit.chaos}. That is the repair."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Weapon 1",
+         "Shimmeron, Tornado Wand"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Shimmeron in Weapon 1. What does Hit DPS become?",
+     "predict": "Before you do it, write if a famous wand must be better than a rare one.",
+     "steps": [
+      "Items tab: find Shimmeron in the list of unique items.",
+      "Hold Ctrl and click it. Check that it is in Weapon 1.",
+      "Read Hit DPS and Effective Hit Pool."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is lower than {base.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}, but the pool rises by {now.effectiveHitPool % base.effectiveHitPool}. The lines of Shimmeron count for each Power Charge, and this build has only {now.raw.PowerChargesMax} of them."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two unique items give a small gain. The repair decides which one is cheaper.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "do": [
+        [
+         "unique",
+         "Helmet",
+         "Crown of the Inward Eye, Prophet Crown"
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "The Tides of Time, Vanguard Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "Crown of the Inward Eye for the Helmet, or The Tides of Time for the Belt. Which one is easier to repair?",
+     "steps": [
+      "Wear one of them. Read Hit DPS, Cold Resistance, Chaos Resistance and the pool.",
+      "Put the old item back, and do the same with the other one."
+     ],
+     "key": "Crown of the Inward Eye: Hit DPS rises by {c.hitDps % base.hitDps}, and cold resistance falls from {base.resist.cold}% to {c.resist.cold}%. The pool is {c.effectiveHitPool}, against {base.effectiveHitPool}. The Tides of Time: Hit DPS rises by {t.hitDps % base.hitDps}, chaos resistance falls from {base.resist.chaos}% to {t.resist.chaos}%, and the pool falls by {t.effectiveHitPool % base.effectiveHitPool}. The Crown is easier to repair: a few points of cold resistance are one small line. The belt also takes life and Strength away. A full answer compares the two holes and names the size of each."
+    }
+   ],
+   "guide": "… is cheaper to repair, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what a Power Charge has to do with this wand. Use the number of charges of both builds.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "do": [
+        [
+         "unique",
+         "Weapon 1",
+         "Shimmeron, Tornado Wand"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "w": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Shimmeron makes this build weaker. But the level 97 build wears it, and loses much without it. Why?",
+     "steps": [
+      "Wear Shimmeron here. Read Hit DPS and the maximum of Power Charges.",
+      "Import the level 97 build. Read its Power Charges, and set Weapon 1 to None."
+     ],
+     "key": "Here Hit DPS falls by {s.hitDps % base.hitDps} with Shimmeron. The level 97 build loses {n.hitDps % o.hitDps} without a wand. Nearly every line of Shimmeron says “per Power Charge”. This build has {base.raw.PowerChargesMax} at most, and {s.raw.PowerChargesMax} with the wand. The level 97 build has {o.raw.PowerChargesMax}. So the same line is worth much more there. The rare wand of this build has spell damage and cast speed, which work without charges. A full answer names the Power Charges and gives both counts."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Find which flask lines hold the resistance. Then explain the big fall of the pool.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "The Tides of Time has no resistance line. But without it, the level 97 build falls under its resistance cap. Why?",
+     "steps": [
+      "Import the level 97 build. Set Belt to None.",
+      "Read Fire Resistance, Lightning Resistance and the pool.",
+      "Read the flasks: the Ruby, Sapphire and Topaz Flask."
+     ],
+     "key": "Without the belt, fire resistance falls from {o.resist.fire}% to {n.resist.fire}%, lightning resistance from {o.resist.lightning}% to {n.resist.lightning}%, and the pool falls by {n.effectiveHitPool % o.effectiveHitPool}. Three of her flasks give resistance, and one adds resistance to all elements. The belt gives flasks 25% increased effect. So the belt holds resistance through the flasks. A full answer says that the flasks give less without the belt. It also warns: PoB counts the flasks as always on."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you buy a unique item, write the plain lines that leave your build.",
+  "rule": "Write next to each line where you get it back. No place means no swap."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "A line of Ashes of the Stars, and the name of the slot"
+  },
+  {
+   "number": "25",
+   "from": "A line of The Tides of Time"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Ashes of the Stars",
+   "url": "https://poedb.tw/us/Ashes_of_the_Stars"
+  },
+  {
+   "name": "poedb: The Tides of Time",
+   "url": "https://poedb.tw/us/The_Tides_of_Time"
+  },
+  {
+   "name": "poedb: Shimmeron",
+   "url": "https://poedb.tw/us/Shimmeron"
+  },
+  {
+   "name": "poe.ninja builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  }
+ ]
+}
