@@ -1,5 +1,5 @@
 // npm run walk: opens the built site in a browser and does lessons as the learner, in light and in dark at 1280 pixels.
-// npm run walk -- 0.0 3.2 C1  only these lessons and case studies (all live ones without it)
+// npm run walk -- 0.0 3.2 C1 T1  only these lessons, case studies and topic checks (all live ones without it)
 // SITE=https://cameronsinclairplp-del.github.io/Art-Of-Building/ npm run walk     the live site
 // SHOTS=folder saves a screenshot of every screen. It needs the browser of a cloud session, so GitHub does not run it.
 import {createRequire} from 'node:module';
@@ -179,7 +179,7 @@ async function pages(scheme) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage();
   page.on('console', m => m.type() === 'error' && problem(`pages ${scheme}: console: ${m.text()}`)); page.on('pageerror', e => problem(`pages ${scheme}: ${e.message}`));
   try {
-    for (const p of ['decks', 'cases', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p}.png`), fullPage: true}); }
+    for (const p of ['decks', 'cases', 'checks', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p}.png`), fullPage: true}); }
     await page.goto(`${SITE}#/decks`); await page.getByRole('button', {name: 'Copy for Quizlet'}).first().click(); await page.getByText(/^Copied \d+ cards/).waitFor({timeout: 8000});
     if (live.length > 1) { // A finished lesson gives the next one a warm-up, with version 2 of a question that he missed.
       const [old, now] = live, l = json(join(ROOT, `src/made/lessons/${old}.json`)), v = l.questions[1].versions[1], miss = {tries: ['1'], mark: 'W'}, ok = {tries: ['1'], mark: 'R'};
@@ -196,7 +196,32 @@ async function pages(scheme) {
   await ctx.close();
 }
 
-const jobs = [() => pages('light'), () => pages('dark'), () => starter('light'), () => starter('dark'), ...studies.flatMap(id => ['light', 'dark'].map(s => () => study(id, s))), ...live.flatMap(id => ['light', 'dark'].map(s => () => walk(id, s)))];
+// A topic check: all right skips the topic. One question after a hint shows its lessons.
+async function check(t, scheme) {
+  const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage(), who = `topic check ${t.id} ${scheme}`, button = name => page.getByRole('button', {name, exact: true});
+  page.setDefaultTimeout(15000); page.on('console', m => m.type() === 'error' && problem(`${who}: console: ${m.text()}`)); page.on('pageerror', e => problem(`${who}: ${e.message}`));
+  const see = async name => { for (const p of await page.evaluate(look)) problem(`${who}: ${name}: ${p}`); if (shots) await page.screenshot({path: join(shots, `check-${t.id}-${scheme}-${name}.png`), fullPage: true}); };
+  const all = async miss => { for (const [i, c] of t.check.entries()) {
+    const v = json(join(ROOT, `src/made/lessons/${c.from}.json`)).questions[c.question - 1].versions[1];
+    await page.getByRole('heading', {level: 2, name: v.ask.replaceAll('**', '')}).waitFor(); if (v.predict) await page.getByLabel('What do you expect?').fill('less');
+    if (i === miss) { if (v.number !== undefined) { await page.locator('.num input').fill(String(v.number * 1.2)); await button('Check').click(); } else await button(v.choices.find((_, k) => k !== v.choice)).click(); await page.getByText('Not yet.').waitFor(); }
+    if (v.number !== undefined) { await page.locator('.num input').fill(String(v.number)); await button('Check').click(); } else await button(v.choices[v.choice]).click();
+    await page.getByText(i === miss ? 'Right.' : 'Right, first try.', {exact: true}).waitFor(); await see(`${miss === undefined ? 'again-' : ''}${i + 1}`); await button(i + 1 < t.check.length ? 'Next' : 'See your results').click();
+  } };
+  try {
+    await page.goto(`${SITE}#/`); await page.getByRole('link', {name: `Topic check ${t.id}`}).click(); await page.getByRole('heading', {level: 1, name: 'Do you know this topic already?'}).waitFor(); await see('0'); await button('Start the check').click();
+    await all(0); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await see('less');
+    const shown = await page.locator('main .lessons li').count(); if (shown !== t.check[0].lessons.length) problem(`${who}: it shows ${shown} lessons, and ${t.check[0].lessons.length} are right`);
+    await page.reload(); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await button('Do the check again').click();
+    await all(); await page.getByRole('heading', {level: 1, name: 'You got 5 of 5 on the first try'}).waitFor(); await see('skip'); await button('Skip the topic').click(); await page.getByRole('heading', {name: 'The 14 topics'}).waitFor();
+    const done = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('art-of-building')).done)); for (let i = 1; i <= t.lessons.length; i++) if (!done.includes(`${t.id}.${i}`)) problem(`${who}: lesson ${t.id}.${i} is not skipped`);
+    console.log(`${who}: walked`);
+  } catch (e) { problem(`${who} stopped: ${e.message.split('\n')[0]}`); if (shots) await page.screenshot({path: join(shots, `check-${t.id}-${scheme}-stopped.png`)}).catch(() => {}); }
+  await ctx.close();
+}
+
+const checks = map.topics.filter(t => t.check && (!ids.length || ids.includes(`T${t.id}`)));
+const jobs = [() => pages('light'), () => pages('dark'), () => starter('light'), () => starter('dark'), ...studies.flatMap(id => ['light', 'dark'].map(s => () => study(id, s))), ...checks.flatMap(t => ['light', 'dark'].map(s => () => check(t, s))), ...live.flatMap(id => ['light', 'dark'].map(s => () => walk(id, s)))];
 await Promise.all(Array.from({length: 4}, async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close(); await server?.close();
 console.log(bad ? `${bad} PROBLEMS` : `WALK READY: ${live.length} lesson${live.length === 1 ? '' : 's'} and ${studies.length} case stud${studies.length === 1 ? 'y' : 'ies'} at ${SITE}`);

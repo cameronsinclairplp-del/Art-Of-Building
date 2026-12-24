@@ -169,3 +169,17 @@ export function caseProblems(c, marking, fresh) {
   bad.push(...wording(caseTexts(c), new Set(c.facts.map(f => f.number))));
   return bad;
 }
+
+/** Everything that is wrong with the topic checks in content/course.json. ids are the live lessons. */
+export function checkProblems(ids, topics = map.topics) {
+  const bad = [];
+  for (const t of topics) {
+    if (!t.check) continue;
+    const say = x => bad.push(`the check of topic ${t.id}: ${x}`), all = t.lessons.map((_, i) => `${t.id}.${i + 1}`), shown = t.check.flatMap(c => c.lessons);
+    if (t.check.length !== 5) say(`it has ${t.check.length} questions, and it needs five`);
+    for (const c of t.check) { if (!all.includes(c.from) || !ids.includes(c.from)) say(`lesson ${c.from} is not a live lesson of this topic`); if (![1, 2].includes(c.question)) say('the page can only check question 1 or 2 of a lesson'); if (!c.lessons.includes(c.from)) say(`the question from ${c.from} does not send him to ${c.from}`); }
+    for (const id of all) { const n = shown.filter(x => x === id).length; if (n !== 1) say(`lesson ${id} stands under ${n} questions, and it needs one`); if (!ids.includes(id)) say(`lesson ${id} is not live yet`); }
+    for (const id of shown) if (!all.includes(id)) say(`${id} is not a lesson of this topic`);
+  }
+  return bad;
+}

@@ -35,5 +35,5 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `bash tools/ci/live.sh`: waits for the live site, 10 minutes at most. It must print LIVE
 - `npm run answers`: works out every answer in the engine, and writes marking/ and docs/config-coverage.md
 - `npm run check`: the gate for every lesson. It must print LESSONS READY
-- `npm run build`, then `npm run walk -- 0.0 C1`: does lessons and case studies in a browser as the learner. It must print WALK READY. `SHOTS=folder` saves pictures
+- `npm run build`, then `npm run walk -- 0.0 C1`: does lessons and case studies in a browser as the learner, and `T1` does the check of topic 1. It must print WALK READY. `SHOTS=folder` saves pictures
 - `npm run dev`, `npm run build`

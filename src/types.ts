@@ -20,7 +20,7 @@ export type Lesson = {
   game: {task: string; rule: string};
   pictures: Picture[];
 };
-export type Topic = {id: number; name: string; outcome: string; lessons: string[]};
+export type Topic = {id: number; name: string; outcome: string; lessons: string[]; check?: {from: string; question: 1 | 2; lessons: string[]}[]};
 export type Course = {
   part1: string[]; cases: {id: string; title: string; minutes: number; after: string; topic: number; store: string; count: number}[]; topics: Topic[];
   decks: {file: string; topic: number; cards: number}[];

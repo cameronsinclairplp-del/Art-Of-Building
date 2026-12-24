@@ -13,6 +13,7 @@ import {answerOf, backup, get, restore, set, useStore} from './store';
 import {markBlock, report} from './copy';
 import {themes} from './themes';
 import {Copy} from './ui';
+import {checkState} from './Check';
 import {CodeBox} from './Lesson';
 
 const toggle = (key: string) => set(s => { const done = {...s.done}; if (done[key]) delete done[key]; else done[key] = Date.now(); return {done}; });
@@ -47,7 +48,7 @@ export function Home() {
         <Collapsible defaultIsOpen={false} trigger={<Text type="supporting">{done} of {t.lessons.length} lessons done{live.length < t.lessons.length ? `, ${live.length} live` : ''}</Text>}><ol className="lessons">{t.lessons.map((name, i) => {
           const id = `${t.id}.${i + 1}`, on = live.find(l => l.id === id);
           return <li key={id}><b>{id}</b> {on ? <a href={`#/lesson/${id}`}>{on.title}</a> : <span className="mut">{name}</span>}{on && isDone(id) && <span className="mut"> · {status(id)}</span>}</li>;
-        })}</ol></Collapsible></Card></Theme></li>;
+        })}</ol></Collapsible>{t.check && <p className="mut"><a href={`#/check/${t.id}`}>Topic check {t.id}</a> · {checkState(t)}</p>}</Card></Theme></li>;
     })}</ul></section>
     <section className="tools"><Card><Heading level={2}>Marking</Heading><div className="stack">
       <p>{waiting.length ? `Claude has not marked: ${waiting.map(l => l.id).join(', ')}.` : 'No lesson waits for a mark.'}</p>

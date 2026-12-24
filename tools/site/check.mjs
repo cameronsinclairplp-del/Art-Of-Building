@@ -3,8 +3,8 @@
 import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {inflateSync} from 'node:zlib';
-import {lessons, cases, markingOf, runAll, buildCode, coverage, json, ROOT, CONTENT} from './files.mjs';
-import {problems, caseProblems, together} from './gate.mjs';
+import {lessons, cases, markingOf, runAll, buildCode, coverage, course, json, ROOT, CONTENT} from './files.mjs';
+import {problems, caseProblems, checkProblems, together} from './gate.mjs';
 import {prove, CASE_BREAKS} from './broken.mjs';
 
 let bad = 0;
@@ -35,6 +35,11 @@ for (const file of new Set([...studies.map(c => c.file), ...good.flatMap(l => [l
 for (const f of readdirSync(join(ROOT, 'public/decks'))) readFileSync(join(ROOT, 'public/decks', f), 'utf8').trim().split(/\r?\n/).forEach((line, i) => { if (!/^[^\t]*\S[^\t]*\t[^\t]*\S[^\t]*$/.test(line)) report(`public/decks/${f}`, [`line ${i + 1} is not a question, one tab and an answer`]); });
 
 if (CONTENT === join(ROOT, 'content')) {
+  const ids = found.map(x => x.lesson.id), topics = course().topics; report('content/course.json', checkProblems(ids));
+  // Broken copies of a topic check: the gate must stop each one.
+  const broken = change => { const copy = structuredClone(topics); change(copy.find(t => t.check).check); return checkProblems(ids, copy); };
+  for (const [name, change] of [['only four questions', c => c.pop()], ['a question from a lesson that is not live', c => { c[0].from = '9.9'; }], ['a lesson without a question', c => { c.find(x => x.lessons.length > 1).lessons.shift(); }], ['question 3, which Claude marks', c => { c[0].question = 3; }]]) { const p = broken(change); if (!p.length) report('the gate', [`it does not stop a topic check with ${name}`]); else console.log(`  stopped: a topic check with ${name} -> ${p[0]}`); }
+  for (const t of topics) if (!t.check && t.lessons.every((_, i) => ids.includes(`${t.id}.${i + 1}`))) console.log(`to do: all lessons of topic ${t.id} are live, and it has no topic check yet`);
   const page = join(ROOT, 'docs/config-coverage.md');
   if (!existsSync(page) || readFileSync(page, 'utf8') !== coverage(found.map(x => x.lesson))) report('docs/config-coverage.md', ['it is old. Run npm run answers']);
   const zero = json(join(CONTENT, '0.0.json'));

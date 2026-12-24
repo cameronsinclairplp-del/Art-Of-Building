@@ -76,6 +76,9 @@ export async function report() {
     out.push(`${name} ${c.title}: ${tried ? `${Object.values(mine.first).filter(x => x === true).length} of ${c.questions.length} right on the first try` : 'done'}, Claude ${s.codes[id] ?? 'not marked yet'}`);
     c.questions.forEach((q, i) => { if (mine.first[i] === false || mine.first[i] === 'shown') missed.push(`${name} question ${i + 1} (${topicName(q.topic)}), ${mine.first[i] === 'shown' ? 'answer shown' : 'not right on the first try'}: ${plain(q.ask)}`); });
   }
+  for (const t of course.topics) if (t.check && s.checks[t.id]?.some(a => a?.mark)) t.check.forEach((c, i) => {
+    const m = s.checks[t.id][i]?.mark; out.push(`Topic check ${t.id}, question ${i + 1} (lesson ${c.from}): ${m === 'R' ? 'right' : m === 'H' ? 'right after a hint' : m === 'W' ? 'wrong' : 'not done'}`);
+  });
   for (const [k, w] of Object.entries(s.warm)) if (w.mark !== 'R') missed.push(`Warm-up from ${k.split('/')[0]} question ${Number(k.split('/')[1]) + 1}: ${w.mark === 'H' ? 'right after a hint' : 'wrong'}`);
   if (out.length === 3) out.push('No lesson yet.');
   out.push('', 'MISSED QUESTIONS', ...(missed.length ? missed : ['None.']), '', 'NOTES FOR THE BUILDER', ...(s.notes.length ? s.notes.map(n => `${n.lesson}, ${n.screen}: ${n.text}`) : ['None.']));

@@ -101,6 +101,14 @@ The gate stops a lesson when a screen or a diagram position shows an answer of q
 
 Run the commands of CLAUDE.md: answers, check, build, walk with `SHOTS=folder`, then tools/ci/check.sh. Look at screen 2 in the pictures. When the steps use a window of PoB, do them one more way in the engine: lesson 11.1 checked “Craft item...” this way.
 
+## A topic check
+
+Add it to `check` of the topic in content/course.json after the last lesson of the topic is live. It is five entries, and the page #/check/<topic> makes the rest.
+- `from` and `question` name question 1 or 2 of a lesson. The page asks version 2 of it, with its own build code.
+- `lessons` are the lessons that he must do when he misses it. Each lesson of the topic stands under one entry. Choose the question that needs most of those lessons.
+- Take questions that he cannot answer from the text of another one. A question that says “the last question” does not work here.
+- Then run `npm run check`, `npm run build` and `npm run walk -- T1`, with the number of the topic.
+
 ## A case study
 
 Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md gives the inputs. content/case.schema.json holds the form.
