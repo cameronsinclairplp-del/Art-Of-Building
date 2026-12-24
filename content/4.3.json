@@ -1,0 +1,497 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.3",
+ "topic": 4,
+ "title": "Added damage: when it is strong or weak",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "off": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "one": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Added Lightning Damage",
+     1
+    ]
+   ]
+  },
+  "fc": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Faster Casting"
+    ]
+   ]
+  },
+  "arc": {
+   "build": "builds/practice/arc.xml",
+   "do": []
+  },
+  "arcOff": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  },
+  "mid": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "midOff": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An added damage support gem is strong when the gem has a high level and the spell has little base damage of its own.",
+  "more": [
+   "Added Lightning Damage gives every hit a fixed amount of lightning damage.",
+   "The spell takes this amount times its damage effectiveness.",
+   "Then every bonus of the build multiplies it, the same as the base damage of the spell.",
+   "At gem level 1 the amount is tiny. At level 20 it is large."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "The level of Added Lightning Damage",
+  "intro": "This is the level 70 build. Move the level of the support gem. Compare the damage from the spell with the damage that the gems and items add.",
+  "alt": "Hit DPS of the level 70 build, the base damage of the spell, the added damage and the mana cost. The added damage grows with the level of the support gem.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Level of the support gem",
+    "start": 4,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "No gem. Her items still add some lightning damage."
+     },
+     {
+      "label": "One",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Added Lightning Damage",
+        1
+       ]
+      ],
+      "say": "Level 1 gives almost nothing. But the full mana cost is there."
+     },
+     {
+      "label": "Ten",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Added Lightning Damage",
+        10
+       ]
+      ],
+      "say": "Half of the levels do not give half of the damage. The amount grows faster near the end."
+     },
+     {
+      "label": "Fifteen",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Added Lightning Damage",
+        15
+       ]
+      ],
+      "say": "Now the gem starts to pay for its socket."
+     },
+     {
+      "label": "Twenty",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "The highest normal level gives by far the most."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Base damage of the spell",
+    "stat": "gem.own"
+   },
+   {
+    "label": "Added damage in one hit",
+    "stat": "gem.added"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "What the gem is worth in two builds",
+  "lines": [
+   "In the level 70 build, Hit DPS is {mid.hitDps}. Without the gem it is {midOff.hitDps}.",
+   "That is a loss of {midOff.hitDps % mid.hitDps}.",
+   "In the Arc build, the loss is {arcOff.hitDps % arc.hitDps}: from {arc.hitDps} to {arcOff.hitDps}."
+  ],
+  "result": "Arc has only {arc.gem.own|0} base damage of its own, and Lightning Tendrils has {mid.gem.own|0}."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the highest damage that the support gem adds. Read it on the gem, not on the side bar.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemLine",
+         "Added Lightning Damage",
+         "added Lightning Damage",
+         2
+        ]
+       ]
+      }
+     },
+     "ask": "The gem Added Lightning Damage adds a range of damage. What is its highest number at this level?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over Added Lightning Damage.",
+      "Find the line “Supported Skills have … added Lightning Damage”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Highest added Lightning Damage"
+     },
+     "hint": "The line has two numbers. Type the second one, which has three digits.",
+     "why": "The gem adds 19 to {now.gemLine} lightning damage. The average is about 190. Lightning Tendrils takes {base.gem.effectiveness|0}% of that, so each pulse starts with about 360 more."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLine",
+         "Added Lightning Damage",
+         "added Lightning Damage",
+         2
+        ]
+       ]
+      }
+     },
+     "ask": "The gem Added Lightning Damage has a low level here. What is the highest damage that it adds?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils of Eccentricity.",
+      "Hold the pointer over Added Lightning Damage.",
+      "Find the line “Supported Skills have … added Lightning Damage”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Highest added Lightning Damage"
+     },
+     "hint": "The line has two numbers. Type the second one.",
+     "why": "At this level the gem adds {now.gemLine} at most. At gem level 20 it is 358. So the level of this gem decides its worth."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS with the support gem at level 1. Leave its tick on.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Added Lightning Damage",
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "Set the level of Added Lightning Damage to 1. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: a small or a large loss.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Change the Level of Added Lightning Damage from 20 to 1.",
+      "Read Hit DPS on the side bar.",
+      "Set the Level to 20 again."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be lower than {base.hitDps}. Change the support gem, not the skill gem.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. With an empty socket it is {off.hitDps}. So a level 1 gem gives only {now.hitDps % off.hitDps} over nothing. The mana cost stays at {now.manaCostPerSecond|1} each second."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Added Lightning Damage",
+         1
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "In this Arc build, set the level of Added Lightning Damage to 1. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: a small or a large loss.",
+     "steps": [
+      "In the Skills tab, click the group with Arc.",
+      "Change the Level of Added Lightning Damage from 20 to 1.",
+      "Read Hit DPS on the side bar."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Hit DPS must be lower than {before.hitDps}. Change the support gem, not the skill gem.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. At level 1 the gem adds almost no damage, but it still costs the same mana."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS and the mana cost each second for both gems, then name the one that you take.",
+   "versions": [
+    {
+     "ask": "Test Faster Casting in the socket of Added Lightning Damage. Which gem do you take for her?",
+     "steps": [
+      "Write down Hit DPS, “Mana Cost per second” and Mana Regen.",
+      "In the Skills tab, click the name Added Lightning Damage. Type Faster Casting, and choose it.",
+      "Check that its Level is 20 and its Quality is 20.",
+      "Read the three numbers again."
+     ],
+     "key": "With Added Lightning Damage: Hit DPS {base.hitDps}, mana cost {base.manaCostPerSecond|1} each second. With Faster Casting: Hit DPS {fc.hitDps}, which is {fc.hitDps % base.hitDps} more, and mana cost {fc.manaCostPerSecond|1}. She regenerates {fc.manaRegenPerSecond|1} each second. So Faster Casting gives a little more damage, but almost all of her regeneration goes into it. With Added Lightning Damage she has about 30 mana each second to spare for Flame Dash and other skills. Either choice passes when the reason uses both numbers and compares the cost with the regeneration."
+    }
+   ],
+   "guide": "In this socket I use …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say which line of another support gem stops the added damage. You need no new number.",
+   "versions": [
+    {
+     "runs": {
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "ald": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Faster Casting",
+         "Added Lightning Damage"
+        ]
+       ]
+      },
+      "empty": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemOff",
+         "Faster Casting"
+        ]
+       ]
+      }
+     },
+     "ask": "In this build, Added Lightning Damage in the socket of Faster Casting gives nothing. It does the same as an empty socket. Why?",
+     "steps": [
+      "Import the build of this question.",
+      "In the Skills tab, put Added Lightning Damage in the socket of Faster Casting. Read Hit DPS.",
+      "Untick it. Read Hit DPS again.",
+      "Read the text of the support gem Brutality."
+     ],
+     "key": "Hit DPS is {ald.hitDps} with the gem, and {empty.hitDps} with an empty socket. The build uses Brutality. That gem says: “Supported Skills deal no Elemental Damage”. Lightning is an elemental damage, so all of the added lightning damage is lost. Added Physical Damage from another source would still work. A full answer names Brutality and says that it allows only physical damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Compare the base damage of both spells with the damage that is added. Your answer is a reason, and not a new test.",
+   "versions": [
+    {
+     "runs": {
+      "lt": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Without Added Lightning Damage, Arc loses more of its damage than the level 92 Lightning Tendrils build. Why?",
+     "steps": [
+      "Import the build of this question. Untick Added Lightning Damage. Note the loss in per cent.",
+      "Do the same in the level 92 build.",
+      "Hold the pointer over each skill gem. Read its “Deals … Lightning Damage” line."
+     ],
+     "key": "Arc loses {arcOff.hitDps % arc.hitDps} and Lightning Tendrils loses {off.hitDps % base.hitDps}. One hit of Arc has an average base damage of {arc.gem.own|0}, and all added damage comes from this one gem: {arc.gem.added|0}. So the gem is about a quarter of the hit. One pulse of Lightning Tendrils has {base.gem.own|0} base damage and {off.gem.added|0} added damage from other sources. The gem brings that to {base.gem.added|0}. So its share is smaller, although Lightning Tendrils takes {base.gem.effectiveness|0}% of added damage and Arc only {arc.gem.effectiveness|0}%. A full answer says that Arc has less damage from other places, so the share of the gem is larger."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at the level of each support gem that says “added damage”.",
+  "rule": "An added damage gem needs levels. A low one is a socket that you can use better."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The gem level of the test, and Added Lightning Damage at level 1"
+  },
+  {
+   "number": "19",
+   "from": "PoB sup_int.lua: the lowest added damage at gem level 20"
+  },
+  {
+   "number": "20",
+   "from": "The gem level and quality in the practice build"
+  },
+  {
+   "number": "30",
+   "from": "Regeneration minus cost, rounded"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "190",
+   "from": "The average of 19 and 358, rounded"
+  },
+  {
+   "number": "358",
+   "from": "PoB sup_int.lua: the highest added damage at gem level 20"
+  },
+  {
+   "number": "360",
+   "from": "190 times the damage effectiveness of 190%, rounded"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: sup_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_int.lua"
+  },
+  {
+   "name": "poedb: Added Lightning Damage Support",
+   "url": "https://poedb.tw/us/Added_Lightning_Damage_Support"
+  },
+  {
+   "name": "poedb: Brutality Support",
+   "url": "https://poedb.tw/us/Brutality_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Flame Dash",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FlameDash.webp",
+   "alt": "The skill gem Flame Dash"
+  },
+  {
+   "name": "Brutality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Brutality.webp",
+   "alt": "Brutality"
+  }
+ ]
+}
