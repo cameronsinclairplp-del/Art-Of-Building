@@ -13,7 +13,7 @@
     [
      "setLine",
      "Weapon 1",
-     "",
+     "(36-40)",
      "+1 to Level of all Lightning Spell Skill Gems",
      "implicit"
     ]
@@ -71,7 +71,7 @@
  "idea": {
   "sentence": "A Vaal Orb changes an item once, at random. After that the item is corrupted, and normal currency does nothing to it.",
   "more": [
-   "The result can be a new implicit modifier, new random lines, a coloured socket, or nothing.",
+   "The result can be a new implicit modifier, new random lines, a coloured socket, or nothing. A new implicit modifier takes the place of the old one.",
    "Only **tainted currency** still works on a corrupted item. It is random too.",
    "So a corruption is the last step of a craft, never the first."
   ]
@@ -79,7 +79,7 @@
  "diagram": {
   "view": "tiles",
   "title": "Ten wands, ten Vaal Orbs",
-  "intro": "A Vaal Orb can give the wand one of these implicit modifiers. Pick one, and read what it does for her.",
+  "intro": "A Vaal Orb can give the wand one of these implicit modifiers. It takes the place of “(36-40)% increased Spell Damage”. Pick one, and read what it does for her.",
   "alt": "Hit DPS, critical strike chance and mana cost of the level 92 build with one of five implicit modifiers from a corruption on the wand.",
   "controls": [
    {
@@ -97,12 +97,12 @@
        [
         "setLine",
         "Weapon 1",
-        "",
+        "(36-40)",
         "16% increased Cast Speed",
         "implicit"
        ]
       ],
-      "say": "More pulses, and more mana."
+      "say": "More pulses, and more mana. The gain is small, because the old line is lost."
      },
      {
       "label": "+28% Critical Multiplier",
@@ -110,12 +110,12 @@
        [
         "setLine",
         "Weapon 1",
-        "",
+        "(36-40)",
         "+28% to Global Critical Strike Multiplier",
         "implicit"
        ]
       ],
-      "say": "A good line for a build with many critical strikes."
+      "say": "A good line, but the Spell Damage that is lost was worth more."
      },
      {
       "label": "10% Penetration",
@@ -123,12 +123,12 @@
        [
         "setLine",
         "Weapon 1",
-        "",
+        "(36-40)",
         "Damage Penetrates 10% Elemental Resistances",
         "implicit"
        ]
       ],
-      "say": "She hits as if the enemy had less resistance."
+      "say": "She hits as if the enemy had less resistance. That is a little more than the old line gave."
      },
      {
       "label": "16% Critical Chance",
@@ -136,12 +136,12 @@
        [
         "setLine",
         "Weapon 1",
-        "",
+        "(36-40)",
         "16% increased Critical Strike Chance",
         "implicit"
        ]
       ],
-      "say": "This is the critical strike chance of attacks with the wand. A spell gets nothing."
+      "say": "This is the critical strike chance of attacks with the wand. A spell gets nothing, and the old line is lost."
      },
      {
       "label": "4% Attack Speed",
@@ -149,12 +149,12 @@
        [
         "setLine",
         "Weapon 1",
-        "",
+        "(36-40)",
         "4% increased Attack Speed",
         "implicit"
        ]
       ],
-      "say": "She casts, so this line does nothing."
+      "say": "She casts, so this line does nothing. Only the loss counts."
      }
     ]
    }
@@ -292,7 +292,7 @@
         [
          "setLine",
          "Weapon 1",
-         "",
+         "(36-40)",
          "+1 to Level of all Lightning Spell Skill Gems",
          "implicit"
         ]
@@ -303,14 +303,14 @@
      "predict": "First write what else the higher gem level will move.",
      "steps": [
       "Items tab: edit “Storm Needle”, and click “Corrupt...”. Choose the line.",
-      "Read Hit DPS and the mana cost."
+      "PoB takes the old implicit modifier away, as the game does. Read Hit DPS and the mana cost."
      ],
      "answer": {
       "number": "now.hitDps",
       "label": "Hit DPS"
      },
-     "hint": "It was {base.hitDps}. The wand now has the line two times.",
-     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second, because a higher gem level costs more. This is one of the best results. Most Vaal Orbs do not give it."
+     "hint": "It was {base.hitDps}. The old implicit modifier must be gone. The wand now has the +1 line two times.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second, because a higher gem level costs more. The Spell Damage of the old implicit modifier is lost. This is still one of the best results. Most Vaal Orbs do not give it."
     },
     {
      "runs": {
@@ -353,10 +353,10 @@
     {
      "ask": "You have one Vaal Orb. Do you use it on her wand, or on a spare Lightning Tendrils gem of level 20?",
      "steps": [
-      "Add “+1 to Level” to the wand as an implicit modifier. Read Hit DPS.",
+      "Use “Corrupt...” on the wand, and choose “+1 to Level”. Read Hit DPS.",
       "Undo it. Set Lightning Tendrils to level 21, and read Hit DPS."
      ],
-     "key": "The best result for the wand: Hit DPS rises by {w.hitDps % base.hitDps}. The best result for the gem: Hit DPS rises by {g.hitDps % base.hitDps}. The wand gains more at best, but the orb can also give it new random lines. Then a wand with four good lines is gone. A spare gem costs little, and the gem that she uses stays safe. So the gem is the better place for one orb. The wand is right only with a second wand of the same worth. A full answer gives both gains and says what can be lost."
+     "key": "The best result for the wand: Hit DPS rises by {w.hitDps % base.hitDps}. The best result for the gem: Hit DPS rises by {g.hitDps % base.hitDps}. So the gem gains more, even at best. The wand also loses its old implicit modifier, and the orb can give it new random lines. Then a wand with four good lines is gone. A spare gem costs little, and the gem that she uses stays safe. So the gem is the better place for one orb. The wand is right only with a second wand of the same worth. A full answer gives both gains and says what can be lost."
     }
    ],
    "guide": "I would corrupt…, because…"
@@ -446,6 +446,14 @@
   {
    "number": "10.8",
    "from": "The number of a lesson"
+  },
+  {
+   "number": "36",
+   "from": "The implicit modifier of the Prophecy Wand: PoB Data/Bases/wand.lua"
+  },
+  {
+   "number": "40",
+   "from": "The implicit modifier of the Prophecy Wand: PoB Data/Bases/wand.lua"
   }
  ],
  "terms": [
