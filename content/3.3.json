@@ -159,6 +159,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number after the first “x” in the breakdown. It is a multiplier, not Casts per second.",
    "versions": [
     {
      "runs": {
@@ -205,6 +206,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Cast Rate from the side bar. Do not type Hit DPS.",
    "versions": [
     {
      "runs": {
@@ -226,14 +228,14 @@
       "Click the Tree tab. Click the Search box at the bottom.",
       "Type Cast Speed. PoB puts rings on many points.",
       "Find the ringed point one step from her path.",
-      "Click it. Read Cast Rate on the side bar."
+      "Click it. Read Cast Rate on the side bar. Look at Hit DPS too."
      ],
      "answer": {
       "number": "now.hitsPerSecond",
       "label": "Cast Rate"
      },
      "hint": "It must be higher than {before.hitsPerSecond|2}. Hold the pointer over a point first. PoB shows how Cast Rate changes.",
-     "why": "Hit DPS rises by {now.hitDps % before.hitDps}, not by 4%, because the point joins one large sum. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
+     "why": "Cast Rate rises from {before.hitsPerSecond|2} to {now.hitsPerSecond|2}. Hit DPS rises by {now.hitDps % before.hitDps}, not by 4%, because the point joins one large sum. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
     },
     {
      "runs": {
@@ -257,20 +259,20 @@
       "Click the Tree tab. Click the Search box at the bottom.",
       "Type Cast Speed. PoB puts rings on many points.",
       "Find the ringed point one step from her path.",
-      "Click it. Read Cast Rate on the side bar."
+      "Click it. Read Cast Rate on the side bar. Look at Hit DPS too."
      ],
      "answer": {
       "number": "now.hitsPerSecond",
       "label": "Cast Rate"
      },
      "hint": "It must be higher than {before.hitsPerSecond|2}. Hold the pointer over a point first. PoB shows how Cast Rate changes.",
-     "why": "Hit DPS rises by {now.hitDps % before.hitDps}, not by 4%, because the point joins one large sum. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
+     "why": "Cast Rate rises from {before.hitsPerSecond|2} to {now.hitsPerSecond|2}. Hit DPS rises by {now.hitDps % before.hitDps}, not by 4%, because the point joins one large sum. The mana cost rises too, from {before.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second."
     }
    ]
   },
   {
    "kind": "compare",
-   "guide": "I take … before …, because…",
+   "about": "Name one point, and give Hit DPS and Mana Cost per second for both tests. Look at both numbers before you choose.",
    "versions": [
     {
      "ask": "Test the Cast Speed point against a point with 16% increased Lightning Damage. Which one does she take first?",
@@ -282,10 +284,12 @@
      ],
      "key": "Cast Speed: Hit DPS {point.hitDps} (a rise of {point.hitDps % base.hitDps}), mana cost {point.manaCostPerSecond|1} each second. Lightning Damage: Hit DPS {light.hitDps} (a rise of {light.hitDps % base.hitDps}), mana cost {light.manaCostPerSecond|1} each second. She takes Lightning Damage first: it gives more damage and costs no mana. A full answer names Lightning Damage, with both Hit DPS numbers and the mana cost."
     }
-   ]
+   ],
+   "guide": "I take … before …, because…"
   },
   {
    "kind": "explain",
+   "about": "Name the item and its line. Then answer yes or no for a fight with one boss, with a reason.",
    "versions": [
     {
      "ask": "Tick “Have you Killed Recently?”. Hit DPS rises to {kill.hitDps}. Which item gives that, and is the tick honest against one boss?",
@@ -301,6 +305,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Give the loss of Cast Rate in per cent, from your division. Then say why it is not the number on the gem.",
    "versions": [
     {
      "runs": {
