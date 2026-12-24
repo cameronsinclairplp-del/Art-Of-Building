@@ -37,12 +37,14 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite
+    local pool, line, ignite, chain
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
       -- "line" changes nothing. It reads the number of a modifier on an item: ["line", "Belt", "to Lightning Resistance"].
       -- "ignite" changes nothing. It reads what goes into the ignite: ["ignite"].
+      -- "chain" changes nothing. It reads the links of one hit, and what is left of the enemy's resistance: ["chain"] or ["chain", "Fire"].
       if step[1] == "ignite" then ignite = true
+      elseif step[1] == "chain" then chain = step[2] or "Lightning"
       elseif step[1] == "pool" then pool = E.pool(unpack(step, 2))
       elseif step[1] == "line" then line = E.line(unpack(step, 2))
       else
@@ -52,6 +54,7 @@ for _, job in ipairs(jobs) do
     end
     local s, o = E.stats(), E.raw()
     s.pool, s.line, s.inIgnite = pool, line, ignite and inIgnite(o) or nil
+    s.chain = chain and E.chain(chain) or nil
     -- The numbers in the boxes of the Configuration tab.
     s.config = {}
     for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end

@@ -231,6 +231,33 @@ function M.gemHit()
   return { level = skill.activeEffect.level, set = gem and gem.level, effectiveness = effect * 100, castTime = skill.activeEffect.grantedEffect.castTime, own = own, added = all - own }
 end
 
+-- The links of one hit of the main skill, for one damage type, the way the Calcs tab shows them. one-hit.lua explains each link.
+-- "resist" is the enemy resistance after curses and exposure, and "left" is what is left after penetration.
+-- "arrives" is what comes through the resistance from 100 damage. "taken" is the multiplier from shock and other effects on the enemy.
+-- "moreAll" and "moreOwn" are the two cells of the row "Total More". The Calcs tab must stand on the main socket group for this.
+function M.chain(kind)
+  kind = kind or "Lightning"
+  build.calcsTab.input.skill_number = build.mainSocketGroup; refresh()
+  local player = build.calcsTab.calcsEnv.player
+  local skill, o = player.mainSkill, build.calcsTab.calcsOutput
+  local mods, cfg = skill.skillModList, skill.skillCfg
+  local own = { kind .. "Damage", kind ~= "Physical" and kind ~= "Chaos" and "ElementalDamage" or nil }
+  local moreAll, moreOwn = mods:More(cfg, "Damage"), mods:More(cfg, unpack(own))
+  local t = { base = ((o[kind .. "MinBase"] or 0) + (o[kind .. "MaxBase"] or 0)) / 2, increased = 1 + mods:Sum("INC", cfg, "Damage", unpack(own)) / 100,
+    moreAll = (moreAll - 1) * 100, moreOwn = (moreOwn - 1) * 100, more = moreAll * moreOwn,
+    enemy = o[kind .. "EffMult"] or 1, resist = 0, pen = 0, taken = 1, critMultiplier = o.CritMultiplier, critChance = o.CritChance, speed = o.Speed }
+  -- PoB prints these in the breakdown of the row "Effective DPS Mod". It leaves a line out when it changes nothing.
+  for _, l in ipairs(player.breakdown[kind .. "EffMult"] or {}) do
+    if type(l) == "string" then
+      t.resist = tonumber(l:match("^Enemy resistance: (-?%d+)%%")) or t.resist
+      t.pen = tonumber(l:match("^%- (%d+)%% .*%(penetration%)")) or t.pen
+      t.taken = tonumber(l:match("(%d+%.%d+) .*%(increased/reduced damage taken%)")) or t.taken
+    end
+  end
+  t.left = t.resist - t.pen; t.arrives = 100 - t.left
+  return t
+end
+
 function M.raw() return build.calcsTab.mainOutput end
 function M.xml() return build:SaveDB("code") end
 return M
