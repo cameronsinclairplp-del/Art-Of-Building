@@ -80,7 +80,7 @@
         "The Agnostic"
        ]
       ],
-      "say": "Her energy shield is gone."
+      "say": "Her energy shield is gone. Mana Regen falls below zero, because the keystone spends mana to fill life."
      },
      {
       "label": "And Resolute Technique",
@@ -187,7 +187,7 @@
        "do": []
       }
      },
-     "ask": "Which line of Zealot’s Oath is the price? This build has the keystone.",
+     "ask": "What does Zealot’s Oath take from this build? The build has the keystone.",
      "steps": [
       "Tree tab: search for “Zealot’s Oath”.",
       "Hold the pointer over it. Read its line.",
@@ -196,13 +196,13 @@
      "answer": {
       "choices": [
        {
-        "text": "She loses her energy shield"
+        "text": "Her energy shield"
        },
        {
-        "text": "She loses mana regeneration"
+        "text": "Her mana regeneration"
        },
        {
-        "text": "Life regeneration no longer heals life"
+        "text": "The healing of her life"
        }
       ],
       "rule": {
@@ -211,7 +211,8 @@
       }
      },
      "hint": "Read what the keystone does with life regeneration.",
-     "why": "Life regeneration goes to energy shield, so it does not heal life. Her life is {now.life}, and her energy shield is {now.energyShield}. So the price costs this build nothing."
+     "why": "Life regeneration goes to energy shield, so it does not heal life. Her life is {now.life}, and her energy shield is {now.energyShield}. So the price costs this build nothing.",
+     "about": "Choose what the keystone takes away. It can be something that she does not need."
     }
    ]
   },
@@ -301,7 +302,8 @@
      },
      "ask": "Eldritch Battery or Mind Over Matter: does she take one of them, or neither?",
      "steps": [
-      "Test each keystone alone. Read Hit DPS, Effective Hit Pool, the mana cost and Energy Shield.",
+      "Test each keystone alone. Read Hit DPS, Effective Hit Pool and Energy Shield.",
+      "Read Mana Cost per second. With Eldritch Battery the cost moves to energy shield, and PoB shows ES Cost.",
       "Compare the gain with the points of the path."
      ],
      "key": "Each one costs {eb.points - base.points} points. With Eldritch Battery the mana cost is {eb.manaCostPerSecond}, because energy shield pays for the skill. But the Effective Hit Pool falls by {eb.effectiveHitPool % base.effectiveHitPool}. With Mind Over Matter the pool rises by only {mm.effectiveHitPool % base.effectiveHitPool}, because almost all of her mana is reserved. She already pays for her skill: {base.manaRegenPerSecond} regeneration against a cost of {base.manaCostPerSecond}. So neither is worth {eb.points - base.points} points. A choice for Mind Over Matter passes when the answer says that the gain is small. Eldritch Battery does not pass, unless the answer names the loss of the pool."
@@ -344,10 +346,13 @@
      },
      "ask": "Roiling Tempest raises the damage of the level 70 build, but it lowers the damage of the level 36 build. Why?",
      "steps": [
-      "Test the keystone in both builds.",
+      "Test the keystone in this build, and then in the level 36 build.",
       "Look for added fire or cold damage in the level 36 build."
      ],
-     "key": "The level 70 build gains {sR.hitDps % s.hitDps}. The level 36 build loses {mR.hitDps % m.hitDps}. The keystone says “Cannot deal non-Lightning Damage”. The level 36 build adds other elements to its hits, from its items and buffs. All of that is gone with the keystone. The level 70 build deals only lightning damage, so it loses nothing. A full answer names the last line, and the other damage types of the level 36 build."
+     "key": "The level 70 build gains {sR.hitDps % s.hitDps}. The level 36 build loses {mR.hitDps % m.hitDps}. The keystone says “Cannot deal non-Lightning Damage”. The level 36 build adds other elements to its hits, from its items and buffs. All of that is gone with the keystone. The level 70 build deals only lightning damage, so it loses nothing. A full answer names the last line, and the other damage types of the level 36 build.",
+     "builds": [
+      "builds/practice/level-36.xml"
+     ]
     }
    ]
   },
@@ -373,9 +378,12 @@
      "ask": "Take Chaos Inoculation in this build. Her pool falls far. What does the Chaos Inoculation build have that she lacks?",
      "steps": [
       "Take the keystone. Read Total Life, Energy Shield and Effective Hit Pool.",
-      "Compare them with the Chaos Inoculation build."
+      "Import the Chaos Inoculation build. Compare the three numbers."
      ],
-     "key": "With the keystone she has {ci.life} life and only {ci.energyShield} energy shield. Her pool falls from {base.effectiveHitPool} to {ci.effectiveHitPool}. The Chaos Inoculation build has {good.energyShield} energy shield. It comes from energy shield on each item and on the tree. So the keystone needs a whole build round it: energy shield in the place of life, and recovery for energy shield. A full answer gives both energy shield numbers and says that the items must change first."
+     "key": "With the keystone she has {ci.life} life and only {ci.energyShield} energy shield. Her pool falls from {base.effectiveHitPool} to {ci.effectiveHitPool}. The Chaos Inoculation build has {good.energyShield} energy shield. It comes from energy shield on each item and on the tree. So the keystone needs a whole build round it: energy shield in the place of life, and recovery for energy shield. A full answer gives both energy shield numbers and says that the items must change first.",
+     "builds": [
+      "builds/practice/chaos-inoculation.xml"
+     ]
     }
    ]
   }
