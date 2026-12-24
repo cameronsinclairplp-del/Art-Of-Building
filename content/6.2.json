@@ -1,0 +1,444 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.2",
+ "topic": 6,
+ "title": "Keystones",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noRt": {
+   "do": [
+    [
+     "click",
+     "Roiling Tempest"
+    ]
+   ]
+  },
+  "rs": {
+   "do": [
+    [
+     "click",
+     "Resolute Technique"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A keystone changes a rule of the game: it gives one thing and takes another.",
+  "more": [
+   "Most keystones have two or three lines. The last line is often the price.",
+   "So the same keystone can be the best point of one build and the end of another one.",
+   "Test it in PoB before you spend points on the path."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five keystones near her tree",
+  "intro": "Take one keystone at a time. Read what it says, and watch four numbers.",
+  "alt": "Hit DPS, effective hit pool, energy shield and mana cost of the level 92 build with one of four keystones, or without her own.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Her keystones",
+    "options": [
+     {
+      "label": "Roiling Tempest only",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "This is her build. It has one keystone on the main tree."
+     },
+     {
+      "label": "Without Roiling Tempest",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Roiling Tempest"
+       ]
+      ],
+      "say": "Her other skills could deal fire and cold damage again. She does not need that."
+     },
+     {
+      "label": "And Mind Over Matter",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Mind Over Matter"
+       ]
+      ],
+      "say": "A part of the damage hits her mana first."
+     },
+     {
+      "label": "And The Agnostic",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "The Agnostic"
+       ]
+      ],
+      "say": "Her energy shield is gone."
+     },
+     {
+      "label": "And Resolute Technique",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "click",
+        "Resolute Technique"
+       ]
+      ],
+      "say": "“Never deal Critical Strikes”. Look at Hit DPS."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Mana Regen",
+    "stat": "manaRegenPerSecond"
+   }
+  ]
+ },
+ "example": {
+  "title": "Read the price first",
+  "lines": [
+   "Roiling Tempest: 25% more Maximum Lightning Damage, and 50% less Minimum Lightning Damage.",
+   "Its last line: “Cannot deal non-Lightning Damage”.",
+   "This build deals only lightning damage, so the last line costs nothing."
+  ],
+  "result": "Without the keystone, Hit DPS falls by {noRt.hitDps % base.hitDps}. She gets the gift and skips the price."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the line that is the price. A price takes something from this build.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which line of Resolute Technique is the price for this build?",
+     "steps": [
+      "Tree tab: search for “Resolute Technique”.",
+      "Hold the pointer over it. Read its lines.",
+      "Compare each line with the build."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Your hits can’t be Evaded"
+       },
+       {
+        "text": "Never deal Critical Strikes"
+       },
+       {
+        "text": "Both lines help her"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Resolute_Technique"
+      }
+     },
+     "hint": "Look at the critical strike chance of the build.",
+     "why": "She has {now.critChance}% critical strike chance, and most of her damage comes from it. Spells need no accuracy, so the first line gives her nothing. The keystone is only a price here."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "Which line of Zealot’s Oath is the price? This build has the keystone.",
+     "steps": [
+      "Tree tab: search for “Zealot’s Oath”.",
+      "Hold the pointer over it. Read its line.",
+      "Compare it with her Total Life."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "She loses her energy shield"
+       },
+       {
+        "text": "She loses mana regeneration"
+       },
+       {
+        "text": "Life regeneration no longer heals life"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Zealots_Oath"
+      }
+     },
+     "hint": "Read what the keystone does with life regeneration.",
+     "why": "Life regeneration goes to energy shield, so it does not heal life. Her life is {now.life}, and her energy shield is {now.energyShield}. So the price costs this build nothing."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after the keystone and its path.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Elemental Overload"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Elemental Overload with its path. What does Hit DPS become?",
+     "predict": "It gives 40% more damage. Write what you expect.",
+     "steps": [
+      "Tree tab: search for “Elemental Overload”, and click it.",
+      "Read Hit DPS on the side bar.",
+      "Read the last line of the keystone."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The last line speaks about critical strikes. Expect a loss.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. The keystone gives 40% more damage. But then her critical strikes deal no extra damage, and that extra part was most of the build."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Elemental Overload"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Take Elemental Overload with its path. What does Hit DPS become?",
+     "predict": "It gives 40% more damage. Write what you expect.",
+     "steps": [
+      "Tree tab: search for “Elemental Overload”, and click it.",
+      "Read Hit DPS on the side bar.",
+      "Read the last line of the keystone."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The last line speaks about critical strikes. Expect a loss.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. The keystone gives 40% more damage. But then her critical strikes deal no extra damage. This build loses less than the level 92 build, because it has less critical strike multiplier."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two keystones have the same price in points. Compare what each gives and takes in this build.",
+   "versions": [
+    {
+     "runs": {
+      "eb": {
+       "do": [
+        [
+         "click",
+         "Eldritch Battery"
+        ]
+       ]
+      },
+      "mm": {
+       "do": [
+        [
+         "click",
+         "Mind Over Matter"
+        ]
+       ]
+      }
+     },
+     "ask": "Eldritch Battery or Mind Over Matter: does she take one of them, or neither?",
+     "steps": [
+      "Test each keystone alone. Read Hit DPS, Effective Hit Pool, the mana cost and Energy Shield.",
+      "Compare the gain with the points of the path."
+     ],
+     "key": "Each one costs {eb.points - base.points} points. With Eldritch Battery the mana cost is {eb.manaCostPerSecond}, because energy shield pays for the skill. But the Effective Hit Pool falls by {eb.effectiveHitPool % base.effectiveHitPool}. With Mind Over Matter the pool rises by only {mm.effectiveHitPool % base.effectiveHitPool}, because almost all of her mana is reserved. She already pays for her skill: {base.manaRegenPerSecond} regeneration against a cost of {base.manaCostPerSecond}. So neither is worth {eb.points - base.points} points. A choice for Mind Over Matter passes when the answer says that the gain is small. Eldritch Battery does not pass, unless the answer names the loss of the pool."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare the damage types of two builds. Then use the last line of the keystone.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "sR": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ]
+       ]
+      },
+      "m": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "mR": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "click",
+         "Roiling Tempest"
+        ]
+       ]
+      }
+     },
+     "ask": "Roiling Tempest raises the damage of the level 70 build, but it lowers the damage of the level 36 build. Why?",
+     "steps": [
+      "Test the keystone in both builds.",
+      "Look for added fire or cold damage in the level 36 build."
+     ],
+     "key": "The level 70 build gains {sR.hitDps % s.hitDps}. The level 36 build loses {mR.hitDps % m.hitDps}. The keystone says “Cannot deal non-Lightning Damage”. The level 36 build adds other elements to its hits, from its items and buffs. All of that is gone with the keystone. The level 70 build deals only lightning damage, so it loses nothing. A full answer names the last line, and the other damage types of the level 36 build."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name what a build must have before this keystone is good. Use the pool of both builds.",
+   "versions": [
+    {
+     "runs": {
+      "ci": {
+       "do": [
+        [
+         "click",
+         "Chaos Inoculation"
+        ]
+       ]
+      },
+      "good": {
+       "build": "builds/practice/chaos-inoculation.xml",
+       "do": []
+      }
+     },
+     "ask": "Take Chaos Inoculation in this build. Her pool falls far. What does the Chaos Inoculation build have that she lacks?",
+     "steps": [
+      "Take the keystone. Read Total Life, Energy Shield and Effective Hit Pool.",
+      "Compare them with the Chaos Inoculation build."
+     ],
+     "key": "With the keystone she has {ci.life} life and only {ci.energyShield} energy shield. Her pool falls from {base.effectiveHitPool} to {ci.effectiveHitPool}. The Chaos Inoculation build has {good.energyShield} energy shield. It comes from energy shield on each item and on the tree. So the keystone needs a whole build round it: energy shield in the place of life, and recovery for energy shield. A full answer gives both energy shield numbers and says that the items must change first."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you take a keystone in the game, write its price in one line. Then test it in PoB.",
+  "rule": "Read the last line of a keystone first. If the build does not feel that line, the keystone is cheap."
+ },
+ "facts": [
+  {
+   "number": "25",
+   "from": "The line of Roiling Tempest: PoB tree data"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "40",
+   "from": "The line of Elemental Overload: PoB tree data"
+  },
+  {
+   "number": "50",
+   "from": "The line of Roiling Tempest: PoB tree data"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: PassiveSpec.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PassiveSpec.lua"
+  },
+  {
+   "name": "poedb: Elemental Overload",
+   "url": "https://poedb.tw/us/Elemental_Overload"
+  },
+  {
+   "name": "poedb: Roiling Tempest",
+   "url": "https://poedb.tw/us/Roiling_Tempest"
+  },
+  {
+   "name": "poedb: Keystone",
+   "url": "https://poedb.tw/us/Keystone"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "Roiling Tempest"
+  }
+ ]
+}
