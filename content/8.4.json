@@ -1,0 +1,528 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "8.4",
+ "topic": 8,
+ "title": "Trade search, corrupted and Foulborn items",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "c": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "(36-40)",
+     "+1 to Level of all Lightning Spell Skill Gems",
+     "implicit"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A search is a list of lines that the item must have, and a top price.",
+  "more": [
+   "Search for two or three lines, not for six. Each more line makes the price jump.",
+   "A corrupted item can have a strong line, but nobody can change it again.",
+   "A Foulborn item is a unique item with one line replaced. Read that line first."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five results of one search",
+  "intro": "The search was for a ring with Dexterity, for 40 Chaos Orbs at most. The prices are examples. Try each result in Ring 1.",
+  "alt": "Hit DPS, effective hit pool, Dexterity and chaos resistance of the level 70 build with each of five rings from a trade search.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The ring",
+    "options": [
+     {
+      "label": "Copper Coil, her own ring",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "The start: Dexterity and life."
+     },
+     {
+      "label": "5 Chaos Orbs: cast speed",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nSearch Result\nTwo-Stone Ring\nItem Level: 80\nImplicits: 1\n+14% to Fire and Cold Resistances\n+30 to Dexterity\n15% increased Cast Speed"
+       ]
+      ],
+      "say": "Cheap, because it has no life. The Dexterity is enough."
+     },
+     {
+      "label": "15 Chaos Orbs: chaos resistance and life",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nSearch Result\nTwo-Stone Ring\nItem Level: 80\nImplicits: 1\n+14% to Fire and Cold Resistances\n+30 to Dexterity\n+25% to Chaos Resistance\n+80 to maximum Life"
+       ]
+      ],
+      "say": "More defence, no damage."
+     },
+     {
+      "label": "20 Chaos Orbs: cast speed and life",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nSearch Result\nTwo-Stone Ring\nItem Level: 80\nImplicits: 1\n+14% to Fire and Cold Resistances\n+30 to Dexterity\n15% increased Cast Speed\n+80 to maximum Life"
+       ]
+      ],
+      "say": "Damage and life. Compare it with the cheap one."
+     },
+     {
+      "label": "25 Chaos Orbs: cast speed, no Dexterity",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nSearch Result\nTwo-Stone Ring\nItem Level: 80\nImplicits: 1\n+14% to Fire and Cold Resistances\n15% increased Cast Speed\n+25% to Chaos Resistance\n+80 to maximum Life"
+       ]
+      ],
+      "say": "It looks the best. But look at Dexterity: the build needs 111."
+     },
+     {
+      "label": "40 Chaos Orbs: all of it",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ],
+       [
+        "equip",
+        "Ring 1",
+        "Rarity: RARE\nSearch Result\nTwo-Stone Ring\nItem Level: 80\nImplicits: 1\n+14% to Fire and Cold Resistances\n+30 to Dexterity\n15% increased Cast Speed\n+25% to Chaos Resistance\n+80 to maximum Life"
+       ]
+      ],
+      "say": "The best ring, and the highest price."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   },
+   {
+    "label": "Chaos Resistance",
+    "stat": "resist.chaos",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "One corrupted line",
+  "lines": [
+   "Her wand has an implicit modifier for spell damage.",
+   "A Vaal Orb can replace it with “+1 to Level of all Lightning Spell Skill Gems”.",
+   "Then Hit DPS rises by {c.hitDps % base.hitDps}."
+  ],
+  "result": "But the wand is then as it is, for all time. Its open places stay open."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Compare one Foulborn ring with the normal ring of the same name.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Ring 2 of this build is a Foulborn Berek’s Respite. Which line makes it a Foulborn item?",
+     "steps": [
+      "Items tab: hold the pointer over the ring in Ring 2.",
+      "Open the page of Berek’s Respite on poedb, and compare the lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "32% increased Lightning Damage"
+       },
+       {
+        "text": "When you Kill an Ignited Enemy, inflict an equivalent Ignite on each Enemy within 2 metres"
+       },
+       {
+        "text": "Shocked Enemies you Kill Explode, dealing 6% of their Life as Lightning Damage which cannot Shock"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Bereks_Respite"
+      }
+     },
+     "hint": "The normal ring does nothing like an explosion.",
+     "why": "The explosion line is new. The other two lines are on the normal ring too. So a Foulborn item keeps its name and most lines, and one line is another one."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Ring 2 of this build is a Foulborn Berek’s Respite. Which line of the normal ring is gone?",
+     "steps": [
+      "Items tab: hold the pointer over the ring in Ring 2.",
+      "Open the page of Berek’s Respite on poedb, and compare the lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "When you Kill a Shocked Enemy, inflict an equivalent Shock on each Enemy within 2 metres"
+       },
+       {
+        "text": "When you Kill an Ignited Enemy, inflict an equivalent Ignite on each Enemy within 2 metres"
+       },
+       {
+        "text": "(25-30)% increased Lightning Damage"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Bereks_Respite"
+      }
+     },
+     "hint": "The new line is also about shocked enemies that you kill.",
+     "why": "The line that spreads a shock is gone. The explosion of shocked enemies stands in its place. So you win one thing and lose another one."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS with another item in the same slot.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "unique",
+         "Ring 2",
+         "Berek's Respite, Two-Stone Ring"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "In the level 36 build, wear the normal Berek’s Respite in Ring 2. What does Hit DPS become?",
+     "predict": "Before you do it, write if PoB will show the lost explosion.",
+     "steps": [
+      "Items tab: on the right, search Berek’s Respite in the list of unique items.",
+      "Drag it to Ring 2. Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is a little lower than {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. This is not the lost explosion. Her own ring has a higher roll of Lightning Damage, because a catalyst makes it stronger. PoB shows nothing for the explosion."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "(36-40)",
+         "16% increased Cast Speed",
+         "implicit"
+        ]
+       ]
+      }
+     },
+     "ask": "A corrupted copy of her wand has “16% increased Cast Speed” in the place of its implicit modifier. What does Hit DPS become?",
+     "predict": "Before you do it, write if the new line is worth more than the old one.",
+     "steps": [
+      "Items tab: open Storm Needle with “Edit...”.",
+      "Replace the implicit modifier with “16% increased Cast Speed”. Save, and wear it.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is a little higher than {base.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The gain is small, because the old implicit modifier is lost. So count what goes, not only what comes."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare a gain today with room for later.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "(36-40)",
+         "+1 to Level of all Lightning Spell Skill Gems",
+         "implicit"
+        ]
+       ]
+      },
+      "p": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "Adds 9 to 135 Lightning Damage to Spells"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "Adds 9 to 135 Lightning Damage to Spells"
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "+32% to Global Critical Strike Multiplier"
+        ]
+       ]
+      }
+     },
+     "ask": "Which wand do you want: the corrupted copy with +1 to the gem level, or her own wand with one prefix and one suffix open?",
+     "steps": [
+      "Test the corrupted implicit modifier. Read Hit DPS.",
+      "Undo it. Add “Adds 9 to 135 Lightning Damage to Spells”. Read Hit DPS.",
+      "Add “+32% to Global Critical Strike Multiplier” too. Read it again."
+     ],
+     "key": "The corrupted wand gives {c.hitDps % base.hitDps} now. Her own wand with a good prefix gives {p.hitDps % base.hitDps}, and with a good suffix too {b.hitDps % base.hitDps}. So her own wand can become better, but she must craft it, and that costs currency and luck. The corrupted wand is the choice for someone who wants the gain today and does not craft. Her own wand is the choice for someone who will craft. A full answer has both gains and says that a corrupted item never changes again."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The new line does something in the game. Say why the number does not move.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "x": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "Explode",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Take the explosion line out of the Foulborn ring. Hit DPS stays the same. Is the line worth nothing?",
+     "steps": [
+      "In the level 36 build, open the ring in Ring 2 with “Edit...”.",
+      "Delete the line with the explosion. Save, wear it, and read Hit DPS.",
+      "Think of a map with thirty enemies."
+     ],
+     "key": "Hit DPS is {a.hitDps} with the line and {x.hitDps} without it. PoB counts damage against one enemy that stands there. It does not count enemies that die and explode. In a map with many enemies the line clears whole groups. Against a boss alone it does nothing. So it is worth something for maps and nothing for a boss, and PoB cannot show it. A full answer has both cases."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Do a real search with your own top price. Test the item before you would pay.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Find a ring for the level 70 build under your own top price. Give the gain for each Chaos Orb, and say what it breaks.",
+     "steps": [
+      "On the trade site, search a ring with Dexterity and one line with a high weight. Set a top price.",
+      "Copy one result, and paste it in the Items tab of PoB.",
+      "Read Hit DPS, the pool, Dexterity and the resistances. Divide the gain by the price."
+     ],
+     "key": "The start is {o.hitDps} Hit DPS, a pool of {o.effectiveHitPool}, Dexterity {o.dex} with {o.dexNeeded} needed, and all three elemental resistances at {o.resist.fire}%. A good answer has the ring, its price and the gain in percent. It also has the gain divided by the price, and what breaks. Points that often break: Dexterity below {o.dexNeeded}, or a resistance below the cap. “Nothing breaks” passes when the answer has the new attributes and resistances. A ring that wins damage but breaks a gem does not pass without a repair. Prices change every day, so no price here is wrong."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Copy an item from the trade site and paste it in PoB before you pay.",
+  "rule": "Search with a top price, and sort by the sum of the weights."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The line of the corrupted wand, and the name of the slot"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot, and a line of the ring"
+  },
+  {
+   "number": "5",
+   "from": "An example price"
+  },
+  {
+   "number": "6",
+   "from": "A line of the ring"
+  },
+  {
+   "number": "9",
+   "from": "The line in the question: PoB Data/ModExplicit.lua"
+  },
+  {
+   "number": "15",
+   "from": "An example price, and the line of a ring"
+  },
+  {
+   "number": "16",
+   "from": "The line in the question: PoB Data/ModCorrupted.lua"
+  },
+  {
+   "number": "20",
+   "from": "An example price"
+  },
+  {
+   "number": "25",
+   "from": "An example price, and the line of a ring"
+  },
+  {
+   "number": "30",
+   "from": "A line of the ring: PoB Data/Uniques/ring.lua"
+  },
+  {
+   "number": "32",
+   "from": "A line of the ring, and the line in the question"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "40",
+   "from": "The top price in the example"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "111",
+   "from": "The Dexterity that the gem Faster Attacks needs"
+  },
+  {
+   "number": "135",
+   "from": "The line in the question: PoB Data/ModExplicit.lua"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Corrupted item",
+   "meaning": "An item that nobody can change any more. The corruption can give it a new implicit modifier."
+  },
+  {
+   "name": "Foulborn item",
+   "meaning": "A unique item with one of its lines replaced by another line."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModCorrupted.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModCorrupted.lua"
+  },
+  {
+   "name": "PoB code: ModFoulborn.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModFoulborn.lua"
+  },
+  {
+   "name": "Trade site",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Vaal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyVaal.webp",
+   "alt": "Vaal Orb"
+  }
+ ]
+}
