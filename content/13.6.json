@@ -210,7 +210,7 @@
  },
  "build": {
   "file": "builds/practice/arc.xml",
-  "name": "Elementalist, level {base.level}",
+  "name": "Inquisitor, level {base.level}",
   "steps": [
    "Copy the build code.",
    "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
@@ -263,7 +263,8 @@
       "label": "Hit DPS"
      },
      "hint": "It is about two times the number of Arc.",
-     "why": "Hit DPS goes from {o.hitDps} to {now.hitDps}. The mana cost falls from {o.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. So the second ascendancy can play the skill, and it can pay for it."
+     "why": "Hit DPS goes from {o.hitDps} to {now.hitDps}. The mana cost falls from {o.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. So the second ascendancy can play the skill, and it can pay for it.",
+     "about": "Use an Inquisitor that you have, and give it the new skill. Then read one number."
     },
     {
      "runs": {
@@ -291,7 +292,8 @@
       "label": "Hit DPS"
      },
      "hint": "It is about a third more.",
-     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. “Shocks from your Hits always increase Damage taken by at least 25%”. A weak build cannot shock a boss without it. So this notable is worth most when the damage is still low."
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. “Shocks from your Hits always increase Damage taken by at least 25%”. A weak build cannot shock a boss without it. So this notable is worth most when the damage is still low.",
+     "about": "Take one more notable, and read one number."
     }
    ]
   },
@@ -346,7 +348,8 @@
       "label": "Hit DPS"
      },
      "hint": "It rises, but by less than a fifth.",
-     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. On the level 92 Elementalist the same core gave about as much. So the core is the skill gem and the Amulet, and it moves with her to another ascendancy."
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. On the level 92 Elementalist the same core gave about as much. So the core is the skill gem and the Amulet, and it moves with her to another ascendancy.",
+     "about": "Now add the unique item of the core, and read one number."
     },
     {
      "runs": {
@@ -379,9 +382,10 @@
        ]
       }
      },
-     "ask": "Keep Shaper of Storms. Use Lightning Tendrils of Eccentricity, and wear Marylene’s Fallacy. What does Hit DPS become?",
+     "ask": "Take Shaper of Storms. Use Lightning Tendrils of Eccentricity, and wear Marylene’s Fallacy. What does Hit DPS become?",
      "predict": "First write if the core also works with the new notable.",
      "steps": [
+      "Tree tab: click Shaper of Storms, if it is not taken.",
       "Skills tab: change the skill gem to Lightning Tendrils of Eccentricity.",
       "Items tab: put on Marylene’s Fallacy.",
       "Read Hit DPS."
@@ -391,7 +395,8 @@
       "label": "Hit DPS"
      },
      "hint": "It is about a third more again.",
-     "why": "Hit DPS rises by {now.hitDps % o.hitDps} more. The core and the notable do not take the same place, so both gains count. They multiply."
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps} more. The core and the notable do not take the same place, so both gains count. They multiply.",
+     "about": "Now add both parts of the core to the notable, and read one number."
     }
    ]
   },
@@ -400,13 +405,16 @@
    "about": "Take out all notables of one build, and read two numbers. Then do the other build.",
    "versions": [
     {
-     "ask": "Which ascendancy gives this skill more: Inquisitor or Elementalist? Use the level 92 build for the Elementalist.",
+     "ask": "In per cent, which ascendancy gives more damage and which more defence: Inquisitor or Elementalist? Use the level 92 build for the Elementalist.",
      "steps": [
-      "Inquisitor with the new skill: take out its three notables. Read Hit DPS and the pool.",
+      "Inquisitor with the new skill and her own Amulet: take out the three notables. Read Hit DPS and the pool.",
       "Level 92 build: do the same with its notables.",
-      "Compare the two losses."
+      "Compare the losses in per cent."
      ],
-     "key": "The Inquisitor loses {i0.hitDps % i.hitDps} of its Hit DPS, and {i0.effectiveHitPool % i.effectiveHitPool} of its pool. The Elementalist loses {e0.hitDps % e.hitDps} of its Hit DPS, and {e0.effectiveHitPool % e.effectiveHitPool} of its pool. So the damage is close, and the Elementalist gets more defence. It also gets more golems, and PoB does not take these away. Elementalist is the safer choice, and the ladder agrees. Inquisitor is right too when the reason is damage. A full answer has four numbers and a choice."
+     "key": "The Inquisitor loses {i0.hitDps % i.hitDps} of its Hit DPS, and {i0.effectiveHitPool % i.effectiveHitPool} of its pool. The Elementalist loses {e0.hitDps % e.hitDps} of its Hit DPS, and {e0.effectiveHitPool % e.effectiveHitPool} of its pool. So the damage is close, and the Elementalist gets more defence. It also gets more golems, and PoB does not take these away. Elementalist is the safer choice, and the ladder agrees. Inquisitor is right too when the reason is damage. A full answer has four numbers and a choice.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ],
    "guide": "I choose … , because…"
@@ -419,10 +427,13 @@
      "ask": "You play the Inquisitor with Inevitable Judgement. Which things of the level 92 Elementalist lose their job? Test the curse Conductivity on both.",
      "steps": [
       "Level 92 build: turn Conductivity off, and read Hit DPS.",
-      "Inquisitor with the new skill: change Assassin’s Mark to Conductivity.",
-      "Compare it with no curse at all."
+      "Inquisitor with the new skill and her own Amulet: change Assassin’s Mark to Conductivity.",
+      "Untick the curse gem, and compare."
      ],
-     "key": "Curses, exposure and penetration all lower the resistance. The critical strikes of this Inquisitor ignore it already, so these things have almost nothing to do. On the Elementalist, Conductivity holds {ec.hitDps % e.hitDps} of Hit DPS. On the Inquisitor, no curse gives {ix.hitDps}, and Conductivity gives {ic.hitDps}. That is only {ic.hitDps % ix.hitDps|1} more. Assassin’s Mark gives {i.hitDps}, because it helps critical strikes. A full answer names two of the three things, and has one number. So a new ascendancy also changes your gems."
+     "key": "Curses, exposure and penetration all lower the resistance. The critical strikes of this Inquisitor ignore it already, so these things have almost nothing to do. On the Elementalist, Conductivity holds {ec.hitDps % e.hitDps} of Hit DPS. On the Inquisitor, no curse gives {ix.hitDps}, and Conductivity gives {ic.hitDps}. That is only {ic.hitDps % ix.hitDps|1} more. Assassin’s Mark gives {i.hitDps}, because it helps critical strikes. A full answer names two of the three things, and has one number. So a new ascendancy also changes your gems.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
     }
    ]
   },
