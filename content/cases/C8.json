@@ -1,0 +1,720 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C8",
+ "title": "Forbidden Rite, taken apart",
+ "store": "case-8-forbidden-rite",
+ "file": "builds/cases/08-forbidden-rite.xml",
+ "topic": 9,
+ "lead": "This is a real level {base.level} Occultist from the Covens ladder. The player spins with Cyclone, and each critical strike casts Forbidden Rite. Find out which numbers are honest, and where the build has no room left.",
+ "see": [
+  {
+   "label": "Hit DPS",
+   "value": "{base.raw.TotalDPS|m}"
+  },
+  {
+   "label": "energy shield",
+   "value": "secret"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Hit DPS must show about {base.raw.TotalDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "all": {
+   "do": [
+    [
+     "part",
+     2
+    ]
+   ]
+  },
+  "noTrigger": {
+   "do": [
+    [
+     "gemOff",
+     "Cast On Critical Strike"
+    ]
+   ]
+  },
+  "noCool": {
+   "do": [
+    [
+     "gemOff",
+     "Cooldown Recovery"
+    ]
+   ]
+  },
+  "noPower": {
+   "do": [
+    [
+     "config",
+     "usePowerCharges",
+     false
+    ]
+   ]
+  },
+  "noWither": {
+   "do": [
+    [
+     "config",
+     "multiplierWitheredStackCount",
+     0
+    ]
+   ]
+  },
+  "noAnathema": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  },
+  "noWoe": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noDagger": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noCI": {
+   "do": [
+    [
+     "click",
+     "Chaos Inoculation"
+    ]
+   ]
+  },
+  "noEnfeeble": {
+   "do": [
+    [
+     "gemOff",
+     "Enfeeble"
+    ]
+   ]
+  },
+  "noMark": {
+   "do": [
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  },
+  "noDespair": {
+   "do": [
+    [
+     "gemOff",
+     "Despair"
+    ]
+   ]
+  },
+  "noVoid": {
+   "do": [
+    [
+     "gemOff",
+     "Void Manipulation"
+    ]
+   ]
+  },
+  "noTempest": {
+   "do": [
+    [
+     "gemOff",
+     "Tempest Shield"
+    ]
+   ]
+  },
+  "noStone": {
+   "do": [
+    [
+     "gemOff",
+     "Flesh and Stone"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "gain": {
+   "do": [
+    [
+     "config",
+     "DisableEHPGainOnBlock",
+     false
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 2,
+   "box": "part",
+   "ask": "Choose the skill part “All Primary Projectiles”. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Then set the skill part back to “1 Projectile”.",
+   "steps": [
+    "Look at the box Main Skill at the top left of PoB.",
+    "Under it, open the list with “1 Projectile”.",
+    "Choose “All Primary Projectiles”, and read Hit DPS."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS with all projectiles",
+      "number": "all.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "It is a whole number of times higher than {base.raw.TotalDPS|m}.",
+   "why": [
+    {
+     "text": "The new number is exactly {all.raw.TotalDPS / base.raw.TotalDPS|0} times as high. PoB now counts that every projectile hits the same enemy."
+    },
+    {
+     "text": "That can happen when the enemy is big, or very near. PoB does not know it."
+    },
+    {
+     "text": "So a Hit DPS without the name of the skill part tells you little."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "trigger",
+   "ask": "The player never casts Forbidden Rite with a key. Which gem makes the hits that cast it?",
+   "about": "Read the gems in the Body Armour. One of them is an attack.",
+   "steps": [
+    "Skills tab: open the group in the Body Armour.",
+    "Read the text of Cast On Critical Strike.",
+    "Find the skill that attacks, and that this support gem can support."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 0,
+     "source": "https://poedb.tw/us/Cast_On_Critical_Strike_Support"
+    },
+    "choices": [
+     {
+      "text": "Cyclone"
+     },
+     {
+      "text": "Shield Charge"
+     },
+     {
+      "text": "Frostblink"
+     }
+    ]
+   },
+   "hint": "The character spins while the spell comes out.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that the build loses without the gem",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Cast On Critical Strike",
+        "run": "noTrigger",
+        "main": true
+       },
+       {
+        "label": "Cooldown Recovery",
+        "run": "noCool"
+       },
+       {
+        "label": "Assassin's Mark",
+        "run": "noMark"
+       },
+       {
+        "label": "Void Manipulation",
+        "run": "noVoid"
+       },
+       {
+        "label": "Despair",
+        "run": "noDespair"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Cyclone hits many times each second. Each critical strike of an attack can cast the spell."
+    },
+    {
+     "text": "The trigger has a short cooldown. Cooldown Recovery makes it shorter, so without it half of the casts are gone."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "charges",
+   "ask": "Configuration tab: untick “Do you use Power Charges?”. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Then ask if the charges stay through a boss fight.",
+   "steps": [
+    "Configuration tab: remove the tick “Do you use Power Charges?”.",
+    "Read Hit DPS, and set the tick again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Power Charges",
+      "number": "noPower.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "Less than a third of the damage is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that one tick or number holds",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Power Charges",
+        "run": "noPower",
+        "main": true
+       },
+       {
+        "label": "Withered on the enemy",
+        "run": "noWither"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The build has {base.raw.PowerChargesMax} Power Charges. They give critical strikes, and many notables count them."
+    },
+    {
+     "text": "Power Charge On Critical fills them all the time, so this tick is honest."
+    }
+   ]
+  },
+  {
+   "topic": 9,
+   "box": "ring",
+   "ask": "Take off Ring 2, Anathema. What does Hit DPS become?",
+   "about": "The ring has one rule, and the damage hangs on it. Type the new Hit DPS.",
+   "steps": [
+    "Items tab: set the slot Ring 2 to None.",
+    "Read Hit DPS, and look at the warnings.",
+    "Put Anathema back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Anathema",
+      "number": "noAnathema.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "It falls by about a half.",
+   "why": [
+    {
+     "text": "Without Anathema only one curse stays, and Hit DPS falls by {noAnathema.raw.TotalDPS % base.raw.TotalDPS|0}."
+    },
+    {
+     "text": "With it, the curse limit is {base.raw.EnemyCurseLimit}, equal to the maximum of Power Charges. Despair and Assassin’s Mark are for damage. Enfeeble is for defence."
+    },
+    {
+     "text": "So the rule of one ring pays for the damage and for a part of the defence."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "shield",
+   "ask": "How much energy shield does this build have?",
+   "about": "This number is nearly all of what the character can lose. Read it on the left side of PoB.",
+   "steps": [
+    "Look at Total Life on the left side of PoB.",
+    "Then read Energy Shield."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Energy Shield",
+      "number": "base.raw.EnergyShield"
+     }
+    ]
+   },
+   "hint": "It has five digits.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that the build loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "The keystone Chaos Inoculation",
+        "run": "noCI",
+        "main": true
+       },
+       {
+        "label": "Woe Song, the shield",
+        "run": "noWoe"
+       },
+       {
+        "label": "Blight Cloak, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Vortex Ward, the helmet",
+        "run": "noHelmet"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Chaos Inoculation sets life to {base.raw.Life}, and the build cannot take chaos damage."
+    },
+    {
+     "text": "So each item with energy shield is an item with life here."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "block",
+   "ask": "Take off Weapon 2, the shield Woe Song. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Then look which layer is gone.",
+   "steps": [
+    "Items tab: set the slot Weapon 2 to None.",
+    "Read Effective Hit Pool, Block Chance and Spell Block Chance.",
+    "Put the shield back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the shield",
+      "number": "noWoe.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "Less than a quarter is left.",
+   "why": [
+    {
+     "text": "The build blocks {base.raw.EffectiveBlockChance}% of attacks and {base.raw.EffectiveSpellBlockChance}% of spells. Without a shield, block is almost gone."
+    },
+    {
+     "text": "The shield also gives back energy shield at each block."
+    },
+    {
+     "text": "So this item holds more of the pool than any other item."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "curse",
+   "ask": "Untick the gem Enfeeble. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Hit DPS does not move.",
+   "steps": [
+    "Skills tab: open the group in the Helmet.",
+    "Remove the tick of Enfeeble, and read Effective Hit Pool.",
+    "Set the tick again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without Enfeeble",
+      "number": "noEnfeeble.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls by about a fifth.",
+   "why": [
+    {
+     "text": "The pool falls by {noEnfeeble.raw.TotalEHP % base.raw.TotalEHP|0}. A cursed enemy deals less damage, so every hit is smaller."
+    },
+    {
+     "text": "Without Anathema the pool falls by the same part. So the ring is defence too: it holds this curse."
+    },
+    {
+     "text": "A curse works only on enemies that you curse. Against a boss, check that the curse is on."
+    }
+   ]
+  },
+  {
+   "topic": 9,
+   "box": "mana",
+   "ask": "How much unreserved mana does the build have?",
+   "about": "Type the unreserved mana. The number is small, and that is no mistake.",
+   "steps": [
+    "Look at the mana lines on the left side of PoB.",
+    "Read Unreserved Mana."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Unreserved mana",
+      "number": "base.raw.ManaUnreserved"
+     }
+    ]
+   },
+   "hint": "It is less than ten.",
+   "why": [
+    {
+     "text": "Only {base.raw.ManaUnreserved} mana is free. One level more on an aura gem, or a ring without the line for Zealotry, and one aura cannot be on."
+    },
+    {
+     "text": "The skill itself costs energy shield, not mana. So the build can live with an empty mana pool."
+    },
+    {
+     "text": "This is a line, not a slope. Read it after each swap."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "part"
+  ],
+  "damage": [
+   "trigger",
+   "charges",
+   "ring",
+   "boss"
+  ],
+  "defence": [
+   "shield",
+   "block",
+   "curse",
+   "lines"
+  ],
+  "foot": [
+   "mana"
+  ]
+ },
+ "boxes": {
+  "part": {
+   "name": "Skill part",
+   "value": "One projectile or all: {all.raw.TotalDPS / base.raw.TotalDPS|0} times",
+   "until": "Main Skill",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SoulfeastGem.webp",
+    "alt": "Forbidden Rite of Soul Sacrifice"
+   }
+  },
+  "trigger": {
+   "name": "Cast on a critical strike",
+   "value": "Without the gem: −{noTrigger.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Trigger",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/CastOnCrit.webp",
+    "alt": "Cast On Critical Strike"
+   }
+  },
+  "charges": {
+   "name": "Power Charges",
+   "value": "They hold {noPower.raw.TotalDPS % base.raw.TotalDPS|0} of Hit DPS",
+   "until": "Configuration"
+  },
+  "ring": {
+   "name": "Anathema",
+   "value": "Without it: −{noAnathema.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Ring 2"
+  },
+  "boss": {
+   "name": "Boss damage",
+   "value": "Which number is honest?",
+   "until": "Reason"
+  },
+  "shield": {
+   "name": "Energy shield",
+   "value": "{base.raw.EnergyShield}, and life {base.raw.Life}",
+   "until": "Side bar"
+  },
+  "block": {
+   "name": "Woe Song",
+   "value": "Without it: −{noWoe.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Weapon 2"
+  },
+  "curse": {
+   "name": "Enfeeble",
+   "value": "Without it: −{noEnfeeble.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Skill gem"
+  },
+  "lines": {
+   "name": "All or nothing",
+   "value": "Which numbers have a line?",
+   "until": "Reason"
+  },
+  "mana": {
+   "name": "Weak point",
+   "value": "Unreserved mana: {base.raw.ManaUnreserved}",
+   "secret": true
+  }
+ },
+ "worth": [
+  {
+   "title": "Hit DPS that the build loses without it",
+   "stat": "raw.TotalDPS",
+   "rows": [
+    {
+     "label": "Brimstone Skewer, the dagger",
+     "run": "noDagger"
+    },
+    {
+     "label": "Cast On Critical Strike",
+     "run": "noTrigger",
+     "main": true
+    },
+    {
+     "label": "Power Charges",
+     "run": "noPower",
+     "main": true
+    },
+    {
+     "label": "Blight Cloak",
+     "run": "noBody"
+    },
+    {
+     "label": "Withered",
+     "run": "noWither"
+    },
+    {
+     "label": "Anathema",
+     "run": "noAnathema",
+     "main": true
+    },
+    {
+     "label": "Cooldown Recovery",
+     "run": "noCool"
+    },
+    {
+     "label": "Assassin's Mark",
+     "run": "noMark"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that the build loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Chaos Inoculation",
+     "run": "noCI"
+    },
+    {
+     "label": "Woe Song",
+     "run": "noWoe",
+     "main": true
+    },
+    {
+     "label": "Blight Cloak",
+     "run": "noBody"
+    },
+    {
+     "label": "Tempest Shield",
+     "run": "noTempest"
+    },
+    {
+     "label": "Vortex Ward",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Enfeeble",
+     "run": "noEnfeeble",
+     "main": true
+    },
+    {
+     "label": "Anathema",
+     "run": "noAnathema"
+    },
+    {
+     "label": "Flesh and Stone",
+     "run": "noStone"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 9,
+   "box": "boss",
+   "ask": "You saw two values for Hit DPS, for two skill parts. Which one would you call the boss damage of this build, and why?",
+   "about": "Name the skill part that you choose. Say what must be true in the fight for that number."
+  },
+  {
+   "topic": 9,
+   "box": "lines",
+   "ask": "Which numbers of this build are all or nothing? Name two, and say what stops when each one falls under its line.",
+   "about": "Look at mana, resistance and the curse limit. Use the numbers that you read."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Occultist with Forbidden Rite of Soul Sacrifice, cast by Cyclone with Cast On Critical Strike, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS} for one projectile and {all.raw.TotalDPS} for all projectiles, {base.hitsPerSecond} casts each second, critical strike chance {base.critChance|1}%, energy shield {base.raw.EnergyShield}, life {base.raw.Life}, {base.raw.PowerChargesMax} Power Charges, block {base.raw.EffectiveBlockChance}%, spell block {base.raw.EffectiveSpellBlockChance}%, unreserved mana {base.raw.ManaUnreserved}, effective hit pool {base.raw.TotalEHP}, physical maximum hit {base.raw.PhysicalMaximumHitTaken}.",
+  "rules": [
+   "Written 1 passes for “1 Projectile” with the reason that PoB cannot know if more than one projectile hits. It also passes for “All Primary Projectiles” when the answer says that all projectiles must hit the same enemy, for example a big or a near one. An answer without a reason gets half.",
+   "Written 2 passes when it names two numbers with a line, and says what stops. Examples: unreserved mana, because an aura cannot be on; the resistance cap, because damage taken rises at once; the curse limit, because one curse stops. Attributes pass too, because a gem stops.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Without Cast On Critical Strike Hit DPS is {noTrigger.raw.TotalDPS}. Without Cooldown Recovery it is {noCool.raw.TotalDPS}. Without Power Charges it is {noPower.raw.TotalDPS}. Without Withered it is {noWither.raw.TotalDPS}.",
+   "Without Anathema: Hit DPS {noAnathema.raw.TotalDPS}, pool {noAnathema.raw.TotalEHP}. The curse limit is {base.raw.EnemyCurseLimit} with it. The build uses Temporal Chains, Enfeeble, Despair, Punishment and Assassin’s Mark.",
+   "Without Woe Song the pool is {noWoe.raw.TotalEHP}. Without Enfeeble it is {noEnfeeble.raw.TotalEHP}. Without Chaos Inoculation it is {noCI.raw.TotalEHP}.",
+   "The Configuration has the tick “Disable EHP gain when hit”. Without this tick PoB shows a pool of {gain.raw.TotalEHP}, because it counts the energy shield that comes back at each block.",
+   "Resistances above the cap: fire {base.raw.FireResistOverCap}%, cold {base.raw.ColdResistOverCap}%, lightning {base.raw.LightningResistOverCap}%."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Cast On Critical Strike Support",
+   "url": "https://poedb.tw/us/Cast_On_Critical_Strike_Support"
+  },
+  {
+   "name": "Forbidden Rite of Soul Sacrifice",
+   "url": "https://poedb.tw/us/Forbidden_Rite_of_Soul_Sacrifice"
+  },
+  {
+   "name": "Anathema",
+   "url": "https://poedb.tw/us/Anathema"
+  },
+  {
+   "name": "Occultist",
+   "url": "https://poedb.tw/us/Occultist"
+  }
+ ],
+ "facts": [
+  {
+   "number": "1",
+   "source": "The name of the skill part in PoB. PoB v2.69.1, builds/cases/08-forbidden-rite.xml"
+  },
+  {
+   "number": "2",
+   "source": "The name of the slot. PoB v2.69.1, builds/cases/08-forbidden-rite.xml"
+  }
+ ]
+}
