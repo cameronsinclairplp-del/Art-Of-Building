@@ -80,7 +80,7 @@
  "diagram": {
   "view": "circle",
   "title": "How far one pulse reaches",
-  "intro": "This is the energy shield build. Change the gem in one socket, then lose Convergence.",
+  "intro": "This is another level {base.level} character, with energy shield. She is only on this page. Change the gem in one socket, then lose Convergence.",
   "alt": "A circle to scale with the radius of one pulse, over an example pack of enemies. Below it stand the radius and Hit DPS. One control changes a support gem, and one removes Convergence.",
   "controls": [
    {
@@ -159,7 +159,7 @@
  "example": {
   "title": "The two pulses of Lightning Tendrils of Eccentricity",
   "lines": [
-   "In the energy shield build, the normal pulse has a radius of {e.raw.AreaOfEffectRadiusMetres|1} metres.",
+   "For the character of the picture, the normal pulse has a radius of {e.raw.AreaOfEffectRadiusMetres|1} metres.",
    "Its Stronger Pulse has 150% more area of effect. The radius becomes {eBig.raw.AreaOfEffectRadiusMetres|1} metres.",
    "So the radius is {eBig.raw.AreaOfEffectRadiusMetres / e.raw.AreaOfEffectRadiusMetres|1} times as long, not 2.5 times."
   ],
@@ -350,12 +350,12 @@
      },
      "ask": "This build uses Righteous Fire, which burns every enemy near it. Is Concentrated Effect in the place of Inspiration a good swap?",
      "steps": [
-      "Copy and import the build of this card. Read Total DoT DPS and AoE Radius on the side bar.",
+      "Copy and import the build of this card. Read DoT DPS and AoE Radius on the side bar.",
       "In the Skills tab, click the group with Righteous Fire.",
       "Click the name Inspiration. Type Concentrated Effect, and choose the gem, Level 20 and Quality 0.",
       "Read both numbers again."
      ],
-     "key": "Total DoT DPS rises from {before.raw.TotalDotDPS} to {now.raw.TotalDotDPS}, a rise of {now.raw.TotalDotDPS % before.raw.TotalDotDPS}. The radius falls from {before.raw.AreaOfEffectRadiusMetres|1} to {now.raw.AreaOfEffectRadiusMetres|1} metres. It is the same trade as on the main build: good against a boss, and worse for a pack. Righteous Fire has its middle on the character. So a smaller radius also means that she must stand closer to every enemy. Yes and no can both pass. A full answer has both pairs of numbers, and names the fight."
+     "key": "DoT DPS rises from {before.raw.TotalDotDPS} to {now.raw.TotalDotDPS}, a rise of {now.raw.TotalDotDPS % before.raw.TotalDotDPS}. The radius falls from {before.raw.AreaOfEffectRadiusMetres|1} to {now.raw.AreaOfEffectRadiusMetres|1} metres. It is the same trade as on the main build: good against a boss, and worse for a pack. Righteous Fire has its middle on the character. So a smaller radius also means that she must stand closer to every enemy. Yes and no can both pass. A full answer has both pairs of numbers, and names the fight."
     }
    ]
   }
