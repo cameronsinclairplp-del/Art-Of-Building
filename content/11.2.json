@@ -1,0 +1,424 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "11.2",
+ "topic": 11,
+ "title": "Cobalt jewel",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "n": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Clear Shard 1"
+    ]
+   ]
+  },
+  "p1": {
+   "do": [
+    [
+     "pool",
+     "Cobalt Jewel",
+     1,
+     "Prefix",
+     ""
+    ]
+   ]
+  },
+  "p84": {
+   "do": [
+    [
+     "pool",
+     "Cobalt Jewel",
+     84,
+     "Prefix",
+     ""
+    ]
+   ]
+  },
+  "s84": {
+   "do": [
+    [
+     "pool",
+     "Cobalt Jewel",
+     84,
+     "Suffix",
+     "+(9-12)% to Global Critical Strike Multiplier"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A jewel has only two prefixes and two suffixes. Each line has one tier, so the item level does not matter.",
+  "more": [
+   "That sounds easy to craft. But the list is long, and most of it is useless for your build.",
+   "One good line is cheap. Two good lines together cost far more, and three cost a fortune.",
+   "So craft a jewel for one line, and buy a jewel for three."
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "The lines that she wants",
+  "intro": "Pick a line. The bright block is that line, among all others that can come on a Cobalt Jewel.",
+  "alt": "Blocks for the prefixes and suffixes of a Cobalt Jewel. The bright block is the line that you pick.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Line",
+    "options": [
+     {
+      "label": "Spell critical multiplier, suffix",
+      "do": [
+       [
+        "pool",
+        "Cobalt Jewel",
+        84,
+        "Suffix",
+        "+(12-15)% to Critical Strike Multiplier for Spell Damage"
+       ]
+      ],
+      "say": "It is on her jewels now."
+     },
+     {
+      "label": "Lightning critical multiplier, prefix",
+      "do": [
+       [
+        "pool",
+        "Cobalt Jewel",
+        84,
+        "Prefix",
+        "+(15-18)% to Critical Strike Multiplier with Lightning Skills"
+       ]
+      ],
+      "say": "She does not have it yet."
+     },
+     {
+      "label": "Lightning Damage, prefix",
+      "do": [
+       [
+        "pool",
+        "Cobalt Jewel",
+        84,
+        "Prefix",
+        "(14-16)% increased Lightning Damage"
+       ]
+      ],
+      "say": "It comes more often, and it is worth less."
+     },
+     {
+      "label": "Spell Damage, suffix",
+      "do": [
+       [
+        "pool",
+        "Cobalt Jewel",
+        84,
+        "Suffix",
+        "(10-12)% increased Spell Damage"
+       ]
+      ],
+      "say": "It comes more often too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Lines in this list",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Share of your line",
+    "stat": "pool.share",
+    "digits": 2,
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "One small jewel",
+  "lines": [
+   "“Clear Shard 1” has three lines: two for critical strikes, and one for life.",
+   "Without it, Hit DPS falls by {n.hitDps % base.hitDps}, and life by {n.life % base.life}.",
+   "She has three of these jewels."
+  ],
+  "result": "So a better jewel counts three times, and so does its price."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read how often one line comes. Take the number under “Type %”, not the one under “Weight %”.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Cobalt Jewel",
+         84,
+         "Suffix",
+         "+(9-12)% to Global Critical Strike Multiplier"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the “Type %” of “#% to Global Critical Strike Multiplier” on a Cobalt Jewel?",
+     "steps": [
+      "Open [Craft of Exile: Cobalt Jewel](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibm9ybWFsIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "In “Base Suffixes”, find the line. Read “Type %”."
+     ],
+     "answer": {
+      "number": "now.pool.share",
+      "label": "Type %"
+     },
+     "hint": "It is between 1 and 2.",
+     "why": "The line has a weight of {now.pool.weight}, and all suffixes together weigh {now.pool.total}. So only {now.pool.share|2}% of the suffixes that come are this one. Most of the {now.pool.count} suffixes do nothing for her."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "pool",
+         "Cobalt Jewel",
+         84,
+         "Prefix",
+         "(5-7)% increased maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the “Type %” of “#% increased maximum Life” on a Cobalt Jewel?",
+     "steps": [
+      "Open [Craft of Exile: Cobalt Jewel](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibm9ybWFsIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9).",
+      "In “Base Prefixes”, find the line. Read “Type %”."
+     ],
+     "answer": {
+      "number": "now.pool.share",
+      "label": "Type %"
+     },
+     "hint": "It is between 1 and 3.",
+     "why": "The line has a weight of {now.pool.weight}, and all prefixes together weigh {now.pool.total}. So only {now.pool.share|2}% of the prefixes that come are this one. Most of the {now.pool.count} prefixes do nothing for her."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Fill the open prefix with a line for lightning skills. Type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 26725",
+         "6% inc",
+         "6% increased maximum Life\n+18% to Critical Strike Multiplier with Lightning Skills"
+        ]
+       ]
+      }
+     },
+     "ask": "“Clear Shard 1” gets “+18% to Critical Strike Multiplier with Lightning Skills”. What does Hit DPS become?",
+     "predict": "First write how much one line on one jewel can give.",
+     "steps": [
+      "Items tab: edit “Clear Shard 1”, and add the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}. Keep the three old lines.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. This line is worth more than each line that the jewel has now. With the same line on all three jewels, she gets it three times."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 2311",
+         "17% inc",
+         "+18% to Critical Strike Multiplier with Lightning Skills"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "“Entropy Ruin” gets “+18% to Critical Strike Multiplier with Lightning Skills” in place of its Burning Damage. What does Hit DPS become?",
+     "predict": "First write what the Burning Damage does for her now.",
+     "steps": [
+      "Items tab: edit “Entropy Ruin”, and change the line.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}. Keep the other lines.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. The Burning Damage did nothing for her, so nothing is lost. Look for lines like this first: they are free places."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Read the cost of one line, and then of two lines together. Look how fast it grows.",
+   "versions": [
+    {
+     "ask": "You craft with Orbs of Alteration. What does the lightning line cost alone, and what does it cost together with the spell line?",
+     "steps": [
+      "Open [the calculator for one line](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0MjAxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read “Expected costs”.",
+      "Open [the calculator for both lines](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0MjAxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiNDMyMiIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9XX1d). Read it again."
+     ],
+     "key": "One line: 1 out of 100 tries, so about 100 Orbs of Alteration. Both lines: 1 out of 9,910 tries. So the second line costs about a hundred times as much as the first one. Both must come in the same try, and each one is rare alone. So the chances multiply. The numbers of the site can differ a little on your day. A full answer has both costs and says that the chances multiply."
+    }
+   ],
+   "guide": "The second line costs…, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare the list of a jewel with the list of a wand. Which one grows with the item level?",
+   "versions": [
+    {
+     "ask": "A Cobalt Jewel with item level 1 is as good for this craft as one with item level 84. Why? For a wand it is not so.",
+     "steps": [
+      "On [the page of the jewel](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibm9ybWFsIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9), change the item level to 1.",
+      "Look at the list, and at the column “Tiers”."
+     ],
+     "key": "Each line of a jewel has one tier, and every line can come from item level 1. At item level 1 there are {p1.pool.count} prefixes, and at 84 there are {p84.pool.count}. So a high item level adds nothing, and any jewel from the ground will do. On a wand the strong tiers need a high item level, and each new tier makes the list longer. A full answer says that a jewel has one tier for each line. An answer that only says “the list is short” is half."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Put three numbers beside each other: the craft, the price, and three sockets.",
+   "versions": [
+    {
+     "ask": "You want a jewel with both critical strike lines of “Clear Shard” and the lightning line. Craft or buy?",
+     "steps": [
+      "Open [the calculator with Chaos Orbs](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoicmFyZSIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0MjAxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH0seyJpIjoiNDMyMiIsInQiOm51bGwsImIiOnRydWUsInMiOm51bGx9LHsiaSI6IjQxOTQiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose the Chaos Orb. Read “Expected costs”.",
+      "On the [trade site](https://www.pathofexile.com/trade), search a Cobalt Jewel with these three lines. Read the lowest price."
+     ],
+     "key": "Buy. With Chaos Orbs the three lines come in 1 out of 201,459 tries, so about 200,000 Chaos Orbs for one jewel, and she needs three. Hardly any price on the trade site is as high. The jewels on sale come from many players who found one by luck. If no jewel with three lines is for sale, buy one with two. A full answer has the cost of the craft, today’s price, and the word three. An answer without a price is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Pick up three rare Cobalt Jewels. Find a line on each that gives you nothing.",
+  "rule": "Craft a jewel for one line. Buy a jewel for three."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The lowest item level, and the name of the jewel"
+  },
+  {
+   "number": "2",
+   "from": "The hint for Type %"
+  },
+  {
+   "number": "3",
+   "from": "The hint for Type %"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModJewel.lua: Lightning Damage"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModJewel.lua: Lightning Damage"
+  },
+  {
+   "number": "18",
+   "from": "PoB src/Data/ModJewel.lua: the top of the lightning line"
+  },
+  {
+   "number": "84",
+   "from": "The item level on the site"
+  },
+  {
+   "number": "100",
+   "from": "Craft of Exile calculator on 24 December 2026: Cobalt Jewel, Orb of Alteration, the lightning line"
+  },
+  {
+   "number": "9,910",
+   "from": "Craft of Exile calculator on 24 December 2026: the same jewel, both lines"
+  },
+  {
+   "number": "201,459",
+   "from": "Craft of Exile calculator on 24 December 2026: the same jewel, Chaos Orb, three lines"
+  },
+  {
+   "number": "200,000",
+   "from": "The same number, rounded"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModJewel.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewel.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "Path of Exile: trade",
+   "url": "https://www.pathofexile.com/trade"
+  },
+  {
+   "name": "poedb: Cobalt Jewel",
+   "url": "https://poedb.tw/us/Cobalt_Jewel"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Cobalt Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/basicint.webp",
+   "alt": "Cobalt Jewel"
+  },
+  {
+   "name": "Burning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedBurnDuration.webp",
+   "alt": "Burning Damage"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  }
+ ]
+}
