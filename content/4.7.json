@@ -1,0 +1,529 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.7",
+ "topic": 4,
+ "title": "What a support does: the types",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "as": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Arcane Surge"
+    ]
+   ]
+  },
+  "icd": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Increased Critical Damage"
+    ]
+   ]
+  },
+  "ic": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Infused Channelling"
+    ]
+   ]
+  },
+  "insp": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Inspiration"
+    ]
+   ]
+  },
+  "ald": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemOff",
+     "Added Lightning Damage"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each support gem has a job, so name the job before you test the gem.",
+  "more": [
+   "The jobs are “more” damage, added damage, speed, critical strikes, cost, or a new effect.",
+   "One gem can have two jobs. Inspiration lowers the cost and gives damage.",
+   "Two gems with the same job often help less than two gems with different jobs.",
+   "PoB shows how much a gem gives, but only the text of the gem shows the job."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four support gems, four jobs",
+  "intro": "This is the level 70 build. Take one support gem out. See which number moves, and name its job.",
+  "alt": "Hit DPS, critical strike chance, mana cost and Effective Hit Pool of the level 70 build, with one support gem out at a time.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Gem that is out",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "All four support gems work."
+     },
+     {
+      "label": "Inspiration",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Inspiration"
+       ]
+      ],
+      "say": "Jobs: cost and “more” damage. The mana cost jumps up."
+     },
+     {
+      "label": "Added Lightning Damage",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Job: added damage. The damage falls, and the cost falls too."
+     },
+     {
+      "label": "Increased Critical Damage",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Increased Critical Damage"
+       ]
+      ],
+      "say": "Job: critical strikes. The chance stays, but each critical strike is weaker."
+     },
+     {
+      "label": "Infused Channelling",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Infused Channelling"
+       ]
+      ],
+      "say": "Jobs: “more” damage and a new effect. Effective Hit Pool falls too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "The level 92 build without each gem",
+  "lines": [
+   "Without Arcane Surge, she loses {as.hitDps % base.hitDps} of her Hit DPS.",
+   "Without Increased Critical Damage: {icd.hitDps % base.hitDps}. Without Infused Channelling: {ic.hitDps % base.hitDps}.",
+   "Without Added Lightning Damage: {ald.hitDps % base.hitDps}."
+  ],
+  "result": "So the gem with the most damage here is Arcane Surge."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the gem whose text names mana regeneration. The other gems change only the cost.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which support gem in the main group also raises mana regeneration?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over each support gem. Read its lines.",
+      "Find the words “increased Mana Regeneration rate”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Inspiration"
+       },
+       {
+        "text": "Infused Channelling"
+       },
+       {
+        "text": "Arcane Surge"
+       },
+       {
+        "text": "Increased Critical Damage"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Arcane_Surge_Support"
+      }
+     },
+     "hint": "It is a buff that starts after she spends enough mana.",
+     "why": "Arcane Surge gives cast speed, “more” spell damage and mana regeneration. So one gem has three jobs. That is why it is worth so much."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Which support gem in the main group also lowers the damage that she takes from hits?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over each support gem. Read its lines.",
+      "Find the words “less Damage from Hits”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Infused Channelling"
+       },
+       {
+        "text": "Inspiration"
+       },
+       {
+        "text": "Added Lightning Damage"
+       },
+       {
+        "text": "Increased Critical Damage"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Infused_Channelling_Support"
+      }
+     },
+     "hint": "It works only while she holds the button of the skill.",
+     "why": "Infused Channelling gives “more” damage, and it protects her while she channels. So it has two jobs."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new mana cost each second. The job of this gem is not only damage.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick Inspiration. What does “Mana Cost per second” become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, untick the box beside Inspiration.",
+      "Read “Mana Cost per second” and Mana Regen on the side bar.",
+      "Tick the box again."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {base.manaCostPerSecond|1}, although one gem is gone.",
+     "why": "The mana cost rises to {now.manaCostPerSecond|1} each second. She regenerates {now.manaRegenPerSecond|1}, so she can no longer pay for a long fight. The first job of Inspiration is the cost."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Untick Inspiration in this build. What does “Mana Cost per second” become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Ethereal Knives.",
+      "Untick the box beside Inspiration.",
+      "Read “Mana Cost per second” and Mana Regen on the side bar."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {before.manaCostPerSecond|1}, although one gem is gone.",
+     "why": "The mana cost rises to {now.manaCostPerSecond|1} each second, and she regenerates only {now.manaRegenPerSecond|1}. Hit DPS falls by just {now.hitDps % before.hitDps}. So in this build the gem is there for the cost."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS and mana for both tests. Then name the gem that goes, with one reason from the jobs.",
+   "versions": [
+    {
+     "ask": "She finds a very good sixth gem, so one must go: Arcane Surge or Increased Critical Damage. Which one goes?",
+     "steps": [
+      "Untick Arcane Surge. Write down Hit DPS, “Mana Cost per second” and Mana Regen. Tick it again.",
+      "Untick Increased Critical Damage. Write down the same three numbers.",
+      "Compare the cost with the regeneration in both tests."
+     ],
+     "key": "Without Arcane Surge: Hit DPS {as.hitDps} ({as.hitDps % base.hitDps}), mana cost {as.manaCostPerSecond|1} and regeneration {as.manaRegenPerSecond|1} each second. Without Increased Critical Damage: Hit DPS {icd.hitDps} ({icd.hitDps % base.hitDps}), mana cost {icd.manaCostPerSecond|1} and regeneration {icd.manaRegenPerSecond|1}. So Increased Critical Damage goes. It has one job, and Arcane Surge has three: damage, cast speed and mana regeneration. A full answer uses both losses and names a second job of Arcane Surge."
+    }
+   ],
+   "guide": "I take out …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name the second job of this gem, and say when it works. Use the Effective Hit Pool in your reason.",
+   "versions": [
+    {
+     "ask": "Infused Channelling is a damage gem. But without it, the Effective Hit Pool falls too. Why?",
+     "steps": [
+      "Write down Effective Hit Pool.",
+      "Untick Infused Channelling. Read Effective Hit Pool again.",
+      "Hold the pointer over the gem. Read the line about damage from hits."
+     ],
+     "key": "The Effective Hit Pool falls from {base.effectiveHitPool} to {ic.effectiveHitPool}, which is {ic.effectiveHitPool % base.effectiveHitPool}. The gem gives infusion: while she channels the skill, she takes less damage from hits. It works only while she holds the button. A full answer says that the gem has two jobs, damage and defence, and that the defence needs channelling."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name one job for each of the five support gems. Then say which gem is worth the most in this build.",
+   "versions": [
+    {
+     "runs": {
+      "pb": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": []
+      },
+      "c": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "gemOff",
+         "Combustion"
+        ]
+       ]
+      },
+      "bd": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "gemOff",
+         "Burning Damage"
+        ]
+       ]
+      },
+      "da": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "gemOff",
+         "Deadly Ailments"
+        ]
+       ]
+      },
+      "ua": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "gemOff",
+         "Unbound Ailments"
+        ]
+       ]
+      },
+      "sa": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "gemOff",
+         "Swift Affliction"
+        ]
+       ]
+      }
+     },
+     "ask": "The Penance Brand build kills with a burn, the ignite. What is the job of each of its five support gems?",
+     "steps": [
+      "Import the build of this question.",
+      "Untick one support gem at a time. Read Combined DPS each time.",
+      "Hold the pointer over each gem. Read what it changes."
+     ],
+     "key": "Combined DPS is {pb.combinedDps} with all five gems. Without each gem: Deadly Ailments {da.combinedDps}, Swift Affliction {sa.combinedDps}, Burning Damage {bd.combinedDps}, Combustion {c.combinedDps}, Unbound Ailments {ua.combinedDps}. Deadly Ailments: “more” damage with ailments, and much less damage with hits. Swift Affliction: “more” damage over time, but a shorter burn. Burning Damage: “more” burning damage. Combustion: chance to ignite, fire damage and lower fire resistance. Unbound Ailments: a longer burn and “more” ailment damage. Deadly Ailments is worth the most. A full answer gives each gem a job from its own text."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write one word for the job of each support gem in your main skill.",
+  "rule": "Two gems with the same job need a reason. A test in PoB is a reason."
+ },
+ "facts": [
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: sup_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_int.lua"
+  },
+  {
+   "name": "poedb: Arcane Surge Support",
+   "url": "https://poedb.tw/us/Arcane_Surge_Support"
+  },
+  {
+   "name": "poedb: Inspiration Support",
+   "url": "https://poedb.tw/us/Inspiration_Support"
+  },
+  {
+   "name": "poedb: Infused Channelling Support",
+   "url": "https://poedb.tw/us/Infused_Channelling_Support"
+  },
+  {
+   "name": "poedb: Deadly Ailments Support",
+   "url": "https://poedb.tw/us/Deadly_Ailments_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Combustion",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ChancetoIgnite.webp",
+   "alt": "Combustion"
+  },
+  {
+   "name": "Burning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedBurnDuration.webp",
+   "alt": "Burning Damage"
+  },
+  {
+   "name": "Deadly Ailments",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/DeadlyAilments.webp",
+   "alt": "Deadly Ailments"
+  },
+  {
+   "name": "Unbound Ailments",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/UnboundAilments.webp",
+   "alt": "Unbound Ailments"
+  },
+  {
+   "name": "Swift Affliction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/SupportRapidDecayGem.webp",
+   "alt": "Swift Affliction"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "Penance Brand"
+  }
+ ]
+}
