@@ -1,0 +1,427 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "9.3",
+ "topic": 9,
+ "title": "All-or-nothing numbers: resistance cap, attributes, mana",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "z": {
+   "do": [
+    [
+     "swapGem",
+     "Flesh and Stone",
+     "Zealotry"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Some numbers work like a step. Above the line all is well, and one point below it something stops.",
+  "more": [
+   "Four numbers have such a line: resistance, attributes, unreserved mana and the mana cost.",
+   "The space above the line is your room for a swap.",
+   "PoB shows a red warning, but it keeps the good damage number. So read the line, not only the DPS."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Cross a line",
+  "intro": "This is the Low Life build. Each choice looks good or harmless in Hit DPS. Look at the third list.",
+  "alt": "A swap sheet of the Low Life build for four changes, with the lists of gains, losses and repairs.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The change",
+    "options": [
+     {
+      "label": "The build as it is",
+      "build": "builds/practice/low-life.xml",
+      "do": [],
+      "say": "All four lines are kept."
+     },
+     {
+      "label": "Add a second damage aura: Zealotry for Discipline",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "swapGem",
+        "Discipline",
+        "Zealotry"
+       ]
+      ],
+      "say": "Read unreserved mana."
+     },
+     {
+      "label": "Take off the Belt",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ],
+      "say": "Read the resistances."
+     },
+     {
+      "label": "Take off Ring 2",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ],
+      "say": "Read the resistances and the attributes."
+     },
+     {
+      "label": "Take out Inspiration",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "gemOff",
+        "Inspiration"
+       ]
+      ],
+      "say": "Read the mana cost."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Zealotry in place of Flesh and Stone, in the level 92 build",
+  "lines": [
+   "PoB shows {z.hitDps % base.hitDps} more Hit DPS. That looks like a very good swap.",
+   "But unreserved mana goes from {base.manaUnreserved} to {z.manaUnreserved}.",
+   "Below zero, the game does not let her turn the aura on."
+  ],
+  "result": "So this swap gives nothing in the game, until another aura leaves."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "A margin is the space between her number and the line. Type one margin.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much Dexterity does she have above the highest requirement of her gems and items?",
+     "steps": [
+      "Read Dexterity on the left side of PoB.",
+      "Hold the pointer over it, or look at “Dex. Required” in the Calcs tab.",
+      "Take the requirement away from her Dexterity."
+     ],
+     "answer": {
+      "number": "now.dex - now.dexNeeded",
+      "label": "Dexterity above the line"
+     },
+     "hint": "It is less than twenty.",
+     "why": "She has {now.dex} Dexterity, and her gems need {now.dexNeeded}. So any item with more Dexterity than this margin cannot leave without a repair."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "How much Strength does she have above the highest requirement of her gems and items?",
+     "steps": [
+      "Read Strength on the left side of PoB.",
+      "Hold the pointer over it, or look at “Str. Required” in the Calcs tab.",
+      "Take the requirement away from her Strength."
+     ],
+     "answer": {
+      "number": "now.str - now.strNeeded",
+      "label": "Strength above the line"
+     },
+     "hint": "It is less than thirty.",
+     "why": "She has {now.str} Strength, and {now.strNeeded} are needed. Blue Loop gives more Strength than this margin. So without that ring, one gem stops."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the mana cost each second. Then compare it with the mana that comes back.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Inspiration",
+         "Lightning Penetration"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Lightning Penetration in the place of Inspiration. What does the mana cost per second become?",
+     "predict": "Before you do it, write if the damage or the cost changes more.",
+     "steps": [
+      "Skills tab: in the group of Lightning Tendrils, change Inspiration to Lightning Penetration.",
+      "Read Mana Cost per second and Mana Regen on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be much higher than {base.manaCostPerSecond}.",
+     "why": "Hit DPS changes by {now.hitDps % base.hitDps}, so the damage says “almost equal”. But the cost is now above her regeneration of {now.manaRegenPerSecond}. Her mana goes down, and then the skill stops."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "swapGem",
+         "Inspiration",
+         "Lightning Penetration"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Lightning Penetration in the place of Inspiration. What does the mana cost per second become?",
+     "predict": "Before you do it, write if the cost stays below the regeneration.",
+     "steps": [
+      "Skills tab: in the group of Lightning Tendrils, change Inspiration to Lightning Penetration.",
+      "Read Mana Cost per second and Mana Regen on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {o.manaCostPerSecond}.",
+     "why": "The regeneration is {now.manaRegenPerSecond}. So this build still has {now.manaRegenPerSecond - now.manaCostPerSecond} mana per second above the line. Hit DPS changes by {now.hitDps % o.hitDps}. The same swap that breaks a later build only costs room here."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Two points of resistance sound small. Read Fire Max Hit before you decide.",
+   "versions": [
+    {
+     "runs": {
+      "m": {
+       "do": [
+        [
+         "base",
+         "Ring 2",
+         "Moonstone Ring"
+        ]
+       ]
+      }
+     },
+     "ask": "Make Ring 2 a Moonstone Ring with the same lines. Hit DPS rises. Would you take this ring?",
+     "steps": [
+      "Items tab: open Ring 2, and change its base type to Moonstone Ring.",
+      "Read Hit DPS, Fire Resistance and Fire Max Hit.",
+      "Compare Fire Resistance with its cap."
+     ],
+     "key": "Hit DPS rises by {m.hitDps % base.hitDps}. Fire resistance falls from {base.resist.fire}% to {m.resist.fire}%, and the cap is {base.resist.fire}%. Fire Max Hit falls by {m.maxHit.fire % base.maxHit.fire}. Two points cost that much, because the damage that she takes grows from 21% to 23%. Both answers pass with the right reason. Yes: when another item can give two points of fire resistance, which is a small repair. No: when she wears it as it is. A full answer compares the resistance with the cap and names Fire Max Hit."
+    }
+   ],
+   "guide": "I take it, or not, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Give two losses of the pool: the one that PoB shows, and the true one.",
+   "versions": [
+    {
+     "runs": {
+      "r": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ],
+        [
+         "gemOff",
+         "Arctic Armour"
+        ],
+        [
+         "gemOff",
+         "Summon Ice Golem"
+        ],
+        [
+         "gemOff",
+         "Faster Attacks"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off Ring 2, and read the Effective Hit Pool. Then switch off every gem that needs more Dexterity than she has. Why is the second loss so much bigger?",
+     "steps": [
+      "Items tab: set Ring 2 to None. Read the pool and Dexterity.",
+      "Skills tab: untick Arctic Armour, Summon Ice Golem and Faster Attacks.",
+      "Read the pool again."
+     ],
+     "key": "PoB shows a loss of {r.effectiveHitPool % base.effectiveHitPool}. With the three gems off, the loss is {t.effectiveHitPool % base.effectiveHitPool}. The ring gives Dexterity. Without it she has {r.dex}, and these gems need up to {base.dexNeeded}. PoB keeps the gems on and only shows a warning. The game turns them off, and Arctic Armour is a big part of her defence. A full answer says that Dexterity is under the line, and that PoB does not switch the gems off."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Check the same four lines in another build. Name everything that breaks.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 2",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Give the level 70 build the Ring 2 of the level 92 build. Hit DPS stays equal, and chaos resistance is better. What breaks?",
+     "steps": [
+      "Copy the ring with Ctrl + C in the Items tab of this build.",
+      "Import the level 70 build. Paste the ring, and put it in Ring 2.",
+      "Read chaos resistance, the pool, Strength and the warnings."
+     ],
+     "key": "Chaos resistance goes from {o.resist.chaos}% to {n.resist.chaos}%, and the pool rises by {n.effectiveHitPool % o.effectiveHitPool}. But Strength falls from {o.str} to {n.str}, and {o.strNeeded} are needed. So Shield Charge stops in the game, and she cannot move with it. The other three lines are fine. Dexterity even rises. A full answer names Strength and Shield Charge. An answer that names only Strength passes when it says that a gem stops."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write your four margins: lowest resistance above the cap, lowest attribute, unreserved mana, and regeneration minus cost.",
+  "rule": "Read them again after each swap."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "21",
+   "from": "100% minus a resistance of 79%"
+  },
+  {
+   "number": "23",
+   "from": "100% minus a resistance of 77%"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Attributes",
+   "url": "https://poedb.tw/us/Attributes"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Zealotry",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SpellDamageGem.webp",
+   "alt": "The skill gem Zealotry"
+  },
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Flesh and Stone",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BloodSandArmourGem.webp",
+   "alt": "Flesh and Stone"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Summon Ice Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceElementalSummon.webp",
+   "alt": "The skill gem Summon Ice Golem"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "Faster Attacks"
+  }
+ ]
+}
