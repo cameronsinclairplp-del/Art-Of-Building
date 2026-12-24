@@ -256,3 +256,41 @@ Answers that matched the key: 34 of 35.
 - The trade site and poedb (8.1 question 4, 8.3 question 1 step 2, 8.4 questions 1 and 5). Modifier levels and unique lines were checked in PoB's data.
 - 8.4 question 5 (a real search) and the two C7 written answers.
 - Checked in the engine and right: all practice build numbers, all "See it move" start values, worked examples of 8.1, 8.2, 8.4, all typed answers, all C7 numbers.
+
+## Topic 9: Trade-offs
+Lessons done: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8. Case study: C8.
+Answers that matched the key: 60 of 64.
+(The 4 others: 9.1 Q1 v2, a tooltip roll that I guessed 12, engine 13; 9.1 Q3, my own slip; 9.7 Q5 and 9.8 Q5, open questions that I did not finish.) Every typed number in the key came out in the engine.
+
+### Wrong
+- 9.3, "Cross a line", choice "Zealotry for Discipline": the screen says "Read unreserved mana". Unreserved mana does not move (201 before and after). The thing that breaks is unreserved LIFE (505 to -9). The swap sheet has no row for either, and its "You must repair" list is empty, so the demo shows that nothing breaks. Repair: use a swap that takes mana below zero (as Zealotry for Flesh and Stone does in the level 92 build: -86), and put unreserved mana or life on the sheet.
+- 9.4 Q5, key: "The wand gives more damage and breaks nothing". With Storm Needle the level 70 build has 232 Intelligence and needs 245. She cannot wear it. This changes the right answer: Gloves first. Repair: rewrite the key, and add "read Intelligence" to step 2, or choose another wand.
+- 9.4 Q1 v2, Q2 v2, Q4: the level 70 build gets Still Crown, which needs level 73. 9.5 "Four unique items": the level 70 build gets The Tides of Time, which needs level 78. PoB still counts both, and no text says so, in the topic that teaches requirements. Repair: use items that she can wear, or a later build.
+- 9.5 demo, Ashes of the Stars: the screen says "Read chaos resistance and Life too". Chaos resistance does not change (-52). The real loss is not named: Dexterity falls to 107, and gems need 111. Life 3,249 to 3,066. Repair: "Read Life and Dexterity".
+- 9.5 demo, The Tides of Time: "Read Life and the resistances" leaves out that Strength falls to 144, and gems need 155.
+- 9.3 demo, "Take off Ring 2": the screen says "Read the resistances and the attributes". No resistance changes, and no attribute falls under its line (Dexterity 162 to 127, needs 111). What breaks is mana: cost 129, regeneration 115. Repair: "Read the mana cost and the regeneration".
+- 9.3 demo, intro: "Each choice looks good or harmless in Hit DPS". Without Inspiration Hit DPS falls 22% (18.2M to 14.3M). Without Ring 2 it falls 10%.
+- 9.4 demo, Gloves: the screen says "One line of these Gloves is for damage". The Arc build's own Gloves have the same exposure line, so Hit DPS does not change. The real event is not named: fire resistance 75% to 55%.
+- 9.4 demo, Ring 2: "Read chaos resistance and Life". Life does not change (4,543). The thing that breaks is mana: regeneration 106.8 to 87.9, cost 100.5.
+- 9.5 Q4: "Shimmeron makes this build weaker". Only the damage falls (14%). The pool rises from 119,698 to 131,736 (the lesson's own Q2 v2 says so). Repair: "gives this build less damage".
+- 9.8 Q4, key: it compares "the build without the belt, with her flasks ticked" (119,698, no Amethyst) with Mageblood plus Amethyst (119,674). With every flask ticked, as the question says, and no Mageblood, the pool is 125,082. "Nearly the same" still holds, but the number in the key is for another setup.
+- 9.4 Q1 v2: "What this asks: Two rings, line against line". The items are two Helmets.
+
+### Unclear
+- 9.7 Q2, Q3, Q4: no step says to start again from a clean build. After Q3 the learner has Fulgent Star out and High Voltage and Doom Cast taken. Q4 then gives other numbers (with only Entropy Eye also out: Hit DPS 19,745,000 before any click), and a click on High Voltage removes it. Add "Import the build again" to Q4. The same small risk in 9.3 (Q2 and Q3 change a gem and a ring and do not change them back) and 9.5 Q3 after Q2 (Ashes stays on).
+- 9.3 Q5 step 1: "Copy the ring ... in the Items tab of this build". The card shows the level 70 build, but the ring is in the level 92 build. Write "Import the level 92 build".
+- 9.3 Q3: "change its base type to Moonstone Ring" does not say how. I found no Base list for a finished item in PoB's code; with Edit, the learner must also replace the implicit line, or fire resistance does not move. (Not tested in the real window.)
+- 9.2 Q3: "Which one belongs in a test for a normal Pinnacle boss?" The key says neither. The question says that one does. Write "Does one of them belong...".
+- 9.2 worked example: "Its Full DPS is 376 times as high" does not say which groups are ticked (only Penance Brand). In Q2 the learner ticks Flame Dash too and gets 824,019, which is 430 times.
+- C8 question 2: the intro already says "The player spins with Cyclone, and each critical strike casts Forbidden Rite", and the other two choices are not in the Body Armour. The answer is given away. Remove "Cyclone" from the intro.
+
+### Too hard
+- 9.7 Q5: find eleven points to remove in a level 92 tree, with little loss. The lesson showed only how to add points after a jewel. No step says that one click also removes all points behind it, or where to start. Repair: name two or three branches to try.
+- 9.8 Q5: "Change one or two items" with no item named. The key uses Ashes of the Stars and Death Coil from the level 97 build. A new player has no way to pick. Repair: name these two as items to try.
+
+### Could not test
+- All tooltips and windows: hover text, Ctrl + click, copy and paste, "Craft item..." (the Type list should show "Flask: Utility"), the "Leftmost" slider, the Calcs tab "Required" lines, jewel sockets in the Items tab, the tree search box, the red warnings.
+- The pictures of the swap sheets and tiles. I read their data and ran the same changes in the engine.
+- Whether the course page resets PoB between questions (it cannot reset the learner's own PoB).
+- The C8 import code; I loaded builds/cases/08-forbidden-rite.xml.
+- The poe.ninja price in 9.8 Q5.
