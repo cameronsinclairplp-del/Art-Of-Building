@@ -1,0 +1,550 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.3",
+ "topic": 10,
+ "title": "Essences and fossils",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "e": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "77% increased Spell Damage",
+     "94% increased Spell Damage"
+    ]
+   ]
+  },
+  "t": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "77% increased Spell Damage",
+     "77% increased Spell Damage\nAdds 18 to 227 Lightning Damage to Spells"
+    ]
+   ]
+  },
+  "all": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  },
+  "at": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "",
+     "",
+     "attack"
+    ]
+   ]
+  },
+  "ca": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems",
+     "",
+     "caster"
+    ]
+   ]
+  },
+  "l": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "+67 to maximum Energy Shield",
+     "+174 to maximum Life"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An **essence** gives one modifier for sure. A **fossil** changes the modifier weights of whole tags.",
+  "more": [
+   "Both make a new rare item. The other modifiers are random, so nothing old is safe.",
+   "Use an essence when its one line is the line you want.",
+   "Use a fossil when your line has a tag that few other lines have."
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "One tag at a time",
+  "intro": "These are the prefixes of a Prophecy Wand with item level 84. Pick a tag, and see how much of the list has it.",
+  "alt": "Blocks for the prefixes of a Prophecy Wand. One button shows all of them, and four buttons show one tag each.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Tag",
+    "options": [
+     {
+      "label": "All",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        84,
+        "Prefix",
+        ""
+       ]
+      ],
+      "say": "This is the full list, without a fossil."
+     },
+     {
+      "label": "Attack",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        84,
+        "Prefix",
+        "",
+        "",
+        "attack"
+       ]
+      ],
+      "say": "These lines are useless for a spell. A fossil can make them rare."
+     },
+     {
+      "label": "Caster",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        84,
+        "Prefix",
+        "",
+        "",
+        "caster"
+       ]
+      ],
+      "say": "These lines are for spells. A fossil can make them heavy."
+     },
+     {
+      "label": "Mana",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        84,
+        "Prefix",
+        "",
+        "",
+        "mana"
+       ]
+      ],
+      "say": "Few lines, but heavy ones."
+     },
+     {
+      "label": "Gem",
+      "do": [
+       [
+        "pool",
+        "Prophecy Wand",
+        84,
+        "Prefix",
+        "",
+        "",
+        "gem"
+       ]
+      ],
+      "say": "Very few lines. The “+1” line is one of them."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Prefixes",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Weight",
+    "stat": "pool.total",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "What one essence is worth",
+  "lines": [
+   "Deafening Essence of Woe gives a wand “(83-94)% increased Spell Damage”.",
+   "Her wand has 77%. At 94%, Hit DPS rises by {e.hitDps % base.hitDps}.",
+   "But the essence also takes “+1 to Level”, Cast Speed and critical strike chance away."
+  ],
+  "result": "So an essence is for a new wand, and not for a wand that works."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "PoB lists every essence for the item that you edit. Find the one that the question names.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What does Deafening Essence of Zeal give a ring?",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and click “Add modifier...”.",
+      "Set Source to Essence. Find Deafening Essence of Zeal in the list."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Cast Speed"
+       },
+       {
+        "text": "Attack Speed"
+       },
+       {
+        "text": "Critical Strike Multiplier"
+       },
+       {
+        "text": "Mana Regeneration Rate"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Essence.lua"
+      }
+     },
+     "hint": "The same essence gives other lines on other items. Read the list for a ring.",
+     "why": "On a ring it gives “(15-16)% increased Cast Speed”. A ring can roll Cast Speed without an essence too, but then the line and its tier are luck. The essence gives a top roll each time."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "What does Deafening Essence of Woe give a helmet?",
+     "steps": [
+      "Items tab: edit “Victory Crest”, and click “Add modifier...”.",
+      "Set Source to Essence. Find Deafening Essence of Woe in the list."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Maximum Life"
+       },
+       {
+        "text": "Maximum Energy Shield"
+       },
+       {
+        "text": "Armour"
+       },
+       {
+        "text": "Spell Damage"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Essence.lua"
+      }
+     },
+     "hint": "The same essence gives other lines on other items. Read the list for a helmet.",
+     "why": "On a helmet it gives “+(52-58) to maximum Energy Shield”. On a wand the same essence gives Spell Damage. So read the list for the item that you craft."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Put the line of the essence on the ring, and type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+35 to Dex",
+         "+35 to Dexterity\n16% increased Cast Speed"
+        ]
+       ]
+      }
+     },
+     "ask": "“Twin Coil” gets the line of Deafening Essence of Zeal at 16%. What does Hit DPS become?",
+     "predict": "First write what else must rise with it.",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and add 16% increased Cast Speed.",
+      "Read Hit DPS and the mana cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}. Keep the other lines of the ring.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The mana cost rises from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second. She gets {now.manaRegenPerSecond|1} back, so she can pay it. One sure line on a cheap ring does this."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "16% increased Cast Speed",
+         "34% increased Lightning Damage"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "“Death Coil” loses 16% Cast Speed, and gets 34% increased Lightning Damage from Deafening Essence of Wrath. What does Hit DPS become?",
+     "predict": "First write which of the two lines you think is stronger.",
+     "steps": [
+      "Items tab: edit “Death Coil”. Change the line.",
+      "Read Hit DPS and the mana cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}. Keep the other lines of the ring.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}, and the mana cost falls too. She already has much increased damage, so more of it adds little. Cast Speed is worth more on this ring."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Read the worth of two sure lines. Then look for the line that this wand does not have yet.",
+   "versions": [
+    {
+     "ask": "You start a new wand with an essence. Which sure line is worth more: Deafening Essence of Woe, or Deafening Essence of Torment?",
+     "steps": [
+      "Edit “Storm Needle”: set Spell Damage to 94%. Read Hit DPS.",
+      "Undo it. Add “Adds 18 to 227 Lightning Damage to Spells”. Read Hit DPS."
+     ],
+     "key": "Essence of Woe at 94%: Hit DPS rises by {e.hitDps % base.hitDps}. Essence of Torment at its top: Hit DPS rises by {t.hitDps % base.hitDps}. The wand already has Spell Damage, so Woe only makes that line a little larger. It has no added damage, so Torment brings something new. But the wand has room for both: a new wand could have Torment and still roll Spell Damage. A full answer names Torment and says that the line is new. Two numbers without a reason are half."
+    }
+   ],
+   "guide": "… is worth more, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Follow the weights. What happens to a share when the rest of the list shrinks?",
+   "versions": [
+    {
+     "ask": "Aetheric Fossil makes caster lines heavier and attack lines lighter. Why does the “+1” line come more often with it?",
+     "steps": [
+      "Open [the calculator for this wand, with fossils](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=4&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJyYXJlIiwiaWYiOltdLCJpcCI6W1szOF1dLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose the Aetheric Fossil.",
+      "Read “Success chance”.",
+      "In the diagram, read how much weight the attack lines have."
+     ],
+     "key": "The “+1 to Level of all Lightning Spell Skill Gems” line has the caster tag, so its own weight grows. The attack lines weigh {at.pool.total} of {all.pool.total}, and they shrink. So the line is a larger part of a list with less waste. On the site, one try with the fossil hits 3.2% of the time: 1 out of 32 tries. A Chaos Orb needs 106 tries. The caster lines weigh {ca.pool.total}, so the other caster lines grow too, and the share does not grow ten times. A full answer names both sides: more weight for the line, and less for the rest."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Test the essence line in PoB before you pay for it. Look at the pool, not only at life.",
+   "versions": [
+    {
+     "ask": "Deafening Essence of Greed gives a Body Armour “+174 to maximum Life”. Would you use it in place of the +67 maximum Energy Shield on “Grey Mantle”?",
+     "steps": [
+      "Edit “Grey Mantle”. Change the line.",
+      "Read Life, Energy Shield, Effective Hit Pool and Physical Max Hit."
+     ],
+     "key": "No. Life rises from {base.life} to {l.life}, but energy shield falls from {base.energyShield} to {l.energyShield}. The flat line feeds the increased Energy Shield of the item, so it is worth more than its number. Effective Hit Pool falls by {l.effectiveHitPool % base.effectiveHitPool}, and Physical Max Hit falls from {base.maxHit.physical} to {l.maxHit.physical}. The essence would also roll all other lines again, and this armour carries three resistances. A full answer gives the pool before and after, and says no. A yes that only looks at life is wrong."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find one line on Craft of Exile that only an essence gives your weapon. Test it in PoB.",
+  "rule": "Test the sure line first. Then pay for the essence."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier"
+  },
+  {
+   "number": "2",
+   "from": "The name of a slot"
+  },
+  {
+   "number": "15",
+   "from": "PoB src/Data/Essence.lua: the bottom of the Cast Speed line for a ring"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/Essence.lua: the top of the Cast Speed line for a ring"
+  },
+  {
+   "number": "18",
+   "from": "PoB src/Data/Essence.lua: Essence of Torment on a wand"
+  },
+  {
+   "number": "32",
+   "from": "The same calculator result: 1 out of 32 tries"
+  },
+  {
+   "number": "34",
+   "from": "PoB src/Data/Essence.lua: the top of Essence of Wrath on a ring"
+  },
+  {
+   "number": "52",
+   "from": "PoB src/Data/Essence.lua: Essence of Woe on a helmet"
+  },
+  {
+   "number": "58",
+   "from": "PoB src/Data/Essence.lua: Essence of Woe on a helmet"
+  },
+  {
+   "number": "67",
+   "from": "The Energy Shield line of the Body Armour in the practice build"
+  },
+  {
+   "number": "77",
+   "from": "The Spell Damage of the wand in the practice build"
+  },
+  {
+   "number": "83",
+   "from": "PoB src/Data/Essence.lua: the bottom of the line of the essence"
+  },
+  {
+   "number": "84",
+   "from": "The item level of the wand in the diagram"
+  },
+  {
+   "number": "94",
+   "from": "PoB src/Data/Essence.lua: the top of the line of the essence"
+  },
+  {
+   "number": "106",
+   "from": "Craft of Exile calculator on 24 December 2026: the same wand with Chaos Orbs"
+  },
+  {
+   "number": "174",
+   "from": "PoB src/Data/Essence.lua: the top of Essence of Greed on a body armour"
+  },
+  {
+   "number": "227",
+   "from": "PoB src/Data/Essence.lua: Essence of Torment on a wand"
+  },
+  {
+   "number": "3.2",
+   "from": "Craft of Exile calculator on 24 December 2026: Prophecy Wand, item level 84, Aetheric Fossil"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Essence",
+   "meaning": "A currency that makes a rare item with one modifier that you know before."
+  },
+  {
+   "name": "Fossil",
+   "meaning": "A currency that makes a rare item with changed modifier weights. It makes some tags heavier and others lighter."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Essence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Essence.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Essence",
+   "url": "https://poedb.tw/us/Essence"
+  },
+  {
+   "name": "poedb: Aetheric Fossil",
+   "url": "https://poedb.tw/us/Aetheric_Fossil"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Prophecy Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Wand6.webp",
+   "alt": "Prophecy Wand"
+  },
+  {
+   "name": "Deafening Essence of Woe",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Woe7.webp",
+   "alt": "Deafening Essence of Woe"
+  },
+  {
+   "name": "Deafening Essence of Zeal",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Zeal7.webp",
+   "alt": "Deafening Essence of Zeal"
+  },
+  {
+   "name": "Deafening Essence of Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Wrath7.webp",
+   "alt": "Deafening Essence of Wrath"
+  },
+  {
+   "name": "Deafening Essence of Torment",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Torment7.webp",
+   "alt": "Deafening Essence of Torment"
+  },
+  {
+   "name": "Aetheric Fossil",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Delve/AethericFossil.webp",
+   "alt": "Aetheric Fossil"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  },
+  {
+   "name": "Deafening Essence of Greed",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Greed7.webp",
+   "alt": "Deafening Essence of Greed"
+  }
+ ]
+}
