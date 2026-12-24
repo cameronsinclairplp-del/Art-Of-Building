@@ -11,7 +11,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Bandit quest | none yet |
 | Major God | none yet |
 | Minor God | none yet |
-| Time spent stationary | 1.5 |
+| Time spent stationary | 1.5, 5.2 |
 | Always on Full Energy Shield | none yet |
 | EHP calc unlucky | none yet |
 

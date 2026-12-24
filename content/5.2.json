@@ -1,0 +1,439 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.2",
+ "topic": 5,
+ "title": "Maximum hit",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "fire1": {
+   "do": [
+    [
+     "typeModifier",
+     "+1% to maximum Fire Resistance"
+    ]
+   ]
+  },
+  "l93": {
+   "do": [
+    [
+     "level",
+     93
+    ]
+   ]
+  },
+  "moving": {
+   "do": [
+    [
+     "config",
+     "conditionStationary",
+     0
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The maximum hit is the largest single hit that she survives, and each damage type has its own number.",
+  "more": [
+   "Life and energy shield raise all five numbers.",
+   "A resistance raises one of them. Armour raises only the physical one.",
+   "So the lowest maximum hit shows what kills her first.",
+   "PoB shows the five numbers on the side bar."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "compare": "last",
+  "title": "Which layer moves which number?",
+  "intro": "This is the level 70 build. Switch the gem and add one line. See which maximum hits move, and which ones stay.",
+  "alt": "The physical, fire, cold and chaos maximum hit of the level 70 build with and without Arctic Armour, and with one more modifier.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Arctic Armour",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Arctic Armour"
+       ]
+      ],
+      "say": "Arctic Armour works against physical and fire hits, while she stands still. Without it, all numbers are near each other."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "Physical and fire are higher now. Cold and chaos moved only a little."
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "One more line",
+    "options": [
+     {
+      "label": "None",
+      "do": [],
+      "say": "The build as it is."
+     },
+     {
+      "label": "Life",
+      "do": [
+       [
+        "typeModifier",
+        "+100 to maximum Life"
+       ]
+      ],
+      "say": "All four numbers rise. Life works against everything."
+     },
+     {
+      "label": "Chaos Resistance",
+      "do": [
+       [
+        "typeModifier",
+        "+30% to Chaos Resistance"
+       ]
+      ],
+      "say": "Only the chaos number rises."
+     },
+     {
+      "label": "Armour",
+      "do": [
+       [
+        "typeModifier",
+        "+2000 to Armour"
+       ]
+      ],
+      "say": "Only the physical number rises."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Physical",
+    "stat": "maxHit.physical"
+   },
+   {
+    "label": "Fire",
+    "stat": "maxHit.fire"
+   },
+   {
+    "label": "Cold",
+    "stat": "maxHit.cold"
+   },
+   {
+    "label": "Chaos",
+    "stat": "maxHit.chaos"
+   }
+  ]
+ },
+ "example": {
+  "title": "Five numbers of the level 92 build",
+  "lines": [
+   "Fire {base.maxHit.fire}. Chaos {base.maxHit.chaos}. Physical {base.maxHit.physical}. Cold and lightning are near fire.",
+   "Physical is the lowest, because no resistance cap helps there.",
+   "A fire hit of 50,000 does not kill her. A physical hit of 25,000 does."
+  ],
+  "result": "So look at the lowest number first."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Phys Max Hit",
+    "number": "base.maxHit.physical"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the damage type with the lowest maximum hit. Read all five numbers on the side bar.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "In this build, which damage type has the lowest maximum hit?",
+     "steps": [
+      "Read the five lines “… Max Hit” on the side bar.",
+      "Compare the lowest two."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Physical"
+       },
+       {
+        "text": "Chaos"
+       },
+       {
+        "text": "Fire"
+       },
+       {
+        "text": "Lightning"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://www.poewiki.net/wiki/Resistance"
+      }
+     },
+     "hint": "One of her resistances is below zero.",
+     "why": "Her chaos resistance is {now.resist.chaos}%, so a chaos hit does more than its full damage. The chaos maximum hit is only {now.maxHit.chaos}. The physical one is {now.maxHit.physical}."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "In this build, which damage type has the lowest maximum hit?",
+     "steps": [
+      "Read the lines “… Max Hit” on the side bar. “Elemental” stands for fire, cold and lightning together.",
+      "Compare the lowest two."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Chaos"
+       },
+       {
+        "text": "Cold"
+       },
+       {
+        "text": "Physical"
+       },
+       {
+        "text": "Lightning"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://www.poewiki.net/wiki/Armour"
+      }
+     },
+     "hint": "This build has a good chaos resistance.",
+     "why": "The physical maximum hit is {now.maxHit.physical}. Chaos is {now.maxHit.chaos}, because the chaos resistance is {now.resist.chaos}%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new number for fire. The setting says how long she stands still.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "conditionStationary",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Set “Time spent stationary” to 0. What does her fire maximum hit become?",
+     "predict": "Before you change it, write which of the five numbers you expect to move.",
+     "steps": [
+      "Configuration tab: set “Time spent stationary” to 0.",
+      "Read Elemental Max Hit. PoB shows one line when fire, cold and lightning are equal.",
+      "Read Phys Max Hit. Then set the box to 1 again."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire maximum hit"
+     },
+     "hint": "It must be lower than {base.maxHit.fire}, and equal to cold and lightning.",
+     "why": "The fire maximum hit falls by {now.maxHit.fire % base.maxHit.fire}. The physical one falls to {now.maxHit.physical}. Arctic Armour gives less damage from both, but only while she stands still. So the higher number is true only between two steps."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "conditionStationary",
+         0
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Set “Time spent stationary” to 0. What does Phys Max Hit become?",
+     "predict": "Before you change it, write which of the five numbers you expect to move.",
+     "steps": [
+      "Configuration tab: set “Time spent stationary” to 0.",
+      "Read Phys Max Hit and Fire Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.physical",
+      "label": "Phys Max Hit"
+     },
+     "hint": "It must be lower than {before.maxHit.physical}.",
+     "why": "The physical maximum hit falls by {now.maxHit.physical % before.maxHit.physical}. Arctic Armour works only while she stands still. When she walks, she has the lower number."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give the change of all five numbers for both choices, in per cent. Then name the one that you take.",
+   "versions": [
+    {
+     "ask": "She can take a point with “+1% to maximum Fire Resistance”, or reach level 93. Which one helps her more?",
+     "steps": [
+      "Configuration tab: type “+1% to maximum Fire Resistance” in Custom Modifiers. Read the five numbers, and delete the line.",
+      "Set the character level to 93. Read the five numbers again."
+     ],
+     "key": "The point: fire maximum hit {fire1.maxHit.fire}, which is {fire1.maxHit.fire % base.maxHit.fire} more, and nothing else moves. Level 93: physical {l93.maxHit.physical} ({l93.maxHit.physical % base.maxHit.physical} more), and fire {l93.maxHit.fire} ({l93.maxHit.fire % base.maxHit.fire} more). So the point gives much more, but only against fire. Fire is already her highest number. The lowest one is physical, and the point does nothing there. So neither one repairs what kills her. The point passes with the reason of a fire boss. The level passes with the reason that it helps against everything and also gives a passive point. The best answer says that her next step must raise the physical number."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name the second layer that works on fire. Use a test to prove it.",
+   "versions": [
+    {
+     "ask": "Fire and cold resistance are equal. Why is the fire maximum hit still higher than the cold one?",
+     "steps": [
+      "Compare Fire Resistance and Cold Resistance on the side bar.",
+      "Configuration tab: set “Time spent stationary” to 0. Read Elemental Max Hit."
+     ],
+     "key": "Both resistances are {base.resist.fire}%. The fire maximum hit is {base.maxHit.fire} and the cold one is {base.maxHit.cold}. With “Time spent stationary” on 0, both are {moving.maxHit.fire}. So something works on fire only while she stands still. That is Arctic Armour: its line says less Fire Damage taken while stationary. It multiplies with the resistance. A full answer names Arctic Armour, and says that two layers multiply."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give the two numbers and one guess at the reason. You can test it in the next lessons.",
+   "versions": [
+    {
+     "runs": {
+      "rf": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "The Righteous Fire build has a lot of Armour. Why is its physical maximum hit still so far below its chaos one?",
+     "steps": [
+      "Read Total Life, Armour and the five maximum hits.",
+      "Compare the chaos resistance with the physical damage reduction."
+     ],
+     "key": "It has {rf.life} life and {rf.raw.Armour} Armour. The physical maximum hit is {rf.maxHit.physical}, and the chaos one is {rf.maxHit.chaos}, with {rf.resist.chaos}% chaos resistance. A resistance takes the same share from every hit. Armour takes a smaller share when the hit is larger, and the maximum hit is a very large hit. So Armour helps little there. A good guess that names the size of the hit passes. Lesson 5.4 shows the law with numbers."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read your five maximum hits in PoB. Name the lowest one.",
+  "rule": "Repair the lowest maximum hit first. A higher one does not save you."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The value of the test"
+  },
+  {
+   "number": "1",
+   "from": "The value in the practice build, and the size of the modifier"
+  },
+  {
+   "number": "30",
+   "from": "The size of the test modifier"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "93",
+   "from": "One level more than the build"
+  },
+  {
+   "number": "100",
+   "from": "The size of the test modifier"
+  },
+  {
+   "number": "2000",
+   "from": "The size of the test modifier"
+  },
+  {
+   "number": "50,000",
+   "from": "A hit below the fire maximum hit"
+  },
+  {
+   "number": "25,000",
+   "from": "A hit above the physical maximum hit"
+  },
+  {
+   "number": "5.4",
+   "from": "The number of the lesson"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Arctic Armour",
+   "url": "https://poedb.tw/us/Arctic_Armour"
+  },
+  {
+   "name": "Wiki: Damage reduction",
+   "url": "https://www.poewiki.net/wiki/Damage_reduction"
+  }
+ ],
+ "options": [
+  "Time spent stationary"
+ ],
+ "pictures": [
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  }
+ ]
+}
