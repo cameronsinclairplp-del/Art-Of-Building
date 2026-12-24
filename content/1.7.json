@@ -181,7 +181,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -262,7 +262,8 @@
       "Click the Tree tab. Click the Search box at the bottom.",
       "Type Deep Wisdom. PoB puts a ring on the point.",
       "Click the ringed point. PoB takes the path to it too.",
-      "Read Total Life on the side bar. Look at the points used too."
+      "Read Total Life on the side bar. Look at the points used too.",
+      "Click Deep Wisdom again. Click the small point on the way too, so both are gone."
      ],
      "answer": {
       "number": "now.life",
@@ -293,7 +294,8 @@
       "Click the Tree tab. Click the Search box at the bottom.",
       "Type Deep Wisdom. PoB puts a ring on the point.",
       "Click the ringed point. PoB takes the path to it too.",
-      "Read Total Life on the side bar. Look at the points used too."
+      "Read Total Life on the side bar. Look at the points used too.",
+      "Click Deep Wisdom again. Click the small point on the way too, so both are gone."
      ],
      "answer": {
       "number": "now.life",
@@ -314,7 +316,7 @@
       "Import the build of this lesson again.",
       "Take Fire Walker. Write down Hit DPS, Effective Hit Pool and the points used.",
       "Click it again to drop it.",
-      "Do the same with Deep Wisdom and its path."
+      "Do the same with Deep Wisdom. Then drop it, and the small point on its way."
      ],
      "key": "Fire Walker costs {fire.points - base.points} point: Hit DPS {fire.hitDps}, a rise of {fire.hitDps % base.hitDps}. The Effective Hit Pool stays. Deep Wisdom costs {wise.points - base.points} points: Effective Hit Pool {wise.effectiveHitPool}, a rise of {wise.effectiveHitPool % base.effectiveHitPool}. Hit DPS stays. Divide each rise by its points. Deep Wisdom still gives more for each point, and with {base.life} life she needs defence. So Deep Wisdom comes first. Fire Walker passes too, if the reason is damage and the answer uses the numbers and the cost."
     }
@@ -328,7 +330,7 @@
     {
      "ask": "Take the notable Lord of the Dead. Hit DPS stays at {lord.hitDps}, and Total Life stays at {lord.life}. Why does it give nothing here?",
      "steps": [
-      "In the Tree tab, search for Lord of the Dead.",
+      "Import the build of this lesson again. In the Tree tab, search for Lord of the Dead.",
       "Hold the pointer over the point, and read its lines.",
       "Click it. Read Hit DPS and Total Life.",
       "Click it again to drop it. Drop the point on the way too."
@@ -357,15 +359,15 @@
        ]
       }
      },
-     "ask": "Which point, one step from her path, gives the most Hit DPS at level {before.level}? What does it take away?",
+     "ask": "Leave the masteries out. Which point, one step from her path, gives the most Hit DPS at level {before.level}? What does it take away?",
      "steps": [
-      "Import the build of this card. In the Tree tab, tick “Show Node Power:”.",
+      "Import this build. In the Tree tab, tick “Show Node Power:”.",
       "Set the two boxes beside it to 5 and to Hit DPS.",
-      "Click “Show Power Report”, then the word Points above the list.",
-      "The first row is the answer. Click it.",
+      "Click “Show Power Report”. Remove the tick at “Show Masteries:”.",
+      "Click the word Points above the list. The first row is the answer. Click it.",
       "Take it. Read its lines."
      ],
-     "key": "The point is the keystone Roiling Tempest. Hit DPS rises from {before.hitDps} to {now.hitDps}, which is {now.hitDps % before.hitDps}. It takes away all damage that is not lightning. Her spell deals only lightning damage at this level, so she loses nothing. At level {base.level} she also deals fire and cold damage, and there the same keystone makes Hit DPS fall to {tempest.hitDps}. A full answer names Roiling Tempest, and says that she can no longer deal fire, cold, physical or chaos damage."
+     "key": "The point is the keystone Roiling Tempest. Hit DPS rises from {before.hitDps} to {now.hitDps}, which is {now.hitDps % before.hitDps}. It takes away all damage that is not lightning. Her spell deals only lightning damage at this level, so she loses nothing. At level {base.level} she also deals fire and cold damage, and there the same keystone makes Hit DPS fall to {tempest.hitDps}. A full answer names Roiling Tempest, and says that she can no longer deal fire, cold, physical or chaos damage. The mastery Elemental Mastery gives more, but the question leaves masteries out."
     }
    ]
   }
