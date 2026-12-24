@@ -25,8 +25,8 @@ export function look(path, runs) {
   return v;
 }
 
-// A sum uses the numbers as the learner sees them, so that he can check it by hand.
-const seen = n => (Math.abs(n) >= 100 ? Math.round(n) : Math.round(n * 10) / 10);
+// A sum uses the numbers as the learner sees them, so that he can check it by hand. "|1" shows them with one decimal.
+const seen = (n, f) => { const d = Math.max(Math.abs(n) >= 100 ? 0 : 1, Number(f) || 0); return Math.round(n * 10 ** d) / 10 ** d; };
 
 export function work(expr, runs) {
   const [sum, f] = expr.split('|').map(s => s.trim());
@@ -34,7 +34,7 @@ export function work(expr, runs) {
   if (!m) return show(look(sum, runs), f);
   const a = look(m[1], runs), b = look(m[3], runs);
   if (m[2] === '%') { const p = Math.abs(a / b - 1) * 100; return show(p, f ?? (p < 9.95 ? undefined : 0)) + '%'; }
-  return show({'+': seen(a) + seen(b), '-': seen(a) - seen(b), '*': a * b, '/': a / b}[m[2]], f);
+  return show({'+': seen(a, f) + seen(b, f), '-': seen(a, f) - seen(b, f), '*': a * b, '/': a / b}[m[2]], f);
 }
 
 export const fill = (text, runs) => text.replace(PLACE, (_, e) => work(e, runs));
