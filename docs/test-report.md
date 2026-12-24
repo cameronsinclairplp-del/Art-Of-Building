@@ -196,3 +196,35 @@ Answers that matched the key: 44 of 44 (every number and choice). Problems in wr
 - 6.7 q3 and the trade advice: prices on the trade site.
 - What flask charges and golem buffs do in the game.
 - The See it move totals of 6.9 (the screen text shows no numbers for each choice), and the app's buttons.
+
+## Topic 7: Level plan
+Lessons done: 7.1, 7.2, 7.3, 7.4. Case study: none.
+Answers that matched the key: 26 of 28.
+All 16 number and choice answers matched (both versions). The 2 differences are 7.1 Q3 (I chose Oak) and 7.4 Q5 (I gave only part). The values on the four practice build screens came out in the engine.
+
+### Wrong
+- 7.3, "Put one line on the map", "Enemy is Hexproof?": the text says "Slower: her curses do nothing". On the level 97 build the line is also more dangerous. Effective Hit Pool falls from 589,627 to 314,250 and the lowest elemental maximum hit from 59,494 to 48,190, both shown on the same screen (Enfeeble no longer works). Repair: say that she is slower and also takes harder hits, because one of her curses protects her.
+- 7.2, Q1 version 1, the reason text: "If you forget it, all of your resistances in PoB are too high." This is false. PoB's default is Act 10 (-60%), as version 2 of the same question says, so a forgotten option makes resistances too low for a level 36 character. Repair: "too low".
+- 7.2, Q3 (Lunaris or Solaris): the key says Solaris is better for a boss. Its gain in elemental maximum hit holds only "if you haven't been Hit Recently". With "been Hit Recently" ticked on the level 70 build (likely in a boss fight): Lunaris pool 41,765 and fire maximum hit 43,251; Solaris 38,743 and 40,656 (no gain at all). The steps also never set Nearby Enemies to 1 for Solaris, so its physical bonus does not show, and the learner sees Lunaris with the higher pool (40,783 against 39,996). Repair: accept both with a reason about being hit, or add both ticks to the steps and write the key again.
+- 7.2, "The two marks of the story", "After Act 5": "The first mark costs her nothing." The same screen shows Effective Hit Pool fall from 2,312 to 2,187 (chaos resistance goes from 30 to 0). Repair: "Her elemental resistances stay at the cap."
+- 7.1, worked example: "Only the gem goes to level 6" for the level 1 character. A level 1 character cannot use gem level 6; it needs level 16 (PoB gem data). At level 12, the level in the line above, the highest is 5. Repair: compare at level 16 with gem level 6, or use gem level 5 at level 12.
+- 7.3 Q4, 7.4 Q1 version 1, 7.4 Q5: the steps need a build whose code the question does not give. 7.3 Q4 ("Test the line in both builds") gives only the level 70 code, and a first-time learner has not yet had the level 92 code in this lesson. 7.4 Q1 version 1 ("Import both builds") gives only the level 97 code. 7.4 Q5 gives only the level 36 code but also needs level 70 and level 92. (Seen in src/Question.tsx: one Copy button for each question.) Repair: a Copy button for each build that a question needs.
+
+### Unclear
+- 7.1 Q4: the question says "no number of this build moves", and step 3 then asks for the numbers in brackets. These do move: each rises by 15 (39/34/57 to 54/49/72). Repair: "no resistance or maximum hit moves".
+- 7.2 Q5: step 3 says "Compare the two gains", but the swap in step 2 is a loss (14,026 against 16,174; gem level 10 gives 25,860). The line "Use the level that the gem needs" is not clear, and the key also uses a swap at level 10 (22,795) that no step asks for.
+- 7.1 and 7.2: 7.1 says to raise the gem each time, but the course's own level 36 build holds Lightning Tendrils of Eccentricity at level 6, when level 36 allows 11. No text says why.
+- 7.2 Q3 and Q4: "Pantheon", "Major God" and "Minor God" are not explained, and no text says how she gets a god. PoB also counts the upgrade lines of each god, which need captured map bosses. The Tukohama life regeneration (Q4) and the elemental lines of Lunaris and Solaris (Q3) are upgrades, so she does not have them at levels 35 to 68, the stage of this lesson.
+- 7.3, "Cannot Regen": the text names only mana. On the level 97 build her energy shield regeneration also goes to 0 (from about 1,027).
+- 7.3 Q5, key: "she is still far stronger than the level 70 build". Her pool is larger (70,713 against 38,743), but the lowest elemental maximum hit is lower (29,909 against 32,525), and step 3 asks the learner to compare exactly that. Repair: say that she has more damage and pool, but a smaller elemental maximum hit than the level 70 build without map lines.
+- 7.3 Q4 and 7.4 see-it-move: "Hex" is never taught. 3.8 teaches Curse and Mark only. Q4 depends on knowing that a Hex and a Mark differ.
+- 7.3: "red map" is not explained (Q1 reason text). "Prefix" and "suffix" are used before the crafting topics explain them.
+- 7.3, "In your game": "When only one line is bad, use an orb and roll the map again." It is not clear what to do with two bad lines, or why one is a special case.
+
+### Too hard
+- 7.1 Q3: the key prefers "Kill all" because a point can be moved later and Oak's life is a fixed amount. Nothing in the lesson teaches this. From the numbers alone a new player picks Oak (930 life against 909).
+
+### Could not test
+- Hover texts (Bandit options, gods, map lines) and the text of Summon Stone Golem of Safeguarding.
+- The layout in PoB and on the site: the Import/Export window, where the tree list and the boxes are, and the "Clear the box" step.
+- In-game facts that PoB does not hold: whether the bandit choice can never be changed, and how a map is rolled again.

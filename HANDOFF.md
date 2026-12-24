@@ -36,7 +36,7 @@ Step 19: 14 test learners, one for each topic.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 19 is in progress. docs/test-report.md has the parts of these topics: 1, 2, 3, 4, 5, 6. Start an agent only for a topic that is not in this list.
+Step 19 is in progress. docs/test-report.md has the parts of these topics: 1, 2, 3, 4, 5, 6, 7. Start an agent only for a topic that is not in this list.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
