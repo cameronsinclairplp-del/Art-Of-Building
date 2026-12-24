@@ -295,6 +295,34 @@ Answers that matched the key: 60 of 64.
 - The C8 import code; I loaded builds/cases/08-forbidden-rite.xml.
 - The poe.ninja price in 9.8 Q5.
 
+## Topic 10: Craft methods
+Lessons done: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8. Case study: C9.
+Answers that matched the key: 62 of 64.
+(Differences: 10.8 question 2 version 1, a course fault, see below. C9 question 1: my own unchecked guess; the key agrees with the tree data.)
+
+Checked in the engine: every number question, every PoB compare step, the "See it move" item changes of 10.4, 10.5, 10.7 and 10.8, the practice build values, C9.
+Checked on Craft of Exile in a headless browser: the weights of 10.1 question 1 (40 and 150), totals at item level 68 and 55 (121 and 101), ring generation, Alteration (1 in 352) and Chaos (1 in 106), Aetheric (1 in 32), Harvest (1 in 39 and 1 in 78), Bestiary and Misc lines, the helmet influence lines. All match the keys (68 gives 121, key 122, inside 2%).
+
+### Wrong
+- 10.8, question 2, version 1: the steps do not lead to the key. PoB "Corrupt..." REPLACES the implicit modifier of the wand ("(36-40)% increased Spell Damage"). Following the steps gives Hit DPS 5,902,520. The key is 6,230,430 (it keeps the old implicit and adds the new one). That is 5.6% apart, outside 2%, so a learner who does it right is marked wrong. The game does the same (poedb Vaal Orb: "Change the implicit to a special Vaal Implicit"; PoB ItemsTab.lua corruptItem wipes the implicit lines). Repair: run "q" with the base implicit removed, and say on the screen that the old implicit goes.
+- 10.8, "See it move", idea and why texts: all values keep the base implicit, so they are too high. With the implicit replaced (from 5,578,230): +1 Level 5,902,520 (+5.8%, not +11.7%); 16% Cast Speed 5,709,500 (+2.4%, not +8%); +28% multiplier 5,523,690 (a LOSS of 1.0%, but the text says "A good line"); 10% penetration 5,694,270 (+2.1%); 16% critical chance 5,284,610 (-5.3%, the text says only that a spell gets nothing). No text says that the old implicit is lost. This is the main risk of a Vaal Orb on a base with a good implicit. Repair: remove the base implicit in each run and teach the replacement in the idea.
+- 10.8, question 3 key: "The best result for the wand: Hit DPS rises by 12%... The wand gains more at best" is false. It is +5.8%, which is less than the gem (+7.7%). The choice of the gem stays right, but the reason and the model answer are wrong. Step 1 "Add +1 to Level to the wand as an implicit modifier" also gives two different numbers: "Corrupt..." 5,902,520, "Add Implicit..." 6,230,430.
+- 10.7, question 2, version 1: the ring cannot exist. "Twin Coil" already has two suffixes (+35 Dexterity, +23% Chaos Resistance). The steps add two more suffixes (16% Cast Speed, 47% Mana Regeneration Rate), so it has four. 10.2 teaches three at most. No recombinator can make this. Repair: the new lines replace Dexterity and Chaos Resistance (run the numbers again), or add only one line beside them.
+- 10.3, question 4, "What this asks": "What happens to a share when the rest of the list shrinks?" The list does not shrink, it grows. Aetheric multiplies caster lines by 10 (the site shows 81900 (8190) for Spell Damage, x10) and the "+1" line is a caster line. The main cause is that its own weight grows 10 times; the attack lines (14,330) shrinking is small beside caster lines going from 31,600 to about 316,000. The key says the weight grows, so the screen hint leads away from the key. Repair: "What happens to a share when one line gets much heavier?"
+- 10.6, question 1, both versions, step 1: "Look at the two lists for implicit modifiers." PoB has no such two lists in the item editor (it has drop-down lists only for prefixes and suffixes). The Exarch and Eater lists are inside "Add Implicit...", under "Source". Repair: "click Add Implicit..., set Source to Searing Exarch, then to Eater of Worlds". Read in PoB code (AddImplicitPopup.lua), not clicked.
+
+### Unclear
+- 10.1, question 3: "She wants a better wand. Which line do you chase" offers the "+1" line, but her wand (Storm Needle) already has it. So there is nothing to chase there. The steps compare the gain of better Spell Damage (+4.4%) with the loss of a line that she keeps (-9.7%). Repair: ask about a new wand, or which of the two lines matters more.
+- 10.3, question 4, step 3: "In the diagram, read how much weight the attack lines have." Step 1 opened Craft of Exile, and I saw no diagram on that page. The lesson's own "See it move" seems to be meant. Say so.
+- 10.1, question 4, step 2: "Site: choose a Two-Stone Ring" has no link and no step for how to change the item base. The Two-Stone Ring link comes only in question 5.
+
+### Too hard
+- 10.4, question 4: it turns on the Orb of Scouring, and no lesson says what that orb does (the word is only in 10.4). Step 2 asks the learner to "say what an Orb of Scouring does without the line". Repair: add one line: "An Orb of Scouring removes all modifiers."
+
+### Could not test
+- Clicks and looks inside the PoB window: the "Add modifier..." and "Corrupt..." lists, the colours of crafted and fractured lines, the pointer texts on C9 (read from code and data only).
+- Game facts that need the game: the bench price in the 10.4 question 4 key (4 Divine Orbs and 1 Sacred Orb), Bestiary imprint use, recombinator results.
+
 ## Topic 11: Craft projects
 Lessons done: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8. Case study: C10.
 Answers that matched the key: 40 of 40.
