@@ -180,8 +180,16 @@ async function pages(scheme) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage();
   page.on('console', m => m.type() === 'error' && problem(`pages ${scheme}: console: ${m.text()}`)); page.on('pageerror', e => problem(`pages ${scheme}: ${e.message}`));
   try {
-    for (const p of ['decks', 'cases', 'checks', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p}.png`), fullPage: true}); }
+    for (const p of ['decks', 'cases', 'checks', 'exams', 'exam/1', 'exam/2', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p.replace('/', '-')}.png`), fullPage: true}); }
     await page.goto(`${SITE}#/decks`); await page.getByRole('button', {name: 'Copy for Quizlet'}).first().click(); await page.getByText(/^Copied \d+ cards/).waitFor({timeout: 8000});
+    // An exam: he names a skill, hands in the build, and marks the exam as passed.
+    await page.goto(`${SITE}#/exams`); await page.getByRole('link', {name: 'Open exam 2'}).click(); await page.getByRole('heading', {level: 1, name: 'Any skill that you choose today'}).waitFor();
+    const copied = async name => { let text; await alone(async () => { await page.getByRole('button', {name, exact: true}).click(); await page.getByText(/^Copied/).last().waitFor(); text = await page.evaluate(() => navigator.clipboard.readText()); }); return text; };
+    await page.getByLabel('The skill that you choose').fill('Freezing Pulse'); if (!(await copied('Copy the skill for Claude')).includes('Freezing Pulse')) problem(`exam ${scheme}: the first text leaves out the skill`);
+    await page.getByLabel('Your PoB build code').fill('my-build-code'); await page.getByLabel('The cause of each tick').fill('Shocked: my skill shocks');
+    const text = await copied('Copy the exam for Claude'); for (const w of ['my-build-code', 'my skill shocks', 'Freezing Pulse', '1,300,000', 'docs/EXAMS.md']) if (!text.includes(w)) problem(`exam ${scheme}: the copied text leaves out ${w}`);
+    for (const x of await page.evaluate(look)) problem(`exam ${scheme}: ${x}`); await page.reload(); if (await page.getByLabel('Your PoB build code').inputValue() !== 'my-build-code') problem(`exam ${scheme}: a reload loses the answers`);
+    await page.getByRole('button', {name: 'I passed exam 2'}).click(); await page.goto(`${SITE}#/exams`); await page.getByText('Passed', {exact: true}).waitFor(); console.log(`exam works in ${scheme}`);
     if (live.length > 1) { // A finished lesson gives the next one a warm-up, with version 2 of a question that he missed.
       const [old, now] = live, l = json(join(ROOT, `src/made/lessons/${old}.json`)), v = l.questions[1].versions[1], miss = {tries: ['1'], mark: 'W'}, ok = {tries: ['1'], mark: 'R'};
       await page.evaluate(([id, a]) => localStorage.setItem('art-of-building', JSON.stringify({done: {[id]: 1}, answers: {[id]: a}})), [old, [ok, miss]]);

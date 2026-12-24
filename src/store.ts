@@ -6,9 +6,9 @@ export type Answer = {tries: string[]; mark?: Mark; predict?: string; text?: str
 export type Note = {lesson: string; screen: string; text: string};
 export type State = {
   answers: Record<string, Answer[]>; codes: Record<string, string>; done: Record<string, number>; at: Record<string, number>;
-  notes: Note[]; warm: Record<string, {when: number; mark: Mark}>; guide: Record<string, string>; checks: Record<string, Answer[]>; mode: 'system' | 'light' | 'dark';
+  notes: Note[]; warm: Record<string, {when: number; mark: Mark}>; guide: Record<string, string>; checks: Record<string, Answer[]>; exams: Record<string, Record<string, string>>; mode: 'system' | 'light' | 'dark';
 };
-const KEY = 'art-of-building', empty: State = {answers: {}, codes: {}, done: {}, at: {}, notes: [], warm: {}, guide: {}, checks: {}, mode: 'system'};
+const KEY = 'art-of-building', empty: State = {answers: {}, codes: {}, done: {}, at: {}, notes: [], warm: {}, guide: {}, checks: {}, exams: {}, mode: 'system'};
 const isState = (x: unknown): x is Partial<State> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const read = (): State => { try { const x = JSON.parse(localStorage.getItem(KEY) || '{}'); return {...empty, ...(isState(x) ? x : {})}; } catch { return empty; } };
 let state = read();

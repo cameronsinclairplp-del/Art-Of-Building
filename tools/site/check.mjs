@@ -4,7 +4,7 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {inflateSync} from 'node:zlib';
 import {lessons, cases, markingOf, runAll, buildCode, coverage, course, json, ROOT, CONTENT} from './files.mjs';
-import {problems, caseProblems, checkProblems, together} from './gate.mjs';
+import {problems, caseProblems, checkProblems, examProblems, together} from './gate.mjs';
 import {prove, CASE_BREAKS} from './broken.mjs';
 
 let bad = 0;
@@ -35,6 +35,8 @@ for (const file of new Set([...studies.map(c => c.file), ...good.flatMap(l => [l
 for (const f of readdirSync(join(ROOT, 'public/decks'))) readFileSync(join(ROOT, 'public/decks', f), 'utf8').trim().split(/\r?\n/).forEach((line, i) => { if (!/^[^\t]*\S[^\t]*\t[^\t]*\S[^\t]*$/.test(line)) report(`public/decks/${f}`, [`line ${i + 1} is not a question, one tab and an answer`]); });
 
 if (CONTENT === join(ROOT, 'content')) {
+  report('content/exams.json', examProblems(json(join(CONTENT, 'exams.json'))));
+  { const copy = json(join(CONTENT, 'exams.json')); copy.exams[0].marks[1][1] = '4,000,000'; const p = examProblems(copy); if (!p.length) report('the gate', ['it does not stop an exam with another mark than docs/SPEC.md']); else console.log(`  stopped: an exam with a wrong mark -> ${p[0]}`); }
   const ids = found.map(x => x.lesson.id), topics = course().topics; report('content/course.json', checkProblems(ids));
   // Broken copies of a topic check: the gate must stop each one.
   const broken = change => { const copy = structuredClone(topics); change(copy.find(t => t.check).check); return checkProblems(ids, copy); };

@@ -170,6 +170,21 @@ export function caseProblems(c, marking, fresh) {
   return bad;
 }
 
+/** Everything that is wrong with the two exams. The marks must be the marks of docs/SPEC.md. */
+export function examProblems(x) {
+  const spec = /<exams>([\s\S]*?)<\/exams>/.exec(readFileSync(join(ROOT, 'docs/SPEC.md'), 'utf8'))[1], all = [], add = (at, t, max = 25) => all.push({at, t, max});
+  // The spec writes 5 million and 1.3 million. The page writes the number in full.
+  const said = spec.replace(/([\d.]+) million/g, (_, n) => (Number(n) * 1e6).toLocaleString('en-US')), bad = [];
+  x.rules.forEach(t => add('rule', t)); add('after', x.after);
+  for (const e of x.exams) {
+    const at = `exam ${e.id}`, part = said.split(/(?=Exam \d:|Both exams:)/).find(t => t.startsWith(`Exam ${e.id}:`));
+    for (const t of [e.title, e.lead, e.first?.text, e.first?.label, ...e.boxes.flatMap(b => b.slice(1))]) if (t) add(at, t);
+    e.steps.forEach(t => add(`${at} step`, t, 20));
+    for (const [k, v] of e.marks) { const n = /[\d,]+/.exec(v)[0]; if (!part?.includes(n)) bad.push(`${at}: the mark ${k} is ${n}, and docs/SPEC.md says something else`); }
+  }
+  return [...bad, ...wording(all, new Set(['75', '92', '80', '2']))];
+}
+
 /** Everything that is wrong with the topic checks in content/course.json. ids are the live lessons. A topic with fewer than five lessons uses a lesson for two questions. */
 export function checkProblems(ids, topics = map.topics) {
   const bad = [];

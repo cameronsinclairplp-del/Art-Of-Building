@@ -57,6 +57,12 @@ export function caseMark(c: Case) {
 ${c.written.map((w, i) => `Written ${i + 1}. ${w.ask}${w.about ? `\nWhat this asks: ${w.about}` : ''}\nMy answer: ${s.w[i]?.trim() || '(empty)'}`).join('\n\n')}\n\nMARKING RULES\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n\nFACTS FROM THE ENGINE\n${c.marking.facts.join('\n')}\n`;
 }
 
+export type ExamText = {id: string; key: string; minutes: number; title: string; lead: string; marks: string[][]; first?: {text: string; label: string}; steps: string[]; boxes: string[][]};
+const MARKER = 'Read CLAUDE.md, then docs/EXAMS.md, and follow it. Do not start the next step of HANDOFF.md, and change nothing in the repo.';
+const examMarks = (e: ExamText) => e.marks.map(([k, v]) => `${k}: ${v}`).join('\n');
+export const examStart = (e: ExamText) => `Exam ${e.id} of the course "Art of Building" (${ABOUT}). I choose this skill: ${get().exams[e.key]?.skill?.trim()}.\n\n${MARKER}\n\nCan this skill reach these marks? Build your own version in the engine first. Then tell me only yes or no.\n${examMarks(e)}\n`;
+export const examBlock = (e: ExamText, rules: string[]) => `Mark exam ${e.id} of the course "Art of Building" (${ABOUT}).\n\n${MARKER}\n\nTHE MARKS\n${examMarks(e)}\n\nTHE RULES\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}\n${e.first ? `\nMY SKILL\n${get().exams[e.key]?.skill?.trim() || '(empty)'}\n` : ''}\n${e.boxes.map(([b, label]) => `${label.toUpperCase()}\n${get().exams[e.key]?.[b]?.trim() || '(empty)'}`).join('\n\n')}\n`;
+
 export async function report() {
   const s = get(), out = ['LEARNER REPORT, Art of Building', '', 'SCORES'];
   const missed: string[] = [];
@@ -79,6 +85,7 @@ export async function report() {
   for (const t of course.topics) if (t.check && s.checks[t.id]?.some(a => a?.mark)) t.check.forEach((c, i) => {
     const m = s.checks[t.id][i]?.mark; out.push(`Topic check ${t.id}, question ${i + 1} (lesson ${c.from}): ${m === 'R' ? 'right' : m === 'H' ? 'right after a hint' : m === 'W' ? 'wrong' : 'not done'}`);
   });
+  for (const n of [1, 2]) if (s.done[`E${n}`]) out.push(`Exam ${n}: passed`);
   for (const [k, w] of Object.entries(s.warm)) if (w.mark !== 'R') missed.push(`Warm-up from ${k.split('/')[0]} question ${Number(k.split('/')[1]) + 1}: ${w.mark === 'H' ? 'right after a hint' : 'wrong'}`);
   if (out.length === 3) out.push('No lesson yet.');
   out.push('', 'MISSED QUESTIONS', ...(missed.length ? missed : ['None.']), '', 'NOTES FOR THE BUILDER', ...(s.notes.length ? s.notes.map(n => `${n.lesson}, ${n.screen}: ${n.text}`) : ['None.']));

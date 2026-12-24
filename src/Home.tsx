@@ -39,7 +39,7 @@ export function Home() {
   return <main className="wrap home">
     <section className="hero"><div><h1>Art of Building</h1><p className="lead">Learn how Path of Exile 1 builds work, until you can build any skill and say why.</p></div>
       {next ? <Theme theme={themes[next.topic]} mode={s.mode}><a className="continue" href={next.href}><span>{next.label} · {topicName(next.topic)}</span><strong>{again ? 'Continue' : 'Start'}: {next.title}</strong><span>About {next.minutes} minutes</span></a></Theme>
-        : <Card><Heading level={2}>Everything that is live is done</Heading><p className="gap">The next build session adds more lessons.</p></Card>}</section>
+        : <Card><Heading level={2}>Every lesson is done</Heading><p className="gap">Two exams are left.</p><Button label="Go to the exams" variant="primary" href="#/exams" /></Card>}</section>
     <section><Heading level={2}>Start here</Heading><ul className="firsts">{top.map(i => <First key={i.key} i={i} mode={s.mode} />)}</ul></section>
     <section><Heading level={2}>The 14 topics</Heading><ul className="topics">{course.topics.map(t => {
       const live = course.live.filter(l => l.topic === t.id), done = live.filter(l => isDone(l.id)).length;

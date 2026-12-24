@@ -1,0 +1,40 @@
+{
+  "rules": [
+    "Use only PoB and the trade site. Open no course page, no guide and no old build.",
+    "Fire, cold and lightning resistance are at least 75%.",
+    "Strength, Dexterity and Intelligence are enough for every item and gem.",
+    "The skill can pay its cost without a stop.",
+    "The build has no custom modifiers.",
+    "Every tick in the Configuration tab has a cause that you can name."
+  ],
+  "after": "Claude loads your build in the PoB engine and checks each mark. Then it asks “Why?” for five of your choices. You can do the exam again.",
+  "exams": [
+    {
+      "id": "1", "key": "E1", "minutes": 180, "title": "This build, from an empty PoB",
+      "lead": "Make the course character again, with your own choices.",
+      "marks": [["Level", "92"], ["Hit DPS", "5,000,000"], ["Lowest elemental maximum hit", "55,000"], ["Price of all items", "under 20 divine"]],
+      "steps": [
+        "Open PoB, and start a new build at level 92.",
+        "Use Lightning Tendrils or Lightning Tendrils of Eccentricity, with the skill part “Average DPS”.",
+        "In the Configuration tab, choose “Pinnacle Boss” for “Is the enemy a Boss?”.",
+        "Build until you reach the marks. Take a break when you want.",
+        "Find each item on the trade site, and write its price beside it."
+      ],
+      "boxes": [["code", "Your PoB build code", "Import/Export tab: Generate, then Copy."], ["items", "Your items and their prices", "One line for each item, such as: Boots, 2 divine."], ["ticks", "The cause of each tick", "One line for each option that you changed in the Configuration tab."]]
+    },
+    {
+      "id": "2", "key": "E2", "minutes": 180, "title": "Any skill that you choose today",
+      "lead": "Choose a skill that you did not build before.",
+      "marks": [["Level", "80"], ["Combined DPS", "1,300,000"], ["Lowest elemental maximum hit", "40,000"]],
+      "first": {"text": "Name your skill first. Claude then builds its own version, to prove that the skill can reach the marks. It tells you only yes or no.", "label": "The skill that you choose"},
+      "steps": [
+        "Wait until Claude says that your skill can reach the marks.",
+        "Open PoB, and start a new build at level 80.",
+        "In the Configuration tab, choose “Pinnacle Boss” for “Is the enemy a Boss?”.",
+        "Build until you reach the marks. Take a break when you want.",
+        "Write your core in one line."
+      ],
+      "boxes": [["code", "Your PoB build code", "Import/Export tab: Generate, then Copy."], ["core", "Your core in one line", "The skill, the ascendancy, the main item, and why they match."], ["ticks", "The cause of each tick", "One line for each option that you changed in the Configuration tab."]]
+    }
+  ]
+}
