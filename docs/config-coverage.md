@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-26 of 72 options have a lesson.
+29 of 72 options have a lesson.
 
 ## General
 
@@ -13,7 +13,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Minor God | none yet |
 | Time spent stationary | 1.5, 5.2 |
 | Always on Full Energy Shield | none yet |
-| EHP calc unlucky | none yet |
+| EHP calc unlucky | 5.3 |
 
 ## Skill
 
@@ -92,8 +92,8 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Fire Resistance | 3.6 |
 | Block Chance | none yet |
 | Boss Skill Preset | none yet |
-| Damage Type | none yet |
-| Critical strike chance | none yet |
+| Damage Type | 5.3 |
+| Critical strike chance | 5.3 |
 | Critical strike multiplier | none yet |
 | Skill Physical Damage | none yet |
 | Skill Lightning Damage | none yet |

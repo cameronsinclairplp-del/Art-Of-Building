@@ -1,0 +1,481 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.3",
+ "topic": 5,
+ "title": "Effective hit pool",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "un": {
+   "do": [
+    [
+     "config",
+     "EHPUnluckyWorstOf",
+     2
+    ]
+   ]
+  },
+  "worst": {
+   "do": [
+    [
+     "config",
+     "EHPUnluckyWorstOf",
+     4
+    ]
+   ]
+  },
+  "melee": {
+   "do": [
+    [
+     "config",
+     "enemyDamageType",
+     "Melee"
+    ]
+   ]
+  },
+  "spell": {
+   "do": [
+    [
+     "config",
+     "enemyDamageType",
+     "Spell"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noShieldUn": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ],
+    [
+     "config",
+     "EHPUnluckyWorstOf",
+     2
+    ]
+   ]
+  },
+  "crit": {
+   "do": [
+    [
+     "config",
+     "enemyCritChance",
+     50
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The Effective Hit Pool is the damage of many hits that she takes before she dies, with average luck.",
+  "more": [
+   "It counts every layer: life, energy shield, resistances, Armour and the chance to block.",
+   "The chance is the weak part. PoB counts the average, and a fight is not always average.",
+   "So read two numbers: the pool with normal luck, and the pool with bad luck.",
+   "The maximum hit does not use luck at all."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Luck and the kind of hit",
+  "intro": "This is the level 70 build. Change the luck, and then the kind of hit. See how much of the pool is only luck.",
+  "alt": "Effective Hit Pool and physical maximum hit of the level 70 build for normal and bad luck, and for different kinds of enemy hits.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Luck",
+    "options": [
+     {
+      "label": "Average",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "config",
+        "EHPUnluckyWorstOf",
+        1
+       ]
+      ],
+      "say": "PoB starts here. Every chance gives its average."
+     },
+     {
+      "label": "Unlucky",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "config",
+        "EHPUnluckyWorstOf",
+        2
+       ]
+      ],
+      "say": "Each chance rolls two times, and the worse roll counts."
+     },
+     {
+      "label": "Very Unlucky",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "config",
+        "EHPUnluckyWorstOf",
+        4
+       ]
+      ],
+      "say": "Each chance rolls four times. What is left does not need luck."
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "Kind of hit",
+    "options": [
+     {
+      "label": "Average",
+      "do": [
+       [
+        "config",
+        "enemyDamageType",
+        "Average"
+       ]
+      ],
+      "say": "PoB takes the average of attacks and spells."
+     },
+     {
+      "label": "Melee",
+      "do": [
+       [
+        "config",
+        "enemyDamageType",
+        "Melee"
+       ]
+      ],
+      "say": "Only attacks. Her chance to block attacks counts."
+     },
+     {
+      "label": "Spell",
+      "do": [
+       [
+        "config",
+        "enemyDamageType",
+        "Spell"
+       ]
+      ],
+      "say": "Only spells. Her chance to block spells counts."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Phys Max Hit",
+    "stat": "maxHit.physical"
+   }
+  ]
+ },
+ "example": {
+  "title": "The same build with bad luck",
+  "lines": [
+   "The Effective Hit Pool of the level 92 build is {base.effectiveHitPool}.",
+   "With the setting Unlucky it is {un.effectiveHitPool}, which is {un.effectiveHitPool % base.effectiveHitPool} less.",
+   "With Very Unlucky it is {worst.effectiveHitPool}."
+  ],
+  "result": "So about half of her pool needs average luck. Plan with the second number."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the pool for one kind of hit. The setting is in the Configuration tab, in the part for enemy stats.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "enemyDamageType",
+         "Melee"
+        ]
+       ]
+      }
+     },
+     "ask": "Set Damage Type to Melee. What does the Effective Hit Pool become?",
+     "steps": [
+      "Configuration tab: find “Damage Type” in the part for the enemy.",
+      "Set it to Melee. Read Effective Hit Pool on the side bar.",
+      "Set it to Average again."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {base.effectiveHitPool}.",
+     "why": "Against attacks her pool is {now.effectiveHitPool}. Against spells it is {spell.effectiveHitPool}. She blocks more spells than attacks, so attacks are the worse side."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ],
+        [
+         "config",
+         "enemyDamageType",
+         "Spell"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off Weapon 2, and set Damage Type to Spell. What does the Effective Hit Pool become?",
+     "steps": [
+      "Items tab: set Weapon 2 to None.",
+      "Configuration tab: set “Damage Type” to Spell.",
+      "Read Effective Hit Pool on the side bar."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be far below {before.effectiveHitPool}.",
+     "why": "Without the shield she cannot block. So the pool falls to {now.effectiveHitPool}, although her life changed only a little."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Effective Hit Pool. The maximum hits do not move.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "enemyCritChance",
+         50
+        ]
+       ]
+      }
+     },
+     "ask": "Give the enemy a critical strike chance of 50. What does the Effective Hit Pool become?",
+     "predict": "Before you change it, write if the maximum hit moves too.",
+     "steps": [
+      "Configuration tab: find “Critical strike chance” in the part for the enemy.",
+      "Type 50. Read Effective Hit Pool and Phys Max Hit.",
+      "Empty the box again."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {base.effectiveHitPool}, but not by half.",
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool}. The physical maximum hit stays at {now.maxHit.physical}. A pool is made of many hits, so more critical strikes make it smaller. The maximum hit asks for one hit of a given size."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "enemyCritChance",
+         50
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Give the enemy a critical strike chance of 50. What does the Effective Hit Pool become?",
+     "predict": "Before you change it, write if the maximum hit moves too.",
+     "steps": [
+      "Configuration tab: find “Critical strike chance” in the part for the enemy.",
+      "Type 50. Read Effective Hit Pool and Phys Max Hit."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {before.effectiveHitPool}, but not by half.",
+     "why": "The pool falls by {now.effectiveHitPool % before.effectiveHitPool}. The physical maximum hit does not move, because it asks for one hit of a given size."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give the pool with and without the shield, with normal and with bad luck. Then judge what luck is worth.",
+   "versions": [
+    {
+     "ask": "Without Weapon 2, more than half of her pool is gone. Is a pool from a chance to block as good as a pool from life?",
+     "steps": [
+      "Take off Weapon 2. Read Effective Hit Pool, Total Life and Phys Max Hit.",
+      "Set “EHP calc unlucky” to Unlucky. Read the pool.",
+      "Put the shield back. Read the pool again with Unlucky."
+     ],
+     "key": "With the shield: {base.effectiveHitPool} with normal luck and {un.effectiveHitPool} with bad luck. Without it: {noShield.effectiveHitPool} with both settings, because no luck is left. The physical maximum hit only falls from {base.maxHit.physical} to {noShield.maxHit.physical}. So the shield gives a lot of pool, even with bad luck. But this pool does not save her from one large hit that she does not block. Life raises both numbers. A full answer says that a chance is good against many small hits and weak against one large hit. Either judgement passes when it uses the maximum hit too."
+    }
+   ],
+   "guide": "A pool that needs luck is …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what each number asks. Use “many hits” and “one hit” in your reason.",
+   "versions": [
+    {
+     "ask": "More enemy critical strikes lower her Effective Hit Pool, but no maximum hit moves. Why?",
+     "steps": [
+      "Give the enemy a critical strike chance of 50.",
+      "Compare the pool and the five maximum hits with the numbers before."
+     ],
+     "key": "The pool falls from {base.effectiveHitPool} to {crit.effectiveHitPool}. The physical maximum hit stays at {crit.maxHit.physical}. The maximum hit asks: how large may one hit be? It does not ask how often such a hit comes. The Effective Hit Pool asks: how much damage do many average hits need to kill her? More critical strikes make the average hit larger. A full answer says that one number is about size, and the other one is about many hits."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give both pools, and name the layer that makes the difference. A test proves it.",
+   "versions": [
+    {
+     "runs": {
+      "m": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "config",
+         "enemyDamageType",
+         "Melee"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "config",
+         "enemyDamageType",
+         "Spell"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ],
+        [
+         "config",
+         "enemyDamageType",
+         "Melee"
+        ]
+       ]
+      }
+     },
+     "ask": "In the Ethereal Knives build, the pool against attacks is far higher than the pool against spells. Which layer makes this difference?",
+     "steps": [
+      "Configuration tab: read the pool with Damage Type Melee, and then with Spell.",
+      "Side bar: compare the two block chances, Evasion and Armour.",
+      "Take off Weapon 2, and read the pool for Melee again."
+     ],
+     "key": "Against attacks the pool is {m.effectiveHitPool}, and against spells it is {s.effectiveHitPool}. She blocks {b.raw.EffectiveBlockChance|0}% of attacks and {b.raw.EffectiveSpellBlockChance|0}% of spells. She also evades some attacks: her chance to evade is {b.raw.EvadeChance|0}%. Nobody evades a spell in this way. Without Weapon 2 the pool against attacks is {off.effectiveHitPool}. So the layers that work on attacks only are the block of the shield and Evasion. A full answer names at least one of them and says that it does nothing against spells."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read your Effective Hit Pool with “EHP calc unlucky” on Unlucky. That is the number for your plans.",
+  "rule": "Trust a pool more when it comes from life, resistances and Armour. Trust it less when it needs luck."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The number of the slot Weapon 2"
+  },
+  {
+   "number": "50",
+   "from": "The value of the test"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "Wiki: Evasion",
+   "url": "https://www.poewiki.net/wiki/Evasion"
+  }
+ ],
+ "options": [
+  "EHP calc unlucky",
+  "Damage Type",
+  "Critical strike chance"
+ ],
+ "pictures": [
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  }
+ ]
+}
