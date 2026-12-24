@@ -182,18 +182,18 @@
        "do": []
       }
      },
-     "ask": "The gem says “Cost: 2 Mana”. What does one pulse really cost in this build?",
+     "ask": "The gem says “Cost: 3 Mana”. What does one pulse really cost in this build?",
      "steps": [
       "Click the Skills tab. Then click Lightning Tendrils of Eccentricity in the list on the left.",
-      "Hold the pointer over the first gem on the right. Read its lines from top to bottom.",
+      "Hold the pointer over the first gem on the right. Read its lines. Items add 2 levels, so PoB shows Level 8, not 6.",
       "Read Mana Cost on the side bar."
      ],
      "answer": {
       "number": "now.raw.ManaCost",
       "label": "Mana Cost"
      },
-     "hint": "It is a small number, above the 2 on the gem. “Mana Cost per second” is another row.",
-     "why": "One pulse costs {now.raw.ManaCost} mana. The gem says 2, and each support gem multiplies that cost. So the gem gives the start, and PoB gives the price that she pays."
+     "hint": "It is a small number, above the 3 on the gem. “Mana Cost per second” is another row.",
+     "why": "One pulse costs {now.raw.ManaCost} mana. The gem says 3, and each support gem multiplies that cost. So the gem gives the start, and PoB gives the price that she pays."
     },
     {
      "runs": {
@@ -389,6 +389,14 @@
   {
    "number": "2.5",
    "from": "PoB act_dex.lua: 250% damage effectiveness"
+  },
+  {
+   "number": "3",
+   "from": "PoB act_int.lua: the cost at gem level 8, which is level 6 and 2 levels from the weapons"
+  },
+  {
+   "number": "8",
+   "from": "PoB: gem level 6 and 2 levels from the weapons"
   }
  ],
  "terms": [
