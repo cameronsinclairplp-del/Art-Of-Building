@@ -212,7 +212,7 @@
   "title": "Can she take a Shaper Slam?",
   "lines": [
    "The preset types {slam.filled.enemyPhysicalDamage} physical damage into the Configuration tab.",
-   "Her physical maximum hit is {slam.maxHit.physical}. That is more, so she lives.",
+   "With this preset, her physical maximum hit is {slam.maxHit.physical}. That is more, so she lives.",
    "Hits before death: {slam.raw.NumberOfDamagingHits|2}."
   ],
   "result": "So one Shaper Slam does not kill her, but two do."
@@ -344,7 +344,7 @@
      "ask": "Which one of these three boss hits kills her with one hit?",
      "predict": "First write which one you fear most.",
      "steps": [
-      "Choose one preset, and read “Hits before death”.",
+      "Choose one preset. Calcs tab: read “Hits before death” in the box Damaging Hits.",
       "Do the same with the other two."
      ],
      "answer": {
@@ -414,7 +414,7 @@
      "ask": "Which one of these three boss hits kills her with one hit?",
      "predict": "First write which one you fear most.",
      "steps": [
-      "Choose one preset, and read “Hits before death”.",
+      "Choose one preset. Calcs tab: read “Hits before death” in the box Damaging Hits.",
       "Do the same with the other two."
      ],
      "answer": {
@@ -446,7 +446,7 @@
    "about": "Use no preset now. Type the same number for one damage type at a time.",
    "versions": [
     {
-     "ask": "Which damage type gives her the lowest hit pool, when each hit has 20,000 damage? Compare lightning, cold, fire and chaos.",
+     "ask": "PoB has a normal hit in its boxes. Add 20,000 damage of one type to it. Which type gives her the lowest hit pool? Compare lightning, cold, fire and chaos.",
      "steps": [
       "Set “Boss Skill Preset” to None.",
       "Type 20000 into Skill Lightning Damage. Read Effective Hit Pool, and empty the box.",
@@ -467,7 +467,7 @@
       "Choose the preset Shaper Beam, and read its tooltip.",
       "Do the same with Cortex Ground Degen."
      ],
-     "key": "Both skills deal damage over time. The tooltip says “Damage Over Time skill”. Such a skill does not hit, so there are no hits to count. Block and a maximum hit do not help either. What helps is resistance, a large life pool, and leaving the place at once. A full answer says that it is damage over time and not a hit. An answer that says “PoB is broken” is wrong."
+     "key": "Both skills deal damage over time. The tooltip says “Damage Over Time skill”. Such a skill does not hit, so there are no hits to count. Block and a maximum hit do not help either. The Shaper Beam is elemental, so resistance helps against it. The Cortex ground is physical, so resistance does nothing there. A large life pool and leaving the place at once help against both. A full answer says that it is damage over time and not a hit. An answer that says “PoB is broken” is wrong."
     }
    ]
   },
