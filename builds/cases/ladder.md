@@ -1,7 +1,7 @@
 # Who plays these skills
 
-Copied from poe.ninja on 23/12/2026, Covens league, all 124,448 characters. The builds pages do not open in a cloud session, so use this file.
-"Strong" means the learner's filter: 100,000 or more effective hit pool and 1 to 50 million DPS.
+Copied from poe.ninja on 23/12/2026, Covens league, all 124,448 characters. poe.ninja changes each day, and this copy stays the same. So your answers fit the course.
+"Strong" means only the characters with 100,000 or more effective hit pool and 1 to 50 million DPS.
 Use it for the question "which other ascendancies are a valid choice, and why?". Find the reason in the notable text in PoB, not here.
 
 ## 01 Penance Brand
@@ -19,7 +19,7 @@ Use it for the question "which other ascendancies are a valid choice, and why?".
 
 ## 03 Ethereal Knives of the Massacre
 - All, 7,951: Elementalist 82%, Deadeye 7%, Pathfinder 3%, Chieftain 2%, Slayer 1%, Assassin 1%, Inquisitor 0.8%.
-- All Elementalists, 6,521. Damage: chaos 69%, lightning 17%, fire 12%. So most of them scale hits. The case build is one of the few that scale the ignite.
+- All Elementalists, 6,521. Damage: chaos 69%, lightning 17%, fire 12%. So most of them scale hits. The build of case study 3 is one of the few that scale the ignite.
 - Deadeye, 560. Damage: chaos 93%, critical strikes 68%. Passives: Gathering Winds 98%, Ricochet 94%.
 - Pathfinder, 267. Damage: chaos 98%, critical strikes 79%. Passives: Nature's Reprisal 97%, Master Distiller 94%.
 - Chieftain, 160. Damage: fire 96%, critical strikes 91%. Passives: Tasalio 99%, Valako 98%, Hinekora 96%, Avatar of Fire 90%.
