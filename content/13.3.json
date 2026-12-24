@@ -1,0 +1,439 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "13.3",
+ "topic": 13,
+ "title": "The four checks in PoB: trigger, damage, place and price",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "eo": {
+   "do": [
+    [
+     "click",
+     "Elemental Overload"
+    ]
+   ]
+  },
+  "em": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "nc": {
+   "do": [
+    [
+     "config",
+     "conditionConvergence",
+     false
+    ]
+   ]
+  },
+  "l7": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "s7": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Four checks tell you if a core works: trigger, damage, place and price.",
+  "more": [
+   "**Trigger**: can your skill do what the text asks? **Damage**: does your real damage rise?",
+   "**Place**: does it help against packs, against bosses, or both? **Price**: what must you add or give up?",
+   "One failed check is enough to leave it."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Check a keystone or an Amulet",
+  "intro": "This is the Low Life build. Choose one change, and look for the check that fails.",
+  "alt": "A swap sheet of the Low Life build for three changes: a keystone, an Amulet and a skill gem.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The change",
+    "options": [
+     {
+      "label": "Take Elemental Overload",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "click",
+        "Elemental Overload"
+       ]
+      ]
+     },
+     {
+      "label": "Wear Marylene’s Fallacy",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "unique",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet"
+       ]
+      ]
+     },
+     {
+      "label": "Turn Arcane Surge off",
+      "build": "builds/practice/low-life.xml",
+      "do": [
+       [
+        "gemOff",
+        "Arcane Surge"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Elemental Overload on this build",
+  "lines": [
+   "The text asks for a critical strike. She has {base.critChance|0}% chance. Trigger: pass.",
+   "But “Your Critical Strikes do not deal extra Damage”. Hit DPS falls by {eo.hitDps % base.hitDps}.",
+   "Damage: fail. You can stop here."
+  ],
+  "result": "A keystone can be famous and still be wrong for you."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Take the keystone in PoB. Read its text, and then read Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Pain Attunement"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Take the keystone Pain Attunement. Hit DPS does not change. Which check fails?",
+     "steps": [
+      "Tree tab: click Pain Attunement, and read its text.",
+      "Look at her life on the left side."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Trigger"
+       },
+       {
+        "text": "Damage"
+       },
+       {
+        "text": "Place"
+       },
+       {
+        "text": "Price"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModParser.lua"
+      }
+     },
+     "hint": "Read the words after “when”.",
+     "why": "The text says “30% more Spell Damage when on Low Life”. She has almost all of her life free, so she is not on Low Life. The condition never comes true, and Hit DPS stays at {now.hitDps}."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Elemental Overload"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the keystone Elemental Overload. Her skill deals critical strikes all the time. Which check fails?",
+     "steps": [
+      "Tree tab: click Elemental Overload, and read its text.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Trigger"
+       },
+       {
+        "text": "Damage"
+       },
+       {
+        "text": "Place"
+       },
+       {
+        "text": "Price"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Elemental_Overload"
+      }
+     },
+     "hint": "Compare Hit DPS before and after.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. The keystone gives 40% more elemental damage, but her critical strikes lose their extra damage. She has {o.critChance|0}% critical strike chance, so she loses much more than she gets."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Do both changes of the core, and read one number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Use Lightning Tendrils of Eccentricity, and wear Marylene’s Fallacy. What does Hit DPS become?",
+     "predict": "First write if the damage check passes.",
+     "steps": [
+      "Skills tab: change the skill gem.",
+      "Items tab: put on Marylene’s Fallacy.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. So the damage check passes on this build. That is not the end: the price check comes next."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils",
+         "Lightning Tendrils of Eccentricity"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "Use Lightning Tendrils of Eccentricity, and wear Marylene’s Fallacy. What does Hit DPS become?",
+     "predict": "First write if the damage check passes.",
+     "steps": [
+      "Skills tab: change the skill gem.",
+      "Items tab: put on Marylene’s Fallacy.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. So the damage check fails on this build, and you can stop. The same core passes on the level 70 build."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "The old Amulet leaves, so read what it gave. Look at three defence numbers.",
+   "versions": [
+    {
+     "ask": "The core of Lightning Tendrils of Eccentricity and Marylene’s Fallacy has a price on the level 92 build. What is it? Pass or fail?",
+     "steps": [
+      "Do both changes on the level 92 build.",
+      "Compare life, chaos resistance and Effective Hit Pool before and after."
+     ],
+     "key": "Her old Amulet leaves. Life falls from {base.life} to {em.life}. Chaos resistance falls from {base.resist.chaos}% to {em.resist.chaos}%. The pool falls by {em.effectiveHitPool % base.effectiveHitPool}. For that she gets {em.hitDps % base.hitDps} more Hit DPS. Both answers can be right. Pass: the damage rises, and she can win back the chaos resistance on a Ring. Fail: she dies often, so she keeps the pool. A full answer has the three losses and a decision with a reason."
+    }
+   ],
+   "guide": "The price is … , so I would…"
+  },
+  {
+   "kind": "explain",
+   "about": "One tick changes two numbers here. Read both of them.",
+   "versions": [
+    {
+     "ask": "Untick Convergence. Read Hit DPS and the radius of the skill. Where does Heart of Destruction help: against packs, against bosses, or both?",
+     "steps": [
+      "Configuration tab: untick “Do you have Convergence?”.",
+      "Read Hit DPS, and read the radius in the Calcs tab."
+     ],
+     "key": "It helps in both places, but in two different ways. Convergence comes from a hit on a unique enemy, so it is for bosses. Without it Hit DPS falls by {nc.hitDps % base.hitDps}. Without Convergence she gets 60% increased area of effect, and the radius grows from {base.raw.AreaOfEffectRadius} to {nc.raw.AreaOfEffectRadius}. That is for packs. So the place check passes twice. A full answer has both numbers, and names the place for each."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Use a new build. Write one line for each check, with a number where there is one.",
+   "versions": [
+    {
+     "ask": "Do the four checks for the same core on the level 70 build: Lightning Tendrils of Eccentricity and Marylene’s Fallacy.",
+     "steps": [
+      "Import the level 70 build, and do both changes.",
+      "Write one line for each check: trigger, damage, place, price.",
+      "Say at the end if you would do it."
+     ],
+     "key": "Trigger: pass, because Stronger Pulses always critically strike. Damage: pass, Hit DPS rises by {s7.hitDps % l7.hitDps}. Place: both, because the skill still hits an area, and the damage is for each hit. Price: the pool falls by {s7.effectiveHitPool % l7.effectiveHitPool}, and critical strike chance falls from {l7.critChance|0}% to {s7.critChance|0}%. The Amulet also costs money, so look at the trade site. The answer is yes: a large gain for a small price. A full answer has the four names, two numbers and a decision."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Do the four checks for the next unique item that you want. Write one line for each.",
+  "rule": "Look at its price last. Three checks are free."
+ },
+ "facts": [
+  {
+   "number": "30",
+   "from": "The text of Pain Attunement"
+  },
+  {
+   "number": "40",
+   "from": "The text of Elemental Overload"
+  },
+  {
+   "number": "60",
+   "from": "The text of Heart of Destruction"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: amulet.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/amulet.lua"
+  },
+  {
+   "name": "poedb: Elemental Overload",
+   "url": "https://poedb.tw/us/Elemental_Overload"
+  },
+  {
+   "name": "poedb: Heart of Destruction",
+   "url": "https://poedb.tw/us/Heart_of_Destruction"
+  },
+  {
+   "name": "Path of Exile: Trade",
+   "url": "https://www.pathofexile.com/trade"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Marylene’s Fallacy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+   "alt": "Marylene’s Fallacy"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Heart of Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+   "alt": "Heart of Destruction"
+  }
+ ]
+}
