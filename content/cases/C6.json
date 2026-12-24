@@ -1,0 +1,760 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C6",
+ "title": "Kinetic Blast, taken apart",
+ "store": "case-6-kinetic-blast",
+ "file": "builds/cases/06-kinetic-blast.xml",
+ "topic": 6,
+ "lead": "This is a real level {base.level} Necromancer from the Strong ladder group. She turns mana into chaos damage, and a shield keeps her alive. Find the parts that carry her.",
+ "see": [
+  {
+   "label": "Hit DPS",
+   "value": "{base.raw.TotalDPS|m}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Hit DPS must show about {base.raw.TotalDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "noMight": {
+   "do": [
+    [
+     "config",
+     "buffUnholyMight",
+     false
+    ]
+   ]
+  },
+  "noReturn": {
+   "do": [
+    [
+     "gemOff",
+     "Returning Projectiles"
+    ]
+   ]
+  },
+  "noCrit": {
+   "do": [
+    [
+     "gemOff",
+     "Increased Critical Damage"
+    ]
+   ]
+  },
+  "noVoid": {
+   "do": [
+    [
+     "gemOff",
+     "Void Manipulation"
+    ]
+   ]
+  },
+  "noFull": {
+   "do": [
+    [
+     "gemOff",
+     "Damage on Full Life"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noOffer": {
+   "do": [
+    [
+     "gemOff",
+     "Bone Offering"
+    ]
+   ]
+  },
+  "noCI": {
+   "do": [
+    [
+     "click",
+     "Chaos Inoculation"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noTempest": {
+   "do": [
+    [
+     "gemOff",
+     "Tempest Shield"
+    ]
+   ]
+  },
+  "noCluster": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Empyrean Hope"
+    ]
+   ]
+  },
+  "noMind": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Healthy Mind"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "noRumi": {
+   "do": [
+    [
+     "takeOff",
+     "Flask 1"
+    ]
+   ]
+  },
+  "noWither": {
+   "do": [
+    [
+     "config",
+     "multiplierWitheredStackCount",
+     0
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 2,
+   "box": "mana",
+   "ask": "How much mana does this build have?",
+   "about": "Type Total Mana, not the unreserved mana. The later questions show what it is for.",
+   "steps": [
+    "Read Total Mana on the left side of PoB.",
+    "Compare it with Mana Cost."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total Mana",
+      "number": "base.mana"
+     }
+    ]
+   },
+   "hint": "It has four digits.",
+   "why": [
+    {
+     "text": "She has {base.mana} mana, and her skills cost none of it. They cost energy shield."
+    },
+    {
+     "text": "So the mana has another job."
+    },
+    {
+     "text": "The next question finds the item that uses it."
+    }
+   ]
+  },
+  {
+   "topic": 3,
+   "box": "amulet",
+   "ask": "Take off the Amulet. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Then read the lines of the amulet, and find the one that counts mana.",
+   "steps": [
+    "Items tab: find the slot Amulet, and set it to None.",
+    "Read Hit DPS on the left side of PoB.",
+    "Put the amulet back. Read its lines."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without the Amulet",
+      "number": "noAmulet.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "She loses more than half.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that she loses without it",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Whispers of Infinity, the amulet",
+        "run": "noAmulet",
+        "main": true
+       },
+       {
+        "label": "Empyrean Hope, a cluster jewel",
+        "run": "noCluster"
+       },
+       {
+        "label": "Hate Vise, the gloves",
+        "run": "noGloves"
+       },
+       {
+        "label": "The jewel Healthy Mind",
+        "run": "noMind"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Its line: “8 to 30 Added Attack Chaos Damage per 100 Maximum Mana”."
+    },
+    {
+     "text": "With {base.mana} mana, the line counts 63 times. So this one line is the base damage of the build."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "might",
+   "ask": "Untick “Do you have Unholy Might?”, and Hit DPS falls by about half. What in the build gives Unholy Might?",
+   "about": "Find the cause of the tick. It is one point on the tree, inside a cluster jewel.",
+   "steps": [
+    "Configuration tab: untick “Do you have Unholy Might?”. Read Hit DPS, and tick it again.",
+    "Tree tab: type “Unholy Might” into the search box.",
+    "Read the point that lights up."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 2,
+     "source": "https://poedb.tw/us/Unholy_Might"
+    },
+    "choices": [
+     {
+      "text": "The wand Pain Chant"
+     },
+     {
+      "text": "The support gem Void Manipulation"
+     },
+     {
+      "text": "The notable Overwhelming Malice"
+     }
+    ]
+   },
+   "hint": "It comes from critical strikes.",
+   "why": [
+    {
+     "text": "Overwhelming Malice stands in the Medium cluster jewel Phoenix Solace. It says: “10% chance to gain Unholy Might for 4 seconds on Critical Strike”."
+    },
+    {
+     "text": "Without the tick, Hit DPS is {noMight.raw.TotalDPS}. So one notable holds {noMight.raw.TotalDPS % base.raw.TotalDPS|0}."
+    },
+    {
+     "text": "The tick is honest, because she makes many critical strikes each second."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "links",
+   "ask": "Which of these support gems changes no number in PoB?",
+   "about": "Untick one gem at a time in the group with Kinetic Blast of Clustering. Compare Hit DPS.",
+   "steps": [
+    "Skills tab: open the group with Kinetic Blast of Clustering.",
+    "Untick one support gem. Read Hit DPS, and tick it again.",
+    "Do the same for the others."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "raw.TotalDPS"
+    },
+    "choices": [
+     {
+      "text": "Void Manipulation",
+      "run": "noVoid"
+     },
+     {
+      "text": "Returning Projectiles",
+      "run": "noReturn"
+     },
+     {
+      "text": "Increased Critical Damage",
+      "run": "noCrit"
+     },
+     {
+      "text": "Damage on Full Life",
+      "run": "noFull"
+     }
+    ]
+   },
+   "hint": "PoB counts one hit of one projectile.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that she loses without the gem",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Returning Projectiles",
+        "run": "noReturn",
+        "main": true
+       },
+       {
+        "label": "Increased Critical Damage",
+        "run": "noCrit"
+       },
+       {
+        "label": "Damage on Full Life",
+        "run": "noFull"
+       },
+       {
+        "label": "Void Manipulation",
+        "run": "noVoid"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Returning Projectiles sends each projectile back, so it can hit a second time. PoB does not count that second hit here."
+    },
+    {
+     "text": "Almost every strong build with this skill uses the gem. So a gem that shows nothing in PoB can still be right."
+    }
+   ]
+  },
+  {
+   "topic": 6,
+   "box": "cluster",
+   "ask": "Take out the Large cluster jewel Empyrean Hope. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. The points behind the jewel go too, so count them.",
+   "steps": [
+    "Items tab: find the socket with Empyrean Hope, and set it to None.",
+    "Read Hit DPS, Effective Hit Pool and the points on the tree.",
+    "Import the build again, or undo with Ctrl + Z."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Empyrean Hope",
+      "number": "noCluster.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "She loses more than a third.",
+   "why": [
+    {
+     "text": "She loses {noCluster.raw.TotalDPS % base.raw.TotalDPS|0} of Hit DPS and {noCluster.raw.TotalEHP % base.raw.TotalEHP|0} of the hit pool."
+    },
+    {
+     "text": "The jewel and everything behind it use {base.points - noCluster.points} points. Two Medium jewels hang in it, and one of them gives Unholy Might."
+    },
+    {
+     "text": "So look at what hangs on a jewel before you change it."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "pool",
+   "ask": "What are her life and her energy shield?",
+   "about": "Type two numbers from the side bar: life first, then energy shield.",
+   "steps": [
+    "Read Total Life on the left side of PoB.",
+    "Read Energy Shield below it."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total Life",
+      "number": "base.life"
+     },
+     {
+      "label": "Energy Shield",
+      "number": "base.energyShield"
+     }
+    ]
+   },
+   "hint": "The first number is as small as it can be.",
+   "why": [
+    {
+     "text": "She has {base.life} life and {base.energyShield} energy shield. The keystone Chaos Inoculation does that."
+    },
+    {
+     "text": "Her Body Armour alone holds {base.energyShield - noBody.energyShield} energy shield."
+    },
+    {
+     "text": "Her chaos resistance is {base.resist.chaos}%, but no chaos damage reaches her. So she does not need it."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "shield",
+   "ask": "Take off the shield Svalinn. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Also compare the two block chances.",
+   "steps": [
+    "Items tab: find the slot Weapon 2, and set it to None.",
+    "Read Effective Hit Pool, Block Chance and Spell Block Chance.",
+    "Put the shield back. Read its line about luck."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without Svalinn",
+      "number": "noShield.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "About a fifth of the pool is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that she loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Svalinn, the shield",
+        "run": "noShield",
+        "main": true
+       },
+       {
+        "label": "Brimstone Wrap, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Tempest Shield",
+        "run": "noTempest"
+       },
+       {
+        "label": "Rumi’s Concoction, a flask",
+        "run": "noRumi"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Its line: “Chance to Block is Lucky”. The game rolls two times and takes the better result."
+    },
+    {
+     "text": "With the shield she blocks {base.raw.EffectiveBlockChance|0}% of attacks and {base.raw.EffectiveSpellBlockChance|0}% of spells. Without it: {noShield.raw.EffectiveBlockChance|0}% and {noShield.raw.EffectiveSpellBlockChance|0}%."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "offering",
+   "ask": "Untick Bone Offering. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. An offering normally helps only minions, so find what makes it help her.",
+   "steps": [
+    "Skills tab: open the group with Bone Offering, and untick the gem.",
+    "Read Effective Hit Pool.",
+    "Tick it again. Read the ascendancy notables."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without Bone Offering",
+      "number": "noOffer.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "She loses more than half.",
+   "why": [
+    {
+     "text": "The pool falls by {noOffer.raw.TotalEHP % base.raw.TotalEHP|0}, because the offering gives block chance."
+    },
+    {
+     "text": "The notable Mistress of Sacrifice says: “Your Offering Skills also affect you”. Without it, only minions would block."
+    },
+    {
+     "text": "An offering needs a corpse and ends after some seconds. So PoB shows her best moment, not every moment."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "mana"
+  ],
+  "damage": [
+   "amulet",
+   "why",
+   "might",
+   "links",
+   "cluster"
+  ],
+  "defence": [
+   "pool",
+   "shield",
+   "offering"
+  ],
+  "foot": [
+   "keystone"
+  ]
+ },
+ "boxes": {
+  "mana": {
+   "name": "Mana",
+   "value": "Total Mana: {base.mana}. No skill uses it",
+   "until": "Side bar"
+  },
+  "amulet": {
+   "name": "Whispers of Infinity",
+   "value": "Without it: −{noAmulet.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Amulet",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/WhispersofInfinity.webp",
+    "alt": "Whispers of Infinity"
+   }
+  },
+  "why": {
+   "name": "Mana is damage",
+   "value": "One line turns mana into chaos damage",
+   "until": "Mana and damage"
+  },
+  "might": {
+   "name": "Unholy Might",
+   "value": "The tick holds {noMight.raw.TotalDPS % base.raw.TotalDPS|0} of Hit DPS",
+   "until": "Configuration"
+  },
+  "links": {
+   "name": "Returning Projectiles",
+   "value": "No number in PoB, but a second hit in the game",
+   "until": "Support gem",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReturnProjectiles.webp",
+    "alt": "Returning Projectiles"
+   }
+  },
+  "cluster": {
+   "name": "Empyrean Hope",
+   "value": "Without it: −{noCluster.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Cluster jewel"
+  },
+  "pool": {
+   "name": "Energy shield",
+   "value": "{base.energyShield} energy shield and {base.life} life",
+   "until": "Life and energy shield"
+  },
+  "shield": {
+   "name": "Svalinn",
+   "value": "Without it: −{noShield.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Shield",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/LayeredBarrierShield.webp",
+    "alt": "Svalinn"
+   }
+  },
+  "offering": {
+   "name": "Bone Offering",
+   "value": "Without it: −{noOffer.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Offering",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BoneOffering.webp",
+    "alt": "Bone Offering"
+   }
+  },
+  "keystone": {
+   "name": "Chaos Inoculation",
+   "value": "Without it: −{noCI.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Keystone"
+  }
+ },
+ "worth": [
+  {
+   "title": "Hit DPS that she loses without it",
+   "stat": "raw.TotalDPS",
+   "rows": [
+    {
+     "label": "Whispers of Infinity",
+     "run": "noAmulet",
+     "main": true
+    },
+    {
+     "label": "Unholy Might",
+     "run": "noMight",
+     "main": true
+    },
+    {
+     "label": "15 Withered on the enemy",
+     "run": "noWither"
+    },
+    {
+     "label": "Empyrean Hope",
+     "run": "noCluster"
+    },
+    {
+     "label": "Hate Vise",
+     "run": "noGloves"
+    },
+    {
+     "label": "Increased Critical Damage",
+     "run": "noCrit"
+    },
+    {
+     "label": "Damage on Full Life",
+     "run": "noFull"
+    },
+    {
+     "label": "Healthy Mind",
+     "run": "noMind"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Svalinn",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Brimstone Wrap",
+     "run": "noBody"
+    },
+    {
+     "label": "Bone Offering",
+     "run": "noOffer",
+     "main": true
+    },
+    {
+     "label": "Chaos Inoculation",
+     "run": "noCI"
+    },
+    {
+     "label": "Tempest Shield",
+     "run": "noTempest"
+    },
+    {
+     "label": "Rumi’s Concoction",
+     "run": "noRumi"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 3,
+   "box": "why",
+   "ask": "How does mana become damage in this build? Name the item, its line, and one other item that gives mana.",
+   "about": "Follow the path from mana to chaos damage. Give one number from your tests."
+  },
+  {
+   "topic": 5,
+   "box": "keystone",
+   "ask": "What does Chaos Inoculation give this build, and what does it take?",
+   "about": "Remove the keystone and compare life, the pool and the physical maximum hit. Name one gain and one loss."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Necromancer with Kinetic Blast of Clustering, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS}, mana {base.mana}, life {base.life}, energy shield {base.energyShield}, block {base.raw.EffectiveBlockChance|0}% and spell block {base.raw.EffectiveSpellBlockChance|0}%, chaos resistance {base.resist.chaos}%, effective hit pool {base.raw.TotalEHP}, physical maximum hit {base.maxHit.physical}.",
+  "rules": [
+   "Written 1 passes when the answer names Whispers of Infinity and its line “Added Attack Chaos Damage per 100 Maximum Mana”, names one source of mana (such as Healthy Mind, Shavronne’s Revelation, the wand Pain Chant or the gloves Hate Vise), and gives one number from a test.",
+   "Written 2 passes when the answer says that the keystone stops all chaos damage or makes energy shield the whole pool, says that it takes the life ({noCI.life} becomes {base.life}), and gives one number, such as the pool with and without it.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Whispers of Infinity: 8 to 30 Added Attack Chaos Damage per 100 Maximum Mana, 41% reduced maximum Mana, and skills cost energy shield. Without it Hit DPS is {noAmulet.raw.TotalDPS} and mana is {noAmulet.mana}.",
+   "Healthy Mind: 19% increased maximum mana, and life bonuses in its circle count for mana at 200%. Without it mana is {noMind.mana} and Hit DPS is {noMind.raw.TotalDPS}.",
+   "Unholy Might comes from the notable Overwhelming Malice. Without the tick Hit DPS is {noMight.raw.TotalDPS}.",
+   "Without the gem: Returning Projectiles {noReturn.raw.TotalDPS}, Void Manipulation {noVoid.raw.TotalDPS}, Damage on Full Life {noFull.raw.TotalDPS}, Increased Critical Damage {noCrit.raw.TotalDPS}.",
+   "Without Chaos Inoculation: life {noCI.life}, chaos maximum hit {noCI.maxHit.chaos}, physical maximum hit {noCI.maxHit.physical}, effective hit pool {noCI.raw.TotalEHP}.",
+   "Without Svalinn: effective hit pool {noShield.raw.TotalEHP}. Without Bone Offering: {noOffer.raw.TotalEHP}.",
+   "On the ladder, 96% of the strong builds with this skill take Chaos Inoculation, and 81% wear Whispers of Infinity."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Kinetic Blast of Clustering",
+   "url": "https://poedb.tw/us/Kinetic_Blast_of_Clustering"
+  },
+  {
+   "name": "Whispers of Infinity",
+   "url": "https://poedb.tw/us/Whispers_of_Infinity"
+  },
+  {
+   "name": "Svalinn",
+   "url": "https://poedb.tw/us/Svalinn"
+  },
+  {
+   "name": "Mistress of Sacrifice",
+   "url": "https://poedb.tw/us/Mistress_of_Sacrifice"
+  },
+  {
+   "name": "Returning Projectiles",
+   "url": "https://poedb.tw/us/Returning_Projectiles_Support"
+  },
+  {
+   "name": "Unholy Might",
+   "url": "https://poedb.tw/us/Unholy_Might"
+  }
+ ],
+ "facts": [
+  {
+   "number": "2",
+   "source": "The slot Weapon 2. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "4",
+   "source": "The line of Overwhelming Malice. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "8",
+   "source": "The line of Whispers of Infinity. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "10",
+   "source": "The line of Overwhelming Malice. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "15",
+   "source": "The Configuration box: Withered stacks. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "30",
+   "source": "The line of Whispers of Infinity. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "63",
+   "source": "6,381 mana divided by 100, rounded down. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  },
+  {
+   "number": "100",
+   "source": "The line of Whispers of Infinity. PoB v2.69.1, builds/cases/06-kinetic-blast.xml"
+  }
+ ]
+}
