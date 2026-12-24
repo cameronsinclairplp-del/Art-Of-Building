@@ -1,0 +1,557 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.6",
+ "topic": 10,
+ "title": "Influences, Exarch and Eater",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "n": {
+   "do": [
+    [
+     "pool",
+     "Faithful Helmet",
+     84,
+     "Prefix",
+     ""
+    ]
+   ]
+  },
+  "e": {
+   "do": [
+    [
+     "pool",
+     "Faithful Helmet",
+     84,
+     "Prefix",
+     "",
+     "Elder"
+    ]
+   ]
+  },
+  "b1": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "Critical Strike Multiplier for Spell",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "b2": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "Wrath has",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "h": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "4% increased Damage per Power",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "o": {
+   "do": [
+    [
+     "setLine",
+     "Boots",
+     "4% increased Action Speed",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "x": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "Lightning Exposure",
+     "",
+     "implicit"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An **influence** opens more modifiers for an item. There are six: Shaper, Elder, Crusader, Redeemer, Hunter and Warlord.",
+  "more": [
+   "The Searing Exarch and The Eater of Worlds work in another way. They give an implicit modifier.",
+   "An Eldritch Ember brings the line of the Exarch, and an Eldritch Ichor the line of the Eater.",
+   "An item takes an influence or these implicit modifiers, not both."
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "What an influence opens",
+  "intro": "This is a Faithful Helmet with item level 84. Give it an influence, and look for new blocks.",
+  "alt": "Blocks for the prefixes and suffixes of a Faithful Helmet, without an influence and with the Shaper or the Elder influence.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Prefixes or suffixes",
+    "options": [
+     {
+      "label": "Prefixes, no influence",
+      "do": [
+       [
+        "pool",
+        "Faithful Helmet",
+        84,
+        "Prefix",
+        ""
+       ]
+      ]
+     },
+     {
+      "label": "Prefixes, Shaper",
+      "do": [
+       [
+        "pool",
+        "Faithful Helmet",
+        84,
+        "Prefix",
+        "",
+        "Shaper"
+       ]
+      ]
+     },
+     {
+      "label": "Prefixes, Elder",
+      "do": [
+       [
+        "pool",
+        "Faithful Helmet",
+        84,
+        "Prefix",
+        "",
+        "Elder"
+       ]
+      ]
+     },
+     {
+      "label": "Suffixes, no influence",
+      "do": [
+       [
+        "pool",
+        "Faithful Helmet",
+        84,
+        "Suffix",
+        ""
+       ]
+      ]
+     },
+     {
+      "label": "Suffixes, Shaper",
+      "do": [
+       [
+        "pool",
+        "Faithful Helmet",
+        84,
+        "Suffix",
+        "",
+        "Shaper"
+       ]
+      ]
+     },
+     {
+      "label": "Suffixes, Elder",
+      "do": [
+       [
+        "pool",
+        "Faithful Helmet",
+        84,
+        "Suffix",
+        "",
+        "Elder"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Modifiers that can come",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Weight",
+    "stat": "pool.total",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "One Helmet, with and without the Elder",
+  "lines": [
+   "Without an influence, {n.pool.count} prefixes can come on a Faithful Helmet with item level 84.",
+   "As an Elder item, {e.pool.count} can come.",
+   "One of the new lines is “Socketed Gems are Supported by Level 20 Concentrated Effect”."
+  ],
+  "result": "A helmet can hold a support gem this way, and the skill gets one more support."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Regen",
+    "number": "base.manaRegenPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Two sources gave two implicit modifiers. Find out which currency belongs to one of them.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "The Gloves have two implicit modifiers. Where does “Inflict Lightning Exposure on Hit” come from?",
+     "steps": [
+      "Items tab: edit “Static Grip”. Look at the two lists for implicit modifiers.",
+      "Find the list that holds Lightning Exposure."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The Searing Exarch, with an Ember"
+       },
+       {
+        "text": "The Eater of Worlds, with an Ichor"
+       },
+       {
+        "text": "The base type"
+       },
+       {
+        "text": "A Vaal Orb"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModEldritch.lua"
+      }
+     },
+     "hint": "PoB shows one list for each of the two bosses.",
+     "why": "It comes from The Eater of Worlds, so an Eldritch Ichor makes it. The other line, Unnerve, comes from The Searing Exarch. So each boss has its own currency, and one does not touch the line of the other."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "The Gloves have two implicit modifiers. Where does “15% chance to Unnerve Enemies” come from?",
+     "steps": [
+      "Items tab: edit “Ghoul Nails”. Look at the two lists for implicit modifiers.",
+      "Find the list that holds Unnerve."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The Searing Exarch, with an Ember"
+       },
+       {
+        "text": "The Eater of Worlds, with an Ichor"
+       },
+       {
+        "text": "The base type"
+       },
+       {
+        "text": "A Vaal Orb"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModEldritch.lua"
+      }
+     },
+     "hint": "PoB shows one list for each of the two bosses.",
+     "why": "It comes from The Searing Exarch, so an Eldritch Ember makes it. The other line, Lightning Exposure, comes from The Eater of Worlds. So each boss has its own currency, and one does not touch the line of the other."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Change one implicit modifier to a better tier, and type the new Hit DPS.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "Lightning Exposure",
+         "Inflict Lightning Exposure on Hit, applying -14% to Lightning Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "An Exceptional Eldritch Ichor changes the exposure on the Gloves from -11% to -14%. What does Hit DPS become?",
+     "predict": "First write if 3 points of enemy resistance are worth more than 1% of damage.",
+     "steps": [
+      "Items tab: edit “Static Grip”. Set the line to -14%.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. The enemy has less resistance, so each pulse does more. A Lesser Eldritch Ichor gives -11%, and an Exceptional one gives -14%. The other lines of the Gloves do not change."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "Lightning Exposure",
+         "Inflict Lightning Exposure on Hit, applying -14% to Lightning Resistance"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "An Exceptional Eldritch Ichor changes the exposure on the Gloves from -11% to -14%. What does Hit DPS become?",
+     "predict": "First write if 3 points of enemy resistance are worth more than 1% of damage.",
+     "steps": [
+      "Items tab: edit “Ghoul Nails”. Set the line to -14%.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. The enemy has less resistance, so each pulse does more. A Lesser Eldritch Ichor gives -11%, and an Exceptional one gives -14%. The other lines of the Gloves do not change."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Take off one implicit modifier at a time. Write down what each one is worth.",
+   "versions": [
+    {
+     "ask": "Which of these implicit modifiers is worth most Hit DPS: Body Armour critical strike multiplier, Body Armour Wrath effect, Helmet, or Boots?",
+     "steps": [
+      "Edit one item. Remove one implicit modifier, read Hit DPS, and undo it.",
+      "Do this for all four lines."
+     ],
+     "key": "Without the line, Hit DPS falls by: Boots, Action Speed {o.hitDps % base.hitDps}. Body Armour, critical strike multiplier {b1.hitDps % base.hitDps}. Body Armour, Wrath effect {b2.hitDps % base.hitDps}. Helmet, damage per Power Charge {h.hitDps % base.hitDps}. So the Boots are worth most, but the first three are close. Action Speed also makes her move faster. A full answer has all four numbers, and names the Boots. The next Ember goes where a higher tier brings the most."
+    }
+   ],
+   "guide": "… is worth most, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "The loss is far larger than 11% resistance alone can give. Look for a second thing that stops.",
+   "versions": [
+    {
+     "ask": "Without the exposure line, Hit DPS falls by {x.hitDps % base.hitDps}, and Mana Regen falls too. Why so much?",
+     "steps": [
+      "Remove the exposure line from “Static Grip”. Read Hit DPS and Mana Regen.",
+      "Tree tab: search for “exposure”. Read the text of the notables that she has."
+     ],
+     "key": "Two things stop, and both come from one passive skill: Mastermind of Discord. It adds an extra -25% to each exposure that she inflicts. So the line on the Gloves takes 11% resistance, and the passive skill takes much more. Without the line there is no exposure, and both parts go. The same passive skill gives back 1% of mana each second while she inflicts exposure. So Mana Regen falls from {base.manaRegenPerSecond|1} to {x.manaRegenPerSecond|1}. One implicit modifier holds a whole passive skill. A full answer names the exposure, and names Mastermind of Discord."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Look for two lines that give a support to socketed gems. Then ask what the skill can use.",
+   "versions": [
+    {
+     "ask": "An Awakener’s Orb puts two influences on one item. Which support lines from Shaper and Elder on a helmet suit Lightning Tendrils?",
+     "steps": [
+      "Open [Craft of Exile: Faithful Helmet](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1082&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0ckludDExIiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibm9ybWFsIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9). Choose Shaper, then Elder.",
+      "Look for “Socketed Gems are Supported by”. Write the names that fit."
+     ],
+     "key": "From the Elder: “Socketed Gems are Supported by Level 20 Concentrated Effect”. It gives an area skill more damage, and Lightning Tendrils is an area skill. From the Shaper: “Socketed Gems are Supported by Level 20 Innervate”. It is made for lightning skills. Increased Area of Effect fits too, because it gives back the area that Concentrated Effect takes. The Hypothermia line does not suit, because it works against chilled enemies and cold damage. The Burning Damage line does not suit, because she does not burn. The Awakener’s Orb takes two items of the same class and makes one rare item with both influences. It keeps one influence line from each item, by chance. All other lines are new. A full answer names one line from each influence, and says why it fits."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read the implicit modifiers on your four armour items. Write which ones come from the Exarch or the Eater.",
+  "rule": "Use the cheap Embers and Ichors early. A low tier is better than none."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "A small gain to compare with"
+  },
+  {
+   "number": "3",
+   "from": "The difference between the two tiers"
+  },
+  {
+   "number": "4",
+   "from": "PoB src/Data/ModEldritch.lua: the lines on the Helmet and the Boots"
+  },
+  {
+   "number": "11",
+   "from": "PoB src/Data/ModEldritch.lua: the lowest tier of Lightning Exposure"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModEldritch.lua: Lightning Exposure from an Exceptional Eldritch Ichor"
+  },
+  {
+   "number": "15",
+   "from": "PoB src/Data/ModEldritch.lua: the Unnerve line"
+  },
+  {
+   "number": "20",
+   "from": "PoB src/Data/ModExplicit.lua: the level of the support on the item"
+  },
+  {
+   "number": "25",
+   "from": "PoB: the text of Mastermind of Discord"
+  },
+  {
+   "number": "84",
+   "from": "The item level of the Helmet"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Influence",
+   "meaning": "A mark on an item, such as Shaper or Elder. It lets more modifiers come on the item."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModEldritch.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModEldritch.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Eldritch Implicit",
+   "url": "https://poedb.tw/us/Eldritch_implicit"
+  },
+  {
+   "name": "Maxroll: double influence crafting",
+   "url": "https://maxroll.gg/poe/crafting/double-influence-crafting"
+  },
+  {
+   "name": "poedb: Awakener’s Orb",
+   "url": "https://poedb.tw/us/Awakeners_Orb"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Eldritch Ember",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CleansingFireOrbRank1.webp",
+   "alt": "Eldritch Ember"
+  },
+  {
+   "name": "Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank1.webp",
+   "alt": "Eldritch Ichor"
+  },
+  {
+   "name": "Faithful Helmet",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetStrInt4.webp",
+   "alt": "Faithful Helmet"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "Concentrated Effect"
+  },
+  {
+   "name": "Vaal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyVaal.webp",
+   "alt": "Vaal Orb"
+  },
+  {
+   "name": "Exceptional Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank4.webp",
+   "alt": "Exceptional Eldritch Ichor"
+  },
+  {
+   "name": "Lesser Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank1.webp",
+   "alt": "Lesser Eldritch Ichor"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Mastermind of Discord",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PrimevalForce.webp",
+   "alt": "Mastermind of Discord"
+  },
+  {
+   "name": "Awakener’s Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TransferOrb.webp",
+   "alt": "Awakener’s Orb"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Innervate",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/OnslaughtOnSlayingShocked.webp",
+   "alt": "Innervate"
+  },
+  {
+   "name": "Hypothermia",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/DamageAgainstChilled.webp",
+   "alt": "Hypothermia"
+  },
+  {
+   "name": "Burning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedBurnDuration.webp",
+   "alt": "Burning Damage"
+  }
+ ]
+}
