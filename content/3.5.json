@@ -1,0 +1,457 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.5",
+ "topic": 3,
+ "title": "Critical multiplier and Marylene's Fallacy",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "mary": {
+   "do": [
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "ecc": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ]
+   ]
+  },
+  "both": {
+   "do": [
+    [
+     "swapGem",
+     "Lightning Tendrils",
+     "Lightning Tendrils of Eccentricity"
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "n": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "part",
+     2
+    ]
+   ]
+  },
+  "nM": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "part",
+     2
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  },
+  "s": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "part",
+     3
+    ]
+   ]
+  },
+  "sM": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "part",
+     3
+    ],
+    [
+     "unique",
+     "Amulet",
+     "Marylene's Fallacy, Lapis Amulet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The multiplier is the size of a critical strike. Marylene's Fallacy makes it large, and pays with chance.",
+  "more": [
+   "This unique Amulet adds a very large critical strike multiplier.",
+   "It also has 40% **less** Critical Strike Chance. “Less” works like “more”: it multiplies alone, but it takes away.",
+   "The “less” hurts each normal pulse. It cannot touch the Stronger Pulse, a sure critical strike.",
+   "So the item fits a skill whose Stronger Pulse holds most of its damage."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One Amulet, two versions of the skill",
+  "intro": "This build is the level {n.level} character with energy shield. Change the gem, then the Amulet.",
+  "alt": "Crit Chance, Effective Crit Chance, critical strike multiplier and Hit DPS of the energy shield build. One switch changes the gem, and one changes the Amulet.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Main skill",
+    "options": [
+     {
+      "label": "Lightning Tendrils",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [],
+      "say": "Every third pulse is a Stronger Pulse. The other two pulses need the chance."
+     },
+     {
+      "label": "Of Eccentricity",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "swapGem",
+        "Lightning Tendrils",
+        "Lightning Tendrils of Eccentricity"
+       ]
+      ],
+      "say": "Only every fifth pulse is a Stronger Pulse, but it holds most of the damage."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Amulet",
+    "options": [
+     {
+      "label": "Her own",
+      "do": [],
+      "say": "Her own Amulet gives some multiplier and keeps the full chance."
+     },
+     {
+      "label": "Marylene's Fallacy",
+      "do": [
+       [
+        "unique",
+        "Amulet",
+        "Marylene's Fallacy, Lapis Amulet"
+       ]
+      ],
+      "say": "The multiplier jumps and the chance falls. Compare Hit DPS for the two gems."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Crit Chance",
+    "stat": "raw.PreEffectiveCritChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Effective Crit Chance",
+    "stat": "raw.CritChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Critical strike multiplier",
+    "stat": "critMultiplier",
+    "digits": 2
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "What the Amulet does to one pulse of the energy shield build",
+  "lines": [
+   "Marylene's Fallacy takes Crit Chance from {n.raw.PreEffectiveCritChance|1}% to {nM.raw.PreEffectiveCritChance|1}%. The multiplier goes from {n.critMultiplier|2} to {nM.critMultiplier|2}.",
+   "A normal pulse now deals {nM.averageHit} on average, and dealt {n.averageHit} before. That is a fall of {nM.averageHit % n.averageHit}.",
+   "A Stronger Pulse now deals {sM.averageHit}, and dealt {s.averageHit} before. That is a rise of {sM.averageHit % s.averageHit}."
+  ],
+  "result": "The Stronger Pulse gets the multiplier and loses no chance. The normal pulse loses more than it gets."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number of the row Crit Multiplier. It is the size of a critical strike, not the chance for one.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is Crit Multiplier on the side bar?",
+     "steps": [
+      "Check that Lightning Tendrils is the main skill on the side bar.",
+      "Find Crit Multiplier on the side bar. PoB shows it in per cent."
+     ],
+     "answer": {
+      "number": "now.critMultiplier * 100",
+      "label": "Crit Multiplier (%)"
+     },
+     "hint": "The number has three digits and a % sign. It stands near Crit Chance.",
+     "why": "A critical strike deals {now.critMultiplier|2} times the damage of a normal hit. Items, gems and tree points all add to this one number."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "What is Crit Multiplier on the side bar?",
+     "steps": [
+      "Check that Lightning Tendrils is the main skill on the side bar.",
+      "Find Crit Multiplier on the side bar. PoB shows it in per cent."
+     ],
+     "answer": {
+      "number": "now.critMultiplier * 100",
+      "label": "Crit Multiplier (%)"
+     },
+     "hint": "The number has three digits and a % sign. It stands near Crit Chance.",
+     "why": "A critical strike deals {now.critMultiplier|2} times the damage of a normal hit. Items, gems and tree points all add to this one number."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Effective Crit Chance, with the unique Amulet on. The row Crit Chance is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "What does Effective Crit Chance become when she wears Marylene's Fallacy?",
+     "predict": "The item has 40% less chance. Before you wear it, write the new chance that you expect.",
+     "steps": [
+      "In the Items tab, find the list of unique items at the right.",
+      "Type Marylene's Fallacy in the Search box of that list.",
+      "Hold Ctrl and click Marylene's Fallacy. PoB puts it in the slot Amulet.",
+      "Read Effective Crit Chance on the side bar. Write down Hit DPS too."
+     ],
+     "answer": {
+      "number": "now.raw.CritChance",
+      "label": "Effective Crit Chance (%)"
+     },
+     "hint": "It must be lower than {before.raw.CritChance|1}. Read Effective Crit Chance, the row of the whole skill.",
+     "why": "Crit Chance falls from {before.raw.PreEffectiveCritChance|1}% to {now.raw.PreEffectiveCritChance|1}%, which is the full 40% less. Every third pulse is still a sure critical strike, so the effective chance falls less. Crit Multiplier rises to {now.critMultiplier * 100|1}%, and Hit DPS moves by {now.hitDps % before.hitDps}."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "What does Effective Crit Chance become when she wears Marylene's Fallacy?",
+     "predict": "The item has 40% less chance. Before you wear it, write the new chance that you expect.",
+     "steps": [
+      "In the Items tab, find the list of unique items at the right.",
+      "Type Marylene's Fallacy in the Search box of that list.",
+      "Hold Ctrl and click Marylene's Fallacy. PoB puts it in the slot Amulet.",
+      "Read Effective Crit Chance on the side bar. Write down Hit DPS too."
+     ],
+     "answer": {
+      "number": "now.raw.CritChance",
+      "label": "Effective Crit Chance (%)"
+     },
+     "hint": "It must be lower than {before.raw.CritChance|1}. Read Effective Crit Chance, the row of the whole skill.",
+     "why": "Crit Chance falls from {before.raw.PreEffectiveCritChance|1}% to {now.raw.PreEffectiveCritChance|1}%, which is the full 40% less. Every third pulse is still a sure critical strike, so the effective chance falls less. Crit Multiplier rises to {now.critMultiplier * 100|1}%, and Hit DPS moves by {now.hitDps % before.hitDps}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one Amulet for the Eccentricity version. Give the Hit DPS of both, and what the choice costs.",
+   "versions": [
+    {
+     "ask": "Lightning Tendrils of Eccentricity is now her main skill. Do you keep her own Amulet, or do you wear Marylene's Fallacy? What must you repair?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click its name. Type Lightning Tendrils of Eccentricity, and choose the gem.",
+      "Set its Level to 20 and its Quality to 20.",
+      "Write down Hit DPS, Total Life, Effective Hit Pool and Chaos Resistance with Marylene's Fallacy.",
+      "Set Amulet back to Third Eye. Write down the same numbers."
+     ],
+     "key": "With her own Amulet: Hit DPS {ecc.hitDps}, life {ecc.life}, Effective Hit Pool {ecc.effectiveHitPool}, Chaos Resistance {ecc.resist.chaos}%. With Marylene's Fallacy: Hit DPS {both.hitDps}, a rise of {both.hitDps % ecc.hitDps}, life {both.life}, Effective Hit Pool {both.effectiveHitPool}, Chaos Resistance {both.resist.chaos}%. She gains damage and loses life and Chaos Resistance. Dexterity falls to {both.dex}, and Faster Attacks needs {both.dexNeeded}, so she must repair that too. Both choices can pass. A full answer names one Amulet with both Hit DPS numbers, and at least one thing that the swap costs or that she must repair."
+    }
+   ],
+   "guide": "With Lightning Tendrils of Eccentricity I wear …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason, in terms of the two kinds of pulse. The two rises alone are not a full answer.",
+   "versions": [
+    {
+     "ask": "Marylene's Fallacy gives normal Lightning Tendrils {mary.hitDps % base.hitDps} Hit DPS, and the Eccentricity version {both.hitDps % ecc.hitDps}. Why does the same item help one version so much more?",
+     "steps": [
+      "Look at the diagram on screen 2 again. Read Crit Chance and Effective Crit Chance for each gem.",
+      "Hold the pointer over each gem in the Skills tab. Read how much more damage its Stronger Pulse deals."
+     ],
+     "key": "The item has 40% less Critical Strike Chance and a much larger multiplier. Each normal pulse loses chance, and that takes back what the multiplier gives. The Stronger Pulse is always a critical strike, so it gets the whole multiplier and loses nothing. In the Eccentricity version the Stronger Pulse deals 500% more damage, so it holds most of her damage. In the normal version the Stronger Pulse is much smaller, so most damage comes from pulses that lose chance. A full answer says that the Stronger Pulse keeps its sure critical strike. It also says that this pulse holds more of the damage in the Eccentricity version."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give Hit DPS before and after, then the reason. Look at the chance first, because this skill has no Stronger Pulse.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "unique",
+         "Amulet",
+         "Marylene's Fallacy, Lapis Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Ethereal Knives. What does Marylene's Fallacy do to its Hit DPS, and why?",
+     "steps": [
+      "Copy and import the build of this card.",
+      "Write down Crit Chance, Crit Multiplier and Hit DPS.",
+      "In the Items tab, wear Marylene's Fallacy, as in question 2.",
+      "Read the three numbers again."
+     ],
+     "key": "Hit DPS falls from {before.hitDps} to {now.hitDps}, a fall of {now.hitDps % before.hitDps}. The multiplier rises from {before.critMultiplier|2} to {now.critMultiplier|2}, but Crit Chance falls from {before.raw.PreEffectiveCritChance|1}% to {now.raw.PreEffectiveCritChance|1}%. Ethereal Knives has no pulse with a sure critical strike, so every hit pays the 40% less. Before the swap every hit was a critical strike. A full answer gives both Hit DPS numbers, and says that no part of this skill escapes the “less”."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Search your own items and gems for a line with the word “less”. Name the part of your build that it hurts.",
+  "rule": "An item with “less” needs a part of your build that the “less” cannot reach."
+ },
+ "facts": [
+  {
+   "number": "40",
+   "from": "PoB src/Data/Uniques/amulet.lua: Marylene's Fallacy has 40% less Critical Strike Chance"
+  },
+  {
+   "number": "500",
+   "from": "PoB src/Data/Skills/act_int.lua: the Stronger Pulse of Lightning Tendrils of Eccentricity deals 500% more damage"
+  },
+  {
+   "number": "20",
+   "from": "The Level and the Quality of the main skill gem in builds/practice/level-92.xml"
+  },
+  {
+   "number": "2",
+   "from": "The number of a screen or a question of this lesson"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Less",
+   "meaning": "A word on a line of a gem, an item or the tree. Each “less” line multiplies the result by itself, and makes it smaller."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: amulet.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/amulet.lua"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "poedb: Marylene's Fallacy",
+   "url": "https://poedb.tw/us/Marylene's_Fallacy"
+  },
+  {
+   "name": "poedb: Lightning Tendrils of Eccentricity",
+   "url": "https://poedb.tw/us/Lightning_Tendrils_of_Eccentricity"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Marylene's Fallacy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/MarylenesFallacy.webp",
+   "alt": "The unique item Marylene's Fallacy"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  }
+ ]
+}
