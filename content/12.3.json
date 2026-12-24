@@ -2,7 +2,7 @@
  "$schema": "./lesson.schema.json",
  "id": "12.3",
  "topic": 12,
- "title": "Shaper, Sirus, Venarius and Atziri",
+ "title": "Shaper, Sirus and Atziri",
  "minutes": 20,
  "runs": {
   "base": {
@@ -169,7 +169,8 @@
         "Pinnacle",
         "Atziri Flameblast"
        ]
-      ]
+      ],
+      "say": "PoB uses nearly the same numbers for both forms of this hit."
      }
     ]
    },
@@ -346,7 +347,8 @@
      "steps": [
       "Configuration tab: choose the preset Shaper Ball.",
       "Set Cold Pen to 40.",
-      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+      "Calcs tab: read “Hits before death” in the box Damaging Hits.",
+      "Choose the preset again, so Cold Pen goes back."
      ],
      "answer": {
       "number": "now.raw.NumberOfDamagingHits",
@@ -399,7 +401,8 @@
      "steps": [
       "Configuration tab: choose the preset Shaper Ball.",
       "Set Cold Pen to 40.",
-      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+      "Calcs tab: read “Hits before death” in the box Damaging Hits.",
+      "Choose the preset again, so Cold Pen goes back."
      ],
      "answer": {
       "number": "now.raw.NumberOfDamagingHits",
@@ -417,8 +420,8 @@
     {
      "ask": "Compare Shaper Slam of a Pinnacle boss and of an Uber Pinnacle boss. What changes in the way she plays?",
      "steps": [
-      "Choose Shaper Slam, and set “Is the enemy a Boss?” to Guardian/Pinnacle Boss. Read “Hits before death”.",
-      "Set it to Uber Pinnacle Boss, and read it again."
+      "Choose Shaper Slam, and set “Is the enemy a Boss?” to Guardian/Pinnacle Boss. Read “Hits before death” in the box Damaging Hits.",
+      "Set it to Uber Pinnacle Boss, and read it again. Then set it back."
      ],
      "key": "The Pinnacle form deals {sl.filled.enemyPhysicalDamage} damage: {sl.raw.NumberOfDamagingHits|2} Hits before death. The Uber form deals {su.filled.enemyPhysicalDamage}: {su.raw.NumberOfDamagingHits|2}. So one slam of the Uber form kills her, and she can never take it. Block does not help there either, because PoB says that the Uber slam cannot be blocked. A full answer has both numbers, and says that she must leave the place of the slam. An answer without a move is half."
     }
@@ -448,7 +451,7 @@
      "ask": "The level 97 build has a much larger pool. Which of the four hits of the Uber form still kill her with one hit?",
      "steps": [
       "Import the level 97 build, and set “Is the enemy a Boss?” to Uber Pinnacle Boss.",
-      "Choose the four hits, and read “Hits before death” each time."
+      "Choose the four hits. Read “Hits before death” in the box Damaging Hits each time."
      ],
      "key": "Three of them. Atziri Flameblast is at {a7.raw.NumberOfDamagingHits|2}, Sirus Meteor at {m7.raw.NumberOfDamagingHits|2} and Shaper Slam at {s7.raw.NumberOfDamagingHits|2}. Only Shaper Ball is over 1, at {b7.raw.NumberOfDamagingHits|2}. So a pool that counts many small hits does not stop one very large hit. A full answer has the three names with their numbers. Shaper Slam is so near to 1 that a small change would save her. Say that too for a very good answer."
     }

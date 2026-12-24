@@ -56,7 +56,7 @@ Item level, modifier weights and odds; Currencies: white item to rare item; Esse
 11. Craft projects (8), cheapest first. "I know what a craft costs before I start, and when to buy."
 Levelling sceptre with spell gem levels; Cobalt jewel; Large cluster jewel; Gloves with Exarch and Eater modifiers; Armour and energy shield body armour; Ring around a fractured modifier; Two-influence helmet with built-in supports; Primordial Staff.
 12. Playing it and bosses (4). "I know which hits kill me, and how I live."
-Position, flasks and buttons; Which boss hit kills you; Shaper, Sirus, Venarius and Atziri; Exarch, Eater and Maven. Use PoB's 10 boss skill presets, at Pinnacle and at Uber.
+Position, flasks and buttons; Which boss hit kills you; Shaper, Sirus and Atziri; Exarch, Eater and Maven. Use PoB's 10 boss skill presets, at Pinnacle and at Uber.
 13. Choose the core (6). "I can pick a skill, an ascendancy and a unique item that work together, and say why."
 What a core is: the skill, ascendancy or unique item that you pick first; Read an ascendancy: what it gives and what it needs; The four checks in PoB: trigger, damage, place and price; Core unique items: Nimis, and what it breaks; Two matches taken apart: Shaper of Flames with Penance Brand, and Profane Bloom with Essence Drain and Contagion; Two ascendancies for one skill: test both in PoB and choose.
 The starter lesson, "Choose the core", comes before lesson 1.1. It teaches the four checks with words only. Topic 13 repeats them with PoB tests and real numbers. Lesson 13.5 uses case builds 1 and 10. Case build 10 holds a surprise: four other notables are each taken by 95% or more of the strong Essence Drain players. Those four use all eight points, so Profane Bloom is left out. Ask him why.
