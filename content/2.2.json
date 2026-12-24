@@ -42,10 +42,10 @@
   }
  },
  "idea": {
-  "sentence": "Damage takes her energy shield first and then her life, and mana pays for her skills.",
+  "sentence": "Most damage takes her energy shield first and then her life, and mana pays for her skills.",
   "more": [
    "Life is the last one that empties. At zero life, she dies.",
-   "Energy shield lies over life. It comes back alone after some seconds without damage.",
+   "Energy shield lies over life, but chaos damage goes past it. It comes back alone after some seconds without damage.",
    "Mana does not protect her. When it is empty, she cannot cast.",
    "Each build chooses which of the three it makes large."
   ]
@@ -168,7 +168,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -312,18 +312,18 @@
   },
   {
    "kind": "compare",
-   "about": "Name one item. Give the Effective Hit Pool without each of them, and say which bar fell.",
+   "about": "Give the Effective Hit Pool without each item, and say which bar fell. In the game the gems leave with the armour, but PoB keeps them, so leave them out.",
    "guide": "My weakest bar is…, because…",
    "versions": [
     {
-     "ask": "Take off the Belt, and then the Body Armour. Which loss is worse for her, and why?",
+     "ask": "Take off the Belt, and then the Body Armour. Look only at the lines of the two items. Which loss is worse for her, and why?",
      "steps": [
       "In the Items tab, set Belt to None.",
-      "Write down Total Life, Energy Shield, Effective Hit Pool and Hit DPS.",
+      "Write down Total Life, Energy Shield and Effective Hit Pool.",
       "Put the belt back.",
       "Do the same with Body Armour."
      ],
-     "key": "The Body Armour is the worse loss. Without the Belt, life falls from {base.life} to {belt.life}, and the Effective Hit Pool from {base.effectiveHitPool} to {belt.effectiveHitPool}, which is {belt.effectiveHitPool % base.effectiveHitPool}. Without the Body Armour, energy shield falls from {base.energyShield} to {body.energyShield}, and the Effective Hit Pool to {body.effectiveHitPool}, which is {body.effectiveHitPool % base.effectiveHitPool}. Hit DPS also falls, to {body.hitDps}. The two losses are near each other. A full answer gives both hit pools, and says that one item lowers life and the other lowers energy shield. The Belt passes when the reason is that life is the last bar."
+     "key": "The Body Armour is the worse loss. Without the Belt, life falls from {base.life} to {belt.life}, and the Effective Hit Pool from {base.effectiveHitPool} to {belt.effectiveHitPool}, which is {belt.effectiveHitPool % base.effectiveHitPool}. Without the Body Armour, energy shield falls from {base.energyShield} to {body.energyShield}, and the Effective Hit Pool to {body.effectiveHitPool}, which is {body.effectiveHitPool % base.effectiveHitPool}. The two losses are near each other. A full answer gives both hit pools, and says that one item lowers life and the other lowers energy shield. The Belt passes when the reason is that life is the last bar. Without the Belt, Strength is {belt.str}, and {belt.strNeeded} is needed, so Shield Charge stops too. That is a good second reason for the Belt. An answer can also say that her main skill sits in the Body Armour. In the game she needs those sockets, and this makes the Body Armour the worse loss again."
     }
    ]
   },
