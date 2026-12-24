@@ -218,6 +218,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the sum of two numbers from one row of the Calcs tab. It is a per cent, not a damage number.",
    "versions": [
     {
      "runs": {
@@ -264,6 +265,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Hit DPS, with the point taken. Do not type the rise in per cent.",
    "versions": [
     {
      "runs": {
@@ -326,7 +328,7 @@
   },
   {
    "kind": "compare",
-   "guide": "My next damage point is …, because…",
+   "about": "Name one point, and give the Hit DPS of both tests. Judge by Hit DPS, not by the number on the line.",
    "versions": [
     {
      "ask": "Test a point with 12% “increased” Spell Damage against your point with 16%. Which point do you take first, and why?",
@@ -338,10 +340,12 @@
      ],
      "key": "Lightning Damage, 16%: Hit DPS {light.hitDps}, a rise of {light.hitDps % base.hitDps}. Spell Damage, 12%: Hit DPS {spell.hitDps}, a rise of {spell.hitDps % base.hitDps}. The smaller line wins, so Spell Damage comes first. The reason: her pulse also deals cold and fire damage. Her sum for lightning is {base.increased.lightning}%, for cold {base.increased.cold}% and for fire {base.increased.fire}%. Spell Damage joins all three sums. Lightning Damage joins only the largest sum, where one more line is worth least. A full answer gives both numbers and says that Spell Damage reaches more of her damage."
     }
-   ]
+   ],
+   "guide": "My next damage point is …, because…"
   },
   {
    "kind": "explain",
+   "about": "Give the result of your division, and the gem line that holds the same number. Then say why the whole number arrives.",
    "versions": [
     {
      "ask": "Untick Infused Channelling and read Hit DPS. Divide the Hit DPS of the build by it. Where is that number on the gem, and why?",
@@ -358,6 +362,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Answer with one of the two words, and show your division. A word without the sum does not pass.",
    "versions": [
     {
      "runs": {
