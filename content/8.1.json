@@ -1,0 +1,511 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "8.1",
+ "topic": 8,
+ "title": "Read an item: base, item level, modifiers",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "b": {
+   "do": [
+    [
+     "base",
+     "Ring 2",
+     "Amethyst Ring"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Read an item from the top down: base type, item level, then the lines.",
+  "more": [
+   "The base type gives the first numbers and the implicit modifier.",
+   "A rare item has three places for prefixes and three for suffixes. An open place is room for one more line.",
+   "So a cheap item with two good lines and open places can become the best one."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take an amulet apart",
+  "intro": "This is her amulet “Third Eye”. Take out one part at a time, and see what that part holds.",
+  "alt": "The amulet Third Eye of the level 92 build with one part taken out, and what Hit DPS, the effective hit pool and Dexterity become.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Take out",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "A Citrine Amulet with item level 75. It has two prefixes and two suffixes."
+     },
+     {
+      "label": "The base type: Onyx in the place of Citrine",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "base",
+        "Amulet",
+        "Onyx Amulet"
+       ]
+      ],
+      "say": "Another base type brings another implicit modifier."
+     },
+     {
+      "label": "Prefix: increased Spell Damage",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "setLine",
+        "Amulet",
+        "Spell Damage",
+        ""
+       ]
+      ],
+      "say": "This prefix holds damage."
+     },
+     {
+      "label": "Prefix: maximum Life",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "setLine",
+        "Amulet",
+        "maximum Life",
+        ""
+       ]
+      ],
+      "say": "This prefix holds life."
+     },
+     {
+      "label": "Suffix: Global Critical Strike Multiplier",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "setLine",
+        "Amulet",
+        "Critical",
+        ""
+       ]
+      ],
+      "say": "This suffix holds more damage than the prefix."
+     },
+     {
+      "label": "Suffix: Chaos Resistance",
+      "build": "builds/practice/level-92.xml",
+      "do": [
+       [
+        "setLine",
+        "Amulet",
+        "Chaos",
+        ""
+       ]
+      ],
+      "say": "This suffix holds defence."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   }
+  ]
+ },
+ "example": {
+  "title": "One ring, two base types",
+  "lines": [
+   "“Twin Coil” is a Two-Stone Ring. Its implicit modifier gives fire and cold resistance.",
+   "As an Amethyst Ring, the implicit modifier gives chaos resistance: {base.resist.chaos}% becomes {b.resist.chaos}%.",
+   "The chaos maximum hit rises by {b.maxHit.chaos % base.maxHit.chaos}. Fire resistance falls from {base.resist.fire}% to {b.resist.fire}%."
+  ],
+  "result": "The other lines are the same."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Count the lines of a rare item, and sort them into prefixes and suffixes.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "“Twin Coil” is her second ring. Which places are open on it?",
+     "steps": [
+      "Items tab: hold the pointer over Twin Coil.",
+      "Leave out the implicit modifier. Then count the other lines.",
+      "Life is a prefix. Attributes and resistances are suffixes."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "One prefix and two suffixes"
+       },
+       {
+        "text": "Two prefixes and one suffix"
+       },
+       {
+        "text": "No place is open"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Two-Stone_Ring#ModifiersCalc"
+      }
+     },
+     "hint": "It has Dexterity, maximum Life and Chaos Resistance.",
+     "why": "It has one prefix, maximum Life, and two suffixes, Dexterity and Chaos Resistance. So two prefixes and one suffix are open. This ring has more room than lines."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "“Rope Loop” is her belt. Which places are open on it?",
+     "steps": [
+      "Items tab: hold the pointer over Rope Loop.",
+      "Leave out the implicit modifier. Then count the other lines.",
+      "Life is a prefix. Attributes and resistances are suffixes."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Two prefixes and two suffixes"
+       },
+       {
+        "text": "Two prefixes and one suffix"
+       },
+       {
+        "text": "No place is open"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Heavy_Belt#ModifiersCalc"
+      }
+     },
+     "hint": "It has maximum Life and Lightning Resistance.",
+     "why": "It has one prefix, maximum Life, and one suffix, Lightning Resistance. So two prefixes and two suffixes are open. The Strength comes from the implicit modifier, so it uses no place."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after you fill one open place.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "",
+         "15% increased Cast Speed"
+        ]
+       ]
+      }
+     },
+     "ask": "Fill the open suffix of Twin Coil with “15% increased Cast Speed”. What does Hit DPS become?",
+     "predict": "Before you add it, write if one suffix can give more than 5%.",
+     "steps": [
+      "Items tab: double-click Twin Coil, and click “Edit...”.",
+      "Add the line “15% increased Cast Speed” at the end. Save it.",
+      "Put the ring in Ring 2. Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. One suffix does that, in a place that was empty. So an open place has a value, and the price of an item often forgets it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "15% increased Cast Speed"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Fill an open suffix of “Copper Coil” with “15% increased Cast Speed”. What does Hit DPS become?",
+     "predict": "Before you add it, write if one suffix can give more than 5%.",
+     "steps": [
+      "Items tab: double-click Copper Coil, and click “Edit...”.",
+      "Add the line “15% increased Cast Speed” at the end. Save it.",
+      "Put the ring in Ring 1. Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {o.hitDps}.",
+     "why": "Hit DPS rises by {now.hitDps % o.hitDps}. One suffix does that, in a place that was empty. So an open place has a value, and the price of an item often forgets it."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Same lines, other base type. Look at armour, energy shield and the level that it needs.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "do": [
+        [
+         "base",
+         "Body Armour",
+         "Sacred Chainmail"
+        ]
+       ]
+      }
+     },
+     "ask": "Her Body Armour is a Saintly Chainmail. Would the same lines be better on a Sacred Chainmail?",
+     "steps": [
+      "Items tab: open “Grey Mantle” with “Edit...”.",
+      "Change the name of the base type to Sacred Chainmail. Save, and wear it.",
+      "Read Armour, Energy Shield and Effective Hit Pool. Read the level that it needs."
+     ],
+     "key": "Yes. Armour goes from {base.raw.Armour} to {s.raw.Armour}, energy shield from {base.energyShield} to {s.energyShield}, and the Effective Hit Pool rises by {s.effectiveHitPool % base.effectiveHitPool}. The line “increased Armour and Energy Shield” works on the numbers of the base type, so a higher base type gains more from it. A Sacred Chainmail needs level 84, and she is level 92. A full answer says that the lines are the same and that the base type is higher. The price also counts: a Sacred Chainmail costs more."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare two numbers: the item level of the ring, and the level that a modifier needs.",
+   "versions": [
+    {
+     "runs": {
+      "t": {
+       "do": []
+      }
+     },
+     "ask": "Twin Coil can never get “+(31-35)% to Chaos Resistance” from an orb. Why not?",
+     "steps": [
+      "Read the item level of Twin Coil.",
+      "Open the page of the Two-Stone Ring on poedb. Find the tiers of Chaos Resistance.",
+      "Compare the two levels."
+     ],
+     "key": "The item level of Twin Coil is 75. The tier with 31 to 35 needs item level 81. An orb gives only modifiers that the item level allows. So the best tier for this ring is 26 to 30, from item level 65. A full answer names both levels: 75 on the ring, 81 for the tier. To get the higher tier, she needs another ring."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name each part of a new item. Then find the line that holds the most damage.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Cast Speed",
+         ""
+        ]
+       ]
+      },
+      "l": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "+1 to Level",
+         ""
+        ]
+       ]
+      },
+      "k": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Critical",
+         ""
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "77%",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Take her wand “Storm Needle” apart. Name each part, and find the line that holds the most Hit DPS.",
+     "steps": [
+      "Name the base type, the implicit modifier and the item level.",
+      "Sort the four other lines into prefixes and suffixes.",
+      "Take out one line at a time with “Edit...”, and read Hit DPS."
+     ],
+     "key": "Base type: Prophecy Wand, item level 80. Implicit modifier: increased Spell Damage. Prefixes: 77% increased Spell Damage, and +1 to Level of all Lightning Spell Skill Gems. Suffixes: 23% increased Cast Speed, and 85% increased Spell Critical Strike Chance. So one prefix and one suffix are open. The losses of Hit DPS: cast speed {c.hitDps % base.hitDps}, spell damage {s.hitDps % base.hitDps}, gem level {l.hitDps % base.hitDps}, critical strike chance {k.hitDps % base.hitDps}. So cast speed holds the most, close before spell damage. A full answer sorts the lines correctly and gives the four numbers."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "On your next item, read base type, item level and open places before you read the price.",
+  "rule": "Hold Alt on an item: the game shows which lines are prefixes and suffixes."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "A line of Storm Needle, and the name of a slot"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "5",
+   "from": "A round number for a guess"
+  },
+  {
+   "number": "15",
+   "from": "The line in the question"
+  },
+  {
+   "number": "23",
+   "from": "A line of Storm Needle"
+  },
+  {
+   "number": "26",
+   "from": "The tier below: PoB Data/ModExplicit.lua"
+  },
+  {
+   "number": "30",
+   "from": "The tier below: PoB Data/ModExplicit.lua"
+  },
+  {
+   "number": "31",
+   "from": "The tier of Chaos Resistance: PoB Data/ModExplicit.lua"
+  },
+  {
+   "number": "35",
+   "from": "The tier of Chaos Resistance: PoB Data/ModExplicit.lua"
+  },
+  {
+   "number": "65",
+   "from": "The item level of the tier below"
+  },
+  {
+   "number": "75",
+   "from": "The item level of Twin Coil and of Third Eye"
+  },
+  {
+   "number": "77",
+   "from": "A line of Storm Needle"
+  },
+  {
+   "number": "80",
+   "from": "The item level of Storm Needle"
+  },
+  {
+   "number": "81",
+   "from": "The item level of that tier"
+  },
+  {
+   "number": "84",
+   "from": "The level that a Sacred Chainmail needs: PoB Data/Bases/body.lua"
+  },
+  {
+   "number": "85",
+   "from": "A line of Storm Needle"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Base type",
+   "meaning": "The kind of an item, such as Two-Stone Ring. It decides which modifiers can come."
+  },
+  {
+   "name": "Implicit modifier",
+   "meaning": "A line that comes with the base type. It uses no prefix and no suffix."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Item.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/Item.lua"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "poedb: Two-Stone Ring",
+   "url": "https://poedb.tw/us/Two-Stone_Ring"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Saintly Chainmail",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt3C.webp",
+   "alt": "Saintly Chainmail"
+  }
+ ]
+}
