@@ -1,0 +1,473 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.7",
+ "topic": 10,
+ "title": "Fractured modifiers and recombinators",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "g1": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+1 to Level",
+     ""
+    ]
+   ]
+  },
+  "g2": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "23% inc",
+     ""
+    ]
+   ]
+  },
+  "g3": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "77% inc",
+     ""
+    ]
+   ]
+  },
+  "g4": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "85% inc",
+     ""
+    ]
+   ]
+  },
+  "st": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "+35 to Dex",
+     "+35 to Strength"
+    ]
+   ]
+  },
+  "both": {
+   "do": [
+    [
+     "setLine",
+     "Ring 2",
+     "+35 to Dex",
+     "+35 to Dexterity\n16% increased Cast Speed\n47% increased Mana Regeneration Rate"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A **fractured modifier** never changes. Every craft keeps it, and rolls only the rest.",
+  "more": [
+   "So one good line stays safe, and you can craft the item again and again.",
+   "A Fracturing Orb fractures one random line of a rare item. You cannot choose which one.",
+   "A **recombinator** destroys two items and makes one new item. It takes some lines from each."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two rings become one",
+  "intro": "“Twin Coil” has life and Dexterity. A second ring has Cast Speed. Pick what the recombinator keeps.",
+  "alt": "Hit DPS, life, mana cost and Dexterity of the level 92 build with four possible results of one recombinator on Ring 2.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The new ring keeps",
+    "options": [
+     {
+      "label": "Only the lines of “Twin Coil”",
+      "do": [],
+      "say": "Nothing new came over."
+     },
+     {
+      "label": "Cast Speed and Dexterity",
+      "do": [
+       [
+        "setLine",
+        "Ring 2",
+        "+92 to maximum Life",
+        "16% increased Cast Speed"
+       ]
+      ],
+      "say": "Life did not come over."
+     },
+     {
+      "label": "Cast Speed and life",
+      "do": [
+       [
+        "setLine",
+        "Ring 2",
+        "+35 to Dex",
+        "16% increased Cast Speed"
+       ]
+      ],
+      "say": "Dexterity did not come over. Look at what she needs."
+     },
+     {
+      "label": "Only Cast Speed",
+      "do": [
+       [
+        "setLine",
+        "Ring 2",
+        "+35 to Dex",
+        "16% increased Cast Speed"
+       ],
+       [
+        "setLine",
+        "Ring 2",
+        "+92 to maximum Life",
+        ""
+       ],
+       [
+        "setLine",
+        "Ring 2",
+        "+23% to Chaos",
+        ""
+       ]
+      ],
+      "say": "One line survived. This happens too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Life",
+    "stat": "life"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   }
+  ]
+ },
+ "example": {
+  "title": "A base that you can craft again",
+  "lines": [
+   "Four items of the level 97 build have a fractured Energy Shield line.",
+   "That line is a prefix, and it never leaves the item.",
+   "So each new essence rolls the other lines, until the item is good."
+  ],
+  "result": "You buy such a base once. The luck then costs essences, not bases."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Mana Regen",
+    "number": "base.manaRegenPerSecond|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "PoB marks a fractured line with its own colour and word. Count the marked lines on one item.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "How many fractured lines does the Helmet “Victory Crest” have?",
+     "steps": [
+      "Items tab: click “Victory Crest”, and read it.",
+      "Look for the lines that PoB marks as fractured."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "No line"
+       },
+       {
+        "text": "One line"
+       },
+       {
+        "text": "Two lines"
+       },
+       {
+        "text": "Three lines"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Fractured_item"
+      }
+     },
+     "hint": "The two lines stand together at the top of the list.",
+     "why": "Two lines are fractured: increased Energy Shield, and Stun and Block Recovery. Both come from one modifier, so they are one prefix. Nothing can change it. The other lines were crafted around it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "How many fractured lines do the Boots “Rift Goad” have?",
+     "steps": [
+      "Items tab: click “Rift Goad”, and read it.",
+      "Look for the lines that PoB marks as fractured."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "No line"
+       },
+       {
+        "text": "One line"
+       },
+       {
+        "text": "Two lines"
+       },
+       {
+        "text": "Three lines"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Fractured_item"
+      }
+     },
+     "hint": "Read the top line of the list.",
+     "why": "One line is fractured: “93% increased Energy Shield”. It is a prefix, and nothing can change it. The other lines were crafted around it."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Give the ring the lines of a second ring. Type the mana that she gets back.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "+35 to Dex",
+         "+35 to Dexterity\n16% increased Cast Speed\n47% increased Mana Regeneration Rate"
+        ]
+       ]
+      }
+     },
+     "ask": "“Twin Coil” gets two lines of “Death Coil”: 16% Cast Speed and 47% Mana Regeneration Rate. What does Mana Regen become?",
+     "predict": "First write if it will pay for the extra Cast Speed.",
+     "steps": [
+      "Items tab: edit “Twin Coil”, and add both lines.",
+      "Read Mana Regen, the mana cost and Hit DPS."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond",
+      "label": "Mana Regen"
+     },
+     "hint": "It was {base.manaRegenPerSecond|1}.",
+     "why": "Mana Regen rises to {now.manaRegenPerSecond|1} each second, and the mana cost only to {now.manaCostPerSecond|1}. Hit DPS rises by {now.hitDps % base.hitDps}. So the new ring pays for its own Cast Speed. That is why a recombinator is worth a try with these two rings."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "47% increased Mana Reg",
+         ""
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "“Death Coil” goes into a recombinator, and 47% Mana Regeneration Rate does not come out. What does Mana Regen become?",
+     "predict": "First write if she can still pay for her skill.",
+     "steps": [
+      "Items tab: edit “Death Coil”, and remove the line.",
+      "Read Mana Regen and the mana cost."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond",
+      "label": "Mana Regen"
+     },
+     "hint": "It was {o.manaRegenPerSecond|1}.",
+     "why": "Mana Regen falls to {now.manaRegenPerSecond|1} each second, and the skill costs {now.manaCostPerSecond|1}. She can still pay. So this ring can lose that line, but she would feel it. Test a loss before you put a good item into a recombinator."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Put the four lines in order of worth. Then look at the one you would hate to lock.",
+   "versions": [
+    {
+     "ask": "A Fracturing Orb locks one random line of “Storm Needle”: “+1 to Level”, Cast Speed, Spell Damage or critical strike chance. Which result is bad?",
+     "steps": [
+      "Remove one line of the wand at a time, and read Hit DPS.",
+      "Put the four losses in order."
+     ],
+     "key": "Without the line, Hit DPS falls by: Cast Speed {g2.hitDps % base.hitDps}, Spell Damage {g3.hitDps % base.hitDps}, “+1 to Level” {g1.hitDps % base.hitDps}, critical strike chance {g4.hitDps % base.hitDps}. So critical strike chance is the bad result. It is worth the least, and it fills a suffix for ever. The chance is one in four, because the orb picks among four lines. “+1 to Level” is the best to lock, although Cast Speed is worth more: it is the hardest line to roll again. A full answer names critical strike chance and gives the chance. An answer that also thinks about how rare each line is, is excellent."
+    }
+   ],
+   "guide": "The bad result is…, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Compare one sure price with many tries that can fail.",
+   "versions": [
+    {
+     "ask": "Why do most players buy a base with the right fractured line, and not make it with a Fracturing Orb?",
+     "steps": [
+      "Read the text of the [Fracturing Orb](https://poedb.tw/us/Fracturing_Orb).",
+      "Write what you need before you can use it, and what you get."
+     ],
+     "key": "The orb needs a rare item with at least four modifiers, so the good line must be there first. Then it picks one line at random. With four lines, three of four orbs lock the wrong line, and a fractured item cannot be fractured again. So each bad result costs the orb and the item. A buyer pays once and knows the line. Making it pays only when the base is very cheap, or when nobody sells the line. A full answer names the random pick and the loss of the item."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "The change sounds harmless. Look at what her gems need.",
+   "versions": [
+    {
+     "ask": "The Genteel’s Ducat changes one attribute line into another attribute. Her Gloves have +35 Dexterity. Do you turn it into Strength?",
+     "steps": [
+      "Edit “Static Grip”: change Dexterity to Strength.",
+      "Read Life, Dexterity and the warnings below the side bar."
+     ],
+     "key": "No. Life rises from {base.life} to {st.life}, because Strength gives life. But Dexterity falls from {base.dex} to {st.dex}, and her gems need {base.dexNeeded}. So a support gem stops in the game, although Hit DPS in PoB stays the same. The change is good only when Dexterity comes from another place first. A full answer gives both Dexterity numbers and says no. Some attribute lines are there for a gem and not for a number on the screen."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "On the trade site, search your base type with one fractured line that you want. Read the price.",
+  "rule": "Lock the line that is hardest to roll. Craft the rest around it."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier"
+  },
+  {
+   "number": "2",
+   "from": "The slot Ring 2"
+  },
+  {
+   "number": "4",
+   "from": "A count of lines"
+  },
+  {
+   "number": "16",
+   "from": "The line on “Death Coil”"
+  },
+  {
+   "number": "23",
+   "from": "The line on the ring"
+  },
+  {
+   "number": "35",
+   "from": "The line on the Gloves of the practice build"
+  },
+  {
+   "number": "47",
+   "from": "The line on “Death Coil”"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build, and its life line"
+  },
+  {
+   "number": "93",
+   "from": "The line on the Boots of the level 97 build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Fractured modifier",
+   "meaning": "A modifier that is locked on the item. No craft can change it or remove it."
+  },
+  {
+   "name": "Recombinator",
+   "meaning": "A currency that destroys two items of one class and makes a new item with lines from both."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Item.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/Item.lua"
+  },
+  {
+   "name": "poedb: Fracturing Orb",
+   "url": "https://poedb.tw/us/Fracturing_Orb"
+  },
+  {
+   "name": "poedb: Weapon Recombinator",
+   "url": "https://poedb.tw/us/Weapon_Recombinator"
+  },
+  {
+   "name": "poedb: The Genteel’s Ducat",
+   "url": "https://poedb.tw/us/The_Genteels_Ducat"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Fracturing Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/FracturingOrbCombined.webp",
+   "alt": "Fracturing Orb"
+  },
+  {
+   "name": "The Genteel’s Ducat",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Deepwater/DucatAttributeSwap.webp",
+   "alt": "The Genteel’s Ducat"
+  }
+ ]
+}
