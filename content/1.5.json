@@ -208,6 +208,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the number that you read in the box. It is a setting of the build, not a result.",
    "versions": [
     {
      "runs": {
@@ -254,6 +255,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Hit DPS, with the box on No. Do not type the difference.",
    "versions": [
     {
      "runs": {
@@ -321,9 +323,10 @@
   },
   {
    "kind": "compare",
+   "about": "Give Hit DPS with both numbers in the box. The cost is not a number: ask if her build can cause a shock of that size.",
    "versions": [
     {
-     "ask": "Type 50 in “Effect of Shock”. What does this number gain? What does it cost?",
+     "ask": "Type 50 in “Effect of Shock”. How much Hit DPS does it add? What is the cost of this change?",
      "steps": [
       "Write down Hit DPS.",
       "In the Configuration tab, type 50 in the box “Effect of Shock”.",
@@ -336,6 +339,7 @@
   },
   {
    "kind": "explain",
+   "about": "Give both numbers before and after, and name one gem. Then say why the box changes her defence and not her damage.",
    "versions": [
     {
      "ask": "Type 0 in “Time spent stationary”. The Effective Hit Pool falls, and Hit DPS stays. Why? Which gem is the cause?",
@@ -352,6 +356,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Give her lowest elemental maximum hit with the tick and without it. Then say what the line in the box did.",
    "versions": [
     {
      "runs": {
