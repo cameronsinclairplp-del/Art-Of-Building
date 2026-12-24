@@ -2,6 +2,33 @@
 
 Test learners did each topic from the screens alone, worked out the answers in the engine, and compared them with the key. No lesson was changed. Step 20 repairs what is here.
 
+## Topic 1: Path of Building
+Lessons done: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8. Case study: C1.
+Answers that matched the key: 66 of 67. (The one difference is 1.7 question 5. The two open C1 written answers have no single key and are not counted.)
+### Wrong
+- 1.7, question 5: the steps do not lead to the key. With Node Power on Hit DPS, max depth 5 and the list sorted by Points, the first row at level 70 is not Roiling Tempest. It is "Elemental Mastery: Hits have 15% chance to treat Enemy Monster Elemental Resistance values as inverted", one point, +99,109 (Hit DPS 429,474 when taken, 92 points). Roiling Tempest is the second row, +70,376 (400,741). PoB shows masteries in the report by default. The learner takes the mastery, sees nothing taken away, and fails. Repair: add a step that unticks the mastery box of the report (name it as PoB does), or ask for the strongest keystone or notable.
+- 1.7, questions 3 and 4: question 3 says to click Deep Wisdom again to drop it. That keeps the small point on the path, so Total Life stays 909 with 43 points (not 876, 42). Question 4 then says "Total Life stays at 876", and the learner sees 909. Question 2 takes Deep Wisdom and never drops it at all. Repair: say to drop the point on the way too (as question 4 does), or start question 4 with a new import.
+- 1.8, question 2, version 2: the two halves of the screen disagree. "What this asks" says to type the new Hit DPS of the guide in the second column, and that your own Hit DPS does not move. The steps use the Configuration tab of your own build and the left side bar. There is no second column. Repair: rewrite "What this asks" for this version.
+- 1.8, question 2, version 2: it has the learner type 28 as if it were the true shock, and then says "both need a shock that each one can really cause". For builds/source/guide-uber.xml, the 65 in the box is about right. The course's own formula (L.shock in tools/builds/lib.lua) gives 64.7 (critical lightning hit 2.40 million, Pinnacle threshold 6.35 million). So 28 is the false value here (21,718,800 instead of 27,542,000). The question 5 key then calls 27,542,000 real, so the learner who learned "65 is too high" is told the opposite. 65 is too high only for guide-starter (formula: 38.7). (The level-97 practice build, the same character, stores 53.) Repair: build version 2 on guide-starter, or change its question and text so that it does not claim 28 is true.
+- 1.8, question 2, version 1: the steps do not put the guide's shock back to 65. Question 3 then shows guide Hit DPS 4,143,390, but its key says 5,254,290. Repair: add "Type 65 in the right box again".
+### Unclear
+- 1.1 to 1.8, practice step 3: under "Build Sharing" the first thing is the box and button that make your own code. The import box is lower, under "To import a build, enter URL or code here:" (read in ImportTab.lua). Name that line.
+- 1.4 worked example and 1.6 question 4: the parts do not add up to the whole. 4,352 + 11,792 = 16,144, not 16,174. Four times 585 plus 6,340, divided by five, is 1,736, not 1,739. Step 3 of 1.6 question 4 makes the learner find this and the screen says nothing. Say "almost" on the screen (the key does).
+- 1.6, question 2, version 2 (and 1.4): the lessons teach only "one pulse in five". The level-70 gem, plain Lightning Tendrils, makes every third pulse the Stronger one (33,554, 54,498, average 40,536). Only the text after the answer says so. The names "Lightning Tendrils of Eccentricity" and "Lightning Tendrils" are never told apart.
+- 1.6, question 3: "Look at damage and at defence" leads to "Weapon 2 is worth more for defence" (Effective Hit Pool 2,084 against 2,312). The key says this gap is not real in the game. Nothing on the screen lets the learner know. The damage gap is also very small (13,393 against 13,468). Repair: drop defence from the question, or say that PoB handles the dual wield block this way.
+- 1.8, questions 3 and 4: the steps start "In the Compare tab" and never say to load guide-starter there. After question 2 version 2, or question 1 version 2, the learner has guide-uber loaded.
+- 1.8, question 5: the side bar Effective Hit Pool of this build is "inf" (engine: infinite). The lesson never says what that means.
+- 1.3, 1.5, C1: words used before any lesson in the topic explains them: "curse" (1.3, ring text), "channel" (1.5), "mastery" (1.5). 1.6 question 5 asks about "Ignite" with no words on what an ignite is.
+- C1, question 11: the right choice can be read straight from step 1. The two notables quoted say "Chain" and "Projectiles", and one choice is "Chains and projectiles".
+- C1, question 10: "Do not judge by Ignite DPS alone" rules out "sell it", and step 3 unticks Frenzy Charges, which points at "cause of a tick".
+### Too hard
+- 1.5 question 3 and 1.8 question 4: the learner must judge whether a shock of 50 or a chill of 40 can happen. No lesson teaches that the size of the effect depends on the size of the hit against the enemy's life. 1.8 question 4 gives one half line about it ("think of the size of one hit"), and 1.5 gives none. Repair: two sentences in the 1.5 idea or worked example.
+### Could not test
+- Anything that needs the window: tooltips on items and gems, box and button places, red lines and brackets on the side bar, breakdown pop-ups, node colours, the search ring. Compare tab, power report and import labels were read in PoB's source only.
+- "See it move" pictures: not clicked. Most of their level-92 numbers and claims agree with engine runs.
+- C1 written answers: only checked that other skills give an Ignite DPS in this gear (for example Ethereal Knives 1,843,630). Ladder shares in C1 could not be checked.
+- All other numbers of the questions, and the practice build values, came out in the engine as the screen and key say.
+
 ## Topic 2: Character and skill
 Lessons done: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6. Case study: C2.
 Answers that matched the key: 50 of 50 (24 lesson numbers, 8 case numbers, 18 open answers matched in substance). Some keys match PoB but are wrong about the game (below). The "See it move" start values and worked example numbers I ran also matched.
