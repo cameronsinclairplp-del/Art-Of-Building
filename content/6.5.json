@@ -1,0 +1,383 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.5",
+ "topic": 6,
+ "title": "Cluster jewels: sizes, sockets and points",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "ee": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Entropy Eye"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A cluster jewel adds its own small tree to a socket at the edge.",
+  "more": [
+   "There are three sizes. A Large one can hold Medium ones, and a Medium one can hold a Small one.",
+   "Its points are not free: each one costs a point, as on the main tree.",
+   "So a cluster jewel is a trade: points from the main tree for better points outside."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Pull out one jewel",
+  "intro": "Six cluster jewels hang on two Large ones. Pull one out. Everything behind it goes too.",
+  "alt": "Hit DPS, effective hit pool and block chance of the level 97 build without one of its cluster jewels.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Pull out",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "All six jewels are in."
+     },
+     {
+      "label": "A Large jewel: Fulgent Star",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Fulgent Star"
+       ]
+      ],
+      "say": "A Medium jewel, a Cobalt Jewel and Watcher’s Eye go too."
+     },
+     {
+      "label": "The other Large jewel: Entropy Eye",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Entropy Eye"
+       ]
+      ],
+      "say": "Two Medium jewels and the Small one go too. They hold her block."
+     },
+     {
+      "label": "A Medium jewel: Oblivion Shine",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Oblivion Shine"
+       ]
+      ],
+      "say": "The Small jewel stands in it, so that goes too."
+     },
+     {
+      "label": "A Medium jewel: Sol Sliver",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Sol Sliver"
+       ]
+      ],
+      "say": "A jewel with block stands in it, so that goes too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Block Chance",
+    "stat": "raw.EffectiveBlockChance"
+   }
+  ]
+ },
+ "example": {
+  "title": "What Entropy Eye costs and holds",
+  "lines": [
+   "Entropy Eye and all behind it cost {base.points - ee.points} points.",
+   "Without them, Hit DPS falls by {ee.hitDps % base.hitDps}.",
+   "The Effective Hit Pool falls by {ee.effectiveHitPool % base.effectiveHitPool}."
+  ],
+  "result": "{base.points - ee.points} points on the main tree would not give her that."
+ },
+ "build": {
+  "file": "builds/practice/level-97.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS. Then open the Tree tab and find the groups outside the round tree."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Points on the tree",
+    "number": "base.points"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type how many points the tree still uses. PoB shows it at the top of the Tree tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ],
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ]
+       ]
+      }
+     },
+     "ask": "Take both Large cluster jewels out. How many points does her tree still use?",
+     "steps": [
+      "Items tab: find the sockets with Entropy Eye and Fulgent Star. Set both to None.",
+      "Tree tab: read the points that she uses."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Points used"
+     },
+     "hint": "She used {base.points} points before.",
+     "why": "She used {base.points - now.points} points inside the jewels. With the two sockets themselves it is almost a quarter of her tree. All other cluster jewels hang behind these two, so they went as well."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the Large cluster jewel Fulgent Star out. How many points does her tree still use?",
+     "steps": [
+      "Items tab: find the socket with Fulgent Star. Set it to None.",
+      "Tree tab: read the points that she uses."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Points used"
+     },
+     "hint": "She used {base.points} points before.",
+     "why": "She used {base.points - now.points} points in this jewel and in the Medium jewel behind it. The other Large jewel holds even more points."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Effective Hit Pool. Also look at the resistances, because the explanation uses them.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Dragon Heart"
+        ]
+       ]
+      }
+     },
+     "ask": "Take out the Small cluster jewel, Dragon Heart. What does the Effective Hit Pool become?",
+     "predict": "It costs only two points. Write if the loss is above or below 10%.",
+     "steps": [
+      "Items tab: find the socket with Dragon Heart. Set it to None.",
+      "Read Effective Hit Pool and Lightning Resistance."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {base.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool} for only {base.points - now.points} points. The jewel gives lightning resistance on its small point, and her resistance falls from {base.resist.lightning}% to {now.resist.lightning}%."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Vessel"
+        ]
+       ]
+      }
+     },
+     "ask": "Take out the Medium cluster jewel Entropy Vessel. What does the Effective Hit Pool become?",
+     "predict": "It costs four points. Write if the loss is above or below 10%.",
+     "steps": [
+      "Items tab: find the socket with Entropy Vessel. Set it to None.",
+      "Read Effective Hit Pool and Energy Shield."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {base.effectiveHitPool}.",
+     "why": "The pool falls by {now.effectiveHitPool % base.effectiveHitPool} for {base.points - now.points} points. A Cobalt Jewel in its socket goes too, and with it a part of her energy shield."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare what goes with each jewel. Think of the jewels behind it too.",
+   "versions": [
+    {
+     "runs": {
+      "f": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Fulgent Star"
+        ]
+       ]
+      },
+      "e": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Entropy Eye"
+        ]
+       ]
+      }
+     },
+     "ask": "Which Large jewel is harder to replace for her: Fulgent Star or Entropy Eye?",
+     "steps": [
+      "Take each one out alone. Read Hit DPS and Effective Hit Pool.",
+      "Look at the jewels that go with it."
+     ],
+     "key": "Without Fulgent Star: Hit DPS −{f.hitDps % base.hitDps}, Effective Hit Pool −{f.effectiveHitPool % base.effectiveHitPool}. Without Entropy Eye: Hit DPS −{e.hitDps % base.hitDps}, Effective Hit Pool −{e.effectiveHitPool % base.effectiveHitPool}. Entropy Eye is harder to replace. It carries two Medium jewels with block, and her defence hangs on them. A full answer has the loss of the pool and says that the Medium jewels behind it cause it. An answer that names only the damage is half."
+    }
+   ],
+   "guide": "… is harder to replace, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Find the lines that give defence. They are not on the jewel that you take out.",
+   "versions": [
+    {
+     "ask": "Entropy Eye has three damage notables. Why does the Effective Hit Pool fall so far without it?",
+     "steps": [
+      "Read the notables on Entropy Eye.",
+      "Read the notables on Oblivion Shine and Sol Sliver.",
+      "Compare Block Chance before and after."
+     ],
+     "key": "Entropy Eye itself gives almost only damage. But the two Medium jewels stand in its sockets. Each has the notable Stoic Focus, with block while she channels. Without them, block chance falls from {base.raw.EffectiveBlockChance}% to {ee.raw.EffectiveBlockChance}%, and spell block from {base.raw.EffectiveSpellBlockChance}% to {ee.raw.EffectiveSpellBlockChance}%. Lightning resistance falls to {ee.resist.lightning}% too. So the pool falls by {ee.effectiveHitPool % base.effectiveHitPool}. A full answer names the block on the jewels behind it."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name points on the tree that give little for their number. A Large jewel needs about ten of them.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "x": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         "Barbarism"
+        ]
+       ]
+      },
+      "y": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "click",
+         33287
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 build has no cluster jewel. Which points would she give up to use a Large one?",
+     "steps": [
+      "Tree tab: remove groups of points, one group at a time.",
+      "Write the points and the loss of each group.",
+      "Collect about ten points with small losses."
+     ],
+     "key": "A Large jewel costs its socket, the path to it, and about four to eight points inside. So she needs about ten points. The best to give up are far from her other points and give one thing only. Example: without Juggernaut she uses {h.points - y.points} fewer points, and the Effective Hit Pool falls by {y.effectiveHitPool % h.effectiveHitPool}. Without Barbarism it is {h.points - x.points} fewer, for {x.effectiveHitPool % h.effectiveHitPool}. An answer passes with one group of points, their number, and the loss from a test. It must say that the jewel must give more than this loss."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you buy a cluster jewel, count its price in points: the path, the socket and each point inside.",
+  "rule": "A jewel behind another jewel is worth more than its own lines. Look at what hangs on it."
+ },
+ "facts": [
+  {
+   "number": "10",
+   "from": "A round number for a guess"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Cluster jewel",
+   "meaning": "A jewel that adds new points to the edge of the passive tree."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: PassiveSpec.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/PassiveSpec.lua"
+  },
+  {
+   "name": "poedb: Cluster Jewel",
+   "url": "https://poedb.tw/us/Cluster_Jewel"
+  },
+  {
+   "name": "Wiki: Cluster Jewel",
+   "url": "https://www.poewiki.net/wiki/Cluster_Jewel"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Cobalt Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/basicint.webp",
+   "alt": "Cobalt Jewel"
+  }
+ ]
+}
