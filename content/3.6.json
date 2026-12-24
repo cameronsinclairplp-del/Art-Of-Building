@@ -1,0 +1,503 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.6",
+ "topic": 3,
+ "title": "Enemy resistance, exposure and penetration",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "high": {
+   "do": [
+    [
+     "config",
+     "enemyLightningResist",
+     75
+    ]
+   ]
+  },
+  "pen": {
+   "do": [
+    [
+     "swapGem",
+     "Added Lightning Damage",
+     "Lightning Penetration"
+    ]
+   ]
+  },
+  "cold": {
+   "do": [
+    [
+     "config",
+     "enemyColdResist",
+     75
+    ]
+   ]
+  },
+  "early": {
+   "build": "builds/practice/level-36.xml",
+   "do": []
+  },
+  "earlyCold": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "enemyColdResist",
+     75
+    ]
+   ]
+  },
+  "earlyFire": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "enemyFireResist",
+     75
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The enemy keeps a share of each hit. That share is its resistance.",
+  "more": [
+   "In PoB, the boss starts with 50% lightning resistance. So only 50 of 100 lightning damage arrive.",
+   "A curse and **exposure** lower the resistance itself. **Penetration** does not lower it: her hit ignores a part of it.",
+   "Resistance can go below zero. Then more than 100 arrive.",
+   "Each point that she takes away lets one more of the 100 arrive."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What arrives from 100 lightning damage",
+  "intro": "This is the energy shield build against the boss. Switch on one source at a time, in any order.",
+  "alt": "How much of 100 lightning damage arrives at the boss, and Hit DPS. Three switches add Conductivity, the exposure of her Gloves, and Lightning Penetration.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Conductivity",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "gemOff",
+        "Conductivity"
+       ]
+      ],
+      "say": "No curse on the boss."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ]
+      ],
+      "say": "The curse lowers the resistance for every hit on the boss."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Her Gloves with exposure",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "takeOff",
+        "Gloves"
+       ]
+      ],
+      "say": "Without the Gloves, her hits bring no exposure."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Her hits now bring exposure, and Mastermind of Discord makes it much stronger."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Lightning Penetration",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "Added Lightning Damage has the socket. Her tree still gives a little penetration."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "swapGem",
+        "Added Lightning Damage",
+        "Lightning Penetration"
+       ]
+      ],
+      "say": "It takes the socket of Added Lightning Damage. Her hits ignore a part of the resistance."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Arrives from 100 lightning damage",
+    "stat": "chain.arrives"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "The boss with 75% lightning resistance in place of 50%",
+  "lines": [
+   "At level {base.level}, her Hit DPS against the boss of the Configuration tab is {base.hitDps}.",
+   "Set “Enemy Lightning Resistance” to 75. Hit DPS becomes {high.hitDps}.",
+   "That is a fall of {high.hitDps % base.hitDps}. No gem, item or point of hers changed."
+  ],
+  "result": "The resistance of the enemy is a link of her damage, as much as any gem."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the lightning resistance that is left after her curse and her exposure. The 50% of the boss at the start is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      }
+     },
+     "ask": "How much lightning resistance does the enemy have when her hit lands?",
+     "answer": {
+      "number": "now.chain.resist",
+      "label": "Enemy resistance (%)"
+     },
+     "hint": "Hold the pointer over the number, not over the label of the row. The first line of the box has the number.",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill Hit Damage” and its row “Effective DPS Mod”.",
+      "Hold the pointer over the number under “Lightning”.",
+      "Read the number after “Enemy resistance”. Type the minus sign too, if there is one."
+     ],
+     "why": "The boss starts at 50%. Conductivity and the exposure of her Gloves take it to {now.chain.resist}%. Her tree point Heart of Thunder has {now.chain.pen}% penetration too. So {now.chain.arrives} of 100 lightning damage arrive."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "chain"
+        ]
+       ]
+      }
+     },
+     "ask": "How much lightning resistance does the enemy have when her hit lands?",
+     "answer": {
+      "number": "now.chain.resist",
+      "label": "Enemy resistance (%)"
+     },
+     "hint": "Hold the pointer over the number, not over the label of the row. The first line of the box has the number.",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Arc.",
+      "Find the box “Skill Hit Damage” and its row “Effective DPS Mod”.",
+      "Hold the pointer over the number under “Lightning”.",
+      "Read the number after “Enemy resistance”. Type the minus sign too, if there is one."
+     ],
+     "why": "The boss starts at 50%. The exposure of the Gloves takes 11 away, and this build has no Conductivity. So the resistance is {now.chain.resist}%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after the gem swap. Do not type the rise in per cent.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Lightning Penetration"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Lightning Penetration in the place of Added Lightning Damage. What does Hit DPS become?",
+     "predict": "Before the swap, write what you expect: does Hit DPS rise, fall or stay?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click the name Added Lightning Damage. Type Lightning Penetration, and choose the gem.",
+      "Set its Level to 20 and its Quality to 20.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Look at the Level and the Quality of the new gem.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. She loses the added damage of the old gem. In its place, each hit ignores a part of the resistance of the enemy."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Lightning Penetration"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Lightning Penetration in the place of Added Lightning Damage. What does Hit DPS become?",
+     "predict": "Before the swap, write what you expect: does Hit DPS rise, fall or stay?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Click the name Added Lightning Damage. Type Lightning Penetration, and choose the gem.",
+      "Set its Level to 20 and its Quality to 0.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {before.hitDps}. Look at the Level and the Quality of the new gem.",
+     "why": "Hit DPS rises by {now.hitDps % before.hitDps}. She has no Conductivity and no exposure here, so the boss keeps its full 50%. Then each point of penetration counts for much more."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Say yes or no to the gem swap. Give the Hit DPS and the mana of both gems.",
+   "versions": [
+    {
+     "ask": "Do you put Lightning Penetration in the place of Added Lightning Damage? Weigh the damage against the mana.",
+     "steps": [
+      "Write down Hit DPS with Lightning Penetration.",
+      "Read Mana Regen and “Mana Cost per second” on the side bar.",
+      "Swap back to Added Lightning Damage, Level 20 and Quality 20. Read the same three numbers."
+     ],
+     "key": "Lightning Penetration: Hit DPS {pen.hitDps}, a rise of {pen.hitDps % base.hitDps}, and a mana cost of {pen.manaCostPerSecond} each second. Added Lightning Damage: Hit DPS {base.hitDps} and {base.manaCostPerSecond} mana each second. She regenerates {base.manaRegenPerSecond} mana each second, so she can pay for both gems. The margin falls from {base.manaRegenPerSecond - base.manaCostPerSecond} to {pen.manaRegenPerSecond - pen.manaCostPerSecond}. Yes is the stronger answer, and no can pass when he wants the margin. A full answer gives Hit DPS for both gems, and says that the regeneration still covers the higher cost."
+    }
+   ],
+   "guide": "I use …, because my enemy still has … resistance, and…"
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason why one build moves and the other does not. A number alone is not a reason.",
+   "versions": [
+    {
+     "ask": "Set “Enemy Cold Resistance” to 75. This build does not move, but the level {early.level} build loses {earlyCold.hitDps % early.hitDps}. Why?",
+     "steps": [
+      "In the Configuration tab, find the box “Enemy Stats”.",
+      "Type 75 at “Enemy Cold Resistance”. Read Hit DPS.",
+      "In the Tree tab, type Roiling Tempest in the Search box. Hold the pointer over the ringed point.",
+      "If you want to see the fall, import the build of lesson 3.2 and test it there."
+     ],
+     "key": "Resistance to one type stops only damage of that type. At level {base.level} she has Roiling Tempest, which says: cannot deal non-Lightning Damage. So she deals no cold damage, and Hit DPS stays at {cold.hitDps}. At level {early.level} she does not have that point, and her hits still hold some cold and some fire damage. So Hit DPS falls from {early.hitDps} to {earlyCold.hitDps}. Fire resistance would take {earlyFire.hitDps % early.hitDps}. A full answer names Roiling Tempest, or says that she deals only lightning damage now."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give both results as numbers, then one reason that explains both. Look for the reason in the Tree tab.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "high": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "config",
+         "enemyLightningResist",
+         75
+        ]
+       ]
+      },
+      "pen": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Lightning Penetration"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Arc. Why does more enemy resistance hardly hurt it, and why is Lightning Penetration bad for it?",
+     "steps": [
+      "Copy and import the build of this card. Write down Hit DPS.",
+      "In the Configuration tab, type 75 at “Enemy Lightning Resistance”. Read Hit DPS, then empty the box.",
+      "Put Lightning Penetration in the place of Added Lightning Damage, with Level 20. Read Hit DPS.",
+      "In the Tree tab, search for Inevitable Judgement. Read its lines."
+     ],
+     "key": "With 75% resistance, Hit DPS falls only from {before.hitDps} to {high.hitDps}, a fall of {high.hitDps % before.hitDps}. With Lightning Penetration it becomes {pen.hitDps}, a fall of {pen.hitDps % before.hitDps}. Inevitable Judgement says that critical strikes ignore the elemental resistances of the enemy. Most of the damage comes from critical strikes, so there is almost no resistance left to ignore. The gem takes the place of added damage, and gives almost nothing back. A full answer has both numbers and names the line about critical strikes."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "In the Calcs tab, find “Effective DPS Mod” for your main damage type. Read which resistance is left.",
+  "rule": "First count what lowers the resistance of your enemy. Then decide if you need one more source."
+ },
+ "facts": [
+  {
+   "number": "50",
+   "from": "PoB src/Modules/Data.lua: the Pinnacle boss has 50% elemental resistances"
+  },
+  {
+   "number": "100",
+   "from": "A round number of damage, to show a share"
+  },
+  {
+   "number": "75",
+   "from": "A test value for the enemy resistance, typed in the Configuration tab"
+  },
+  {
+   "number": "11",
+   "from": "The line of the Gloves in builds/practice/arc.xml: applying -11% to Lightning Resistance"
+  },
+  {
+   "number": "20",
+   "from": "The Level and the Quality of the support gem in the practice builds"
+  },
+  {
+   "number": "0",
+   "from": "The Quality of the support gem in builds/practice/level-70.xml"
+  },
+  {
+   "number": "3.2",
+   "from": "The number of the lesson that uses the level 36 build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Exposure",
+   "meaning": "An effect on an enemy that lowers one of its elemental resistances for a few seconds. Every hit on that enemy gains from it."
+  },
+  {
+   "name": "Penetration",
+   "meaning": "Your hit ignores a part of the enemy's resistance. The resistance itself stays, so only your own hit gains from it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: Mastermind of Discord",
+   "url": "https://poedb.tw/us/Mastermind_of_Discord"
+  },
+  {
+   "name": "poedb: Lightning Penetration Support",
+   "url": "https://poedb.tw/us/Lightning_Penetration_Support"
+  },
+  {
+   "name": "poedb: Inevitable Judgement",
+   "url": "https://poedb.tw/us/Inevitable_Judgement"
+  }
+ ],
+ "options": [
+  "Lightning Resistance",
+  "Cold Resistance",
+  "Fire Resistance"
+ ],
+ "pictures": [
+  {
+   "name": "Conductivity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Conductivity.webp",
+   "alt": "The curse gem Conductivity"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Mastermind of Discord",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PrimevalForce.webp",
+   "alt": "The tree point Mastermind of Discord"
+  },
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "The tree point Roiling Tempest"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
