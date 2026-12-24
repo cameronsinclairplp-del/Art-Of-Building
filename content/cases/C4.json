@@ -1,0 +1,803 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "C4",
+ "title": "Divine Retribution, taken apart",
+ "store": "case-4-divine-retribution",
+ "file": "builds/cases/04-divine-retribution.xml",
+ "topic": 4,
+ "lead": "This is a real level {base.level} Gladiator from the Covens ladder. The skill answers a blocked hit with lightning. Find out how life can be damage and defence at the same time.",
+ "see": [
+  {
+   "label": "Hit DPS",
+   "value": "{base.raw.TotalDPS|m}"
+  },
+  {
+   "label": "effective hit pool",
+   "value": "{base.raw.TotalEHP|K}"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Check the left side of PoB. Hit DPS must show about {base.raw.TotalDPS}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noIntensify": {
+   "do": [
+    [
+     "gemOff",
+     "Intensify"
+    ]
+   ]
+  },
+  "noExpert": {
+   "do": [
+    [
+     "gemOff",
+     "Expert Retaliation"
+    ]
+   ]
+  },
+  "noSacrifice": {
+   "do": [
+    [
+     "gemOff",
+     "Sacrifice"
+    ]
+   ]
+  },
+  "noOverload": {
+   "do": [
+    [
+     "gemOff",
+     "Overloaded Intensity"
+    ]
+   ]
+  },
+  "noWind": {
+   "do": [
+    [
+     "gemOff",
+     "Second Wind"
+    ]
+   ]
+  },
+  "noWither": {
+   "do": [
+    [
+     "config",
+     "multiplierWitheredStackCount",
+     0
+    ]
+   ]
+  },
+  "noBlocked": {
+   "do": [
+    [
+     "config",
+     "conditionBlockedRecently",
+     false
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noLow": {
+   "do": [
+    [
+     "config",
+     "conditionLowLife",
+     false
+    ]
+   ]
+  },
+  "noMight": {
+   "do": [
+    [
+     "config",
+     "buffUnholyMight",
+     false
+    ]
+   ]
+  },
+  "noDream": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Dissolution of the Flesh"
+    ]
+   ]
+  },
+  "noAmulet": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "noDespair": {
+   "do": [
+    [
+     "gemOff",
+     "Despair"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": 3,
+   "box": "shield",
+   "ask": "Take off the shield, Rathpith Globe. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Do not type the difference or the loss in per cent.",
+   "steps": [
+    "Items tab: find the slot Weapon 2, and set it to None.",
+    "Read Hit DPS on the left side of PoB.",
+    "Put the shield back. Read its last two lines."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without the shield",
+      "number": "noShield.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "A shield is a defence, but here it holds most of the damage too. The number falls to about a quarter.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that he loses without it",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Rathpith Globe, the shield",
+        "run": "noShield",
+        "main": true
+       },
+       {
+        "label": "The Apostate, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "The amulet",
+        "run": "noAmulet"
+       },
+       {
+        "label": "The helmet",
+        "run": "noHelmet"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The shield gives 3% increased Spell Damage per 100 maximum life. He has {base.raw.Life} life, so that one line gives more than 600%."
+    },
+    {
+     "text": "It gives the same share of critical strike chance. Without the shield, his Effective Crit Chance falls from {base.raw.CritChance|0}% to {noShield.raw.CritChance|1}%."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "intensify",
+   "ask": "Untick the support gem Intensify. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. Then ask which other gem stops working too.",
+   "steps": [
+    "Skills tab: open the group in the Body Armour.",
+    "Untick the box beside Intensify.",
+    "Read Hit DPS. Then tick the gem again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Intensify",
+      "number": "noIntensify.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "It falls by more than half, because a second gem needs this one.",
+   "why": [
+    {
+     "text": "Hit DPS falls by {noIntensify.raw.TotalDPS % base.raw.TotalDPS|0}. No other gem holds more."
+    },
+    {
+     "text": "Intensify gives “more” area damage for each Intensity, and PoB counts 3 of them."
+    },
+    {
+     "text": "Overloaded Intensity supports only spells that gain Intensity. So without Intensify, both gems are gone. One gem can hold the job of another one."
+    }
+   ]
+  },
+  {
+   "topic": 4,
+   "box": "links",
+   "ask": "Four support gems do almost all the work. After Intensify, which one of these holds the most Hit DPS?",
+   "about": "Untick one gem at a time. The gem whose loss gives the lowest Hit DPS is the answer.",
+   "steps": [
+    "Skills tab: untick one gem. Read Hit DPS, and tick it again.",
+    "Do the same for the other two gems.",
+    "Hold the pointer over each gem. Name its job."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "raw.TotalDPS"
+    },
+    "choices": [
+     {
+      "text": "Overloaded Intensity",
+      "run": "noOverload"
+     },
+     {
+      "text": "Expert Retaliation",
+      "run": "noExpert"
+     },
+     {
+      "text": "Sacrifice",
+      "run": "noSacrifice"
+     }
+    ]
+   },
+   "hint": "Look for the gem that makes the skill ready again sooner.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that he loses without the gem",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Intensify",
+        "run": "noIntensify"
+       },
+       {
+        "label": "Expert Retaliation",
+        "run": "noExpert",
+        "main": true
+       },
+       {
+        "label": "Sacrifice",
+        "run": "noSacrifice"
+       },
+       {
+        "label": "Overloaded Intensity",
+        "run": "noOverload"
+       },
+       {
+        "label": "Second Wind",
+        "run": "noWind"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Each gem has another job. Intensify: “more” damage. Expert Retaliation: speed, because the skill has a cooldown. Sacrifice: added chaos damage from life. Overloaded Intensity: critical strikes."
+    },
+    {
+     "text": "So no gem adds to the sum of another one. That is why four gems in one group can each be worth about half."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "ticks",
+   "ask": "Configuration tab: set “# of Withered Stacks” to 0. What does Hit DPS become?",
+   "about": "Type the new Hit DPS. This box says what is on the enemy, and not what the build has.",
+   "steps": [
+    "Configuration tab: find “# of Withered Stacks:”. It shows 15.",
+    "Set it to 0. Read Hit DPS.",
+    "Set it to 15 again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Hit DPS without Withered",
+      "number": "noWither.raw.TotalDPS"
+     }
+    ]
+   },
+   "hint": "It falls by more than a third, and it stays above 5 million.",
+   "why": [
+    {
+     "bars": {
+      "title": "Hit DPS that he loses without it",
+      "stat": "raw.TotalDPS",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Unholy Might",
+        "run": "noMight"
+       },
+       {
+        "label": "Withered, 15 stacks",
+        "run": "noWither",
+        "main": true
+       },
+       {
+        "label": "Low Life",
+        "run": "noLow"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Withered raises the chaos damage that the enemy takes. 15 stacks are the most, and PoB counts all of them from the first second."
+    },
+    {
+     "text": "Unholy Might turns physical damage into chaos damage. So the two ticks need each other. In a short fight, the real number is lower."
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "box": "life",
+   "ask": "How much life does he have?",
+   "about": "Type Total Life from the left side of PoB. Do not type the Effective Hit Pool.",
+   "steps": [
+    "Look at the left side of PoB.",
+    "Read Total Life.",
+    "Read Energy Shield too."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total Life",
+      "number": "base.raw.Life"
+     }
+    ]
+   },
+   "hint": "It has five digits. Most builds in this course have fewer than 6,000.",
+   "why": [
+    {
+     "text": "He has {base.raw.Life} life and no energy shield."
+    },
+    {
+     "text": "The Apostate turns the energy shield of his other items into life. So he wears energy shield items, and gets life."
+    },
+    {
+     "text": "Each cast costs {base.raw.LifeCost} life. So he pays for his skill with the same number that gives him damage."
+    }
+   ]
+  },
+  {
+   "topic": 2,
+   "box": "notable",
+   "ask": "Untick “Have you Blocked Recently?”. The Effective Hit Pool falls far. Which ascendancy notable causes this?",
+   "about": "Choose the notable whose text needs a block. Read the text of all three on the tree.",
+   "steps": [
+    "Configuration tab: untick “Have you Blocked Recently?”. Read Effective Hit Pool, and tick it again.",
+    "Tree tab: find the Gladiator points in the middle.",
+    "Hold the pointer over each notable. Look for the words “Blocked Recently”."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 2,
+     "source": "https://poedb.tw/us/More_Than_Skill"
+    },
+    "choices": [
+     {
+      "text": "Determined Survivor"
+     },
+     {
+      "text": "Measured Retaliation"
+     },
+     {
+      "text": "More Than Skill"
+     }
+    ]
+   },
+   "hint": "The notable makes his chance to block Lucky.",
+   "why": [
+    {
+     "text": "The Effective Hit Pool falls from {base.raw.TotalEHP} to {noBlocked.raw.TotalEHP}, which is {noBlocked.raw.TotalEHP % base.raw.TotalEHP|0} less."
+    },
+    {
+     "text": "Lucky means that the game rolls two times and takes the better roll. So a chance of {noBlocked.raw.EffectiveBlockChance|0}% becomes {base.raw.EffectiveBlockChance|0}%."
+    },
+    {
+     "text": "That sounds small. But the hits that he does not block fall from 22 in 100 to 5 in 100."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "armour",
+   "ask": "Take off the body armour, The Apostate. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Look at Total Life while you change it.",
+   "steps": [
+    "Items tab: find the slot Body Armour, and set it to None.",
+    "Read Effective Hit Pool and Total Life.",
+    "Put the item back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without The Apostate",
+      "number": "noBody.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It falls by less than half.",
+   "why": [
+    {
+     "text": "The Effective Hit Pool falls by {noBody.raw.TotalEHP % base.raw.TotalEHP|0}, and life falls to {noBody.raw.Life}."
+    },
+    {
+     "text": "Hit DPS falls by {noBody.raw.TotalDPS % base.raw.TotalDPS|0} too, although the item has no damage line. Less life means less Spell Damage from the shield."
+    },
+    {
+     "text": "So in this build, one life modifier is a damage modifier and a defence modifier."
+    }
+   ]
+  },
+  {
+   "topic": 1,
+   "box": "weak",
+   "ask": "What is the largest physical hit that he survives?",
+   "about": "Type the physical maximum hit. Do not type the Effective Hit Pool.",
+   "steps": [
+    "Check that all items are back.",
+    "On the left side of PoB, read Phys Max Hit.",
+    "Compare it with the Effective Hit Pool."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Phys Max Hit",
+      "number": "base.raw.PhysicalMaximumHitTaken"
+     }
+    ]
+   },
+   "hint": "It has five digits, and it is far below the Effective Hit Pool.",
+   "why": [
+    {
+     "bars": {
+      "title": "Maximum hit: the biggest single hit that he survives",
+      "stat": "raw.TotalDPS",
+      "show": "0",
+      "rows": [
+       {
+        "label": "Physical",
+        "run": "base",
+        "stat": "raw.PhysicalMaximumHitTaken",
+        "main": true
+       },
+       {
+        "label": "Chaos",
+        "run": "base",
+        "stat": "raw.ChaosMaximumHitTaken"
+       },
+       {
+        "label": "Fire",
+        "run": "base",
+        "stat": "raw.FireMaximumHitTaken"
+       },
+       {
+        "label": "Cold",
+        "run": "base",
+        "stat": "raw.ColdMaximumHitTaken"
+       },
+       {
+        "label": "Lightning",
+        "run": "base",
+        "stat": "raw.LightningMaximumHitTaken"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The maximum hit counts no block. It is the hit that comes through."
+    },
+    {
+     "text": "So the shield makes the Effective Hit Pool large, and life makes the maximum hit large."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "shield"
+  ],
+  "damage": [
+   "intensify",
+   "links",
+   "why",
+   "ticks"
+  ],
+  "defence": [
+   "armour",
+   "notable",
+   "weak",
+   "honest"
+  ],
+  "foot": [
+   "life"
+  ]
+ },
+ "boxes": {
+  "shield": {
+   "name": "Rathpith Globe",
+   "value": "Without it: −{noShield.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Weapon 2",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt6unique.webp",
+    "alt": "Rathpith Globe"
+   }
+  },
+  "intensify": {
+   "name": "Intensify",
+   "value": "Without it: −{noIntensify.raw.TotalDPS % base.raw.TotalDPS|0} Hit DPS",
+   "until": "Support gem",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/SpellFocusSupport.webp",
+    "alt": "Intensify"
+   }
+  },
+  "links": {
+   "name": "Four different jobs",
+   "value": "Expert Retaliation alone holds {noExpert.raw.TotalDPS % base.raw.TotalDPS|0}",
+   "until": "Links",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ExpertRetaliationSupport.webp",
+    "alt": "Expert Retaliation"
+   }
+  },
+  "why": {
+   "name": "Life is damage",
+   "value": "Rathpith Globe and Sacrifice both count life",
+   "until": "Life and damage"
+  },
+  "ticks": {
+   "name": "Withered",
+   "value": "15 stacks hold {noWither.raw.TotalDPS % base.raw.TotalDPS|0} of Hit DPS",
+   "until": "Configuration"
+  },
+  "life": {
+   "name": "Life",
+   "value": "{base.raw.Life} life, and {base.raw.LifeCost} for each cast"
+  },
+  "notable": {
+   "name": "More Than Skill",
+   "value": "Lucky block: {base.raw.EffectiveBlockChance|0}% of attacks",
+   "until": "Ascendancy",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Gladiator/GLADVersitileCombatant.webp",
+    "alt": "More Than Skill"
+   }
+  },
+  "armour": {
+   "name": "The Apostate",
+   "value": "Energy shield on items becomes life",
+   "until": "Body Armour",
+   "picture": {
+    "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/UberCortexArmour.webp",
+    "alt": "The Apostate"
+   }
+  },
+  "weak": {
+   "name": "Weak point",
+   "value": "Physical maximum hit: {base.raw.PhysicalMaximumHitTaken}",
+   "secret": true
+  },
+  "honest": {
+   "name": "Is it honest?",
+   "value": "Without a recent block: {noBlocked.raw.TotalEHP}",
+   "until": "Hit pool"
+  }
+ },
+ "worth": [
+  {
+   "title": "Hit DPS that he loses without it",
+   "stat": "raw.TotalDPS",
+   "rows": [
+    {
+     "label": "Rathpith Globe",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Intensify",
+     "run": "noIntensify",
+     "main": true
+    },
+    {
+     "label": "Expert Retaliation",
+     "run": "noExpert"
+    },
+    {
+     "label": "Sacrifice",
+     "run": "noSacrifice"
+    },
+    {
+     "label": "Overloaded Intensity",
+     "run": "noOverload"
+    },
+    {
+     "label": "The Apostate",
+     "run": "noBody"
+    },
+    {
+     "label": "Withered",
+     "run": "noWither"
+    },
+    {
+     "label": "Low Life",
+     "run": "noLow"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that he loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Rathpith Globe",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "A recent block",
+     "run": "noBlocked",
+     "main": true
+    },
+    {
+     "label": "Dissolution of the Flesh",
+     "run": "noDream"
+    },
+    {
+     "label": "The Apostate",
+     "run": "noBody"
+    },
+    {
+     "label": "Helmet",
+     "run": "noHelmet"
+    },
+    {
+     "label": "Gloves",
+     "run": "noGloves"
+    },
+    {
+     "label": "Amulet",
+     "run": "noAmulet"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": 3,
+   "box": "why",
+   "ask": "How does life become damage in this build? Name two places where the build turns life into damage.",
+   "about": "Use the shield and one support gem. Say what each one counts, and give one number from your tests."
+  },
+  {
+   "topic": 1,
+   "box": "honest",
+   "ask": "PoB shows an Effective Hit Pool of more than 1 million. Is this number honest? Say what must be true in the fight.",
+   "about": "Name two things that PoB takes as true all the time. Then name the number that you trust for one large hit."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Gladiator with Divine Retribution, patch 3.30, from the ladder. PoB v2.69.1 shows Hit DPS {base.raw.TotalDPS}, Effective Crit Chance {base.raw.CritChance|0}%, life {base.raw.Life}, no energy shield, life cost {base.raw.LifeCost} for each cast, effective hit pool {base.raw.TotalEHP}, block {base.raw.EffectiveBlockChance|0}% attacks and {base.raw.EffectiveSpellBlockChance|0}% spells, physical maximum hit {base.raw.PhysicalMaximumHitTaken}.",
+  "rules": [
+   "Written 1 passes when the answer names Rathpith Globe (Spell Damage and Spell Critical Strike Chance per 100 maximum life) and the support gem Sacrifice (added chaos damage from the life that it takes), with one number from a test.",
+   "Written 2 passes when the answer says that the number needs constant blocks, names a second condition such as the shield or the blind on the enemy, and gives the physical maximum hit as the number for one large hit.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Rathpith Globe: 3% increased Spell Damage and 3% increased Spell Critical Strike Chance per 100 maximum life, and 15% Chance to Block Spell Damage. Without it Hit DPS is {noShield.raw.TotalDPS} and the effective hit pool is {noShield.raw.TotalEHP}.",
+   "Sacrifice: each cast takes 20% of the current life and adds chaos damage equal to 54% of it. Without it Hit DPS is {noSacrifice.raw.TotalDPS}.",
+   "Without the gem: Intensify {noIntensify.raw.TotalDPS}, Expert Retaliation {noExpert.raw.TotalDPS}, Overloaded Intensity {noOverload.raw.TotalDPS}, Second Wind {noWind.raw.TotalDPS}.",
+   "Without the tick or the count: Withered {noWither.raw.TotalDPS}, Unholy Might {noMight.raw.TotalDPS}, Low Life {noLow.raw.TotalDPS}. Without “Blocked Recently” the effective hit pool is {noBlocked.raw.TotalEHP}.",
+   "The Apostate: the life from its line needs energy shield on other items. Without it life is {noBody.raw.Life}, Hit DPS {noBody.raw.TotalDPS} and the effective hit pool {noBody.raw.TotalEHP}.",
+   "Dissolution of the Flesh removes all energy shield and gives 29% more maximum life. Without it the effective hit pool is {noDream.raw.TotalEHP}.",
+   "On the ladder, 94% of the strong builds with this skill wear Rathpith Globe, 90% wear The Apostate, and 93% use Sacrifice and Intensify."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 23/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Rathpith Globe",
+   "url": "https://poedb.tw/us/Rathpith_Globe"
+  },
+  {
+   "name": "The Apostate",
+   "url": "https://poedb.tw/us/The_Apostate"
+  },
+  {
+   "name": "More Than Skill",
+   "url": "https://poedb.tw/us/More_Than_Skill"
+  },
+  {
+   "name": "Intensify",
+   "url": "https://poedb.tw/us/Intensify_Support"
+  },
+  {
+   "name": "Sacrifice",
+   "url": "https://poedb.tw/us/Sacrifice_Support"
+  },
+  {
+   "name": "Withered",
+   "url": "https://poedb.tw/us/Withered"
+  }
+ ],
+ "facts": [
+  {
+   "number": "0",
+   "source": "The value of the test. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "1",
+   "source": "The effective hit pool, rounded down. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "2",
+   "source": "A slot: Weapon 2. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "3",
+   "source": "Rathpith Globe: 3% per 100 life, and 3 Intensity. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "5",
+   "source": "100 minus the block chance, rounded. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "15",
+   "source": "The most Withered stacks. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "22",
+   "source": "100 minus the block chance without a recent block. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "100",
+   "source": "Rathpith Globe: per 100 maximum life. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "600",
+   "source": "Life divided by 100, times 3%, rounded down. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  },
+  {
+   "number": "6,000",
+   "source": "The life of the practice builds is lower. PoB v2.69.1, builds/cases/04-divine-retribution.xml"
+  }
+ ]
+}
