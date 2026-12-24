@@ -208,7 +208,7 @@
   "title": "Exarch Ball",
   "lines": [
    "She blocks {base.raw.SpellBlockChance|0}% of the spells that hit her. But PoB says that Exarch Ball cannot be blocked.",
-   "So the pool is not {base.effectiveHitPool}. It is {ex.effectiveHitPool} against this hit.",
+   "The pool of the build, {base.effectiveHitPool}, counts that block. Against this ball it is {ex.effectiveHitPool}.",
    "Hits before death: {ex.raw.NumberOfDamagingHits|2}."
   ],
   "result": "Exarch Ball comes many times, so she still has to walk between the balls."
@@ -373,7 +373,8 @@
      "predict": "First write if you think that she still lives.",
      "steps": [
       "Configuration tab: set Lightning Pen to 25.",
-      "Calcs tab: in the box Maximum Hit Taken, read the number for lightning."
+      "Calcs tab: in the box Maximum Hit Taken, read the number for lightning.",
+      "Choose the preset again, so Lightning Pen goes back."
      ],
      "answer": {
       "number": "now.maxHit.lightning",
@@ -420,7 +421,8 @@
      "predict": "First write if you think that she still lives.",
      "steps": [
       "Configuration tab: set Lightning Pen to 25.",
-      "Calcs tab: read “Hits before death” in the box Damaging Hits."
+      "Calcs tab: read “Hits before death” in the box Damaging Hits.",
+      "Choose the preset again, so Lightning Pen goes back."
      ],
      "answer": {
       "number": "now.raw.NumberOfDamagingHits",
@@ -457,7 +459,7 @@
       "Choose the preset Maven Memory Game, and read its tooltip.",
       "Compare the two numbers in the question."
      ],
-     "key": "No defence. The hit cannot be blocked, dodged or suppressed. The tooltip also says that it is three separate hits, and that Hits before death should be more than 3 to survive. Two very different builds are both far under that number. So the answer is to play the game right: remember the order of the places, and stand in them in that order. A full answer says that no defence helps, and names the move. An answer such as “more life” is wrong here."
+     "key": "No defence that she can have now. The hit cannot be blocked, dodged or suppressed. The tooltip also says that it is three separate hits, and that Hits before death should be more than 3 to survive. Two very different builds are both far under that number. So the answer is to play the game right: remember the order of the places, and stand in them in that order. A full answer says that both builds are far from 3, and names the move. An answer with only “more life” is half: it needs far more life than either build has."
     }
    ]
   },
@@ -469,7 +471,7 @@
      "ask": "Test the level 70 build against all presets. Which hits kill her with one hit, and how does she live?",
      "steps": [
       "Import the level 70 build, and choose one preset after the other.",
-      "Write down each hit that is under 1.",
+      "Write down each hit that is under 1 in the box Damaging Hits.",
       "Beside each, write one change in PoB or one move."
      ],
      "key": "Four hits kill her: Atziri Flameblast {a.raw.NumberOfDamagingHits|2}, Sirus Meteor {i.raw.NumberOfDamagingHits|2}, Maven Memory Game {m.raw.NumberOfDamagingHits|2} and Shaper Slam {s.raw.NumberOfDamagingHits|2}. For the first three, the answer is a move: leave the circle, leave the place of the meteor, and play the memory game. No small change in PoB is enough for them. For Shaper Slam both can work. She can leave its place, or she can get more life and a higher physical maximum hit. A full answer has the four names with numbers, and one answer for each. An answer without numbers is half."
