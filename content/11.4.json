@@ -179,7 +179,7 @@
        "do": []
       }
      },
-     "ask": "“Static Grip” has an exposure of -11%, the lowest tier. Which Ichor gives this tier?",
+     "ask": "“Static Grip” has an exposure of -11%. Which Ichor gives this tier?",
      "steps": [
       "Open [poedb: Eldritch Ichor](https://poedb.tw/us/Eldritch_Ichor), and compare the four kinds.",
       "Open [the calculator for this line](https://beta.craftofexile.com/?game=poe1&group=6&class=33&item=1377&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9HbG92ZXMvR2xvdmVzU3RySW50OCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIzODI2IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the tiers."
@@ -330,7 +330,8 @@
      "ask": "Remove “15% chance to Unnerve Enemies” from “Static Grip”. PoB shows no change. Is the line useless?",
      "steps": [
       "Items tab: remove the line. Read Hit DPS, and undo it.",
-      "Configuration tab: untick “Is the enemy Unnerved?”. Read Hit DPS again."
+      "Configuration tab: untick “Is the enemy Unnerved?”. Read Hit DPS again.",
+      "Tick it again."
      ],
      "key": "No. Without the line, Hit DPS stays {u.hitDps}. Without the tick it falls to {uc.hitDps}, so by {uc.hitDps % base.hitDps}. PoB believes the tick, and it does not ask what causes it. In the game the enemy is Unnerved only when something on the build does it. Here that is this line. So without the line, the tick is false, and the number is too high. A full answer has both numbers, and says that the tick needs a cause."
     }
