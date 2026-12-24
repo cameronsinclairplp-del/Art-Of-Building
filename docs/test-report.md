@@ -161,3 +161,38 @@ Answers that matched the key: 43 of 44. (Numbers and choices only. Written answe
 ### Could not test
 - Pointer texts, finding boxes and lines on the real screen, Ctrl+Z, the import of codes, and the look of the pictures. Side bar line rules and box labels were read in PoB's source.
 All numbers of the questions, the worked examples, most picture states and all of C5 were run in the engine.
+
+## Topic 6: Tree, ascendancy and jewels
+Lessons done: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9. Case study: C6.
+Answers that matched the key: 44 of 44 (every number and choice). Problems in written keys and texts are below.
+
+### Wrong
+- 6.3, question 4 (and the number in question 3): "Mastermind of Discord gives only 4.3% here." The notable gives 0% at level 70. The 4.3% is all from the small point before it: Hit DPS with the small point alone is 344,461, and with the notable it is still 344,461. The key of question 4 says this itself ("there only the small point works"), so the screen disagrees with the key. The key also says the 3.4% at level 92 comes from the small point "before" the notable; it is the point behind it (Heart of Destruction's small point, which drops with the notable). Repair: say the pair of points gives 4.3% and the notable gives nothing without exposure; fix "before" in the key.
+- 6.8, question 4, key: "She fills all five flask slots, so it gives her nothing." The level 92 build has four flasks. Flask 5 is empty. So The Traitor does give charges. Repair: say she has one empty slot and gets charges there.
+- 6.4, See it move: "The right socket". That socket (Socket #3 in PoB) is at the top of the tree, near the Witch start, not on the right. The other two are both on the left side (upper and lower). Repair: "left socket", "lower socket", "top socket", or use #1, #2, #3.
+- 6.5, See it move: "Six cluster jewels hang on two Large ones." The build has six cluster jewels in total (2 Large, 3 Medium, 1 Small). Four hang on the Large ones. Repair: "Six cluster jewels: two Large ones, and four that hang on them."
+- 6.6, question 1, version 2, "What this asks": "Find a notable that she can see but did not take. It is on one of her Large jewels." This is the text of version 1. Entropy Vessel is a Medium jewel, and she took both of its notables. Repair: "Find the notable that changes no number."
+- 6.8, Worked example: "Two jewels with the same name and another number share only the keystone." Brutal Restraint in Socket #1 gives Dexterity 158 with the numbers 6077, 1000 and 3000. Militant Faith gives Strength 204 and Intelligence 265 with 9283, 3000 and 5000. So jewels of one kind also share other changes. Repair: "The number changes what many points become. The name decides the keystone."
+- 6.7, The idea: "The jewel is unique, so she can wear only one." Unique does not mean only one: the level 97 build wears two Replica Reckless Defence. The limit is the jewel's own line "Limited to: 1". Repair: name that line.
+- 6.3, question 1, version 1, step 1: "read the second number pair at the bottom". PoB shows the point numbers at the top (6.1 says "at the top"). Repair: "at the top".
+- 6.8, question 3, key: "the Cobalt Jewel stays" does not count the new keystone. With Militant Faith in Socket #1, Inner Conviction costs 1 point and Hit DPS becomes 5,995,268 (now 5,578,230, and 5,352,908 without the keystone). A learner who takes Militant Faith for this reason is right. Repair: name this in the key, or say in the question that she takes no new point.
+- C6, question 1, step 2: "Compare it with Mana Cost." There is no mana cost: the amulet makes skills cost energy shield (Mana Cost 0, ES Cost 45). Repair: "ES Cost".
+
+### Unclear
+- Some questions need a second build and the screen gives no code for it: 6.1 q4 (level 70), 6.2 q4 (level 36), 6.2 q5 (Chaos Inoculation build), 6.3 q3 and q4 (level 92), 6.8 q2 (case build 2; level 97). The learner must find an old import. Repair: a copy button for each build, or name the lesson that has it.
+- 6.2, question 1, version 2: "Which line of Zealot's Oath is the price?" It has one line, and step 2 says "Read its line". The choices are not its lines. With 1 life the keystone costs her nothing. The right choice is also the only one that is like the keystone text. Repair: ask what the keystone takes, and why that costs nothing here.
+- 6.2, See it move: The Agnostic. The text says only that energy shield is gone. Mana Regen on the same screen goes from 123 to -117 (the keystone spends mana to recover life), with no word about it.
+- 6.6, Worked example: the 17% for Arcane Adept includes Watcher's Eye, which hangs behind it (Watcher's Eye alone is 7.5%). Neither the example nor See it move says that a jewel is behind it, or which one.
+- 6.5, question 2, version 2: "look at the resistances, because the explanation uses them". Taking out Entropy Vessel changes no resistance, and step 2 asks for Energy Shield. Repair: "Energy Shield" in that line.
+- 6.7, question 5: step 1 says "Copy the jewel here", then step 2 imports the level 92 build. The question's own code is for level 92, and the app says "This question uses its own build. Import it first". The learner who does that has no jewel to copy.
+- 6.2, question 3: "Read ... the mana cost". With Eldritch Battery the side bar shows an ES cost, not a mana cost (read from PoB's numbers, not seen on screen). Say what the learner will see.
+
+### Too hard
+- 6.5, question 5: "Which points would she give up to use a Large one?" The learner must find about ten weak points on a full tree by removing groups, and a removed point takes all behind it. The lesson does not show how. The key passes one group of 3 points, so ask for that: "Name one group that she could give up, and its loss."
+
+### Could not test
+- The PoB window: tooltips, search light, bright frames, the ascendancy wheel, the circle round a socket, "Edit" on an item, and what the side bar hides. I used engine numbers.
+- Ctrl + C and Ctrl + V between builds (I moved the jewels in the engine).
+- 6.7 q3 and the trade advice: prices on the trade site.
+- What flask charges and golem buffs do in the game.
+- The See it move totals of 6.9 (the screen text shows no numbers for each choice), and the app's buttons.
