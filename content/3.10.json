@@ -1,0 +1,561 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.10",
+ "topic": 3,
+ "title": "Buffs, golems and auras",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noFlame": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Flame Golem"
+    ]
+   ]
+  },
+  "noLight": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Lightning Golem"
+    ]
+   ]
+  },
+  "noIce": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Ice Golem"
+    ]
+   ]
+  },
+  "noStone": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Stone Golem"
+    ]
+   ]
+  },
+  "noSigil": {
+   "do": [
+    [
+     "gemOff",
+     "Sigil of Power"
+    ]
+   ]
+  },
+  "noConv": {
+   "do": [
+    [
+     "config",
+     "conditionConvergence",
+     false
+    ]
+   ]
+  },
+  "ons": {
+   "do": [
+    [
+     "config",
+     "buffOnslaught",
+     true
+    ]
+   ]
+  },
+  "tail": {
+   "do": [
+    [
+     "config",
+     "buffTailwind",
+     true
+    ]
+   ]
+  },
+  "adr": {
+   "do": [
+    [
+     "config",
+     "buffAdrenaline",
+     true
+    ]
+   ]
+  },
+  "silver": {
+   "do": [
+    [
+     "equip",
+     "Flask 3",
+     "Rarity: NORMAL\nSilver Flask\nItem Level: 80\n"
+    ]
+   ]
+  },
+  "hit": {
+   "do": [
+    [
+     "config",
+     "conditionHitRecently",
+     true
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A buff is a bonus with a source and an end. Count it only while the source works.",
+  "more": [
+   "A **buff** is a good effect on her. An aura gives one all the time.",
+   "A **golem** is a helper that fights beside her. It gives her a buff while it lives.",
+   "Sigil of Power gives a buff only while she stands in its circle.",
+   "PoB counts some buffs from the gem, and others only from a tick."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take one buff away",
+  "intro": "This is the energy shield build with all its buffs. Choose one buff that is missing.",
+  "alt": "Hits per second, Crit Chance, Hit DPS and Effective Hit Pool of the energy shield build. Seven buttons take away one buff each time.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "What is missing?",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [],
+      "say": "All golems live, and she stands in the circle of Sigil of Power."
+     },
+     {
+      "label": "Flame golem",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "gemOff",
+        "Summon Flame Golem"
+       ]
+      ],
+      "say": "Its buff is damage. Speed and chance stay."
+     },
+     {
+      "label": "Lightning golem",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "gemOff",
+        "Summon Lightning Golem"
+       ]
+      ],
+      "say": "Its buff is speed, and mana regeneration too."
+     },
+     {
+      "label": "Ice golem",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "gemOff",
+        "Summon Ice Golem"
+       ]
+      ],
+      "say": "Its buff is critical strike chance."
+     },
+     {
+      "label": "Stone golem",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "gemOff",
+        "Summon Stone Golem"
+       ]
+      ],
+      "say": "Its buff is life regeneration and stronger defences. So only the last number falls."
+     },
+     {
+      "label": "Wrath",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "gemOff",
+        "Wrath"
+       ]
+      ],
+      "say": "This aura gives “more” lightning damage for spells."
+     },
+     {
+      "label": "Sigil of Power",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "gemOff",
+        "Sigil of Power"
+       ]
+      ],
+      "say": "The largest loss. It adds damage to each hit, and it makes the boss weaker."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hits per second",
+    "stat": "hitsPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Crit Chance",
+    "stat": "raw.PreEffectiveCritChance",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What her golems and her circle give at level {base.level}",
+  "lines": [
+   "Without Summon Flame Golem, Hit DPS falls by {noFlame.hitDps % base.hitDps}. Without Summon Lightning Golem it falls by {noLight.hitDps % base.hitDps}.",
+   "Without Summon Ice Golem it falls by {noIce.hitDps % base.hitDps}. Without Summon Stone Golem, the Effective Hit Pool falls by {noStone.effectiveHitPool % base.effectiveHitPool}.",
+   "Without Sigil of Power, Hit DPS falls by {noSigil.hitDps % base.hitDps}."
+  ],
+  "result": "Each golem has a different buff. The circle is worth more than all of them, but only while she stands in it."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type one difference: Mana Regen with the golem minus Mana Regen without it. Do not type one of the two readings.",
+   "versions": [
+    {
+     "runs": {
+      "with": {
+       "do": []
+      },
+      "off": {
+       "do": [
+        [
+         "gemOff",
+         "Summon Lightning Golem"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Mana Regen does Summon Lightning Golem give her?",
+     "steps": [
+      "Read Mana Regen on the side bar. Write it down.",
+      "In the Skills tab, click the group with Summon Lightning Golem.",
+      "Untick Summon Lightning Golem. Read Mana Regen again.",
+      "Take the second number from the first number. Then tick the gem again."
+     ],
+     "answer": {
+      "number": "with.manaRegenPerSecond - off.manaRegenPerSecond",
+      "label": "Mana Regen from the golem"
+     },
+     "hint": "Type the difference of the two numbers. Read the row Mana Regen, not “Mana Cost per second”.",
+     "why": "With the golem she regenerates {with.manaRegenPerSecond|1} mana each second, and without it {off.manaRegenPerSecond|1}. The golem gives {with.manaRegenPerSecond - off.manaRegenPerSecond} of it, while it lives. Her tree makes golem buffs stronger."
+    },
+    {
+     "runs": {
+      "with": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemOff",
+         "Summon Lightning Golem"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Mana Regen does Summon Lightning Golem give her?",
+     "steps": [
+      "Read Mana Regen on the side bar. Write it down.",
+      "In the Skills tab, click the group with Summon Lightning Golem.",
+      "Untick Summon Lightning Golem. Read Mana Regen again.",
+      "Take the second number from the first number. Then tick the gem again."
+     ],
+     "answer": {
+      "number": "with.manaRegenPerSecond - off.manaRegenPerSecond",
+      "label": "Mana Regen from the golem"
+     },
+     "hint": "Type the difference of the two numbers. Read the row Mana Regen, not “Mana Cost per second”.",
+     "why": "With the golem she regenerates {with.manaRegenPerSecond|1} mana each second, and without it {off.manaRegenPerSecond|1}. The golem gives {with.manaRegenPerSecond - off.manaRegenPerSecond} of it, while it lives. Her tree makes golem buffs stronger."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS without this one buff. Do not type how far it fell.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "config",
+         "conditionConvergence",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "Untick Convergence. What does Hit DPS become?",
+     "predict": "Heart of Destruction gives her this buff. Before you untick it, write how much you expect to lose.",
+     "steps": [
+      "Click the Configuration tab.",
+      "Untick “Do you have Convergence?”.",
+      "Read Hit DPS on the left side of PoB.",
+      "In the Tree tab, search for Heart of Destruction. Read when it gives Convergence."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Change only this one tick.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. She gains Convergence when she hits a boss, no more than once every 8 seconds, and it does not last that long. So her true number in a fight lies between the two."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemOff",
+         "Sigil of Power"
+        ]
+       ]
+      }
+     },
+     "ask": "She steps out of the circle: untick Sigil of Power. What does Hit DPS become?",
+     "predict": "Before you untick it, write how much you expect to lose.",
+     "steps": [
+      "In the Skills tab, click the group with Sigil of Power.",
+      "Untick Sigil of Power.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Untick the gem Sigil of Power, not its support gems.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. The circle adds lightning damage to each hit, and only while she stands in it. So this is her Hit DPS each time that she must move."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the one that she can really get, and name its source. The largest number is not the question.",
+   "versions": [
+    {
+     "ask": "Test Onslaught, Tailwind and Adrenaline. Which of the three buffs do you add to the build, and where does it come from?",
+     "steps": [
+      "Import the build of this lesson again. Write down Hit DPS.",
+      "In the Configuration tab, tick “Do you have Onslaught?”. Read Hit DPS, then untick it.",
+      "Do the same with Tailwind and Adrenaline.",
+      "In the Items tab, click “Craft item...”. Choose Flask, then Silver Flask.",
+      "Put it in the slot Flask 3 and tick the slot. Read Hit DPS."
+     ],
+     "key": "Onslaught: Hit DPS {ons.hitDps}, a rise of {ons.hitDps % base.hitDps}. Tailwind: {tail.hitDps}, a rise of {tail.hitDps % base.hitDps}. Adrenaline: {adr.hitDps}, a rise of {adr.hitDps % base.hitDps}. Adrenaline has the largest number, but it comes from rare effects that last a few seconds. Onslaught has an easy source: a Silver Flask. With that flask in Flask 3, Hit DPS is {silver.hitDps}, the same number as with the tick. The flask must then stay active in the fight. She gives up the flask that stands in that slot, which gives her movement speed. A full answer names one buff, its Hit DPS, and a real source."
+    }
+   ],
+   "guide": "The next buff that I add is …, and it comes from…"
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason why the number stays the same. Say what PoB knows already.",
+   "versions": [
+    {
+     "ask": "PoB has an option “Have you Hit Recently?”. A tick there moves nothing in this build. Why can that be right?",
+     "steps": [
+      "In the Configuration tab, click the Search box at the top. Type Hit Recently.",
+      "If PoB shows the option, tick it and read Hit DPS.",
+      "Think of how she plays: how often does her main skill hit?"
+     ],
+     "key": "“Recently” means in the past 4 seconds. Her main skill hits {base.hitsPerSecond|1} times each second, and she uses it herself. So PoB counts “hit recently” without a tick, and the number is {hit.hitDps} with or without it. In her build no line asks for it either, so PoB can hide the option. The rule: some conditions follow from the skill, and PoB sets them alone. Others, such as Convergence, need a tick from you. A full answer says that her skill hits all the time, so the condition is true already."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give Hit DPS before and after, and the kind of the line: “increased” or “more”. Read the line on the gem.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Arc and the aura Wrath. How much of its Hit DPS comes from Wrath, and why does one aura give so much?",
+     "steps": [
+      "Copy and import the build of this card. Write down Hit DPS.",
+      "In the Skills tab, click the group with Wrath. Untick Wrath.",
+      "Read Hit DPS.",
+      "Hold the pointer over Wrath, and read its line for spells."
+     ],
+     "key": "Without Wrath, Hit DPS falls from {before.hitDps} to {now.hitDps}, a fall of {now.hitDps % before.hitDps}. Wrath gives spells more lightning damage. It is a “more” line, so it does not join the large sum of “increased”: the whole line arrives. It also has no end, because an aura works all the time and she pays only once, with reserved mana. A full answer has both numbers, and says that the line is “more”."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down each buff of your build, its source, and how long it lasts.",
+  "rule": "Judge a buff by its number and by the time that you really have it."
+ },
+ "facts": [
+  {
+   "number": "8",
+   "from": "PoB src/TreeData/3_30/tree.lua: Heart of Destruction, no more than once every 8 seconds"
+  },
+  {
+   "number": "4",
+   "from": "The game uses Recently for the past 4 seconds: PoB src/Modules/ConfigOptions.lua says it in its notes"
+  },
+  {
+   "number": "3",
+   "from": "The slot name Flask 3"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Buff",
+   "meaning": "A good effect on a character. It lasts for some seconds, or as long as its source works."
+  },
+  {
+   "name": "Golem",
+   "meaning": "A helper that a skill gem summons. It fights beside her and gives her a buff while it lives."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "PoB code: flask.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/flask.lua"
+  },
+  {
+   "name": "poedb: Sigil of Power",
+   "url": "https://poedb.tw/us/Sigil_of_Power"
+  },
+  {
+   "name": "poedb: Heart of Destruction",
+   "url": "https://poedb.tw/us/Heart_of_Destruction"
+  },
+  {
+   "name": "poedb: Silver Flask",
+   "url": "https://poedb.tw/us/Silver_Flask"
+  }
+ ],
+ "options": [
+  "Onslaught",
+  "Tailwind",
+  "Adrenaline",
+  "Convergence",
+  "Hit Recently"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Summon Flame Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FireElementalSummon.webp",
+   "alt": "The skill gem Summon Flame Golem"
+  },
+  {
+   "name": "Summon Lightning Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LightningGolem.webp",
+   "alt": "The skill gem Summon Lightning Golem"
+  },
+  {
+   "name": "Summon Ice Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceElementalSummon.webp",
+   "alt": "The skill gem Summon Ice Golem"
+  },
+  {
+   "name": "Summon Stone Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RockGolem.webp",
+   "alt": "The skill gem Summon Stone Golem"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Sigil of Power",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/CircleofPowerSkillGem.webp",
+   "alt": "The skill gem Sigil of Power"
+  },
+  {
+   "name": "Heart of Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+   "alt": "The tree point Heart of Destruction"
+  },
+  {
+   "name": "Silver Flask",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/silver.webp",
+   "alt": "The item base Silver Flask"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
