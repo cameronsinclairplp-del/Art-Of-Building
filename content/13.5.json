@@ -34,7 +34,7 @@
    "do": [
     [
      "click",
-     "Forbidden Power"
+     6728
     ],
     [
      "click",
@@ -47,7 +47,7 @@
    "do": [
     [
      "click",
-     "Vile Bastion"
+     48124
     ],
     [
      "click",
@@ -120,10 +120,10 @@
       "do": [
        [
         "click",
-        "Vile Bastion"
+        48124
        ]
       ],
-      "say": "98% of the strong players take it."
+      "say": "98% of the strong players take it. The small point in front of it leaves too."
      },
      {
       "label": "Forbidden Power",
@@ -222,7 +222,7 @@
        "do": []
       }
      },
-     "ask": "Essence Drain deals chaos damage over time. Which line of Void Beacon raises it?",
+     "ask": "Which line of Void Beacon raises the damage of Essence Drain?",
      "steps": [
       "Tree tab: hold the pointer over Void Beacon.",
       "Read its lines one by one."
@@ -244,7 +244,7 @@
        "source": "https://poedb.tw/us/Occultist"
       }
      },
-     "hint": "Look for the damage type of the skill.",
+     "hint": "Read the tags of Essence Drain first.",
      "why": "Lower chaos resistance means that the enemy takes more chaos damage. The cold line does nothing for this skill. So a notable can be right for you when only one of its lines works."
     }
    ]
@@ -260,7 +260,7 @@
        "do": [
         [
          "click",
-         "Forbidden Power"
+         6728
         ],
         [
          "click",
@@ -276,8 +276,8 @@
      "ask": "Essence Drain: take Profane Bloom in place of Forbidden Power. What does DoT DPS become?",
      "predict": "First read Profane Bloom. Write if PoB can show what it does.",
      "steps": [
-      "Tree tab: click Forbidden Power to take it out.",
-      "Click Profane Bloom, and read Total DoT DPS."
+      "Tree tab: click the small point in front of Forbidden Power. Both leave.",
+      "Click Profane Bloom, and check that no point is too much. Read Total DoT DPS."
      ],
      "answer": {
       "number": "now.raw.TotalDotDPS",
@@ -293,7 +293,7 @@
        "do": [
         [
          "click",
-         "Vile Bastion"
+         48124
         ],
         [
          "click",
@@ -309,8 +309,8 @@
      "ask": "Essence Drain: take Profane Bloom in place of Vile Bastion. What does the Effective Hit Pool become?",
      "predict": "First read Profane Bloom. Write if PoB can show what it does.",
      "steps": [
-      "Tree tab: click Vile Bastion to take it out.",
-      "Click Profane Bloom, and read Effective Hit Pool."
+      "Tree tab: click the small point in front of Vile Bastion. Both leave.",
+      "Click Profane Bloom, and check that no point is too much. Read Effective Hit Pool."
      ],
      "answer": {
       "number": "now.effectiveHitPool",
@@ -328,8 +328,9 @@
     {
      "ask": "You want Profane Bloom in the Essence Drain build. Which notable goes: Void Beacon, Forbidden Power or Vile Bastion?",
      "steps": [
-      "Take out each of the three, one at a time.",
-      "Write down DoT DPS and the pool each time."
+      "Take out each of the three, one at a time. Write down DoT DPS and the pool.",
+      "Put it back before you take the next one.",
+      "For the best two, take Profane Bloom in its place."
      ],
      "key": "Without Void Beacon, DoT DPS falls by {vb.raw.TotalDotDPS % e.raw.TotalDotDPS}. That is too much. Profane Bloom for Forbidden Power costs {fp.raw.TotalDotDPS % e.raw.TotalDotDPS} DoT DPS. Profane Bloom for Vile Bastion costs {vi.effectiveHitPool % e.effectiveHitPool} of the pool, and also the energy shield that it gives back each second. Forbidden Power is the smallest loss for a player who wants fast maps. Vile Bastion is also right for a player who never dies. A full answer has three numbers and a choice. Void Beacon is wrong."
     }
