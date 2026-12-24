@@ -22,7 +22,7 @@ Step 8: topic 3, lessons 3.5 to 3.12, its topic check, and case study 3.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 7 is finished. Step 8 has not started. Its first lesson is 3.5.
+Step 7 is finished. Step 8 has started. Lessons 3.5 to 3.8 are ready. The next one is 3.9.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.

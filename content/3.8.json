@@ -1,0 +1,524 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "3.8",
+ "topic": 3,
+ "title": "Curses and marks",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noCurse": {
+   "do": [
+    [
+     "gemOff",
+     "Conductivity"
+    ]
+   ]
+  },
+  "noMark": {
+   "do": [
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  },
+  "none": {
+   "do": [
+    [
+     "gemOff",
+     "Conductivity"
+    ],
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  },
+  "noRing": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
+  },
+  "berek": {
+   "do": [
+    [
+     "unique",
+     "Ring 1",
+     "Berek's Grip, Two-Stone Ring"
+    ]
+   ]
+  },
+  "c": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": []
+  },
+  "cNoCurse": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "gemOff",
+     "Conductivity"
+    ]
+   ]
+  },
+  "cNoMark": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  },
+  "cNone": {
+   "build": "builds/practice/chaos-inoculation.xml",
+   "do": [
+    [
+     "gemOff",
+     "Conductivity"
+    ],
+    [
+     "gemOff",
+     "Assassin's Mark"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A curse weakens an enemy, and only a few curses fit on one enemy.",
+  "more": [
+   "A **curse** weakens every enemy in its area. Conductivity is one: it lowers lightning resistance.",
+   "A **mark** is a curse for one enemy only. Assassin's Mark is one: it helps critical strikes.",
+   "The **curse limit** says how many curses one enemy can have from her. Without help it is one, and a mark counts too.",
+   "A curse above the limit does nothing."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two curses and one ring",
+  "intro": "This is the energy shield build. Switch one part off, then on again. At the end, take off the ring.",
+  "alt": "Three tiles of the energy shield build: what arrives from 100 lightning damage, the critical strike multiplier, and Hit DPS. Three switches remove Conductivity, Assassin's Mark and Ring 1.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Conductivity",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ],
+       [
+        "gemOff",
+        "Conductivity"
+       ]
+      ],
+      "say": "No Conductivity, so less lightning damage arrives."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "chain"
+       ]
+      ],
+      "say": "Her Arcanist Brand carries Conductivity. It works only when the boss has room for it."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Assassin's Mark",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Assassin's Mark"
+       ]
+      ],
+      "say": "No mark, so her critical strikes lose a part of their size."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The mark gives her more critical strike chance and a larger multiplier."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Ring 1, Doedre's Damning",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "Only one curse fits now. With both gems on, PoB keeps the mark."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The ring says: you can apply an additional curse."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Arrives from 100 lightning damage",
+    "stat": "chain.arrives"
+   },
+   {
+    "label": "Critical strike multiplier",
+    "stat": "critMultiplier",
+    "digits": 2
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "What each curse gives the energy shield build",
+  "lines": [
+   "With both curses, Hit DPS is {c.hitDps}.",
+   "Without Conductivity it is {cNoCurse.hitDps}, a fall of {cNoCurse.hitDps % c.hitDps}.",
+   "Without Assassin's Mark it is {cNoMark.hitDps}, a fall of {cNoMark.hitDps % c.hitDps}. Without both it is {cNone.hitDps}."
+  ],
+  "result": "The two curses change two different links, so she gains from both. But she needs room for two."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type how many curses one enemy can have from her. It is a limit, not the number of curse gems that she has.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her curse limit?",
+     "answer": {
+      "number": "now.raw.EnemyCurseLimit",
+      "label": "Curse Limit"
+     },
+     "hint": "It is a very small whole number, in the row “Curse Limit”.",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Lightning Tendrils.",
+      "Find the box “Skill type-specific Stats”.",
+      "Read the row “Curse Limit”."
+     ],
+     "why": "One is the limit without help. Doedre's Damning in the slot Ring 1 lets her apply an additional curse, so the limit is {now.raw.EnemyCurseLimit}."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "What is her curse limit?",
+     "answer": {
+      "number": "now.raw.EnemyCurseLimit",
+      "label": "Curse Limit"
+     },
+     "hint": "It is a very small whole number, in the row “Curse Limit”.",
+     "steps": [
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Arc.",
+      "Find the box “Skill type-specific Stats”.",
+      "Read the row “Curse Limit”."
+     ],
+     "why": "This build has no item or tree point that raises the limit. So it has room for one curse, and Assassin's Mark fills it."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after this one change. Do not type how far it fell.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "do": []
+      },
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off Ring 1. What does Hit DPS become?",
+     "predict": "The ring has no line about damage. Before you take it off, write what you expect.",
+     "steps": [
+      "In the Items tab, find the slot Ring 1.",
+      "Set the slot to None.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Take off Ring 1, not Ring 2.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. Without the ring her limit is one. She has two curses, so one of them stops."
+    },
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Assassin's Mark",
+         "Conductivity"
+        ]
+       ]
+      }
+     },
+     "ask": "This Arc build has room for one curse. Put Conductivity in the place of Assassin's Mark. What does Hit DPS become?",
+     "predict": "Before the swap, write what you expect: does Hit DPS rise or fall?",
+     "steps": [
+      "In the Skills tab, click the group with Arcanist Brand.",
+      "Click the name Assassin's Mark. Type Conductivity, and choose the gem.",
+      "Set its Level to 20 and its Quality to 0.",
+      "Read Hit DPS on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}. Look at the Level of the new gem.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}. The critical strikes of this build ignore resistance already, so Conductivity has little to lower. A curse must help a link that the build uses."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name one ring, and give the numbers of both. Judge by what the whole build does, not by the lines of the ring.",
+   "versions": [
+    {
+     "ask": "Which ring do you wear in the slot Ring 1: Doedre's Damning or Berek's Grip? Why?",
+     "steps": [
+      "Import the build of this lesson again. Write down Hit DPS and Total Life.",
+      "In the Items tab, type Berek's Grip in the Search box of the list of unique items.",
+      "Hold Ctrl and click Berek's Grip. PoB puts it in Ring 1.",
+      "Read Hit DPS and Total Life."
+     ],
+     "key": "Doedre's Damning: Hit DPS {base.hitDps} and {base.life} life. Berek's Grip: Hit DPS {berek.hitDps} and {berek.life} life. So Berek's Grip costs {berek.hitDps % base.hitDps} of her Hit DPS and gives {berek.life - base.life} life. Doedre's Damning has no damage line, but it keeps Conductivity on the boss. She wears Doedre's Damning. A full answer names that ring with both Hit DPS numbers, and says that its worth is the second curse."
+    }
+   ],
+   "guide": "In the slot Ring 1 I wear …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the two tests have in common. The answer is one cause, not two numbers.",
+   "versions": [
+    {
+     "ask": "Hit DPS without the ring is the same as Hit DPS without Conductivity: {noRing.hitDps}. Why are the two numbers the same?",
+     "steps": [
+      "Import the build of this lesson again. Take off Ring 1, and write down Hit DPS.",
+      "Put the ring back. In the Skills tab, click the group with Arcanist Brand.",
+      "Untick Conductivity. Read Hit DPS.",
+      "Tick Conductivity again, untick Assassin's Mark, and read Hit DPS."
+     ],
+     "key": "Without the ring the limit is one. She still has two curses, and PoB keeps the mark and drops Conductivity. So both tests end in the same place: only Assassin's Mark is on the boss. That gives {noCurse.hitDps} both times. The other test shows that it is not the mark that stops: without Assassin's Mark, Hit DPS is {noMark.hitDps}. Without both curses it is {none.hitDps}. A full answer says that the limit falls to one, and that Conductivity is the curse that stops."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give Hit DPS before and after, and the one line of the curse that helps. The other lines do not matter here.",
+   "versions": [
+    {
+     "runs": {
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemOff",
+         "Vulnerability"
+        ]
+       ]
+      }
+     },
+     "ask": "This build uses Ethereal Knives, which deals physical damage. What is the curse Vulnerability worth, and which of its lines does the work?",
+     "steps": [
+      "Copy and import the build of this card. Write down Hit DPS.",
+      "In the Skills tab, click the group with Arcanist Brand.",
+      "Untick Vulnerability. Read Hit DPS.",
+      "Hold the pointer over Vulnerability, and read its lines."
+     ],
+     "key": "Without Vulnerability, Hit DPS falls from {before.hitDps} to {now.hitDps}, a fall of {now.hitDps % before.hitDps}. The line is: cursed enemies take 30% increased Physical Damage. Ethereal Knives deals physical damage, so each hit gains from it. The line about bleeding does nothing here, because it needs attacks. Conductivity would do nothing for this build. A full answer has both numbers, and names the line about physical damage taken."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Count your curses and marks. Then read “Curse Limit” in the Calcs tab.",
+  "rule": "Never have more curses than your curse limit. Choose the curse that fits your damage type."
+ },
+ "facts": [
+  {
+   "number": "100",
+   "from": "A round number of damage, to show a share"
+  },
+  {
+   "number": "1",
+   "from": "The slot name Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "The slot name Ring 2"
+  },
+  {
+   "number": "20",
+   "from": "The Level of the curse gem in builds/practice/arc.xml"
+  },
+  {
+   "number": "0",
+   "from": "The Quality of the curse gem in builds/practice/arc.xml"
+  },
+  {
+   "number": "30",
+   "from": "PoB src/Data/Skills/act_int.lua: Vulnerability at level 20, 30% increased Physical Damage taken"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Curse",
+   "meaning": "A spell that weakens enemies for some seconds. Each enemy can have only a few curses."
+  },
+  {
+   "name": "Mark",
+   "meaning": "A curse that you can put on only one enemy at a time."
+  },
+  {
+   "name": "Curse limit",
+   "meaning": "How many of your curses one enemy can have at the same time. It is one, until an item or a tree point raises it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "PoB code: ring.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/ring.lua"
+  },
+  {
+   "name": "poedb: Conductivity",
+   "url": "https://poedb.tw/us/Conductivity"
+  },
+  {
+   "name": "poedb: Assassin's Mark",
+   "url": "https://poedb.tw/us/Assassin's_Mark"
+  },
+  {
+   "name": "poedb: Doedre's Damning",
+   "url": "https://poedb.tw/us/Doedre's_Damning"
+  },
+  {
+   "name": "poedb: Vulnerability",
+   "url": "https://poedb.tw/us/Vulnerability"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Conductivity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Conductivity.webp",
+   "alt": "The curse gem Conductivity"
+  },
+  {
+   "name": "Assassin's Mark",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AssassinsMark.webp",
+   "alt": "The curse gem Assassin's Mark"
+  },
+  {
+   "name": "Doedre's Damning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring3Unique.webp",
+   "alt": "The unique item Doedre's Damning"
+  },
+  {
+   "name": "Berek's Grip",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/BereksGrip.webp",
+   "alt": "The unique item Berek's Grip"
+  },
+  {
+   "name": "Vulnerability",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Vulnerability.webp",
+   "alt": "The curse gem Vulnerability"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Arcanist Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/ArcanistBrandGem.webp",
+   "alt": "The skill gem Arcanist Brand"
+  }
+ ]
+}

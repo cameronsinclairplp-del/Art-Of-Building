@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-7 of 72 options have a lesson.
+15 of 72 options have a lesson.
 
 ## General
 
@@ -72,13 +72,13 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Chilled | none yet |
-| Effect of Chill | none yet |
+| Chilled | 3.7 |
+| Effect of Chill | 3.7 |
 | Shocked | 1.5 |
 | Effect of Shock | 1.5 |
-| Unnerved | none yet |
-| Covered in Ash | none yet |
-| Covered in Frost | none yet |
+| Unnerved | 3.7 |
+| Covered in Ash | 3.7 |
+| Covered in Frost | 3.7 |
 
 ## Enemy stats
 
@@ -87,9 +87,9 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Level | none yet |
 | Boss | 1.5 |
 | Delirious Effect | none yet |
-| Lightning Resistance | none yet |
-| Cold Resistance | none yet |
-| Fire Resistance | none yet |
+| Lightning Resistance | 3.6 |
+| Cold Resistance | 3.6 |
+| Fire Resistance | 3.6 |
 | Block Chance | none yet |
 | Boss Skill Preset | none yet |
 | Damage Type | none yet |
