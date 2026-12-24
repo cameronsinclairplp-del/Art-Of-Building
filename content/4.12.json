@@ -1,0 +1,612 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.12",
+ "topic": 4,
+ "title": "Pick the best 5 for a skill you have never used",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "empty": {
+   "build": "builds/practice/ethereal-knives.xml",
+   "do": [
+    [
+     "gemOff",
+     "Faster Casting"
+    ]
+   ]
+  },
+  "echo": {
+   "build": "builds/practice/ethereal-knives.xml",
+   "do": [
+    [
+     "swapGem",
+     "Faster Casting",
+     "Spell Echo"
+    ]
+   ]
+  },
+  "echo2": {
+   "build": "builds/practice/ethereal-knives.xml",
+   "do": [
+    [
+     "swapGem",
+     "Inspiration",
+     "Spell Echo"
+    ]
+   ]
+  },
+  "gmp": {
+   "build": "builds/practice/ethereal-knives.xml",
+   "do": [
+    [
+     "swapGem",
+     "Faster Casting",
+     "Greater Multiple Projectiles"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "For a new skill, go from the tags to the candidates, then to the test, and last to the cost.",
+  "more": [
+   "First, read the tags and the damage type of the skill gem.",
+   "Second, list the support gems whose words fit. Leave the others out.",
+   "Third, test each candidate in the same socket of PoB.",
+   "Fourth, check the mana cost, and read what each gem takes away."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Test the candidates",
+  "intro": "Ethereal Knives has the tags Spell, Projectile and Physical. Try each candidate in the socket of Faster Casting. Then read the cost.",
+  "alt": "Hit DPS, critical strike chance, mana cost and mana regeneration of the Ethereal Knives build with different support gems in one socket.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Candidate",
+    "options": [
+     {
+      "label": "Faster Casting",
+      "do": [],
+      "say": "The gem that is there now: more casts each second."
+     },
+     {
+      "label": "Empty",
+      "do": [
+       [
+        "gemOff",
+        "Faster Casting"
+       ]
+      ],
+      "say": "The line to beat."
+     },
+     {
+      "label": "Spell Echo",
+      "do": [
+       [
+        "swapGem",
+        "Faster Casting",
+        "Spell Echo"
+       ]
+      ],
+      "say": "The spell repeats. It is the best number, and the cost falls."
+     },
+     {
+      "label": "Unleash",
+      "do": [
+       [
+        "swapGem",
+        "Faster Casting",
+        "Unleash"
+       ]
+      ],
+      "say": "It repeats the spell after a pause. It is good, but not the best."
+     },
+     {
+      "label": "Pierce",
+      "do": [
+       [
+        "swapGem",
+        "Faster Casting",
+        "Pierce"
+       ]
+      ],
+      "say": "It fits a projectile. It gives projectile damage, and the knives go through enemies."
+     },
+     {
+      "label": "Controlled Destruction",
+      "do": [
+       [
+        "swapGem",
+        "Faster Casting",
+        "Controlled Destruction"
+       ]
+      ],
+      "say": "It fits a spell, but it takes the critical strikes away."
+     },
+     {
+      "label": "Added Cold Damage",
+      "do": [
+       [
+        "swapGem",
+        "Faster Casting",
+        "Added Cold Damage"
+       ]
+      ],
+      "say": "It fits a spell. But Brutality in this build allows only physical damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Critical strike chance",
+    "stat": "critChance",
+    "digits": 1,
+    "unit": "%"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Mana Regen",
+    "stat": "manaRegenPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "One gem through the four steps",
+  "lines": [
+   "The gem Spell Echo says that it supports spells, and Ethereal Knives is a spell. So it is a candidate.",
+   "The test: Hit DPS goes from {base.hitDps} to {echo.hitDps}, which is {echo.hitDps % base.hitDps} more.",
+   "The cost: {echo.manaCostPerSecond|1} mana each second, and she regenerates {echo.manaRegenPerSecond|1}."
+  ],
+  "result": "It takes nothing away that she needs. So Spell Echo goes in, and Faster Casting goes out."
+ },
+ "build": {
+  "file": "builds/practice/ethereal-knives.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the only gem that can support the skill. Use the tags, and make no test yet.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which of these support gems is a candidate for Ethereal Knives?",
+     "steps": [
+      "In the Skills tab, hold the pointer over the gem Ethereal Knives. Read the tags.",
+      "Read the first words of each support gem below.",
+      "Leave out each gem that needs another tag."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Faster Attacks"
+       },
+       {
+        "text": "Concentrated Effect"
+       },
+       {
+        "text": "Slower Projectiles"
+       },
+       {
+        "text": "Infused Channelling"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Slower_Projectiles_Support"
+      }
+     },
+     "hint": "The knives fly. Which gem names something that flies?",
+     "why": "Ethereal Knives has the tag Projectile, so Slower Projectiles fits. The other three need an attack, an area or a channelling skill."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "Which of these support gems is a candidate for Arc?",
+     "steps": [
+      "In the Skills tab, hold the pointer over the gem Arc. Read the tags.",
+      "Read the first words of each support gem below.",
+      "Leave out each gem that needs another tag."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Lightning Penetration"
+       },
+       {
+        "text": "Brutality"
+       },
+       {
+        "text": "Pierce"
+       },
+       {
+        "text": "Infused Channelling"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Lightning_Penetration_Support"
+      }
+     },
+     "hint": "Look at the damage type of Arc.",
+     "why": "Arc deals lightning damage, so Lightning Penetration fits. The other three need physical damage, a projectile or a channelling skill."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. Read the mana cost too, because question 3 needs it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "swapGem",
+         "Inspiration",
+         "Spell Echo"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Spell Echo in the socket of Inspiration. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect for Hit DPS and for the mana cost.",
+     "steps": [
+      "In the Skills tab, click the group with Ethereal Knives.",
+      "Click the name Inspiration. Type Spell Echo, and choose it.",
+      "Read Hit DPS, “Mana Cost per second” and Mana Regen.",
+      "Put Inspiration back."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be higher than {base.hitDps}. Faster Casting stays in the group.",
+     "why": "Hit DPS rises by {now.hitDps % base.hitDps}. But the mana cost rises to {now.manaCostPerSecond|1} each second, because Inspiration is gone."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Faster Casting"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      }
+     },
+     "ask": "In this Arc build, put Faster Casting in the socket of Added Lightning Damage. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect for Hit DPS and for the mana cost.",
+     "steps": [
+      "In the Skills tab, click the group with Arc.",
+      "Click the name Added Lightning Damage. Type Faster Casting, and choose it.",
+      "Read Hit DPS, “Mana Cost per second” and Mana Regen."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {before.hitDps}, but not by much.",
+     "why": "Hit DPS falls by {now.hitDps % before.hitDps}, and the mana cost rises to {now.manaCostPerSecond|1} each second. So Faster Casting loses in both numbers here."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS and the mana cost for both plans, and compare the cost with Mana Regen. Then choose.",
+   "versions": [
+    {
+     "ask": "Spell Echo can take the socket of Faster Casting or of Inspiration. Which plan is real?",
+     "steps": [
+      "Put Spell Echo in the socket of Faster Casting. Read Hit DPS, “Mana Cost per second” and Mana Regen.",
+      "Put Faster Casting back. Put Spell Echo in the socket of Inspiration. Read the same three numbers."
+     ],
+     "key": "For Faster Casting: Hit DPS {echo.hitDps} ({echo.hitDps % base.hitDps} more), mana cost {echo.manaCostPerSecond|1} and regeneration {echo.manaRegenPerSecond|1} each second. For Inspiration: Hit DPS {echo2.hitDps} ({echo2.hitDps % base.hitDps} more), mana cost {echo2.manaCostPerSecond|1} and the same regeneration. The second plan has more damage in PoB, but she cannot pay for it for long. So the first plan is real. The second plan can pass when the answer also names a way to pay, such as mana leech, a mana flask or less mana reserved."
+    }
+   ],
+   "guide": "I put Spell Echo in the socket of …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say how many knives PoB counts on one enemy, and what the gem really gives in the game.",
+   "versions": [
+    {
+     "ask": "Greater Multiple Projectiles gives more knives, but PoB shows less Hit DPS. Why?",
+     "steps": [
+      "Put Greater Multiple Projectiles in the socket of Faster Casting. Read Hit DPS.",
+      "Untick the gem. Read Hit DPS again.",
+      "Hold the pointer over the gem. Find a “less” line."
+     ],
+     "key": "Hit DPS is {gmp.hitDps} with the gem and {empty.hitDps} with an empty socket. The gem adds projectiles, and it has “less” projectile damage. PoB counts one knife that hits one enemy. So PoB shows only the “less” line. In the game, more knives cover more enemies, and near a large enemy more than one knife can hit. So the gem can be good for groups, but Hit DPS cannot show it. A full answer says that PoB counts one projectile."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "List five gems. Give one test number for each, and say why Concentrated Effect and Elemental Focus are in or out.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "as": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Arcane Surge"
+        ]
+       ]
+      },
+      "icd": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Increased Critical Damage"
+        ]
+       ]
+      },
+      "ic": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Infused Channelling"
+        ]
+       ]
+      },
+      "ins": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      },
+      "ald": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      },
+      "ce": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Concentrated Effect"
+        ]
+       ]
+      },
+      "ef": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "swapGem",
+         "Added Lightning Damage",
+         "Elemental Focus"
+        ],
+        [
+         "config",
+         "conditionEnemyShocked",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "Pick the best five support gems for Lightning Tendrils in the level 92 build. Prove each one with a test.",
+     "steps": [
+      "Import the build of this question. Read the tags of Lightning Tendrils.",
+      "Untick each support gem in turn. Write down Hit DPS.",
+      "Test Concentrated Effect and Elemental Focus in the socket of the weakest gem.",
+      "For Elemental Focus, untick Shocked in the Configuration tab.",
+      "Check the mana cost of your five gems."
+     ],
+     "key": "Hit DPS now is {b.hitDps}, and she regenerates {b.manaRegenPerSecond|1} mana each second. Without each gem: Arcane Surge {as.hitDps}, Increased Critical Damage {icd.hitDps}, Infused Channelling {ic.hitDps}, Inspiration {ins.hitDps} and Added Lightning Damage {ald.hitDps}. So Added Lightning Damage is the weakest. Concentrated Effect in its socket gives {ce.hitDps}, which is {ce.hitDps % b.hitDps} more, and the mana cost is {ce.manaCostPerSecond|1}. So it is in for one strong enemy, and its price is a smaller area. Elemental Focus is out: with an honest tick it gives {ef.hitDps}, which is {ef.hitDps % b.hitDps} less, because her hits no longer shock. The list of five with Added Lightning Damage also passes when the reason is the larger area. A full answer gives a test for each gem, and the mana cost."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take a skill that you have never played. Write its tags, and list five candidates.",
+  "rule": "A guide gives you candidates. PoB gives you the answers."
+ },
+ "facts": [
+  {
+   "number": "3",
+   "from": "The number of the question"
+  },
+  {
+   "number": "5",
+   "from": "The most support gems for one skill in a six-link item"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: act_dex.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_dex.lua"
+  },
+  {
+   "name": "poedb: Ethereal Knives",
+   "url": "https://poedb.tw/us/Ethereal_Knives"
+  },
+  {
+   "name": "poedb: Spell Echo Support",
+   "url": "https://poedb.tw/us/Spell_Echo_Support"
+  },
+  {
+   "name": "poedb: Greater Multiple Projectiles Support",
+   "url": "https://poedb.tw/us/Greater_Multiple_Projectiles_Support"
+  },
+  {
+   "name": "poe.ninja: builds",
+   "url": "https://poe.ninja/poe1/builds"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Unleash",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/UnleashSupport.webp",
+   "alt": "Picture of Unleash"
+  },
+  {
+   "name": "Pierce",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
+   "alt": "Picture of Pierce"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "Controlled Destruction"
+  },
+  {
+   "name": "Added Cold Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedColdDamage.webp",
+   "alt": "Added Cold Damage"
+  },
+  {
+   "name": "Brutality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Brutality.webp",
+   "alt": "Brutality"
+  },
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "Faster Attacks"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "Concentrated Effect"
+  },
+  {
+   "name": "Slower Projectiles",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/SlowerProjectiles.webp",
+   "alt": "Slower Projectiles"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Greater Multiple Projectiles",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/GreaterMultipleProjectiles.webp",
+   "alt": "Greater Multiple Projectiles"
+  },
+  {
+   "name": "Elemental Focus",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ElementalFocus.webp",
+   "alt": "Elemental Focus"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Increased Critical Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalDamage.webp",
+   "alt": "The support gem Increased Critical Damage"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
