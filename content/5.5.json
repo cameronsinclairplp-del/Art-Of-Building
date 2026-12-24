@@ -1,0 +1,442 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.5",
+ "topic": 5,
+ "title": "Block and spell suppression",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noTS": {
+   "do": [
+    [
+     "gemOff",
+     "Tempest Shield"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "glance": {
+   "do": [
+    [
+     "click",
+     "Glancing Blows"
+    ]
+   ]
+  },
+  "sand": {
+   "do": [
+    [
+     "config",
+     "bloodSandStance",
+     "SAND"
+    ]
+   ]
+  },
+  "young": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "youngOff": {
+   "build": "builds/practice/level-70.xml",
+   "do": [
+    [
+     "gemOff",
+     "Tempest Shield"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Block stops a whole hit by chance, so it raises the Effective Hit Pool but no maximum hit.",
+  "more": [
+   "She has two chances to block: one for attacks and one for spells.",
+   "Spell suppression is another chance. It takes away a part of a spell hit.",
+   "Evasion is a third one. An evaded attack does not hit at all.",
+   "Each chance helps against many hits. None of them helps on the day that luck is bad."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Two chances to block",
+  "intro": "This is the Chaos Inoculation build. Its items and gems give two chances to block. Switch them, and compare the pool with the maximum hit.",
+  "alt": "The chance to block attacks and spells, the Effective Hit Pool and the physical maximum hit of the Chaos Inoculation build.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "The shield",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ],
+      "say": "Without a shield she cannot block. The pool falls by far more than the maximum hit."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/chaos-inoculation.xml",
+      "do": [],
+      "say": "The shield gives both chances, and energy shield too."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Tempest Shield",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Tempest Shield"
+       ]
+      ],
+      "say": "The chance against spells falls. The chance against attacks stays."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The gem adds chance against spells, but only while she holds a shield."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Block, attacks",
+    "stat": "raw.EffectiveBlockChance",
+    "digits": 0,
+    "unit": "%"
+   },
+   {
+    "label": "Block, spells",
+    "stat": "raw.EffectiveSpellBlockChance",
+    "digits": 0,
+    "unit": "%"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Phys Max Hit",
+    "stat": "maxHit.physical"
+   }
+  ]
+ },
+ "example": {
+  "title": "What Tempest Shield does for the level 70 build",
+  "lines": [
+   "With the gem she blocks {young.raw.EffectiveSpellBlockChance}% of spells. Without it she blocks {youngOff.raw.EffectiveSpellBlockChance}%.",
+   "The Effective Hit Pool is {young.effectiveHitPool} with the gem, and {youngOff.effectiveHitPool} without it.",
+   "Every maximum hit stays the same."
+  ],
+  "result": "The gem is worth {youngOff.effectiveHitPool % young.effectiveHitPool} of the pool, and nothing against one hit that she does not block."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type a chance against spells, not against attacks. It is in the part for defence of the Calcs tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the chance of this build to block a spell?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Find the box for block. Read Spell Block Chance.",
+      "Read the chance against attacks too."
+     ],
+     "answer": {
+      "number": "now.raw.EffectiveSpellBlockChance",
+      "label": "Chance to block spells in %"
+     },
+     "hint": "It is higher than the chance against attacks, {now.raw.EffectiveBlockChance}%.",
+     "why": "She blocks {now.raw.EffectiveSpellBlockChance}% of spells and {now.raw.EffectiveBlockChance}% of attacks. These are two numbers with two groups of sources. An item can raise one of them and not the other."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/low-life.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the chance of this build to block a spell?",
+     "steps": [
+      "Click the Calcs tab.",
+      "Find the box for block. Read Spell Block Chance.",
+      "Read the chance against attacks too."
+     ],
+     "answer": {
+      "number": "now.raw.EffectiveSpellBlockChance",
+      "label": "Chance to block spells in %"
+     },
+     "hint": "It is a little higher than the chance against attacks, {now.raw.EffectiveBlockChance}%.",
+     "why": "She blocks {now.raw.EffectiveSpellBlockChance}% of spells and {now.raw.EffectiveBlockChance}% of attacks. The two numbers have two groups of sources."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Effective Hit Pool, not the new chance to block.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         27323
+        ],
+        [
+         "click",
+         19008
+        ]
+       ]
+      }
+     },
+     "ask": "Take the point “Shield Spell Block” and the point behind it. What does the Effective Hit Pool become?",
+     "predict": "Before you change it, write how much more pool you expect, in per cent.",
+     "steps": [
+      "Tree tab: search for “Shield Spell Block”.",
+      "Take the point that touches her tree. Then take “Shield Spell Damage and Spell Block” behind it.",
+      "Read Effective Hit Pool on the side bar."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be higher than {base.effectiveHitPool}, by about a tenth.",
+     "why": "The chance against spells goes from {base.raw.EffectiveSpellBlockChance}% to {now.raw.EffectiveSpellBlockChance}%, and the pool rises by {now.effectiveHitPool % base.effectiveHitPool}. Block grows in worth: from 62 to 69 of 100, the hits that arrive fall from 38 to 31."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         27323
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the point “Shield Spell Block” that touches her tree. What does the Effective Hit Pool become?",
+     "predict": "Before you change it, write how much more pool you expect, in per cent.",
+     "steps": [
+      "Tree tab: search for “Shield Spell Block”.",
+      "Take the point that touches her tree.",
+      "Read Effective Hit Pool on the side bar."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be a little higher than {before.effectiveHitPool}.",
+     "why": "The chance against spells goes from {before.raw.EffectiveSpellBlockChance}% to {now.raw.EffectiveSpellBlockChance}%, and the pool rises by {now.effectiveHitPool % before.effectiveHitPool}. No maximum hit moves."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give both block chances and the pool, before and after. Then read every line of the keystone.",
+   "versions": [
+    {
+     "ask": "Glancing Blows doubles her chance to block. Does she take this keystone?",
+     "steps": [
+      "Tree tab: search for “Glancing Blows”. Read all of its lines.",
+      "Take it. Read both block chances and Effective Hit Pool.",
+      "Undo it with Ctrl + Z."
+     ],
+     "key": "The chance to block goes from {base.raw.EffectiveBlockChance}% and {base.raw.EffectiveSpellBlockChance}% to {glance.raw.EffectiveBlockChance}% and {glance.raw.EffectiveSpellBlockChance}%. But the Effective Hit Pool falls from {base.effectiveHitPool} to {glance.effectiveHitPool}. The second line says that she takes 65% of the damage from hits that she blocks. So each block saves less, and she blocked a lot already. She does not take it. A full answer names this line and gives the fall of the pool. The keystone can help a build with a small chance to block, because doubling then adds many points."
+    }
+   ],
+   "guide": "I do …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Name the gem that has this setting. Then say what PoB believes when you choose Sand Stance.",
+   "versions": [
+    {
+     "ask": "Set Stance to Sand Stance, and her Effective Hit Pool rises a lot. Which gem makes this honest, and what does PoB believe then?",
+     "steps": [
+      "Configuration tab: set “Stance” to “Sand Stance”. Read Effective Hit Pool and the maximum hits.",
+      "Skills tab: find the gem with a stance. Read its lines for sand."
+     ],
+     "key": "With Sand Stance the pool is {sand.effectiveHitPool} in place of {base.effectiveHitPool}, and every maximum hit rises too. The gem is Flesh and Stone. In Sand Stance it makes her take less damage from enemies inside its area, up to 19%, and more when they are closer. PoB then believes that she is in this stance and that the enemy stands right next to her. She can choose the stance herself, so the setting is honest when she plays in that stance and fights close to the enemy. In Blood Stance the gem makes the enemies take more physical damage, and that does nothing for a lightning skill. A full answer names the gem and the distance."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Read one small chance. Then say if it is a layer that you can plan with.",
+   "versions": [
+    {
+     "runs": {
+      "pb": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": []
+      },
+      "spell": {
+       "build": "builds/practice/penance-brand.xml",
+       "do": [
+        [
+         "config",
+         "enemyDamageType",
+         "Spell"
+        ]
+       ]
+      }
+     },
+     "ask": "The Penance Brand build has a small chance to suppress spells. Is that a layer?",
+     "steps": [
+      "Side bar or Calcs tab: read Spell Suppression Chance.",
+      "Read its chance to block spells too.",
+      "Configuration tab: set Damage Type to Spell. Read Effective Hit Pool."
+     ],
+     "key": "The chance to suppress is {pb.raw.EffectiveSpellSuppressionChance}%, and the chance to block spells is {pb.raw.EffectiveSpellBlockChance}%. So about 92 of 100 spells arrive in full. Suppression also takes only a part of the damage, not all of it. That is no layer that she can plan with. The pool against spells is {spell.effectiveHitPool}, and with average hits it is {pb.effectiveHitPool}. A full answer says that a small chance is an accident of the tree. It names a better step: more life, better resistances, or a chance near its cap."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down your chances: block for attacks, block for spells, suppression and evade.",
+  "rule": "A chance is a plan only when it is high. Repair the maximum hits first."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The slot Weapon 2 is the shield"
+  },
+  {
+   "number": "19",
+   "from": "The line of the gem: PoB act_dex.lua"
+  },
+  {
+   "number": "31",
+   "from": "100 minus 69"
+  },
+  {
+   "number": "38",
+   "from": "100 minus 62"
+  },
+  {
+   "number": "62",
+   "from": "The chance before the two points"
+  },
+  {
+   "number": "65",
+   "from": "The line of the keystone Glancing Blows: PoB tree data"
+  },
+  {
+   "number": "69",
+   "from": "The chance after the two points"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build, and 100 minus 8"
+  },
+  {
+   "number": "100",
+   "from": "Of 100 hits"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Block",
+   "meaning": "A chance to stop a hit. Attacks and spells have their own chance."
+  },
+  {
+   "name": "Spell suppression",
+   "meaning": "A chance to take less damage from a spell hit."
+  },
+  {
+   "name": "Evasion",
+   "meaning": "A defence that gives a chance to avoid an attack. It does nothing against spells."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Glancing Blows",
+   "url": "https://poedb.tw/us/Glancing_Blows"
+  },
+  {
+   "name": "poedb: Flesh and Stone",
+   "url": "https://poedb.tw/us/Flesh_and_Stone"
+  }
+ ],
+ "options": [
+  "Stance"
+ ],
+ "pictures": [
+  {
+   "name": "Tempest Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/TempestShield.webp",
+   "alt": "The skill gem Tempest Shield"
+  },
+  {
+   "name": "Flesh and Stone",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BloodSandArmourGem.webp",
+   "alt": "The skill gem Flesh and Stone"
+  },
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "Penance Brand"
+  }
+ ]
+}
