@@ -1,0 +1,443 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.7",
+ "topic": 6,
+ "title": "Watcher's Eye",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noW": {
+   "do": [
+    [
+     "gemOff",
+     "Wrath"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Watcher’s Eye is a jewel with two or three special lines. Each one says “while affected by” and the name of one aura.",
+  "more": [
+   "The line works only when that aura is on.",
+   "So search for the lines of your own auras. All others are empty for you.",
+   "The jewel is unique, so she can wear only one."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Aura and line together",
+  "intro": "This is the level 97 build with its Watcher’s Eye. Choose the Wrath line, and switch both auras.",
+  "alt": "Three numbers of the level 97 build with one of two Wrath lines, and with auras on or off.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The Wrath line",
+    "options": [
+     {
+      "label": "60% increased Lightning Damage",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "This is her own line."
+     },
+     {
+      "label": "100% increased Critical Strike Chance",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "setLine",
+        "Jewel 29712",
+        "Lightning Damage while affected by Wrath",
+        "100% increased Critical Strike Chance while affected by Wrath"
+       ]
+      ],
+      "say": "The critical line needs Wrath too."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Wrath",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Wrath"
+       ]
+      ],
+      "say": "Without the aura the line does nothing. The number is the same for both lines."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The aura is on, so the line works."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Discipline",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Discipline"
+       ]
+      ],
+      "say": "The energy shield of the aura is gone, and its line too."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Both auras are on."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "The five lines of her jewel",
+  "lines": [
+   "Three plain lines: 5% increased energy shield, 5% increased life and 6% increased mana.",
+   "Two aura lines: one for Discipline, and one for Wrath.",
+   "Without Wrath, Hit DPS falls by {noW.hitDps % base.hitDps}. That is the aura and its line together."
+  ],
+  "result": "Without Discipline, the first aura line is empty too."
+ },
+ "build": {
+  "file": "builds/practice/level-97.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Energy Shield",
+    "number": "base.energyShield"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Match a line of the jewel to an aura. Read the last words of the line.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What does the Discipline line of her Watcher’s Eye give?",
+     "steps": [
+      "Items tab: find the socket with Watcher’s Eye.",
+      "Hold the pointer over the jewel.",
+      "Find the words “while affected by Discipline”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Energy shield recovers faster"
+       },
+       {
+        "text": "More lightning damage"
+       },
+       {
+        "text": "Chance to block spells"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Watchers_Eye"
+      }
+     },
+     "hint": "Discipline is an aura for energy shield.",
+     "why": "The line gives 12% increased Energy Shield Recovery Rate. Each aura line fits its aura: Discipline has lines for energy shield, and Wrath has lines for lightning damage."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which aura does the line “60% increased Lightning Damage” need?",
+     "steps": [
+      "Items tab: find the socket with Watcher’s Eye.",
+      "Hold the pointer over the jewel.",
+      "Read the last words of the line."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Discipline"
+       },
+       {
+        "text": "Wrath"
+       },
+       {
+        "text": "Any aura"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Watchers_Eye"
+      }
+     },
+     "hint": "It is the aura for lightning damage.",
+     "why": "The line ends with “while affected by Wrath”. When Wrath is off, or a map stops her auras, the line is off too."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after the change of the jewel.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 29712",
+         "Lightning Damage while affected by Wrath",
+         "Damage Penetrates 15% Lightning Resistance while affected by Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "Change the Wrath line to “Damage Penetrates 15% Lightning Resistance while affected by Wrath”. What does Hit DPS become?",
+     "predict": "Before you change it, write if penetration is better or worse than 60% increased damage.",
+     "steps": [
+      "Items tab: open Watcher’s Eye with a double-click.",
+      "Press “Edit”. Change the Wrath line, and press “Save”.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The change is small.",
+     "why": "Hit DPS rises by only {now.hitDps % base.hitDps}. She has much “increased” damage already, so 60% more of it adds little. Penetration works against the resistance of the enemy, and she has less of that."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOffJewel",
+         "Watcher's Eye"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Watcher’s Eye out. What does Hit DPS become?",
+     "predict": "Before you take it out, write if the loss is above or below 5%.",
+     "steps": [
+      "Items tab: find the socket with Watcher’s Eye. Set it to None.",
+      "Read Hit DPS and Energy Shield."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}.",
+     "why": "She loses {now.hitDps % base.hitDps}, all from the Wrath line. Energy shield falls from {base.energyShield} to {now.energyShield}, and that comes from the plain line."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare two jewels in three numbers: damage, recovery and price.",
+   "versions": [
+    {
+     "runs": {
+      "two": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 29712",
+         "while affected by Discipline",
+         "Damage Penetrates 15% Lightning Resistance while affected by Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "She could have two Wrath lines, and no Discipline line. Is that jewel better for her?",
+     "steps": [
+      "Change the Discipline line to “Damage Penetrates 15% Lightning Resistance while affected by Wrath”.",
+      "Read Hit DPS. In the Calcs tab, read the recharge of energy shield.",
+      "Search both jewels on trade, and write the two prices."
+     ],
+     "key": "Hit DPS rises by {two.hitDps % base.hitDps}, to {two.hitDps}. The energy shield recharge falls from {base.raw.EnergyShieldRecharge} to {two.raw.EnergyShieldRecharge} each second. Both choices are right with a reason. Two Wrath lines are better for a build that kills before it is hit. The Discipline line is better for a build that lives on energy shield, like this one. The third number is the price: two good lines for the same aura cost much more. A full answer has the gain, the loss and the price from trade. The marker does not judge the price itself."
+    }
+   ],
+   "guide": "I keep …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Use the critical strike chance before the change in your reason.",
+   "versions": [
+    {
+     "runs": {
+      "cr": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 29712",
+         "Lightning Damage while affected by Wrath",
+         "100% increased Critical Strike Chance while affected by Wrath"
+        ]
+       ]
+      }
+     },
+     "ask": "The line “100% increased Critical Strike Chance while affected by Wrath” gives less than her own line. Why?",
+     "steps": [
+      "Change the Wrath line to the critical line.",
+      "Read the critical strike chance before and after.",
+      "Compare Hit DPS."
+     ],
+     "key": "Hit DPS falls by {cr.hitDps % base.hitDps}. Critical strike chance rises only from {base.critChance}% to {cr.critChance}%. She has much increased critical strike chance already, so 100% more of it adds little. And the chance cannot go above 100%. A full answer gives the chance before, and says that she is already near the top. For a build with a low chance, the same line can be the best one."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Find the empty line. Compare the auras of that build with the lines of the jewel.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Jewel 26725",
+         "builds/practice/level-97.xml",
+         "Jewel 29712"
+        ]
+       ]
+      }
+     },
+     "ask": "Put this Watcher’s Eye in Socket #2 of the level 92 build. What does it change, and which line is empty?",
+     "steps": [
+      "Copy the jewel here with Ctrl + C.",
+      "Import the level 92 build. Paste with Ctrl + V in the Items tab, and press “Add to build”.",
+      "Choose it in Socket #2. Read Hit DPS."
+     ],
+     "key": "Hit DPS goes from {h.hitDps} to {n.hitDps}, which is {n.hitDps % h.hitDps} more, after the loss of the Cobalt Jewel. The Wrath line works, because that build uses Wrath. The Discipline line is empty: that build has no Discipline. The plain lines work, and life changes from {h.life} to {n.life}. A full answer names Discipline as the missing aura."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down your auras. Search Watcher’s Eye on trade only with lines for these auras.",
+  "rule": "When you change an aura, check your Watcher’s Eye again."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The name of the socket in PoB"
+  },
+  {
+   "number": "5",
+   "from": "A line of the jewel, and a round number for a guess"
+  },
+  {
+   "number": "6",
+   "from": "A line of the jewel"
+  },
+  {
+   "number": "12",
+   "from": "A line of the jewel"
+  },
+  {
+   "number": "15",
+   "from": "The line on poedb, Watcher’s Eye"
+  },
+  {
+   "number": "60",
+   "from": "A line of the jewel"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "100",
+   "from": "The line on poedb, Watcher’s Eye"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Watchers Eye",
+   "url": "https://poedb.tw/us/Watchers_Eye"
+  },
+  {
+   "name": "PoB code: jewel.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/jewel.lua"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  },
+  {
+   "name": "Watcher's Eye",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/ElderJewel.webp",
+   "alt": "Watcher's Eye"
+  },
+  {
+   "name": "Cobalt Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/basicint.webp",
+   "alt": "Cobalt Jewel"
+  }
+ ]
+}
