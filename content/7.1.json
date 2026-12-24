@@ -1,0 +1,517 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "7.1",
+ "topic": 7,
+ "title": "Levels 1 to 34",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "one": {
+   "build": "builds/practice/level-1.xml",
+   "do": []
+  },
+  "ch": {
+   "build": "builds/practice/level-1.xml",
+   "do": [
+    [
+     "level",
+     12
+    ]
+   ]
+  },
+  "gem": {
+   "build": "builds/practice/level-1.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Lightning Tendrils",
+     6
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "In the first levels, almost all damage comes from the level of the skill gem.",
+  "more": [
+   "Her own level gives life, mana and points, but no damage to a spell.",
+   "So raise the gem each time that the game allows it. Link the first supports as soon as you have them.",
+   "Spend no currency on items. Each item is old after a few levels."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "From level 1 to level 34",
+  "intro": "One gem, no items, no points on the tree. Move her level, and choose if she raises the gem.",
+  "alt": "Hit DPS, life and mana cost of a character with only Lightning Tendrils at five levels, with and without a higher gem level.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Her level",
+    "options": [
+     {
+      "label": "One",
+      "build": "builds/practice/level-1.xml",
+      "do": [
+       [
+        "level",
+        1
+       ],
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        1
+       ]
+      ]
+     },
+     {
+      "label": "Seven",
+      "build": "builds/practice/level-1.xml",
+      "do": [
+       [
+        "level",
+        7
+       ],
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        4
+       ]
+      ]
+     },
+     {
+      "label": "Sixteen",
+      "build": "builds/practice/level-1.xml",
+      "do": [
+       [
+        "level",
+        16
+       ],
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        6
+       ]
+      ]
+     },
+     {
+      "label": "Twenty-eight",
+      "build": "builds/practice/level-1.xml",
+      "do": [
+       [
+        "level",
+        28
+       ],
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        9
+       ]
+      ]
+     },
+     {
+      "label": "Thirty-four",
+      "build": "builds/practice/level-1.xml",
+      "do": [
+       [
+        "level",
+        34
+       ],
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "Does she raise the gem?",
+    "options": [
+     {
+      "label": "Yes, each time",
+      "do": [],
+      "say": "The gem has the highest level that she can use."
+     },
+     {
+      "label": "No, it stays at level 1",
+      "do": [
+       [
+        "gemLevel",
+        "Lightning Tendrils",
+        1
+       ]
+      ],
+      "say": "Her level goes up, but her damage stays the same."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Mana Cost per second",
+    "stat": "manaCostPerSecond"
+   }
+  ]
+ },
+ "example": {
+  "title": "Which one gives the damage?",
+  "lines": [
+   "At level 1 she has {one.hitDps|0} Hit DPS and {one.life} life.",
+   "Her level goes to 12, and the gem stays: Hit DPS {ch.hitDps|0}, life {ch.life}.",
+   "Only the gem goes to level 6: Hit DPS {gem.hitDps|0}, life {gem.life}."
+  ],
+  "result": "So the gem gives the damage, and her level gives the life. She needs both."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Total Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose one tree of a build with many trees, and count its points.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/source/guide-starter.xml",
+       "do": [
+        [
+         "set",
+         "tree",
+         "Level 12-34 - First Lab"
+        ]
+       ]
+      }
+     },
+     "ask": "The starter guide holds one tree for each stage. How many points does the tree “Level 12-34 - First Lab” use?",
+     "steps": [
+      "Open the Tree tab.",
+      "At the bottom, choose the tree “Level 12-34 - First Lab”.",
+      "Read the number of points."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Points used"
+     },
+     "hint": "One for each level, and some from quests.",
+     "why": "It uses {now.points} points. So this is the plan for the end of this stage, not for its start. The tree “Level 1-12” is the plan before it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/source/guide-starter.xml",
+       "do": [
+        [
+         "set",
+         "tree",
+         "Level 55 - Second Lab"
+        ]
+       ]
+      }
+     },
+     "ask": "The starter guide holds one tree for each stage. How many points does the tree “Level 55 - Second Lab” use?",
+     "steps": [
+      "Open the Tree tab.",
+      "At the bottom, choose the tree “Level 55 - Second Lab”.",
+      "Read the number of points."
+     ],
+     "answer": {
+      "number": "now.points",
+      "label": "Points used"
+     },
+     "hint": "One for each level, and more than ten from quests.",
+     "why": "It uses {now.points} points at level 55. The others come from quests. So do the quests that give a passive point."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS. Change her level and the gem level together.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-1.xml",
+       "do": [
+        [
+         "level",
+         12
+        ],
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         5
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-1.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the character to level 12 and the gem to level 5. What does Hit DPS become?",
+     "predict": "Write how many times the start you expect.",
+     "steps": [
+      "Type 12 as the level at the top of PoB.",
+      "Skills tab: set the level of Lightning Tendrils to 5.",
+      "Read Hit DPS and Mana Cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is more than three times {o.hitDps|0}.",
+     "why": "It goes from {o.hitDps|0} to {now.hitDps|0}. The gem costs more too: {o.manaCostPerSecond} mana each second before, and {now.manaCostPerSecond} now. So carry a mana flask."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-1.xml",
+       "do": [
+        [
+         "level",
+         20
+        ],
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         7
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-1.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the character to level 20 and the gem to level 7. What does Hit DPS become?",
+     "predict": "Write how many times the start you expect.",
+     "steps": [
+      "Type 20 as the level at the top of PoB.",
+      "Skills tab: set the level of Lightning Tendrils to 7.",
+      "Read Hit DPS and Mana Cost."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It is more than eight times {o.hitDps|0}.",
+     "why": "It goes from {o.hitDps|0} to {now.hitDps|0}. The gem costs more too: {o.manaCostPerSecond} mana each second before, and {now.manaCostPerSecond} now. So carry a mana flask."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "The game lets you choose only one time. Compare life from the quest with one point on the tree.",
+   "versions": [
+    {
+     "runs": {
+      "oak": {
+       "do": [
+        [
+         "config",
+         "bandit",
+         "Oak"
+        ]
+       ]
+      },
+      "lf": {
+       "do": [
+        [
+         "click",
+         2292
+        ]
+       ]
+      },
+      "dm": {
+       "do": [
+        [
+         "click",
+         33296
+        ]
+       ]
+      }
+     },
+     "ask": "Bandit quest in this build: “Help Oak”, or “Kill all” for one more passive point?",
+     "steps": [
+      "Configuration tab: set the Bandit quest to “Help Oak”. Read Total Life, and set it back.",
+      "Tree tab: take one more point for life. Read Total Life, and undo it.",
+      "Take one more point for spell damage. Read Hit DPS."
+     ],
+     "key": "“Help Oak” gives {oak.life} life in the place of {base.life}. One point with 5% increased maximum Life gives {lf.life}. One point with 12% increased Spell Damage gives {dm.hitDps % base.hitDps} Hit DPS. At level 36 Oak gives more life. But his life is a fixed amount, and a point can move to a better place later. So “Kill all” is the usual choice for a build that goes on, and Oak passes for someone who dies often now. A full answer compares two numbers and says that the choice is lasting."
+    }
+   ],
+   "guide": "I choose …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Find what this bandit gives. Then read the resistances of this build.",
+   "versions": [
+    {
+     "runs": {
+      "al": {
+       "do": [
+        [
+         "config",
+         "bandit",
+         "Alira"
+        ]
+       ]
+      }
+     },
+     "ask": "“Help Alira” gives resistances, but no number of this build moves. Why?",
+     "steps": [
+      "Configuration tab: set the Bandit quest to “Help Alira”.",
+      "Hold the pointer over the option. Read what she gives.",
+      "Read the elemental resistances and the numbers in brackets."
+     ],
+     "key": "Alira gives resistance to all elements. The build has {al.resist.fire}% fire, {al.resist.cold}% cold and {al.resist.lightning}% lightning already, and that is the cap. So the new points are only overcap, and the maximum hits stay the same. In a build below the cap, the same choice gives a lot. A full answer names the cap of 75%."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give what the items hold in this build. Then say who needs them.",
+   "versions": [
+    {
+     "runs": {
+      "x": {
+       "do": [
+        [
+         "takeOff",
+         "Amulet"
+        ],
+        [
+         "takeOff",
+         "Ring 1"
+        ],
+        [
+         "takeOff",
+         "Ring 2"
+        ],
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "This build wears unique jewellery for low levels. Must a new player buy it?",
+     "steps": [
+      "Items tab: set Amulet, Ring 1, Ring 2 and Belt to None.",
+      "Read Hit DPS and Total Life.",
+      "Think of a player with no currency."
+     ],
+     "key": "Without the four items, Hit DPS falls by {x.hitDps % base.hitDps} and life falls from {base.life} to {x.life}. But {x.hitDps} Hit DPS still finishes the story at this level. So a new player does not need them. A player with currency from an older character can buy them, and they cost little. A full answer gives the loss and says that the gem and the supports come first."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Until level 34, buy no items. Raise the gem and link each support that a quest gives.",
+  "rule": "Look at the skill gem each time that you gain a level."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The first level"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "5",
+   "from": "The gem level in the question, and the line of the point"
+  },
+  {
+   "number": "6",
+   "from": "The gem level in the example"
+  },
+  {
+   "number": "7",
+   "from": "The gem level in the question"
+  },
+  {
+   "number": "12",
+   "from": "The level in the question, the name of the tree, and the line of the point"
+  },
+  {
+   "number": "20",
+   "from": "The level in the question"
+  },
+  {
+   "number": "34",
+   "from": "The end of this stage in the guide"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "55",
+   "from": "The name of the tree"
+  },
+  {
+   "number": "75",
+   "from": "The resistance cap"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "Guide starter build",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/guide-starter.xml"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: Quest rewards",
+   "url": "https://poedb.tw/us/Quest"
+  }
+ ],
+ "options": [
+  "Bandit quest"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
