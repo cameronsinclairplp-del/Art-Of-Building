@@ -180,6 +180,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the per cent on the line “Effectiveness of Added Damage”. Type the number without the sign.",
    "versions": [
     {
      "runs": {
@@ -226,6 +227,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Hit DPS, with the support gem off. Do not type the part that she lost.",
    "versions": [
     {
      "runs": {
@@ -291,7 +293,7 @@
   },
   {
    "kind": "compare",
-   "guide": "I keep … and replace … first, because…",
+   "about": "Name the gem or the ring, and give the numbers of both tests. Harm is more than Hit DPS: look at mana and defence too.",
    "versions": [
     {
      "ask": "Two sources add lightning damage: the gem Added Lightning Damage and Ring 1. Which one can she lose with less harm?",
@@ -303,10 +305,12 @@
      ],
      "key": "Without the gem: Hit DPS {noGem.hitDps}, mana cost {noGem.manaCostPerSecond|1} per second. Without Ring 1: Hit DPS {noRing.hitDps}, mana cost {noRing.manaCostPerSecond|1} per second, Effective Hit Pool {noRing.effectiveHitPool}. The gem is the easier loss: she loses less damage, and her mana cost falls by {noGem.manaCostPerSecond % base.manaCostPerSecond}. The ring gives more damage, costs no mana and protects her a little. A full answer names the gem, with Hit DPS of both and the mana cost."
     }
-   ]
+   ],
+   "guide": "I keep … and replace … first, because…"
   },
   {
    "kind": "explain",
+   "about": "Do one sum with the number of the first question, and say what that number means. A result without the reason does not pass.",
    "versions": [
     {
      "ask": "Ring 1 adds 1 to 65 lightning damage. Why does only about half of that join a pulse?",
@@ -321,6 +325,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Answer yes or no, with the loss in per cent for each skill. Then give the reason from the gem text.",
    "versions": [
     {
      "runs": {
