@@ -25,18 +25,10 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 20: repair what the test learners found. The list is docs/test-report.md.
-- Model: Opus 5.6
-- Effort: High
-- Ultracode: off
-- Runs on: Cloud, environment "Art of Building"
-- Permission mode: Auto
-- Paste: `Do the next step in HANDOFF.md.`
-
-Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
+The course is finished. To change something, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 20: all repairs of topics 1 to 14 are pushed. Still to do: npm run answers, npm run check, the walk, tools/ci/check.sh, the final text of "Next session", and live.sh.
+Step 20 is finished. No step is left.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -77,7 +69,7 @@ Step 20: all repairs of topics 1 to 14 are pushed. Still to do: npm run answers,
 - Step 17: topic 14 (4 lessons), its topic check, both exam pages, and the reference build of exam 1.
 - Step 18: the 14 Quizlet decks in public/decks/ (60 to 90 cards each), and one broken source link in lesson 8.2.
 - Step 19: 14 test learners did 102 lessons and ten case studies. docs/test-report.md has 109 wrong, 99 unclear and 11 too hard. No lesson changed.
-- Step 20: every fault of docs/test-report.md is repaired, one commit for each lesson. The final check has not run yet.
+- Step 20: every fault of docs/test-report.md is repaired, one commit for each lesson. 102 lessons, ten case studies, 14 topic checks and both exams are live.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -271,3 +263,4 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 24/12/2026, step 20, topics 3 to 8: some pictures use another build than the lesson, and they say so. 5.5 question 2 version 1 asks for both points "Shield Spell Block". 7.2 question 3 accepts both gods, and 8.2 question 3 accepts Ring 1. 8.3 reads weights on an empty ring. New words with a meaning are Fortified, Pantheon and Hex.
 - 24/12/2026, step 20, topics 9 to 11: 9.4 question 5 puts the Gloves first, because the wand needs more Intelligence. In 10.8 a corruption takes the old implicit modifier away, so all its numbers are new, and the gem gains more than the wand. In 10.7 and 11.3 a new line takes the place of an old one, because an item holds only so many prefixes and suffixes.
 - 24/12/2026, step 20, topics 12 to 14: the title of 12.3 is now "Shaper, Sirus and Atziri", because the lesson has no Venarius hit. 12.1 question 5 uses the Diamond Flask in the place of Arcane Surge. 13.5 swaps whole branches, so the points fit. 14.2 question 5 now says yes to Focused Channelling, because it counts three seconds of channelling.
+- 24/12/2026, step 20, the walk: "Topic check 1" also matched topic checks 10 to 14, so the walk stopped there. It now needs the exact name.
