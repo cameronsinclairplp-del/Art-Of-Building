@@ -151,6 +151,7 @@
  "questions": [
   {
    "kind": "find",
+   "about": "Type the Effective Hit Pool as the build is now. Change nothing first.",
    "versions": [
     {
      "runs": {
@@ -195,6 +196,7 @@
   },
   {
    "kind": "change",
+   "about": "Type the new Effective Hit Pool, after you change the tick. Do not type Hit DPS.",
    "versions": [
     {
      "runs": {
@@ -256,7 +258,7 @@
   },
   {
    "kind": "compare",
-   "guide": "In this socket I use …, because…",
+   "about": "Give the three numbers for each gem, then name the gem that you take. Count damage, mana and defence.",
    "versions": [
     {
      "runs": {
@@ -285,10 +287,12 @@
      ],
      "key": "With Infused Channelling and the tick: Hit DPS {ic.hitDps}, {ic.manaCostPerSecond|1} mana each second, Effective Hit Pool {ic.effectiveHitPool}. With Faster Casting: Hit DPS {fcTick.hitDps}, which is {fcTick.hitDps % ic.hitDps} lower. The mana cost is {fcTick.manaCostPerSecond|1} each second. The Effective Hit Pool is {fcTick.effectiveHitPool}, which is {fcTick.effectiveHitPool % ic.effectiveHitPool} lower. Faster Casting gives {fcTick.hitsPerSecond|2} hits per second, up from {ic.hitsPerSecond|2}. Either gem passes when the reason uses these numbers. Infused Channelling is the usual choice. She regenerates {ic.manaRegenPerSecond|1} mana each second, so she can pay for it."
     }
-   ]
+   ],
+   "guide": "In this socket I use …, because…"
   },
   {
    "kind": "explain",
+   "about": "Say when she has infusion in a fight, and name one case where she does not. You need no new number.",
    "versions": [
     {
      "ask": "The tick raised the Effective Hit Pool, and Hit DPS did not move. Why is this tick honest for her? When is it not honest?",
@@ -299,6 +303,7 @@
   },
   {
    "kind": "transfer",
+   "about": "Give Hit DPS for the three tests. Then say what this gem needs from a skill.",
    "versions": [
     {
      "runs": {
