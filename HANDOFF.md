@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 9 have all their lessons, and case studies 1 to 8 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 10 have all their lessons, and case studies 1 to 9 are ready. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -14,11 +14,12 @@ Topics 1 to 9 have all their lessons, and case studies 1 to 8 are ready. Start w
    - Topic 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/7
    - Topic 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/8, case study 7: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C7
    - Topic 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/9, case study 8: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C8
+   - Topic 10: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/10, case study 9: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/C9
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 14: topic 10 (8 lessons), its topic check, and case study 9.
+Step 15: topic 11, lessons 11.2 to 11.8, its topic check, and case study 10.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
@@ -29,7 +30,7 @@ Step 14: topic 10 (8 lessons), its topic check, and case study 9.
 Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
-Step 14 has started. Case study 9 is the last part that is live.
+Step 14 is finished. Step 15 has not started.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -64,6 +65,7 @@ Step 14 has started. Case study 9 is the last part that is live.
 - Step 11: topic 6 (lessons 6.1 to 6.9), its check, and case study 6.
 - Step 12: topics 7 and 8 (lessons 7.1 to 7.4 and 8.1 to 8.4), their two checks, and case study 7.
 - Step 13: topic 9 (lessons 9.2 to 9.8), its topic check, and case study 8.
+- Step 14: topic 10 (lessons 10.1 to 10.8), its topic check, and case study 9.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -208,3 +210,8 @@ Nothing.
 - 24/12/2026, step 13: 9.8 sets the line of Mageblood to 4 flasks. PoB takes the middle of the roll from 2 to 4, which is 3. The fourth flask goes in Flask 5, the empty slot.
 - 24/12/2026, step 13: 9.8 adds one flask in question 2 and leaves the "25% increased effect" of the plan out, so he has fewer things to craft.
 - 24/12/2026, step 13: case study 8 asks for the energy shield and the unreserved mana, which he only reads.
+- 24/12/2026, step 14: Topic 10 uses the crafting rules of 3.29 and 3.30, not the older ones of the plan: the new prices of the meta-modifiers, no Orb of Binding, and Fractured Fossils that fracture a random line.
+- 24/12/2026, step 14: 10.6 changes the exposure from -11% to -14%, because an Exceptional Eldritch Ichor stops there. The plan has a higher tier, which needs an Orb of Conflict.
+- 24/12/2026, step 14: Case study 9 asks which notable gives the Dominating Blow relic, and not for the Hit DPS without it. PoB changes the main skill when that notable goes, so the number would be wrong.
+- 24/12/2026, step 14: Case study 9 found The Agnostic under Brutal Restraint. The pool of the build stands on it.
+- 24/12/2026, step 14: bash tools/ci/live.sh now waits 20 minutes at most, not 10. The check on main takes about 9 minutes, so 10 were too few.
