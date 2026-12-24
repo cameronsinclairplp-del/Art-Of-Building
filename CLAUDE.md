@@ -32,7 +32,7 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `bash tools/builds/check.sh`: loads the 14 codes in a new engine. It must print BUILDS READY
 - `bash tools/engine/run.sh tools/engine/one-hit.lua`: writes docs/pob-map/one-hit.md. It must print ONE HIT READY
 - `bash tools/ci/check.sh`: the same check that GitHub runs. It must print READY TO PUBLISH
-- `bash tools/ci/live.sh`: waits for the live site, 10 minutes at most. It must print LIVE
+- `bash tools/ci/live.sh`: waits for the live site, 20 minutes at most. It must print LIVE
 - `npm run answers`: works out every answer in the engine, and writes marking/ and docs/config-coverage.md
 - `npm run check`: the gate for every lesson. It must print LESSONS READY
 - `npm run build`, then `npm run walk -- 0.0 C1`: does lessons and case studies in a browser as the learner, and `T1` does the check of topic 1. It must print WALK READY. `SHOTS=folder` saves pictures
