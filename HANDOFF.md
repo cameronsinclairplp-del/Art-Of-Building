@@ -20,7 +20,7 @@ Step 7: lesson 1.8, topic 2 and case study 2. It starts when the learner says th
 When he says that a question is still not clear, that is a repair of step 6 and not step 7. Choose Fable 5.2 on Medium, and paste what he says with: `Repair step 6 from this note. Then stop.`
 
 ## Where the step is
-Step 6 is finished: the five changes are live. Step 7 has not started.
+Step 6 is finished, and the learner said that the questions are clear. Step 7 has started. Done: lesson 1.8. Next: the topic check of topic 1.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.
@@ -47,7 +47,7 @@ Step 6 is finished: the five changes are live. Step 7 has not started.
 - Step 3, the teaching plan: docs/plan/topic-01.md to topic-14.md hold 102 lessons, and docs/plan/cases.md holds case studies 2 to 10. Each of the 72 options has a lesson. docs/plan/README.md says how to read the plan, and what the builders must add to the engine.
 - Step 4, the look and the gold lessons: the design of the site, a diagram that the learner moves, and five gold lessons: 1.5 (PoB), 3.2 (damage), 4.9 (gems), 9.1 (trade-offs) and 11.1 (craft). docs/PATTERNS.md says how to copy them. The walk passes for all six lessons in light and in dark.
 - Step 5, the rest of part 1: lessons 1.1 to 1.4, 1.6, 1.7, 3.1, 3.3 and 3.4. The starter lesson and case study 1 are pages of the site, and each old address opens the new page.
-- Step 6, changes from the test: each question says what it asks, in the 15 lessons and in case study 1. The learner has not said yet that the questions are clear.
+- Step 6, changes from the test: each question says what it asks, in the 15 lessons and in case study 1. The learner said that the questions are clear.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.

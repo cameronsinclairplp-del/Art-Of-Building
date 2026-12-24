@@ -30,7 +30,7 @@ export const Task = ({v, code}: {v: Version; code: string}) => v.steps.length ? 
   <Heading level={2}>{inPob(v) ? 'Do this in PoB' : 'Do this'}</Heading>
   <Steps steps={v.steps} />
   {v.copy && <div className="again"><Text type="supporting" color="secondary">This text is for the tool in the steps.</Text><Copy label={v.copy.label} text={() => v.copy!.text} /></div>}
-  {inPob(v) && <div className="again"><Text type="supporting" color="secondary">{v.code ? 'This question uses its own build. Import it first.' : 'Did you change something else? Import the build again.'}</Text><Copy label="Copy build code" text={() => loadBuild(v.code ?? code)} /></div>}
+  {inPob(v) && <div className="again"><Text type="supporting" color="secondary">{v.code ? (v.steps.some(t => /“Import\.\.\.”|Compare tab/.test(t)) ? 'This code is for the Compare tab.' : 'This question uses its own build. Import it first.') : 'Did you change something else? Import the build again.'}</Text><Copy label="Copy build code" text={() => loadBuild(v.code ?? code)} /></div>}
 </Card> : null;
 
 export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<Answer>) => void}) {
