@@ -1,0 +1,477 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "7.4",
+ "topic": 7,
+ "title": "Levels 91 to 100",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "h": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "x": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "level",
+     100
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "After level 90, one more level takes hours and gives little.",
+  "more": [
+   "The big steps are changes of the whole build: other defence, cluster jewels, better auras.",
+   "Such a step needs many items at the same time. So prepare it, and change on one day.",
+   "New items also bring new options in the Configuration tab. Check each tick again."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "More levels, or another build?",
+  "intro": "Compare the level 92 build with the level 97 build. Then give both of them level 100.",
+  "alt": "Hit DPS, effective hit pool, life and energy shield of two builds, at their own level and at level 100.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The build",
+    "options": [
+     {
+      "label": "Level 92",
+      "build": "builds/practice/level-92.xml",
+      "do": [],
+      "say": "Life, no cluster jewels, one hex and one mark."
+     },
+     {
+      "label": "Level 97",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Energy shield with Chaos Inoculation, six cluster jewels, Watcher’s Eye."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Level 100",
+    "options": [
+     {
+      "label": "No",
+      "do": []
+     },
+     {
+      "label": "Yes",
+      "do": [
+       [
+        "level",
+        100
+       ]
+      ],
+      "say": "Only the level changes. The points of these levels are not used yet."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   }
+  ]
+ },
+ "example": {
+  "title": "Eight levels against one change",
+  "lines": [
+   "The level 92 build at level 100: life rises by {x.life % h.life}, and Hit DPS stays.",
+   "The level 97 build has {base.hitDps|M} Hit DPS. The level 92 build has {h.hitDps|M}.",
+   "The five levels between them do not do that."
+  ],
+  "result": "The items, the jewels and the other kind of defence do."
+ },
+ "build": {
+  "file": "builds/practice/level-97.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Compare the Configuration tabs of two builds. Look for an option that only one of them uses.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which option does the level 97 build use, and the level 92 build does not?",
+     "steps": [
+      "Import both builds.",
+      "Compare the options that are set in their Configuration tabs."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Is Infusion active?"
+       },
+       {
+        "text": "Channeling for # seconds"
+       },
+       {
+        "text": "Do you use Power Charges?"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+      }
+     },
+     "hint": "A support gem of this build grows while she holds the button.",
+     "why": "The level 97 build has the support gem Focused Channelling, so the time counts. A new item or gem brings a new option. If nobody sets it, the number in PoB is wrong."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Which option does the level 92 build use, and the level 97 build does not?",
+     "steps": [
+      "Import both builds.",
+      "Compare the options that are set in their Configuration tabs."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Is the enemy Shocked?"
+       },
+       {
+        "text": "Do you use Power Charges?"
+       },
+       {
+        "text": "Time spent stationary"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+      }
+     },
+     "hint": "One gem of the level 92 build gives defence only while she stands still.",
+     "why": "The level 92 build uses Arctic Armour, and it works while she stands still. The level 97 build has no Arctic Armour. So the option goes when the gem goes."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS after one option changes.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "multiplierChannelling",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Set “Channeling for # seconds” to 0. What does Hit DPS become?",
+     "predict": "Before you change it, write how much of her damage needs time.",
+     "steps": [
+      "Configuration tab: set “Channeling for # seconds” to 0.",
+      "Read Hit DPS and “Mana Cost per second”."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. Her full damage comes only after some seconds of holding the button. The mana cost falls too, from {base.manaCostPerSecond} to {now.manaCostPerSecond} each second."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "conditionUsedMovementSkillRecently",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "Untick “Have you used a Movement Skill Recently?”. What does Hit DPS become?",
+     "predict": "Before you change it, write if the loss is above or below 10%.",
+     "steps": [
+      "Configuration tab: untick “Have you used a Movement Skill Recently?”.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It must be lower than {base.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % base.hitDps}. The tick is honest only when she uses a movement skill every few seconds. On a boss that stands still, she often does not."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one value for a real boss fight. Compare damage and mana.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "config",
+         "multiplierChannelling",
+         1
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "config",
+         "multiplierChannelling",
+         6
+        ]
+       ]
+      }
+     },
+     "ask": "The boss moves often. Is 1, 3 or 6 the honest number for “Channeling for # seconds”?",
+     "steps": [
+      "Set 1, 3 and 6. Each time, read Hit DPS and “Mana Cost per second”.",
+      "Think how long you hold the button before you must move."
+     ],
+     "key": "With 1 second, Hit DPS is {a.hitDps % base.hitDps} lower. With 3 seconds it is the number of the build. With 6 seconds the damage is the same as with 3, but the mana cost is {c.manaCostPerSecond} each second, not {base.manaCostPerSecond}. For a boss that moves often, 1 is honest. For a boss that stands for some seconds, 3 is honest. A full answer names a time from the fight and says that more than 3 seconds gives no more damage, only cost. The answer 6 does not pass."
+    }
+   ],
+   "guide": "I set …, because the boss…"
+  },
+  {
+   "kind": "explain",
+   "about": "Find out who takes a part of each hit. Then use that in your reason.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "do": [
+        [
+         "config",
+         "TotalStoneGolemLife",
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "Set “Stone Golem Life override” to 1. The Effective Hit Pool falls. Why does the life of a golem matter?",
+     "steps": [
+      "Configuration tab: set “Stone Golem Life override” to 1. Read Effective Hit Pool.",
+      "Skills tab: read the text of Summon Stone Golem of Safeguarding.",
+      "Clear the box again."
+     ],
+     "key": "The pool falls by {s.effectiveHitPool % base.effectiveHitPool}, from {base.effectiveHitPool} to {s.effectiveHitPool}. The golem takes a part of each hit in her place. With 1 life it can take almost nothing, so she takes all of it. The option lets PoB count a golem that is weaker or almost dead. So her pool is only right while the golem lives. A full answer says that the golem takes a part of the damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "For each of three builds, name one change, what it waits for, and its gain from a test.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "a2": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         10
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "b2": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "click",
+         "Shaper of Storms"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "c2": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "variant",
+         "Jewel 61419",
+         "The Light of Meaning, Prismatic Jewel",
+         "Lightning Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "For the level 36, the level 70 and the level 92 build: what is the next change, and what does it wait for?",
+     "steps": [
+      "For each build, test two or three changes.",
+      "Choose the best one, and write its gain.",
+      "Write what it waits for: a level, a quest or an item."
+     ],
+     "key": "One good answer: Level 36: the skill gem to level 10, with {a2.hitDps % a.hitDps} more Hit DPS. It waits for gem experience only. Level 70: Shaper of Storms, with {b2.hitDps % b.hitDps} more. It waits for the last Labyrinth. Level 92: The Light of Meaning in Socket #3, with {c2.hitDps % c.hitDps} more. It waits for an item. After that, the change to Chaos Inoculation waits for a full set of energy shield items. Other changes pass when each one has a gain from a test and a thing that it waits for. An answer with three gains and no waiting is half."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write your next big change as a list of items. Buy them all before you change.",
+  "rule": "Untick “Movement Skill Recently” in PoB if you do not use such a skill in a fight."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The value in the question"
+  },
+  {
+   "number": "1",
+   "from": "The value in the question"
+  },
+  {
+   "number": "3",
+   "from": "The value in the question, and the name of the socket"
+  },
+  {
+   "number": "6",
+   "from": "The value in the question"
+  },
+  {
+   "number": "10",
+   "from": "A round number for a guess, and the gem level in the answer"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "90",
+   "from": "The level after which one level is slow"
+  },
+  {
+   "number": "91",
+   "from": "The first level of this stage"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "100",
+   "from": "The highest level of the game"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "Guide build for the hardest bosses",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/guide-uber.xml"
+  },
+  {
+   "name": "poe.ninja builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "options": [
+  "Stone Golem Life override",
+  "Movement Skill Recently",
+  "Channeling for # seconds"
+ ],
+ "pictures": [
+  {
+   "name": "Focused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FocusedChannellingSupportGem.webp",
+   "alt": "Focused Channelling"
+  },
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Summon Stone Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RockGolem.webp",
+   "alt": "Summon Stone Golem"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "The Light of Meaning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/AfflictionJewel.webp",
+   "alt": "The Light of Meaning"
+  }
+ ]
+}

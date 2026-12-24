@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-56 of 72 options have a lesson.
+59 of 72 options have a lesson.
 
 ## General
 
@@ -22,7 +22,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Infusion active | 4.9 |
 | Stance | 5.5 |
 | Wrath Aura | none yet |
-| Stone Golem Life override | none yet |
+| Stone Golem Life override | 7.4 |
 
 ## Map and curses on you
 
@@ -61,10 +61,10 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Adrenaline | 3.10 |
 | Mana Burn Stacks | 5.6 |
 | Nearby Enemies | 7.2 |
-| Channeling for # seconds | none yet |
+| Channeling for # seconds | 7.4 |
 | Hit Recently | 3.10 |
 | Killed Recently | 3.3 |
-| Movement Skill Recently | none yet |
+| Movement Skill Recently | 7.4 |
 | Convergence | 3.10 |
 | Consecrated Ground | 5.6 |
 
