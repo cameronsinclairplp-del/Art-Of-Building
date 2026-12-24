@@ -51,17 +51,17 @@
   }
  },
  "idea": {
-  "sentence": "An aura holds a part of her mana for as long as it is on, and only the rest can pay for her skill.",
+  "sentence": "Some skills hold a part of her mana for as long as they are on, and only the rest can pay for her main skill.",
   "more": [
-   "An **aura** is a skill that she switches on once. It then helps her all the time.",
-   "The part that it holds is its **reservation**. She cannot spend that mana.",
+   "An **aura**, such as Wrath, is a skill that she switches on once. It then helps her all the time. Tempest Shield is not an aura, but it holds mana too.",
+   "The held part is the **reservation**. She cannot spend it.",
    "What is left is her **unreserved mana**. Lightning Tendrils must live from that."
   ]
  },
  "diagram": {
   "view": "tiles",
   "title": "Who holds her mana?",
-  "intro": "She is level 97 here. Switch her auras off and on. Watch what each one holds, and what it gives.",
+  "intro": "She is level 97 here. Switch these skills off and on. Watch what each one holds, and what it gives.",
   "alt": "Unreserved mana, reserved mana, Hit DPS and Effective Hit Pool of the level 97 build. Four switches:  Wrath, Tempest Shield, Discipline and Flesh and Stone.",
   "controls": [
    {
@@ -189,7 +189,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -313,7 +313,7 @@
   {
    "kind": "compare",
    "about": "Name one of the two gems. Give the mana that it frees and the hit pool that it costs.",
-   "guide": "The aura that I switch off first is…, because…",
+   "guide": "The gem that I switch off first is…, because…",
    "versions": [
     {
      "ask": "She needs more free mana, and one gem must go off: Tempest Shield or Arctic Armour. Which one goes, and why?",
@@ -363,14 +363,14 @@
        ]
       }
      },
-     "ask": "This build cannot use its main skill in the game. What does the skill do and cost each second? What is wrong, and how do you repair it?",
+     "ask": "PoB shows a build that the game does not allow. What does its main skill do and cost each second? What is wrong, and how do you repair it?",
      "steps": [
       "Import the build of this question.",
       "Read Cast Rate, “Mana Cost per second” and Mana Regen.",
       "Read Unreserved Mana.",
       "In the Skills tab, look at the group with Wrath. Test your repair."
      ],
-     "key": "She sends out {bad.hitsPerSecond|2} pulses each second. Every third one is always a critical strike. That costs {bad.manaCostPerSecond|1} mana each second, and {bad.manaRegenPerSecond|1} comes back, so this pair is good. But Unreserved Mana is {bad.manaUnreserved}. It is below zero, so there is no mana to pay for even one pulse. The cause is two large auras together: Wrath and Zealotry. The best repair puts Arctic Armour in place of Zealotry. Then {fixed.manaUnreserved} mana are free, Hit DPS is {fixed.hitDps} in place of {bad.hitDps}, and the Effective Hit Pool rises to {fixed.effectiveHitPool}. To switch Zealotry off passes too. A full answer names the number below zero and the two auras."
+     "key": "She sends out {bad.hitsPerSecond|2} pulses each second. Every third one is always a critical strike. That costs {bad.manaCostPerSecond|1} mana each second, and {bad.manaRegenPerSecond|1} comes back, so this pair is good. But Unreserved Mana is {bad.manaUnreserved}. It is below zero. The game does not let her switch on an aura that she has no mana for, so one of her auras stays off. The cause is two large auras together: Wrath and Zealotry. The best repair puts Arctic Armour in place of Zealotry. Then {fixed.manaUnreserved} mana are free, Hit DPS is {fixed.hitDps} in place of {bad.hitDps}, and the Effective Hit Pool rises to {fixed.effectiveHitPool}. To switch Zealotry off passes too. A full answer names the number below zero and the two auras."
     }
    ]
   }
