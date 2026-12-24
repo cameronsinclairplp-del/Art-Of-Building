@@ -150,7 +150,7 @@
   "steps": [
    "Press “Copy build code”.",
    "In PoB, click Import/Export Build at the top left.",
-   "Paste the code into the box under “Build Sharing”.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
    "Choose “Import to a new build”. Then click Import.",
    "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
   ],
@@ -265,7 +265,7 @@
      "predict": "Write how many times larger you expect the hit to be.",
      "steps": [
       "In the Calcs tab, set Socket Group to the group with Lightning Tendrils.",
-      "Below it, set Skill Part to “Stronger pulse”.",
+      "Below it, set Skill Part to “Stronger pulse”. This plain gem has one in every three pulses.",
       "Read Skill Average Hit.",
       "Look at Hit DPS on the side bar. It stays.",
       "Set Skill Part to “Average DPS” again."
@@ -281,17 +281,17 @@
   },
   {
    "kind": "compare",
-   "about": "Give the four numbers without each hand, then name the hand that is worth more. Look at damage and at defence.",
+   "about": "Give the three damage numbers without each hand, then name the hand. The gap is small, and here you do not look at defence.",
    "versions": [
     {
-     "ask": "She holds the same unique item in both hands. Take off Weapon 1, then Weapon 2. Which hand is worth more to her, and why?",
+     "ask": "She holds the same unique item in both hands. Take off Weapon 1, then Weapon 2. Which hand is worth more to her damage, and why?",
      "steps": [
       "In the Items tab, set Weapon 1 to None.",
       "In the Calcs tab, write down Skill Average Hit and Casts per second.",
-      "Write down Hit DPS and Effective Hit Pool on the side bar.",
+      "Write down Hit DPS on the side bar.",
       "Put the item back. Do the same with Weapon 2."
      ],
-     "key": "Without Weapon 1: average hit {noOne.averageHit}, {noOne.hitsPerSecond|2} hits per second, Hit DPS {noOne.hitDps}, Effective Hit Pool {noOne.effectiveHitPool}. Without Weapon 2: average hit {noTwo.averageHit}, {noTwo.hitsPerSecond|2} hits per second, Hit DPS {noTwo.hitDps}, Effective Hit Pool {noTwo.effectiveHitPool}. The average hits are almost the same. Weapon 2 has a little more cast speed, so it gives a little more Hit DPS, and she replaces Weapon 1 first. The Effective Hit Pool needs care. PoB takes her chance to block away only when Weapon 2 is empty, but in the game she needs both weapons for it. A full answer gives Hit DPS for both hands and names Weapon 2, with the cast speed or the Effective Hit Pool as the reason."
+     "key": "Without Weapon 1: average hit {noOne.averageHit}, {noOne.hitsPerSecond|2} hits per second, Hit DPS {noOne.hitDps}. Without Weapon 2: average hit {noTwo.averageHit}, {noTwo.hitsPerSecond|2} hits per second, Hit DPS {noTwo.hitDps}. The average hits are almost the same. Weapon 2 has a little more cast speed, so it gives a little more Hit DPS, and she replaces Weapon 1 first. A full answer gives Hit DPS for both hands and names Weapon 2, with the cast speed as the reason. “Almost the same” passes too, with both numbers. An answer can also name the Effective Hit Pool. That gap is not real: in the game she needs both weapons for this chance to block."
     }
    ],
    "guide": "I replace … first, because…"
@@ -305,7 +305,7 @@
      "steps": [
       "In the Calcs tab, set Skill Part to “Normal pulse”. Read Skill Average Hit.",
       "Set it to “Stronger pulse”, and read it again.",
-      "Add four normal pulses and one Stronger Pulse. Divide by five."
+      "Add four normal pulses and one Stronger Pulse. Divide by five. The result is almost the average hit."
      ],
      "key": "Only every fifth pulse is a Stronger Pulse. Four of five pulses are normal pulses with {normal.averageHit}. Four normal pulses and one Stronger Pulse, divided by five, give almost {base.averageHit}. The middle of the two numbers would be right only if both kinds came equally often. A full answer says that four of five pulses are normal, or shows the sum."
     }
@@ -313,7 +313,7 @@
   },
   {
    "kind": "transfer",
-   "about": "Say in your own words how PoB builds Ignite DPS, from the first line of the breakdown. You do not need every number.",
+   "about": "An ignite is a fire that burns an enemy for some seconds. Say how PoB builds Ignite DPS, from the first line of the breakdown.",
    "versions": [
     {
      "runs": {
