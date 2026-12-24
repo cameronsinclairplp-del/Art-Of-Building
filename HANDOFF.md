@@ -20,7 +20,7 @@ Step 7: lesson 1.8, topic 2 and case study 2. It starts when the learner says th
 When he says that a question is still not clear, that is a repair of step 6 and not step 7. Choose Fable 5.2 on Medium, and paste what he says with: `Repair step 6 from this note. Then stop.`
 
 ## Where the step is
-Step 6 is finished, and the learner said that the questions are clear. Step 7 has started. Done: lesson 1.8 and the topic check of topic 1, lessons 2.1 to 2.4. Next: lesson 2.5.
+Step 6 is finished, and the learner said that the questions are clear. Step 7 has started. Done: lesson 1.8 and the topic check of topic 1, lessons 2.1 to 2.5. Next: lesson 2.6.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.

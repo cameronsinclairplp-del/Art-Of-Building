@@ -1,0 +1,450 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "2.5",
+ "topic": 2,
+ "title": "Mana cost and regeneration",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "l70": {
+   "build": "builds/practice/level-70.xml",
+   "do": []
+  },
+  "pen": {
+   "do": [
+    [
+     "swapGem",
+     "Inspiration",
+     "Lightning Penetration",
+     1
+    ]
+   ]
+  },
+  "noGolem": {
+   "do": [
+    [
+     "gemOff",
+     "Summon Lightning Golem"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each pulse costs mana, so the cost each second must stay below what comes back each second.",
+  "more": [
+   "Cost each second is the cost of one pulse times the pulses each second.",
+   "Each support gem has a **cost multiplier**. Most of them make the skill cost more.",
+   "More cast speed also means more cost, because more pulses come.",
+   "When the cost is higher than the regeneration, her mana runs out and she stops."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What she pays, and what comes back",
+  "intro": "She is level {l70.level} here. Change one thing at a time. Keep the cost below the regeneration.",
+  "alt": "Mana cost of one pulse, mana cost each second, mana regeneration each second and Hit DPS. They change with two support gems, a golem and cast speed.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Inspiration",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemOff",
+        "Inspiration"
+       ]
+      ],
+      "say": "Without Inspiration, every pulse costs more. This gem makes the skill cheaper."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "Inspiration is one of the few support gems that lower the cost."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Added Lightning Damage",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ]
+     },
+     {
+      "label": "On",
+      "do": []
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Summon Lightning Golem",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Summon Lightning Golem"
+       ]
+      ]
+     },
+     {
+      "label": "On",
+      "do": []
+     }
+    ]
+   },
+   {
+    "kind": "slide",
+    "label": "More cast speed",
+    "start": 0,
+    "options": [
+     {
+      "label": "None",
+      "do": []
+     },
+     {
+      "label": "+30%",
+      "do": [
+       [
+        "typeModifier",
+        "30% increased Cast Speed"
+       ]
+      ]
+     },
+     {
+      "label": "+60%",
+      "do": [
+       [
+        "typeModifier",
+        "60% increased Cast Speed"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Mana cost of one pulse",
+    "stat": "raw.ManaCost"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Mana regeneration each second",
+    "stat": "manaRegenPerSecond",
+    "digits": 1
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "Can she cast without a stop?",
+  "lines": [
+   "At level {l70.level}, one pulse costs {l70.raw.ManaCost} mana.",
+   "She sends out {l70.hitsPerSecond|2} pulses each second. {l70.raw.ManaCost} times {l70.hitsPerSecond|2} is {l70.manaCostPerSecond|1} mana each second.",
+   "She gets {l70.manaRegenPerSecond|1} mana back each second."
+  ],
+  "result": "More comes back than goes out. So she can hold the button as long as she wants."
+ },
+ "build": {
+  "file": "builds/practice/level-36.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type one number: Mana Regen minus “Mana Cost per second”. Do not use “Mana Cost”, which is the cost of one pulse.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much more mana comes back each second than her skill costs?",
+     "steps": [
+      "On the side bar, read “Mana Cost per second”.",
+      "Below Total Mana, read Mana Regen.",
+      "Take the cost from the regeneration."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond - now.manaCostPerSecond",
+      "label": "Mana to spare each second"
+     },
+     "hint": "Mana Regen is {now.manaRegenPerSecond|1}. Now find the cost each second.",
+     "why": "She gets {now.manaRegenPerSecond|1} mana back and pays {now.manaCostPerSecond|1}, so {now.manaRegenPerSecond - now.manaCostPerSecond|1} are left each second. The number is above zero. So she can cast without a stop."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "How much more mana comes back each second than her skill costs?",
+     "steps": [
+      "On the side bar, read “Mana Cost per second”.",
+      "Below Total Mana, read Mana Regen.",
+      "Take the cost from the regeneration."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond - now.manaCostPerSecond",
+      "label": "Mana to spare each second"
+     },
+     "hint": "Mana Regen is {now.manaRegenPerSecond|1}. Now find the cost each second.",
+     "why": "She gets {now.manaRegenPerSecond|1} mana back and pays {now.manaCostPerSecond|1}, so {now.manaRegenPerSecond - now.manaCostPerSecond|1} are left each second. The number is above zero. So she can cast without a stop."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new “Mana Cost per second”. Do not type the cost of one pulse.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      }
+     },
+     "ask": "Take off the Helmet. What does the mana cost each second become?",
+     "predict": "Before you take it off, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Items tab, set Helmet to None.",
+      "Read “Mana Cost per second” on the side bar.",
+      "Read Mana Regen too.",
+      "Put the helmet back. Hold the pointer over it and find the line about mana cost."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It was {before.manaCostPerSecond|1}, and one pulse now costs more.",
+     "why": "One pulse costs {now.raw.ManaCost} mana in place of {before.raw.ManaCost}, so the cost rises to {now.manaCostPerSecond|1} each second. The regeneration falls to {now.manaRegenPerSecond|1}. Now more goes out than comes back. The helmet has Mana Cost Efficiency, and that line held the whole skill."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Untick Inspiration. What does the mana cost each second become?",
+     "predict": "Before you untick it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "Remove the tick of Inspiration.",
+      "Read “Mana Cost per second” on the side bar.",
+      "Read Mana Regen too. Tick the gem again."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It was {before.manaCostPerSecond|1}, and one pulse now costs more.",
+     "why": "One pulse costs {now.raw.ManaCost} mana in place of {before.raw.ManaCost}, so the cost rises to {now.manaCostPerSecond|1} each second. She gets {now.manaRegenPerSecond|1} back. Now more goes out than comes back. Inspiration gives damage, and it also holds the whole skill."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Say yes or no. Give the gain in Hit DPS, and both mana numbers after the swap.",
+   "guide": "I accept a higher mana cost when…",
+   "versions": [
+    {
+     "ask": "Put Lightning Penetration in the socket of Inspiration. She gets more Hit DPS. Can she pay for it, and do you take it?",
+     "steps": [
+      "Write down Hit DPS, “Mana Cost per second” and Mana Regen.",
+      "In the Skills tab, click the name Inspiration in the group of her main skill.",
+      "Type Lightning Penetration, and choose it. Set its Level to 1.",
+      "Write down the three numbers again."
+     ],
+     "key": "Hit DPS rises from {base.hitDps} to {pen.hitDps}, which is {pen.hitDps % base.hitDps}. The cost rises from {base.manaCostPerSecond|1} to {pen.manaCostPerSecond|1} each second, and {pen.manaRegenPerSecond|1} comes back. So she can still pay, but only {pen.manaRegenPerSecond - pen.manaCostPerSecond|1} mana each second are left. One lost modifier or a little more cast speed then stops her. Yes and no both pass. Yes needs the words that the cost is still below the regeneration. No needs the thin rest as its reason. An answer with Hit DPS alone does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name what the golem gives her. Its damage is not the point here.",
+   "versions": [
+    {
+     "ask": "Untick Summon Lightning Golem. Mana Regen falls from {base.manaRegenPerSecond|1} to {noGolem.manaRegenPerSecond|1}. Why, and what happens in a long fight?",
+     "steps": [
+      "In the Skills tab, click the group with the golems.",
+      "Remove the tick of Summon Lightning Golem.",
+      "Read Mana Regen, “Mana Cost per second” and Cast Rate.",
+      "Hold the pointer over the gem and read its text. Tick it again."
+     ],
+     "key": "While the Lightning Golem lives, it gives her mana regeneration and cast speed. Without it, {noGolem.manaRegenPerSecond|1} mana comes back each second, and the skill costs {noGolem.manaCostPerSecond|1}. Her mana runs out after some seconds, and then she stops. So the golem pays for her skill. When it dies, her damage stops soon after. A full answer says that the golem gives mana regeneration, and that the cost is then higher than what comes back."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Say yes or no two times: with the gem, and without it. Use both mana numbers each time.",
+   "versions": [
+    {
+     "runs": {
+      "arc": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "noIns": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      }
+     },
+     "ask": "This build casts Arc. Can it cast without a stop? Untick Inspiration: can it still do that?",
+     "steps": [
+      "Import the build of this question.",
+      "Read “Mana Cost per second” and Mana Regen.",
+      "In the Skills tab, untick Inspiration in the group with Arc.",
+      "Read both numbers again. Tick the gem again."
+     ],
+     "key": "With Inspiration, the cost is {arc.manaCostPerSecond|1} each second and {arc.manaRegenPerSecond|1} comes back. So yes, it can cast without a stop. Without Inspiration, the cost is {noIns.manaCostPerSecond|1} and still only {noIns.manaRegenPerSecond|1} comes back. Now it loses {noIns.manaCostPerSecond - noIns.manaRegenPerSecond|1} mana each second. It can cast for a while from the {noIns.manaUnreserved} mana that is free, and then it stops. A full answer compares the two numbers both times. Every skill that costs mana has this pair."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read “Mana Cost per second” and Mana Regen of your own build in PoB.",
+  "rule": "The cost must be lower. If it is not, name what pays the rest: a flask, leech or a golem."
+ },
+ "facts": [
+  {
+   "number": "30",
+   "from": "A step of the slider: a line with this much increased Cast Speed in Custom Modifiers"
+  },
+  {
+   "number": "60",
+   "from": "A step of the slider: a line with this much increased Cast Speed in Custom Modifiers"
+  },
+  {
+   "number": "1",
+   "from": "The Level of Inspiration in builds/practice/level-36.xml, and of the gem that takes its place"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Cost multiplier",
+   "meaning": "A number on a support gem. It multiplies the mana cost of the skill that the gem supports."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "poedb: Inspiration Support",
+   "url": "https://poedb.tw/us/Inspiration_Support"
+  },
+  {
+   "name": "PoE Wiki: Mana",
+   "url": "https://www.poewiki.net/wiki/Mana"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Summon Lightning Golem",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LightningGolem.webp",
+   "alt": "The skill gem Summon Lightning Golem"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
