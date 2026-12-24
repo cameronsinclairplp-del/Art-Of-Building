@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-29 of 72 options have a lesson.
+32 of 72 options have a lesson.
 
 ## General
 
@@ -56,7 +56,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Number of Endurance Charges | 3.9 |
 | Number of Inspiration Charges | 3.9 |
 | Onslaught | 3.10 |
-| Fortified | none yet |
+| Fortified | 5.4 |
 | Tailwind | 3.10 |
 | Adrenaline | 3.10 |
 | Mana Burn Stacks | none yet |
@@ -95,12 +95,12 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Damage Type | 5.3 |
 | Critical strike chance | 5.3 |
 | Critical strike multiplier | none yet |
-| Skill Physical Damage | none yet |
+| Skill Physical Damage | 5.4 |
 | Skill Lightning Damage | none yet |
 | Skill Cold Damage | none yet |
 | Skill Fire Damage | none yet |
 | Skill Chaos Damage | none yet |
-| Physical Overwhelm | none yet |
+| Physical Overwhelm | 5.4 |
 | Lightning Pen | none yet |
 | Cold Pen | none yet |
 | Fire Pen | none yet |

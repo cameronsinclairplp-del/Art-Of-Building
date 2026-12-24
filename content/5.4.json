@@ -1,0 +1,424 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.4",
+ "topic": 5,
+ "title": "Armour and physical hits",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "h1": {
+   "do": [
+    [
+     "config",
+     "enemyPhysicalDamage",
+     1000
+    ]
+   ]
+  },
+  "h5": {
+   "do": [
+    [
+     "config",
+     "enemyPhysicalDamage",
+     5000
+    ]
+   ]
+  },
+  "h20": {
+   "do": [
+    [
+     "config",
+     "enemyPhysicalDamage",
+     20000
+    ]
+   ]
+  },
+  "fort": {
+   "do": [
+    [
+     "config",
+     "buffFortification",
+     true
+    ]
+   ]
+  },
+  "noGran": {
+   "do": [
+    [
+     "flaskOff",
+     "Flask 2"
+    ]
+   ]
+  },
+  "over": {
+   "do": [
+    [
+     "config",
+     "enemyPhysicalOverwhelm",
+     30
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Armour takes a large share of a small physical hit, and only a small share of a large one.",
+  "more": [
+   "The share has a name in PoB: physical damage reduction.",
+   "It is not one number. It changes with the size of the hit.",
+   "So Armour is strong against many small hits, and weak against the one large hit that kills.",
+   "Life, less damage taken and a chance to block help against the large hit."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "compare": "last",
+  "title": "One Armour, and hits of different sizes",
+  "intro": "This is the Penance Brand build. Make the hit of the enemy larger. The Armour stays the same, and the share that it takes falls.",
+  "alt": "The physical damage reduction of the Penance Brand build for enemy hits of four sizes, with Armour that does not move.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Physical damage of the hit",
+    "options": [
+     {
+      "label": "1,000",
+      "build": "builds/practice/penance-brand.xml",
+      "do": [
+       [
+        "config",
+        "enemyPhysicalDamage",
+        1000
+       ]
+      ],
+      "say": "A small hit. The Armour takes most of it."
+     },
+     {
+      "label": "5,000",
+      "build": "builds/practice/penance-brand.xml",
+      "do": [
+       [
+        "config",
+        "enemyPhysicalDamage",
+        5000
+       ]
+      ],
+      "say": "A hit five times as large. The share falls to less than half."
+     },
+     {
+      "label": "10,000",
+      "build": "builds/practice/penance-brand.xml",
+      "do": [
+       [
+        "config",
+        "enemyPhysicalDamage",
+        10000
+       ]
+      ],
+      "say": "The share falls again."
+     },
+     {
+      "label": "20,000",
+      "build": "builds/practice/penance-brand.xml",
+      "do": [
+       [
+        "config",
+        "enemyPhysicalDamage",
+        20000
+       ]
+      ],
+      "say": "A very large hit. Now the Armour does almost nothing."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Physical damage reduction",
+    "stat": "raw.PhysicalDamageReduction",
+    "digits": 0,
+    "unit": "%"
+   },
+   {
+    "label": "Armour",
+    "stat": "raw.Armour"
+   }
+  ]
+ },
+ "example": {
+  "title": "The level 92 build against three hits",
+  "lines": [
+   "Her Armour is {base.raw.Armour} each time.",
+   "Against a hit of 1,000 it takes {h1.raw.PhysicalDamageReduction}%.",
+   "Against a hit of 5,000 it takes {h5.raw.PhysicalDamageReduction}%.",
+   "Against a hit of 20,000 it takes only {h20.raw.PhysicalDamageReduction}%."
+  ],
+  "result": "The same Armour, and three different shares. Always ask: against which hit?"
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Phys Max Hit",
+    "number": "base.maxHit.physical"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type a share in per cent, not the Armour itself. PoB shows it for its own standard hit.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her physical damage reduction against the standard hit of PoB?",
+     "steps": [
+      "Find Phys. Damage Reduction on the side bar, below Armour.",
+      "Read the number behind it."
+     ],
+     "answer": {
+      "number": "now.raw.PhysicalDamageReduction",
+      "label": "Physical damage reduction in %"
+     },
+     "hint": "It is between {h5.raw.PhysicalDamageReduction}% and {h1.raw.PhysicalDamageReduction}%.",
+     "why": "Her {now.raw.Armour} Armour takes {now.raw.PhysicalDamageReduction}% of the standard hit. This is one layer for one damage type. It does nothing against fire, cold, lightning and chaos."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the physical damage reduction of this build against the standard hit of PoB?",
+     "steps": [
+      "Find Phys. Damage Reduction on the side bar, below Armour.",
+      "Read the number behind it."
+     ],
+     "answer": {
+      "number": "now.raw.PhysicalDamageReduction",
+      "label": "Physical damage reduction in %"
+     },
+     "hint": "It is above one half.",
+     "why": "{now.raw.Armour} Armour takes {now.raw.PhysicalDamageReduction}% of the standard hit. This looks strong. But its physical maximum hit is only {now.maxHit.physical}, because the maximum hit is much larger than the standard hit."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Armour after one flask is off. The flask stays in its slot.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "flaskOff",
+         "Flask 2"
+        ]
+       ]
+      }
+     },
+     "ask": "Remove the tick of the Granite Flask. What does her Armour become?",
+     "predict": "Before you change it, write how much of her Armour you expect to lose.",
+     "steps": [
+      "Items tab: find Flask 2 and remove its tick.",
+      "Read Armour and Phys Max Hit on the side bar.",
+      "Set the tick again."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "It must be lower than {base.raw.Armour}, but far above zero.",
+     "why": "The flask holds {now.raw.Armour % base.raw.Armour} of her Armour. The reduction falls to {now.raw.PhysicalDamageReduction}%. But the physical maximum hit falls by only {now.maxHit.physical % base.maxHit.physical}, because Armour does little against a hit of that size."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": [
+        [
+         "flaskOff",
+         "Flask 2"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      }
+     },
+     "ask": "Remove the tick of the flask in the slot Flask 2. What does the Armour become?",
+     "predict": "Before you change it, write how much of the Armour you expect to lose.",
+     "steps": [
+      "Items tab: find Flask 2 and remove its tick.",
+      "Read Armour and Phys Max Hit on the side bar.",
+      "Set the tick again."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "It must be lower than {before.raw.Armour}, but far above zero.",
+     "why": "The flask holds {now.raw.Armour % before.raw.Armour} of the Armour. The physical maximum hit falls by only {now.maxHit.physical % before.maxHit.physical}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give the change of the hit pool for both. Then say which one she can really have.",
+   "versions": [
+    {
+     "ask": "Fortified gives her more than the Granite Flask gives. Which of the two does she put in her plan?",
+     "steps": [
+      "Configuration tab: tick “Are you Fortified?”. Read Effective Hit Pool and Phys Max Hit, then untick it.",
+      "Items tab: remove the tick of the Granite Flask. Read the same two numbers.",
+      "Look through her gems and items for a source of Fortified."
+     ],
+     "key": "Fortified: the pool goes from {base.effectiveHitPool} to {fort.effectiveHitPool}, which is {fort.effectiveHitPool % base.effectiveHitPool} more, and all maximum hits rise. The flask: without it the pool is {noGran.effectiveHitPool}, which is {noGran.effectiveHitPool % base.effectiveHitPool} less. So Fortified is stronger, because it works against all hits. But nothing in this build gives Fortified, so the tick is not honest. The Granite Flask is real, and it fills when she takes a hit. A full answer keeps the flask in the plan, and says that Fortified needs a source first. An answer that names such a source and what it costs also passes."
+    }
+   ],
+   "guide": "I plan …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what Overwhelm takes away. Use her reduction before and after in your reason.",
+   "versions": [
+    {
+     "ask": "Physical Overwhelm 30 lowers her physical maximum hit. What does Overwhelm do to her defence?",
+     "steps": [
+      "Configuration tab: in the part for the enemy, set “Physical Overwhelm” to 30.",
+      "Read Phys. Damage Reduction and Phys Max Hit.",
+      "Empty the box again."
+     ],
+     "key": "The reduction falls from {base.raw.PhysicalDamageReduction}% to {over.raw.PhysicalDamageReduction}%, so Overwhelm takes 30 points from it. The physical maximum hit falls from {base.maxHit.physical} to {over.maxHit.physical}, which is {over.maxHit.physical % base.maxHit.physical} less. Overwhelm works on the reduction, and not on life, resistance or block. So an enemy with Overwhelm makes Armour even weaker. A full answer says that the enemy ignores a part of the physical damage reduction."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Read the share against a very large hit. Then compare it with the share of the level 92 build.",
+   "versions": [
+    {
+     "runs": {
+      "rf": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": []
+      },
+      "rf20": {
+       "build": "builds/practice/righteous-fire.xml",
+       "do": [
+        [
+         "config",
+         "enemyPhysicalDamage",
+         20000
+        ]
+       ]
+      }
+     },
+     "ask": "The Righteous Fire build has far more Armour. Against a hit of 20,000, how much more does it take away than the level 92 build does?",
+     "steps": [
+      "Read its Armour.",
+      "Configuration tab: set “Skill Physical Damage” of the enemy to 20,000. Read the reduction."
+     ],
+     "key": "It has {rf.raw.Armour} Armour, and the level 92 build has {base.raw.Armour}. Against a hit of 20,000 the reduction is {rf20.raw.PhysicalDamageReduction}%, and for the level 92 build it is {h20.raw.PhysicalDamageReduction}%. The difference is only a point or so. So more Armour does not solve a very large hit. The law is the same for every build. A full answer gives both shares, and says that the build needs another layer against large hits, such as life or less damage taken. One more thing helps the level 92 build: its enemies deal less damage, so its Armour meets a smaller hit."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Set “Skill Physical Damage” to the size of a hit that you fear. Then read your physical damage reduction.",
+  "rule": "Trust Armour against many small hits. Do not trust it against one large hit."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The slot of the flask"
+  },
+  {
+   "number": "30",
+   "from": "The value of the test"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "1,000",
+   "from": "The size of the hit in the test"
+  },
+  {
+   "number": "5,000",
+   "from": "The size of the hit in the test"
+  },
+  {
+   "number": "10,000",
+   "from": "The size of the hit in the test"
+  },
+  {
+   "number": "20,000",
+   "from": "The size of the hit in the test"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Armour",
+   "meaning": "A defence that takes a share of physical hits. The larger the hit, the smaller the share."
+  },
+  {
+   "name": "Physical damage reduction",
+   "meaning": "The share of a physical hit that does not reach her. PoB shows it for one size of hit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "Wiki: Armour",
+   "url": "https://www.poewiki.net/wiki/Armour"
+  },
+  {
+   "name": "poedb: Granite Flask",
+   "url": "https://poedb.tw/us/Granite_Flask"
+  }
+ ],
+ "options": [
+  "Physical Overwhelm",
+  "Fortified",
+  "Skill Physical Damage"
+ ],
+ "pictures": [
+  {
+   "name": "Penance Brand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/PenanceBrandGem.webp",
+   "alt": "Penance Brand"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  }
+ ]
+}
