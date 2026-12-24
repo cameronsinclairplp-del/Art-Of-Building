@@ -414,3 +414,30 @@ None.
 - The course pages in a browser (panels, how the warm-up and the topic check show version 2). I read this from src/Lesson.tsx, src/Check.tsx and content/course.json.
 - The poe.ninja shares (checked only against builds/cases/ladder.md, not the site) and the "In your game" tasks.
 - Engine checked: all practice build values, all See it move start values, the worked examples, and every number and choice question in every version.
+
+## Topic 14: Build any skill
+Lessons done: 14.1, 14.2, 14.3, 14.4. Case study: none.
+Answers that matched the key: 25 of 25 answered (all 16 numbers and choices match). Not answered before reading the key: 14.3 Q5, 14.4 Q4, 14.4 Q5.
+### Wrong
+- 14.2, Q5 (Focused Channelling), key: the result is reversed. The level 92 build has nothing in the box "Channelling for # seconds", so Focused Channelling gets no damage bonus. Engine, Hit DPS (base 5,578,230): box empty 4,901,260 (-12%, the key); 1 s 6,084,310 (+9%); 2 s 7,267,360 (+30%); 3 s 7,858,930 (+41%), mana cost 122.4 against 123.1 coming back. She channels, so the tick has a cause. The level 97 build has 3 in the box, and "See it move" of the same lesson shows that swapping Focused Channelling out loses 31% (25,653,400 to 17,611,800). Repair: add the Configuration step (seconds) to Q5 and write the key again. The answer is then "yes, if she can channel that long and pay", with the thin mana margin.
+- 14.2, Q2 version 1, explanation: it says Controlled Destruction is bad here because this build uses the normal gem, not Eccentricity. With Eccentricity on the same build it is bad too: 5,701,130 to 5,035,390 (-12%). The gem version is not the cause. Repair: compare the two builds' critical strike chance and multiplier in PoB and give a true cause, or only say "check it in your own build".
+- 14.2, Q2 version 2: "the famous gem" has no referent (Q1 version 2 asks about an ascendancy of another skill). The explanation says "Many strong players use this gem", but the copied list has no Arc data. Repair: name the gem and the skill whose players use it.
+- 14.1, "See it move", Ice Nova: "Her lightning damage does nothing for it" is false on the level 97 build. Ice Nova there: 253,449 Hit DPS; with Wrath off 187,052; with the wand off 54,162; PoB shows lightning hit damage on it. The wand adds lightning damage to spells. Repair: delete the sentence or say what really happens.
+- 14.3, Q4: no step says how to get the Shield and Body Armour of the level 92 build into the Arc build. The steps start at "Compare". Repair: add steps (import level 92 to a second build, copy each item, paste it, wear it), or give the item texts.
+- 14.3, Q4, key: it leaves out energy shield, which rises 1,228 to 1,570 while life falls 4,543 to 4,285. So "Life even falls" alone misleads; the pool of both together grows only 5,771 to 5,855, and that is why the maximum hit barely moves (22,403 to 22,729). The step also does not ask to read energy shield. Repair: add it to step 1 and to the key.
+- 14.4, "See it move": the title says five forms of the Amulet, but the list is her own rare Amulet (not a form) and four forms. PoB has five forms of Marylene's Fallacy: "Pre 2.6.0" is missing. Repair: add it, or change the title to four forms.
+### Unclear
+- 14.4, worked example: "Take Eccentricity in this build" comes right after "This is the level 70 build", but 3.1% and 13.5% are for the level 92 build (not yet shown). On level 70 with Eccentricity the two forms give +14.9% and +29.6% over 340,954. "Higher than at the start" also counts the gem change: against Eccentricity alone on level 92, "Pre 2.2.0" adds only 0.9%. Repair: name the level 92 build and the start number.
+- 14.1, Q3: "Which one is safe to play?" Both can be paid (Storm Call 106.0 and Shock Nova 100.5 each second, 106.8 comes back), and "safe" can also mean safe from the boss, where the answer turns round (Shock Nova starts at her feet). Repair: "Which one can she pay for with less risk?"
+- 14.1, idea, worked example and Q2: the learner is told to guess higher or lower from cast time and damage effectiveness. Spark has the same cast time as Arc and more effectiveness (190% against 120%), but Hit DPS falls 29%. The worked example ("You can expect more damage") does not warn that the gem's own damage and hit count also matter. Repair: say so in the idea or the example.
+- 14.1, worked example: "Cast time 0.4 for 0.6 seconds" and "270% for 120%" read badly. Use "0.4 seconds, and Arc has 0.6".
+- 14.2 See it move and Q5, 14.4 Q2: "takes Added Lightning Damage for Focused Channelling" and "take it for Added Lightning Damage" can be read the wrong way round. Use "in the place of", as 14.3 does.
+- 14.2, the copied list (the learner opens it in Q1 and Q3): it holds builder text such as "the learner's filter", "a cloud session" and "the case build". Repair: write its top lines for the learner.
+- 14.3, "See it move": "See which mark falls", but no choice goes under a mark (lowest Combined DPS 2,824,420, lowest elemental maximum hit 50,570). The order also names a tree stage that has no choice. Repair: "See which number falls".
+- 14.3, Q1 version 2, explanation: "so that is not half of its mark" is hard to read. Use "that is less than half of the mark".
+### Too hard
+- 14.4, Q5: a whole build from an empty PoB to both exam marks, inside a lesson that says 20 minutes. It is the size of exam 2. Repair: say that it takes some hours, or ask only for the plan and the core.
+### Could not test
+- PoB screen actions: tooltips and tags (tags read from PoB's gem data), the Calcs box, the unique item list and its variant box, importing codes, copying items.
+- poe.ninja, poedb pages and wiki pages (the wiki refused the request); the GitHub links (the changelog was read from the local PoB copy).
+- 14.4, Q5: no build was made. 14.3, Q5: the key's route was checked after reading the key, and its numbers match (42,099, 2,514,150, 25 points); no own route was built.
