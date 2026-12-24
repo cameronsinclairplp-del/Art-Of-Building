@@ -1,0 +1,438 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "6.8",
+ "topic": 6,
+ "title": "Timeless jewels and Brutal Restraint",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A timeless jewel changes every point in its circle. A small point can get a new line, and a notable can become another one.",
+  "more": [
+   "The number in its first line decides the changes. Another number is another jewel.",
+   "The name in its first line changes one keystone in the circle.",
+   "So test the exact jewel, with its number and its name."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One jewel makes a keystone",
+  "intro": "Militant Faith changes a keystone of the level 97 build. The new one gives more spell damage for each power charge.",
+  "alt": "Hit DPS, mana regeneration and energy shield of the level 97 build with and without Militant Faith and with and without power charges.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Militant Faith",
+    "start": 1,
+    "options": [
+     {
+      "label": "Out",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "takeOffJewel",
+        "Militant Faith"
+       ]
+      ],
+      "say": "The old keystone comes back, and the points lose their new lines."
+     },
+     {
+      "label": "In",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "The keystone and the points in the circle are changed."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Power charges",
+    "start": 1,
+    "options": [
+     {
+      "label": "No",
+      "do": [
+       [
+        "config",
+        "usePowerCharges",
+        false
+       ]
+      ],
+      "say": "The new keystone counts power charges, so it does nothing now."
+     },
+     {
+      "label": "Yes",
+      "do": [],
+      "say": "Each power charge gives more spell damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Mana Regen",
+    "stat": "manaRegenPerSecond"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   }
+  ]
+ },
+ "example": {
+  "title": "Read the first line of a timeless jewel",
+  "lines": [
+   "“Carved to glorify 9283 new faithful converted by High Templar Dominus”",
+   "9283 is its number. It decides what each point in the circle becomes.",
+   "Dominus is its name. It decides the new keystone."
+  ],
+  "result": "Two jewels with the same name and another number share only the keystone."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS. In the Items tab, find Socket #1. It holds a Cobalt Jewel."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Total Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Find a keystone with a new name. The ordinary tree does not have it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "Which keystone did Militant Faith make in the level 97 build?",
+     "steps": [
+      "Tree tab: find the socket with Militant Faith.",
+      "Look for the keystone inside its circle.",
+      "Hold the pointer over it. Read its name."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Chaos Inoculation"
+       },
+       {
+        "text": "Inner Conviction"
+       },
+       {
+        "text": "Zealot’s Oath"
+       },
+       {
+        "text": "Roiling Tempest"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Militant_Faith"
+      }
+     },
+     "hint": "The keystone speaks about power charges.",
+     "why": "The name Dominus on the jewel makes the keystone Inner Conviction: “3% more Spell Damage per Power Charge”. No path on the ordinary tree leads to it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": []
+      }
+     },
+     "ask": "Case build 2 is Lightning Tendrils. Which keystone did Brutal Restraint make there?",
+     "steps": [
+      "Tree tab: find the socket with Brutal Restraint.",
+      "Look for the keystone inside its circle.",
+      "Hold the pointer over it. Read its name."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Pain Attunement"
+       },
+       {
+        "text": "Divine Shield"
+       },
+       {
+        "text": "The Traitor"
+       },
+       {
+        "text": "Eternal Youth"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Brutal_Restraint"
+      }
+     },
+     "hint": "The keystone speaks about flasks.",
+     "why": "The name Balbala on the jewel makes the keystone The Traitor: flasks gain charges for each empty flask slot. No path on the ordinary tree leads to it."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type one attribute after the swap. The side bar shows it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "borrow",
+         "Jewel 26196",
+         "builds/cases/02-lightning-tendrils.xml",
+         "Jewel 26196"
+        ]
+       ]
+      }
+     },
+     "ask": "Copy Brutal Restraint from case build 2 into Socket #1 here. What does Dexterity become?",
+     "predict": "Before the swap, write how much you expect it to add.",
+     "steps": [
+      "Import case build 2. Copy Brutal Restraint in the Items tab with Ctrl + C.",
+      "Go back to this build. Paste it with Ctrl + V, and press “Add to build”.",
+      "Choose it in Socket #1. Read Dexterity."
+     ],
+     "answer": {
+      "number": "now.dex",
+      "label": "Dexterity"
+     },
+     "hint": "It must be higher than {base.dex}.",
+     "why": "Dexterity rises from {base.dex} to {now.dex}. With this number, the small points in the circle gain Dexterity. The jewel itself has no line for it."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "borrow",
+         "Jewel 26196",
+         "builds/practice/level-97.xml",
+         "Jewel 36634"
+        ]
+       ]
+      }
+     },
+     "ask": "Copy Militant Faith from the level 97 build into Socket #1 here. What does Strength become?",
+     "predict": "Before the swap, write if Strength goes up or down.",
+     "steps": [
+      "Import the level 97 build. Copy Militant Faith in the Items tab with Ctrl + C.",
+      "Go back to this build. Paste it with Ctrl + V, and press “Add to build”.",
+      "Choose it in Socket #1. Read Strength."
+     ],
+     "answer": {
+      "number": "now.str",
+      "label": "Strength"
+     },
+     "hint": "It must be lower than {base.str}.",
+     "why": "Strength falls from {base.str} to {now.str}. The small points with Strength in the circle now give Devotion in its place. So the jewel gives and takes."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare three jewels for one socket. The Cobalt Jewel that leaves is a price too.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": [
+        [
+         "borrow",
+         "Jewel 26196",
+         "builds/cases/02-lightning-tendrils.xml",
+         "Jewel 26196"
+        ]
+       ]
+      },
+      "m": {
+       "do": [
+        [
+         "borrow",
+         "Jewel 26196",
+         "builds/practice/level-97.xml",
+         "Jewel 36634"
+        ]
+       ]
+      },
+      "off": {
+       "do": [
+        [
+         "takeOff",
+         "Jewel 26196"
+        ]
+       ]
+      }
+     },
+     "ask": "For Socket #1: Brutal Restraint, Militant Faith, or the Cobalt Jewel that is there now?",
+     "steps": [
+      "Test each timeless jewel in Socket #1.",
+      "Read Hit DPS, life, attributes and mana regeneration.",
+      "Take the socket empty once, to see what the Cobalt Jewel holds."
+     ],
+     "key": "The Cobalt Jewel holds {off.hitDps % base.hitDps} Hit DPS and {off.life % base.life} life. Brutal Restraint gives Dexterity {b.dex} in the place of {base.dex}, and nothing else that PoB shows. Militant Faith gives mana regeneration {m.manaRegenPerSecond} in the place of {base.manaRegenPerSecond}, and takes {base.str - m.str} Strength. She has no lack of Dexterity or mana. So the Cobalt Jewel stays. A full answer has one gain for each jewel and the price of the socket. Brutal Restraint passes when the answer says that she needs the Dexterity for another gem or item."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the changed keystone does, and why the side bar stays the same.",
+   "versions": [
+    {
+     "ask": "With Brutal Restraint in Socket #1, the keystone The Agnostic becomes The Traitor. PoB shows no gain. What does it give in the game?",
+     "steps": [
+      "Tree tab: hold the pointer over the keystone in the circle.",
+      "Read the line about flasks.",
+      "Take the keystone, and compare the side bar."
+     ],
+     "key": "The Traitor says: “Flasks Gain 4 Charges per empty Flask Slot every 5 seconds”. She fills all five flask slots, so it gives her nothing. A build with empty slots gets charges for its other flasks, even in a boss fight without other enemies. PoB does not count flask charges, so no number moves. A full answer says two things: it gives flask charges, and PoB does not count them. The best answers also say that she must leave a slot empty."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Find the keystone that comes back. Then say what it does to energy shield.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": []
+      },
+      "x": {
+       "build": "builds/cases/02-lightning-tendrils.xml",
+       "do": [
+        [
+         "takeOffJewel",
+         "Brutal Restraint"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Brutal Restraint out of case build 2. Its energy shield falls to 0. Why?",
+     "steps": [
+      "Import case build 2. Read Energy Shield.",
+      "Take the jewel out. Read Energy Shield again.",
+      "Tree tab: find the keystone at the place of The Traitor."
+     ],
+     "key": "Energy shield falls from {h.energyShield} to {x.energyShield}, and the Effective Hit Pool from {h.effectiveHitPool} to {x.effectiveHitPool}. The point is still taken, but without the jewel it is The Agnostic again. That keystone says that her maximum energy shield is 0. So the jewel does not only give The Traitor. It also removes the bad keystone. A full answer names The Agnostic and its line."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Test a timeless jewel with its exact number before you buy it.",
+  "rule": "Never take a timeless jewel out in the game before you look at the keystone in its circle."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The line of The Agnostic: PoB tree data"
+  },
+  {
+   "number": "1",
+   "from": "The name of the socket in PoB"
+  },
+  {
+   "number": "2",
+   "from": "The number of the case build"
+  },
+  {
+   "number": "3",
+   "from": "The line of Inner Conviction: PoB data"
+  },
+  {
+   "number": "4",
+   "from": "The line of The Traitor: PoB data"
+  },
+  {
+   "number": "5",
+   "from": "The line of The Traitor: PoB data"
+  },
+  {
+   "number": "97",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "9283",
+   "from": "The number of the jewel in the level 97 build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Timeless jewel",
+   "meaning": "A jewel that changes the points in its radius. Each number on it makes other changes."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Brutal Restraint",
+   "url": "https://poedb.tw/us/Brutal_Restraint"
+  },
+  {
+   "name": "poedb: Militant Faith",
+   "url": "https://poedb.tw/us/Militant_Faith"
+  },
+  {
+   "name": "PoB code: TimelessJewelData",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/tree/v2.69.1/src/Data/TimelessJewelData"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Militant Faith",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/TemplarCivilization.webp",
+   "alt": "Militant Faith"
+  },
+  {
+   "name": "Cobalt Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/basicint.webp",
+   "alt": "Cobalt Jewel"
+  },
+  {
+   "name": "Roiling Tempest",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/LightningPureElementalCasterKeystone.webp",
+   "alt": "Roiling Tempest"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Brutal Restraint",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/MarakethCivilization.webp",
+   "alt": "Brutal Restraint"
+  }
+ ]
+}
