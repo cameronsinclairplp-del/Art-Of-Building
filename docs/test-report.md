@@ -228,3 +228,31 @@ All 16 number and choice answers matched (both versions). The 2 differences are 
 - Hover texts (Bandit options, gods, map lines) and the text of Summon Stone Golem of Safeguarding.
 - The layout in PoB and on the site: the Import/Export window, where the tree list and the boxes are, and the "Clear the box" step.
 - In-game facts that PoB does not hold: whether the bandit choice can never be changed, and how a map is rolled again.
+
+## Topic 8: Gear and trade
+Lessons done: 8.1, 8.2, 8.3, 8.4. Case study: C7.
+Answers that matched the key: 34 of 35.
+(24 of 24 typed numbers and choices, 10 of 11 written answers. Not counted: 8.4 question 5, which needs the trade site, and the two C7 written answers.)
+
+### Wrong
+- 8.1, question 3: the steps do not show "level 84". "Edit..." opens the item text, and that text holds "LevelReq: 70". A change of the base type name keeps that line. Engine: after the change Armour is 15,835, energy shield 2,346, pool 129,664 (all as in the key), but the level needed stays 70. The key says Sacred Chainmail needs level 84 (the base data agrees: 84). Repair: add a step "delete the line LevelReq", or change the base in another way.
+- 8.3, "See it move": "This is the arc build with an empty first ring" is false. The arc build wears Volt Loop in Ring 1 (life, Dexterity, Lightning Damage, lightning resistance), and each line is added to that ring. The start numbers prove it: Dexterity 142 (112 with an empty Two-Stone Ring), Hit DPS 1,171,340 = the arc build plus 15% cast speed. So some choices give the ring two of the same modifier, which the game does not allow. Repair: empty the ring in the runs, or change the sentence.
+- 8.3, worked example: the sum does not work. "The Effective Hit Pool rises by 2.5%... Each 1% of pool gives 5 points, so the weight is 11.4." 2.5 x 5 = 12.5. The 2.5% is against the worn ring (38,743 to 39,718). The 11.4 is against an empty ring (37,777 to 38,658 = 2.27%). The line "check each weight by hand: add the line, read two numbers" then gives another number than PoB. The key of question 3 has the same mix ("2.5% for life... 11.4"). Also, Copper Coil already has "+77 to maximum Life", so a second life line is an item the game cannot make. Repair: do the example on an empty ring.
+- 8.3, question 5: step 3 "Or count by hand: 10 points for each 1% of pool" gives the opposite answer. The learner has Twin Coil, which already has 23% chaos resistance (63% in total). Add "+25% to Chaos Resistance" to it: the resistance stops at 75%, the pool rises 4.5% = 45 points. Cast speed gives Hit DPS +7.5% = 75 points. So cast speed still wins. The key says chaos wins (79.6 against 75.4), which is true only on an empty ring. Repair: say "on an empty Two-Stone Ring", or drop step 3.
+
+### Unclear
+- 8.1 question 5, 8.2 questions 2 and 5, 8.3 questions 2 and 4, 8.4 question 2: the steps change the build and never change it back, and later questions use the same build. Examples: 8.2 question 2 leaves the Boots off before question 3 reads Gloves and Ring 1. 8.3 question 2 leaves chaos resistance on Copper Coil, then question 3 says "Add each line to Copper Coil in turn". 8.4 question 2 version 1 wears the normal Berek's Respite, then question 4 says to delete the explosion line "in the ring in Ring 2", which is no longer there. 8.1 question 5 removes lines one by one and does not say to put each back. 8.2 question 5 takes items off "one at a time" and does not say to put them back. Repair: a last step "put it back", or "import the code again".
+- 8.3 question 5: the screen names no lines to choose from. "Which line wins now?" names only cast speed. The learner does not know which other lines to compare for Ring 2 of the level 92 build. Repair: list the lines.
+- 8.4 question 1 (both versions): the Foulborn ring shows "32% increased Lightning Damage" and "Adds 27 to 52 Fire Damage". poedb shows 25 to 30 and (20-25) to (30-50). The ring has a 20% catalyst, which raises these numbers, and catalysts come only in topic 10. A learner can think that "32% increased Lightning Damage" is the Foulborn line (it is a choice). Repair: one sentence about the catalyst, or point to how PoB or the game marks the Foulborn line.
+- 8.2 question 3: the key says Ring 1 is easy to replace because "any Doedre's Damning does it for a small price". No lesson text says this. A learner who says "Ring 1 is harder: only this unique gives the second curse" has good reasons. Repair: say on the screen that a unique can be bought again, or take both answers.
+- 8.2 question 1 version 1: "Weapon 1" can be chosen with no test, because the idea text says "The weapon carries damage".
+- 8.1 question 4: the idea names "item level" but never says that it limits which modifiers an orb can give. Only "What this asks" hints at it.
+
+### Too hard
+- 8.1 question 5: the learner must sort "Spell Damage", "+1 to Level", "Cast Speed" and "Critical Strike Chance" into prefixes and suffixes. 8.1 teaches only "Life is a prefix. Attributes and resistances are suffixes" ("See it move" adds spell damage and critical multiplier on an amulet). Nothing covers gem level or cast speed, no term box explains prefix or suffix, and GLOSSARY.md has neither word. Repair: give the rule, or say that "Edit..." shows which box holds each line.
+
+### Could not test
+- All PoB clicks and boxes: "Edit...", drag from the unique list, "Trade for these items", "Find best", "Adjust search weights", tooltips, hold-Alt in the game. Engine changes were used for the same effect (the LevelReq point was checked in PoB's item code and in the engine).
+- The trade site and poedb (8.1 question 4, 8.3 question 1 step 2, 8.4 questions 1 and 5). Modifier levels and unique lines were checked in PoB's data.
+- 8.4 question 5 (a real search) and the two C7 written answers.
+- Checked in the engine and right: all practice build numbers, all "See it move" start values, worked examples of 8.1, 8.2, 8.4, all typed answers, all C7 numbers.
