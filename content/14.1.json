@@ -93,7 +93,7 @@
         "Ice Nova"
        ]
       ],
-      "say": "Spell, area, cold. Her lightning damage does nothing for it."
+      "say": "Spell, area, cold. Her wand and her aura Wrath still add lightning damage to it."
      },
      {
       "label": "Fireball",
@@ -145,14 +145,14 @@
   "title": "Storm Call in place of Arc",
   "lines": [
    "Tags: Spell, area, duration, lightning. So the same support gems still work.",
-   "Cast time {st.gem.castTime|1} for {base.gem.castTime|1} seconds. Damage effectiveness {st.gem.effectiveness}% for {base.gem.effectiveness}%.",
-   "So it is faster, and each hit is larger. You can expect more damage."
+   "Its cast time is {st.gem.castTime|1} seconds, and Arc has {base.gem.castTime|1}. Its damage effectiveness is {st.gem.effectiveness}%, and Arc has {base.gem.effectiveness}%.",
+   "So you can expect more damage. But the damage of the gem and the number of hits count too, so always test it."
   ],
   "result": "PoB agrees: Hit DPS rises by {st.hitDps % base.hitDps}."
  },
  "build": {
   "file": "builds/practice/arc.xml",
-  "name": "Elementalist, level {base.level}",
+  "name": "Inquisitor, level {base.level}",
   "steps": [
    "Copy the build code.",
    "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
@@ -320,12 +320,12 @@
    "about": "Two skills give more damage. Look at what they cost each second.",
    "versions": [
     {
-     "ask": "Compare Storm Call and Shock Nova in this build. Which one is safe to play?",
+     "ask": "Compare Storm Call and Shock Nova in this build. Which one can she pay for with less risk?",
      "steps": [
       "Put Storm Call in place of Arc. Read Hit DPS, Mana Cost per second and Mana Regen.",
       "Do the same with Shock Nova."
      ],
-     "key": "Shock Nova is safe, and it has more damage. Hit DPS rises by {sn.hitDps % base.hitDps}, and with Storm Call by {st.hitDps % base.hitDps}. Shock Nova costs {sn.manaCostPerSecond|1} each second, and {base.manaRegenPerSecond|1} comes back. Storm Call costs {st.manaCostPerSecond|1}, so less than one mana is left each second. One map modifier would stop it. But Shock Nova starts at her feet, so she must stand near the boss. So Storm Call is right too when the player repairs the mana and names the distance. A full answer has the costs of both."
+     "key": "Shock Nova has less risk, and it has more damage. Hit DPS rises by {sn.hitDps % base.hitDps}, and with Storm Call by {st.hitDps % base.hitDps}. Shock Nova costs {sn.manaCostPerSecond|1} each second, and {base.manaRegenPerSecond|1} comes back. Storm Call costs {st.manaCostPerSecond|1}, so less than one mana is left each second. One map modifier would stop it. But Shock Nova starts at her feet, so she must stand near the boss. So Storm Call is right too when the player repairs the mana and names the distance. A full answer has the costs of both."
     }
    ],
    "guide": "I take … , because…"
