@@ -1,0 +1,458 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "2.6",
+ "topic": 2,
+ "title": "Reservation and auras",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noWrath": {
+   "do": [
+    [
+     "gemOff",
+     "Wrath"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "gemOff",
+     "Tempest Shield"
+    ]
+   ]
+  },
+  "noArctic": {
+   "do": [
+    [
+     "gemOff",
+     "Arctic Armour"
+    ]
+   ]
+  },
+  "noStone": {
+   "do": [
+    [
+     "gemOff",
+     "Flesh and Stone"
+    ]
+   ]
+  },
+  "sand": {
+   "do": [
+    [
+     "config",
+     "bloodSandStance",
+     "SAND"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An aura holds a part of her mana for as long as it is on, and only the rest can pay for her skill.",
+  "more": [
+   "An **aura** is a skill that she switches on once. It then helps her all the time.",
+   "The part that it holds is its **reservation**. She cannot spend that mana.",
+   "What is left is her **unreserved mana**. Lightning Tendrils must live from that."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Who holds her mana?",
+  "intro": "She is level 97 here. Switch her auras off and on. Watch what each one holds, and what it gives.",
+  "alt": "Unreserved mana, reserved mana, Hit DPS and Effective Hit Pool of the level 97 build. Four switches:  Wrath, Tempest Shield, Discipline and Flesh and Stone.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Wrath",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "gemOff",
+        "Wrath"
+       ]
+      ],
+      "say": "Much mana is free again, but Hit DPS falls."
+     },
+     {
+      "label": "On",
+      "build": "builds/practice/level-97.xml",
+      "do": [],
+      "say": "Wrath gives lightning damage. It holds the largest part."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Tempest Shield",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Tempest Shield"
+       ]
+      ],
+      "say": "Some mana is free again, but she is easier to kill."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Tempest Shield helps her to block."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Discipline",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Discipline"
+       ]
+      ],
+      "say": "Some mana is free again, and her energy shield is smaller."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Discipline gives energy shield."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Flesh and Stone",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Flesh and Stone"
+       ]
+      ],
+      "say": "Some mana is free again."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Flesh and Stone holds mana too."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Unreserved mana",
+    "stat": "manaUnreserved"
+   },
+   {
+    "label": "Reserved mana",
+    "stat": "raw.ManaReserved"
+   },
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What does Wrath hold, and what does it give?",
+  "lines": [
+   "At level {base.level}, she has {base.mana} mana. Wrath alone holds {noWrath.manaUnreserved - base.manaUnreserved} of it.",
+   "With Wrath, Hit DPS is {base.hitDps}.",
+   "Without Wrath, it is {noWrath.hitDps}, which is {noWrath.hitDps % base.hitDps} lower."
+  ],
+  "result": "She pays with mana that she would not use, and gets damage all the time. So Wrath stays on."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type a number of mana, not a share in per cent. Do not type Total Mana.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much mana is unreserved, so that Lightning Tendrils can use it?",
+     "steps": [
+      "On the side bar, find Total Mana.",
+      "Below it, read Unreserved Mana. Take the number without “%”."
+     ],
+     "answer": {
+      "number": "now.manaUnreserved",
+      "label": "Unreserved Mana"
+     },
+     "hint": "It is much lower than Total Mana, which is {now.mana}.",
+     "why": "She has {now.mana} mana, but only {now.manaUnreserved} are free. Four gems hold the rest. One pulse costs {now.raw.ManaCost}, so {now.manaUnreserved} are enough. She does not need a full bar, because {now.manaRegenPerSecond|1} mana comes back each second."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "How much mana is unreserved, so that Lightning Tendrils can use it?",
+     "steps": [
+      "On the side bar, find Total Mana.",
+      "Below it, read Unreserved Mana. Take the number without “%”."
+     ],
+     "answer": {
+      "number": "now.manaUnreserved",
+      "label": "Unreserved Mana"
+     },
+     "hint": "It is much lower than Total Mana, which is {now.mana}.",
+     "why": "She has {now.mana} mana, but only {now.manaUnreserved} are free. Four gems hold the rest. One pulse costs {now.raw.ManaCost}, so {now.manaUnreserved} are enough. She does not need a full bar, because {now.manaRegenPerSecond|1} mana comes back each second."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Effective Hit Pool. Do not type the mana that is free again.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Arctic Armour"
+        ]
+       ]
+      },
+      "before": {
+       "do": []
+      }
+     },
+     "ask": "Untick Arctic Armour. What does the Effective Hit Pool become?",
+     "predict": "Before you untick it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Wrath.",
+      "Remove the tick of Arctic Armour.",
+      "Read Effective Hit Pool on the side bar.",
+      "Read Unreserved Mana too. Tick the gem again."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {before.effectiveHitPool}.",
+     "why": "The Effective Hit Pool falls from {before.effectiveHitPool} to {now.effectiveHitPool}, and {now.manaUnreserved - before.manaUnreserved} mana are free again. So she paid {now.manaUnreserved - before.manaUnreserved} mana for {now.effectiveHitPool % before.effectiveHitPool} of her hit pool. That is a good price, because she has no other use for this mana."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Arctic Armour"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Untick Arctic Armour. What does the Effective Hit Pool become?",
+     "predict": "Before you untick it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Skills tab, click the group with Wrath.",
+      "Remove the tick of Arctic Armour.",
+      "Read Effective Hit Pool on the side bar.",
+      "Read Unreserved Mana too. Tick the gem again."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It must be lower than {before.effectiveHitPool}.",
+     "why": "The Effective Hit Pool falls from {before.effectiveHitPool} to {now.effectiveHitPool}, and {now.manaUnreserved - before.manaUnreserved} mana are free again. So she paid {now.manaUnreserved - before.manaUnreserved} mana for {now.effectiveHitPool % before.effectiveHitPool} of her hit pool. That is a good price, because she has no other use for this mana."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name one of the two gems. Give the mana that it frees and the hit pool that it costs.",
+   "guide": "The aura that I switch off first is…, because…",
+   "versions": [
+    {
+     "ask": "She needs more free mana, and one gem must go off: Tempest Shield or Arctic Armour. Which one goes, and why?",
+     "steps": [
+      "In the Skills tab, untick Tempest Shield. Write down Unreserved Mana and Effective Hit Pool.",
+      "Tick it again.",
+      "Do the same with Arctic Armour."
+     ],
+     "key": "Arctic Armour goes. Without it, the Effective Hit Pool is {noArctic.effectiveHitPool}. Without Tempest Shield, it is {noShield.effectiveHitPool}, which is lower. Both gems free the same {noArctic.manaUnreserved - base.manaUnreserved} mana. So she gives up the one that protects her less. There is a second reason: Arctic Armour helps only while she stands still. A full answer gives both hit pools and says that the mana is the same. Tempest Shield passes only with a good reason from the fight."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give a reason from PoB: what does the program know, and what did nobody tell it?",
+   "versions": [
+    {
+     "ask": "Untick Flesh and Stone. {noStone.manaUnreserved - base.manaUnreserved} mana are free, but Hit DPS and Effective Hit Pool do not move. Is the gem useless?",
+     "steps": [
+      "Untick Flesh and Stone in the Skills tab. Read the numbers.",
+      "Tick it again, and hold the pointer over the gem. Read both stances.",
+      "In the Configuration tab, find Stance. Choose Sand Stance.",
+      "Read Effective Hit Pool. Set Stance back."
+     ],
+     "key": "The gem is not useless. It has two stances, Blood and Sand, and PoB must know which one she uses. Nobody told it, so PoB counts nothing that helps her. With Sand Stance in the Configuration tab, the Effective Hit Pool rises from {base.effectiveHitPool} to {sand.effectiveHitPool}. Hit DPS stays. A full answer says that PoB counts only what the gems and the settings tell it, and that the Stance was missing. The rule: when a gem moves no number, look for its setting first."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give three things: what she does and pays each second, the one number that is wrong, and a repair.",
+   "versions": [
+    {
+     "runs": {
+      "bad": {
+       "build": "builds/practice/repair-mana.xml",
+       "do": []
+      },
+      "fixed": {
+       "build": "builds/practice/repair-mana.xml",
+       "do": [
+        [
+         "swapGem",
+         "Zealotry",
+         "Arctic Armour"
+        ]
+       ]
+      }
+     },
+     "ask": "This build cannot use its main skill in the game. What does the skill do and cost each second? What is wrong, and how do you repair it?",
+     "steps": [
+      "Import the build of this question.",
+      "Read Cast Rate, “Mana Cost per second” and Mana Regen.",
+      "Read Unreserved Mana.",
+      "In the Skills tab, look at the group with Wrath. Test your repair."
+     ],
+     "key": "She sends out {bad.hitsPerSecond|2} pulses each second. Every third one is always a critical strike. That costs {bad.manaCostPerSecond|1} mana each second, and {bad.manaRegenPerSecond|1} comes back, so this pair is good. But Unreserved Mana is {bad.manaUnreserved}. It is below zero, so there is no mana to pay for even one pulse. The cause is two large auras together: Wrath and Zealotry. The best repair puts Arctic Armour in place of Zealotry. Then {fixed.manaUnreserved} mana are free, Hit DPS is {fixed.hitDps} in place of {bad.hitDps}, and the Effective Hit Pool rises to {fixed.effectiveHitPool}. To switch Zealotry off passes too. A full answer names the number below zero and the two auras."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down what each aura of your character holds, and add the numbers.",
+  "rule": "Before you switch a new aura on, check that enough mana is left for your main skill."
+ },
+ "facts": [
+  {
+   "number": "97",
+   "from": "The level of builds/practice/level-97.xml, which the diagram uses"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Aura",
+   "meaning": "A skill that stays on and helps the character all the time. It holds a part of the mana."
+  },
+  {
+   "name": "Reservation",
+   "meaning": "The part of the mana that a skill holds while it is on."
+  },
+  {
+   "name": "Unreserved mana",
+   "meaning": "The mana that no skill holds. It pays for the other skills."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "poedb: Wrath",
+   "url": "https://poedb.tw/us/Wrath"
+  },
+  {
+   "name": "poedb: Flesh and Stone",
+   "url": "https://poedb.tw/us/Flesh_and_Stone"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Tempest Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/TempestShield.webp",
+   "alt": "The skill gem Tempest Shield"
+  },
+  {
+   "name": "Flesh and Stone",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BloodSandArmourGem.webp",
+   "alt": "The skill gem Flesh and Stone"
+  },
+  {
+   "name": "Discipline",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Discipline.webp",
+   "alt": "The skill gem Discipline"
+  },
+  {
+   "name": "Zealotry",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SpellDamageGem.webp",
+   "alt": "The skill gem Zealotry"
+  }
+ ]
+}
