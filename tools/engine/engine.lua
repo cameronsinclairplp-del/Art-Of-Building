@@ -85,6 +85,20 @@ function M.gem(name, set)
   assert(n > 0, "no gem: " .. name); refresh()
 end
 
+-- Changes the Skill Part of the skill that is the main skill now, whatever its name is: M.part(3).
+function M.part(n)
+  local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+  group.displaySkillList[group.mainActiveSkill or 1].activeEffect.srcInstance.skillPart = n
+  build.skillsTab:ProcessSocketGroup(group); refresh()
+end
+
+-- Removes the tick of a flask: M.flaskOff("Flask 1"). The flask stays in its slot.
+function M.flaskOff(slot)
+  local s = assert(build.itemsTab.slots[slot], "no slot: " .. slot); assert(s.selItemId and s.selItemId > 0, "no flask in " .. slot)
+  s.active = false; build.itemsTab.activeItemSet[slot].active = false
+  build.itemsTab:AddUndoState(); refresh()
+end
+
 -- The character level, the box at the top of PoB.
 function M.level(n) build.characterLevel = n; build.configTab:BuildModList(); refresh() end
 

@@ -13,7 +13,7 @@ const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
 const signed = (p: number) => `${p > 0 ? '+' : '−'}${show(Math.abs(p), Math.abs(p) < 9.95 ? 1 : 0)}%`;
 const moved = (p: number) => Math.abs(p) >= 0.05;
 /** How far a number moved, with an arrow, so that colour is not the only sign. */
-const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}{than}</span> : <span className="delta still">no change{than}</span>; };
+const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); if (p >= 1000 && than === ' from the start') return <span className="delta">▲ {Math.round(now / was)} times the start</span>; return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}{than}</span> : <span className="delta still">no change{than}</span>; };
 
 function Tiles({d, at, before, from = 0}: {d: D; at: string; before: string; from?: number}) {
   return <div className="tiles">{d.show.map((s, i) => {

@@ -4,7 +4,7 @@ local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
 local json = require("dkjson")
 local changes = {
-  main = E.main, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique,
+  main = E.main, part = E.part, flaskOff = E.flaskOff, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique,
   custom = function(how) assert(how == "off", 'write ["custom", "off"]'); E.customOff() end,
   -- A case study lets the learner type one modifier in the Custom Modifiers box. A practice build has none.
   typeModifier = function(text) E.config({ customMods = text }) end,
