@@ -19,7 +19,7 @@ Step 8: topic 3, lessons 3.5 to 3.12, its topic check, and case study 3.
 - Permission mode: Auto
 - Paste: `Do the next step in HANDOFF.md.`
 
-With a learner report, paste it below that line. Its repairs come first.
+Steps 8 to 20 run without a stop for the learner. See "Run-through" in docs/STEPS.md.
 
 ## Where the step is
 Step 7 is finished. Step 8 has not started. Its first lesson is 3.5.

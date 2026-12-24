@@ -7,27 +7,15 @@ A course that teaches one Path of Exile build so completely that you can then bu
 ## What to do now
 Open [HANDOFF.md](HANDOFF.md). "Learn now" shows what to learn. "Next session" shows how to start the next build session.
 
-## How you learn while it is built
-1. Start the next build session.
-2. While it runs, do what "Learn now" shows.
-3. On a lesson screen, type what confuses you in "I'm stuck". Copy it for Claude, or save it for the builder.
-4. Paste your answers into a Claude chat. Put the score code back into the site.
-5. The day after the last lesson of a topic, make its deck and type every card.
-6. Before the next build session, press "Learner report" on Home. Paste it under the first line of the session. The builder reads it and repairs what you named.
+## How it gets finished
+Steps 8 to 20 run one after the other, one session for each. You test and approve nothing on the way. Each session ends with the settings for the next one, and HANDOFF.md holds the same settings.
 
-From step 7, build one step, then learn it while the next one runs. You can build further ahead. Then your notes come too late for some lessons.
-
-| After step | What you do | Time for you |
-| - | - | - |
-| Now | The starter lesson and case study 1. The starter deck the day after | about 1 hour |
-| 1 | Lesson 0.0 on the site: how a lesson works | 5 minutes |
-| 2 and 3 | Nothing. Start the next step at once | none |
-| 4 | Lesson 1.5. Look at the other four lessons. **Say if the look is right** | 25 minutes |
-| 5 | Part 1: 14 lessons, in order. **Save a note for everything that is wrong** | about 5 hours |
-| 6 | Check the changes. **Say that part 1 is right** | 15 minutes |
-| 7 to 16 | The new lessons, then the case study | 3 to 4 hours for each step |
-| 17 | Topic 14, then both exams | an afternoon for each exam |
-| 18 to 20 | Finish what is still open | |
+## How you learn
+Start whenever you like, at your own speed. "Continue" on Home always opens the next lesson.
+1. On a lesson screen, type what confuses you in "I'm stuck". Copy it for Claude, or save it for the builder.
+2. Paste your answers into a Claude chat. Put the score code back into the site.
+3. The day after the last lesson of a topic, type every card of its deck.
+4. When you have saved some notes, press "Learner report" on Home. Paste it into a session and say "repair these".
 
 ## When a session stops early
 Nothing is lost, because each finished piece is already pushed. Start a new session with the same settings and the same line. It continues from the last finished piece.

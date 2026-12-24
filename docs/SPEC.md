@@ -221,7 +221,7 @@ The repo is public. Leave the learner's name, account IDs, personal details and 
 Follow docs/STEPS.md. One step is one session. HANDOFF.md names the next step and the model for it.
 Every session ends with two blocks, and HANDOFF.md holds the same two: "Learn now" (links to what is new, in order, with the time it takes) and "Next session". So he learns the last step while the next one is built.
 The course stays on patch 3.30 and PoB v2.69.1 until he finishes it. Link to that PoB release. Teach how the game works first, and numbers second.
-Part 1 is 14 lessons, 1.1 to 1.7, 3.1 to 3.4, 4.9, 9.1 and 11.1, and case study 1. Nothing else is built until the learner has tested part 1 and approved it.
+Part 1 is 14 lessons, 1.1 to 1.7, 3.1 to 3.4, 4.9, 9.1 and 11.1, and case study 1. The learner tested its form and approved it on 24/12/2026. The rest is built without a stop.
 Every step ends with the site live, the work pushed and HANDOFF.md current. When a session stops early, the next session continues from the last finished lesson.
 Inside a step, make the choice yourself and write it in HANDOFF.md. Ask first only when a choice spends money, deletes something or changes this file.
 </process>

@@ -2,7 +2,9 @@
 
 20 sessions. Each session does one step, then stops. Fable makes the decisions that every lesson copies. Opus builds. Sonnet does repeat work and testing.
 Effort stays at Medium or High. Extra and Max use far more and are not needed, because scripts check the numbers.
-Ultracode stays off. Step 19 is the only exception.
+Ultracode stays off in every step.
+
+**Run-through, from 24/12/2026.** The learner wants the course finished. Steps 8 to 20 run one after the other, one session for each. No step waits for his test, his approval or a learner report. Ask him nothing. Make the choice yourself and write it in HANDOFF.md under "Choices made inside a step".
 
 | Step | Work | Model | Effort | Ultracode |
 | - | - | - | - | - |
@@ -24,7 +26,7 @@ Ultracode stays off. Step 19 is the only exception.
 | 16 | Topics 12 and 13 (10) | Opus 5.6 | High | off |
 | 17 | Topic 14, and both exams (4) | Opus 5.6 | High | off |
 | 18 | Missing Quizlet decks, gaps in the tables | Sonnet 5.6 | Medium | off |
-| 19 | 14 test learners, one for each topic | Sonnet 5.6 | Medium | **on** |
+| 19 | 14 test learners, one for each topic | Sonnet 5.6 | Medium | off |
 | 20 | Repair what they found | Opus 5.6 | High | off |
 
 If the Fable limit stops step 3, 4 or 6: wait for the reset, or finish the step with Opus 5.6 at High. Work that is already pushed stays.
@@ -34,7 +36,8 @@ If the Fable limit stops step 3, 4 or 6: wait for the reset, or finish the step 
 - Run "bash tools/ci/check.sh" before a push. GitHub runs the same check and then publishes. After the last push of the step, run "bash tools/ci/live.sh". It must print LIVE.
 - Do not change .github/workflows/site.yml. Change tools/ci/check.sh.
 - When a learner report comes with the first message, read it first. Repair what it names in live lessons, five repairs at most. In the topics where he missed the most, add help. Never save the report in the repo.
-- End with "Learn now" and "Next session". The table in README.md says what the learner does after each step.
+- In HANDOFF.md, keep "Learn now" and "Next session" up to date.
+- Keep the last message short, five lines at most before the settings. Line 1: which step is done and live. Line 2: what is held or broken, only if something is. Then the "Next session" block: step, model, effort, Ultracode, environment, permission mode and the line to paste. Give him no lessons to do and no report to read.
 
 ## Step 1. The base
 Read in SPEC.md: language, lesson_format, marking, engine, sources_and_pictures, design, repo, done_when.
@@ -94,10 +97,11 @@ The learner makes decks in a separate chat as topics go live. For each topic wit
 Finish line: the check passes, 14 topics have a deck, and all 72 options have a lesson in the table.
 
 ## Step 19. Test learners
-Ultracode is on for this step only. Use 14 agents, one for each topic, and no more.
+Ultracode stays off. Start 14 agents yourself, one for each topic, and no more. Run three at a time at most. Save each part of the report and push it when its agent is done, so that a stopped session loses nothing.
 Each agent does every lesson in its topic from the screens alone, works out the answers in the engine, and compares them with the key. Each case study goes to the agent of the topic that it follows (SPEC.md, case_studies). The agent of topic 1 does case study 1. It writes what was wrong, unclear or too hard in docs/test-report.md. It changes no lesson.
 Finish line: the report covers 102 lessons and ten case studies.
 
 ## Step 20. Repair
 Work through docs/test-report.md and content/held/, worst problem first. One commit for each repair.
-Finish line: nothing is held, every report line is closed, and all 102 lessons are live.
+A problem that you cannot repair in three tries does not stop the step. Leave the last good version live and list it under "Still open" in HANDOFF.md.
+Finish line: all 102 lessons, ten case studies, 14 topic checks and both exams are live, and every report line is closed or under "Still open". Then change "Next session" in HANDOFF.md to: "The course is finished. To change something, start a session on Opus 5.6 at Medium and say what is wrong." End with one message: the course is finished, the link, and what is still open.

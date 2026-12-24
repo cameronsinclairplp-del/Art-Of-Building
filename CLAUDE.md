@@ -10,7 +10,7 @@ Read this file, then HANDOFF.md, then "In every step" and your own step in docs/
 4. Do that step only. Do the work in this session. Start no workflow and no subagent, except in step 19.
 5. Commit and push after each numbered item and each lesson, and write its number under "Where the step is". A stopped session then loses nothing.
 6. Push to main or to your own claude/ branch. GitHub brings the work into main, checks it and publishes it. Open no pull request.
-7. At the finish line, update HANDOFF.md, push, and run `bash tools/ci/live.sh`. End your last message with two blocks: "Learn now" and "Next session".
+7. At the finish line, update HANDOFF.md, push, and run `bash tools/ci/live.sh`. End with the short message that "In every step" describes: what is done, then the "Next session" block. Do not wait for the learner's test or approval.
 
 When the user asks for a repair instead of the next step, any model may do it. Make that repair only, run the check, commit and push. Leave the "Next session" block as it was.
 
