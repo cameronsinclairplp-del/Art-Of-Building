@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-35 of 72 options have a lesson.
+43 of 72 options have a lesson.
 
 ## General
 
@@ -36,14 +36,14 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Suffix 2 | none yet |
 | Suffix 3 | none yet |
 | Suffix 4 | none yet |
-| Conductivity | none yet |
-| Despair | none yet |
-| Elemental Weakness | none yet |
-| Enfeeble | none yet |
-| Flammability | none yet |
-| Poacher's Mark | none yet |
-| Temporal Chains | none yet |
-| Vulnerability | none yet |
+| Conductivity | 5.7 |
+| Despair | 5.7 |
+| Elemental Weakness | 5.7 |
+| Enfeeble | 5.7 |
+| Flammability | 5.7 |
+| Poacher's Mark | 5.7 |
+| Temporal Chains | 5.7 |
+| Vulnerability | 5.7 |
 
 ## In combat
 

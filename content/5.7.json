@@ -1,0 +1,476 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "5.7",
+ "topic": 5,
+ "title": "Ailments, stun and curses on you",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "flam": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithFlammability",
+     10
+    ]
+   ]
+  },
+  "cond": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithConductivity",
+     10
+    ]
+   ]
+  },
+  "ew": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithElementalWeakness",
+     10
+    ]
+   ]
+  },
+  "enf": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithEnfeeble",
+     10
+    ]
+   ]
+  },
+  "tc": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithTemporalChains",
+     10
+    ]
+   ]
+  },
+  "vul": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithVulnerability",
+     10
+    ]
+   ]
+  },
+  "des": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithDespair",
+     10
+    ]
+   ]
+  },
+  "poach": {
+   "do": [
+    [
+     "config",
+     "playerCursedWithPoachersMark",
+     10
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An enemy can also put a curse, an ailment or a stun on her, and PoB shows what each one costs.",
+  "more": [
+   "A curse takes away resistance, damage or speed for a time. A map can put one on her all the time.",
+   "Freeze and shock are ailments. A chance to avoid them is a defence too.",
+   "A stun stops her for a short time. Then she cannot attack or move.",
+   "So test the curses before you run the map."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What does each curse cost?",
+  "intro": "This is the Arc build. Choose the curse of a map, always at level 10. See which number falls.",
+  "alt": "Hit DPS, fire, physical and chaos maximum hit of the Arc build under six different curses.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The curse on the character",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/arc.xml",
+      "do": [],
+      "say": "No curse. These are the numbers to compare with."
+     },
+     {
+      "label": "Elemental Weakness",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "config",
+        "playerCursedWithElementalWeakness",
+        10
+       ]
+      ],
+      "say": "It lowers all elemental resistances. The overcap of fire was not enough."
+     },
+     {
+      "label": "Enfeeble",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "config",
+        "playerCursedWithEnfeeble",
+        10
+       ]
+      ],
+      "say": "The build deals less damage. No maximum hit moves."
+     },
+     {
+      "label": "Temporal Chains",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "config",
+        "playerCursedWithTemporalChains",
+        10
+       ]
+      ],
+      "say": "Everything becomes slower. So Hit DPS falls."
+     },
+     {
+      "label": "Vulnerability",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "config",
+        "playerCursedWithVulnerability",
+        10
+       ]
+      ],
+      "say": "Only the physical maximum hit falls."
+     },
+     {
+      "label": "Despair",
+      "build": "builds/practice/arc.xml",
+      "do": [
+       [
+        "config",
+        "playerCursedWithDespair",
+        10
+       ]
+      ],
+      "say": "Only the chaos maximum hit falls."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Fire Max Hit",
+    "stat": "maxHit.fire"
+   },
+   {
+    "label": "Phys Max Hit",
+    "stat": "maxHit.physical"
+   },
+   {
+    "label": "Chaos Max Hit",
+    "stat": "maxHit.chaos"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two curses, and only one of them hurts",
+  "lines": [
+   "Conductivity lowers lightning resistance. She has {base.raw.LightningResistOverCap} points of overcap there.",
+   "So her lightning maximum hit stays at {cond.maxHit.lightning}.",
+   "Flammability lowers fire resistance. She has only {base.raw.FireResistOverCap} points of overcap.",
+   "Fire resistance falls to {flam.resist.fire}%, and the fire maximum hit falls by {flam.maxHit.fire % base.maxHit.fire}."
+  ],
+  "result": "The same kind of curse costs nothing, or more than a third. The overcap decides."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Fire Resistance",
+    "number": "base.resist.fire"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type a chance to avoid something, in per cent. It is in the Calcs tab.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her chance to avoid a stun?",
+     "steps": [
+      "Click the Calcs tab.",
+      "In the box “Other Defences”, read Stun Avoid Chance.",
+      "Open “Other Avoidance”. Read the chance to avoid freeze and shock too."
+     ],
+     "answer": {
+      "number": "now.raw.StunAvoidChance",
+      "label": "Chance to avoid a stun in %"
+     },
+     "hint": "It is not full. The chance to avoid freeze is.",
+     "why": "She avoids {now.raw.StunAvoidChance}% of stuns, because she has energy shield. She avoids {now.raw.FreezeAvoidChance}% of freezes and {now.raw.ShockAvoidChance}% of shocks, because Arctic Armour and Tempest Shield make her immune."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-97.xml",
+       "do": []
+      }
+     },
+     "ask": "What is her chance to avoid a stun?",
+     "steps": [
+      "Click the Calcs tab.",
+      "In the box “Other Defences”, read Stun Avoid Chance.",
+      "Open “Other Avoidance”. Read the chance to avoid freeze and shock too."
+     ],
+     "answer": {
+      "number": "now.raw.StunAvoidChance",
+      "label": "Chance to avoid a stun in %"
+     },
+     "hint": "It is not full, but it is above three quarters.",
+     "why": "She avoids {now.raw.StunAvoidChance}% of stuns. A flask gives a part of this, and energy shield gives another part. She avoids {now.raw.FreezeAvoidChance}% of freezes and {now.raw.ShockAvoidChance}% of shocks."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type a resistance after the curse, not a maximum hit.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "playerCursedWithElementalWeakness",
+         10
+        ]
+       ]
+      }
+     },
+     "ask": "A map puts Elemental Weakness of level 10 on her. What does her fire resistance become?",
+     "predict": "Before you change it, use her 12 points of overcap. Write what you expect.",
+     "steps": [
+      "Configuration tab: find the curses on you.",
+      "Set “Elemental Weakness” to 10.",
+      "Read Fire Resistance on the side bar. Empty the box again."
+     ],
+     "answer": {
+      "number": "now.resist.fire",
+      "label": "Fire resistance in %"
+     },
+     "hint": "It must be below {base.resist.fire}%.",
+     "why": "The curse takes 22 points. The overcap takes 12 of them, so fire resistance falls to {now.resist.fire}%. The fire maximum hit falls by {now.maxHit.fire % base.maxHit.fire}. Cold and lightning keep their cap."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "playerCursedWithElementalWeakness",
+         15
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "A map puts Elemental Weakness of level 15 on her. What does her lightning resistance become?",
+     "predict": "Before you change it, use her 11 points of overcap. Write what you expect.",
+     "steps": [
+      "Configuration tab: find the curses on you.",
+      "Set “Elemental Weakness” to 15.",
+      "Read Lightning Resistance on the side bar."
+     ],
+     "answer": {
+      "number": "now.resist.lightning",
+      "label": "Lightning resistance in %"
+     },
+     "hint": "It must be below {before.resist.lightning}%.",
+     "why": "Her overcap of 11 points is not enough, so lightning resistance falls to {now.resist.lightning}%. The lightning maximum hit falls by {now.maxHit.lightning % before.maxHit.lightning}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give one number for each curse. Then name the map that you do not run, and why.",
+   "versions": [
+    {
+     "ask": "Four maps have a different curse: Enfeeble, Temporal Chains, Vulnerability or Despair. Which map does she skip?",
+     "steps": [
+      "Configuration tab: set one curse to 10 at a time.",
+      "Read Hit DPS and the five maximum hits each time.",
+      "Write down the number that falls most."
+     ],
+     "key": "Enfeeble: Hit DPS falls by {enf.hitDps % base.hitDps}. Temporal Chains: Hit DPS falls by {tc.hitDps % base.hitDps}, and she also moves slower. Vulnerability: the physical maximum hit falls by {vul.maxHit.physical % base.maxHit.physical}, to {vul.maxHit.physical}. Despair: the chaos maximum hit falls by {des.maxHit.chaos % base.maxHit.chaos}, to {des.maxHit.chaos}. The strongest reasons are Despair, because it makes chaos her lowest maximum hit, and Vulnerability, because physical was the lowest before. Enfeeble costs only time. Any choice passes that uses the numbers and names what kills her. “I skip none, but I know the danger” also passes with the numbers."
+    }
+   ],
+   "guide": "I skip …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Think about what PoB does not count. One sentence about the game is enough.",
+   "versions": [
+    {
+     "ask": "Poacher’s Mark on her changes no number in PoB. Is it safe?",
+     "steps": [
+      "Set “Poacher’s Mark” to 10. Compare Hit DPS, the pool and the maximum hits.",
+      "Read the line of the option when you hold the pointer over it."
+     ],
+     "key": "Hit DPS stays at {poach.hitDps}, and the Effective Hit Pool stays at {poach.effectiveHitPool}. That does not mean that the curse does nothing. PoB counts only effects that it has a rule for. A curse on her can also give something to the enemy, and PoB shows no number for that. So “no change” means: PoB does not know, or it is not part of these numbers. A full answer says this difference: no number is not the same as no danger. It then names a way to find out, such as the text of the map or the game itself."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the resistance that breaks, its loss, and one repair with a slot.",
+   "versions": [
+    {
+     "runs": {
+      "ew": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "config",
+         "playerCursedWithElementalWeakness",
+         10
+        ]
+       ]
+      },
+      "y": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "The level 70 build goes into a map with Elemental Weakness of level 10. What breaks, and how does she repair it?",
+     "steps": [
+      "Read the overcap of all three elements.",
+      "Set “Elemental Weakness” to 10. Read the resistances and the maximum hits."
+     ],
+     "key": "Lightning has only {y.raw.LightningResistOverCap} points of overcap. With the curse it falls to {ew.resist.lightning}%, and the lightning maximum hit falls from {y.maxHit.lightning} to {ew.maxHit.lightning}, which is {ew.maxHit.lightning % y.maxHit.lightning} less. Fire and cold have {y.raw.FireResistOverCap} and {y.raw.ColdResistOverCap} points, so they hold. The repair is about 11 more points of lightning resistance, for example on a ring. She can also move a modifier from cold to lightning, because cold has the most to spare. To skip the map also passes with the numbers."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before you run a map with a curse, type the curse in the Configuration tab. Then read your maximum hits.",
+  "rule": "Overcap is the answer to a curse on your resistance."
+ },
+ "facts": [
+  {
+   "number": "10",
+   "from": "The level of the curse in the test"
+  },
+  {
+   "number": "11",
+   "from": "The overcap of lightning, and the points that are missing"
+  },
+  {
+   "number": "12",
+   "from": "The overcap of fire"
+  },
+  {
+   "number": "15",
+   "from": "The level of the curse in the test"
+  },
+  {
+   "number": "22",
+   "from": "The curse at level 10: PoB ConfigOptions.lua"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Stun",
+   "meaning": "An effect that stops her for a short time after a hit."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "Wiki: Curse",
+   "url": "https://www.poewiki.net/wiki/Curse"
+  }
+ ],
+ "options": [
+  "Conductivity",
+  "Despair",
+  "Elemental Weakness",
+  "Enfeeble",
+  "Flammability",
+  "Poacher's Mark",
+  "Temporal Chains",
+  "Vulnerability"
+ ],
+ "pictures": [
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  },
+  {
+   "name": "Chain",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/chain.webp",
+   "alt": "Picture of Chain"
+  },
+  {
+   "name": "Arctic Armour",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/IceShield.webp",
+   "alt": "The skill gem Arctic Armour"
+  },
+  {
+   "name": "Tempest Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/TempestShield.webp",
+   "alt": "The skill gem Tempest Shield"
+  }
+ ]
+}
