@@ -1,0 +1,426 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "1.8",
+ "topic": 1,
+ "title": "Compare tab: put a guide beside your build",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "guide": {
+   "build": "builds/source/guide-starter.xml",
+   "do": []
+  },
+  "noCustom": {
+   "build": "builds/source/guide-starter.xml",
+   "do": [
+    [
+     "custom",
+     "off"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The Compare tab puts a second build beside yours, so you see each difference before you believe a number.",
+  "more": [
+   "A guide shows large numbers. Some come from items and gems, and some come only from its Configuration tab.",
+   "Each build keeps its own settings. So two numbers can describe two different fights.",
+   "First give both builds the same fight. Then compare what is left."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One guide, and the settings behind its numbers",
+  "intro": "These are the numbers of a guide for her skill. Remove one setting at a time.",
+  "alt": "Three numbers of the guide: Hit DPS, Effective Hit Pool and lowest elemental maximum hit. They change when one setting of its Configuration tab is removed.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The guide",
+    "start": 0,
+    "options": [
+     {
+      "label": "As it comes",
+      "build": "builds/source/guide-starter.xml",
+      "do": [],
+      "say": "This is what you see after the import. All its settings are on."
+     },
+     {
+      "label": "Without Custom Modifiers",
+      "build": "builds/source/guide-starter.xml",
+      "do": [
+       [
+        "custom",
+        "off"
+       ]
+      ],
+      "say": "The box holds typed lines. No item, gem or point gives them, so this lower number is the true one."
+     },
+     {
+      "label": "Without Endurance Charges",
+      "build": "builds/source/guide-starter.xml",
+      "do": [
+       [
+        "config",
+        "useEnduranceCharges",
+        false
+       ]
+      ],
+      "say": "Her tree gives this charge only when she kills an enemy. In a fight with one boss, she kills nothing."
+     },
+     {
+      "label": "Without Infusion",
+      "build": "builds/source/guide-starter.xml",
+      "do": [
+       [
+        "config",
+        "infusedChannellingInfusion",
+        false
+       ]
+      ],
+      "say": "This setting is honest. Infused Channelling is in the main link and gives Infusion while she channels."
+     },
+     {
+      "label": "Without Convergence",
+      "build": "builds/source/guide-starter.xml",
+      "do": [
+       [
+        "config",
+        "conditionConvergence",
+        false
+       ]
+      ],
+      "say": "This setting is honest. A point of the Elementalist gives Convergence when she hits a unique enemy."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Lowest elemental maximum hit",
+    "stat": "lowestElementalMaxHit"
+   }
+  ]
+ },
+ "example": {
+  "title": "The guide without its Custom Modifiers",
+  "lines": [
+   "As it comes, the guide shows an Effective Hit Pool of {guide.effectiveHitPool}. Yours is {base.effectiveHitPool}.",
+   "Without its Custom Modifiers, the guide shows {noCustom.effectiveHitPool}.",
+   "No item, gem or point gives those lines. The guide typed them."
+  ],
+  "result": "So your build has the larger pool. The first number would tell you to copy a weaker defence."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number from the Difference column, without the minus sign. Do not type the Hit DPS of one build.",
+   "versions": [
+    {
+     "runs": {
+      "guide": {
+       "build": "builds/source/guide-starter.xml",
+       "do": []
+      },
+      "me": {
+       "do": []
+      }
+     },
+     "ask": "Put the guide beside your build in the Compare tab. How large is the difference in Hit DPS?",
+     "steps": [
+      "Keep your level 92 build open. Copy the code of this question.",
+      "Click Compare at the top of PoB. Then click “Import...”.",
+      "Paste the code into the box. Click Import.",
+      "In Summary, find the row Hit DPS.",
+      "Read the column Difference."
+     ],
+     "answer": {
+      "number": "me.hitDps - guide.hitDps",
+      "label": "Difference in Hit DPS"
+     },
+     "hint": "The first column is your build, and the second is the guide. Difference is the third.",
+     "why": "Your build shows {me.hitDps}, and the guide shows {guide.hitDps}. PoB writes the difference with a minus sign, because the guide has less. But the two builds do not have the same settings yet. So this number is only a start."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/source/guide-uber.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/source/guide-uber.xml",
+       "do": [
+        [
+         "config",
+         "usePowerCharges",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "Compare this build with itself, but without Power Charges. How large is the difference in Hit DPS?",
+     "steps": [
+      "Import this code as your build. Then click Compare, and “Import...” the same code there.",
+      "Click Config inside the Compare tab.",
+      "Find “Do you use Power Charges?”. Remove the tick in the right column.",
+      "Click Summary. Read Difference in the row Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps - off.hitDps",
+      "label": "Difference in Hit DPS"
+     },
+     "hint": "The left column must still have the tick. Remove only the tick on the right.",
+     "why": "With the charges, Hit DPS is {now.hitDps}. Without them, it is {off.hitDps}. The builds are the same, so one setting makes the whole difference. The Compare tab shows this without a change to your own build."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS of the guide, in the second column. Your own Hit DPS does not move.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/source/guide-starter.xml",
+       "do": [
+        [
+         "config",
+         "conditionShockEffect",
+         28
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/source/guide-starter.xml",
+       "do": []
+      },
+      "me": {
+       "do": []
+      }
+     },
+     "ask": "Give the guide the same “Effect of Shock” as your build. What does the Hit DPS of the guide become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the Compare tab, click Config.",
+      "Find “Effect of Shock”. The left number is yours, and the right number is the guide’s.",
+      "Type {me.config.conditionShockEffect} in the right box.",
+      "Click Summary. Read Hit DPS of the guide."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS of the guide"
+     },
+     "hint": "The result must be lower than {before.hitDps}. Check that you changed the right box.",
+     "why": "The guide falls from {before.hitDps} to {now.hitDps}. It had {before.config.conditionShockEffect} in the box, and your build has {me.config.conditionShockEffect}. With the same shock, the guide is {now.hitDps % me.hitDps} below your build, and not {before.hitDps % me.hitDps}. Both builds need the same fight before you compare them."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/source/guide-uber.xml",
+       "do": [
+        [
+         "config",
+         "conditionShockEffect",
+         28
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/source/guide-uber.xml",
+       "do": []
+      }
+     },
+     "ask": "Type 28 in “Effect of Shock”. What does Hit DPS become?",
+     "predict": "Before you change it, write what you expect: higher, lower or the same.",
+     "steps": [
+      "Import the build. Click the Configuration tab.",
+      "Find “Effect of Shock” in the group “For Effective DPS”.",
+      "Type 28 in the box. Read Hit DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The result must be lower than {before.hitDps}.",
+     "why": "Hit DPS falls from {before.hitDps} to {now.hitDps}. Nothing in the build changed. Before you compare it with another build, both need a shock that each one can really cause."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give the Effective Hit Pool with both answers. Then say which gem gives this choice, and if the setting is honest.",
+   "guide": "Before I copy a guide, I check its settings for…, because…",
+   "versions": [
+    {
+     "runs": {
+      "sand": {
+       "build": "builds/source/guide-starter.xml",
+       "do": []
+      },
+      "blood": {
+       "build": "builds/source/guide-starter.xml",
+       "do": [
+        [
+         "config",
+         "bloodSandStance",
+         "BLOOD"
+        ]
+       ]
+      }
+     },
+     "ask": "Set Stance in the guide to Blood, then to Sand again. Which one does she want, and is Sand an honest setting?",
+     "steps": [
+      "In the Compare tab, click Config. Find Stance.",
+      "In the right column, choose Blood Stance. Click Summary.",
+      "Write down Hit DPS and Effective Hit Pool of the guide.",
+      "Choose Sand Stance again. Read both numbers."
+     ],
+     "key": "With Sand, the Effective Hit Pool is {sand.effectiveHitPool}. With Blood, it is {blood.effectiveHitPool}: {blood.effectiveHitPool % sand.effectiveHitPool} lower. Hit DPS stays at {sand.hitDps}. The setting is honest, because Flesh and Stone is in her Gloves and she can choose either stance. She wants Sand, because it costs no damage and makes the enemy’s hits weaker. A full answer gives both hit pools and names Flesh and Stone as the cause. Here the setting is a choice that the player must also make in the game."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give a reason. Think of the size of one hit against the life of the boss, not of the tick alone.",
+   "versions": [
+    {
+     "runs": {
+      "on": {
+       "build": "builds/source/guide-starter.xml",
+       "do": []
+      },
+      "off": {
+       "build": "builds/source/guide-starter.xml",
+       "do": [
+        [
+         "config",
+         "conditionEnemyChilled",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "The guide ticks “Is the enemy Chilled?” with an effect of 40. Why is 40 too high against a Pinnacle boss?",
+     "steps": [
+      "In the Compare tab, click Config. Find “Effect of Chill” in the right column.",
+      "Click Tree and hold the pointer over Shaper of Winter. Read its lines.",
+      "Think of question 2: the guide also typed a shock that was too high."
+     ],
+     "key": "The tick itself has a cause: Shaper of Winter lets all her hits chill. But 40 is the highest effect that this point allows, not the effect that she reaches. The effect of a chill grows with the size of one hit against the life of the enemy. A Pinnacle boss has very much life, so her hits give about 30 and less. The setting is worth defence here: without the tick, the Effective Hit Pool falls from {on.effectiveHitPool} to {off.effectiveHitPool}. A full answer says that an effect on a boss needs a large hit. A name for Shaper of Winter makes it better, but the answer passes without it."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name a gem, an item or a point for each setting that you choose. Then judge both numbers.",
+   "versions": [
+    {
+     "runs": {
+      "late": {
+       "build": "builds/source/guide-uber.xml",
+       "do": []
+      },
+      "noShock": {
+       "build": "builds/source/guide-uber.xml",
+       "do": [
+        [
+         "config",
+         "conditionEnemyShocked",
+         false
+        ]
+       ]
+      }
+     },
+     "ask": "This is the last build of a guide. Name the cause of five of its settings. Are its Hit DPS and its Effective Hit Pool real?",
+     "steps": [
+      "Import the build of this question.",
+      "Open the Configuration tab. Write down five ticks or numbers.",
+      "Find the cause of each one in the Skills, Items and Tree tabs.",
+      "Read Hit DPS and Effective Hit Pool on the left side."
+     ],
+     "key": "Every setting has a cause. Shock: Lightning Tendrils, with critical strikes. Chill: Shaper of Winter. Unnerved: the Gloves. Power Charges: Power Charge On Critical. Endurance Charges: Enduring Composure, after a hit. Convergence: Heart of Destruction. Infusion: Infused Channelling. Movement skill: Flame Dash. Consecrated Ground: Flask 2. Channelling and stationary: she channels. Stance: Flesh and Stone. Hit DPS {late.hitDps} is real while all of them are active, just after a Flame Dash. The Effective Hit Pool has no end in PoB, because each block gives energy shield back. That number is not real: one large hit that she does not block can still kill her. A full answer gives five causes and doubts the hit pool."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Import your own build. Then import a guide in the Compare tab, and open Config there.",
+  "rule": "Give both builds the same settings before you compare one number. Read the Custom Modifiers of the guide in its own Configuration tab."
+ },
+ "facts": [
+  {
+   "number": "92",
+   "from": "The level of builds/practice/level-92.xml"
+  },
+  {
+   "number": "28",
+   "from": "The Effect of Shock of builds/practice/level-92.xml, which question 2 types"
+  },
+  {
+   "number": "40",
+   "from": "The Effect of Chill in both guides, and the most that Shaper of Winter allows"
+  },
+  {
+   "number": "30",
+   "from": "The formula of the game with the average critical strike of builds/source/guide-starter.xml: 50 x (hit / ailment threshold)^0.4 x her effect of chill"
+  },
+  {
+   "number": "2",
+   "from": "Question 2 of this lesson, and the slot Flask 2"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CompareTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/CompareTab.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: Shaper of Winter",
+   "url": "https://poedb.tw/us/Shaper_of_Winter"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
