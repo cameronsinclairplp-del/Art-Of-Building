@@ -93,7 +93,7 @@
    "9283 is its number. It decides what each point in the circle becomes.",
    "Dominus is its name. It decides the new keystone."
   ],
-  "result": "Two jewels with the same name and another number share only the keystone."
+  "result": "The number changes what many points become. The name decides the keystone."
  },
  "build": {
   "file": "builds/practice/level-92.xml",
@@ -222,7 +222,10 @@
       "label": "Dexterity"
      },
      "hint": "It must be higher than {base.dex}.",
-     "why": "Dexterity rises from {base.dex} to {now.dex}. With this number, the small points in the circle gain Dexterity. The jewel itself has no line for it."
+     "why": "Dexterity rises from {base.dex} to {now.dex}. With this number, the small points in the circle gain Dexterity. The jewel itself has no line for it.",
+     "builds": [
+      "builds/cases/02-lightning-tendrils.xml"
+     ]
     },
     {
      "runs": {
@@ -249,7 +252,10 @@
       "label": "Strength"
      },
      "hint": "It must be lower than {base.str}.",
-     "why": "Strength falls from {base.str} to {now.str}. The small points with Strength in the circle now give Devotion in its place. So the jewel gives and takes."
+     "why": "Strength falls from {base.str} to {now.str}. The small points with Strength in the circle now give Devotion in its place. So the jewel gives and takes.",
+     "builds": [
+      "builds/practice/level-97.xml"
+     ]
     }
    ]
   },
@@ -286,6 +292,20 @@
          "Jewel 26196"
         ]
        ]
+      },
+      "mk": {
+       "do": [
+        [
+         "borrow",
+         "Jewel 26196",
+         "builds/practice/level-97.xml",
+         "Jewel 36634"
+        ],
+        [
+         "click",
+         19732
+        ]
+       ]
       }
      },
      "ask": "For Socket #1: Brutal Restraint, Militant Faith, or the Cobalt Jewel that is there now?",
@@ -294,7 +314,11 @@
       "Read Hit DPS, life, attributes and mana regeneration.",
       "Take the socket empty once, to see what the Cobalt Jewel holds."
      ],
-     "key": "The Cobalt Jewel holds {off.hitDps % base.hitDps} Hit DPS and {off.life % base.life} life. Brutal Restraint gives Dexterity {b.dex} in the place of {base.dex}, and nothing else that PoB shows. Militant Faith gives mana regeneration {m.manaRegenPerSecond} in the place of {base.manaRegenPerSecond}, and takes {base.str - m.str} Strength. She has no lack of Dexterity or mana. So the Cobalt Jewel stays. A full answer has one gain for each jewel and the price of the socket. Brutal Restraint passes when the answer says that she needs the Dexterity for another gem or item."
+     "key": "The Cobalt Jewel holds {off.hitDps % base.hitDps} Hit DPS and {off.life % base.life} life. Brutal Restraint gives Dexterity {b.dex} in the place of {base.dex}, and nothing else that PoB shows. Militant Faith gives mana regeneration {m.manaRegenPerSecond} in the place of {base.manaRegenPerSecond}, and takes {base.str - m.str} Strength. She has no lack of Dexterity or mana. So the Cobalt Jewel stays when she takes no new point. Militant Faith also passes with its keystone Inner Conviction: for one more point, Hit DPS becomes {mk.hitDps}, which is {mk.hitDps % base.hitDps} more. A full answer has one gain for each jewel and the price of the socket. Brutal Restraint passes when the answer says that she needs the Dexterity for another gem or item.",
+     "builds": [
+      "builds/cases/02-lightning-tendrils.xml",
+      "builds/practice/level-97.xml"
+     ]
     }
    ],
    "guide": "I take …, because…"
@@ -310,7 +334,7 @@
       "Read the line about flasks.",
       "Take the keystone, and compare the side bar."
      ],
-     "key": "The Traitor says: “Flasks Gain 4 Charges per empty Flask Slot every 5 seconds”. She fills all five flask slots, so it gives her nothing. A build with empty slots gets charges for its other flasks, even in a boss fight without other enemies. PoB does not count flask charges, so no number moves. A full answer says two things: it gives flask charges, and PoB does not count them. The best answers also say that she must leave a slot empty."
+     "key": "The Traitor says: “Flasks Gain 4 Charges per empty Flask Slot every 5 seconds”. She has four flasks, so one slot is empty and gives charges to the others. A build with empty slots gets charges for its other flasks, even in a boss fight without other enemies. PoB does not count flask charges, so no number moves. A full answer says two things: it gives flask charges, and PoB does not count them. The best answers also say that it needs an empty slot."
     }
    ]
   },
