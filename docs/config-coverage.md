@@ -1,7 +1,7 @@
 # Which lesson teaches each Configuration option
 
 Made by "npm run answers" from the lesson files. Do not write in it.
-45 of 72 options have a lesson.
+48 of 72 options have a lesson.
 
 ## General
 
@@ -9,8 +9,8 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | - | - |
 | Resistance penalty | 5.1 |
 | Bandit quest | 7.1 |
-| Major God | none yet |
-| Minor God | none yet |
+| Major God | 7.2 |
+| Minor God | 7.2 |
 | Time spent stationary | 1.5, 5.2 |
 | Always on Full Energy Shield | 5.9 |
 | EHP calc unlucky | 5.3 |
@@ -60,7 +60,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Tailwind | 3.10 |
 | Adrenaline | 3.10 |
 | Mana Burn Stacks | 5.6 |
-| Nearby Enemies | none yet |
+| Nearby Enemies | 7.2 |
 | Channeling for # seconds | none yet |
 | Hit Recently | 3.10 |
 | Killed Recently | 3.3 |

@@ -1,0 +1,514 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "7.2",
+ "topic": 7,
+ "title": "Levels 35 to 68",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "a": {
+   "build": "builds/practice/level-36.xml",
+   "do": []
+  },
+  "p": {
+   "build": "builds/practice/level-36.xml",
+   "do": [
+    [
+     "config",
+     "resistancePenalty",
+     -60
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Two times the story takes 30% from every resistance: at the end of Act 5, and at the end of Act 10.",
+  "more": [
+   "So she needs more resistance than the cap before each of these two marks.",
+   "In this stage the build also gets its last skill, its auras and two gods of the Pantheon.",
+   "A swap waits for a level or a quest. Read what it waits for before you buy."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "The two marks of the story",
+  "intro": "This is the level 36 build with the same items all the time. Go through the story, and give her more resistance.",
+  "alt": "The elemental resistances and the effective hit pool of the level 36 build with three resistance penalties, with and without new resistance on items.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The story",
+    "options": [
+     {
+      "label": "Before the end of Act 5",
+      "build": "builds/practice/level-36.xml",
+      "do": [
+       [
+        "config",
+        "resistancePenalty",
+        0
+       ]
+      ],
+      "say": "No penalty yet. All three are at the cap."
+     },
+     {
+      "label": "After Act 5",
+      "build": "builds/practice/level-36.xml",
+      "do": [
+       [
+        "config",
+        "resistancePenalty",
+        -30
+       ]
+      ],
+      "say": "The first mark costs her nothing: she had enough above the cap."
+     },
+     {
+      "label": "After Act 10",
+      "build": "builds/practice/level-36.xml",
+      "do": [
+       [
+        "config",
+        "resistancePenalty",
+        -60
+       ]
+      ],
+      "say": "The second mark takes all that was above the cap, and more."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "30% on items",
+    "options": [
+     {
+      "label": "No",
+      "do": []
+     },
+     {
+      "label": "Yes",
+      "do": [
+       [
+        "typeModifier",
+        "+30% to all Elemental Resistances"
+       ]
+      ],
+      "say": "The new resistance fills the holes."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Fire Resistance",
+    "stat": "resist.fire"
+   },
+   {
+    "label": "Cold Resistance",
+    "stat": "resist.cold"
+   },
+   {
+    "label": "Lightning Resistance",
+    "stat": "resist.lightning"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What the second mark takes",
+  "lines": [
+   "The level 36 build has {a.resist.fire}% for each element.",
+   "With the penalty after Act 10, it has {p.resist.fire}% fire, {p.resist.cold}% cold and {p.resist.lightning}% lightning.",
+   "The Effective Hit Pool falls by {p.effectiveHitPool % a.effectiveHitPool}, and she did not change one item."
+  ],
+  "result": "So collect resistance before the end of Act 10."
+ },
+ "build": {
+  "file": "builds/practice/level-70.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Find one setting in the Configuration tab. It shows how far the character is in the story.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Which Resistance penalty does the level 36 build use?",
+     "steps": [
+      "Open the Configuration tab.",
+      "Find “Resistance penalty”. Read what is chosen."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "None"
+       },
+       {
+        "text": "Act 5 (-30%)"
+       },
+       {
+        "text": "Act 10 (-60%)"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Resistance"
+      }
+     },
+     "hint": "At level 36, most players are in Act 4 or Act 5.",
+     "why": "It has no penalty, because she has not finished Act 5. Set this option to your own place in the story. If you forget it, all of your resistances in PoB are too high."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which Resistance penalty does the level 70 build use?",
+     "steps": [
+      "Open the Configuration tab.",
+      "Find “Resistance penalty”. Read what is chosen."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "None"
+       },
+       {
+        "text": "Act 5 (-30%)"
+       },
+       {
+        "text": "Act 10 (-60%)"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Resistance"
+      }
+     },
+     "hint": "At level 70, the story is over.",
+     "why": "It has the full penalty, because the story is over. Every character in maps has it. PoB chooses this one when nobody sets the option."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the life at the new level. Change only the level.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "level",
+         68
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "h": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "In the level 36 build, set only the level to 68. What does Total Life become?",
+     "predict": "Before you change it, write if 32 levels are enough to double her life.",
+     "steps": [
+      "Type 68 as the level at the top of PoB.",
+      "Read Total Life."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be higher than {o.life}.",
+     "why": "It goes from {o.life} to {now.life}. The level 70 build has {h.life}. So the levels alone do not carry her through this stage. The rest comes from points on the tree and from items."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "level",
+         90
+        ]
+       ]
+      }
+     },
+     "ask": "In this build, set only the level to 90. What does Total Life become?",
+     "predict": "Before you change it, write if 20 levels give more or less than 1,000 life.",
+     "steps": [
+      "Type 90 as the level at the top of PoB.",
+      "Read Total Life."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be higher than {base.life}.",
+     "why": "It goes from {base.life} to {now.life}, which is {now.life % base.life} more for 20 levels. So a level gives little by itself. The points on the tree and the items give the rest."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Compare two gods for one kind of fight. The number of near enemies matters for one of them.",
+   "versions": [
+    {
+     "runs": {
+      "l": {
+       "do": [
+        [
+         "config",
+         "pantheonMajorGod",
+         "Lunaris"
+        ]
+       ]
+      },
+      "l8": {
+       "do": [
+        [
+         "config",
+         "pantheonMajorGod",
+         "Lunaris"
+        ],
+        [
+         "config",
+         "multiplierNearbyEnemies",
+         8
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "config",
+         "pantheonMajorGod",
+         "Solaris"
+        ]
+       ]
+      }
+     },
+     "ask": "Major God: Soul of Lunaris or Soul of Solaris? Which one is better for a boss fight?",
+     "steps": [
+      "Configuration tab: choose Soul of Lunaris. Read Effective Hit Pool.",
+      "Set Nearby Enemies to 8, and read it again. Then set it back.",
+      "Choose Soul of Solaris. Read the pool and the elemental maximum hits."
+     ],
+     "key": "Lunaris gives {l.effectiveHitPool % base.effectiveHitPool} more Effective Hit Pool, and {l8.effectiveHitPool % base.effectiveHitPool} with 8 near enemies. Solaris gives {s.effectiveHitPool % base.effectiveHitPool}, but the lowest elemental maximum hit rises by {s.lowestElementalMaxHit % base.lowestElementalMaxHit}. A boss is one enemy with large hits, so Solaris is better there. Lunaris is better in a map with many enemies. A full answer uses the number of enemies. In the game she can change the god in a town for nothing."
+    }
+   ],
+   "guide": "For a boss I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Read the text of the god and the word that gives the condition.",
+   "versions": [
+    {
+     "runs": {
+      "t": {
+       "do": [
+        [
+         "config",
+         "pantheonMinorGod",
+         "Tukohama"
+        ]
+       ]
+      }
+     },
+     "ask": "With the Minor God Soul of Tukohama, her life regeneration rises. Which condition does PoB use for it?",
+     "steps": [
+      "Configuration tab: choose Soul of Tukohama. Hold the pointer over it, and read the lines.",
+      "Read Life Regen before and after.",
+      "Look at “Time spent stationary”."
+     ],
+     "key": "Life Regen goes from {base.raw.LifeRegenRecovery} to {t.raw.LifeRegenRecovery} each second. The god gives life regeneration and less physical damage while she stands still. In PoB the option “Time spent stationary” is set for this build, so the god counts. Her skill makes her stand still, so the tick is honest while she attacks. When she runs, it is gone. A full answer names standing still."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Compare the swap with the wait. Use the level that the gem needs.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "t": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         10
+        ]
+       ]
+      },
+      "n": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils of Eccentricity",
+         "Lightning Tendrils"
+        ]
+       ]
+      },
+      "n10": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils of Eccentricity",
+         "Lightning Tendrils",
+         10
+        ]
+       ]
+      }
+     },
+     "ask": "The guide swaps to normal Lightning Tendrils later in the story. Is the swap good for the level 36 build now?",
+     "steps": [
+      "In the level 36 build, set the gem to level 10. Read Hit DPS, and set it back.",
+      "Swap the skill for normal Lightning Tendrils. Read Hit DPS.",
+      "Compare the two gains."
+     ],
+     "key": "Not yet. Gem level 10 gives {t.hitDps % a.hitDps} more Hit DPS, and level 36 allows it. The swap at the same gem level loses {n.hitDps % a.hitDps}. With both at level 10, normal Lightning Tendrils is still behind: {n10.hitDps} against {t.hitDps}. So she raises the gem first. The swap comes when the build has the supports, the points and the items for it, in the tree “Level 55 - Swap” of the guide. A full answer has both numbers and names what the swap waits for."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before the end of Act 5 and of Act 10, find 30% resistance on items.",
+  "rule": "Set “Resistance penalty” in PoB to your own place in the story."
+ },
+ "facts": [
+  {
+   "number": "4",
+   "from": "An act of the story"
+  },
+  {
+   "number": "5",
+   "from": "The act of the first mark"
+  },
+  {
+   "number": "8",
+   "from": "The number of enemies in the question"
+  },
+  {
+   "number": "10",
+   "from": "The act of the second mark, and a gem level in the question"
+  },
+  {
+   "number": "20",
+   "from": "90 minus 70"
+  },
+  {
+   "number": "30",
+   "from": "The step of the penalty"
+  },
+  {
+   "number": "32",
+   "from": "68 minus 36"
+  },
+  {
+   "number": "35",
+   "from": "The first level of this stage"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "55",
+   "from": "The name of the tree"
+  },
+  {
+   "number": "60",
+   "from": "The penalty after Act 10"
+  },
+  {
+   "number": "68",
+   "from": "The level in the question"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "90",
+   "from": "The level in the question"
+  },
+  {
+   "number": "1,000",
+   "from": "A round number for a guess"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "Guide starter build",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/guide-starter.xml"
+  },
+  {
+   "name": "PoB code: Pantheons.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Pantheons.lua"
+  },
+  {
+   "name": "poedb: Pantheon",
+   "url": "https://poedb.tw/us/Pantheon"
+  }
+ ],
+ "options": [
+  "Major God",
+  "Minor God",
+  "Nearby Enemies"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
