@@ -1,0 +1,559 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "4.11",
+ "topic": 4,
+ "title": "Quality, Empower and imbued gems",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "q0": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemQuality",
+     "Lightning Tendrils",
+     0
+    ]
+   ]
+  },
+  "q23": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "gemQuality",
+     "Lightning Tendrils",
+     23
+    ]
+   ]
+  },
+  "conc": {
+   "do": [
+    [
+     "imbued",
+     "Body Armour",
+     "Concentrated Effect"
+    ]
+   ]
+  },
+  "pen": {
+   "do": [
+    [
+     "imbued",
+     "Body Armour",
+     "Lightning Penetration"
+    ]
+   ]
+  },
+  "pc": {
+   "do": [
+    [
+     "imbued",
+     "Body Armour",
+     "Power Charge On Critical"
+    ]
+   ]
+  },
+  "cd": {
+   "do": [
+    [
+     "imbued",
+     "Body Armour",
+     "Controlled Destruction"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Quality adds one small line to a gem, and every gem has its own quality line.",
+  "more": [
+   "On one gem this line is damage. On another gem it is only a lower cost. So read it before you pay.",
+   "Empower adds gem levels instead, as in lesson 4.4.",
+   "An imbued support is one more support gem, at level 1, inside the skill gem itself.",
+   "A Soul Core gives a random one to a level 20 skill gem, and corrupts the gem."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Quality and one imbued support",
+  "intro": "This is the level 70 build. Move the quality of the skill gem. Then choose an imbued support, and watch the mana cost.",
+  "alt": "Hit DPS and mana cost of the level 70 build. The quality of the gem raises Hit DPS a little. An imbued support raises Hit DPS and the mana cost.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Quality of the gem",
+    "options": [
+     {
+      "label": "Zero",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "The gem has no quality of its own. The socket colour still gives 10%."
+     },
+     {
+      "label": "Ten",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemQuality",
+        "Lightning Tendrils",
+        10
+       ]
+      ],
+      "say": "Each 1% adds a little Critical Strike Multiplier."
+     },
+     {
+      "label": "Twenty",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "gemQuality",
+        "Lightning Tendrils",
+        20
+       ]
+      ],
+      "say": "The highest quality without corruption."
+     }
+    ]
+   },
+   {
+    "kind": "choose",
+    "label": "Imbued Support",
+    "options": [
+     {
+      "label": "None",
+      "do": [],
+      "say": "The box “Imbued Support” in the Skills tab is empty."
+     },
+     {
+      "label": "Faster Casting",
+      "do": [
+       [
+        "imbued",
+        "Body Armour",
+        "Faster Casting"
+       ]
+      ],
+      "say": "One more support gem gives more hits each second, but each second costs more."
+     },
+     {
+      "label": "Increased Critical Strikes",
+      "do": [
+       [
+        "imbued",
+        "Body Armour",
+        "Increased Critical Strikes"
+       ]
+      ],
+      "say": "At level 1 it still adds a lot of critical strike chance."
+     },
+     {
+      "label": "Spell Echo",
+      "do": [
+       [
+        "imbued",
+        "Body Armour",
+        "Spell Echo"
+       ]
+      ],
+      "say": "It cannot support a channelling skill. So this one gives nothing."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "The quality of Lightning Tendrils",
+  "lines": [
+   "With 20% quality, Hit DPS is {base.hitDps}.",
+   "With no quality it is {q0.hitDps}, which is {q0.hitDps % base.hitDps} less.",
+   "With 23% it is {q23.hitDps}. That is only {q23.hitDps % base.hitDps} more."
+  ],
+  "result": "So take a gem to 20% quality. The last 3% are a luxury."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Paste the code into the box under “Build Sharing”.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number of the quality line on the gem. It is a bonus for critical strikes.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLine",
+         "Lightning Tendrils",
+         "to Critical Strike Multiplier"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Critical Strike Multiplier does the quality of Lightning Tendrils add?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over the gem Lightning Tendrils.",
+      "Read the two lines about quality.",
+      "Read the line “to Critical Strike Multiplier”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Critical Strike Multiplier, %"
+     },
+     "hint": "The gem has 20% quality, and the socket colour adds 10%. Each 1% gives the same amount.",
+     "why": "The line gives +{now.gemLine}%. The gem has 20% quality, and the socket colour adds 10%. So each 1% of quality gives +2%."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemLine",
+         "Lightning Tendrils",
+         "to Critical Strike Multiplier"
+        ]
+       ]
+      }
+     },
+     "ask": "How much Critical Strike Multiplier does the quality of Lightning Tendrils add in this build?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Lightning Tendrils.",
+      "Hold the pointer over the gem Lightning Tendrils.",
+      "Read the line about quality.",
+      "Read the line “to Critical Strike Multiplier”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Critical Strike Multiplier, %"
+     },
+     "hint": "This gem has no quality of its own. Only the socket colour gives some.",
+     "why": "The line gives +{now.gemLine}%. All of it comes from the 10% of the socket colour."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new mana cost each second. Hit DPS does not move here.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemQuality",
+         "Inspiration",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Set the quality of Inspiration to 0. What does “Mana Cost per second” become?",
+     "predict": "Before you change it, write which number you expect to move.",
+     "steps": [
+      "In the Skills tab, change the Quality of Inspiration from 20 to 0.",
+      "Read Hit DPS and “Mana Cost per second”.",
+      "Set the Quality to 20 again."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {base.manaCostPerSecond|1}.",
+     "why": "The mana cost rises from {base.manaCostPerSecond|1} to {now.manaCostPerSecond|1} each second, and Hit DPS does not move. The quality of Inspiration lowers the cost only."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemQuality",
+         "Faster Casting",
+         20
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the quality of Faster Casting to 20. What does “Mana Cost per second” become?",
+     "predict": "Before you change it, write which numbers you expect to move.",
+     "steps": [
+      "In the Skills tab, click the group with Ethereal Knives.",
+      "Change the Quality of Faster Casting from 0 to 20.",
+      "Read Hit DPS and “Mana Cost per second”."
+     ],
+     "answer": {
+      "number": "now.manaCostPerSecond",
+      "label": "Mana Cost per second"
+     },
+     "hint": "It must be higher than {before.manaCostPerSecond|1}.",
+     "why": "The quality of Faster Casting gives cast speed. So Hit DPS rises by {now.hitDps % before.hitDps}, and the mana cost rises to {now.manaCostPerSecond|1} each second."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Give Hit DPS and the mana cost for each of the three supports. Then name the one that she can really use.",
+   "versions": [
+    {
+     "ask": "Test three imbued supports: Concentrated Effect, Lightning Penetration and Power Charge On Critical. Which gem do you buy?",
+     "steps": [
+      "In the Skills tab, click the group with Lightning Tendrils.",
+      "In the box “Imbued Support”, type Concentrated Effect, and choose it.",
+      "Read Hit DPS, “Mana Cost per second” and Mana Regen.",
+      "Do the same for the other two.",
+      "Click the x beside the box to empty it."
+     ],
+     "key": "Mana Regen is {base.manaRegenPerSecond|1}. Concentrated Effect: Hit DPS {conc.hitDps} ({conc.hitDps % base.hitDps} more), mana cost {conc.manaCostPerSecond|1}. Lightning Penetration: {pen.hitDps} ({pen.hitDps % base.hitDps} more), mana cost {pen.manaCostPerSecond|1}. Power Charge On Critical: {pc.hitDps} ({pc.hitDps % base.hitDps} more), mana cost {pc.manaCostPerSecond|1}. The first two cost more mana than she regenerates. Power Charge On Critical is the only one that she can pay for, and it is almost as good as the best one. It also makes the Power Charges that the build counts. Concentrated Effect passes only if the answer also finds more mana regeneration and accepts a smaller area."
+    }
+   ],
+   "guide": "I take …, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say which line of a support gem does not depend on its level. Then use it for the mana cost.",
+   "versions": [
+    {
+     "ask": "An imbued support has level 1. Why does Controlled Destruction still cost so much mana, and still hurt her so much?",
+     "steps": [
+      "Choose Controlled Destruction as the imbued support. Read Hit DPS, the critical strike chance and the mana cost.",
+      "Open the page of [Controlled Destruction](https://poedb.tw/us/Controlled_Destruction_Support). Look at the table of levels.",
+      "Find the lines that are the same at every level."
+     ],
+     "key": "The mana cost goes from {base.manaCostPerSecond|1} to {cd.manaCostPerSecond|1} each second. Hit DPS falls to {cd.hitDps}, which is {cd.hitDps % base.hitDps} less. The critical strike chance falls to {cd.critChance|1}%. The level of a support gem raises its “more” damage. But the cost multiplier and the “less” critical strike chance are the same at level 1 and at level 20. So a level 1 gem has the full price and only a part of the gain. A full answer names the cost multiplier, or the “less” line, as fixed."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give the change of Hit DPS for both skills. Then use both quality lines to say why.",
+   "versions": [
+    {
+     "runs": {
+      "arc": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "arcQ": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemQuality",
+         "Arc",
+         20
+        ]
+       ]
+      },
+      "ek": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": []
+      },
+      "ekQ": {
+       "build": "builds/practice/ethereal-knives.xml",
+       "do": [
+        [
+         "gemQuality",
+         "Ethereal Knives",
+         20
+        ]
+       ]
+      }
+     },
+     "ask": "Give Arc 20% quality. Then give Ethereal Knives 20% quality in its own build. Why does only one of them gain Hit DPS?",
+     "steps": [
+      "Import the build of this question. Set the Quality of Arc to 20. Read Hit DPS.",
+      "Import the Ethereal Knives build of lesson 4.5. Do the same for Ethereal Knives.",
+      "Hold the pointer over both gems. Find the line that quality changes."
+     ],
+     "key": "Arc goes from {arc.hitDps} to {arcQ.hitDps}, which is {arcQ.hitDps % arc.hitDps} more. Its quality gives more chains, and Arc deals more damage for each chain that is left. Ethereal Knives stays at {ek.hitDps}, and with quality it shows {ekQ.hitDps}. Its quality gives projectile speed, which is no damage. A full answer reads both quality lines, and does not say that PoB is wrong."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read the quality line of your main skill gem. Decide if it is damage, comfort or nothing for you.",
+  "rule": "Read the quality line before you pay for quality. Read the mana cost before you pay for an imbued gem."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The quality of the test"
+  },
+  {
+   "number": "1",
+   "from": "PoB SkillsTab.lua: an imbued support has level 1"
+  },
+  {
+   "number": "2",
+   "from": "PoB act_int.lua: +2% for each 1% quality"
+  },
+  {
+   "number": "3",
+   "from": "23 minus 20"
+  },
+  {
+   "number": "10",
+   "from": "poedb, patch 3.29: a matching socket gives +10% quality"
+  },
+  {
+   "number": "20",
+   "from": "The quality in the practice build, and the gem level that a Soul Core needs: poedb 3.28.0"
+  },
+  {
+   "number": "23",
+   "from": "The highest quality with corruption"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/practice/level-70.xml"
+  },
+  {
+   "number": "4.4",
+   "from": "The number of the lesson"
+  },
+  {
+   "number": "4.5",
+   "from": "The number of the lesson"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Quality",
+   "meaning": "A second number on a gem or an item, in per cent. On a gem it makes one special line of that gem stronger."
+  },
+  {
+   "name": "Imbued support",
+   "meaning": "A support at level 1 that sits inside a skill gem and needs no socket. The gem is corrupted."
+  },
+  {
+   "name": "Soul Core",
+   "meaning": "A currency item from Temples of Atzoatl. It corrupts a level 20 skill gem and gives it a random support."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: SkillsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/SkillsTab.lua"
+  },
+  {
+   "name": "PoB code: CalcSetup.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcSetup.lua"
+  },
+  {
+   "name": "poedb: Patch 3.28.0",
+   "url": "https://poedb.tw/us/Version_3.28.0"
+  },
+  {
+   "name": "poedb: Patch 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  },
+  {
+   "name": "poedb: Lightning Tendrils",
+   "url": "https://poedb.tw/us/Lightning_Tendrils"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Empower",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Empower.webp",
+   "alt": "Picture of Empower"
+  },
+  {
+   "name": "Soul Core",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Soulcores/SoulCoreGenericIntelligence.webp",
+   "alt": "Soul Core"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Faster Casting",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterCast.webp",
+   "alt": "The support gem Faster Casting"
+  },
+  {
+   "name": "Increased Critical Strikes",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/IncreasedCriticalStrikes.webp",
+   "alt": "Increased Critical Strikes"
+  },
+  {
+   "name": "Spell Echo",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Echo.webp",
+   "alt": "The support gem Spell Echo"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Concentrated Effect",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ConcentratedAOE.webp",
+   "alt": "Concentrated Effect"
+  },
+  {
+   "name": "Lightning Penetration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LightningPenetration.webp",
+   "alt": "The support gem Lightning Penetration"
+  },
+  {
+   "name": "Power Charge On Critical",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/PowerCharges.webp",
+   "alt": "Power Charge On Critical"
+  },
+  {
+   "name": "Controlled Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ControlledDestructionGem.webp",
+   "alt": "Controlled Destruction"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
