@@ -1,0 +1,447 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "10.5",
+ "topic": 10,
+ "title": "Harvest and Bestiary",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "f": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+39% to Cold",
+     "+39% to Fire Resistance"
+    ]
+   ]
+  },
+  "all": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems"
+    ]
+   ]
+  },
+  "li": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems",
+     "",
+     "lightning"
+    ]
+   ]
+  },
+  "ca": {
+   "do": [
+    [
+     "pool",
+     "Prophecy Wand",
+     84,
+     "Prefix",
+     "+1 to Level of all Lightning Spell Skill Gems",
+     "",
+     "caster"
+    ]
+   ]
+  },
+  "p": {
+   "do": [
+    [
+     "catalyst",
+     "Ring 2",
+     "Prismatic"
+    ]
+   ]
+  },
+  "l": {
+   "do": [
+    [
+     "catalyst",
+     "Ring 2",
+     "Fertile"
+    ]
+   ]
+  },
+  "d": {
+   "do": [
+    [
+     "catalyst",
+     "Ring 2",
+     "Intrinsic"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Harvest and Bestiary change an item in a way that you know before.",
+  "more": [
+   "Harvest can change a cold resistance into a fire resistance. It can also reforge an item with one sure tag.",
+   "Bestiary can make an **imprint**: a copy of a magic item. The copy brings the item back after a bad step.",
+   "A **catalyst** adds quality to one kind of line on a ring, an amulet or a belt."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Change one resistance",
+  "intro": "This is the level 70 build. Change the resistance on one item with Harvest, and read the maximum hits.",
+  "alt": "Fire, cold and lightning maximum hit of the level 70 build, before and after one resistance on one item is changed.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Change",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/practice/level-70.xml",
+      "do": [],
+      "say": "All three are at the cap."
+     },
+     {
+      "label": "Ring 2: cold to fire",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Ring 2",
+        "+27% to Cold",
+        "+27% to Fire Resistance"
+       ]
+      ],
+      "say": "She had more cold resistance than the cap needs. So she loses nothing."
+     },
+     {
+      "label": "Belt: lightning to cold",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Belt",
+        "+33% to Lightning",
+        "+33% to Cold Resistance"
+       ]
+      ],
+      "say": "Lightning resistance had little to spare. Now it is below the cap."
+     },
+     {
+      "label": "Gloves: lightning to fire",
+      "build": "builds/practice/level-70.xml",
+      "do": [
+       [
+        "setLine",
+        "Gloves",
+        "+27% to Lightning",
+        "+27% to Fire Resistance"
+       ]
+      ],
+      "say": "The same mistake on another item."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Fire Max Hit",
+    "stat": "maxHit.fire"
+   },
+   {
+    "label": "Cold Max Hit",
+    "stat": "maxHit.cold"
+   },
+   {
+    "label": "Lightning Max Hit",
+    "stat": "maxHit.lightning"
+   }
+  ]
+ },
+ "example": {
+  "title": "Cold to fire on one Helmet",
+  "lines": [
+   "“Still Crown” has +39% to Cold Resistance. Harvest can make it +39% to Fire Resistance.",
+   "Fire resistance above the cap rises from {base.raw.FireResistOverCap}% to {f.raw.FireResistOverCap}%.",
+   "Cold resistance falls from {base.resist.cold}% to {f.resist.cold}%, because the spare part was too small."
+  ],
+  "result": "So change only a resistance that has more to spare than the line gives."
+ },
+ "build": {
+  "file": "builds/practice/level-92.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "PoB writes the spare part in brackets behind each resistance.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "How much cold resistance does she have above the cap?",
+     "steps": [
+      "Read Cold Resistance on the left side of PoB.",
+      "The number in brackets is the part above the cap."
+     ],
+     "answer": {
+      "number": "now.raw.ColdResistOverCap",
+      "label": "Cold resistance above the cap, in %"
+     },
+     "hint": "The cap itself is not the answer.",
+     "why": "She has {now.raw.ColdResistOverCap}% above the cap. Fire has {now.raw.FireResistOverCap}% and lightning {now.raw.LightningResistOverCap}%. This spare part does nothing now. So cold is the first resistance that Harvest may change."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "How much cold resistance does she have above the cap?",
+     "steps": [
+      "Read Cold Resistance on the left side of PoB.",
+      "The number in brackets is the part above the cap."
+     ],
+     "answer": {
+      "number": "now.raw.ColdResistOverCap",
+      "label": "Cold resistance above the cap, in %"
+     },
+     "hint": "The cap itself is not the answer.",
+     "why": "She has {now.raw.ColdResistOverCap}% above the cap. Fire has {now.raw.FireResistOverCap}% and lightning {now.raw.LightningResistOverCap}%. This spare part does nothing now. So cold is the first resistance that Harvest may change."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Change one resistance on one item. Type the maximum hit that moves.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+39% to Cold",
+         "+39% to Fire Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Harvest changes the cold resistance on the Helmet to fire. What does Cold Max Hit become?",
+     "predict": "First write if the spare part is large enough for this change.",
+     "steps": [
+      "Items tab: edit “Still Crown”. Change Cold to Fire in the line.",
+      "Read Cold Resistance and Cold Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Cold Max Hit"
+     },
+     "hint": "It was {base.maxHit.cold}.",
+     "why": "Cold Max Hit falls by {now.maxHit.cold % base.maxHit.cold}. The line gave 39%, and only {base.raw.ColdResistOverCap}% was to spare. So cold resistance falls to {now.resist.cold}%. Three points below the cap cost this much."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Boots",
+         "+33% to Fire",
+         "+33% to Cold Resistance"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Harvest changes the fire resistance on the Boots to cold. What does Fire Max Hit become?",
+     "predict": "First write if the spare part is large enough for this change.",
+     "steps": [
+      "Items tab: edit “Long Walk”. Change Fire to Cold in the line.",
+      "Read Fire Resistance and Fire Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire Max Hit"
+     },
+     "hint": "It was {o.maxHit.fire}.",
+     "why": "Fire Max Hit falls by {now.maxHit.fire % o.maxHit.fire}. The line gave 33%, and only {o.raw.FireResistOverCap}% was to spare. So fire resistance falls to {now.resist.fire}%. The points below the cap cost this much."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "One line can have more than one tag. The better tag is the one with fewer other lines.",
+   "versions": [
+    {
+     "ask": "You want “+1 to Level of all Lightning Spell Skill Gems”. Do you reforge with a Lightning modifier, or with a Caster modifier?",
+     "steps": [
+      "Open [the calculator for this wand, with Harvest](https://beta.craftofexile.com/?game=poe1&group=17&class=122&item=408&method=5&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kMTYiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJyYXJlIiwiaWYiOltdLCJpcCI6W1szOF1dLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Choose Reforge, then Lightning.",
+      "Read “Success chance”. Then choose Caster, and wait for the new number."
+     ],
+     "key": "Lightning. The line has both tags. The lightning prefixes weigh {li.pool.total} together, and the line has {li.pool.weight} of it. The caster prefixes weigh {ca.pool.total}, so the same line is a smaller part. On the site, Lightning hits 2.57% of the time, 1 out of 39 tries. Caster hits 1.29%, 1 out of 78. Lightning also needs less lifeforce for each try. A full answer names Lightning and says that fewer lines share this tag."
+    }
+   ],
+   "guide": "… has the better odds, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Follow the three steps. What do you have after a good Regal Orb, and after a bad one?",
+   "versions": [
+    {
+     "ask": "A magic wand has the two lines that you want. Why make an imprint in Bestiary before you use a Regal Orb?",
+     "steps": [
+      "On Craft of Exile, choose Bestiary, and find “Create an Imprint”.",
+      "Then choose Misc, and find “Restore imprint”."
+     ],
+     "key": "The Regal Orb adds one random line and makes the wand rare. A bad line then takes a place, and the magic item is gone. With an imprint, a bad result is no loss: the imprint turns the wand back into the magic item with the two good lines. Then you make a new imprint and try again. So you pay for a beast each time, and not for new Orbs of Alteration. An imprint works only for a magic item. A full answer says that the two good lines come back."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Test all three in PoB. Then ask which one repairs the weakest number.",
+   "versions": [
+    {
+     "ask": "Which catalyst belongs on “Twin Coil”: Prismatic Catalyst, Fertile Catalyst or Intrinsic Catalyst?",
+     "steps": [
+      "Items tab: edit “Twin Coil”. Choose the catalyst and 20% quality.",
+      "Read Chaos Resistance, Life and Dexterity each time."
+     ],
+     "key": "The Prismatic Catalyst. It raises chaos resistance from {base.resist.chaos}% to {p.resist.chaos}%, and Chaos Max Hit from {base.maxHit.chaos} to {p.maxHit.chaos}. Effective Hit Pool rises by {p.effectiveHitPool % base.effectiveHitPool}. The Fertile Catalyst raises life by {l.life % base.life} and the pool by {l.effectiveHitPool % base.effectiveHitPool}. The Intrinsic Catalyst raises Dexterity from {base.dex} to {d.dex}, and she needs only {base.dexNeeded}. So the first repairs a hole, the second adds a little, and the third does nothing. A full answer tests all three and says why Dexterity is worth nothing here."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find one resistance of yours with much to spare. Find a line that Harvest could change.",
+  "rule": "Change a line only when the spare part is larger than the line."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier"
+  },
+  {
+   "number": "2",
+   "from": "The slot Ring 2"
+  },
+  {
+   "number": "20",
+   "from": "PoB: the largest quality from a catalyst"
+  },
+  {
+   "number": "33",
+   "from": "The resistance line in the level 70 build"
+  },
+  {
+   "number": "39",
+   "from": "The resistance line of the Helmet in the practice build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "78",
+   "from": "The same calculator result: 1 out of 78 tries"
+  },
+  {
+   "number": "84",
+   "from": "The item level of the wand"
+  },
+  {
+   "number": "2.57",
+   "from": "Craft of Exile calculator on 24 December 2026: Reforge Lightning, Prophecy Wand, item level 84"
+  },
+  {
+   "number": "1.29",
+   "from": "Craft of Exile calculator on 24 December 2026: Reforge Caster, the same wand"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Imprint",
+   "meaning": "A copy of a magic item, made in Bestiary. It turns the item back into the state of the copy."
+  },
+  {
+   "name": "Catalyst",
+   "meaning": "A currency that adds quality to one kind of modifier on a ring, an amulet or a belt."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Item.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/Item.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Horticrafting",
+   "url": "https://poedb.tw/us/Horticrafting"
+  },
+  {
+   "name": "poedb: Prismatic Catalyst",
+   "url": "https://poedb.tw/us/Prismatic_Catalyst"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Regal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
+   "alt": "Regal Orb"
+  },
+  {
+   "name": "Prismatic Catalyst",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Catalysts/PrismaticCatalyst.webp",
+   "alt": "Prismatic Catalyst"
+  },
+  {
+   "name": "Fertile Catalyst",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Catalysts/FertileCatalyst.webp",
+   "alt": "Fertile Catalyst"
+  },
+  {
+   "name": "Intrinsic Catalyst",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Catalysts/IntrinsicCatalyst.webp",
+   "alt": "Intrinsic Catalyst"
+  }
+ ]
+}
