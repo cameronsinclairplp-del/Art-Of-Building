@@ -1,0 +1,434 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "13.2",
+ "topic": 13,
+ "title": "Read an ascendancy: what it gives and what it needs",
+ "minutes": 20,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "no3": {
+   "do": [
+    [
+     "config",
+     "summonElementalRelicEnableAngerAura",
+     false
+    ],
+    [
+     "config",
+     "summonElementalRelicEnableHatredAura",
+     false
+    ],
+    [
+     "config",
+     "summonElementalRelicEnableWrathAura",
+     false
+    ]
+   ]
+  },
+  "w": {
+   "build": "builds/practice/level-92.xml",
+   "do": []
+  },
+  "ws": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "click",
+     "Shaper of Winter"
+    ]
+   ]
+  },
+  "wm": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "click",
+     "Mastermind of Discord"
+    ]
+   ]
+  },
+  "wh": {
+   "build": "builds/practice/level-92.xml",
+   "do": [
+    [
+     "click",
+     "Heart of Destruction"
+    ]
+   ]
+  },
+  "a": {
+   "build": "builds/practice/arc.xml",
+   "do": []
+  },
+  "ai": {
+   "build": "builds/practice/arc.xml",
+   "do": [
+    [
+     "click",
+     "Inevitable Judgement"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Each ascendancy notable gives something, and needs something. Read both before you choose.",
+  "more": [
+   "What it gives is the easy half. Everyone reads that.",
+   "What it needs is the hard half: a kill, a hit, a critical strike, or some seconds.",
+   "If your skill cannot do that, the notable gives nothing."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Gives and needs",
+  "intro": "These are notables of the level 97 Elementalist. Take one out, and read what it needs.",
+  "alt": "Hit DPS and radius of the level 97 build with all ascendancy notables, and without one of three notables.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Notable that leaves",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/practice/level-97.xml",
+      "do": []
+     },
+     {
+      "label": "Heart of Destruction",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Heart of Destruction"
+       ]
+      ],
+      "say": "Gives Convergence. Needs a hit on a unique enemy."
+     },
+     {
+      "label": "Mastermind of Discord",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Mastermind of Discord"
+       ]
+      ],
+      "say": "Gives stronger exposure. Needs a skill that inflicts exposure."
+     },
+     {
+      "label": "Shaper of Winter",
+      "build": "builds/practice/level-97.xml",
+      "do": [
+       [
+        "click",
+        "Shaper of Winter"
+       ]
+      ],
+      "say": "Gives a chill that lowers enemy damage. Needs hits. PoB shows no change for this build."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS",
+    "stat": "hitDps",
+    "digits": 0
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool",
+    "digits": 0
+   }
+  ]
+ },
+ "example": {
+  "title": "Unwavering Crusade",
+  "lines": [
+   "It gives the Elemental Relic, which has three auras: Anger, Hatred and Wrath.",
+   "Without the three auras, Hit DPS falls by {no3.hitDps % base.hitDps}.",
+   "So this one notable carries most of the damage."
+  ],
+  "result": "Now ask the second half: when is the relic there?"
+ },
+ "build": {
+  "file": "builds/cases/09-dominating-blow.xml",
+  "name": "Elementalist, level {base.level}",
+  "steps": [
+   "Copy the build code.",
+   "In PoB, open Import/Export Build. Paste the code, and import it to a new build.",
+   "Read Hit DPS on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS",
+    "number": "base.hitDps"
+   },
+   {
+    "label": "Critical Strike Chance",
+    "number": "base.critChance"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Read the text of the notable. Look for the words after “when”.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which event can make the Elemental Relic appear, when she fights a boss alone?",
+     "steps": [
+      "Tree tab: hold the pointer over Unwavering Crusade.",
+      "Read the line with “chance to Trigger”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "A hit on the boss"
+       },
+       {
+        "text": "A block"
+       },
+       {
+        "text": "A warcry"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Guardian"
+      }
+     },
+     "hint": "Rare and unique enemies have their own rule.",
+     "why": "The text says “25% chance to Trigger … when you or Allies within 6 metres Kill an Enemy, or Hit a Rare or Unique Enemy”. A boss is a unique enemy, so hits are enough. She hits {now.hitsPerSecond|1} times each second, so the relic comes fast."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      }
+     },
+     "ask": "This build has the notable Shaper of Winter. What must happen before enemies deal less damage?",
+     "steps": [
+      "Tree tab: hold the pointer over Shaper of Winter.",
+      "Read all of its lines."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Her hits chill them"
+       },
+       {
+        "text": "Her hits ignite them"
+       },
+       {
+        "text": "She kills one of them"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Elementalist"
+      }
+     },
+     "hint": "It is a word about cold.",
+     "why": "The text says “Enemies Chilled by your Hits lessen their Damage dealt by half of Chill Effect”. It also says “All Damage with Hits can Chill”. So her lightning hits are enough. The need is easy for a skill that hits all the time."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "The Configuration tab has one tick for each aura of the relic. Change only one.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "summonElementalRelicEnableWrathAura",
+         false
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Untick Wrath Aura. What does Hit DPS become?",
+     "predict": "First write if one aura of three is worth a third of the example.",
+     "steps": [
+      "Configuration tab: untick “Wrath Aura”.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. Critical strike chance also falls from {o.critChance|0}% to {now.critChance|1}%, because this Wrath gives critical strike chance to her too. So one aura does two jobs."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "summonElementalRelicEnableAngerAura",
+         false
+        ]
+       ]
+      },
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "Untick Anger Aura. What does Hit DPS become?",
+     "predict": "First write if one aura of three is worth a third of the example.",
+     "steps": [
+      "Configuration tab: untick “Anger Aura”.",
+      "Read Hit DPS."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.hitDps}.",
+     "why": "Hit DPS falls by {now.hitDps % o.hitDps}. The aura adds fire damage to each hit. She hits many times each second, so added damage is very good for her."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Take out one notable, read both numbers, and put it back.",
+   "versions": [
+    {
+     "ask": "On the level 92 build, compare Shaper of Winter and Mastermind of Discord. Which one gives defence, and which one gives damage?",
+     "steps": [
+      "Import the level 92 build. Click Shaper of Winter, and read Hit DPS and the pool.",
+      "Put it back, and do the same with Mastermind of Discord."
+     ],
+     "key": "Shaper of Winter gives defence. Without it the pool falls by {ws.effectiveHitPool % w.effectiveHitPool}, and Hit DPS does not move. Mastermind of Discord gives damage. Without it Hit DPS falls by {wm.hitDps % w.hitDps}, and the pool does not move. A part of this is Heart of Destruction, because it stands behind Mastermind of Discord and leaves too. A full answer has one number for each notable. The learner who sees that two notables left at once has a very good answer."
+    }
+   ],
+   "guide": "… gives defence, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "PoB has one tick for this notable: it is on or off. The game has a clock.",
+   "versions": [
+    {
+     "ask": "PoB shows that Heart of Destruction holds {wh.hitDps % w.hitDps|0} of her Hit DPS. What does this number leave out?",
+     "steps": [
+      "Read the text of Heart of Destruction.",
+      "Look for the number of seconds."
+     ],
+     "key": "It leaves out the time. Convergence comes “no more than once every 8 seconds”, and it lasts 4 seconds. So she has it for about a half of the fight. PoB counts it all the time, because its tick is on. The real gain over a long fight is about a half of what PoB shows. Against normal and magic enemies she never gets it, because it needs a hit on a unique enemy. A full answer names the 8 seconds, and says that PoB counts it all the time."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Use the same two halves for a notable that you do not know.",
+   "versions": [
+    {
+     "ask": "Import the Arc build. Read the notable Inevitable Judgement, and take it out. What does it give, and what does it need?",
+     "steps": [
+      "Import the build, and read the notable in the Tree tab.",
+      "Click it, and read Hit DPS.",
+      "Look at the critical strike chance."
+     ],
+     "key": "It gives critical strikes that ignore the elemental resistances of enemies. Without it Hit DPS falls by {ai.hitDps % a.hitDps}. It needs critical strikes, so it needs a high critical strike chance. This build has {a.critChance|0}%. A build with a low chance would get much less, because its other hits only penetrate 10%. It also needs elemental damage. A full answer has one “gives”, one “needs” and the number."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write one “gives” and one “needs” for each ascendancy notable of your character.",
+  "rule": "In the game, watch if the need really happens in a fight."
+ },
+ "facts": [
+  {
+   "number": "4",
+   "from": "poedb, Heart of Destruction: Convergence lasts 4 seconds"
+  },
+  {
+   "number": "6",
+   "from": "The text of Unwavering Crusade"
+  },
+  {
+   "number": "8",
+   "from": "The text of Heart of Destruction"
+  },
+  {
+   "number": "10",
+   "from": "The text of Inevitable Judgement"
+  },
+  {
+   "number": "25",
+   "from": "The text of Unwavering Crusade"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "97",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Guardian",
+   "url": "https://poedb.tw/us/Guardian"
+  },
+  {
+   "name": "poedb: Elementalist",
+   "url": "https://poedb.tw/us/Elementalist"
+  },
+  {
+   "name": "poedb: Heart of Destruction",
+   "url": "https://poedb.tw/us/Heart_of_Destruction"
+  },
+  {
+   "name": "Ten builds from the ladder",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/cases/README.md"
+  }
+ ],
+ "options": [
+  "Wrath Aura"
+ ],
+ "pictures": [
+  {
+   "name": "Heart of Destruction",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PendulumOfDestruction.webp",
+   "alt": "Heart of Destruction"
+  },
+  {
+   "name": "Mastermind of Discord",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Elementalist/PrimevalForce.webp",
+   "alt": "Mastermind of Discord"
+  },
+  {
+   "name": "Wrath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Wrath.webp",
+   "alt": "The skill gem Wrath"
+  },
+  {
+   "name": "Arc",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Arc.webp",
+   "alt": "The skill gem Arc"
+  }
+ ]
+}
