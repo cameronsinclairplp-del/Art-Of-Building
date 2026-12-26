@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section is on the site with its five topics, and it has no lesson yet. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -25,7 +25,7 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 21: the base of the SSF section: engine readings, checks, and the section in the site.
+Step 22: the nine stage builds of the SSF course character.
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -37,14 +37,20 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 21: items 1 to 7 are done. What is left: a test lesson of the section from start to end, then the finish line.
+Step 21 is finished. Step 22 has not started.
 
 ## The SSF section
-A design session wrote the plan on 26/12/2026. No lesson of the section exists yet.
+A design session wrote the plan on 26/12/2026. Step 21 made the base. No lesson of the section exists yet.
 - The spec is docs/SSF.md. The plan is docs/plan/ssf-README.md, ssf-1.md to ssf-5.md and ssf-cases.md: 33 lessons in five topics, S1 to S5, and three case studies. Decisions 0006 to 0010 are in docs/adr/.
 - The learner chose on 26/12/2026: true SSF, a separate section, the guide's stages with the level 95 character as the end target, "craft now, farm first, or wear something else", item sources when the build needs them, case studies of this skill from the SSF ladder, and a run-through of about eight sessions.
 - builds/source/ssf-guide.xml is the guide's file: 19 trees, 15 skill sets and 18 item sets, on the 3.30 tree. builds/source/ssf-level95.xml is the end target. tools/ssf/level95/ holds its item texts, each checked against a hash of the source.
-- `bash tools/ssf/prove.sh` prints SSF PROOF READY. It makes a stage build of level 24 by script, reads minion numbers in a new engine, and works out the odds of an Orb of Alteration. tools/ci/check.sh does not run it yet: step 21 adds it.
+- `bash tools/ssf/prove.sh` prints SSF PROOF READY. It makes a stage build of level 24 by script, reads minion numbers in a new engine, and proves the craft odds. tools/ci/check.sh runs it.
+- The reading `minion` is in every run whose main skill is a minion skill. `["odds", method, base, item level, "Prefix" or "Suffix", text]` gives the odds of a craft. Both are in tools/engine/engine.lua, and docs/PATTERNS.md says how a lesson uses them.
+- Craft of Exile, read in a browser of the session on 26/12/2026: Chaos Orb, Prophecy Wand, item level 84, "+1 to Level of all Lightning Spell Skill Gems": 0.947%, 1 in 106. The engine script gives 0.903%, 1 in 111. That is 4.7% lower, and 15% is allowed. No other method for a rare item was compared with the site: an essence and a jewel only follow the same simulation.
+- The topics and case studies of the section are under "ssf" in content/course.json. A lesson is content/S1.1.json, a case study is content/cases/SC1.json, and a deck is public/decks/S1-ssf-thinking.txt. `npm run walk -- S1.1 SC1 TS1` walks a lesson, a case study and a topic check.
+- `npm run check` stops a price, a trade link and "buy" in an SSF lesson, case study or deck. It breaks eight copies of a lesson and three of a case study to prove it. A count such as "54 Orbs of Alteration" passes.
+- content/ssf-options.json holds the Configuration options of the section: three so far. Step 22 adds the ones that tools/engine/ticks.lua finds.
+- The Glossary page takes the words under "SSF section words" from GLOSSARY.md. When a lesson explains the same word, the text of the lesson takes its place.
 - A lesson line with "(test)" has an input that no engine run has tried. "(confirm)" is a fact to read on poedb. Step 23 clears both.
 - The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/ before step 25, because the builds pages of poe.ninja do not open in a cloud session.
 - The maxroll pages do not open by page fetch. The guide and both files were read in the learner's Chrome.
@@ -89,6 +95,7 @@ A design session wrote the plan on 26/12/2026. No lesson of the section exists y
 - Step 18: the 14 Quizlet decks in public/decks/ (60 to 90 cards each), and one broken source link in lesson 8.2.
 - Step 19: 14 test learners did 102 lessons and ten case studies. docs/test-report.md has 109 wrong, 99 unclear and 11 too hard. No lesson changed.
 - Step 20: every fault of docs/test-report.md is repaired, one commit for each lesson. 102 lessons, ten case studies, 14 topic checks and both exams are live.
+- Step 21: the base of the SSF section: the readings `minion` and `odds`, the section in the site with its colours, words and "My SSF plan", and a check that stops trade in it.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -283,3 +290,8 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 24/12/2026, step 20, topics 9 to 11: 9.4 question 5 puts the Gloves first, because the wand needs more Intelligence. In 10.8 a corruption takes the old implicit modifier away, so all its numbers are new, and the gem gains more than the wand. In 10.7 and 11.3 a new line takes the place of an old one, because an item holds only so many prefixes and suffixes.
 - 24/12/2026, step 20, topics 12 to 14: the title of 12.3 is now "Shaper, Sirus and Atziri", because the lesson has no Venarius hit. 12.1 question 5 uses the Diamond Flask in the place of Arcane Surge. 13.5 swaps whole branches, so the points fit. 14.2 question 5 now says yes to Focused Channelling, because it counts three seconds of channelling.
 - 24/12/2026, step 20, the walk: "Topic check 1" also matched topic checks 10 to 14, so the walk stopped there. It now needs the exact name.
+- 26/12/2026, step 21: the count of modifiers on a rare item is 4, 5 or 6 in the ratio 8 to 3 to 1, and 3 or 4 on a jewel (65% and 35%). These are the counts in the calculator of Craft of Exile. An essence below Screaming also limits the other modifiers to a level (poedb).
+- 26/12/2026, step 21: an answer that comes from `odds` passes within 15% on the page, as docs/SSF.md says. Every other number stays at 2%.
+- 26/12/2026, step 21: a warm-up stays inside its part: an SSF lesson asks an old SSF question, and topics 1 to 14 ask their own.
+- 26/12/2026, step 21: "My SSF plan" is a second list on the page "My build guide". The main "Continue" never opens an SSF lesson.
+- 26/12/2026, step 21: `npm run walk` opens the SSF page and the section on Home too. A temporary SSF lesson, case study and topic check passed the walk in light and in dark. They are not in the repo.
