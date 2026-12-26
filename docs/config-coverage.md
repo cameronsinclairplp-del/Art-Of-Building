@@ -107,7 +107,32 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-0 of 3 options have a lesson.
+0 of 14 options have a lesson.
+
+### General
+
+| Option | Lesson |
+| - | - |
+| Resistance penalty | none yet |
+| Ailment calculation mode | none yet |
+| Disable EHP gain when hit | none yet |
+
+### Map and curses on you
+
+| Option | Lesson |
+| - | - |
+| Frostbite | none yet |
+
+### In combat
+
+| Option | Lesson |
+| - | - |
+| Endurance Charges | none yet |
+| Feeding Frenzy active | none yet |
+| Minions use Frenzy Charges | none yet |
+| Minion Died Recently | none yet |
+| Summoned Minions | none yet |
+| Animating Lingering Blades | none yet |
 
 ### On the enemy
 
@@ -121,3 +146,4 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Option | Lesson |
 | - | - |
 | Boss | none yet |
+| Chaos Resistance | none yet |
