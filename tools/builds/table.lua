@@ -10,7 +10,7 @@ return function(list, L)
   add("`bash tools/builds/make.sh` makes all 14 builds, their numbers and this page. Do not write here by hand: change tools/builds/defs.lua.")
   add("`bash tools/builds/check.sh` loads the 14 codes in a new engine and compares them with this page. It must print BUILDS READY.")
   add("")
-  add("Folders: builds/practice/ holds the 14 builds, builds/cases/ the ten real characters, and builds/source/ the three start points.")
+  add("Folders: builds/practice/ holds the 14 builds, builds/cases/ the ten real characters, builds/ssf/ the nine stages of the SSF course character, and builds/source/ the start points.")
   add("")
   add("## What each build is for")
   add("")
@@ -61,7 +61,10 @@ return function(list, L)
       end
     end
   end
-  local f = assert(io.open(L.aob .. "/builds/README.md", "w")); f:write(table.concat(out, "\n") .. "\n"); f:close()
+  -- tools/ssf/table.lua writes the part after this line, so keep it.
+  local f = assert(io.open(L.aob .. "/builds/README.md")); local before = f:read("*a"); f:close()
+  local ssf = before:find("\n# SSF stage builds\n", 1, true)
+  f = assert(io.open(L.aob .. "/builds/README.md", "w")); f:write(table.concat(out, "\n") .. "\n" .. (ssf and before:sub(ssf) or "")); f:close()
 
   -- marking/repairs.md: the fault and the repair of the three broken builds. The learner does not see it before he answers.
   out = {}
