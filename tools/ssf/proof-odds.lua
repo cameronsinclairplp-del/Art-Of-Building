@@ -1,18 +1,12 @@
 -- Proof for the SSF section: a script works out craft odds from PoB's modifier weights, and they match Craft of Exile.
--- One Orb of Alteration on a magic item. Half of the results hold one modifier, drawn from all prefixes and suffixes together.
--- The other half hold one prefix and one suffix. So the chance of one prefix is 0.5 * w / (Wp + Ws) + 0.5 * w / Wp.
+-- It uses the reading "odds" of tools/engine/engine.lua, the same one that a lesson uses. The formula and the simulation stand there.
 local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
 E.load(aob .. "/builds/practice/level-36.xml")
-local function alteration(base, ilvl, text)
-  local p, s = E.pool(base, ilvl, "Prefix", text), E.pool(base, ilvl, "Suffix", "")
-  local chance = 0.5 * p.weight / (p.total + s.total) + 0.5 * p.weight / p.total
-  return { share = p.share, chance = chance * 100, tries = 1 / chance }
-end
 local bad = 0
 -- tool is the chance that the Craft of Exile calculator gave on 23/12/2026. content/11.1.json holds both readings.
 local function check(base, ilvl, text, tool, tries)
-  local r = alteration(base, ilvl, text)
+  local r = E.odds("Orb of Alteration", base, ilvl, "Prefix", text)
   local line = string.format("%-17s item level %2d: Type %% %.3f, chance %.3f%%, 1 in %.0f", base, ilvl, r.share, r.chance, r.tries)
   if tool then
     local off = (r.chance / tool - 1) * 100
@@ -29,4 +23,20 @@ check("Iron Hat", 14, "+1 to Level of all Minion Skill Gems", nil, 53.9)
 check("Iron Hat", 24, "+1 to Level of all Minion Skill Gems", nil, 91.8)
 check("Iron Circlet", 14, "+1 to Level of all Minion Skill Gems", nil, 62.0)
 check("Iron Circlet", 24, "+1 to Level of all Minion Skill Gems", nil, 107.6)
+-- Methods that make a rare item, against a reading of the Craft of Exile calculator. It read 0.947% on 24/12/2026 and again on 26/12/2026.
+local function rare(what, r, tool)
+  local off = (r.chance / tool - 1) * 100
+  local ok = math.abs(off) <= 15
+  if not ok then bad = bad + 1 end
+  print(string.format("%s%-58s chance %.3f%%, 1 in %.1f | expected %.3f%%, the script differs by %+.1f%%", ok and "" or "WRONG ", what, r.chance, r.tries, tool, off))
+end
+local spell = "+1 to Level of all Lightning Spell Skill Gems"
+local chaos = E.odds("Chaos Orb", "Prophecy Wand", 84, "Prefix", spell)
+rare("Chaos Orb, Prophecy Wand, item level 84", chaos, 0.947)
+-- The same call twice gives the same number, because the seed is fixed.
+local function same(what, a, b) if a ~= b then bad = bad + 1; print("WRONG " .. what .. ": " .. a .. " and " .. b) else print("pass  " .. what) end end
+same("two runs of the simulation give one number", chaos.chance, E.odds("Chaos Orb", "Prophecy Wand", 84, "Prefix", spell).chance)
+same("an Orb of Alchemy has the odds of a Chaos Orb", chaos.chance, E.odds("Orb of Alchemy", "Prophecy Wand", 84, "Prefix", spell).chance)
+-- An essence always gives its own modifier. That modifier takes one of the places, so another prefix gets rarer.
+same("an essence always gives its modifier", E.odds("Weeping Essence of Greed", "Iron Hat", 24, "Prefix", "+(31-45) to maximum Life").chance, 100)
 print(bad == 0 and "ODDS READY" or "ODDS NOT READY")

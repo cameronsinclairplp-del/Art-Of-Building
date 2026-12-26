@@ -20,7 +20,9 @@ export function show(n, f) {
 export function look(path, runs) {
   if (/^-?[\d.]+$/.test(path)) return Number(path);
   let v = runs;
-  for (const p of path.split('.')) v = v?.[p];
+  const [run, ...rest] = path.split('.');
+  if (rest[0] === 'minion' && runs[run] && !runs[run].minion) throw new Error(`the main skill of the run "${run}" is no minion skill, so "${path}" has no number`);
+  for (const p of [run, ...rest]) v = v?.[p];
   if (typeof v !== 'number') throw new Error(`no number for "${path}"`);
   return v;
 }
@@ -44,5 +46,7 @@ export function read(s) {
   const m = /^(-?[\d.]+)([km]?)%?$/.exec(String(s).replace(/[,\s]/g, '').toLowerCase());
   return m ? parseFloat(m[1]) * ({k: 1e3, m: 1e6}[m[2]] || 1) : NaN;
 }
-// PoB numbers pass within 2%. A zero must be a zero.
-export const near = (v, answer) => (answer === 0 ? v === 0 : Math.abs(v / answer - 1) <= 0.02);
+// PoB numbers pass within 2%. A zero must be a zero. A cost in materials passes within 15%, because it comes from odds (docs/SSF.md).
+export const near = (v, answer, within = 2) => (answer === 0 ? v === 0 : Math.abs(v / answer - 1) <= within / 100);
+export const isOdds = path => /\.odds\./.test(path);
+export const WITHIN_ODDS = 15;

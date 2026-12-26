@@ -1,18 +1,8 @@
 -- Proof for the SSF section: a new engine loads a build and reads the numbers of a minion build.
--- "minion" below is the new reading that step 21 moves into tools/engine/engine.lua and answers.lua.
+-- It uses the reading "minion" of tools/engine/engine.lua, the same one that a lesson uses.
 local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
-local function minion()
-  local o = build.calcsTab.mainOutput
-  local skill, m = build.calcsTab.mainEnv.player.mainSkill, o.Minion
-  if not m then return nil end
-  return {
-    name = skill.minion and skill.minion.minionData and skill.minion.minionData.name, skill = skill.activeEffect.grantedEffect.name, gemLevel = skill.activeEffect.level,
-    limit = o.ActiveMinionLimit or 0, hitDps = m.TotalDPS, poisonDps = m.TotalPoisonDPS or 0, combinedDps = m.CombinedDPS, hitsPerSecond = m.Speed,
-    poisonChance = m.PoisonChance or 0, poisonStacks = m.PoisonStacks or 0, poisonDuration = m.PoisonDuration or 0, life = m.Life, energyShield = m.EnergyShield or 0,
-    resist = { fire = m.FireResist, cold = m.ColdResist, lightning = m.LightningResist, chaos = m.ChaosResist },
-  }
-end
+local minion = E.minion
 local bad = 0
 local function near(what, got, want) if math.abs(got / want - 1) > 0.02 then bad = bad + 1; print("WRONG " .. what .. ": " .. tostring(got) .. ", expected " .. want) else print(string.format("pass  %-58s %10.1f", what, got)) end end
 

@@ -117,31 +117,146 @@ function M.customOff()
   build.configTab:BuildModList(); refresh()
 end
 
+local function plain(base, itemLevel, influence)
+  local item = new("Item"):Item("Rarity: MAGIC\nUntitled\n" .. base .. "\nItem Level: " .. itemLevel .. "\n" .. (influence and influence ~= "" and influence .. " Item\n" or ""))
+  assert(item.base, "PoB has no item base called " .. tostring(base))
+  return item
+end
+-- All lines of a modifier. Some modifiers have two.
+local function whole(mod) return table.concat(mod, " / ") end
+-- The modifiers that can roll on an item, in a fixed order: { id, w, text, whole, group, kind }. w is the weight. The Fossil modifiers are left out.
+local function rolls(item, itemLevel)
+  local list = {}
+  for id, mod in pairs(item.affixes) do
+    if (mod.type == "Prefix" or mod.type == "Suffix") and (mod.level or 1) <= itemLevel and not id:find("^Delve") then
+      local w = item:GetModSpawnWeight(mod)
+      if w > 0 then list[#list + 1] = { id = id, w = w, text = mod[1], whole = whole(mod), group = mod.group, kind = mod.type, tags = mod.modTags or {} } end
+    end
+  end
+  table.sort(list, function(a, b) if a.w ~= b.w then return a.w > b.w end return a.id < b.id end)
+  return list
+end
 -- The modifiers that basic currency can give to an item base at one item level. kind is "Prefix" or "Suffix".
 -- PoB also lists the modifiers that only a fossil gives. Their names start with "Delve", and this leaves them out.
 -- want is the text of one modifier, or "" for the whole list alone. The answer holds its weight and its share of the total, in per cent.
 -- influence is one of "Shaper", "Elder", "Crusader", "Redeemer", "Hunter", "Warlord". tag counts only the modifiers with that tag.
 function M.pool(base, itemLevel, kind, want, influence, tag)
-  local item = new("Item"):Item("Rarity: MAGIC\nUntitled\n" .. base .. "\nItem Level: " .. itemLevel .. "\n" .. (influence and influence ~= "" and influence .. " Item\n" or ""))
-  assert(item.base, "PoB has no item base called " .. tostring(base))
-  local weights, total, mine, groups, seen = {}, 0, nil, 0, {}
-  for id, mod in pairs(item.affixes) do
+  local list, total, mine, groups, seen, at = {}, 0, nil, 0, {}, 0
+  for _, mod in ipairs(rolls(plain(base, itemLevel, influence), itemLevel)) do
     local tagged = not tag
-    for _, t in ipairs(tag and mod.modTags or {}) do if t == tag then tagged = true end end
-    if mod.type == kind and (mod.level or 1) <= itemLevel and not id:find("^Delve") and tagged then
-      local w = item:GetModSpawnWeight(mod)
-      if w > 0 then
-        total = total + w; weights[#weights + 1] = { w = w, id = id, mine = mod[1] == want }
-        if not seen[mod.group] then seen[mod.group] = true; groups = groups + 1 end
-        if mod[1] == want then mine = w end
-      end
+    for _, t in ipairs(tag and mod.tags or {}) do if t == tag then tagged = true end end
+    if mod.kind == kind and tagged then
+      total = total + mod.w; list[#list + 1] = mod.w
+      if not seen[mod.group] then seen[mod.group] = true; groups = groups + 1 end
+      if mod.text == want then mine = mod.w; at = #list end
     end
   end
   assert(mine or want == "", "no modifier with the text: " .. tostring(want))
-  table.sort(weights, function(a, b) if a.w ~= b.w then return a.w > b.w end return a.id < b.id end)
-  local list, at = {}, 0
-  for i, x in ipairs(weights) do list[i] = x.w; if x.mine then at = i end end
   return { count = #list, groups = groups, total = total, weight = mine, share = mine and mine / total * 100, weights = list, at = at }
+end
+
+-- The odds of one modifier from one try of a craft: M.odds("Orb of Alteration", "Iron Hat", 14, "Prefix", "+1 to Level of all Minion Skill Gems").
+-- want is the text of a modifier, or a list of texts. Any modifier of the list is a hit, so a list of tiers gives "this tier or better".
+-- A modifier with two lines needs both of them, with " / " between them.
+-- on is a list of the modifiers that the magic item already has. Only the Regal Orb needs it. extra is an influence, as in M.pool.
+-- It gives chance (in percent), tries (the average count of the currency), weight and share (the weight as a percent of its kind).
+-- A magic item: half of the results hold one modifier, drawn from all prefixes and suffixes together. The other half hold one of each.
+-- A rare item: a simulation with a fixed seed, so two computers give the same number. It draws the count of modifiers, then each modifier by weight.
+-- The counts are the ones of the Craft of Exile calculator: 4, 5 or 6 modifiers in the ratio 8 to 3 to 1. A jewel has 3 or 4, and two of each kind at most.
+local COUNTS = { [6] = { { 4, 8 / 12 }, { 5, 3 / 12 }, { 6, 1 / 12 } }, [4] = { { 3, 0.65 }, { 4, 0.35 } } }
+-- A low essence also limits the other modifiers of the result to a level. Source: poedb, Essence.
+local ESSENCE_LEVEL = { Whispering = 35, Muttering = 45, Weeping = 60, Wailing = 75 }
+local TRIES = 20000
+local function essence(name, item)
+  for _, e in pairs(build.data.essences) do
+    if e.name == name then
+      local id = assert(e.mods[item.base.type], name .. " gives no modifier on " .. tostring(item.base.type))
+      local mod = build.data.itemMods.Item[id]
+      return { whole = whole(mod), group = mod.group, kind = mod.type }
+    end
+  end
+end
+-- given is the modifier that an essence always gives.
+local function rare(list, hit, limit, given)
+  local seed = 20261226
+  local function random() seed = seed * 16807 % 2147483647; return seed / 2147483647 end
+  local all, inGroup = { Prefix = 0, Suffix = 0 }, { Prefix = {}, Suffix = {} }
+  for _, m in ipairs(list) do all[m.kind] = all[m.kind] + m.w; inGroup[m.kind][m.group] = (inGroup[m.kind][m.group] or 0) + m.w end
+  local sum = 0
+  for _ = 1, TRIES do
+    local r, count = random(), nil
+    for _, c in ipairs(COUNTS[limit]) do count = c[1]; r = r - c[2]; if r <= 0 then break end end
+    local left, used, taken, miss = { Prefix = all.Prefix, Suffix = all.Suffix }, { Prefix = 0, Suffix = 0 }, {}, 1
+    local function take(m)
+      used[m.kind] = used[m.kind] + 1; taken[m.group] = true
+      for kind, w in pairs(left) do left[kind] = used[kind] >= limit / 2 and 0 or w - (inGroup[kind][m.group] or 0) end
+    end
+    if given then take(given) end
+    for _ = given and 2 or 1, count do
+      -- The hits do not need luck: each draw adds its own chance of a hit, and the simulation goes on with a modifier that is no hit.
+      local total, mine = left.Prefix + left.Suffix, 0
+      for _, m in ipairs(hit) do if not taken[m.group] and left[m.kind] > 0 then mine = mine + m.w end end
+      if total <= 0 or mine >= total then miss = total > 0 and 0 or miss; break end
+      miss = miss * (1 - mine / total)
+      local at, pick = random() * (total - mine), nil
+      for _, m in ipairs(list) do
+        if not m.hit and not taken[m.group] and left[m.kind] > 0 then pick = m; at = at - m.w; if at <= 0 then break end end
+      end
+      take(pick)
+    end
+    sum = sum + 1 - miss
+  end
+  return sum / TRIES
+end
+function M.odds(method, base, itemLevel, kind, want, on, extra)
+  local item = plain(base, itemLevel, extra)
+  local limit = item.base.type == "Jewel" and 4 or 6
+  local given = method:find("Essence of ") and assert(essence(method, item), "PoB has no essence called " .. method)
+  local list = rolls(item, math.min(itemLevel, given and ESSENCE_LEVEL[method:match("^%S+")] or itemLevel))
+  local wanted, hit, weight, total = {}, {}, 0, { Prefix = 0, Suffix = 0 }
+  for _, text in ipairs(type(want) == "table" and want or { want }) do wanted[text] = "open" end
+  for _, m in ipairs(list) do
+    total[m.kind] = total[m.kind] + m.w
+    if m.kind == kind and wanted[m.whole] then m.hit = true; hit[#hit + 1] = m; weight = weight + m.w; wanted[m.whole] = "found" end
+  end
+  local sure = given and given.kind == kind and wanted[given.whole]
+  for text, state in pairs(wanted) do assert(state == "found" or sure and text == given.whole, "no " .. kind .. " with the text: " .. text) end
+  local chance
+  if sure then chance = 1
+  elseif method == "Orb of Alteration" or method == "Orb of Transmutation" then chance = 0.5 * weight / (total.Prefix + total.Suffix) + 0.5 * weight / total[kind]
+  elseif method == "Orb of Augmentation" then chance = weight / total[kind]
+  elseif method == "Regal Orb" then
+    local taken, open, mine = {}, 0, 0
+    for _, text in ipairs(on or {}) do
+      local found
+      for _, m in ipairs(list) do if m.whole == text then found = true; taken[m.group] = true end end
+      assert(found, "no modifier with the text: " .. text)
+    end
+    for _, m in ipairs(list) do if not taken[m.group] then open = open + m.w; if m.hit then mine = mine + m.w end end end
+    chance = mine / open
+  elseif method == "Chaos Orb" or method == "Orb of Alchemy" or given then
+    assert(not item.base.flask, "a flask cannot be rare")
+    chance = rare(list, hit, limit, given)
+  else error("no odds for: " .. method) end
+  assert(chance > 0, "this craft cannot give the modifier")
+  return { chance = chance * 100, tries = 1 / chance, weight = weight, share = weight / total[kind] * 100 }
+end
+
+-- The numbers of one minion of the main skill, and limit: how many she can have at one time. It gives nil when the main skill is no minion skill.
+-- all is the Combined DPS of one minion times limit, for a sum or a bar. A text must say both numbers. See docs/SSF.md.
+function M.minion()
+  local o = build.calcsTab.mainOutput
+  local skill, m = build.calcsTab.mainEnv.player.mainSkill, o.Minion
+  if not m then return nil end
+  local limit = o.ActiveMinionLimit or 0
+  return {
+    name = skill.minion and skill.minion.minionData and skill.minion.minionData.name, skill = skill.activeEffect.grantedEffect.name, gemLevel = skill.activeEffect.level,
+    limit = limit, hitDps = m.TotalDPS, poisonDps = m.TotalPoisonDPS or 0, combinedDps = m.CombinedDPS, all = (m.CombinedDPS or 0) * limit, hitsPerSecond = m.Speed,
+    poisonChance = m.PoisonChance or 0, poisonStacks = m.PoisonStacks or 0, poisonDuration = m.PoisonDuration or 0, life = m.Life, energyShield = m.EnergyShield or 0,
+    resist = { fire = m.FireResist, cold = m.ColdResist, lightning = m.LightningResist, chaos = m.ChaosResist },
+    -- With Blood Magic her life pays for the skill. M.stats has the same two numbers for mana.
+    lifeCostPerSecond = o.LifePerSecondCost or 0, lifeRegenPerSecond = o.LifeRegenRecovery or 0,
+  }
 end
 
 function M.takeOff(slot) assert(build.itemsTab.slots[slot], "no slot: " .. slot):SetSelItemId(0); refresh() end

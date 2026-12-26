@@ -39,9 +39,11 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite, chain, gemLine, weight, filled, gemData
+    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
+      -- "odds" changes nothing. It reads the odds of one craft: ["odds", "Orb of Alteration", "Iron Hat", 14, "Prefix", "the text of one modifier"].
+      -- The run then has odds.chance in percent, and odds.tries, the average count of the currency. engine.lua says which methods it knows.
       -- "line" changes nothing. It reads the number of a modifier on an item: ["line", "Belt", "to Lightning Resistance"].
       -- "gemLine" changes nothing. It reads a number of a line on a gem: ["gemLine", "Added Lightning Damage", "Lightning Damage", 2] is the second number.
       -- "ignite" changes nothing. It reads what goes into the ignite: ["ignite"].
@@ -49,6 +51,7 @@ for _, job in ipairs(jobs) do
       if step[1] == "ignite" then ignite = true
       elseif step[1] == "chain" then chain = step[2] or "Lightning"
       elseif step[1] == "pool" then pool = E.pool(unpack(step, 2))
+      elseif step[1] == "odds" then odds = E.odds(unpack(step, 2))
       elseif step[1] == "line" then line = E.line(unpack(step, 2))
       elseif step[1] == "gemLine" then gemLine = E.gemLine(unpack(step, 2))
       -- These three change nothing: ["weight", "Ring 1", "+70 to maximum Life"], ["filled"] and ["gemData", "Spark"].
@@ -64,6 +67,8 @@ for _, job in ipairs(jobs) do
     s.pool, s.line, s.inIgnite, s.gemLine = pool, line, ignite and inIgnite(o) or nil, gemLine
     s.chain = chain and E.chain(chain) or nil
     s.weight, s.filled, s.gemData = weight, filled and E.filled() or nil, gemData
+    -- odds is for a craft. minion is the reading of a minion skill, and every run of such a skill has it.
+    s.odds, s.minion = odds, E.minion()
     -- The numbers in the boxes of the Configuration tab.
     s.config = {}
     for name, v in pairs(build.configTab.input) do if type(v) == "number" then s.config[name] = v end end
