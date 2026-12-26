@@ -384,7 +384,8 @@ function L.sockets()
     for i, g in ipairs(groups) do
       for _, gem in ipairs(g.gemList) do sockets[#sockets + 1] = { color = ({ "R", "G", "B", "W" })[gem.gemData.grantedEffect.color], group = i - 1 } end
     end
-    assert(#sockets <= item.base.socketLimit, slot .. " has " .. #sockets .. " gems, and room for " .. tostring(item.base.socketLimit))
+    local limit = item.base.socketLimit or item.baseName == "Unset Ring" and 1 or 0
+    assert(#sockets <= limit, slot .. " has " .. #sockets .. " gems, and room for " .. limit)
     item.sockets = sockets
     item:BuildAndParseRaw(); item:NormaliseQuality(); item:BuildModList()
   end
