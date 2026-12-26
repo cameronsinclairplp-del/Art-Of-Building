@@ -7,7 +7,7 @@ Read this file, then HANDOFF.md, then "In every step" and your own step in docs/
 1. Run `git fetch origin '+refs/heads/*:refs/remotes/origin/*'`, then `git branch -r --no-merged origin/main`. If a claude/ branch holds work that main does not have, merge it into your branch first.
 2. HANDOFF.md names the next step, and where that step is. docs/STEPS.md has its settings, its work and its finish line.
 3. Compare your model with the step. If it is a different model, stop and say which one to choose. Change nothing.
-4. Do that step only. Do the work in this session. Start no workflow and no subagent, except in step 19.
+4. Do that step only. Do the work in this session. Start no workflow and no subagent, except in steps 19 and 28.
 5. Commit and push after each numbered item and each lesson, and write its number under "Where the step is". A stopped session then loses nothing.
 6. Push to main or to your own claude/ branch. GitHub brings the work into main, checks it and publishes it. Open no pull request.
 7. At the finish line, update HANDOFF.md, push, and run `bash tools/ci/live.sh`. End with the short message that "In every step" describes: what is done, then the "Next session" block. Do not wait for the learner's test or approval.
@@ -33,6 +33,7 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `bash tools/engine/run.sh tools/builds/exam.lua`: proves the reference build of exam 1. It must print EXAM READY. `WRITE=1` makes it again
 - `bash tools/builds/mark.sh 1 code.txt`: reads the marks of exam 1 or 2 from a build code. docs/EXAMS.md says how to mark
 - `bash tools/engine/run.sh tools/engine/one-hit.lua`: writes docs/pob-map/one-hit.md. It must print ONE HIT READY
+- `bash tools/ssf/prove.sh`: the three proofs of the SSF section (docs/SSF.md). It must print SSF PROOF READY
 - `bash tools/ci/check.sh`: the same check that GitHub runs. It must print READY TO PUBLISH
 - `bash tools/ci/live.sh`: waits for the live site, 30 minutes at most. It must print LIVE
 - `npm run answers`: works out every answer in the engine, and writes marking/ and docs/config-coverage.md
