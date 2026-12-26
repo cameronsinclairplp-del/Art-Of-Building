@@ -14,6 +14,7 @@ bash tools/ssf/prove.sh > /tmp/aob-ssf.txt 2>&1 & ssf=$!
 npm ci --no-audit --no-fund || stop "npm ci failed. Is package-lock.json in the repo?"
 wait $cases; grep "CASES READY" /tmp/aob-cases.txt || { cat /tmp/aob-cases.txt; stop "check-cases.lua did not print CASES READY."; }
 wait $builds; grep "BUILDS READY" /tmp/aob-builds.txt || { cat /tmp/aob-builds.txt; stop "tools/builds/check.sh did not print BUILDS READY."; }
+grep "STAGES READY" /tmp/aob-builds.txt || { cat /tmp/aob-builds.txt; stop "tools/builds/check.sh did not print STAGES READY."; }
 wait $ssf; grep "SSF PROOF READY" /tmp/aob-ssf.txt || { cat /tmp/aob-ssf.txt; stop "tools/ssf/prove.sh did not print SSF PROOF READY."; }
 
 bash tools/engine/run.sh tools/builds/exam.lua 2>&1 | tee /tmp/aob-exam.txt | grep "EXAM READY" || { cat /tmp/aob-exam.txt; stop "tools/builds/exam.lua did not print EXAM READY."; }

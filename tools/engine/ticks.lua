@@ -1,8 +1,10 @@
--- Shows which Configuration options move the numbers of a case build.
--- It clears one option at a time. An option in the list needs a cause in the build.
--- Start it with: CASE=01-penance-brand bash tools/engine/run.sh tools/engine/ticks.lua
+-- Shows which Configuration options move the numbers of a case build or of an SSF stage build.
+-- For a case build it clears one option at a time. An option in the list needs a cause in the build.
+-- For a stage build it sets one option at a time, because a stage has no tick: every option that PoB offers for this build.
+-- Start it with: CASE=01-penance-brand bash tools/engine/run.sh tools/engine/ticks.lua     or: BUILD=ssf-36 bash tools/engine/run.sh tools/engine/ticks.lua
 local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
+if os.getenv("BUILD") then return dofile(aob .. "/tools/ssf/options.lua")(E, os.getenv("BUILD")) end
 local case
 for _, c in ipairs(dofile(aob .. "/builds/cases/cases.lua")) do if c.id == os.getenv("CASE") then case = c end end
 assert(case, "set CASE to an id from builds/cases/cases.lua")
