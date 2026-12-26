@@ -37,7 +37,7 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 20 is finished. Step 21 has not started.
+Step 21: items 1 to 7 are done. What is left: a test lesson of the section from start to end, then the finish line.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. No lesson of the section exists yet.

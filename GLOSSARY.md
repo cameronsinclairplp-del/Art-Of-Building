@@ -92,12 +92,15 @@ _Avoid_: enabler, build-around, centrepiece
 Lightning Tendrils of Eccentricity with Marylene's Fallacy on an Elementalist.
 _Avoid_: the guide, the meta build
 
+## SSF section words
+The Glossary page of the site shows these words with this text, until a lesson explains the word.
+
 **SSF section**:
 The part of the site about solo self-found play. It has its own topics, S1 to S5, and its own **Case studies**.
 _Avoid_: add-on, expansion, bonus course
 
 **SSF course character**:
-One fixed Necromancer, saved as nine **Stage builds**. She never trades. She is separate from the **Course character** and from the learner's live character.
+One fixed Necromancer, saved as nine **Stage builds**. She never trades. She is not the **Course character** of topics 1 to 14, and she is not your live character.
 _Avoid_: your Necromancer, the summoner
 
 **Stage build**:
@@ -109,7 +112,7 @@ Where an item comes from without trade: a drop, a vendor, a vendor recipe, a que
 _Avoid_: origin, drop location
 
 **Need list**:
-Three lines that the learner writes for a character: the weakest number, the thing that repairs it, and its **Item source**.
+Three lines for one character: the weakest number, the thing that repairs it, and its **Item source**.
 _Avoid_: wish list, shopping list, to-do list
 
 **Material cost**:

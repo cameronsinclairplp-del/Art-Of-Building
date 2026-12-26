@@ -6,7 +6,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Theme} from '@astryxdesign/core/theme';
 import {versionText} from '../shared/lesson.js';
 import type {Lesson, Topic, Version} from './types';
-import {course, isDone, loadLesson} from './course';
+import {allTopics, course, homeOf, isDone, loadLesson} from './course';
 import {stuckBlock} from './copy';
 import {get, set, useStore, type Answer} from './store';
 import {themes} from './themes';
@@ -15,7 +15,7 @@ import {Ask, Checked, Task} from './Question';
 import {Stuck} from './Stuck';
 
 type Part = {l: Lesson; v: Version; code: string; lessons: string[]};
-export const checked = course.topics.filter(t => t.check);
+export const checked = allTopics.filter(t => t.check);
 const mine = (t: Topic): Answer[] => t.check!.map((_, i) => get().checks[t.id]?.[i] ?? {tries: []});
 const right = (t: Topic) => mine(t).filter(a => a.mark === 'R').length;
 /** One short line on where he is with the check of a topic. */
@@ -24,7 +24,7 @@ export const checkState = (t: Topic) => { const a = mine(t), n = a.filter(x => x
 function Results({t}: {t: Topic}) {
   const a = mine(t), n = right(t), open = t.check!.flatMap((c, i) => a[i].mark ? [] : [i + 1]), todo = t.check!.flatMap((c, i) => a[i].mark === 'R' ? [] : c.lessons);
   const list = course.live.filter(l => todo.includes(l.id)), again = () => { set(s => ({checks: {...s.checks, [t.id]: []}})); location.hash = `#/check/${t.id}/1`; };
-  const skip = () => { set(s => ({done: {...s.done, ...Object.fromEntries(course.live.filter(l => l.topic === t.id && !s.done[l.id]).map(l => [l.id, Date.now()]))}})); location.hash = '#/'; };
+  const skip = () => { set(s => ({done: {...s.done, ...Object.fromEntries(course.live.filter(l => l.topic === t.id && !s.done[l.id]).map(l => [l.id, Date.now()]))}})); location.hash = homeOf(t.id); };
   if (open.length) return <Card><Heading level={2}>Not finished yet</Heading><p className="gap">Still open: question {open.join(', ')}.</p><Button label={`Go to question ${open[0]}`} variant="primary" href={`#/check/${t.id}/${open[0]}`} /></Card>;
   return n === a.length ? <Card><Heading level={2}>You can skip this topic</Heading><p className="gap">All its lessons then count as done. You can still open each one.</p><Button label="Skip the topic" variant="primary" onClick={skip} /></Card>
     : <Card><Heading level={2}>Do these lessons</Heading><ul className="lessons gap">{list.map(l => <li key={l.id}><b>{l.id}</b> <a href={`#/lesson/${l.id}`}>{l.title}</a>{isDone(l.id) && <span className="mut"> · Done before</span>}</li>)}</ul>{list.length < t.lessons.length && <p className="gap">You know the other lessons of this topic. You can leave them out.</p>}<Button label="Do the check again" onClick={again} /></Card>;

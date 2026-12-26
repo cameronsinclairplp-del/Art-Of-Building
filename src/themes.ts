@@ -1,6 +1,7 @@
-// One Astryx theme for each topic. The colours are in docs/SPEC.md, design.
+// One Astryx theme for each topic. The colours are in docs/SPEC.md, design, and in docs/SSF.md, site.
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
+import type {TopicId} from './types';
 
 // Fill, text on the fill, coloured text in light mode, coloured text in dark mode.
 const COLOURS = [
@@ -8,7 +9,8 @@ const COLOURS = [
   '#FF6482 #340812 #C62C54 #FC6E87', '#A3C614 #171E00 #5D720A #A3C614', '#5AC8FA #001E2C #017299 #5AC8FA', '#FF8A3D #2F1000 #A9510B #FF8A3D',
   '#FFDD33 #211A00 #7B6802 #FFDD33', '#34C759 #002206 #0A7B2F #34C759', '#1DB990 #002117 #03795C #1DB990', '#FF5A4F #340907 #CC2423 #FD7265',
   '#FF6AC9 #2F0922 #BE298F #FF6AC9', '#E27BF0 #290D2D #A33EB1 #E27BF0',
-].map(c => c.split(' '));
+];
+const SSF = ['#C9A66B #2A1E08 #7A5A1E #D4B47C', '#8FBF9F #0E2416 #2F6B45 #9CCBAB', '#9FB4C7 #0F1C28 #3F5F7A #A9BDCF', '#D98E73 #2E120A #9A4A2E #E09A80', '#B5B35C #23220A #6A681B #C2C06C'];
 
 const base = defineTheme({
   name: 'aob', extends: neutralTheme,
@@ -29,7 +31,9 @@ const base = defineTheme({
     card: {base: {padding: '24px'}},
   },
 });
-export const themes = [COLOURS[0], ...COLOURS].map(([fill, on, light, dark], i) => defineTheme({
-  name: `aob-${i}`, extends: base,
+const make = (id: TopicId, colours: string) => { const [fill, on, light, dark] = colours.split(' '); return defineTheme({
+  name: `aob-${id}`, extends: base,
   tokens: {'--color-accent': [fill, fill], '--color-on-accent': [on, on], '--color-text-accent': [light, dark], '--color-icon-accent': [light, dark]},
-}));
+}); };
+/** The theme of a topic by its id: 0 to 14, or S1 to S5. */
+export const themes = Object.fromEntries([...[COLOURS[0], ...COLOURS].map((c, i) => [i, make(i, c)]), ...SSF.map((c, i) => [`S${i + 1}`, make(`S${i + 1}`, c)])]) as Record<TopicId, ReturnType<typeof make>>;

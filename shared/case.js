@@ -1,5 +1,5 @@
 // Reads a case study file: its runs, its answers, and its text with the engine's numbers.
-import {fill, look, show} from './numbers.js';
+import {fill, isOdds, look, show, WITHIN_ODDS} from './numbers.js';
 import {group, rightChoice} from './lesson.js';
 
 /** Every run of a case study: "case/base", "case/noShield". */
@@ -46,7 +46,7 @@ export function packCase(c, marking) {
     see: c.see.map(s => ({label: s.label, value: t(s.value)})), steps: c.steps.map(t),
     questions: c.questions.map((q, i) => ({
       topic: q.topic, box: q.box, ask: t(q.ask), ...(q.sub ? {sub: t(q.sub)} : {}), ...(q.about ? {about: t(q.about)} : {}), steps: q.steps.map(t), hint: t(q.hint), why: q.why.map(block),
-      ...(q.answer.numbers ? {numbers: q.answer.numbers.map((n, j) => ({label: n.label, number: marking.answers[i].numbers[j]}))} : {choices: q.answer.choices.map(x => x.text), choice: marking.answers[i].choice}),
+      ...(q.answer.numbers ? {numbers: q.answer.numbers.map((n, j) => ({label: n.label, number: marking.answers[i].numbers[j], ...(isOdds(n.number) ? {within: WITHIN_ODDS} : {})}))} : {choices: q.answer.choices.map(x => x.text), choice: marking.answers[i].choice}),
     })),
     map: c.map, boxes: Object.fromEntries(Object.entries(c.boxes).map(([k, b]) => [k, {...b, value: t(b.value)}])),
     worth: c.worth.map(w => bars({...w, loss: true}, runs)), written: c.written.map(w => ({...w, ask: t(w.ask), ...(w.about ? {about: t(w.about)} : {})})),

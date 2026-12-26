@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir, availableParallelism} from 'node:os';
 import {execFile} from 'node:child_process';
 import {deflateSync} from 'node:zlib';
-import {runsOf} from '../../shared/lesson.js';
+import {isSsf, runsOf} from '../../shared/lesson.js';
 import {runsOfCase} from '../../shared/case.js';
 
 export const ROOT = join(import.meta.dirname, '../..');
@@ -14,12 +14,18 @@ export const MARKING = process.env.MARKING_DIR || join(ROOT, 'marking');
 export const json = path => JSON.parse(readFileSync(path, 'utf8'));
 export const save = (path, x) => writeFileSync(path, JSON.stringify(x, null, 1) + '\n');
 export const course = () => json(join(ROOT, 'content/course.json'));
-export const optionNames = () => Object.values(json(join(ROOT, 'content/options.json'))).flat();
-const order = id => id.split('.').reduce((a, n) => a * 100 + Number(n), 0);
+/** Topics 1 to 14, then the topics of the SSF section. */
+export const allTopics = (map = course()) => [...map.topics, ...map.ssf.topics];
+export const allCases = (map = course()) => [...map.cases, ...map.ssf.cases];
+// Two lists of Configuration options: the 72 of docs/SPEC.md, and the options that move a number of the SSF course character.
+const options = name => json(join(ROOT, 'content', name)), named = name => Object.values(options(name)).flat();
+export const optionNames = () => [...new Set([...named('options.json'), ...named('ssf-options.json')])];
+// The SSF section comes after topics 1 to 14.
+const order = id => id.replace(/^S?C?/, '').split('.').reduce((a, n) => a * 100 + Number(n), isSsf(id) ? 1000 : 0);
 /** Every live lesson, in the order of its number. content/held/ is not live. */
-export const lessons = () => readdirSync(CONTENT).filter(f => /^\d+\.\d+\.json$/.test(f)).map(f => ({file: f, lesson: json(join(CONTENT, f))})).sort((a, b) => order(a.file.slice(0, -5)) - order(b.file.slice(0, -5)));
+export const lessons = () => readdirSync(CONTENT).filter(f => /^S?\d+\.\d+\.json$/.test(f)).map(f => ({file: f, lesson: json(join(CONTENT, f))})).sort((a, b) => order(a.file.slice(0, -5)) - order(b.file.slice(0, -5)));
 /** Every live case study, in the order of its number. */
-export const cases = () => { const dir = join(CONTENT, 'cases'); return !existsSync(dir) ? [] : readdirSync(dir).filter(f => /^C\d+\.json$/.test(f)).map(f => ({file: f, study: json(join(dir, f))})).sort((a, b) => parseInt(a.file.slice(1), 10) - parseInt(b.file.slice(1), 10)); };
+export const cases = () => { const dir = join(CONTENT, 'cases'); return !existsSync(dir) ? [] : readdirSync(dir).filter(f => /^S?C\d+\.json$/.test(f)).map(f => ({file: f, study: json(join(dir, f))})).sort((a, b) => order(a.file.slice(0, -5)) - order(b.file.slice(0, -5))); };
 export const markingOf = id => { const p = join(MARKING, id + '.json'); return existsSync(p) ? json(p) : null; };
 export const buildCode = file => deflateSync(readFileSync(join(ROOT, file)), {level: 9}).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
 
@@ -68,15 +74,19 @@ export async function runAll(list) {
   return out;
 }
 
-/** docs/config-coverage.md: which lesson teaches each Configuration option. */
+/** docs/config-coverage.md: which lesson teaches each Configuration option. The SSF section has its own table, from content/ssf-options.json. */
 export function coverage(list) {
-  const lines = ['# Which lesson teaches each Configuration option', '', 'Made by "npm run answers" from the lesson files. Do not write in it.', ''];
-  let taught = 0;
-  for (const [group, names] of Object.entries(json(join(ROOT, 'content/options.json')))) {
-    lines.push(`## ${group}`, '', '| Option | Lesson |', '| - | - |');
-    for (const n of names) { const ids = list.filter(l => l.options.includes(n)).map(l => l.id); if (ids.length) taught++; lines.push(`| ${n} | ${ids.join(', ') || 'none yet'} |`); }
-    lines.push('');
-  }
-  lines.splice(3, 0, `${taught} of ${optionNames().length} options have a lesson.`);
+  const lines = ['# Which lesson teaches each Configuration option', '', 'Made by "npm run answers" from the lesson files. Do not write in it.'];
+  const table = (name, mine, level) => {
+    const all = named(name), taught = all.filter(n => mine.some(l => l.options.includes(n))).length;
+    lines.push(`${taught} of ${all.length} options have a lesson.`, '');
+    for (const [group, names] of Object.entries(options(name))) {
+      lines.push(`${level} ${group}`, '', '| Option | Lesson |', '| - | - |');
+      for (const n of names) lines.push(`| ${n} | ${mine.filter(l => l.options.includes(n)).map(l => l.id).join(', ') || 'none yet'} |`);
+      lines.push('');
+    }
+  };
+  table('options.json', list.filter(l => !isSsf(l.id)), '##');
+  lines.push('## The SSF section', ''); table('ssf-options.json', list.filter(l => isSsf(l.id)), '###');
   return lines.join('\n');
 }

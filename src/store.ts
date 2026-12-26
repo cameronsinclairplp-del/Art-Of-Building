@@ -63,11 +63,11 @@ export function restore(code: string) {
   } catch { return false; }
 }
 
-/** Reads one or more score codes, such as "3.2-RHR 3.3-RRR" or "C1-RH". */
+/** Reads one or more score codes, such as "3.2-RHR S1.1-RRR" or "C1-RH". */
 export function saveCodes(text: string, known: string[]) {
   const good: string[] = [], bad: string[] = [];
   for (const c of text.toUpperCase().split(/[\s,;]+/).filter(Boolean)) {
-    const m = /^(\d+\.\d+-[RHW]{3}|C\d+-[RHW]{2})$/.test(c) ? c.split('-') : null;
+    const m = /^(S?\d+\.\d+-[RHW]{3}|S?C\d+-[RHW]{2})$/.test(c) ? c.split('-') : null;
     if (m && known.includes(m[0])) { good.push(c); set(s => ({codes: {...s.codes, [m[0]]: m[1]}, done: {...s.done, [m[0]]: s.done[m[0]] || Date.now()}})); } else bad.push(c);
   }
   return {good, bad};

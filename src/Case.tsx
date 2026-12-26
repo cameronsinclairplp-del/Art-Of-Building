@@ -7,6 +7,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Theme} from '@astryxdesign/core/theme';
+import {caseLabel} from '../shared/lesson.js';
 import {near, read, show} from '../shared/numbers.js';
 import type {Bars as B, Block, Case as C, CaseQuestion} from './types';
 import {emptyCase, getCase, setCase, useCase, useStore} from './store';
@@ -20,7 +21,7 @@ import {Again, Ask} from './Question';
 
 const RESULTS = 14; // the topic colour of the results: "Build any skill"
 // PoB shows millions, so 5.9 passes for 5.9 million.
-const close = (v: number, a: number) => near(v, a) || (v < 1000 && (near(v * 1e3, a) || near(v * 1e6, a)));
+const close = (v: number, a: number, within?: number) => near(v, a, within) || (v < 1000 && (near(v * 1e3, a) || near(v * 1e6, a)));
 
 const Bars = ({b}: {b: B}) => <div className="barlist"><p><strong>{b.title}</strong></p>
   {b.rows.map(r => <div key={r.label} className={r.main ? 'bar main' : 'bar'}><span>{r.label}{r.note && <small>{r.note}</small>}</span><b>{r.value}</b><div className="track"><i style={{width: `${r.width}%`}} /></div></div>)}</div>;
@@ -48,7 +49,7 @@ function Answer({c, q, i, next}: {c: C; q: CaseQuestion; i: number; next: () => 
     const n = typed.map(read);
     if (n.some(Number.isNaN)) { setOdd(typed.length > 1 ? 'Type both numbers, such as 16,174 or 16.2k.' : 'Type a number, such as 16,174 or 16.2k.'); return; }
     setOdd('');
-    if (q.numbers!.every((x, j) => close(n[j], x.number))) { setCase(c.store, {tried: {...s.tried, [i]: typed}}); solve(true); } else miss(typed);
+    if (q.numbers!.every((x, j) => close(n[j], x.number, x.within))) { setCase(c.store, {tried: {...s.tried, [i]: typed}}); solve(true); } else miss(typed);
   };
   return <Card><Again ask={q.ask} /><div className="answer">
     {q.numbers ? <div className="num">{q.numbers.map((x, j) => <TextInput key={x.label} label={x.label} value={done ? show(x.number) : typed[j]} inputMode="decimal" autoComplete="off" isReadOnly={done} onChange={t => setTyped(typed.map((o, k) => (k === j ? t : o)))} onEnter={check} />)}{!done && <Button label="Check" variant="primary" onClick={check} />}</div>
@@ -73,7 +74,7 @@ function Player({c, screen}: {c: C; screen?: number}) {
   const waiting = c.questions.findIndex((_, i) => !s.done[i]), next = waiting < 0 ? last : waiting + 1;
   const topic = q?.topic ?? (n ? RESULTS : c.topic), good = c.questions.filter((_, i) => s.first[i] === true).length;
   const weak = [...new Set(c.questions.filter((x, i) => s.done[i] && s.first[i] !== true).map(x => topicName(x.topic)))];
-  const over = <><span><b>Case study {c.id.slice(1)}</b> · {n === 0 ? 'A real ladder build' : topicName(topic)}</span><nav className="prog" aria-label="Questions">{c.questions.map((_, i) => <button type="button" key={i} aria-label={`Question ${i + 1}${s.done[i] ? ', done' : ''}`} aria-current={i === n - 1 ? 'step' : undefined} className={i === n - 1 ? 'now' : s.done[i] ? 'past' : ''} onClick={() => go(i + 1)} />)}<span className="count">{count} of {c.questions.length}</span></nav></>;
+  const over = <><span><b>{caseLabel(c.id)}</b> · {n === 0 ? 'A real ladder build' : topicName(topic)}</span><nav className="prog" aria-label="Questions">{c.questions.map((_, i) => <button type="button" key={i} aria-label={`Question ${i + 1}${s.done[i] ? ', done' : ''}`} aria-current={i === n - 1 ? 'step' : undefined} className={i === n - 1 ? 'now' : s.done[i] ? 'past' : ''} onClick={() => go(i + 1)} />)}<span className="count">{count} of {c.questions.length}</span></nav></>;
   const title = q ? `Question ${n} of ${c.questions.length}` : (n === 0 ? c.title : all ? `You got ${good} of ${c.questions.length} on the first try` : 'Finish the questions to fill the map');
   const under = q ? <p className="where">{c.title}</p> : n === 0 ? <p>{c.lead}</p> : <p>{weak.length ? `Look at these topics again: ${weak.join(', ')}.` : all ? 'Every topic held. Now use what you found.' : `${count} of ${c.questions.length} done.`}</p>;
   const code = () => loadBuild(c.code), empty = [0, 1].filter(i => !s.w[i]?.trim());
@@ -90,7 +91,7 @@ function Player({c, screen}: {c: C; screen?: number}) {
             {empty.length > 0 && <p>Still empty: {empty.map(i => `answer ${i + 1}`).join(', ')}. You can copy anyway.</p>}
             <Copy label="Copy answers for Claude" variant="primary" done="Copied. Paste it into a new chat with Sonnet 5.6 on Medium." text={() => caseMark(c)} /><CodeBox />
             <p><strong>{codes[c.id] ? `Your score: ${c.id}-${codes[c.id]}` : 'Not marked yet.'}</strong></p></div></Card><Reset c={c} go={go} /></>}
-        <Stuck lesson={`Case study ${c.id.slice(1)}`} screen={q ? `question ${n}` : n ? 'results' : 'start'} text={words => caseStuck(c, n - 1, words)} />
+        <Stuck lesson={caseLabel(c.id)} screen={q ? `question ${n}` : n ? 'results' : 'start'} text={words => caseStuck(c, n - 1, words)} />
         {!q && <p className="mut"><Rich>{`${c.note} Read more: ${c.sources.map(x => `[${x.name}](${x.url})`).join(', ')}.`}</Rich></p>}
       </div>
       <BuildMap c={c} now={q?.box} go={go} />

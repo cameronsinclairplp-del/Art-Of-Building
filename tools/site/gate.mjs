@@ -2,16 +2,16 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Ajv from 'ajv';
-import {KINDS, answersOf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
+import {KINDS, answersOf, isSsf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
 import {answersOfCase, packCase} from '../../shared/case.js';
-import {PLACE, show} from '../../shared/numbers.js';
-import {ROOT, json, optionNames, course} from './files.mjs';
+import {PLACE, near, show} from '../../shared/numbers.js';
+import {ROOT, json, optionNames, allTopics, allCases} from './files.mjs';
 
 const form = name => new Ajv({allErrors: false, strict: false}).compile(json(join(ROOT, 'content', name)));
 const valid = form('lesson.schema.json'), validCase = form('case.schema.json');
 const stopped = /These have no right use in a lesson, so the check stops them: ([^\n]+)\./.exec(readFileSync(join(ROOT, 'GLOSSARY.md'), 'utf8'))[1].split(', ');
 const stop = new RegExp(`\\b(${stopped.map(w => w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|')})(s|es)?\\b`, 'i');
-const known = optionNames(), map = course();
+const known = optionNames(), topics = allTopics();
 const words = s => s.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = s => s.split(/(?<=[.!?])\s+|\n/).filter(Boolean);
 const close = (a, b) => typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= Math.abs(b) * 0.001 : a === b;
@@ -58,6 +58,30 @@ function wording(all, facts) {
   return bad;
 }
 
+// The SSF section has no trade: no price, no trade link and no "buy". A count of materials, such as "54 Orbs of Alteration", is not a price. See rules 1 and 3 of docs/SSF.md.
+const COUNT = String.raw`(?:\d[\d.,]*\s?k?|\{[^{}]*\})\s*`, CURRENCY = '(?:chaos|divines?|exalt(?:s|ed)?|mirrors?)';
+const TRADE = [
+  ['the word', /\b(?:buy|buys|buying|buyer|bought|purchas(?:e|es|ed|ing))\b/i],
+  ['a price', /\b(?:prices?|priced|pricey)\b/i],
+  // "40 chaos" and "3 div" are prices. "1 Chaos Orb", "40 chaos damage" and "40% chaos resistance" are not.
+  ['a price', new RegExp(String.raw`(?<![\d.,])${COUNT}(?:${CURRENCY}(?=\s*(?:$|[.,;:!?)/]|(?:each|per|for|on|in|at|or|and|to)\b))|(?:divs?|exa?|c)\b)`, 'i')],
+  ['a price', new RegExp(String.raw`\b(?:worth|sells? for|sold for|costs? you)\s+(?:about |around |only |up to )?${COUNT}${CURRENCY}\b`, 'i')],
+];
+const LINK = /pathofexile\.com\/(?:[a-z]+\/)?trade|poe\.trade|poeprices\.info|tradeofexile|poe\.ninja\/(?!(?:poe1\/)?builds)\w/i;
+/** Everything in these texts that belongs to trade. all is a list of {at, t}. whole is the file as one text, for the links. */
+export function shopping(all, whole = '') {
+  const bad = [];
+  for (const {at, t} of all) {
+    // "No price" and "without a price" say the rule of the section, so they can stay.
+    const plain = t.replace(/\]\([^)\s]*\)/g, ']').replace(/\b(?:no|without an?|without any|never a|not a) prices?\b/gi, '');
+    // "Maximum hits: 9,000 fire, 4,000 chaos" is a list of damage types, so its chaos is no currency. A sentence that says what something costs stays under the rule.
+    const said = sentences(plain).map(s => /\b(hits?|resistances?|damage)\b/i.test(s) && !/\b(costs?|pays?|paid|worth|spend|sells?|sold)\b/i.test(s) ? s.replace(/\bchaos\b/gi, '') : s).join(' ');
+    for (const [what, find] of TRADE) { const m = find.exec(said); if (m) { bad.push(`${at}: ${what} "${m[0].trim()}" has no place in the SSF section. She never trades`); break; } }
+  }
+  const link = LINK.exec(whole); if (link) bad.push(`the trade link "${link[0]}" has no place in the SSF section. She never trades`);
+  return bad;
+}
+
 // The site prints a place such as {base.hitDps} as it stands, when shared/ does not fill that text.
 const unfilled = packed => [...new Set([...JSON.stringify(packed).matchAll(/\{\w+\.[^{}"]+\}/g)].map(m => m[0]))].map(p => `the page shows the raw text ${p}, because this text is not filled`);
 
@@ -68,8 +92,8 @@ export function problems(l, marking, fresh) {
   const kinds = l.questions.map(q => q.kind);
   if (kinds.join() !== KINDS.join()) say(`the questions must be ${KINDS.join(', ')}, in this order. They are ${kinds.join(', ')}`);
   if (l.id !== '0.0') {
-    const [t, n] = l.id.split('.').map(Number), title = map.topics[t - 1]?.lessons[n - 1];
-    if (!title) say(`content/course.json has no lesson ${l.id}`); else if (l.topic !== t) say(`lesson ${l.id} must have topic ${t}`);
+    const [t, n] = l.id.split('.'), topic = topics.find(x => String(x.id) === t);
+    if (!topic?.lessons[n - 1]) say(`content/course.json has no lesson ${l.id}`); else if (l.topic !== topic.id) say(`lesson ${l.id} must have topic ${t}`);
   }
 
   // The diagram: every position is one engine run.
@@ -88,8 +112,8 @@ export function problems(l, marking, fresh) {
     const now = answersOf(l, fresh);
     now.forEach((vs, i) => vs.forEach((a, j) => { const b = marking.answers[i]?.[j] || {};
       for (const k of Object.keys(a)) if (!close(b[k], a[k])) say(`wrong answer: question ${i + 1} version ${j + 1} is ${JSON.stringify(b[k])} in marking/, and the engine says ${JSON.stringify(a[k])}`); }));
-    now.slice(0, 2).forEach(([a, b], i) => { if (a.number !== undefined && b.number !== undefined && Math.abs(a.number / b.number - 1) <= 0.02) say(`both versions of question ${i + 1} have the same answer`); });
     packed = pack(l, {...marking, answers: now, runs: fresh});
+    now.slice(0, 2).forEach(([a, b], i) => { if (a.number !== undefined && b.number !== undefined && near(a.number, b.number, packed.questions[i].versions[1].within)) say(`both versions of question ${i + 1} have the same answer`); });
   } catch (e) { return [...bad, `a number in the text does not work: ${e.message}`]; }
 
   for (const p of unfilled(packed)) say(p);
@@ -97,6 +121,7 @@ export function problems(l, marking, fresh) {
   // Words.
   const all = texts(l), facts = new Set(l.facts.map(f => f.number)), whole = all.map(x => x.t).join('\n');
   bad.push(...wording(all, facts));
+  if (isSsf(l.id)) bad.push(...shopping(all, JSON.stringify(l)));
   for (let n = 1; n <= 11; n++) {
     if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => words(`${packed.diagram.intro} ${o.say || ''}`) > 80 && say('screen 2 has more than 80 words'))); continue; }
     const most = n >= 5 && n <= 9 ? 110 : 80; // a question screen also holds "What this asks"
@@ -150,7 +175,7 @@ function caseTexts(c) {
 /** Everything that is wrong with one case study. An empty list means that it can go live. */
 export function caseProblems(c, marking, fresh) {
   if (!validCase(c)) { const e = validCase.errors[0]; return [`the file does not follow case.schema.json: ${e.instancePath || 'the case study'} ${e.message}${e.params.additionalProperty ? ` (${e.params.additionalProperty})` : ''}`]; }
-  const bad = [], say = t => bad.push(t), listed = map.cases.find(x => x.id === c.id);
+  const bad = [], say = t => bad.push(t), listed = allCases().find(x => x.id === c.id);
   if (!listed) say(`content/course.json has no case study ${c.id}`); else if (listed.title !== c.title) say('content/course.json has another title for it');
   // One box on the build map for each question. A written answer can be one of the ten questions: then it has a topic and a box too.
   const asked = [...c.questions, ...c.written].map(q => q.box).filter(Boolean), placed = Object.values(c.map).flat();
@@ -174,6 +199,7 @@ export function caseProblems(c, marking, fresh) {
     c.written.forEach((w, i) => { if (w.about && sentences(w.about).length > 2) say(`written answer ${i + 1}: "What this asks" has more than two sentences`); });
   } catch (e) { return [...bad, `a number in the text does not work: ${e.message}`]; }
   bad.push(...wording(caseTexts(c), new Set(c.facts.map(f => f.number))));
+  if (isSsf(c.id)) bad.push(...shopping([...caseTexts(c), ...[c.marking.build, ...c.marking.rules, ...c.marking.facts].map(t => ({at: 'marking', t}))], JSON.stringify(c)));
   return bad;
 }
 
@@ -193,9 +219,9 @@ export function examProblems(x) {
 }
 
 /** Everything that is wrong with the topic checks in content/course.json. ids are the live lessons. A topic with fewer than five lessons uses a lesson for two questions. */
-export function checkProblems(ids, topics = map.topics) {
+export function checkProblems(ids, list = topics) {
   const bad = [];
-  for (const t of topics) {
+  for (const t of list) {
     if (!t.check) continue;
     const say = x => bad.push(`the check of topic ${t.id}: ${x}`), all = t.lessons.map((_, i) => `${t.id}.${i + 1}`), shown = t.check.flatMap(c => c.lessons);
     if (t.check.length !== 5) say(`it has ${t.check.length} questions, and it needs five`);

@@ -1,12 +1,12 @@
-// Makes dist/topics/1.txt to 14.txt: the text of the live lessons of each topic. The deck chat reads them.
+// Makes dist/topics/1.txt to 14.txt, and S1.txt to S5.txt for the SSF section: the text of the live lessons of each topic. The deck chat reads them.
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pack, screenText, SCREENS} from '../../shared/lesson.js';
-import {lessons, markingOf, course, ROOT} from './files.mjs';
+import {lessons, markingOf, allTopics, ROOT} from './files.mjs';
 
 const live = lessons().map(x => pack(x.lesson, markingOf(x.lesson.id)));
 mkdirSync(join(ROOT, 'dist/topics'), {recursive: true});
-for (const t of course().topics) {
+for (const t of allTopics()) {
   const mine = live.filter(l => l.topic === t.id);
   const text = [`Art of Building. Topic ${t.id}: ${t.name}`, `Outcome: "${t.outcome}"`, `Live lessons: ${mine.length} of ${t.lessons.length}`,
     ...mine.map(l => [`\n=== Lesson ${l.id}: ${l.title} ===`, ...[1, 2, 3, 5, 6, 7, 8, 9].map(n => {
@@ -16,4 +16,4 @@ for (const t of course().topics) {
   if (!mine.length) text.push('\nThis topic has no live lesson yet.');
   writeFileSync(join(ROOT, `dist/topics/${t.id}.txt`), text.join('\n') + '\n');
 }
-console.log('topics/1.txt to 14.txt written');
+console.log('topics/1.txt to 14.txt and S1.txt to S5.txt written');

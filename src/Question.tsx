@@ -43,7 +43,7 @@ export function Checked({v, a, save}: {v: Version; a: Answer; save: (a: Partial<
     const n = read(typed);
     if (Number.isNaN(n)) { setOdd('Type a number, such as 16,174 or 16.2k.'); return; }
     setOdd('');
-    if (near(n, v.number!)) right(typed.trim()); else wrong(typed.trim());
+    if (near(n, v.number!, v.within)) right(typed.trim()); else wrong(typed.trim());
   };
   const last = a.tries.at(-1);
   return <Card>

@@ -104,3 +104,20 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Lightning Pen | 12.4 |
 | Cold Pen | 12.3 |
 | Fire Pen | 12.3 |
+
+## The SSF section
+
+0 of 3 options have a lesson.
+
+### On the enemy
+
+| Option | Lesson |
+| - | - |
+| Withered Stacks | none yet |
+| Poison on enemy | none yet |
+
+### Enemy stats
+
+| Option | Lesson |
+| - | - |
+| Boss | none yet |

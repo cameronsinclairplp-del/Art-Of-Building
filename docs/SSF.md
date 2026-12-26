@@ -56,7 +56,7 @@ Source: the guide is "Poison Ranged Animate Weapons League Starter" by Helm Brea
 </course_character>
 
 <numbers_for_a_minion_build>
-Her own Hit DPS is 0. PoB puts the damage in the minion rows of its output, and step 21 adds the reading `minion` for them.
+Her own Hit DPS is 0. PoB puts the damage in the minion rows of its output, and the reading `minion` holds them: `{base.minion.combinedDps}` for one minion, `{base.minion.limit}`, and `{base.minion.all}` for the product of the two.
 The eight numbers that matter, for a minion build:
 1. Combined DPS of one minion, and with the minion limit: the damage of all minions each second.
 2. The minion limit: how many she has at one time.
@@ -77,7 +77,7 @@ Each SSF craft project has four steps:
 3. Count the materials: the average number of each currency for one success.
 4. Wear the item in PoB and read the gain. Then choose: craft now, farm first, or wear something else. Say why.
 The engine works out the odds from PoB's modifier weights (docs/adr/0008). The answer key holds that number. The number that the learner reads in Craft of Exile passes within 15% of it.
-tools/ssf/proof-odds.lua proves the method for an Orb of Alteration: it matches the two readings of lesson 11.1 within 4%. Step 21 adds the methods for a rare item: Chaos Orb, Orb of Alchemy and an essence.
+tools/ssf/proof-odds.lua proves the method for an Orb of Alteration: it matches the two readings of lesson 11.1 within 4%. It also proves the Chaos Orb: 0.903% from the script against 0.947% on Craft of Exile, 26/12/2026. docs/PATTERNS.md says how a lesson uses the reading `odds`.
 Use the modifiers of PoB only when the spawn weight is above zero, and confirm each one on its poedb page.
 </crafting>
 
@@ -95,11 +95,12 @@ A case study asks the questions of docs/SPEC.md, and three more: which item came
 </case_studies>
 
 <site>
-The SSF section uses the same lesson player, the same marking and the same checks. Step 21 adds what is missing:
-- content/course.json gets a second list of topics for the section. A lesson file is content/S1.1.json, and a case study is content/cases/SC1.json.
+The SSF section uses the same lesson player, the same marking and the same checks:
+- content/course.json has a second list of topics for the section, under "ssf". A lesson file is content/S1.1.json, and a case study is content/cases/SC1.json.
 - Home shows the section under the 14 topics, with its own "Continue". The menu has "SSF". A topic check is #/check/S1, and a deck is public/decks/S1-ssf-thinking.txt.
-- Glossary, Sources and the coverage table take the SSF lessons too.
-Topic colours: fill, text on the fill, coloured text in light mode, coloured text in dark mode. Check each pair for a contrast of 4.5:1, and change a tone that fails.
+- Glossary, Sources and the coverage table take the SSF lessons too. The table of the section comes from content/ssf-options.json.
+- A warm-up of an SSF lesson comes from an SSF lesson, and a warm-up of topics 1 to 14 comes from topics 1 to 14.
+Topic colours: fill, text on the fill, coloured text in light mode, coloured text in dark mode. `npm run walk` checks each pair for a contrast of 4.5:1.
 S1 #C9A66B #2A1E08 #7A5A1E #D4B47C
 S2 #8FBF9F #0E2416 #2F6B45 #9CCBAB
 S3 #9FB4C7 #0F1C28 #3F5F7A #A9BDCF

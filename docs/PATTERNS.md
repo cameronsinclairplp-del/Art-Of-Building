@@ -127,7 +127,10 @@ Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md give
 docs/SSF.md has the rules, and docs/plan/ssf-README.md opens the plan. Step 23 finishes two gold lessons and writes their forms here. Until then:
 - Topics S1 and S3 copy the PoB and the Damage lesson. Topics S2 and S5 copy the Trade-offs lesson. Topic S4 copies the Craft lesson.
 - A number of a minion is a place such as `{base.minion.combinedDps}`. Say beside it that it is for one minion. "The damage of all minions" is that number times `{base.minion.limit}`.
-- A swap sheet of the section has the eight numbers for a minion build, then two minion rows.
+- `{base.minion.all}` is that product, for a bar or an answer. A run of a skill without minions has no `minion`, and the check then stops the text.
+- The odds of a craft are a reading in a run: `["odds", "Orb of Alteration", "Iron Hat", 14, "Prefix", "+1 to Level of all Minion Skill Gems"]`. The text then says `{craft.odds.tries}` for the average count of the currency, and `{craft.odds.chance|2}` for the chance in per cent. An answer from `odds` passes within 15% on the page. tools/engine/engine.lua, above `M.odds`, lists the methods.
+- A list of texts in the last place means "any of these", so a list of tiers is "this tier or better". Work out a Regal Orb with the modifiers of the magic item after it: `..., "the text", ["the modifier that it has"]]`.
+- A swap sheet of the section has the eight numbers for a minion build, then two minion rows. The page makes them when the runs have a minion skill.
 - Question 3 of a craft lesson is the three-way choice: craft now, farm first, or wear something else. Its key holds the cost in materials from the engine and the gain from the engine.
 - No screen has a price, a trade link or "buy" for an item. A fact about a source names its poedb page in `facts`.
 - Good: "How many Orbs of Alteration does this prefix need on average on an Iron Hat of item level 14?" The engine has the number, and the tool shows it.

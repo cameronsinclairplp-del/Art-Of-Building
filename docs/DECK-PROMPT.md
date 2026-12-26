@@ -22,6 +22,15 @@ Open the page of that topic. It holds the text of its live lessons. If it does n
 13. https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/13.txt
 14. https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/14.txt
 
+The SSF section has its own topics, S1 to S5:
+- https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S1.txt
+- https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S2.txt
+- https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S3.txt
+- https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S4.txt
+- https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S5.txt
+
+A card of a topic with an S has no price, no trade site and no "buy". Solo self-found (SSF) play has no trade. A cost there is a count of materials.
+
 ## 2. Write the cards
 - Make 60 to 100 cards. Break each idea into many small cards.
 - He types every answer from memory. Each answer is a number or 1 to 6 words, and only one answer is correct.
@@ -32,4 +41,4 @@ Open the page of that topic. It holds the text of its live lessons. If it does n
 ## 3. Give the file
 Give one .txt file with a name such as `03-damage.txt`. Each line is the question, one tab, then the answer. In Quizlet, he makes a new set, chooses Import and pastes. The separator is Tab.
 
-The number in the name is the topic. public/decks/00-choose-the-core.txt, the starter deck, is a good example.
+The number in the name is the topic. For topic S1 the name is `S1-ssf-thinking.txt`. public/decks/00-choose-the-core.txt, the starter deck, is a good example.

@@ -1,17 +1,18 @@
 // npm run walk: opens the built site in a browser and does lessons as the learner, in light and in dark at 1280 pixels.
-// npm run walk -- 0.0 3.2 C1 T1  only these lessons, case studies and topic checks (all live ones without it)
+// npm run walk -- 0.0 3.2 C1 T1  only these lessons, case studies and topic checks (all live ones without it). The SSF section has S1.1, SC1 and TS1.
 // SITE=https://cameronsinclairplp-del.github.io/Art-Of-Building/ npm run walk     the live site
 // SHOTS=folder saves a screenshot of every screen. It needs the browser of a cloud session, so GitHub does not run it.
 import {createRequire} from 'node:module';
 import {execSync} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT, json} from './files.mjs';
+import {isSsf} from '../../shared/lesson.js';
+import {ROOT, json, allTopics, allCases} from './files.mjs';
 
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire(join(execSync('npm root -g').toString().trim(), 'x.js'))('playwright'); }
 let server, SITE = process.env.SITE;
 if (!SITE) { const {preview} = await import('vite'); server = await preview({root: ROOT, logLevel: 'error', preview: {port: 4900 + Math.floor(Math.random() * 900)}}); SITE = server.resolvedUrls.local[0]; }
-const ids = process.argv.slice(2), map = json(join(ROOT, 'src/made/course.json')), only = id => !ids.length || ids.includes(id), live = map.live.map(l => l.id).filter(only), studies = map.cases.map(c => c.id).filter(only);
+const ids = process.argv.slice(2), map = json(join(ROOT, 'src/made/course.json')), only = id => !ids.length || ids.includes(id), live = map.live.map(l => l.id).filter(only), studies = allCases(map).map(c => c.id).filter(only);
 const shots = process.env.SHOTS; if (shots) mkdirSync(shots, {recursive: true});
 const proxy = process.env.HTTPS_PROXY ? {server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1'} : undefined;
 const browser = await pw.chromium.launch({proxy});
@@ -98,6 +99,8 @@ async function walk(id, scheme) {
       // The next screen must be drawn before the walk types in it. If not, the words go into the screen that leaves.
       if (n < 11) await page.waitForFunction(([i, k]) => location.hash === `#/lesson/${i}/${k}` && document.querySelector('.prog .count')?.textContent?.startsWith(`${k} of`), [id, n + 1]);
     }
+    // A lesson of the SSF section goes back to the page of the section.
+    if (isSsf(id)) { await page.getByRole('heading', {level: 2, name: 'The five topics'}).waitFor(); await see('ssf-after'); await page.goto(`${SITE}#/`); }
     await page.getByRole('heading', {name: 'The 14 topics'}).waitFor(); await see('home-after');
     const t = await alone(async () => { await button('Learner report').click(); await has('Copied.', 'report'); return clip(); });
     for (const x of ['A test of the walker', 'RHW', `${id} question 4`]) if (!t.includes(x)) say(`the learner report has no "${x}"`);
@@ -180,7 +183,16 @@ async function pages(scheme) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage();
   page.on('console', m => m.type() === 'error' && problem(`pages ${scheme}: console: ${m.text()}`)); page.on('pageerror', e => problem(`pages ${scheme}: ${e.message}`));
   try {
-    for (const p of ['decks', 'cases', 'checks', 'exams', 'exam/1', 'exam/2', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p.replace('/', '-')}.png`), fullPage: true}); }
+    for (const p of ['ssf', 'decks', 'cases', 'checks', 'exams', 'exam/1', 'exam/2', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p.replace('/', '-')}.png`), fullPage: true}); }
+    // The SSF section: from the menu, and on Home under the 14 topics. Each place shows its five topics with all their lessons.
+    await page.goto(`${SITE}#/`); await page.getByRole('heading', {level: 2, name: 'The SSF section'}).waitFor();
+    for (const where of ['Home', 'the SSF page']) {
+      if (where !== 'Home') { await page.getByRole('link', {name: 'SSF', exact: true}).click(); await page.getByRole('heading', {level: 1, name: 'Build a character with no trade'}).waitFor(); }
+      for (const t of map.ssf.topics) await page.locator('.ssf').getByRole('heading', {level: 3, name: t.name, exact: true}).waitFor({timeout: 5000}).catch(() => problem(`${where} ${scheme} does not show topic ${t.id}`));
+      for (const b of await page.locator('.ssf .topics button').all()) await b.click();
+      const n = await page.locator('.ssf .lessons li').count(), want = map.ssf.topics.flatMap(t => t.lessons).length; if (n !== want) problem(`${where} ${scheme} shows ${n} lessons of the SSF section, and the plan has ${want}`);
+      for (const x of await page.evaluate(look)) problem(`${where} ${scheme}, SSF section open: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-ssf-${where === 'Home' ? 'home' : 'open'}.png`), fullPage: true});
+    }
     await page.goto(`${SITE}#/decks`); await page.getByRole('button', {name: 'Copy for Quizlet'}).first().click(); await page.getByText(/^Copied \d+ cards/).waitFor({timeout: 8000});
     // An exam: he names a skill, hands in the build, and marks the exam as passed.
     await page.goto(`${SITE}#/exams`); await page.getByRole('link', {name: 'Open exam 2'}).click(); await page.getByRole('heading', {level: 1, name: 'Any skill that you choose today'}).waitFor();
@@ -190,7 +202,7 @@ async function pages(scheme) {
     const text = await copied('Copy the exam for Claude'); for (const w of ['my-build-code', 'my skill shocks', 'Freezing Pulse', '1,300,000', 'docs/EXAMS.md']) if (!text.includes(w)) problem(`exam ${scheme}: the copied text leaves out ${w}`);
     for (const x of await page.evaluate(look)) problem(`exam ${scheme}: ${x}`); await page.reload(); if (await page.getByLabel('Your PoB build code').inputValue() !== 'my-build-code') problem(`exam ${scheme}: a reload loses the answers`);
     await page.getByRole('button', {name: 'I passed exam 2'}).click(); await page.goto(`${SITE}#/exams`); await page.getByText('Passed', {exact: true}).waitFor(); console.log(`exam works in ${scheme}`);
-    if (live.length > 1) { // A finished lesson gives the next one a warm-up, with version 2 of a question that he missed.
+    if (live.filter(i => !isSsf(i)).length > 1) { // A finished lesson gives the next one a warm-up, with version 2 of a question that he missed.
       const [old, now] = live, l = json(join(ROOT, `src/made/lessons/${old}.json`)), v = l.questions[1].versions[1], miss = {tries: ['1'], mark: 'W'}, ok = {tries: ['1'], mark: 'R'};
       await page.evaluate(([id, a]) => localStorage.setItem('art-of-building', JSON.stringify({done: {[id]: 1}, answers: {[id]: a}})), [old, [ok, miss]]);
       await page.goto(`${SITE}#/lesson/${now}`); await page.reload(); await page.getByRole('heading', {level: 2, name: v.ask.replaceAll('**', '')}).waitFor({timeout: 8000}); if (!await page.locator('.qagain').count()) problem(`warm-up ${scheme}: the question does not stand above the answers`);
@@ -200,7 +212,7 @@ async function pages(scheme) {
       await page.getByRole('button', {name: 'Next', exact: true}).click(); await page.waitForFunction(i => location.hash === `#/lesson/${i}/1`, now);
       console.log(`warm-up works in ${scheme}`);
     }
-    if (scheme === 'light') for (const old of ['starter/choose-the-core.html', 'cases/case-01.html', 'decks/00-choose-the-core.txt', 'topics/1.txt', 'topics/14.txt']) { const r = await page.request.get(SITE + old); if (!r.ok()) problem(`${old} answers ${r.status()}`); }
+    if (scheme === 'light') for (const old of ['starter/choose-the-core.html', 'cases/case-01.html', 'decks/00-choose-the-core.txt', 'topics/1.txt', 'topics/14.txt', 'topics/S1.txt', 'topics/S5.txt']) { const r = await page.request.get(SITE + old); if (!r.ok()) problem(`${old} answers ${r.status()}`); }
   } catch (e) { problem(`pages ${scheme} stopped: ${e.message.split('\n')[0]}`); }
   await ctx.close();
 }
@@ -222,14 +234,14 @@ async function check(t, scheme) {
     await all(0); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await see('less');
     const shown = await page.locator('main .lessons li').count(); if (shown !== t.check[0].lessons.length) problem(`${who}: it shows ${shown} lessons, and ${t.check[0].lessons.length} are right`);
     await page.reload(); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await button('Do the check again').click();
-    await all(); await page.getByRole('heading', {level: 1, name: 'You got 5 of 5 on the first try'}).waitFor(); await see('skip'); await button('Skip the topic').click(); await page.getByRole('heading', {name: 'The 14 topics'}).waitFor();
+    await all(); await page.getByRole('heading', {level: 1, name: 'You got 5 of 5 on the first try'}).waitFor(); await see('skip'); await button('Skip the topic').click(); await page.getByRole('heading', {name: isSsf(t.id) ? 'The five topics' : 'The 14 topics'}).waitFor();
     const done = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('art-of-building')).done)); for (let i = 1; i <= t.lessons.length; i++) if (!done.includes(`${t.id}.${i}`)) problem(`${who}: lesson ${t.id}.${i} is not skipped`);
     console.log(`${who}: walked`);
   } catch (e) { problem(`${who} stopped: ${e.message.split('\n')[0]}`); if (shots) await page.screenshot({path: join(shots, `check-${t.id}-${scheme}-stopped.png`)}).catch(() => {}); }
   await ctx.close();
 }
 
-const checks = map.topics.filter(t => t.check && (!ids.length || ids.includes(`T${t.id}`)));
+const checks = allTopics(map).filter(t => t.check && (!ids.length || ids.includes(`T${t.id}`)));
 const jobs = [() => pages('light'), () => pages('dark'), () => starter('light'), () => starter('dark'), ...studies.flatMap(id => ['light', 'dark'].map(s => () => study(id, s))), ...checks.flatMap(t => ['light', 'dark'].map(s => () => check(t, s))), ...live.flatMap(id => ['light', 'dark'].map(s => () => walk(id, s)))];
 await Promise.all(Array.from({length: 4}, async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close(); await server?.close();

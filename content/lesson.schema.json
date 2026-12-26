@@ -411,12 +411,25 @@
  "properties": {
   "id": {
    "type": "string",
-   "pattern": "^\\d+\\.\\d+$"
+   "pattern": "^S?\\d+\\.\\d+$"
   },
   "topic": {
-   "type": "integer",
-   "minimum": 0,
-   "maximum": 14
+   "oneOf": [
+    {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 14
+    },
+    {
+     "enum": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ]
+    }
+   ]
   },
   "title": {
    "type": "string",

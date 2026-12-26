@@ -1,8 +1,12 @@
 // Reads a lesson file: its runs, its answers, and its text with the engine's numbers.
-import {fill, look, show} from './numbers.js';
+import {fill, isOdds, look, show, WITHIN_ODDS} from './numbers.js';
 
 export const KINDS = ['find', 'change', 'compare', 'explain', 'transfer'];
 export const KIND_NAMES = {find: 'Find', change: 'Change', compare: 'Compare', explain: 'Explain', transfer: 'Transfer'};
+/** A lesson, topic or case study of the SSF section has an id that starts with S: S1.1, S1, SC1. See docs/SSF.md. */
+export const isSsf = id => String(id).startsWith('S');
+/** "Case study 3" for C3, and "Case study SC1" for SC1. */
+export const caseLabel = id => `Case study ${id.replace(/^C/, '')}`;
 const isRun = v => v && typeof v === 'object' && !Array.isArray(v);
 
 // Every run of a lesson, with a key that says where it is: "lesson/base" or "q2v1/after".
@@ -26,6 +30,9 @@ export function statesOf(diagram) {
 export const startOf = diagram => diagram.controls.map(c => c.start || 0).join('-');
 // The numbers of a swap sheet: the eight numbers that matter, and what a swap can break.
 const SHEET = ['hitDps', 'combinedDps', 'hitsPerSecond', 'critChance', 'life', 'energyShield', 'effectiveHitPool', 'lowestMaxHit', 'resist', 'resistCap', 'manaCostPerSecond', 'manaRegenPerSecond', 'str', 'strNeeded', 'dex', 'dexNeeded', 'int', 'intNeeded', 'level', 'itemLevelNeeded', 'manaUnreserved', 'lifeUnreserved'];
+
+// A swap sheet of the SSF section also needs the numbers of the minions.
+const sheetOf = id => isSsf(id) ? [...SHEET, 'minion'] : SHEET;
 
 export const group = (numbers, place) => Object.fromEntries(Object.entries(numbers).filter(([k]) => k.startsWith(place + '/')).map(([k, v]) => [k.slice(place.length + 1), v]));
 
@@ -77,7 +84,7 @@ export function pack(lesson, marking) {
     show: diagram.show.map(s => ({label: s.label, ...(s.unit ? {unit: s.unit} : {}), ...(s.digits !== undefined ? {digits: s.digits} : {})})),
     states: Object.fromEntries(statesOf(diagram).map(st => { const r = states[st.key];
       return [st.key, {v: diagram.show.map(s => look(s.stat, r)),
-        ...(diagram.view === 'sheet' ? {sheet: Object.fromEntries(SHEET.map(k => [k, r[k]]))} : {}),
+        ...(diagram.view === 'sheet' ? {sheet: Object.fromEntries(sheetOf(lesson.id).map(k => [k, r[k]]))} : {}),
         ...(diagram.view === 'pool' ? {pool: {weights: r.pool.weights, at: r.pool.at}} : {})}]; }))};
   out.questions = questions.map((q, i) => ({kind: q.kind, ...(q.guide ? {guide: q.guide} : {}), versions: q.versions.map((v, j) => {
     // "What this asks" is written once for a question, and each version shows it. Version 2 can have its own.
@@ -86,6 +93,7 @@ export function pack(lesson, marking) {
     const o = {...deep(text, t => fill(t, own)), ...(v.about || q.about ? {about: fill(v.about || q.about, own)} : {}), ...marking.answers[i][j]};
     if (answer?.choices) o.choices = answer.choices.map(c => fill(c.text, own));
     if (answer?.label) o.label = answer.label;
+    if (answer?.number && isOdds(answer.number)) o.within = WITHIN_ODDS;
     if (copy) o.copy = copy;
     if (builds) o.builds = builds.map(f => ({label: `Copy ${buildName(f)}`, code: f.replace(/^builds\//, '').replace(/\.xml$/, '')}));
     if (first?.build && first.build !== build.file) o.code = first.build.replace(/^builds\//, '').replace(/\.xml$/, '');
@@ -96,7 +104,8 @@ export function pack(lesson, marking) {
 
 /** The name of a build on its copy button: "level-92" is "the level 92 build". */
 export const buildName = file => { const n = file.replace(/^.*\//, '').replace(/\.xml$/, ''), c = /cases\/0*(\d+)-/.exec(file);
-  return c ? `case build ${c[1]}` : file.includes('/source/') ? n : `the ${n === 'arc' ? 'Arc' : n.startsWith('level') ? n.replace('-', ' ') : n.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')} build`; };
+  const stage = /^ssf-(\d+)$/.exec(n);
+  return stage ? `the SSF level ${stage[1]} build` : c ? `case build ${c[1]}` : file.includes('/source/') ? n : `the ${n === 'arc' ? 'Arc' : n.startsWith('level') ? n.replace('-', ' ') : n.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')} build`; };
 
 const list = a => a.map((s, i) => `${i + 1}. ${s}`).join('\n');
 export const SCREENS = ['Warm-up', 'The idea', 'See it move', 'Worked example', 'Practice build', ...KINDS.map((k, i) => `Question ${i + 1}: ${KIND_NAMES[k]}`), 'Mark your answers', 'In your game'];

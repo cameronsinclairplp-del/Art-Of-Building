@@ -25,8 +25,8 @@ Read docs/plan/README.md first: the lines of a lesson and the rules for every le
 
 ## What the builders must add to the engine
 
-- `minion`: the reading of tools/ssf/proof-read.lua, in engine.lua, answers.lua and shared/numbers.js. A text can then say {base.minion.combinedDps}.
-- `odds`: the chance of one modifier from one try of a method, and the average count of the currency. Alteration is in tools/ssf/proof-odds.lua. Add Orb of Transmutation, Orb of Augmentation, Regal Orb, Chaos Orb, Orb of Alchemy and an essence. A rare item needs a simulation with a fixed seed: draw the number of modifiers, then draw each one by weight, with one modifier for each group.
+- `minion`: done in step 21. A text can say {base.minion.combinedDps}. engine.lua lists the fields.
+- `odds`: the chance of one modifier from one try of a method, and the average count of the currency. Done in step 21 for the Orb of Transmutation, Alteration and Augmentation, the Regal Orb, the Chaos Orb, the Orb of Alchemy and every essence. It works for jewels and flasks. A small cluster jewel (lesson S4.7) still needs its enchantment in the item, because the enchantment changes the weights.
 - `source`: each item of a stage build names its source. tools/builds/check.lua stops an item without one, and an item level that the stage cannot reach.
 - An Animate Guardian with the item set that its gem names, and a spectre by its name (lessons S3.6 and S5.4).
 - The count of points that differ between two trees of builds/source/ssf-guide.xml (lesson S3.5).
@@ -50,4 +50,4 @@ Each line has its source. Read the page again when you build the lesson.
 
 ## Options
 
-Step 22 runs tools/engine/ticks.lua on the nine stage builds and writes the list here: each Configuration option that moves a number by 1% or more, with its home lesson. Known homes: Withered stacks in S3.2, the count of poisons on the enemy in S3.4, "Is the enemy a Boss?" in S1.2, the buffs of a spectre in S3.6.
+Step 22 runs tools/engine/ticks.lua on the nine stage builds and writes the list here: each Configuration option that moves a number by 1% or more, with its home lesson. The same names go in content/ssf-options.json, which has three so far. The check stops a lesson with an option that is in no list. Known homes: Withered stacks in S3.2, the count of poisons on the enemy in S3.4, "Is the enemy a Boss?" in S1.2, the buffs of a spectre in S3.6.

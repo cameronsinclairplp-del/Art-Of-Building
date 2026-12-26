@@ -6,7 +6,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Switch} from '@astryxdesign/core/Switch';
 import {show} from '../shared/numbers.js';
-import type {Diagram as D, Sheet} from './types';
+import type {Diagram as D, Minion, Sheet} from './types';
 import {Rich} from './ui';
 
 const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
@@ -39,10 +39,19 @@ const ROWS: [string, string, (s: Sheet) => number, number?][] = [
   ['Hit DPS', '', s => s.hitDps || s.combinedDps], ['Hits per second', 'Cast Rate in PoB', s => s.hitsPerSecond, 2], ['Critical strike chance', '', s => s.critChance, 1],
   ['Total Life', '', s => s.life], ['Effective hit pool', '', s => s.effectiveHitPool], ['Lowest maximum hit', 'without chaos', s => s.lowestMaxHit],
 ];
+// The swap sheet of a minion build: the eight numbers of docs/SSF.md, then two rows of one minion. A run without minions counts as zero.
+const NO_MINION: Minion = {combinedDps: 0, limit: 0, all: 0, poisonChance: 0, life: 0, resist: {}, lifeCostPerSecond: 0, lifeRegenPerSecond: 0};
+const minion = (s: Sheet) => s.minion ?? NO_MINION;
+const low = (m: Minion) => { const all = Object.values(m.resist); return all.length ? Math.min(...all) : 0; };
+const MINION_ROWS: typeof ROWS = [
+  ['Damage of all minions', 'Combined DPS of one × minion limit', s => minion(s).all], ['Combined DPS of one minion', '', s => minion(s).combinedDps], ['Minion limit', 'how many at one time', s => minion(s).limit],
+  ['Chance to poison', 'of the minions, in per cent', s => minion(s).poisonChance], ...ROWS.slice(3),
+];
+const MINION_LAST: typeof ROWS = [['Life of one minion', '', s => minion(s).life]];
 const ELEMENTS = [['fire', 'Fire'], ['cold', 'Cold'], ['lightning', 'Lightning'], ['chaos', 'Chaos']] as const;
 const ATTRIBUTES = [['str', 'Strength'], ['dex', 'Dexterity'], ['int', 'Intelligence']] as const;
 
-/** A swap sheet: the eight numbers before and after, then what he gains, loses and must repair. The page works out all three lists. */
+/** A swap sheet: the eight numbers before and after (minion rows in the SSF section), then what he gains, loses and must repair. The page works out all three lists. */
 function SwapSheet({d, at}: {d: D; at: string}) {
   const a = d.states[d.start].sheet!, b = d.states[at].sheet!, same = at === d.start;
   const gain: string[] = [], lose: string[] = [], repair: string[] = [];
@@ -51,7 +60,11 @@ function SwapSheet({d, at}: {d: D; at: string}) {
     if (!moved(p)) return;
     ((p > 0) !== lowIsGood ? gain : lose).push(`${name}: ${show(was, digits)}${unit} to ${show(now, digits)}${unit}, ${signed(p)}`);
   };
-  for (const [name, , get, digits] of ROWS) put(name, get(b), get(a), false, '', digits);
+  const minions = Boolean(a.minion || b.minion), rows = minions ? MINION_ROWS : ROWS, last = minions ? MINION_LAST : [], ma = minion(a), mb = minion(b);
+  for (const [name, , get, digits] of [...rows, ...last]) put(name, get(b), get(a), false, '', digits);
+  if (minions && low(ma) !== low(mb)) (low(mb) > low(ma) ? gain : lose).push(`Lowest resistance of a minion: ${low(ma)}% to ${low(mb)}%`);
+  // With Blood Magic, life pays for the skill.
+  if (mb.lifeCostPerSecond > mb.lifeRegenPerSecond) repair.push(`The skill costs ${show(mb.lifeCostPerSecond)} life each second, and she regenerates ${show(mb.lifeRegenPerSecond)}.`);
   for (const [k, name] of ELEMENTS) if (b.resist[k] !== a.resist[k]) (b.resist[k] > a.resist[k] ? gain : lose).push(`${name} Resistance: ${a.resist[k]}% to ${b.resist[k]}%`);
   put('Mana cost each second', b.manaCostPerSecond, a.manaCostPerSecond, true); put('Mana regeneration each second', b.manaRegenPerSecond, a.manaRegenPerSecond);
   for (const [k, name] of ATTRIBUTES) {
@@ -63,14 +76,17 @@ function SwapSheet({d, at}: {d: D; at: string}) {
   if (b.manaUnreserved < 0) repair.push(`Unreserved mana is ${show(b.manaUnreserved)}. The game does not let her use all of these auras.`);
   if (b.lifeUnreserved < 0) repair.push(`Unreserved life is ${show(b.lifeUnreserved)}. The game does not let her use all of these auras.`);
   if (b.itemLevelNeeded > b.level) repair.push(`One item needs level ${b.itemLevelNeeded}, and she is level ${b.level}. PoB still counts it. She must wait.`);
-  const res = (s: Sheet) => ELEMENTS.map(([k]) => s.resist[k]).join(' / '), mana = (s: Sheet) => `${show(s.manaCostPerSecond, 1)} / ${show(s.manaRegenPerSecond, 1)}`;
+  const res = (s: Sheet) => ELEMENTS.map(([k]) => s.resist[k]).join(' / '), life = minions && (ma.lifeCostPerSecond > 0 || mb.lifeCostPerSecond > 0),
+    mana = (s: Sheet) => life ? `${show(minion(s).lifeCostPerSecond, 1)} / ${show(minion(s).lifeRegenPerSecond, 1)}` : `${show(s.manaCostPerSecond, 1)} / ${show(s.manaRegenPerSecond, 1)}`;
   const row = (name: string, sub: string, x: ReactNode, y: ReactNode, z: ReactNode) => <tr key={name}><th scope="row">{name}{sub && <small>{sub}</small>}</th><td>{x}</td><td>{y}</td><td>{z}</td></tr>;
   const list = (title: string, items: string[], none: string, cls: string) => <div className={`side ${cls}`}><h3>{title}</h3>{items.length ? <ul>{items.map(t => <li key={t}>{t}</li>)}</ul> : <p>{none}</p>}</div>;
   return <div className="sheet">
-    <table><thead><tr><th scope="col">The eight numbers</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead><tbody>
-      {ROWS.map(([name, sub, get, digits]) => row(name, sub, show(get(a), digits), show(get(b), digits), <Delta now={get(b)} was={get(a)} />))}
+    <table><thead><tr><th scope="col">{minions ? 'A minion build' : 'The eight numbers'}</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead><tbody>
+      {rows.map(([name, sub, get, digits]) => row(name, sub, show(get(a), digits), show(get(b), digits), <Delta now={get(b)} was={get(a)} />))}
       {row('Resistances', 'fire / cold / lightning / chaos', res(a), res(b), <span className={`delta${res(a) === res(b) ? ' still' : ''}`}>{res(a) === res(b) ? 'no change' : 'changed'}</span>)}
-      {row('Mana cost and regeneration', 'each second', mana(a), mana(b), <span className={`delta${mana(a) === mana(b) ? ' still' : ''}`}>{mana(a) === mana(b) ? 'no change' : 'changed'}</span>)}
+      {row(`${life ? 'Life' : 'Mana'} cost and regeneration`, 'each second', mana(a), mana(b), <span className={`delta${mana(a) === mana(b) ? ' still' : ''}`}>{mana(a) === mana(b) ? 'no change' : 'changed'}</span>)}
+      {last.map(([name, sub, get]) => row(name, sub, show(get(a)), show(get(b)), <Delta now={get(b)} was={get(a)} />))}
+      {minions && row('Lowest resistance of a minion', '', `${low(ma)}%`, `${low(mb)}%`, <span className={`delta${low(ma) === low(mb) ? ' still' : ''}`}>{low(ma) === low(mb) ? 'no change' : 'changed'}</span>)}
     </tbody></table>
     {same ? <p className="mut">Choose a swap. The sheet then fills in three lists.</p> : <div className="sides">
       {list('You gain', gain, 'Nothing.', 'gain')}{list('You lose', lose, 'Nothing.', 'lose')}{list('You must repair', repair, 'Nothing. The sheet found no broken requirement.', 'repair')}</div>}

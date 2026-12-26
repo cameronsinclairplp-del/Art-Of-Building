@@ -32,6 +32,26 @@ export const CASE_BREAKS = [
   ['a box that shows the answer', 'shows the answer', c => { c.boxes.weak.name = c.questions[1].answer.choices[2].text; }],
 ];
 
+// Lesson 0.0 as a lesson of the SSF section, and case study 1 as SC1. Unchanged, the gate must take them. With trade in them, it must stop them.
+export const asSsf = l => ({...copy(l), id: 'S1.1', topic: 'S1'});
+const NONE = 'no place in the SSF section';
+export const SSF_BREAKS = [
+  ['a price in chaos', NONE, l => { l.idea.more[0] = 'This helmet costs {base.life} chaos.'; }],
+  ['a price in Divine Orbs', NONE, l => { l.example.result = 'A finished wand is worth {base.life} Divine Orbs.'; }],
+  ['the word “price”', NONE, l => { l.questions[2].about = 'Compare the price of the two helmets.'; }],
+  ['the word “buy”', NONE, l => { l.game.task = 'Buy a helmet with more life.'; }],
+  ['a trade link', NONE, l => { l.questions[3].versions[0].steps.push('Open [the trade site](https://www.pathofexile.com/trade).'); }],
+  ['a trade site in the sources', NONE, l => { l.sources.push({name: 'Trade', url: 'https://www.pathofexile.com/trade'}); }],
+  ['a number of topics 1 to 14', 'must have topic S1', l => { l.topic = 1; }],
+  ['a lesson that the plan does not have', 'has no lesson S1.9', l => { l.id = 'S1.9'; }],
+];
+export const asSsfCase = (c, title) => { const s = {...copy(c), id: 'SC1', topic: 'S3', title}; s.marking.rules = s.marking.rules.map(t => t.replace(', price', '')); return s; };
+export const SSF_CASE_BREAKS = [
+  ['a price', NONE, c => { c.lead = 'Her wand costs {base.life} chaos.'; }],
+  ['the word “buy”', NONE, c => { c.written[0].ask = 'What do you buy first?'; }],
+  ['a trade link', NONE, c => { c.sources.push({name: 'Trade', url: 'https://www.pathofexile.com/trade'}); }],
+];
+
 export function prove(lesson, marking, fresh, breaks = BREAKS, problemsOf = problems) {
   const missed = [];
   for (const [name, expect, change] of breaks) {

@@ -6,10 +6,10 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
-import {KIND_NAMES, SCREENS, screenText, versionText} from '../shared/lesson.js';
+import {KIND_NAMES, SCREENS, isSsf, screenText, versionText} from '../shared/lesson.js';
 import type {Lesson as L, Version} from './types';
 import {answerOf, get, saveCodes, set, setAnswer, useStore, type Answer} from './store';
-import {course, isDone, loadBuild, loadLesson, topicName} from './course';
+import {allCases, course, homeOf, isDone, loadBuild, loadLesson, topicName} from './course';
 import {markBlock, stuckBlock} from './copy';
 import {Band, Copy, Pictures, Rich, Steps} from './ui';
 import {Again, Ask, Checked, Task} from './Question';
@@ -18,10 +18,10 @@ import {Diagram} from './Diagram';
 
 export type Warm = {key: string; from: string; v: Version; code: string; pictures: L['pictures']};
 
-/** One old question with new numbers: first the ones that he missed, then the oldest. */
+/** One old question with new numbers: first the ones that he missed, then the oldest. The SSF section and topics 1 to 14 each use their own lessons. */
 export async function pickWarm(now: string): Promise<Warm | null> {
   const s = get(), old: {key: string; id: string; i: number; missed: boolean; when: number}[] = [];
-  for (const {id} of course.live) if (id !== now && isDone(id)) for (const i of [0, 1]) {
+  for (const {id} of course.live) if (id !== now && isSsf(id) === isSsf(now) && isDone(id)) for (const i of [0, 1]) {
     const key = `${id}/${i}`, w = s.warm[key], mark = w?.mark ?? answerOf(id, i).mark;
     old.push({key, id, i, missed: mark === 'H' || mark === 'W', when: w?.when ?? s.done[id] ?? 0});
   }
@@ -45,14 +45,14 @@ function Written({l, i}: {l: L; i: number}) {
   return <div className={v.steps.length ? 'ask two' : 'ask'}><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} /><Card>
     <Again ask={v.ask} />
     <TextArea label="Your answer" description="Claude marks this answer at the end of the lesson. Give your reason." value={a.text ?? ''} onChange={text => setAnswer(l.id, i, {text})} rows={5} width="100%" />
-    {q.guide && <div className="guide"><TextInput label="One line for My build guide" description={q.guide} isOptional value={s.guide[l.id] ?? ''} onChange={t => set(x => ({guide: {...x.guide, [l.id]: t}}))} width="100%" /></div>}
+    {q.guide && <div className="guide"><TextInput label={`One line for ${isSsf(l.id) ? 'My SSF plan' : 'My build guide'}`} description={q.guide} isOptional value={s.guide[l.id] ?? ''} onChange={t => set(x => ({guide: {...x.guide, [l.id]: t}}))} width="100%" /></div>}
   </Card></div>;
 }
 
 export function CodeBox() {
   const [t, setT] = useState(''), [said, say] = useState('');
   const save = () => {
-    const {good, bad} = saveCodes(t, [...course.live.map(x => x.id), ...course.cases.map(c => c.id)]);
+    const {good, bad} = saveCodes(t, [...course.live.map(x => x.id), ...allCases.map(c => c.id)]);
     if (good.length) setT(bad.join(' '));
     say([good.length && `Saved ${good.join(', ')}.`, bad.length && `This is not a score code: ${bad.join(', ')}. A code looks like 3.2-RHR.`, !good.length && !bad.length && 'Paste a score code first.'].filter(Boolean).join(' '));
   };
@@ -96,7 +96,7 @@ export function Lesson({id, screen}: {id: string; screen?: number}) {
   if (bad) return <Band over="Lesson" title="This lesson is not live"><p><a href="#/">Go to Home</a></p></Band>;
   if (!got) return <Band over="Lesson" title="Loading…" />;
   const {l, warm} = got, go = (k: number) => { location.hash = `#/lesson/${id}/${k}`; };
-  const finish = () => { set(s => ({done: {...s.done, [id]: s.done[id] || Date.now()}, at: {...s.at, [id]: low}})); location.hash = '#/'; };
+  const finish = () => { set(s => ({done: {...s.done, [id]: s.done[id] || Date.now()}, at: {...s.at, [id]: low}})); location.hash = homeOf(id); };
   const text = n === 0 && warm ? '' : screenText(l, n) + (n === 5 || n === 6 ? '' : n === 1 ? l.title : '');
   const over = <><span><b>Lesson {l.id}</b> · {topicName(l.topic)}</span><nav className="prog" aria-label="Screens">{SCREENS.map((s, i) => i >= low && <button type="button" key={i} aria-label={s} aria-current={i === n ? 'step' : undefined} className={i === n ? 'now' : i < n ? 'past' : ''} onClick={() => go(i)} />)}<span className="count">{n === 0 ? 'Warm-up' : `${n} of 11`}</span></nav></>;
   const kind = l.questions[n - 5]?.kind;
