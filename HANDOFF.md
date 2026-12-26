@@ -25,8 +25,8 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 22: the nine stage builds of the SSF course character.
-- Model: Opus 5.6
+Step 23: the SSF plan with tested numbers, and the two gold lessons.
+- Model: Fable 5.2
 - Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
@@ -37,10 +37,13 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 21 is finished. Step 22 has not started.
+Step 22 is finished. Step 23 has not started.
 
 ## The SSF section
-A design session wrote the plan on 26/12/2026. Step 21 made the base. No lesson of the section exists yet.
+A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. No lesson of the section exists yet.
+- builds/ssf/ holds ssf-12, ssf-24, ssf-36, ssf-48, ssf-60, ssf-70, ssf-80, ssf-92 and ssf-95. tools/ssf/defs.lua has the design: each item with its source, its area and its item level. `bash tools/ssf/make.sh` makes them again. The table is the part "SSF stage builds" of builds/README.md.
+- The damage of all minions, from ssf-12 to ssf-95: 1,696, 1,822, 10,851, 33,159, 96,707, 151,350, 244,196, 419,416, 450,425.
+- tools/ssf/check.lua stops a stage build with: an item, gem or bench line without a source or from a later area, an item level more than 2 above its area, too many sockets for its item level, too few attributes, less than 75% elemental resistance from level 36, too many points, a tick without a cause, or less damage than the stage before.
 - The spec is docs/SSF.md. The plan is docs/plan/ssf-README.md, ssf-1.md to ssf-5.md and ssf-cases.md: 33 lessons in five topics, S1 to S5, and three case studies. Decisions 0006 to 0010 are in docs/adr/.
 - The learner chose on 26/12/2026: true SSF, a separate section, the guide's stages with the level 95 character as the end target, "craft now, farm first, or wear something else", item sources when the build needs them, case studies of this skill from the SSF ladder, and a run-through of about eight sessions.
 - builds/source/ssf-guide.xml is the guide's file: 19 trees, 15 skill sets and 18 item sets, on the 3.30 tree. builds/source/ssf-level95.xml is the end target. tools/ssf/level95/ holds its item texts, each checked against a hash of the source.
@@ -49,7 +52,8 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base. No lesson 
 - Craft of Exile, read in a browser of the session on 26/12/2026: Chaos Orb, Prophecy Wand, item level 84, "+1 to Level of all Lightning Spell Skill Gems": 0.947%, 1 in 106. The engine script gives 0.903%, 1 in 111. That is 4.7% lower, and 15% is allowed. No other method for a rare item was compared with the site: an essence and a jewel only follow the same simulation.
 - The topics and case studies of the section are under "ssf" in content/course.json. A lesson is content/S1.1.json, a case study is content/cases/SC1.json, and a deck is public/decks/S1-ssf-thinking.txt. `npm run walk -- S1.1 SC1 TS1` walks a lesson, a case study and a topic check.
 - `npm run check` stops a price, a trade link and "buy" in an SSF lesson, case study or deck. It breaks eight copies of a lesson and three of a case study to prove it. A count such as "54 Orbs of Alteration" passes.
-- content/ssf-options.json holds the Configuration options of the section: three so far. Step 22 adds the ones that tools/engine/ticks.lua finds.
+- content/ssf-options.json holds the 14 Configuration options of the section. docs/plan/ssf-README.md has the home lesson and the cause of each one, and the options without a cause.
+- **For step 23:** a Sentinel of Absolution has three skills in PoB, and PoB starts on the wrong one (Default Attack). The proof stage of step 21 used it, so the numbers of level 24 in the plan (302.5, 236.8, +27.7%) change. The stage builds use the skill Absolution. tools/ssf/prove.sh keeps its old numbers, because it only proves that the engine reads a minion.
 - The Glossary page takes the words under "SSF section words" from GLOSSARY.md. When a lesson explains the same word, the text of the lesson takes its place.
 - A lesson line with "(test)" has an input that no engine run has tried. "(confirm)" is a fact to read on poedb. Step 23 clears both.
 - The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/ before step 25, because the builds pages of poe.ninja do not open in a cloud session.
@@ -96,6 +100,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base. No lesson 
 - Step 19: 14 test learners did 102 lessons and ten case studies. docs/test-report.md has 109 wrong, 99 unclear and 11 too hard. No lesson changed.
 - Step 20: every fault of docs/test-report.md is repaired, one commit for each lesson. 102 lessons, ten case studies, 14 topic checks and both exams are live.
 - Step 21: the base of the SSF section: the readings `minion` and `odds`, the section in the site with its colours, words and "My SSF plan", and a check that stops trade in it.
+- Step 22: the nine stage builds of the SSF course character, their check, their table with a source for every item, and the list of options with their home lessons.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -295,3 +300,11 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 26/12/2026, step 21: a warm-up stays inside its part: an SSF lesson asks an old SSF question, and topics 1 to 14 ask their own.
 - 26/12/2026, step 21: "My SSF plan" is a second list on the page "My build guide". The main "Continue" never opens an SSF lesson.
 - 26/12/2026, step 21: `npm run walk` opens the SSF page and the section on Home too. A temporary SSF lesson, case study and topic check passed the walk in light and in dark. They are not in the repo.
+- 26/12/2026, step 22: the stages and their areas: ssf-24 is in The City of Sarn, ssf-36 in Act 4, ssf-48 in Act 6, ssf-60 in Act 9, ssf-70 in the first maps, ssf-80 in tier 10, and ssf-92 and ssf-95 in tier 16. The enemy is a normal enemy to level 60 and a Pinnacle boss from level 70.
+- 26/12/2026, step 22: a stage has no tick but the boss and the resistance penalty. The lessons set the other options one at a time. All flasks are off, because a flask works for some seconds only.
+- 26/12/2026, step 22: the guide uses Vaal Absolution. The stage builds use Absolution, because no source of a Vaal gem is sure in SSF. Some support gems differ from the guide too: the engine gave more damage with them, and she can have them at that stage.
+- 26/12/2026, step 22: ssf-80 has a wand without "+1 to Level of all Minion Skill Gems", for lesson S4.2. ssf-92 has no Darkness Enthroned (S3.7) and 66% chance to poison (S3.3), and its shield has no gem levels (S4.3).
+- 26/12/2026, step 22: a Goat's Horn cannot have minion modifiers. They come only on a Calling, Convening or Convoking Wand, from level 20. So ssf-12 has a wand with mana.
+- 26/12/2026, step 22: PoB counts 20 spirits for ssf-12. She cannot keep 20 in a fight, so the real step from ssf-12 to ssf-24 is larger than the table shows.
+- 26/12/2026, step 22: ssf-95 is a real character, so its item sources are a judgement from the item texts. Its "first level" is the level of its maps, never above her own level.
+- 26/12/2026, step 22: tools/ci/check.sh now also stops when STAGES READY is missing. tools/builds/lib.lua lets an Unset Ring hold one gem. No check is weaker.
