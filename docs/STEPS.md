@@ -105,3 +105,63 @@ Finish line: the report covers 102 lessons and ten case studies.
 Work through docs/test-report.md and content/held/, worst problem first. One commit for each repair.
 A problem that you cannot repair in three tries does not stop the step. Leave the last good version live and list it under "Still open" in HANDOFF.md.
 Finish line: all 102 lessons, ten case studies, 14 topic checks and both exams are live, and every report line is closed or under "Still open". Then change "Next session" in HANDOFF.md to: "The course is finished. To change something, start a session on Opus 5.6 at Medium and say what is wrong." End with one message: the course is finished, the link, and what is still open.
+
+## The SSF section: steps 21 to 29
+
+Nine more sessions build the SSF section. docs/SSF.md is its spec, and docs/plan/ssf-README.md opens its plan. "In every step" above holds for each of them.
+**Run-through.** The learner chose it again on 26/12/2026: no step waits for his test or his approval. Make the choice yourself and write it in HANDOFF.md.
+
+| Step | Work | Model | Effort | Ultracode |
+| - | - | - | - | - |
+| 21 | The base of the section: engine readings, checks, the section in the site | Opus 5.6 | High | off |
+| 22 | The nine stage builds | Opus 5.6 | High | off |
+| 23 | The plan with tested numbers, and 2 gold lessons | Fable 5.2 | High | off |
+| 24 | Topic S1 (5), and S2.1, S2.3, S2.4 (3) | Opus 5.6 | Medium | off |
+| 25 | S2.5 to S2.7 (3), topic S3 (7), case SC1 | Opus 5.6 | Medium | off |
+| 26 | Topic S4: S4.1, S4.3 to S4.8 (7), case SC2 | Opus 5.6 | Medium | off |
+| 27 | Topic S5 (6), case SC3, the 5 decks | Opus 5.6 | High | off |
+| 28 | 5 test learners, one for each topic | Sonnet 5.6 | Medium | off |
+| 29 | Repair what they found | Opus 5.6 | High | off |
+
+If the Fable limit stops step 23: wait for the reset, or finish the step with Opus 5.6 at High. Work that is already pushed stays.
+Before step 25, a Cowork session with the learner's own Chrome must save the three case builds in builds/ssf-cases/. If they are not there, step 25 does its lessons, leaves SC1 out and writes that in HANDOFF.md. Steps 26 and 27 do the same.
+
+### Step 21. The base of the section
+Read: all of docs/SSF.md, and in docs/SPEC.md: lesson_format, marking, engine, design.
+1. Run `bash tools/ssf/prove.sh`. It must print SSF PROOF READY before you change anything.
+2. Move the reading of tools/ssf/proof-read.lua into tools/engine/engine.lua as `minion`, and give it to answers.lua and shared/numbers.js. Keep prove.sh green.
+3. Add the reading `odds`, as docs/plan/ssf-README.md says: Orb of Alteration from the formula, and a rare item from a simulation with a fixed seed. Compare a Chaos Orb result with Craft of Exile once, in a browser of the session, and write the day in HANDOFF.md. If the site does not open, say so there and go on.
+4. Add the section to the site: the second list of topics in content/course.json, lesson files S1.1.json and so on, Home, the menu, topic checks, decks, the five topic colours, and "My SSF plan". The schema and `npm run check` must take a lesson of the section, and must stop a price, a trade link and "buy" in it.
+5. Add the new course words to the Glossary page from GLOSSARY.md.
+6. Add `bash tools/ssf/prove.sh` to tools/ci/check.sh.
+7. Break a copy of a lesson with a price in it, and prove that the check stops it.
+Finish line: tools/ci/check.sh prints READY TO PUBLISH with the proofs in it. The live site shows the SSF section with five topics and no lesson. Topics 1 to 14 work as before, and the walk passes for lesson 0.0 and case study 1.
+
+### Step 22. The stage builds
+Read: course_character and numbers_for_a_minion_build in docs/SSF.md, docs/adr/0007 and 0010, tools/builds/defs.lua, tools/ssf/proof-stage.lua.
+1. Make nine builds in builds/ssf/ with scripts: ssf-12, ssf-24, ssf-36, ssf-48, ssf-60, ssf-70, ssf-80, ssf-92 and ssf-95. Take each tree and each gem set from builds/source/ssf-guide.xml, by its title. ssf-95 is builds/source/ssf-level95.xml with honest ticks.
+2. Design the items of levels 12 to 80. Each one names its source and the level at which she can first have it. Keep life, resistance and attributes legal at each stage: 75% elemental resistance from level 36 with the penalty of that act, and enough of each attribute for every gem.
+3. Give each build a row in builds/README.md: the eight numbers for a minion build, its skill, and the cause of every tick.
+4. Run tools/engine/ticks.lua and worth.lua on each build. Write the options and their home lessons in docs/plan/ssf-README.md.
+5. Add the builds to tools/builds/check.sh.
+Finish line: a fresh engine loads the nine codes and shows the numbers of the table. Every item has a source, no build has a custom modifier, and the damage of all minions rises from each stage to the next.
+
+### Step 23. The plan with tested numbers, and the gold lessons
+Read: all of docs/SSF.md, docs/plan/ssf-README.md and ssf-1.md to ssf-5.md, docs/PATTERNS.md, builds/README.md.
+1. Try every input of the 33 lessons in the engine on the stage builds. Write the number in place of each "(test)". Change an input that moves no number, or that shows an answer too early.
+2. Read the poedb page of each "(confirm)" and write the fact, or change the lesson.
+3. Finish two gold lessons: S2.2 (a stage and its first craft) and S4.2 (a craft with a bench line that needs an unlock).
+4. Add the two forms to docs/PATTERNS.md under "The SSF section": how the screens divide the idea, how the diagram works, and one good and one bad question for each.
+Finish line: no "(test)" and no "(confirm)" is left in the plan. The two gold lessons are live, and PATTERNS.md is enough for another model to write lesson S1.1.
+
+### Steps 24 to 27. Lessons
+Follow "Steps 7 to 17. Lessons" above. After the last lesson of a topic, add its topic check. Make the case study of the step from docs/plan/ssf-cases.md, when its build is in builds/ssf-cases/. Step 27 also makes the five decks with docs/DECK-PROMPT.md.
+Finish line: every lesson and case study of the step is live, or in content/held/ with its problem in HANDOFF.md.
+
+### Step 28. Test learners
+As step 19, with five agents, one for each topic of the section, and three at a time at most. Each case study goes to the agent of the topic that it follows. They write docs/ssf-test-report.md and change no lesson.
+Finish line: the report covers 33 lessons and the case studies that exist.
+
+### Step 29. Repair
+As step 20, for docs/ssf-test-report.md.
+Finish line: all 33 lessons, five topic checks, five decks and the case studies are live, and every report line is closed or under "Still open". Then "Next session" in HANDOFF.md says that the SSF section is finished.

@@ -226,6 +226,11 @@ Every step ends with the site live, the work pushed and HANDOFF.md current. When
 Inside a step, make the choice yourself and write it in HANDOFF.md. Ask first only when a choice spends money, deletes something or changes this file.
 </process>
 
+<ssf_section>
+The SSF section is a second part of the site, apart from topics 1 to 14: 33 lessons on how to play solo self-found, with a Necromancer as its own fixed course character.
+Its spec is docs/SSF.md, its plan is docs/plan/ssf-README.md and the files beside it, and its steps are 21 to 29 of docs/STEPS.md. Every rule of this file holds there unless docs/SSF.md says another thing.
+</ssf_section>
+
 <done_when>
 Before you push a lesson, all of these are true:
 - A fresh engine run gives every PoB number in the lessons and answer keys.

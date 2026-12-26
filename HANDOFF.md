@@ -25,10 +25,29 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. Start
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-The course is finished. To change something, start a session on Opus 5.6 at Medium and say what is wrong.
+Step 21: the base of the SSF section: engine readings, checks, and the section in the site.
+- Model: Opus 5.6
+- Effort: High
+- Ultracode: off
+- Runs on: Cloud, environment "Art of Building"
+- Permission mode: Auto
+- Paste: `Do the next step in HANDOFF.md.`
+
+Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 21 to 29" in docs/STEPS.md.
+Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 20 is finished. No step is left.
+Step 20 is finished. Step 21 has not started.
+
+## The SSF section
+A design session wrote the plan on 26/12/2026. No lesson of the section exists yet.
+- The spec is docs/SSF.md. The plan is docs/plan/ssf-README.md, ssf-1.md to ssf-5.md and ssf-cases.md: 33 lessons in five topics, S1 to S5, and three case studies. Decisions 0006 to 0010 are in docs/adr/.
+- The learner chose on 26/12/2026: true SSF, a separate section, the guide's stages with the level 95 character as the end target, "craft now, farm first, or wear something else", item sources when the build needs them, case studies of this skill from the SSF ladder, and a run-through of about eight sessions.
+- builds/source/ssf-guide.xml is the guide's file: 19 trees, 15 skill sets and 18 item sets, on the 3.30 tree. builds/source/ssf-level95.xml is the end target. tools/ssf/level95/ holds its item texts, each checked against a hash of the source.
+- `bash tools/ssf/prove.sh` prints SSF PROOF READY. It makes a stage build of level 24 by script, reads minion numbers in a new engine, and works out the odds of an Orb of Alteration. tools/ci/check.sh does not run it yet: step 21 adds it.
+- A lesson line with "(test)" has an input that no engine run has tried. "(confirm)" is a fact to read on poedb. Step 23 clears both.
+- The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/ before step 25, because the builds pages of poe.ninja do not open in a cloud session.
+- The maxroll pages do not open by page fetch. The guide and both files were read in the learner's Chrome.
 
 ## What step 6 changed
 - The question stands in full above the steps, and again directly above the answers. The band shows a short title that the page makes: "Question 2 of 5: Change" in a lesson, "Question 3 of 11" in a case study, "Warm-up" in a warm-up. On a wide lesson screen the question shows once, because the answers stand beside it.

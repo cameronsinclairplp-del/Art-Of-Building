@@ -1,0 +1,3 @@
+# The SSF section has its own fixed course character
+
+The Elementalist wears items from trade, and her skill is a spell that hits. SSF lessons need a character whose every item has a source, and the learner will play a minion build first. So the section has a second fixed character: a Necromancer, saved as nine stage builds from level 12 to level 95. The trees and gems of levels 12 to 92 come from the guide that he follows, and level 95 is a real character whose items are all in reach of SSF. As in decision 0003, no lesson depends on his live character. The cost is nine more builds to make and check, and a second set of numbers for a minion build.

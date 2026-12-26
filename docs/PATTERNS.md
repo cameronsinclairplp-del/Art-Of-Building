@@ -121,3 +121,14 @@ Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md give
 - `store` is the browser key of his answers. Never change it after the case study is live.
 - Short forms for numbers: |m is 5.49M, |K is 135k, |p is a share in per cent.
 - Then add its line to `cases` in content/course.json, run `npm run answers`, `npm run check`, `npm run build` and `npm run walk -- C2`.
+
+## The SSF section
+
+docs/SSF.md has the rules, and docs/plan/ssf-README.md opens the plan. Step 23 finishes two gold lessons and writes their forms here. Until then:
+- Topics S1 and S3 copy the PoB and the Damage lesson. Topics S2 and S5 copy the Trade-offs lesson. Topic S4 copies the Craft lesson.
+- A number of a minion is a place such as `{base.minion.combinedDps}`. Say beside it that it is for one minion. "The damage of all minions" is that number times `{base.minion.limit}`.
+- A swap sheet of the section has the eight numbers for a minion build, then two minion rows.
+- Question 3 of a craft lesson is the three-way choice: craft now, farm first, or wear something else. Its key holds the cost in materials from the engine and the gain from the engine.
+- No screen has a price, a trade link or "buy" for an item. A fact about a source names its poedb page in `facts`.
+- Good: "How many Orbs of Alteration does this prefix need on average on an Iron Hat of item level 14?" The engine has the number, and the tool shows it.
+- Bad: "Is this helmet worth it?" Ask what it costs in materials, what it gives, and which of the three he chooses.

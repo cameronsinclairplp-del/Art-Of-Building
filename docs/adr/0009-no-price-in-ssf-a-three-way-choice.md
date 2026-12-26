@@ -1,0 +1,3 @@
+# An SSF craft ends with a three-way choice, and a cost is a count of materials
+
+A craft project of topic 11 ends with "craft or buy", and it compares the cost with a trade price. An SSF character cannot buy, and a price means nothing to her. The learner chose on 26/12/2026 what replaces that step: craft now, farm first, or wear something else. The cost is the average count of each material, and the gain is a number from the engine. More than one of the three can be right, so the marker passes the reason. The cost is that "farm first" has no number for time: a lesson names the source and leaves the hours to him.

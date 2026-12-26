@@ -92,6 +92,34 @@ _Avoid_: enabler, build-around, centrepiece
 Lightning Tendrils of Eccentricity with Marylene's Fallacy on an Elementalist.
 _Avoid_: the guide, the meta build
 
+**SSF section**:
+The part of the site about solo self-found play. It has its own topics, S1 to S5, and its own **Case studies**.
+_Avoid_: add-on, expansion, bonus course
+
+**SSF course character**:
+One fixed Necromancer, saved as nine **Stage builds**. She never trades. She is separate from the **Course character** and from the learner's live character.
+_Avoid_: your Necromancer, the summoner
+
+**Stage build**:
+A **Practice build** of the **SSF course character** at one level: 12, 24, 36, 48, 60, 70, 80, 92 or 95.
+_Avoid_: checkpoint, milestone build
+
+**Item source**:
+Where an item comes from without trade: a drop, a vendor, a vendor recipe, a quest, the crafting bench or a craft.
+_Avoid_: origin, drop location
+
+**Need list**:
+Three lines that the learner writes for a character: the weakest number, the thing that repairs it, and its **Item source**.
+_Avoid_: wish list, shopping list, to-do list
+
+**Material cost**:
+The cost of a craft as the average count of each currency or other material. An SSF lesson has no price.
+_Avoid_: budget, price, value
+
+**Three-way choice**:
+The end of an SSF **Craft project**: craft now, farm first, or wear something else, with the reason.
+_Avoid_: craft or buy, verdict
+
 ## Game language
 
 **Pulse**:
@@ -116,6 +144,6 @@ _Avoid_: valid config, realistic setting
 
 ## Words that the check stops
 
-These have no right use in a lesson, so the check stops them: chapter, module, exercise, quiz item, practice example, capstone, final project, pre-test, placement test, unlock key, mixed check, build review, revision quiz, meta build, example build, pro build, flowchart, mind map, homework, bonus question, journal, assignment, craft exercise, tutor, grader, sample character, enabler, build-around, centrepiece, zap, fifth hit, change-out, comparison table, trade-off chart, valid config, realistic setting.
+These have no right use in a lesson, so the check stops them: chapter, module, exercise, quiz item, practice example, capstone, final project, pre-test, placement test, unlock key, mixed check, build review, revision quiz, meta build, example build, pro build, flowchart, mind map, homework, bonus question, journal, assignment, craft exercise, tutor, grader, sample character, enabler, build-around, centrepiece, zap, fifth hit, change-out, comparison table, trade-off chart, valid config, realistic setting, bonus course, milestone build, wish list, shopping list.
 
 Every other word on an "Avoid" line has a second meaning. For example, a **Pulse** is not a "tick" or a "cast", but a Configuration box has a tick and Faster Casting is a gem. Judge those words by eye.

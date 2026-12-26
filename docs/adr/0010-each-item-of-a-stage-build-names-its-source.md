@@ -1,0 +1,3 @@
+# Each item of a stage build names its source
+
+A practice build of the Elementalist only had to hold items that can exist. That is not enough for SSF: an item can exist and still be out of reach at level 24. So each item of a stage build names its source: a drop, a vendor, a vendor recipe, a quest, the crafting bench or a craft, with the level at which she can first have it. The check stops an item without a source, and an item level above what the stage can drop. The lessons use these sources as facts. The cost is one more field for each item, and a judgement for each drop that a script cannot fully prove.
