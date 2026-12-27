@@ -1,0 +1,595 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.3",
+ "topic": "S4",
+ "title": "A shield for block and life",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "n95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "l80": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": []
+  },
+  "b80": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": [
+    [
+     "setLine",
+     "Weapon 2",
+     "increased Chance to Block",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The shield is her defence slot. Block has a cap, so read her block before you craft more of it.",
+  "more": [
+   "Block Chance is for attacks. Spell Block Chance is for spells. Each one has its own cap.",
+   "The base type, one line on the shield and Bone Offering give most of her block.",
+   "Block above the cap gives nothing. Then the next line to craft is life."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Her block at level 80",
+  "intro": "Take one source of block away, and read what is left. The cap for attacks is 75%.",
+  "alt": "Two switches: the block line of the shield of level 80, and Bone Offering. Three tiles show Block Chance, Spell Block Chance and the Effective Hit Pool.",
+  "controls": [
+   {
+    "kind": "switch",
+    "start": 1,
+    "label": "“61% increased Chance to Block” on the shield",
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "setLine",
+        "Weapon 2",
+        "increased Chance to Block",
+        ""
+       ]
+      ],
+      "say": "Without this line, the shield has only the block of its base type."
+     },
+     {
+      "label": "On",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "The line multiplies the block of the base type. It is one prefix."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "start": 1,
+    "label": "Bone Offering",
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Bone Offering"
+       ]
+      ],
+      "say": "The block falls for attacks and for spells. This happens when the offering ends."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The offering gives her block for some seconds. A new one needs a corpse."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Block Chance",
+    "stat": "raw.EffectiveBlockChance",
+    "unit": "%"
+   },
+   {
+    "label": "Spell Block Chance",
+    "stat": "raw.EffectiveSpellBlockChance",
+    "unit": "%"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What the shield of level 95 holds",
+  "lines": [
+   "At level 95, her Block Chance is {s95.raw.EffectiveBlockChance}%, and her Effective Hit Pool is {s95.effectiveHitPool}.",
+   "Without the shield, she blocks {n95.raw.EffectiveBlockChance}% of attacks and {n95.raw.EffectiveSpellBlockChance}% of spells.",
+   "Then her Effective Hit Pool is {n95.effectiveHitPool}. That is {n95.effectiveHitPool % s95.effectiveHitPool} less."
+  ],
+  "result": "One slot holds more than half of her defence. So craft the shield before the smaller slots."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the per cent for spells. The per cent for attacks is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the Spell Block Chance of the level 92 build?",
+     "steps": [
+      "On the left side of PoB, find Block Chance.",
+      "Read Spell Block Chance below it.",
+      "Read Block Chance too, and compare it with the cap of 75%."
+     ],
+     "answer": {
+      "number": "now.raw.EffectiveSpellBlockChance",
+      "label": "Spell Block Chance in %"
+     },
+     "hint": "There are two lines for block. The line for spells is the lower number.",
+     "why": "She blocks {now.raw.EffectiveSpellBlockChance}% of spells and {now.raw.EffectiveBlockChance}% of attacks. The cap for attacks is 75%, so attacks are full. More block on the shield gives nothing against them. Only spells still have room. So read both numbers before you craft: they say which line the next shield needs."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the Spell Block Chance of the level 95 build?",
+     "steps": [
+      "On the left side of PoB, find Block Chance.",
+      "Read Spell Block Chance below it.",
+      "Read Block Chance too, and compare the two."
+     ],
+     "answer": {
+      "number": "now.raw.EffectiveSpellBlockChance",
+      "label": "Spell Block Chance in %"
+     },
+     "hint": "There are two lines for block. The line for spells is the lower number.",
+     "why": "She blocks {now.raw.EffectiveSpellBlockChance}% of spells and {now.raw.EffectiveBlockChance}% of attacks. Her cap for attacks is {now.raw.BlockChanceMax}% on this build, so attacks are full. More block on the shield gives nothing against them. Only spells still have room. So read both numbers before you craft: they say which line the next shield needs."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the whole pool after the change, and not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 2",
+         "increased Chance to Block",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Take “67% increased Chance to Block” off her shield. What does her Effective Hit Pool become?",
+     "predict": "First write what you expect: a small loss or a large one.",
+     "steps": [
+      "Click the Items tab. Double-click the shield, Old Tide.",
+      "At the “Prefix:” with “increased Chance to Block”, choose “None”. Then click “Save”.",
+      "Read Effective Hit Pool on the left side."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "The pool was {base.effectiveHitPool}. Check that the shield has no block line now, and that you clicked “Save”.",
+     "why": "Her Effective Hit Pool falls from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool} less. Block Chance falls from {base.raw.EffectiveBlockChance}% to {now.raw.EffectiveBlockChance}%, and Spell Block Chance from {base.raw.EffectiveSpellBlockChance}% to {now.raw.EffectiveSpellBlockChance}%. So this one prefix holds her at the cap. A new shield without it is a loss, even with more life."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 2",
+         "increased Chance to Block",
+         ""
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Take “68% increased Chance to Block” off her shield. What does her Effective Hit Pool become?",
+     "predict": "First write what you expect: a small loss or a large one.",
+     "steps": [
+      "Click the Items tab. Double-click the shield, Glyph Barrier, and click “Edit...”.",
+      "Delete the line “68% increased Chance to Block”. Save, and wear it.",
+      "Read Effective Hit Pool on the left side."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "The pool was {before.effectiveHitPool}. Check that you deleted only the block line, and that she wears the changed shield.",
+     "why": "Her Effective Hit Pool falls from {before.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % before.effectiveHitPool} less. Block Chance falls from {before.raw.EffectiveBlockChance}% to {now.raw.EffectiveBlockChance}%. The loss is smaller than at level 92, because she had more block than the cap, and that part was the first to go. So the line still holds her at the cap, but a lower tier of it could be enough."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Give the cost in essences and the Effective Hit Pool.",
+   "guide": "I craft a new shield now, farm first or keep her shield, because…",
+   "versions": [
+    {
+     "runs": {
+      "pin": {
+       "do": [
+        [
+         "base",
+         "Weapon 2",
+         "Pinnacle Tower Shield"
+        ],
+        [
+         "setLine",
+         "Weapon 2",
+         "+107 to maximum Life",
+         "+137 to maximum Life"
+        ]
+       ]
+      },
+      "bench": {
+       "do": [
+        [
+         "base",
+         "Weapon 2",
+         "Pinnacle Tower Shield"
+        ],
+        [
+         "setLine",
+         "Weapon 2",
+         "+107 to maximum Life",
+         "+137 to maximum Life"
+        ],
+        [
+         "setLine",
+         "Weapon 2",
+         "67% increased Chance to Block",
+         "45% increased Chance to Block"
+        ]
+       ]
+      },
+      "drop": {
+       "do": [
+        [
+         "borrow",
+         "Weapon 2",
+         "builds/ssf/ssf-95.xml",
+         "Weapon 2"
+        ]
+       ]
+      },
+      "ess": {
+       "do": [
+        [
+         "odds",
+         "Deafening Essence of Greed",
+         "Pinnacle Tower Shield",
+         83,
+         "Prefix",
+         [
+          "(40-45)% increased Chance to Block",
+          "(46-51)% increased Chance to Block",
+          "(52-57)% increased Chance to Block",
+          "(58-63)% increased Chance to Block",
+          "(64-69)% increased Chance to Block",
+          "(70-75)% increased Chance to Block"
+         ]
+        ]
+       ]
+      },
+      "fos": {
+       "do": [
+        [
+         "odds",
+         "Deafening Essence of Greed",
+         "Fossilised Spirit Shield",
+         83,
+         "Prefix",
+         [
+          "(40-45)% increased Chance to Block",
+          "(46-51)% increased Chance to Block",
+          "(52-57)% increased Chance to Block",
+          "(58-63)% increased Chance to Block",
+          "(64-69)% increased Chance to Block",
+          "(70-75)% increased Chance to Block"
+         ]
+        ]
+       ]
+      }
+     },
+     "ask": "A white Pinnacle Tower Shield of item level 83 dropped. Does she craft it with Deafening Essences of Greed, farm first, or keep her shield?",
+     "steps": [
+      "Open [the calculator: this shield and essence](https://beta.craftofexile.com/?game=poe1&group=16&class=114&item=933&method=3%2C2%2C20&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9TaGllbGRzL1NoaWVsZFN0cjE3IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjgzLCJyIjoicmFyZSIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiIxOTI3IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the tries for a block line.",
+      "Open her shield, Old Tide, with “Edit...”. Change “Fossilised Spirit Shield” to “Pinnacle Tower Shield”.",
+      "Change the life line to 137, and delete “LevelReq”. Add “+25 to maximum Life”.",
+      "Delete the line for minion damage. Save, and wear it.",
+      "Read Effective Hit Pool and Total DPS inc. Poison."
+     ],
+     "key": "The cost: each Deafening Essence of Greed gives +(130-144) to maximum Life for sure. A block line, of any tier, comes beside it in 1 out of {ess.odds.tries|1} tries. When this lesson was written, the calculator gave 1 out of 6. On a Fossilised Spirit Shield it is 1 out of {fos.odds.tries|0}, because more prefixes can come there. The number in PoB: her Effective Hit Pool goes from {base.effectiveHitPool} to {pin.effectiveHitPool}, which is {pin.effectiveHitPool % base.effectiveHitPool} more. One Animated Weapon goes from {base.minion.combinedDps} to {pin.minion.combinedDps}, because the implicit modifier for minion damage is gone. The shield needs 159 Strength, and she has {base.str}. If a prefix is open but block did not come, the bench gives (41-50)% increased Chance to Block for 3 Chaos Orbs. The base type has 25% block, so even that line keeps her at the cap: the pool is {bench.effectiveHitPool}. A shield like the one of level 95 would give {drop.effectiveHitPool}, so a drop can also do the job. Each of the three can be right. Craft now: she has about ten of these essences. Farm first: she has one or two. Keep her shield: the gain is small, and another slot is worse. A full answer names the cost in essences, the pool in PoB and one of the three. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say where the block comes from, and what she needs for it in a fight. Then say what PoB does with it.",
+   "versions": [
+    {
+     "runs": {
+      "noBO": {
+       "do": [
+        [
+         "gemOff",
+         "Bone Offering"
+        ]
+       ]
+      },
+      "gain": {
+       "do": [
+        [
+         "config",
+         "DisableEHPGainOnBlock",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "Bone Offering lasts only some seconds. What keeps it up in a fight, and why does PoB show more than she always has?",
+     "steps": [
+      "Click the Skills tab. Untick Bone Offering, and read Block Chance and Effective Hit Pool. Tick it again.",
+      "Read the bench line of her wand, Choir Needle, in the Items tab.",
+      "Click the Configuration tab. Tick “Disable EHP gain when hit”, and read Effective Hit Pool.",
+      "Untick it again."
+     ],
+     "key": "Without Bone Offering, Block Chance is {noBO.raw.EffectiveBlockChance}%, Spell Block Chance is {noBO.raw.EffectiveSpellBlockChance}%, and the Effective Hit Pool is {noBO.effectiveHitPool}. That is {noBO.effectiveHitPool % base.effectiveHitPool} less. The offering needs a corpse. The trigger on her wand casts Desecrate, which makes corpses, and then Bone Offering. It works only while she uses skills. PoB counts the offering as active all the time, so the pool of {base.effectiveHitPool} is true only while it is up. When she runs and does not cast, she has the lower number. The second tick is about a smaller thing. A passive skill gives her 50 energy shield when she blocks spell damage, and PoB adds that to the pool. With “Disable EHP gain when hit”, the pool is {gain.effectiveHitPool}, which is {gain.effectiveHitPool % base.effectiveHitPool} less. That number is the honest one for one large hit, because the gain comes only after a block. A full answer names the corpse and the trigger, and says that PoB counts the offering as active all the time."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name one line and the currency for it. Give the loss in PoB as your reason.",
+   "versions": [
+    {
+     "runs": {
+      "e": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 2",
+         "increased Chance to Block",
+         ""
+        ]
+       ]
+      },
+      "l": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 2",
+         "to maximum Life",
+         ""
+        ]
+       ]
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 2",
+         "62% increased Spell Damage",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Imagine that the level 92 Elementalist plays without trade. Which line of her shield, Quiet Wall, does she craft first, and how?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. Read Effective Hit Pool.",
+      "Open her shield, Quiet Wall. Set one “Prefix:” to “None”, click “Save”, and read the pool.",
+      "Import the build again. Do the same with the other two prefixes.",
+      "Compare the losses. Then name a currency that brings the best line."
+     ],
+     "key": "The block line first. Without “67% increased Chance to Block” her Effective Hit Pool falls from {e.effectiveHitPool} to {b.effectiveHitPool}: {b.effectiveHitPool % e.effectiveHitPool} less. Without the life line it falls to {l.effectiveHitPool}, which is {l.effectiveHitPool % e.effectiveHitPool} less. The third prefix is spell damage. Without it the pool stays, and Hit DPS falls by {s.hitDps % e.hitDps}. Without the whole shield, the pool is {n.effectiveHitPool}. Her Block Chance is {e.raw.EffectiveBlockChance}%, so she is far below the cap of 75%, and each part of block still counts. Two ways are right. An essence for life brings life for sure, and block must come beside it by luck. Orbs of Alteration bring block first, then a Regal Orb and the bench add the rest. In both ways the bench can give (41-50)% increased Chance to Block for 3 Chaos Orbs, if the high tier does not come. A full answer names block, its loss in PoB, and one currency with the steps. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read Block Chance and Spell Block Chance of your character in PoB. Do it before you change the shield.",
+  "rule": "At the cap, craft life. Below the cap, craft block."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The numbers of the questions, and “1 out of” in the calculator"
+  },
+  {
+   "number": "3",
+   "from": "poedb, Crafting Bench: 3 Chaos Orbs for (41—50)% increased Chance to Block"
+  },
+  {
+   "number": "6",
+   "from": "Craft of Exile calculator on 27 December 2026: Deafening Essence of Greed, Pinnacle Tower Shield, item level 83"
+  },
+  {
+   "number": "25",
+   "from": "PoB src/Data/Bases/shield.lua: Pinnacle Tower Shield has 25% block, and 25 is the middle of +(20-30) to maximum Life"
+  },
+  {
+   "number": "41",
+   "from": "poedb, Crafting Bench: (41—50)% increased Chance to Block"
+  },
+  {
+   "number": "50",
+   "from": "poedb, Crafting Bench: (41—50)% increased Chance to Block. PoB, tree: Recover 50 Energy Shield when you Block Spell Damage"
+  },
+  {
+   "number": "61",
+   "from": "builds/ssf/ssf-80.xml: a line of the shield"
+  },
+  {
+   "number": "67",
+   "from": "builds/ssf/ssf-92.xml and builds/practice/level-92.xml: a line of the shield"
+  },
+  {
+   "number": "68",
+   "from": "builds/ssf/ssf-95.xml: a line of the shield"
+  },
+  {
+   "number": "75",
+   "from": "PoB: the cap of block at the start, BlockChanceMax"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build of the diagram"
+  },
+  {
+   "number": "83",
+   "from": "builds/ssf/ssf-92.xml: the item level of her shield"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build of the example"
+  },
+  {
+   "number": "130",
+   "from": "PoB src/Data/Essence.lua: Deafening Essence of Greed on a shield"
+  },
+  {
+   "number": "137",
+   "from": "The middle of +(130-144) to maximum Life"
+  },
+  {
+   "number": "144",
+   "from": "PoB src/Data/Essence.lua: Deafening Essence of Greed on a shield"
+  },
+  {
+   "number": "159",
+   "from": "poedb, Pinnacle Tower Shield: it needs 159 Strength"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: shield.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/shield.lua"
+  },
+  {
+   "name": "PoB code: Essence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Essence.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Bone Offering",
+   "url": "https://poedb.tw/us/Bone_Offering"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Pinnacle Tower Shield",
+   "url": "https://poedb.tw/us/Pinnacle_Tower_Shield"
+  }
+ ],
+ "options": [
+  "Disable EHP gain when hit"
+ ],
+ "pictures": [
+  {
+   "name": "Pinnacle Tower Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldStr7.webp",
+   "alt": "The item base Pinnacle Tower Shield"
+  },
+  {
+   "name": "Fossilised Spirit Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt3.webp",
+   "alt": "The item base Fossilised Spirit Shield"
+  },
+  {
+   "name": "Bone Offering",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BoneOffering.webp",
+   "alt": "The skill gem Bone Offering"
+  },
+  {
+   "name": "Deafening Essence of Greed",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Greed7.webp",
+   "alt": "The currency Deafening Essence of Greed"
+  }
+ ]
+}

@@ -107,7 +107,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-12 of 14 options have a lesson.
+13 of 14 options have a lesson.
 
 ### General
 
@@ -115,7 +115,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | - | - |
 | Resistance penalty | S2.3 |
 | Ailment calculation mode | S3.2 |
-| Disable EHP gain when hit | none yet |
+| Disable EHP gain when hit | S4.3 |
 
 ### Map and curses on you
 
