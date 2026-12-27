@@ -280,14 +280,13 @@
        "do": []
       }
      },
-     "ask": "Give Plain Cord, the belt of this build, the lowest tier of Chaos Resistance as its third suffix. What does Chaos Max Hit become?",
+     "ask": "Give the belt Plain Cord the lowest tier of Chaos Resistance as its third suffix. What does Chaos Max Hit become?",
      "predict": "First write what you expect: higher, lower or the same.",
      "steps": [
       "Press “Copy build code” on this card, and import that build.",
       "Items tab: double-click Plain Cord.",
       "Click the box “Suffix:” that says “None”. Choose “+#% to Chaos Resistance”.",
-      "Move the slider “Roll:” below it to the far left. The line now says +5%.",
-      "Click “Save”.",
+      "Move the slider “Roll:” to the far left: +5%. Click “Save”.",
       "Read Chaos Max Hit on the side bar."
      ],
      "answer": {
@@ -295,7 +294,7 @@
       "label": "Chaos Max Hit"
      },
      "hint": "It was {before.maxHit.chaos}. Check that the line says +5%, and that you clicked “Save”.",
-     "why": "Chaos Max Hit rises from {before.maxHit.chaos} to {now.maxHit.chaos}. The slider holds every tier, and the weakest is on the left. A rare item has three places for a suffix, and this belt used only two."
+     "why": "Chaos Max Hit rises from {before.maxHit.chaos} to {now.maxHit.chaos}. A rare item has three places for a suffix, and this belt used only two."
     }
    ]
   },
