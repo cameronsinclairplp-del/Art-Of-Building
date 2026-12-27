@@ -25,8 +25,10 @@ const map = course();
 const own = live.flatMap(l => l.terms.map(t => ({...t, lesson: l.id}))), has = new Set(own.map(t => t.name.toLowerCase()));
 const part = /\n## SSF section words\n([\s\S]*?)\n## /.exec(readFileSync(join(ROOT, 'GLOSSARY.md'), 'utf8'))[1];
 const words = [...part.matchAll(/\*\*([^*\n]+)\*\*:\n([^\n]+)/g)].map(([, name, meaning]) => ({name, meaning: meaning.replaceAll('**', '')})).filter(t => !has.has(t.name.toLowerCase()));
+const terms = [...own, ...words].sort((a, b) => a.name.localeCompare(b.name));
+const names = [...new Set(live.flatMap(l => l.pictures.map(p => p.name)))].filter(n => terms.some(t => n.toLowerCase().includes(t.name.toLowerCase()))).sort();
 write('course.json', {...map, decks, cases: liveCases(map.cases), ssf: {...map.ssf, cases: liveCases(map.ssf.cases)},
   live: live.map(l => ({id: l.id, topic: l.topic, title: l.title, minutes: l.minutes})),
-  terms: [...own, ...words].sort((a, b) => a.name.localeCompare(b.name)),
+  terms, names,
   sources: [...live, ...studies].flatMap(l => l.sources.map(s => ({...s, lesson: l.id})))});
 console.log(`${live.length} lessons and ${studies.length} case studies packed`);

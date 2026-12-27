@@ -8,7 +8,7 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {near, read, show} from '../shared/numbers.js';
 import type {Version} from './types';
 import type {Answer} from './store';
-import {Copy, Rich, Steps} from './ui';
+import {Copy, Rich, Steps, useRich} from './ui';
 import {loadBuild} from './course';
 
 // A step with a link sends the learner to another tool, such as Craft of Exile.
@@ -17,12 +17,12 @@ const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : Math.abs(n) < 10 &&
 const inPob = (v: Version) => !v.steps.some(t => t.includes('](http'));
 
 /** The question in full, and what kind of answer fits. It stands above the steps, so that he knows the goal first. */
-export const Ask = ({ask, sub, about}: {ask: string; sub?: string; about?: string}) => <section className="q" aria-label="The question">
+export function Ask({ask, sub, about}: {ask: string; sub?: string; about?: string}) { const {body, note} = useRich(ask); return <section className="q" aria-label="The question">
   <p className="qlabel">The question</p>
-  <h2><Rich>{ask}</Rich></h2>
+  <h2>{body}</h2>{note}
   {sub && <p><Rich>{sub}</Rich></p>}
   {about && <p className="qabout"><strong>What this asks:</strong> <Rich>{about}</Rich></p>}
-</section>;
+</section>; }
 /** The same question again, directly above the answers. */
 export const Again = ({ask}: {ask: string}) => <p className="qagain"><Rich>{ask}</Rich></p>;
 

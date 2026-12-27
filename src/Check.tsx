@@ -10,7 +10,7 @@ import {allTopics, course, homeOf, isDone, loadLesson} from './course';
 import {stuckBlock} from './copy';
 import {get, set, useStore, type Answer} from './store';
 import {themes} from './themes';
-import {Band, Pictures, Steps} from './ui';
+import {Band, Pictures, Steps, Words} from './ui';
 import {Ask, Checked, Task} from './Question';
 import {Stuck} from './Stuck';
 
@@ -39,7 +39,7 @@ export function Check({id, screen}: {id: string; screen?: number}) {
   const last = parts.length + 1, n = Math.min(last, Math.max(0, screen ?? 0)), p = parts[n - 1], a = mine(t), go = (k: number) => { location.hash = `#/check/${t.id}/${k}`; };
   const save = (x: Partial<Answer>) => set(s => { const all = mine(t); all[n - 1] = {...all[n - 1], ...x}; return {checks: {...s.checks, [t.id]: all}}; });
   const over = <><span><b>Topic check {t.id}</b> · {t.name}</span><nav className="prog" aria-label="Screens">{Array.from({length: last + 1}, (_, i) => <button type="button" key={i} aria-label={i === 0 ? 'Start' : i === last ? 'Results' : `Question ${i}`} aria-current={i === n ? 'step' : undefined} className={i === n ? 'now' : i < n ? 'past' : ''} onClick={() => go(i)} />)}</nav></>;
-  return <>
+  return <Words screen={`${id}/${n}`}>
     <Band over={over} title={n === 0 ? `Do you know this topic already?` : n === last ? `You got ${right(t)} of ${parts.length} on the first try` : `Question ${n} of ${parts.length}`} focus={`${id}/${n}`}><p className="where">{n === 0 ? `“${t.outcome}”` : n === last ? 'Results' : 'Only the first try counts'}</p></Band>
     <main className="wrap play" key={`${id}/${n}`}>
       {p && <Pictures all={p.l.pictures} text={versionText(p.v)} />}
@@ -48,7 +48,7 @@ export function Check({id, screen}: {id: string; screen?: number}) {
       <div className="nav"><Button label="Back" onClick={() => go(n - 1)} isDisabled={n === 0} />{n < last && <Button label={n === 0 ? 'Start the check' : n === parts.length ? 'See your results' : 'Next'} variant="primary" onClick={() => go(n + 1)} />}</div>
       {p && <Stuck lesson={p.l.id} screen="Topic check" text={words => stuckBlock(p.l, 0, words, {from: p.l.id, v: p.v})} />}
     </main>
-  </>;
+  </Words>;
 }
 
 export const Checks = () => { const s = useStore(); return <><Band over="Topic checks" title="Skip a topic that you know"><p>Five questions for each topic. A check comes when all lessons of its topic are live.</p></Band><main className="wrap play">

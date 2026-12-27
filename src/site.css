@@ -19,6 +19,12 @@ body { margin: 0; }
 .page .head a[aria-current] { background: var(--color-background-card); font-weight: 650; }
 .foot { margin-top: auto; padding-block: 24px 40px; color: var(--color-text-secondary); font-size: 15px; }
 
+/* A word button: a word of the Glossary, with dots under it. A click opens its meaning under the same text. */
+.page .word { all: unset; cursor: pointer; border-radius: 4px; text-decoration: underline dotted; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; touch-action: manipulation; }
+.page .word:hover, .page .word[aria-expanded="true"] { text-decoration-style: solid; text-decoration-color: currentColor; } .page .word:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.page .word:active { transform: none; }
+.meaning { display: block; margin-block: 8px 4px; padding: 10px 14px; border-radius: 12px; background: light-dark(#F5F5F8, #26262A); box-shadow: inset 3px 0 0 var(--color-accent); color: var(--color-text-primary); font-size: 16px; font-weight: 400; line-height: 1.45; letter-spacing: 0; max-width: 40em; }
+
 .band { background: var(--color-accent); color: var(--color-on-accent); }
 .band .wrap { padding-block: 16px 30px; }
 .band h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin-top: 14px; max-width: 26em; text-wrap: balance; }

@@ -66,6 +66,30 @@ The gate stops a lesson when a screen or a diagram position shows an answer of q
 - `pool`: one block for each modifier that can come. Each position needs a `pool` reading.
 - `circle`: the area of one pulse, drawn to scale over an example pack. The first entry of `show` is the radius in metres. All entries of `show` are tiles below it. Lesson 3.11 has it.
 
+## The word button
+
+On a lesson, a case study, a topic check and the starter lesson, a word of the Glossary has dots under it at its first use on a screen. It is a button. A click opens its meaning under the same text, and a second click closes it. The page makes the buttons, so a lesson file needs nothing for them. `shared/words.js` finds the words.
+
+- **No button for a word that the page teaches.** These are the words of its `terms` and its `again`. A warm-up comes from another lesson, so there the page teaches nothing.
+- **Once on a screen.** The first text that has the word gets the button. A new screen starts again.
+- **Not in these places:** the name of a control, a button, a choice, a link, the boxes of “Check the import”, and a title. The one title with buttons is the sentence of screen 1, because it teaches.
+- **A name is no button.** “Chance to Poison” is a gem and “Minion Damage” is a support gem, so the words inside them have no dots. The page takes the names from the pictures of the lessons, and sees a name by its capital letters.
+
+Some words of the Glossary are everyday words too. They are a button only where they have the meaning of the Glossary:
+
+| Word | A button in | No button in |
+|---|---|---|
+| more, less, increased | “more” in quotation marks, and a line of the game: 40% less Critical Strike Chance | “she has more life” |
+| link | links between sockets or gems: “six links”, “a linked gem” | the verb: “then link them” |
+| tab | “open the tab” | “the Items tab”, because the name says it |
+| slot | “an empty slot” | “the slot Helmet” |
+| tier | “the best tier” | “a map of tier 16” |
+| area | “area damage”, “an area skill” | a place of the game |
+| block | “block chance”, “chance to block” | the verb |
+| mark, class, swap, trigger, flask, armour | the word of the Glossary | the marks of an exam, the class of an item, “weapon swap”, a check with the name Trigger, “Flask 2”, “body armour” |
+
+When a button stands where it says nothing, or a word has none where he needs it, change `EVERYDAY` in shared/words.js and this table. `npm run walk` opens and closes one word in each lesson, with the mouse and with the keyboard. S1.1 must have one.
+
 ## Numbers and words
 
 - A number in text is a place such as `{base.hitDps}`. The answer of a question names a run: `now.hitDps`. It can be a difference: `with.dex - off.dex`.

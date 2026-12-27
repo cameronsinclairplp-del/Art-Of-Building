@@ -7,7 +7,7 @@ import text from '../content/starter.json';
 import {set, useStore} from './store';
 import {isDone} from './course';
 import {Stuck} from './Stuck';
-import {Band, Rich, Steps} from './ui';
+import {Band, Rich, Steps, Words} from './ui';
 
 const NAMES = ['Trigger', 'Damage', 'Place', 'Price'];
 type Match = {checks: {say: string; why: string}[]; verdict: string};
@@ -32,7 +32,7 @@ My quiz answers: ${text.questions.map((q, i) => `${i + 1}. ${q.ask} -> ${tries[i
 Explain it in short, plain sentences, with one small example. If I have a question left to answer, do not give me its answer.
 `;
   const finish = () => { set(s => ({done: {...s.done, starter: s.done.starter || Date.now()}})); location.hash = '#/'; };
-  return <><Band over={<span><b>Starter lesson</b> · Choose the core</span>} title={text.title}><p className="where">About 10 minutes</p></Band>
+  return <Words screen="starter"><Band over={<span><b>Starter lesson</b> · Choose the core</span>} title={text.title}><p className="where">About 10 minutes</p></Band>
     <main className="wrap play">
       <Card><div className="idea">{text.intro.map(t => <p key={t}><Rich>{t}</Rich></p>)}</div></Card>
       <Card><Heading level={2}>The four checks</Heading><Steps steps={text.checks} /><p className="told box">{text.checksNote}</p></Card>
@@ -48,5 +48,5 @@ Explain it in short, plain sentences, with one small example. If I have a questi
       <Card><Heading level={2}>Next</Heading><p className="gap"><a href="#/case/C1">Case study 1: Penance Brand</a>. {text.next}</p><Button label={isDone('starter') ? 'Back to Home' : 'Finish the lesson'} variant="primary" onClick={finish} /></Card>
       <Stuck lesson="Starter lesson" screen={`${core} with ${skill}`} text={stuck} />
       <p className="mut"><Rich>{`${text.note} Read more: ${text.sources.map(x => `[${x.name}](${x.url})`).join(', ')}.`}</Rich></p>
-    </main></>;
+    </main></Words>;
 }

@@ -19,7 +19,7 @@ function Tiles({d, at, before, from = 0}: {d: D; at: string; before: string; fro
   return <div className="tiles">{d.show.map((s, i) => {
     if (i < from) return null;
     const v = d.states[at].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
-    return <div className="tile" key={i}><span>{s.label}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={d.states[before].v[i]} than={d.compare === 'last' ? ' with your last move' : ' from the start'} /></div>;
+    return <div className="tile" key={i}><span><Rich>{s.label}</Rich></span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={d.states[before].v[i]} than={d.compare === 'last' ? ' with your last move' : ' from the start'} /></div>;
   })}</div>;
 }
 
@@ -28,7 +28,7 @@ function Sum({d, at, before}: {d: D; at: string; before: string}) {
   const now = d.states[at].v[0], first = d.states[d.start].v[0], most = 100 + Math.max(...Object.values(d.states).map(x => x.v[0]));
   const kept = Math.min(now, first), added = Math.max(0, now - first), w = (n: number) => `${(n / most) * 100}%`;
   return <><div className="sum">
-    <div className="sumline"><span>{d.show[0].label}</span><b>{show(now)}%</b></div>
+    <div className="sumline"><span><Rich>{d.show[0].label}</Rich></span><b>{show(now)}%</b></div>
     <div className="sumbar"><i className="one" style={{width: w(100)}} /><i className="kept" style={{width: w(kept)}} /><i className="new" style={{width: w(added)}} /></div>
     <p className="sumtext"><span><i className="key one" />100% that she always has</span> <span><i className="key kept" />the sum of “increased” at the start</span> <span><i className="key new" />what you added</span></p>
     <p className="times">100% + {show(now)}% = <b>{show((100 + now) / 100, 2)} times</b> the base damage</p>

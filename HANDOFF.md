@@ -40,9 +40,8 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 26 is finished. Nothing is held.
-A repair session of 27/12/2026 saved the three case builds in builds/ssf-cases/ and made case studies SC1 and SC2. Both are live. Step 27 makes SC3 from builds/ssf-cases/03-strong.xml: docs/plan/ssf-cases.md has its inputs, with the Worth and Ticks lines.
-A design session of 27/12/2026 added step 26b, and it comes before step 27. Nothing of step 26b is built. Its decisions are in docs/adr/0011, <stand_alone> of docs/SSF.md and docs/plan/ssf-0.md, and its eight items are in docs/STEPS.md.
+Step 26b is in work. Items 1 to 8 are in docs/STEPS.md.
+- Item 1, the word button: done.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.

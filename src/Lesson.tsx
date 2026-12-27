@@ -11,7 +11,7 @@ import type {Lesson as L, Version} from './types';
 import {answerOf, get, saveCodes, set, setAnswer, useStore, type Answer} from './store';
 import {allCases, course, homeOf, isDone, loadBuild, loadLesson, topicName} from './course';
 import {markBlock, stuckBlock} from './copy';
-import {Band, Copy, Pictures, Rich, Steps} from './ui';
+import {Band, Copy, Pictures, Rich, Steps, Words} from './ui';
 import {Again, Ask, Checked, Task} from './Question';
 import {Stuck} from './Stuck';
 import {Diagram} from './Diagram';
@@ -100,8 +100,9 @@ export function Lesson({id, screen}: {id: string; screen?: number}) {
   const text = n === 0 && warm ? '' : screenText(l, n) + (n === 5 || n === 6 ? '' : n === 1 ? l.title : '');
   const over = <><span><b>Lesson {l.id}</b> · {topicName(l.topic)}</span><nav className="prog" aria-label="Screens">{SCREENS.map((s, i) => i >= low && <button type="button" key={i} aria-label={s} aria-current={i === n ? 'step' : undefined} className={i === n ? 'now' : i < n ? 'past' : ''} onClick={() => go(i)} />)}<span className="count">{n === 0 ? 'Warm-up' : `${n} of 11`}</span></nav></>;
   const kind = l.questions[n - 5]?.kind;
-  return <>
-    <Band over={over} title={titleOf(l, n, warm)} focus={`${id}/${n}`}><p className="where">{kind ? l.title : n === 0 ? `One question from lesson ${warm!.from}, with new numbers` : n === 1 ? `${l.title}. About ${l.minutes} minutes` : n === 11 ? 'Optional, no score' : SCREENS[n]}</p></Band>
+  // The warm-up is a question of another lesson, so this lesson explains no word of it.
+  return <Words screen={`${id}/${n}`} taught={n === 0 ? [] : [...l.terms.map(t => t.name), ...(l.again ?? [])]}>
+    <Band over={over} title={titleOf(l, n, warm)} focus={`${id}/${n}`} words={n === 1}><p className="where">{kind ? l.title : n === 0 ? `One question from lesson ${warm!.from}, with new numbers` : n === 1 ? `${l.title}. About ${l.minutes} minutes` : n === 11 ? 'Optional, no score' : SCREENS[n]}</p></Band>
     <main className="wrap play" key={`${id}/${n}`}>
       <Pictures all={l.pictures} text={text} />
       <Screen l={l} n={n} warm={warm} />
@@ -110,5 +111,5 @@ export function Lesson({id, screen}: {id: string; screen?: number}) {
         {n < 11 ? <Button label="Next" variant="primary" onClick={() => go(n + 1)} /> : <Button label="Finish the lesson" variant="primary" onClick={finish} />}</div>
       <Stuck lesson={l.id} screen={SCREENS[n]} text={words => stuckBlock(l, n, words, n === 0 && warm ? warm : undefined)} />
     </main>
-  </>;
+  </Words>;
 }

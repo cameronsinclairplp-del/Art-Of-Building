@@ -48,6 +48,18 @@ const look = async () => {
   return [...new Set(out)];
 };
 
+// The first word button of a page: a click opens the meaning of the Glossary, and a second click closes it. Then the same with the keyboard.
+async function tryWord(page, say, see) {
+  const b = page.locator('.word').first(), t = (await b.textContent()).toLowerCase(), note = page.getByRole('note');
+  const press = {'a click': () => b.click(), 'the Enter key': async () => { await b.focus(); await page.keyboard.press('Enter'); }};
+  for (const [how, act] of Object.entries(press)) {
+    await act(); const open = await note.textContent({timeout: 3000}).catch(() => '');
+    if (!map.terms.some(x => t.startsWith(x.name.toLowerCase()) && open === `${x.name}: ${x.meaning}`)) say(`${how} on the word "${t}" opens "${open}"`);
+    if (how === 'a click') await see('word');
+    await act(); if (await note.count()) say(`a second time, ${how} does not close the word "${t}"`);
+  }
+}
+
 async function walk(id, scheme) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage(), who = `${id} ${scheme}`;
   page.setDefaultTimeout(15000);
@@ -59,7 +71,9 @@ async function walk(id, scheme) {
   try {
     await page.goto(SITE); await page.getByRole('heading', {name: 'Art of Building'}).waitFor(); await see('home');
     await page.goto(`${SITE}#/lesson/${id}/1`); await page.getByRole('heading', {level: 1, name: l.idea.sentence.replaceAll('**', '')}).waitFor();
+    let word = false;
     for (let n = 1; n <= 11; n++) {
+      if (!word && await page.locator('.word').count()) { word = true; await tryWord(page, say, see); }
       if (n === 1) { // Both "I'm stuck" buttons.
         await page.getByText('I’m stuck', {exact: true}).last().click(); await page.getByLabel('What confuses you?').fill('A test of the walker');
         await see('01-stuck');
@@ -99,6 +113,7 @@ async function walk(id, scheme) {
       // The next screen must be drawn before the walk types in it. If not, the words go into the screen that leaves.
       if (n < 11) await page.waitForFunction(([i, k]) => location.hash === `#/lesson/${i}/${k}` && document.querySelector('.prog .count')?.textContent?.startsWith(`${k} of`), [id, n + 1]);
     }
+    if (id === 'S1.1' && !word) say('no screen has a word button');
     // A lesson of the SSF section goes back to the page of the section.
     if (isSsf(id)) { await page.getByRole('heading', {level: 2, name: 'The five topics'}).waitFor(); await see('ssf-after'); await page.goto(`${SITE}#/`); }
     await page.getByRole('heading', {name: 'The 14 topics'}).waitFor(); await see('home-after');

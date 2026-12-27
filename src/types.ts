@@ -24,6 +24,8 @@ export type Lesson = {
   questions: Question[];
   game: {task: string; rule: string};
   pictures: Picture[];
+  /** The words that it explains: new ones, and words of topics 1 to 14 that it explains again. */
+  terms: {name: string; meaning: string}[]; again?: string[];
 };
 export type Topic = {id: TopicId; name: string; outcome: string; lessons: string[]; check?: {from: string; question: 1 | 2; lessons: string[]}[]};
 export type CaseEntry = {id: string; title: string; minutes: number; after: string; topic: TopicId; store: string; count: number};
@@ -32,6 +34,8 @@ export type Course = {
   decks: {file: string; topic: TopicId; cards: number}[];
   live: {id: string; topic: TopicId; title: string; minutes: number}[];
   terms: {name: string; meaning: string; lesson?: string}[]; sources: {name: string; url: string; lesson: string}[];
+  /** Names of gems and items that hold a word of the Glossary, such as Chance to Poison. No word button stands inside them. */
+  names: string[];
 };
 
 export type Bars = {title: string; rows: {label: string; value: string; width: number; main?: boolean; note?: string}[]};
