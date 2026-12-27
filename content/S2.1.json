@@ -1,0 +1,477 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.1",
+ "topic": "S2",
+ "title": "Levels 1 to 12",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "r1": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "In Act 1 the ground and the vendor give enough. Take a magic item for one line that you need.",
+  "more": [
+   "Open the vendor’s list in the town after each new level.",
+   "The vendor also changes items. A **vendor recipe** is one fixed set of items for another item.",
+   "Read the lines first. The colour of the name does not tell you what an item does.",
+   "No item of Act 1 stays long. So use no rare orb on one."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What each source gave her",
+  "intro": "A Witch of level {base.level}, in Act 1. Take away the items of one source.",
+  "alt": "Four numbers of the level 12 build: life, Effective Hit Pool, Dexterity and Strength. A choice takes away the items from one source: the vendor’s list, three drops or the vendor recipe.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Take away",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/ssf/ssf-12.xml",
+      "do": [],
+      "say": "She has ten items. Nine are magic items, and one is a normal ring."
+     },
+     {
+      "label": "Vendor: the shield",
+      "build": "builds/ssf/ssf-12.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ],
+      "say": "A magic shield from the vendor’s list. It has life and energy shield."
+     },
+     {
+      "label": "Ground: belt and Ring 2",
+      "build": "builds/ssf/ssf-12.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ],
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ],
+      "say": "Two magic items with life. Ring 2 also has the Strength that Shield Charge needs."
+     },
+     {
+      "label": "Ground: the amulet",
+      "build": "builds/ssf/ssf-12.xml",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "Its base type gives Dexterity. A support gem of hers needs that."
+     },
+     {
+      "label": "Recipe: the Sapphire Ring",
+      "build": "builds/ssf/ssf-12.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "None of these four numbers moves. This ring has another task: the boss at the end of Act 1."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   },
+   {
+    "label": "Strength",
+    "stat": "str"
+   }
+  ]
+ },
+ "example": {
+  "title": "A ring for one boss",
+  "lines": [
+   "Merveil, the last boss of Act 1, deals cold damage.",
+   "She gives a vendor one Iron Ring and one blue skill gem.",
+   "The vendor gives her a normal Sapphire Ring. It needs level 8."
+  ],
+  "result": "One white ring and one spare gem give her the right line for that fight."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-12.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Raging Spirit",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number that PoB shows. She still wears all of her items.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her cold resistance with the Sapphire Ring in Ring 1?",
+     "steps": [
+      "Look at the left side of PoB.",
+      "Find the row Cold Resistance."
+     ],
+     "answer": {
+      "number": "now.resist.cold",
+      "label": "Cold Resistance"
+     },
+     "hint": "Do not read Fire Resistance or Lightning Resistance. Each one has its own row.",
+     "why": "She has {now.resist.cold}% cold resistance, and all of it comes from one ring of a vendor recipe. Her fire resistance is {now.resist.fire}%. That is fine here: she plans for the boss that comes next, and Merveil deals cold damage."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "What is her Cold Max Hit with a Sapphire Ring in Ring 2?",
+     "steps": [
+      "Look at the left side of PoB.",
+      "Find the row Cold Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Cold Max Hit"
+     },
+     "hint": "Do not read Phys Max Hit or Fire Max Hit. Each one has its own row.",
+     "why": "She survives a cold hit of {now.maxHit.cold}. This ring began as the same vendor recipe: one Iron Ring and one blue skill gem. Then she made it magic and changed its lines. A recipe gives the right base type, and orbs do the rest."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Cold Max Hit. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off Ring 1, the Sapphire Ring. What does Cold Max Hit become?",
+     "predict": "First write what you expect: a small fall or a large fall.",
+     "steps": [
+      "Click the Items tab.",
+      "In the slot Ring 1, choose “None”.",
+      "Read Cold Max Hit on the left side."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Cold Max Hit"
+     },
+     "hint": "It was {base.maxHit.cold}. Check that Ring 1 is empty, and not Ring 2.",
+     "why": "Cold Max Hit falls from {base.maxHit.cold} to {now.maxHit.cold}: {now.maxHit.cold % base.maxHit.cold}. Her life stays {now.life}. So one normal ring gave her a third more against cold hits, for one white ring and a spare gem."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off Ring 2, the magic Sapphire Ring. What does Cold Max Hit become?",
+     "predict": "First write what you expect: a small fall or a large fall.",
+     "steps": [
+      "Click the Items tab.",
+      "In the slot Ring 2, choose “None”.",
+      "Read Cold Max Hit on the left side."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Cold Max Hit"
+     },
+     "hint": "It was {o.maxHit.cold}. Check that Ring 2 is empty, and not Ring 1.",
+     "why": "Cold Max Hit falls from {o.maxHit.cold} to {now.maxHit.cold}: {now.maxHit.cold % o.maxHit.cold}. Two things leave with the ring. Cold resistance goes from {o.resist.cold}% to {now.resist.cold}%, and life from {o.life} to {now.life}. Other items hold most of her cold resistance now, so the ring counts for less than at level 12."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name the slot that must not be empty. Your reason has one number from PoB.",
+   "guide": "In Act 1, I look first for…, because…",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": [
+        [
+         "takeOff",
+         "Boots"
+        ]
+       ]
+      },
+      "a": {
+       "do": [
+        [
+         "takeOff",
+         "Amulet"
+        ]
+       ]
+      },
+      "p": {
+       "do": [
+        [
+         "takeOff",
+         "Amulet"
+        ],
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      }
+     },
+     "ask": "She has one item too few. Which empty slot is worse for her: the boots or the amulet?",
+     "steps": [
+      "Items tab: in the slot Boots, choose “None”. Read Effective Hit Pool. Undo it with Ctrl + Z.",
+      "In the slot Amulet, choose “None”. Read Dexterity on the left side.",
+      "Compare it with the Dexterity that her gems need.",
+      "Skills tab: untick Chance to Poison. Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "key": "An empty amulet slot is worse. Without the boots, Effective Hit Pool goes from {base.effectiveHitPool} to {b.effectiveHitPool}: {b.effectiveHitPool % base.effectiveHitPool}. She also walks a little slower. Without the amulet, her Dexterity is {a.dex}, and Chance to Poison needs {a.dexNeeded}. So the game switches that gem off. One spirit then deals {p.minion.combinedDps} in place of {base.minion.combinedDps}: {p.minion.combinedDps % base.minion.combinedDps}. PoB still counts the gem and shows a warning, so you must untick it to see the loss. A strong answer says that an attribute holds a gem. It can add that any new amulet must have the Dexterity too. An answer that chooses the boots for their movement speed can pass only when it names the loss of the gem."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what makes an item good in Act 1. Use one item of this build as the example.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": []
+      },
+      "n": {
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "Why can a magic item with one right line be better than a rare item with six wrong lines?",
+     "steps": [
+      "Items tab: hold the pointer over the belt, a magic item. Read its lines.",
+      "In the slot Belt, choose “None”. Read Total Life."
+     ],
+     "key": "PoB counts the lines, not the colour of the name. A line that helps nothing in the build has no effect, so six of them give nothing. The belt has one line of life, and its base type gives life too. Without it, her life goes from {o.life} to {n.life}: {n.life % o.life}. A rare belt with mana, accuracy and light radius gives her less than that. More lines give more chances for a right line, but they promise nothing. So she reads each item, and she can test it in PoB. A full answer says that only useful lines count, and it has one example. The base type is a good extra point."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name three items, with one useful line for each. Say where each item comes from.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-1.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/level-1.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-12.xml"
+        ]
+       ]
+      },
+      "w": {
+       "build": "builds/practice/level-1.xml",
+       "do": [
+        [
+         "borrow",
+         "Weapon 1",
+         "builds/ssf/ssf-12.xml"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/level-1.xml",
+       "do": [
+        [
+         "borrow",
+         "Weapon 2",
+         "builds/ssf/ssf-12.xml"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/practice/level-1.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/ssf/ssf-12.xml"
+        ]
+       ]
+      }
+     },
+     "builds": [
+      "builds/ssf/ssf-12.xml"
+     ],
+     "ask": "This Witch of level 1 hits with Lightning Tendrils herself. Which three items does she want by level 12, from the ground, a vendor or a recipe?",
+     "steps": [
+      "Import the level 1 build. Read Hit DPS and Total Life.",
+      "Think: which lines help her own spell, and which lines help minions?",
+      "Test an item: copy it from the Necromancer of level 12.",
+      "Name three items with their lines and their sources."
+     ],
+     "key": "She has {o.life} life and {o.hitDps|1} Hit DPS, and only a wand. Three tested examples. The belt with life gives {b.life} life: {b.life % o.life}. The wand with added fire damage for spells gives {w.hitDps|1} Hit DPS: {w.hitDps % o.hitDps}. The magic shield gives {s.life} life. Also good: a Sapphire Ring from the recipe for Merveil, because Cold Max Hit goes from {o.maxHit.cold} to {c.maxHit.cold}. Boots with movement speed pass too, from the ground or the vendor. The difference from the Necromancer is the damage. A spell of her own wants spell damage or added damage for spells, and a line for minions gives her nothing. A full answer has three items, each with a line and a source, and at least one line for her own spell. A rare or unique item that she cannot plan does not count."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "In each new town, open the vendor’s list before you leave. Look for one line that you need.",
+  "rule": "In Act 1, one right line is better than a rare name."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The acts, the slots and the level of the practice build"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "8",
+   "from": "PoB src/Data/Bases/ring.lua: a Sapphire Ring needs level 8"
+  },
+  {
+   "number": "12",
+   "from": "The level of the practice build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Vendor recipe",
+   "meaning": "A fixed set of items that a vendor takes for another item. An Iron Ring and a blue skill gem give a Sapphire Ring."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Bases/ring.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/ring.lua"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "poedb: Vendor recipe system",
+   "url": "https://poedb.tw/us/Vendor_recipe_system"
+  },
+  {
+   "name": "poedb: Sapphire Ring",
+   "url": "https://poedb.tw/us/Sapphire_Ring"
+  },
+  {
+   "name": "poedb: Merveil, the Siren",
+   "url": "https://poedb.tw/us/Merveil%2C_the_Siren"
+  },
+  {
+   "name": "poedb: Chance to Poison Support",
+   "url": "https://poedb.tw/us/Chance_to_Poison_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Summon Raging Spirit",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SummonElemental.webp",
+   "alt": "The skill gem Summon Raging Spirit"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Sapphire Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring6.webp",
+   "alt": "The item base Sapphire Ring"
+  },
+  {
+   "name": "Iron Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring1.webp",
+   "alt": "The item base Iron Ring"
+  },
+  {
+   "name": "Shield Charge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/ShieldCharge.webp",
+   "alt": "The skill gem Shield Charge"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  }
+ ]
+}
