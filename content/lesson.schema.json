@@ -765,6 +765,16 @@
    },
    "minItems": 0
   },
+  "again": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1,
+   "uniqueItems": true,
+   "description": "Words of topics 1 to 14 that this lesson explains again, in bold and in its own sentence. The Glossary keeps the first meaning."
+  },
   "sources": {
    "type": "array",
    "items": {

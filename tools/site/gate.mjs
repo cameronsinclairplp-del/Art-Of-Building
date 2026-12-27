@@ -144,6 +144,10 @@ export function problems(l, marking, fresh) {
   // Lists.
   for (const o of l.options) if (!known.includes(o)) say(`content/options.json has no option "${o}"`);
   for (const t of l.terms) if (!whole.toLowerCase().includes(t.name.toLowerCase())) say(`the term "${t.name}" is not in the text`);
+  for (const w of l.again || []) {
+    if (l.terms.some(t => t.name.toLowerCase() === w.toLowerCase())) say(`the word "${w}" stands under "terms" and under "again"`);
+    if (![...whole.matchAll(/\*\*(.+?)\*\*/g)].some(m => m[1].toLowerCase().includes(w.toLowerCase()))) say(`the word "${w}" of "again" is not in the text in bold`);
+  }
   for (const p of l.pictures) if (!whole.includes(p.name)) say(`the picture "${p.name}" is for a name that is not in the text`);
   const gems = [...JSON.stringify(l).matchAll(/\["(?:gemLevel|gemQuality|gemOff|gemOn|main|swapGem)","([^"]+)"(?:,"([^"]+)")?/g)].flatMap(m => [m[1], m[2]]).filter(Boolean);
   for (const g of new Set(gems)) if (whole.includes(g) && !l.pictures.some(p => p.name === g)) say(`the gem "${g}" has no picture`);
@@ -155,6 +159,7 @@ export function problems(l, marking, fresh) {
 export function together(list) {
   const bad = [], first = {};
   for (const l of list) for (const t of l.terms) { const k = t.name.toLowerCase(); if (first[k]) bad.push(`"${t.name}" is defined in ${first[k]} and again in ${l.id}`); else first[k] = l.id; }
+  for (const l of list) for (const w of l.again || []) { const home = first[w.toLowerCase()]; if (!home || isSsf(home)) bad.push(`${l.id} explains "${w}" again, and no lesson of topics 1 to 14 defines it`); }
   return bad;
 }
 

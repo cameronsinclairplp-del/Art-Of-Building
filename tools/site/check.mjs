@@ -50,6 +50,7 @@ if (CONTENT === join(ROOT, 'content')) {
   if (!existsSync(page) || readFileSync(page, 'utf8') !== coverage(found.map(x => x.lesson))) report('docs/config-coverage.md', ['it is old. Run npm run answers']);
   const zero = json(join(CONTENT, '0.0.json'));
   if (markingOf('0.0') && fresh['0.0']) { console.log('Broken copies of lesson 0.0:'); report('the gate', prove(zero, markingOf('0.0'), fresh['0.0']));
+    { const l = {...structuredClone(zero), id: 'S0.9', terms: [], again: ['Golden helmet']}, p = together([...good, l]); if (!p.length) report('the gate', ['it does not stop a word under “again” that no lesson defines']); else console.log(`  stopped: a word under “again” that no lesson defines -> ${p[0]}`); }
     const ssf = asSsf(zero); report('the gate stops a good SSF lesson', problems(ssf, markingOf('0.0'), fresh['0.0']));
     console.log('Broken copies of lesson 0.0 as a lesson of the SSF section:'); report('the gate', prove(ssf, markingOf('0.0'), fresh['0.0'], SSF_BREAKS)); }
   const one = studies.find(c => c.id === 'C1');

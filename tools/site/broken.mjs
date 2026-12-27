@@ -13,6 +13,8 @@ export const BREAKS = [
   ['“What this asks” that shows the answer', 'shows the answer', (l, m) => { l.questions[0].about = `Type {now.life} in the box.`; }],
   ['“What this asks” with three sentences', 'two is the most', l => { l.questions[3].about = 'Say one thing. Say a second thing. Say a third thing.'; }],
   ['“What this asks” of version 2 that shows the answer', 'version 2: "What this asks" shows the answer', l => { l.questions[0].versions[1].about = `Type {${l.questions[0].versions[1].answer.number}} in the box.`; }],
+  ['a word under “terms” and under “again”', 'under "terms" and under "again"', l => { l.again = ['Build code']; l.terms = [{name: 'Build code', meaning: 'A test.'}]; }],
+  ['a word under “again” that the text does not explain', 'is not in the text in bold', l => { l.again = ['Fossil']; }],
   ['a stopped word', 'is stopped', l => { l.idea.more[0] = 'This exercise is easy.'; }],
   ['a sentence that is too long', 'words in one sentence', l => { l.idea.more[0] = 'word '.repeat(26).trim() + '.'; }],
 ];
