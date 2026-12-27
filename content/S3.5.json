@@ -1,0 +1,485 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.5",
+ "topic": "S3",
+ "title": "The respec",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "d": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "treeDiff",
+     "builds/ssf/ssf-92.xml"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A levelling tree and an endgame tree differ. Count the points that leave before you start.",
+  "more": [
+   "Each point that leaves needs one refund point. A new point needs only a free point.",
+   "One Orb of Regret gives one refund point. Some quests give refund points too.",
+   "An ascendancy point costs five refund points, so choose it well the first time.",
+   "PoB lays one tree over another and colours the points that differ."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "How many points leave?",
+  "intro": "Choose a step between two stage builds. Watch the points that leave: only they cost a refund point.",
+  "alt": "Two counts for a step between two stage builds: the passive points that leave the tree and the new passive points. A choice sets the step.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The step from level",
+    "options": [
+     {
+      "label": "36 to 48",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "treeDiff",
+        "builds/ssf/ssf-36.xml"
+       ]
+      ],
+      "say": "A good levelling tree only grows. Nothing leaves."
+     },
+     {
+      "label": "48 to 60",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "treeDiff",
+        "builds/ssf/ssf-48.xml"
+       ]
+      ],
+      "say": "Still nothing leaves. She saves every Orb of Regret."
+     },
+     {
+      "label": "60 to 70",
+      "build": "builds/ssf/ssf-70.xml",
+      "do": [
+       [
+        "treeDiff",
+        "builds/ssf/ssf-60.xml"
+       ]
+      ],
+      "say": "The last step before the change. The orbs wait in the stash."
+     },
+     {
+      "label": "92 to 95",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "treeDiff",
+        "builds/ssf/ssf-92.xml"
+       ]
+      ],
+      "say": "A different character, made with better items. Such a change costs many orbs, so it needs a reason."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Points that leave",
+    "stat": "treeDiff.gone"
+   },
+   {
+    "label": "New points",
+    "stat": "treeDiff.new"
+   }
+  ]
+ },
+ "example": {
+  "title": "The count of points hides the change",
+  "lines": [
+   "The level 92 tree has {d.treeDiff.same + d.treeDiff.gone} points, and the level 95 tree has {d.treeDiff.same + d.treeDiff.new}.",
+   "That looks like a change of two points.",
+   "But only {d.treeDiff.same} points are in both trees."
+  ],
+  "result": "So {d.treeDiff.gone} points leave, and {d.treeDiff.new} are new. She needs {d.treeDiff.gone} refund points."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-80.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Count only the points that leave. The new points need no refund.",
+   "versions": [
+    {
+     "runs": {
+      "g": {
+       "build": "builds/source/ssf-guide.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "treeDiff",
+         "builds/ssf/ssf-70.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "In the main tree, how many points of level 70 leave when she changes to the tree of level 80?",
+     "steps": [
+      "Tree tab: choose the tree “LvLing Tree lvl 70” at the bottom left.",
+      "Tick “Compare:” beside it. Choose “LvLing Tree lvl 80 (Respec 18 points)” there.",
+      "Count the red points: only the first tree has them. Leave the ascendancy out."
+     ],
+     "answer": {
+      "number": "now.treeDiff.gone",
+      "label": "Points that leave"
+     },
+     "hint": "Red is only in the first tree, and green is only in the second one. You need the red ones. Zoom in, and count one branch at a time.",
+     "why": "{now.treeDiff.gone} points leave, and {now.treeDiff.new} are new. The title in the guide says 18, and that is the count of the new points. In the main tree she needs {now.treeDiff.gone} refund points, and not 18. In the ascendancy, {now.treeDiff.goneAscendancy} more points leave, and each of them costs five."
+    },
+    {
+     "runs": {
+      "g": {
+       "build": "builds/source/ssf-guide.xml",
+       "do": []
+      },
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "treeDiff",
+         "builds/ssf/ssf-80.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "In the main tree, how many points of level 80 leave when she changes to the tree of level 92?",
+     "steps": [
+      "Tree tab: choose the tree “LvLing Tree lvl 80 (Respec 18 points)” at the bottom left.",
+      "Tick “Compare:” beside it. Choose “LvLing Tree lvl 92 (Respec 11)” there.",
+      "Count the red points: only the first tree has them. Leave the ascendancy out."
+     ],
+     "answer": {
+      "number": "now.treeDiff.gone",
+      "label": "Points that leave"
+     },
+     "hint": "Red is only in the first tree, and green is only in the second one. You need the red ones. Zoom in, and count one branch at a time.",
+     "why": "{now.treeDiff.gone} points leave, and {now.treeDiff.new} are new. Here the title in the guide says 11, and that is the count of the points that leave. So read the colours, and not only the title. The ascendancy stays the same in this step."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type one number that comes from a new notable of the respec.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "click",
+         "Mistress of Sacrifice"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Take Mistress of Sacrifice off the ascendancy. What does Effective Hit Pool become?",
+     "predict": "It lets her Offering work on her too. First write how much of her pool you expect to go.",
+     "steps": [
+      "Tree tab: search for “Mistress of Sacrifice”.",
+      "Click the notable to remove it.",
+      "Read Effective Hit Pool on the left side."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {o.effectiveHitPool}. Remove only this notable. Import the build again if more points are gone.",
+     "why": "It falls from {o.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % o.effectiveHitPool} less. With this notable, her Bone Offering also protects her, and not only her minions. Half of her defence comes from one notable. That is the reason for the respec at this stage."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "config",
+         "conditionMinionsDiedRecently",
+         true
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick “Has a Minion Died Recently?”. What does Life Recovery of one Animated Weapon become?",
+     "predict": "Search for “Life from Death” in the tree. Read it, and write if you expect more or less.",
+     "steps": [
+      "Configuration tab: tick “Has a Minion Died Recently?”.",
+      "Read Life Recovery under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.lifeRegenPerSecond",
+      "label": "Life Recovery"
+     },
+     "hint": "It was {o.minion.lifeRegenPerSecond|1} each second. It must rise. Read it under “Minion:”, and not in her own list.",
+     "why": "It rises from {o.minion.lifeRegenPerSecond|1} to {now.minion.lifeRegenPerSecond} each second. The cause is Life from Death, a new notable of this respec. The tick is honest in maps: an Animated Weapon lives only for a time, and some die in each fight. But it needs a death, so do not count on it when nothing dies."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose all at one time or in parts. Say what each way costs her.",
+   "guide": "She changes…, because in the middle…",
+   "versions": [
+    {
+     "runs": {
+      "t": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "treeDiff",
+         "builds/ssf/ssf-70.xml"
+        ]
+       ]
+      },
+      "a": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "She is near level 80, and the new tree is ready in PoB. Does she respec all points at one time, or a few points at each level?",
+     "steps": [
+      "Compare the two trees again. Mark the points that hold a connection.",
+      "Count her refund points, and look at the page “Orb of Regret” on poedb.",
+      "Think of the new skill: does the old tree help it?"
+     ],
+     "key": "One time, in one visit to town, when all is ready. The change belongs to a change of skill: from Absolution to Animate Weapon of Ranged Arms. The old tree serves the old skill, and the new notables work together. In the main tree {t.treeDiff.gone} points leave, so she needs {t.treeDiff.gone} refund points. The ascendancy needs {t.treeDiff.goneAscendancy * 5|0} more. An Orb of Regret drops, and Yeena in Act 2 gives one for two Orbs of Scouring. A few points at each level is also a way: it costs the same number of orbs, and she can start sooner. But in the middle she has a half of each tree, and a hole in her defence. So it passes for points that no notable needs, such as small ones at the end of a branch. A full answer has the count of refund points, and it says what is weak in the middle. An answer that starts without the orbs does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name what each point did for the old skill, or for her mana. Then say why that job is gone.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      },
+      "s": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": [
+        [
+         "click",
+         "Sovereignty"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": [
+        [
+         "click",
+         "Commander of Darkness"
+        ]
+       ]
+      },
+      "n": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Commander of Darkness, Sovereignty and Spiritual Aid leave at level 80. Why did she need them at level 70?",
+     "steps": [
+      "Import the level 70 build. Take one of the three off, and read what changes.",
+      "Put it back, and do the same with the next one.",
+      "Import the level 80 build. Look for her mana."
+     ],
+     "key": "Each of the three had a job at level 70. Commander of Darkness gives elemental resistance and damage near her. Without it, cold resistance falls from {o.resist.cold}% to {c.resist.cold}%, and the damage of her minions falls by {c.minion.all % o.minion.all}. Her items at level 80 bring the resistance. Sovereignty makes her auras reserve less mana. Without it, she has {s.raw.ManaUnreserved|0} mana free, and not {o.raw.ManaUnreserved|0}. At level 80 she takes Blood Magic, and then she has no mana at all: skills use life. Spiritual Aid gives her own hits the minion damage of the tree. Absolution is a spell that hits, and a kill by it makes a Sentinel. Animate Weapon does not hit anything, so that job ends. A full answer has a true job for two of the three, and one reason why it ends. “They were bad points” does not pass: a point serves a stage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Type the two counts, and write how many refund points she needs.",
+   "versions": [
+    {
+     "runs": {
+      "x": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "treeDiff",
+         "builds/practice/level-70.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist of the main course goes from the level 70 tree to the level 92 tree. How many points leave, and how many are new? Write the plan for her orbs.",
+     "steps": [
+      "Import the level 70 build. Tree tab, “Manage trees”: click “Export Tree”, and copy the link.",
+      "Import the level 92 build. In “Manage trees”, click “Import Tree”, and paste the link.",
+      "Show the level 70 tree. Compare it with the level 92 tree.",
+      "Count the red points and the green points."
+     ],
+     "key": "In the main tree {x.treeDiff.gone} points leave, and {x.treeDiff.new} are new. In her ascendancy {x.treeDiff.goneAscendancy} points leave. So she needs {x.treeDiff.gone} refund points for the tree, and {x.treeDiff.goneAscendancy * 5|0} more for the ascendancy. {x.treeDiff.new - x.treeDiff.gone} of the new points come from her levels, and they cost nothing. The plan: collect the refund points first, and keep every Orb of Regret from the first acts on. Do the ascendancy change in the same visit as the notables that need it. Take the end of a branch away first, because a point that holds a connection cannot leave. A full answer has the two counts, within two points, and a plan that starts with the orbs. It is excellent when it puts the ascendancy cost in the sum.",
+     "builds": [
+      "builds/practice/level-70.xml"
+     ]
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Keep every Orb of Regret from Act 6 on. Put them in one place in your stash.",
+  "rule": "Count the red points first. Start the respec when you have the orbs."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "poedb, Orb of Regret: the vendor of Act 2 gives one for two Orbs of Scouring"
+  },
+  {
+   "number": "6",
+   "from": "An early act to start from, before the change at level 80"
+  },
+  {
+   "number": "11",
+   "from": "The title in the guide: LvLing Tree lvl 92 (Respec 11)"
+  },
+  {
+   "number": "18",
+   "from": "The title in the guide: LvLing Tree lvl 80 (Respec 18 points)"
+  },
+  {
+   "number": "36",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "48",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "60",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Orb of Regret",
+   "url": "https://poedb.tw/us/Orb_of_Regret"
+  },
+  {
+   "name": "poedb: Ascendancy class",
+   "url": "https://poedb.tw/us/Ascendancy_class"
+  },
+  {
+   "name": "PoB code: TreeTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/TreeTab.lua"
+  },
+  {
+   "name": "PoB code: tree.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/TreeData/3_30/tree.lua"
+  },
+  {
+   "name": "The build guide that the stage builds follow",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Minion Died Recently"
+ ],
+ "pictures": [
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Bone Offering",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BoneOffering.webp",
+   "alt": "The skill gem Bone Offering"
+  },
+  {
+   "name": "Commander of Darkness",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/CommandingTheDarkness.webp",
+   "alt": "The notable Commander of Darkness"
+  },
+  {
+   "name": "Orb of Regret",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyPassiveSkillRefund.webp",
+   "alt": "An Orb of Regret"
+  },
+  {
+   "name": "Mistress of Sacrifice",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/GiftsOfTheDamned.webp",
+   "alt": "The notable Mistress of Sacrifice"
+  },
+  {
+   "name": "Orbs of Scouring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyConvertToNormal.webp",
+   "alt": "Orb of Scouring"
+  }
+ ]
+}
