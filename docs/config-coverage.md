@@ -107,13 +107,13 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-1 of 14 options have a lesson.
+2 of 14 options have a lesson.
 
 ### General
 
 | Option | Lesson |
 | - | - |
-| Resistance penalty | none yet |
+| Resistance penalty | S2.3 |
 | Ailment calculation mode | none yet |
 | Disable EHP gain when hit | none yet |
 

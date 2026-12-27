@@ -1,0 +1,563 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.3",
+ "topic": "S2",
+ "title": "Resistances and the two penalties",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s24": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": []
+  },
+  "pen": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": [
+    [
+     "config",
+     "resistancePenalty",
+     -30
+    ]
+   ]
+  },
+  "after": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": [
+    [
+     "config",
+     "resistancePenalty",
+     -30
+    ],
+    [
+     "setLine",
+     "Gloves",
+     "",
+     "{crafted}+(16-20)% to Fire Resistance"
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "",
+     "{crafted}+(16-20)% to Cold Resistance"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The story takes 30% of each resistance twice. The crafting bench can give a part of it back.",
+  "more": [
+   "The first penalty comes when Act 5 ends. The second one comes when Act 10 ends.",
+   "Each penalty takes 30% from every resistance at once, chaos too.",
+   "The bench adds one line to an item with an open place. Resistance is a suffix, so it needs an open suffix.",
+   "Test the next penalty in PoB before the act ends."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One penalty, two bench lines",
+  "intro": "A Necromancer of level {s24.level}, before the first penalty. Set a penalty, and then repair it.",
+  "alt": "Three resistances and the Fire Max Hit of the level 24 build. One choice sets the resistance penalty, and two switches add a bench line to the gloves and to the body armour.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Penalty",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/ssf/ssf-24.xml",
+      "do": [
+       [
+        "config",
+        "resistancePenalty",
+        0
+       ]
+      ],
+      "say": "Before the end of Act 5, nothing is taken away."
+     },
+     {
+      "label": "After Act 5",
+      "build": "builds/ssf/ssf-24.xml",
+      "do": [
+       [
+        "config",
+        "resistancePenalty",
+        -30
+       ]
+      ],
+      "say": "Cold and lightning fall by less than 30%, because they were above 75% before."
+     },
+     {
+      "label": "After Act 10",
+      "build": "builds/ssf/ssf-24.xml",
+      "do": [
+       [
+        "config",
+        "resistancePenalty",
+        -60
+       ]
+      ],
+      "say": "The second penalty is much too much for items of this level."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Gloves: fire line",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "The gloves have two open suffixes."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "setLine",
+        "Gloves",
+        "",
+        "{crafted}+(16-20)% to Fire Resistance"
+       ]
+      ],
+      "say": "One bench line for 1 Orb of Transmutation. It repairs the fire resistance only."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Body armour: cold line",
+    "start": 0,
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "The body armour has one open suffix."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "setLine",
+        "Body Armour",
+        "",
+        "{crafted}+(16-20)% to Cold Resistance"
+       ]
+      ],
+      "say": "The second line, on another item. An item can have one bench line."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Fire resistance",
+    "stat": "resist.fire",
+    "unit": "%"
+   },
+   {
+    "label": "Cold resistance",
+    "stat": "resist.cold",
+    "unit": "%"
+   },
+   {
+    "label": "Lightning resistance",
+    "stat": "resist.lightning",
+    "unit": "%"
+   },
+   {
+    "label": "Fire Max Hit",
+    "stat": "maxHit.fire"
+   }
+  ]
+ },
+ "example": {
+  "title": "Level 24, after the first penalty",
+  "lines": [
+   "Before Act 5 ends, she has {s24.resist.fire}%, {s24.resist.cold}% and {s24.resist.lightning}% fire, cold and lightning resistance.",
+   "After the penalty she has {pen.resist.fire}%, {pen.resist.cold}% and {pen.resist.lightning}%.",
+   "Two bench lines give her {after.resist.fire}%, {after.resist.cold}% and {after.resist.lightning}%."
+  ],
+  "result": "Two small orbs repair a large part. Better items must do the rest."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-36.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the largest elemental hit that she survives now. One number holds for fire, cold and lightning.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her Elemental Max Hit before the first penalty?",
+     "steps": [
+      "Look at the left side of PoB.",
+      "Find the row Elemental Max Hit. PoB shows one row when the three elements are equal."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Elemental Max Hit"
+     },
+     "hint": "Do not read Phys Max Hit or Chaos Max Hit.",
+     "why": "She survives an elemental hit of {now.maxHit.cold}, because all three resistances are {now.resist.cold}%. Her Phys Max Hit is only {now.maxHit.physical}. This is the number that the penalty moves, and question 2 shows how far."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      }
+     },
+     "ask": "What is her Elemental Max Hit after the first penalty, and before the second one?",
+     "steps": [
+      "Look at the left side of PoB.",
+      "Find the row Elemental Max Hit. PoB shows one row when the three elements are equal."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Elemental Max Hit"
+     },
+     "hint": "Do not read Phys Max Hit or Chaos Max Hit.",
+     "why": "She survives an elemental hit of {now.maxHit.cold}, because all three resistances are {now.resist.cold}% again. She repaired the first penalty. Chaos resistance is {now.resist.chaos}%, because no item repaired that one."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new maximum hit of the weakest element. PoB now shows three rows.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -30
+        ]
+       ]
+      }
+     },
+     "ask": "Set the penalty of Act 5. What does her Cold Max Hit become?",
+     "predict": "First write what you expect: a third less, or a half?",
+     "steps": [
+      "Click the Configuration tab.",
+      "Set “Resistance penalty” to “Act 5 (-30%)”.",
+      "Read Cold Max Hit on the left side."
+     ],
+     "answer": {
+      "number": "now.maxHit.cold",
+      "label": "Cold Max Hit"
+     },
+     "hint": "It was {base.maxHit.cold}. Check that the penalty is Act 5, and not Act 10.",
+     "why": "Cold Max Hit falls from {base.maxHit.cold} to {now.maxHit.cold}: {now.maxHit.cold % base.maxHit.cold}. Cold resistance goes from {base.resist.cold}% to {now.resist.cold}%, so she takes about twice the damage. Fire is {now.resist.fire}% and lightning is {now.resist.lightning}%. They were further above the maximum, so the penalty took mostly spare resistance there."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -60
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the penalty of Act 10. What does her Fire Max Hit become?",
+     "predict": "First write what you expect: a third less, or a half?",
+     "steps": [
+      "Click the Configuration tab.",
+      "Set “Resistance penalty” to “Act 10 (-60%)”.",
+      "Read Fire Max Hit on the left side."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire Max Hit"
+     },
+     "hint": "It was {o.maxHit.fire}. Check that the penalty is Act 10, and not Act 5.",
+     "why": "Fire Max Hit falls from {o.maxHit.fire} to {now.maxHit.fire}: {now.maxHit.fire % o.maxHit.fire}. Fire resistance goes from {o.resist.fire}% to {now.resist.fire}%. Cold and lightning stay at {now.resist.cold}%, because they were far above the maximum before. That spare resistance is ready for Act 10, and only fire needs a repair."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the repair, and name its cost. Your reason has the resistances before and after.",
+   "guide": "Before a penalty, I repair resistance with…, because…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": []
+      },
+      "p": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -60
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -60
+        ],
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "{crafted}+(16-20)% to Cold Resistance"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "",
+         "{crafted}+(16-20)% to Lightning Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 60 build goes past Act 10. Two bench lines, or two new rings with resistance?",
+     "steps": [
+      "Import the level 60 build. Set “Resistance penalty” to “Act 10 (-60%)”.",
+      "Read the three resistances.",
+      "Items tab: double-click Ring 1. Click “Add modifier...”, and choose “Crafting Bench”.",
+      "Choose “+(16-20)% to Cold Resistance”. Click “Add”, and then “Save”.",
+      "Do the same on the belt with “+(16-20)% to Lightning Resistance”.",
+      "Read the three resistances again."
+     ],
+     "key": "The two bench lines. With the penalty she has {p.resist.fire}%, {p.resist.cold}% and {p.resist.lightning}% fire, cold and lightning. The lines give {b.resist.fire}%, {b.resist.cold}% and {b.resist.lightning}%, so she is at her maximum again. Cold Max Hit goes from {p.maxHit.cold} to {b.maxHit.cold}. The cost is 1 Orb of Transmutation for each line, and the bench has this line from the start. New rings must drop first. They must also have life and mana as good as the old ones, or she loses something else. So she uses the bench today, and she takes a better ring when one drops. An answer that waits for rings does not pass, but “bench now, better rings later” is excellent. Ring 1 and the belt each have an open suffix. That is why this works."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Think of the first fight after the act ends. Say what is different when she repairs too late.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": []
+      },
+      "p": {
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -30
+        ]
+       ]
+      }
+     },
+     "ask": "Why does she plan her resistances before Act 5 ends, and not after it?",
+     "steps": [
+      "Set “Resistance penalty” to “Act 5 (-30%)”. Read the weakest resistance.",
+      "Ask who hits her first in the next act, and with what."
+     ],
+     "key": "The penalty comes at once, and the enemies of the next act hit harder than before. Without a plan, she enters Act 6 with {p.resist.cold}% cold resistance in place of {o.resist.cold}%. The largest cold hit that she survives goes from {o.maxHit.cold} to {p.maxHit.cold}. So the weakest moment and the harder area come together. Before the act ends, she can look at the coming numbers in PoB. She has time to keep an item with an open suffix, and to collect the orbs. A full answer names both: the penalty comes in one moment, and the next area is harder. A good extra point is that PoB shows the numbers of tomorrow today."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name one item for the repair, and say why that item can take it. Test it in PoB.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "+33% to Lightning Resistance",
+         ""
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "+33% to Lightning Resistance",
+         ""
+        ],
+        [
+         "setLine",
+         "Boots",
+         "",
+         "{crafted}+(16-20)% to Lightning Resistance"
+        ]
+       ]
+      },
+      "m": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "+33% to Lightning Resistance",
+         ""
+        ],
+        [
+         "setLine",
+         "Boots",
+         "",
+         "{crafted}+(21-28)% to Lightning Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist of level 70 changes her belt, and the lightning line is gone. Which item can take a bench line to repair it?",
+     "steps": [
+      "Import the level 70 build. Items tab: double-click the belt, Rope Loop.",
+      "At “Suffix:”, change the lightning resistance to “None”. Then click “Save”.",
+      "Read Lightning Resistance on the left side.",
+      "Find an item with an open suffix and without a bench line.",
+      "Add the bench line to it. Read Lightning Resistance again."
+     ],
+     "key": "Lightning resistance falls from {o.resist.lightning}% to {n.resist.lightning}%, and Lightning Max Hit from {o.maxHit.lightning} to {n.maxHit.lightning}. Her amulet, boots, body armour, gloves, helmet and both rings each have an open suffix. The belt itself is right too. The shield is wrong: it has a bench line already, and an item can have only one. The line of (16-20)% on the boots gives {s.resist.lightning}%, so it is not quite enough. The next line of (21-28)% gives {m.resist.lightning}%, and it costs 1 Orb of Alchemy. A full answer names a right item, says “open suffix” and has the number after the repair. An answer with the smaller line passes when it says that {s.resist.lightning}% is still below the maximum."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Set “Resistance penalty” to the next act that takes it. Count your items with an open suffix.",
+  "rule": "Repair resistance before the act ends. The bench comes first, and new items come second."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The number of orbs: poedb, Crafting Bench. Also the name of the slot"
+  },
+  {
+   "number": "2",
+   "from": "The number of the question"
+  },
+  {
+   "number": "5",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 5 (-30%)"
+  },
+  {
+   "number": "6",
+   "from": "The act after Act 5"
+  },
+  {
+   "number": "10",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 10 (-60%)"
+  },
+  {
+   "number": "16",
+   "from": "PoB src/Data/ModMaster.lua: +(16-20)% to Fire Resistance"
+  },
+  {
+   "number": "20",
+   "from": "The same line"
+  },
+  {
+   "number": "21",
+   "from": "PoB src/Data/ModMaster.lua: +(21-28)% to Fire Resistance"
+  },
+  {
+   "number": "28",
+   "from": "The same line"
+  },
+  {
+   "number": "24",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "30",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 5 (-30%)"
+  },
+  {
+   "number": "60",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 10 (-60%). Also the level of the stage build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "75",
+   "from": "PoB: the maximum of an elemental resistance"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "PoB code: ModMaster.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMaster.lua"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  }
+ ],
+ "options": [
+  "Resistance penalty"
+ ],
+ "pictures": [
+  {
+   "name": "Orb of Transmutation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp",
+   "alt": "The currency Orb of Transmutation"
+  },
+  {
+   "name": "Orb of Alchemy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp",
+   "alt": "The currency Orb of Alchemy"
+  }
+ ]
+}
