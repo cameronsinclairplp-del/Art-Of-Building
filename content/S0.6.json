@@ -1,0 +1,474 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S0.6",
+ "topic": "S0",
+ "title": "“Increased” adds, “more” multiplies",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "minionIncreased"
+    ]
+   ]
+  },
+  "w60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions deal 62% increased Damage",
+     ""
+    ],
+    [
+     "minionIncreased"
+    ]
+   ]
+  },
+  "m60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "gemOff",
+     "Minion Damage"
+    ]
+   ]
+  },
+  "g60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "gemLine",
+     "Minion Damage",
+     "more Damage"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "PoB adds all “increased” lines for one thing into one sum. Each “more” line multiplies by itself.",
+  "more": [
+   "**Increased** lines share one sum. So a new one is worth less when the sum is already large.",
+   "A **more** line stays outside the sum. It keeps its full worth.",
+   "**Less** works as “more” does, but it makes the result smaller."
+  ]
+ },
+ "diagram": {
+  "view": "sum",
+  "title": "The sum, and the line beside it",
+  "intro": "One Sentinel of Absolution at level {s60.level}. Switch a line off, and watch two things: the sum, and the Hit DPS.",
+  "alt": "A bar shows the sum of all increased lines for the damage of one sentinel. One switch takes the increased line of the wand away, and the bar becomes shorter. The other switch takes the more line of Minion Damage away, and Hit DPS falls.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "The wand: “62% increased Damage”",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "Minions deal 62% increased Damage",
+        ""
+       ]
+      ],
+      "say": "The sum loses 62 points. Hit DPS falls, but by much less than 62%."
+     },
+     {
+      "label": "On",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [],
+      "say": "The line is one part of a large sum."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "The gem Minion Damage",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Minion Damage"
+       ],
+       [
+        "minionIncreased"
+       ]
+      ],
+      "say": "The sum loses almost nothing. Hit DPS falls far, because the “more” line is gone."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "minionIncreased"
+       ]
+      ],
+      "say": "Its “more” line multiplies everything that the sum made."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Sum of “increased” for the damage of one sentinel",
+    "stat": "minionIncreased",
+    "unit": "%"
+   },
+   {
+    "label": "Hit DPS of one sentinel",
+    "stat": "minion.hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "62% “increased” against {g60.gemLine}% “more”",
+  "lines": [
+   "The wand has “Minions deal 62% increased Damage”. Without this line, the sum falls from {s60.minionIncreased}% to {w60.minionIncreased}%.",
+   "Hit DPS falls from {s60.minion.hitDps} to {w60.minion.hitDps}. That is {w60.minion.hitDps % s60.minion.hitDps}.",
+   "The gem Minion Damage has a line with {g60.gemLine}% more Damage. Without the gem, Hit DPS falls to {m60.minion.hitDps}. That is {m60.minion.hitDps % s60.minion.hitDps}."
+  ],
+  "result": "The smaller number is worth more, because its line says “more”."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-36.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the per cent of one line on the gem. Do not type its level.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLine",
+         "Minion Damage",
+         "more Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "How much more damage does her gem Minion Damage give?",
+     "steps": [
+      "Click the Skills tab. Click the group with Absolution.",
+      "Hold the pointer over the gem Minion Damage.",
+      "Find the line with the words “more Damage”.",
+      "Type the number in this line."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Per cent of “more”"
+     },
+     "hint": "The line starts with “Minions from Supported Skills deal”. Look for the word “more”, and not for “increased”.",
+     "why": "The line says {now.gemLine}% more Damage. This line stays outside the sum of “increased”, so it keeps its full worth."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "gemLine",
+         "Minion Damage",
+         "more Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Import this build of level {now.level}. How much more damage does its gem Minion Damage give?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Skills tab: click the group with Absolution.",
+      "Hold the pointer over Minion Damage. Find the line with the words “more Damage”."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Per cent of “more”"
+     },
+     "hint": "Look for the word “more”, and not for “increased”.",
+     "why": "The line says {now.gemLine}% more Damage. This gem has a higher level than the gem of level 36, so its number is higher too."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS of one sentinel without this line. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 35% increased Damage",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Take “Minions deal 35% increased Damage” off her wand. What does the Hit DPS of one sentinel become?",
+     "predict": "First write by how many per cent you expect it to fall.",
+     "steps": [
+      "Items tab: double-click the wand, Grave Whisper.",
+      "Find the box “Prefix:” with “Minions deal #% increased Damage”. Choose “None”.",
+      "Click “Save”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.minion.hitDps}. The line of the base type stays on the wand, and only the prefix goes.",
+     "why": "Hit DPS falls from {base.minion.hitDps} to {now.minion.hitDps}. That is only {now.minion.hitDps % base.minion.hitDps}, and not 35%. The line was one part of a large sum."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 47% increased Damage",
+         ""
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      }
+     },
+     "ask": "Take “Minions deal 47% increased Damage” off the wand of the level {before.level} build. What does the Hit DPS of one sentinel become?",
+     "predict": "First write by how many per cent you expect it to fall.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Items tab: double-click the wand, Grave Whisper.",
+      "Find the box “Prefix:” with “Minions deal #% increased Damage”. Choose “None”. Click “Save”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {before.minion.hitDps}. The line of the base type stays on the wand, and only the prefix goes.",
+     "why": "Hit DPS falls from {before.minion.hitDps} to {now.minion.hitDps}. That is only {now.minion.hitDps % before.minion.hitDps}, and not 47%. The line was one part of a large sum."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name the loss that is larger. Your reason has the Hit DPS of both tests, and the word on each line.",
+   "guide": "She keeps …, because without it…",
+   "versions": [
+    {
+     "runs": {
+      "w": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 35% increased Damage",
+         ""
+        ]
+       ]
+      },
+      "m": {
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      },
+      "g": {
+       "do": [
+        [
+         "gemLine",
+         "Minion Damage",
+         "more Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "She must lose one of two things: the 35% “increased” of the wand, or the gem Minion Damage. Which one does she keep?",
+     "steps": [
+      "Import the build again, so that the wand has its line.",
+      "Skills tab: untick Minion Damage in the group with Absolution.",
+      "Read Hit DPS under “Minion:”, and tick the gem again.",
+      "Compare it with your result of the Change question."
+     ],
+     "key": "She keeps the gem. Without the wand line, one sentinel has {w.minion.hitDps} Hit DPS, a loss of {w.minion.hitDps % base.minion.hitDps}. Without Minion Damage, it has {m.minion.hitDps}, a loss of {m.minion.hitDps % base.minion.hitDps}. The gem has the smaller number, {g.gemLine}% against 35%, but its word is “more”. A full answer keeps Minion Damage, has both Hit DPS numbers, and names the two words. An answer that compares only 35 with {g.gemLine} does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Explain it with the sum. A small example of your own is as good as her numbers.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": [
+        [
+         "minionIncreased"
+        ]
+       ]
+      },
+      "n": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 35% increased Damage",
+         ""
+        ],
+        [
+         "minionIncreased"
+        ]
+       ]
+      }
+     },
+     "ask": "The line says 35% increased Damage, but the sentinel loses far less than 35%. Why?",
+     "steps": [
+      "Think of a sum that is 100%. Add 35% to it.",
+      "Now think of a sum that is 300%. Add 35% to it.",
+      "Ask in which case the 35% is the larger part."
+     ],
+     "key": "PoB adds the line to all other “increased” lines, and multiplies the base damage by the sum one time. Her other lines add up to {n.minionIncreased}%, and the wand makes it {o.minionIncreased}%. So the base damage changes from {n.minionIncreased}% extra to {o.minionIncreased}% extra. That is a small step, because the sum is already large. A full answer says that the lines share one sum, and that the sum is already large. It passes without her numbers."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give four numbers: Total Life, and Hit DPS three times. Then name the line that says “more”.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": []
+      },
+      "w": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "m": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Import the build of level {o.level}. Read Total Life and the Hit DPS of one sentinel. What does the wand give, and what does Minion Damage give?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Read Total Life, and Hit DPS under “Minion:”.",
+      "Take off Weapon 1, and read Hit DPS. Put the wand back.",
+      "Untick Minion Damage in the group with Absolution, and read Hit DPS."
+     ],
+     "key": "Total Life is {o.life}, and one sentinel has {o.minion.hitDps} Hit DPS. Without the wand, it has {w.minion.hitDps}, a loss of {w.minion.hitDps % o.minion.hitDps}. Without Minion Damage, it has {m.minion.hitDps}, a loss of {m.minion.hitDps % o.minion.hitDps}. The “more” line is on the gem. The lines of the wand are all “increased”. A full answer has the four numbers and names the gem. Then you can import a build, read it, and say what one item or one gem gives."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find one “more” line and one “increased” line in your own build.",
+  "rule": "Read the word before you read the number."
+ },
+ "facts": [
+  {
+   "number": "62",
+   "from": "The wand of builds/ssf/ssf-60.xml: “Minions deal 62% increased Damage”"
+  },
+  {
+   "number": "35",
+   "from": "The wand of builds/ssf/ssf-36.xml: “Minions deal 35% increased Damage”"
+  },
+  {
+   "number": "47",
+   "from": "The wand of builds/ssf/ssf-48.xml: “Minions deal 47% increased Damage”"
+  },
+  {
+   "number": "36",
+   "from": "The level of builds/ssf/ssf-36.xml"
+  },
+  {
+   "number": "1",
+   "from": "The name of the slot Weapon 1"
+  },
+  {
+   "number": "100",
+   "from": "An example of a sum"
+  },
+  {
+   "number": "300",
+   "from": "An example of a sum"
+  }
+ ],
+ "terms": [],
+ "again": [
+  "Increased",
+  "More",
+  "Less"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  }
+ ]
+}

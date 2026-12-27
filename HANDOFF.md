@@ -45,7 +45,7 @@ Step 26b is in work. Items 1 to 8 are in docs/STEPS.md.
 - Item 2, "Elementalist" in GLOSSARY.md: done.
 - Item 3, `again`: the schema, the gate, the three broken copies and the topic text file are written.
 - Item 4, topic S0 in the site: done.
-- Item 5, the lessons: S0.1, S0.2, S0.3, S0.4, S0.5 done.
+- Item 5, the lessons: S0.1, S0.2, S0.3, S0.4, S0.5, S0.6 done.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
