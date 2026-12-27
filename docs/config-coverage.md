@@ -107,7 +107,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-9 of 14 options have a lesson.
+10 of 14 options have a lesson.
 
 ### General
 
@@ -139,7 +139,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Option | Lesson |
 | - | - |
 | Withered Stacks | S3.2 |
-| Poison on enemy | none yet |
+| Poison on enemy | S3.4 |
 
 ### Enemy stats
 

@@ -1,0 +1,584 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.4",
+ "topic": "S3",
+ "title": "Six links without trade",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "o": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "v": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "gemOff",
+     "Vile Toxins"
+    ]
+   ]
+  },
+  "t": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "gemOff",
+     "Vile Toxins"
+    ],
+    [
+     "gemOff",
+     "Pierce"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The sixth link is the dearest link. Know what it gives before you spend one orb on it.",
+  "more": [
+   "Switch a support gem off, and PoB shows a build with five links.",
+   "Some support gems need something on the enemy. PoB counts that only when you set it.",
+   "So set the enemy first, and compare the support gems after that.",
+   "Then put the gain of the link beside the gain of your other needs."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What goes in the sixth link",
+  "intro": "She is level 95 and has six links. Choose the last support gem, and say how many poisons the enemy has.",
+  "alt": "Three numbers of the level 95 build: the damage of all Animated Weapons, the Hit DPS of one weapon and the life of one weapon. A choice sets the support gem in the sixth link. A switch sets the count of poisons on the enemy.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The sixth link",
+    "options": [
+     {
+      "label": "Nothing",
+      "do": [
+       [
+        "gemOff",
+        "Vile Toxins"
+       ]
+      ],
+      "say": "Five links. The body armour is much easier to make."
+     },
+     {
+      "label": "Vile Toxins",
+      "do": [],
+      "say": "More poison damage. Its second line needs poisons on the enemy, so look at the other control."
+     },
+     {
+      "label": "Minion Damage",
+      "do": [
+       [
+        "swapGem",
+        "Vile Toxins",
+        "Minion Damage",
+        20,
+        20
+       ]
+      ],
+      "say": "More damage for hits and poison, but less minion life. The other control does nothing for it."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Poisons on the enemy, as PoB knows it",
+    "options": [
+     {
+      "label": "0",
+      "do": [],
+      "say": "The box is empty at first. PoB acts as if the enemy had no poison."
+     },
+     {
+      "label": "8",
+      "do": [
+       [
+        "config",
+        "multiplierPoisonOnEnemy",
+        8
+       ]
+      ],
+      "say": "The true number is far higher: all of her weapons poison."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Hit DPS of one weapon",
+    "stat": "minion.hitDps"
+   },
+   {
+    "label": "Life of one weapon",
+    "stat": "minion.life"
+   }
+  ]
+ },
+ "example": {
+  "title": "Six, five and four links at level 95",
+  "lines": [
+   "Six links: all weapons deal {o.minion.all}.",
+   "Vile Toxins off leaves five: {v.minion.all}. That is {v.minion.all % o.minion.all} less.",
+   "Pierce off too leaves four: {t.minion.all}. That is {t.minion.all % o.minion.all} less than with six."
+  ],
+  "result": "The last link holds the smallest part. The first links hold the build."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the damage of one weapon when she has five links.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemOff",
+         "Vile Toxins"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Switch Vile Toxins off, so that she has five links. What does Total DPS inc. Poison of one weapon become?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Untick Vile Toxins.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that only this one support gem is off.",
+     "why": "One weapon falls from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} less. That is the sixth link, as PoB shows it now. Only the poison falls, and the hits stay. But this support gem also has a line for hits, and the next question shows it."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Pierce"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Switch Pierce off, so that she has five links. What does Hit DPS of one weapon become?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Untick Pierce.",
+      "Read Hit DPS under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.minion.hitDps}. Check that only this one support gem is off.",
+     "why": "Hit DPS falls from {o.minion.hitDps} to {now.minion.hitDps}. The poison of the weapon stays, so the whole weapon loses {now.minion.combinedDps % o.minion.combinedDps}. That is the sixth link of the level 92 build. PoB counts only the projectile damage of Pierce. The arrows that go through a group are not in this number."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon when PoB knows about the poisons.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "config",
+         "multiplierPoisonOnEnemy",
+         8
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "m": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "swapGem",
+         "Vile Toxins",
+         "Minion Damage",
+         20,
+         20
+        ],
+        [
+         "config",
+         "multiplierPoisonOnEnemy",
+         8
+        ]
+       ]
+      },
+      "m0": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "swapGem",
+         "Vile Toxins",
+         "Minion Damage",
+         20,
+         20
+        ]
+       ]
+      }
+     },
+     "ask": "Type 8 in “# of Poison on enemy”. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First read Vile Toxins in the Skills tab. Write which part you expect to rise: the hits, the poison or both?",
+     "steps": [
+      "Configuration tab: find “# of Poison on enemy”.",
+      "Type 8.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. It must rise. Check the number in the box.",
+     "why": "It rises from {o.minion.combinedDps} to {now.minion.combinedDps}. Vile Toxins gives 5% more hit damage for each poison on the enemy, up to 8 here. More than 8 changes nothing. The number is honest: one weapon alone keeps {o.minion.poisonStacks|1} poisons on the enemy, and she has {o.minion.limit}. With Minion Damage in this socket, one weapon has {m.minion.combinedDps}, with and without the poisons. So the gap falls from {m0.minion.combinedDps % o.minion.combinedDps} to {m.minion.combinedDps % now.minion.combinedDps|1}."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "config",
+         "multiplierPoisonOnEnemy",
+         5
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "m": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "swapGem",
+         "Vile Toxins",
+         "Minion Damage",
+         20,
+         20
+        ],
+        [
+         "config",
+         "multiplierPoisonOnEnemy",
+         5
+        ]
+       ]
+      },
+      "m0": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "swapGem",
+         "Vile Toxins",
+         "Minion Damage",
+         20,
+         20
+        ]
+       ]
+      }
+     },
+     "ask": "Type 5 in “# of Poison on enemy”. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First read Vile Toxins in the Skills tab. Write which part you expect to rise: the hits, the poison or both?",
+     "steps": [
+      "Configuration tab: find “# of Poison on enemy”.",
+      "Type 5.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. It must rise. Check the number in the box.",
+     "why": "It rises from {o.minion.combinedDps} to {now.minion.combinedDps}. Vile Toxins gives 5% more hit damage for each poison on the enemy. 5 is a careful number, for example for the first moment of a fight. With Minion Damage in this socket, one weapon has {m.minion.combinedDps}, with and without the poisons. So the gap falls from {m0.minion.combinedDps % o.minion.combinedDps} to {m.minion.combinedDps % now.minion.combinedDps|0}."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose a plan for her orbs. Put the gain of the sixth link beside the gain of one other need.",
+   "guide": "First…, because the link gives… and costs…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "f": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Pierce"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "swapGem",
+         "Chance to Poison",
+         "Chance to Poison",
+         20,
+         20
+        ]
+       ]
+      }
+     },
+     "ask": "She is level 92, and imagine that her body armour has only five links. Does she use Orbs of Fusing one by one, save for the recipe of the Crafting Bench, or do other needs first?",
+     "steps": [
+      "Read the need: untick Pierce, and note the loss.",
+      "Open the page “Crafting Bench” on poedb. Find the recipes for five links and for six links.",
+      "Name one other need of the level 92 build, and what it gives. Think of the lesson before this one."
+     ],
+     "key": "Other needs come first. The sixth link is {f.minion.combinedDps % o.minion.combinedDps} of the damage of one weapon. The recipe for six links costs 1,500 Orbs of Fusing, and the one for five links costs 150. So five links cost a tenth, and they hold most of the damage. Her chance to poison is at {o.minion.poisonChance}%. Two or three jewels repair it for a few hundred Orbs of Alteration, and that gives about as much as the link. Orb by orb is a gamble: six links can come after ten orbs, or never. The recipe has a known end. A good plan: use the 150 for five links, do the cheap needs, and save the orbs for the recipe. Use a few single orbs only when six links by luck would be nice and no need waits. A full answer has the cost of the recipe, the gain of the link and one other need with its gain. An answer that starts with single orbs passes, when it sets a stop, such as a number of orbs."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what PoB counts: how many enemies are in front of the arrow?",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "p": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemOff",
+         "Pierce"
+        ]
+       ]
+      }
+     },
+     "ask": "Untick Pierce. PoB shows a loss. Which use of Pierce does PoB not show?",
+     "steps": [
+      "Skills tab: hover over Pierce. Read its lines.",
+      "Untick it, and read Total DPS inc. Poison of one weapon.",
+      "Think of a map: how do the enemies stand?"
+     ],
+     "key": "One weapon falls from {o.minion.combinedDps} to {p.minion.combinedDps}: {p.minion.combinedDps % o.minion.combinedDps} less. That loss comes only from the projectile damage that the support gem gives. Its main line lets the arrows go through more targets. PoB has one enemy in front of the arrow, so that line gives nothing in the number. In a map the enemies stand in groups. One arrow then hits several of them, and each hit can poison. So Pierce is worth more in maps than PoB shows. Against a boss that stands alone, the number of PoB is right. A full answer says that PoB counts one enemy, and that a group is where Pierce works. It is excellent when it adds that each extra hit also makes a poison."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the weakest link with its number. Then decide if you would pay for it without trade.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "a": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Arcane Surge"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 Elementalist has six links on Lightning Tendrils. Imagine that she plays without trade and has five links now. Which support gem stays out, and is the sixth link worth the recipe?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. Read Hit DPS.",
+      "Untick one support gem of Lightning Tendrils at a time, and read Hit DPS.",
+      "Compare the smallest loss with the sixth link of the Necromancer."
+     ],
+     "key": "Added Lightning Damage stays out. Hit DPS goes from {b.hitDps|M} to {a.hitDps|M}: {a.hitDps % b.hitDps} less. Inspiration is next with {n.hitDps % b.hitDps} less, and Arcane Surge holds the most: {s.hitDps % b.hitDps}. So her sixth link is worth more than the one of the Necromancer. The recipe is still 1,500 Orbs of Fusing. So it is a goal for later: she plays with five links, collects the orbs, and does cheap needs such as resistances and life first. When the cheap needs are done, the link is the next goal. A full answer has the gem with its loss, and a decision with the cost of the recipe. “Yes, always six links” without a number does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read your own sixth link in PoB before you spend an orb on it. Write the gain on your need list.",
+  "rule": "Five links first. The sixth link waits until the cheap needs are done."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The box of the diagram"
+  },
+  {
+   "number": "5",
+   "from": "poedb, Vile Toxins, and PoB src/Data/Skills/sup_dex.lua: 5% more hit damage for each poison. Also the number of version 2"
+  },
+  {
+   "number": "8",
+   "from": "PoB: the most poisons that Vile Toxins of this level counts"
+  },
+  {
+   "number": "92",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "150",
+   "from": "poedb, Crafting Bench: Five Linked Sockets"
+  },
+  {
+   "number": "1,500",
+   "from": "poedb, Crafting Bench: Six Linked Sockets"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: sup_dex.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/sup_dex.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Orb of Fusing",
+   "url": "https://poedb.tw/us/Orb_of_Fusing"
+  },
+  {
+   "name": "poedb: Vile Toxins",
+   "url": "https://poedb.tw/us/Vile_Toxins_Support"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Poison on enemy"
+ ],
+ "pictures": [
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Pierce",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
+   "alt": "Picture of Pierce"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Vile Toxins",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/VileToxins.webp",
+   "alt": "The support gem Vile Toxins"
+  },
+  {
+   "name": "Orbs of Fusing",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollSocketLinks.webp",
+   "alt": "An Orb of Fusing"
+  }
+ ]
+}
