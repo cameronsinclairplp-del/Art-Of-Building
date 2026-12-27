@@ -480,7 +480,7 @@
       "Set the body armour to “None”, and read the pool. Then wear it again.",
       "Open Grey Mantle with “Edit...”, delete the two implicit lines, and read Hit DPS."
      ],
-     "key": "The first job is defence. Without Grey Mantle, her Effective Hit Pool falls from {e.effectiveHitPool} to {n.effectiveHitPool}, which is {n.effectiveHitPool % e.effectiveHitPool} less, and fire resistance falls to {n.resist.fire}%. The second job is six links for Lightning Tendrils. The third job is two implicit modifiers. Here they are for damage: without them, Hit DPS falls from {e.hitDps|M} to {i.hitDps|M}, which is {i.hitDps % e.hitDps} less. The order is the same as for the Necromancer. First the base type, a Saintly Chainmail from a map. Then the lines: two defence prefixes and resistances, and no life, because of her Life Mastery from lesson 11.5. Then six links: 1,500 Orbs of Fusing at the bench. The Ember and the Ichor come last. Until then she plays with five links, which cost 150 Orbs of Fusing. A full answer has the three jobs, two numbers from PoB, and the order with the links after the lines. It has no price."
+     "key": "The first job is defence. Without Grey Mantle, her Effective Hit Pool falls from {e.effectiveHitPool} to {n.effectiveHitPool}, which is {n.effectiveHitPool % e.effectiveHitPool} less, and fire resistance falls to {n.resist.fire}%. The second job is six links for Lightning Tendrils. The third job is two implicit modifiers. Here they are for damage: without them, Hit DPS falls from {e.hitDps|M} to {i.hitDps|M}, which is {i.hitDps % e.hitDps} less. The order is the same as for the Necromancer. First the base type, a Saintly Chainmail from a map. Then the lines: two defence prefixes and resistances, and no life. Her tree has a Life Mastery, and it gives life only while her body armour has no life line. Then six links: 1,500 Orbs of Fusing at the bench. The Ember and the Ichor come last. Until then she plays with five links, which cost 150 Orbs of Fusing. A full answer has the three jobs, two numbers from PoB, and the order with the links after the lines. It has no price."
     }
    ]
   }
@@ -505,10 +505,6 @@
   {
    "number": "11",
    "from": "builds/ssf/ssf-95.xml: the implicit modifier of the body armour"
-  },
-  {
-   "number": "11.5",
-   "from": "The number of a lesson"
   },
   {
    "number": "75",
