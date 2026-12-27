@@ -107,6 +107,10 @@ _Avoid_: your Necromancer, the summoner
 A **Practice build** of the **SSF course character** at one level: 12, 24, 36, 48, 60, 70, 80, 92 or 95.
 _Avoid_: checkpoint, milestone build
 
+**Elementalist**:
+An **Ascendancy class** of the Witch, and the character of topics 1 to 14. A question of the SSF section uses her only as a different build. You need nothing from her lessons.
+_Avoid_: your Witch, the first character
+
 **Item source**:
 Where an item comes from without trade: a drop, a vendor, a vendor recipe, a quest, the crafting bench or a craft.
 _Avoid_: origin, drop location
