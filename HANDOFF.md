@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section is on the site with its five topics, and it has no lesson yet. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section is on the site with its five topics and its first two lessons, S2.2 and S4.2. Its other lessons come in steps 24 to 27. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -25,9 +25,9 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 23: the SSF plan with tested numbers, and the two gold lessons.
-- Model: Fable 5.2
-- Effort: High
+Step 24: topic S1 (five lessons), and lessons S2.1, S2.3 and S2.4.
+- Model: Opus 5.6
+- Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -37,10 +37,10 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 23 is in work. Items 1 and 2 are finished: every input of the 33 lessons is tested, and the plan has no "(test)" and no "(confirm)". Item 3 is finished: the gold lessons S2.2 and S4.2. Next: item 4, the two forms in docs/PATTERNS.md.
+Step 24 has not started. Its first lesson is S1.1. Lesson S2.2 of topic S2 is live already, so the step leaves it out.
 
 ## The SSF section
-A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. No lesson of the section exists yet.
+A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
 - builds/ssf/ holds ssf-12, ssf-24, ssf-36, ssf-48, ssf-60, ssf-70, ssf-80, ssf-92 and ssf-95. tools/ssf/defs.lua has the design: each item with its source, its area and its item level. `bash tools/ssf/make.sh` makes them again. The table is the part "SSF stage builds" of builds/README.md.
 - The damage of all minions, from ssf-12 to ssf-95: 1,696, 1,822, 10,851, 33,159, 96,707, 151,350, 244,196, 419,416, 450,425.
 - tools/ssf/check.lua stops a stage build with: an item, gem or bench line without a source or from a later area, an item level more than 2 above its area, too many sockets for its item level, too few attributes, less than 75% elemental resistance from level 36, too many points, a tick without a cause, or less damage than the stage before.
@@ -53,9 +53,13 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - The topics and case studies of the section are under "ssf" in content/course.json. A lesson is content/S1.1.json, a case study is content/cases/SC1.json, and a deck is public/decks/S1-ssf-thinking.txt. `npm run walk -- S1.1 SC1 TS1` walks a lesson, a case study and a topic check.
 - `npm run check` stops a price, a trade link and "buy" in an SSF lesson, case study or deck. It breaks eight copies of a lesson and three of a case study to prove it. A count such as "54 Orbs of Alteration" passes.
 - content/ssf-options.json holds the 14 Configuration options of the section. docs/plan/ssf-README.md has the home lesson and the cause of each one, and the options without a cause.
-- **For step 23:** a Sentinel of Absolution has three skills in PoB, and PoB starts on the wrong one (Default Attack). The proof stage of step 21 used it, so the numbers of level 24 in the plan (302.5, 236.8, +27.7%) change. The stage builds use the skill Absolution. tools/ssf/prove.sh keeps its old numbers, because it only proves that the engine reads a minion.
+- **For steps 24 to 27:** docs/PATTERNS.md, "The SSF section", has the two forms of a craft lesson and the rules for every lesson of the section. Read it before the first lesson. docs/plan/ssf-README.md has "Facts that step 23 read on poedb" and "What step 23 changed".
+- Every number of the plan is from the engine on 27/12/2026. `npm run answers` works each one out again, so a lesson writes the place of a number.
+- A Sentinel of Absolution has three skills in PoB. The stage builds use the skill Absolution, and `["minionSkill", "Absolution"]` sets it for a new gem. tools/ssf/prove.sh keeps the numbers of its own proof stage, because it only proves that the engine reads a minion.
+- He reads the number of one minion under “Minion:” on the left side of PoB: “Hit DPS” for a Sentinel of Absolution, “Total DPS inc. Poison” for an Animated Weapon. `minion.all` is for a tile or an example, because PoB does not show it.
+- New in tools/engine/answers.lua: `["baseType", "Iron Hat"]` lets a `pool` diagram have one control for the base type and one for the item level. The `pool` or `odds` after it says `""` for the base type.
+- Craft of Exile on 27/12/2026, in a browser of the session, against the engine: Iron Hat, item level 14, 1 out of 57 tries (engine 53.9). Iron Circlet, item level 14, 1 out of 65 (62.0). Convening Wand, item level 77, 1 out of 288 (287.6). The same wand at 83, 1 out of 308 (293.4). A Chaos Orb on that wand, 1 out of 96 (96.2). Bone Spirit Shield, item level 83, 1 out of 327 (321.4). All are inside 15%.
 - The Glossary page takes the words under "SSF section words" from GLOSSARY.md. When a lesson explains the same word, the text of the lesson takes its place.
-- A lesson line with "(test)" has an input that no engine run has tried. "(confirm)" is a fact to read on poedb. Step 23 clears both.
 - The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/ before step 25, because the builds pages of poe.ninja do not open in a cloud session.
 - The maxroll pages do not open by page fetch. The guide and both files were read in the learner's Chrome.
 
@@ -101,6 +105,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 20: every fault of docs/test-report.md is repaired, one commit for each lesson. 102 lessons, ten case studies, 14 topic checks and both exams are live.
 - Step 21: the base of the SSF section: the readings `minion` and `odds`, the section in the site with its colours, words and "My SSF plan", and a check that stops trade in it.
 - Step 22: the nine stage builds of the SSF course character, their check, their table with a source for every item, and the list of options with their home lessons.
+- Step 23: every input of the 33 SSF lessons tested in the engine, each poedb fact read, the gold lessons S2.2 and S4.2 live, and their two forms in docs/PATTERNS.md.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -157,6 +162,10 @@ No fault of docs/test-report.md is open. These things could not be tested in a c
 3. Prices, the trade site and poe.ninja: they change each day. A key never marks a price.
 4. Facts that only the game shows: the bench price in lesson 10.4, the results of a recombinator, and what a golem or a flask does in a long fight.
 5. Lesson 14.4, question 5: no test learner built a whole character for it.
+6. The SSF lessons S2.2 and S4.2: the item window of PoB with “Prefix:”, “Suffix:”, “Add modifier...” and “Remove”. The steps were read from the code of PoB v2.69.1, and the engine did the same changes by script.
+7. Craft of Exile in the SSF lessons: the tries in the keys are from 27/12/2026.
+8. poedb does not say in which Labyrinth the Divine Font can offer to change a gem into its other form. Lesson S1.4 of the plan names the font without a Labyrinth.
+9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs.
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
@@ -308,3 +317,14 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 26/12/2026, step 22: PoB counts 20 spirits for ssf-12. She cannot keep 20 in a fight, so the real step from ssf-12 to ssf-24 is larger than the table shows.
 - 26/12/2026, step 22: ssf-95 is a real character, so its item sources are a judgement from the item texts. Its "first level" is the level of its maps, never above her own level.
 - 26/12/2026, step 22: tools/ci/check.sh now also stops when STAGES READY is missing. tools/builds/lib.lua lets an Unset Ring hold one gem. No check is weaker.
+- 27/12/2026, step 23: the plan lessons have up to 300 words, not 200, because each question holds the numbers of two versions. docs/plan/ssf-README.md says so. No check counts the words of the plan.
+- 27/12/2026, step 23: inputs that moved no number or showed an answer early have changed. docs/plan/ssf-README.md, "What step 23 changed", has the list.
+- 27/12/2026, step 23: new engine steps for the lessons: `minionSkill`, `treeDiff`, `guardian`, `flaskOn` and `baseType`, and `odds` for a cluster jewel. engine.lua and answers.lua say how each works. No check is weaker.
+- 27/12/2026, step 23: the wiki refused the scripts of the session, so every game fact of the plan is from poedb. Craft of Exile opens in the browser of the session, and the keys hold what it showed.
+- 27/12/2026, step 23: the plan named "PoB Data/ModItem.lua" as a source. PoB v2.69.1 has no such file, so the plan now says ModExplicit.lua.
+- 27/12/2026, step 23: PoB gives a gem quality when its socket has the colour of the gem. So lesson S2.2 takes the prefix off the helmet, and does not take the helmet off: 476.8 against 461.1.
+- 27/12/2026, step 23: question 1 of S4.2 has a Chaos Orb on a rare wand as version 2. The plan had item level 83 with Orbs of Alteration, and the gate takes 293 and 288 tries as the same answer.
+- 27/12/2026, step 23: in S4.2 the answer of question 2 is the number of one Animated Weapon, because PoB shows that number. The plan had the damage of all weapons. The diagram and the example keep the damage of all weapons.
+- 27/12/2026, step 23: in S4.2, questions 3 and 4 are all in PoB, and the tools are in questions 1 and 5. A step with a link takes the build code off the card, and question 4 needs the code of the level 92 build.
+- 27/12/2026, step 23: in S4.2 her own wand beats the craft at level 80 (the craft is 7% below it). The key says so, and "keep her wand" is a right answer. The lesson stays, because the three-way choice needs a case where the craft loses.
+- 27/12/2026, step 23: the written questions of both gold lessons have one version, as in lesson 11.1. The second stage of the plan (v2) is in questions 1 and 2 and in question 4 of S4.2.

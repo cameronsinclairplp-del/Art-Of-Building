@@ -124,14 +124,73 @@ Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md give
 
 ## The SSF section
 
-docs/SSF.md has the rules, and docs/plan/ssf-README.md opens the plan. Step 23 finishes two gold lessons and writes their forms here. Until then:
-- Topics S1 and S3 copy the PoB and the Damage lesson. Topics S2 and S5 copy the Trade-offs lesson. Topic S4 copies the Craft lesson.
-- A number of a minion is a place such as `{base.minion.combinedDps}`. Say beside it that it is for one minion. "The damage of all minions" is that number times `{base.minion.limit}`.
-- `{base.minion.all}` is that product, for a bar or an answer. A run of a skill without minions has no `minion`, and the check then stops the text.
-- The odds of a craft are a reading in a run: `["odds", "Orb of Alteration", "Iron Hat", 14, "Prefix", "+1 to Level of all Minion Skill Gems"]`. The text then says `{craft.odds.tries}` for the average count of the currency, and `{craft.odds.chance|2}` for the chance in per cent. An answer from `odds` passes within 15% on the page. tools/engine/engine.lua, above `M.odds`, lists the methods.
-- A list of texts in the last place means "any of these", so a list of tiers is "this tier or better". Work out a Regal Orb with the modifiers of the magic item after it: `..., "the text", ["the modifier that it has"]]`.
+docs/SSF.md has the rules, and docs/plan/ssf-README.md opens the plan. The section has two gold lessons of its own, and both are craft lessons.
+
+| Form | Gold lesson | Diagram | The first two questions |
+|---|---|---|---|
+| A stage and its first craft | content/S2.2.json | `pool`: one `choose` for the base type, one `slide` for the item level | Read the tries in the calculator. Take the crafted line off her item in PoB. |
+| A craft with a bench line that needs an unlock | content/S4.2.json | `tiles`: one `switch` for each line of the finished item | Read the tries in the calculator. Make her item the craft in PoB. |
+
+- A lesson of topic S4, and each lesson whose plan says "Gold lesson: SSF craft", copies S2.2. Copy S4.2 when the item also gets a line from the bench.
+- Every other lesson copies the gold lesson of its type from the table at the top: topics S1 and S3 the PoB and the Damage lesson, topics S2 and S5 the Trade-offs lesson. It then follows "Every lesson of the section" below.
+
+### Every lesson of the section
+
+- `build.file` is a stage build: `builds/ssf/ssf-24.xml`. Version 2 of questions 1 and 2 is the next stage: each of its runs says `"build": "builds/ssf/ssf-36.xml"`. The page then gives the code of that build and says "This question uses its own build. Import it first."
+- The diagram and the example use a third stage, or a change that no checked question asks. In a `switch` or `choose` diagram, the options of the first control name that build.
+- Her own Hit DPS is 0. A number of a minion is a place such as `{base.minion.hitDps}`. Say beside it that it is for one minion. `{base.minion.limit}` is how many she has at one time, and `{base.minion.all}` is the damage of all of them, for a tile or an example. A run of a skill without minions has no `minion`, and the check then stops the text.
+- A checked answer is a number that PoB shows, so it is the number of one minion. He reads it under “Minion:” on the left side of PoB. A Sentinel of Absolution has the row “Hit DPS”: `minion.hitDps`. An Animated Weapon poisons, so its row is “Total DPS inc. Poison”: `minion.combinedDps`. Write the label of the answer as PoB writes it.
+- “Total DPS inc. Poison” has a full stop inside. Keep it out of `about`, which has two sentences at most.
+- A stage build from step 22 holds its magic and rare items in the crafted form. He double-clicks the item and sets a “Prefix:” or “Suffix:” box: “None” takes the line off, and the text of a modifier puts it on. Then he clicks “Save”. In the run, `["setLine", "Helmet", "the old text", ""]` takes a line off, and a new text in the last place puts one on. The item of level 95 is a plain item without these boxes.
+- A socket of the colour of its gem gives the gem quality in PoB. So “take the item off” loses more than “take the line off”. Ask for the line when the lesson is about the line.
+- The source of an item stands in builds/README.md, in the table of its stage: drop, vendor, vendor recipe, quest, crafting bench or craft, with the area and the text of the craft. A question about a source is a choice with `rule: {"fact": n, "source": "https://..."}`. `n` is the place of the right choice, and the first choice is 0. The source is the poedb page of the recipe or the area.
+- A fact about the game that the engine does not hold names its poedb page in `facts` and in `sources`. Read the page when you build the lesson. The wiki refuses scripts, so poedb is the source.
+- No screen has a price, a trade link or “buy” for an item. A cost is a count of materials.
 - A swap sheet of the section has the eight numbers for a minion build, then two minion rows. The page makes them when the runs have a minion skill.
-- Question 3 of a craft lesson is the three-way choice: craft now, farm first, or wear something else. Its key holds the cost in materials from the engine and the gain from the engine.
-- No screen has a price, a trade link or "buy" for an item. A fact about a source names its poedb page in `facts`.
-- Good: "How many Orbs of Alteration does this prefix need on average on an Iron Hat of item level 14?" The engine has the number, and the tool shows it.
-- Bad: "Is this helmet worth it?" Ask what it costs in materials, what it gives, and which of the three he chooses.
+
+### A craft lesson: what both forms share
+
+- The odds of a craft are a reading in a run: `["odds", "Orb of Alteration", "Iron Hat", 14, "Prefix", "+1 to Level of all Minion Skill Gems"]`. The text then says `{craft.odds.tries|0}` for the average count of the currency, and `{craft.odds.chance|2}` for the chance in per cent. `["pool", "Iron Hat", 14, "Prefix", "the text"]` gives `pool.count`, `pool.share`, `pool.weight` and `pool.total`. tools/engine/engine.lua, above `M.odds`, lists the methods: the Chaos Orb and each essence are there too.
+- A list of texts in the last place means "any of these", so a list of tiers is "this tier or better". Work out a Regal Orb with the modifiers of the magic item after it: `..., "the text", ["the modifier that it has"]]`.
+- Question 1 reads the tries in the Craft of Exile calculator, and its answer is `now.odds.tries` with the label "Tries". The page passes it within 15%. Its `why` uses `pool` to say where the number comes from.
+- Both versions of question 1 must differ by more than 15%, or the gate says that they have the same answer. Two item levels of a wand are too close: S4.2 takes the Chaos Orb on a rare wand for version 2.
+- Make the link in a new session browser, and read the page before you write the step. The form of the link: `https://beta.craftofexile.com/?game=poe1&group=G&class=C&item=I&method=M&flags=&details=D&reqs=R`. D is the base64 text of `{"i": the metadata name, "l": the item level, "r": "normal", "magic" or "rare", ...}`, and R names the modifier group. Method `0` is the emulator, `0,1,0` the Orb of Alteration and `0,5,0` the Chaos Orb. Copy a link from S2.2 or S4.2 and change those parts. Known parts: helmet group 9 (Iron Hat class 69, item 1015; Iron Circlet class 71, item 1043), one-handed weapon group 17 (Convening Wand class 123, item 417), shield group 16 (Bone Spirit Shield class 117, item 958). "+# to Level of all Minion Skill Gems" is modifier group 945.
+- The number that the calculator showed goes in the `key` with its day in `facts`: "the calculator gave 1 out of 57 tries". It never goes in a checked answer.
+- Question 3 is the three-way choice: craft now, farm first, or wear something else. Its `key` holds the cost in materials from the engine, the number in PoB from the engine, and one honest reason for each of the three. Its `guide` line starts "I craft … now, farm first or …, because…". The key ends: "It has no price."
+- Question 5 plans the same craft on another item. Its `key` names the four steps of docs/SSF.md: craft by hand in the emulator, find the odds in the calculator, count the materials, wear the item in PoB and choose.
+- A step with a link makes the card say "Do this", and the card then has no build code. So a question is in PoB or in the tools, and not in both. A question on its own build must be in PoB.
+- Do the PoB steps one more way in the engine before you push: set the box of the item window in a Lua script, save, and compare the number with the run. Both gold lessons passed this.
+
+### Form 1: a stage and its first craft (S2.2)
+
+How the screens divide the idea "one cheap line, on a low item level and the right base type":
+1. **Idea**: what the stage changes (the new skill), the line that the craft gives, why a low item level is cheap, and "the cost is a count of materials".
+2. **Diagram**: the prefix list. The first control says `["baseType", "Iron Hat"]`. The second says `["pool", "", 14, "Prefix", "the text"]`: the `""` takes the base type of the first control. Show `pool.count` and `pool.share`. Each `say` gives the reason, and no number.
+3. **Example**: the other base type at two item levels: count, share, chance, tries. The result line says what she does with it.
+4. **Build**: the stage build, and the number of one minion.
+5. **Question 1**: the tries on the base type of question 3, at the low item level. Version 2 is the item level of the stage.
+6. **Question 2**: take the crafted line off her item, and read the number of one minion. This is the gain of the craft, read backwards.
+7. **Question 3**: the white item dropped. He crafts it by hand in the emulator, and takes the cost from question 1 and the gain from question 2.
+8. **Question 4**: why one base type is cheaper, and what each base type needs from her: level, attributes, socket colours.
+9. **Question 5**: the same craft for another character or slot, at two item levels.
+
+- Good question 2: "Take the prefix ‘+1 to Level of all Minion Skill Gems’ off her helmet. What does the Hit DPS of one Sentinel of Absolution become?" One box in PoB, one number, and the `why` names the gem level.
+- Bad question 2: "Take off the helmet. What happens?" The socket colours go too, and no number is asked.
+
+### Form 2: a craft with a bench line that needs an unlock (S4.2)
+
+How the screens divide the idea "the orbs give the line that the bench cannot give, and the bench gives one line more":
+1. **Idea**: how much the slot holds, the line from the orbs with its item level, what the bench cannot give, and the two rules of the bench: one line to an item, and it must learn each line first.
+2. **Diagram**: the finished item of level 95, one `switch` for each line, all with `"start": 1`. "Off" takes the line off with `setLine`. Show `minion.all`, `minion.limit` and `minion.gemLevel`. A line that moves no number in PoB stays in, and its `say` tells why: PoB counts Bone Offering as active with the trigger and without it.
+3. **Example**: the same item: without the item, and without each line alone, in per cent of the damage of all minions.
+4. **Build**: the stage that makes the craft.
+5. **Question 1**: the tries for the line from the orbs.
+6. **Question 2**: make her item the craft, the line from the orbs alone, and read the number of one minion. Often the craft alone is below her item. Say so in the `why`.
+7. **Question 3**: add the bench line in PoB: “Add modifier...”, then “Crafting Bench”, then the line, “Add” and “Save”. The key names the cost of the line and the place of its recipe from poedb, Crafting Bench: the columns “Require” and “Unlock”. "Farm first" is also "find the recipe first".
+8. **Question 4**: what the bench cannot give, and what her one bench line gives up. He takes the bench line off with “Remove” and adds the other one. PoB lets an item have two bench lines, and the game does not, so the step takes one off first.
+9. **Question 5**: the same craft on another slot, with a bench line for that slot. He reads “Require” and “Unlock” on poedb.
+
+- The bench list of PoB leaves out a line that the item already has as a prefix or a suffix. So set the boxes first, and then click “Add modifier...”.
+- In a run, a bench line is `["setLine", "Weapon 1", "", "{crafted}Minions deal 50% increased Damage"]`. PoB takes the middle of the range, so (45-54)% is 50%.
+- Good question 3: "She is level 80. A white Convening Wand of item level 77 dropped. Does she craft it now, farm first, or keep her wand?" Each of the three has a number, and "keep her wand" can be right.
+- Bad question 3: "Which bench line is the best?" The trigger shows no number in PoB, so the page cannot rank it. Ask what she gives up for it.
