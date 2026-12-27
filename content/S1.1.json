@@ -1,0 +1,552 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S1.1",
+ "topic": "S1",
+ "title": "What changes without trade",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s48": {
+   "build": "builds/ssf/ssf-48.xml",
+   "do": []
+  },
+  "bare": {
+   "build": "builds/ssf/ssf-48.xml",
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Without trade, each item needs a source that you can reach now.",
+  "more": [
+   "A **solo self-found** character never trades. She wears only what she finds or makes herself.",
+   "The **item source** is the place that an item comes from: a drop, a vendor, a quest, the crafting bench or a craft.",
+   "So your first question is “where does it come from?”. “What is the best item?” comes later."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Ten items, and where they come from",
+  "intro": "She is level {s48.level} and never trades. Take one item off. Read its source, and see what it gave her.",
+  "alt": "Three numbers of the level 48 build: the damage of all minions, Total Life and Effective Hit Pool. Ten buttons take off one item each, and the text names the source of that item.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Take off",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [],
+      "say": "She wears all ten items. Each one came from a source that she could reach."
+     },
+     {
+      "label": "Helmet",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ],
+      "say": "A **craft**. She uses Orbs of Alteration until the helmet has “+1 to Level of all Minion Skill Gems”. Then she uses a Regal Orb."
+     },
+     {
+      "label": "Wand",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "A **craft**. She uses Orbs of Alteration on a normal Calling Wand from the ground. Then she uses a Regal Orb."
+     },
+     {
+      "label": "Shield",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ],
+      "say": "A **drop**, and then the crafting bench. The bench adds one line of resistance."
+     },
+     {
+      "label": "Body armour",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ],
+      "say": "A **drop**. She takes this robe for its four linked sockets."
+     },
+     {
+      "label": "Gloves",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Gloves"
+       ]
+      ],
+      "say": "A **drop** from The Coast, an area of Act 6."
+     },
+     {
+      "label": "Boots",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Boots"
+       ]
+      ],
+      "say": "A **drop**. She takes this pair for its movement speed."
+     },
+     {
+      "label": "Amulet",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "A **drop** from The Coast, an area of Act 6."
+     },
+     {
+      "label": "Ring 1",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "A **drop** from The Coast, an area of Act 6."
+     },
+     {
+      "label": "Ring 2",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ],
+      "say": "A **vendor recipe**. Three different Two-Stone Rings give a Prismatic Ring at a vendor. Then she uses an Orb of Alchemy."
+     },
+     {
+      "label": "Belt",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ],
+      "say": "A **drop** from The Coast, an area of Act 6."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all minions",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "One craft, worn at level {s48.level}",
+  "lines": [
+   "Her helmet dropped as a white item. That item had no line that helps her.",
+   "She made the line “+1 to Level of all Minion Skill Gems” with Orbs of Alteration.",
+   "Without this helmet, the damage of all her minions falls by {bare.minion.all % s48.minion.all}, from {s48.minion.all} to {bare.minion.all}."
+  ],
+  "result": "The base came from the ground, and the line came from her own work. Both parts are in reach."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-24.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Pick the source that she can plan. A lucky find is not a plan.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Look at her helmet, Taskmaster’s Iron Circlet of the Salamander. Which source can she plan for its first line?",
+     "steps": [
+      "Click the Items tab. Point at the helmet and read its lines.",
+      "Look at the colour of its name: blue is a magic item, and yellow is a rare item.",
+      "Ask of each source: can she choose the line there?"
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "A quest reward"
+       },
+       {
+        "text": "A craft with Orbs of Alteration"
+       },
+       {
+        "text": "A vendor recipe with a skill gem"
+       },
+       {
+        "text": "The vendor’s list in a town"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Orb_of_Alteration"
+      }
+     },
+     "hint": "The helmet is magic. One currency gives a magic item new random modifiers, and she can use it again and again.",
+     "why": "An Orb of Alteration gives a magic item new random modifiers. So she repeats it until “+1 to Level of all Minion Skill Gems” comes. The other three sources do not let her work towards one line. The helmet itself is a drop, and the craft makes it hers."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Look at Ring 2, the rare Ruby Ring “Ember Coil”. Which source can she plan for this ring?",
+     "steps": [
+      "Click the Items tab. Point at Ember Coil in Ring 2.",
+      "Read its base type, and look at the colour of its name.",
+      "Ask of each source: does it give this base, and does it make it rare?"
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "A quest reward"
+       },
+       {
+        "text": "Orbs of Alteration on a Ruby Ring"
+       },
+       {
+        "text": "A vendor recipe, then an Orb of Alchemy"
+       },
+       {
+        "text": "The crafting bench alone"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Orb_of_Alchemy"
+      }
+     },
+     "hint": "A vendor gives a Ruby Ring for an Iron Ring and a red skill gem. That ring is normal, so one currency must make it rare.",
+     "why": "An Iron Ring and one red skill gem give a normal Ruby Ring at a vendor. An Orb of Alchemy makes a normal item rare. Orbs of Alteration keep an item magic, so they cannot give a rare ring. She can do both steps in any town."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS of one sentinel without the helmet. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off her helmet. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab.",
+      "In the slot Helmet, choose “None”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {base.minion.hitDps}. Check that the slot Helmet shows “None”.",
+     "why": "The Hit DPS of one sentinel falls from {base.minion.hitDps} to {now.minion.hitDps}. That is what one craft holds. PoB keeps the gems of an empty slot, so Absolution still counts. The game does not: without the helmet, she has no sockets for it. So the real loss is larger."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off her helmet. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab.",
+      "In the slot Helmet, choose “None”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {o.minion.hitDps}. Check that the slot Helmet shows “None”.",
+     "why": "The Hit DPS of one sentinel falls from {o.minion.hitDps} to {now.minion.hitDps}. That is what one craft holds. PoB keeps the gems of an empty slot, so Absolution still counts. The game does not: without the helmet, she has no sockets for it. So the real loss is larger."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the two for a character who never trades. Your reason has two numbers from PoB.",
+   "guide": "Without trade, I farm the best ring first or wear the ring that I have, because…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/practice/level-70.xml"
+        ]
+       ]
+      }
+     },
+     "builds": [
+      "builds/practice/level-70.xml"
+     ],
+     "ask": "The Elementalist of level 92 wears the unique ring Doedre’s Damning. Without trade, does she farm it first, or wear the rare ring Copper Coil?",
+     "steps": [
+      "Import the level 92 build. Read her own Hit DPS and Total Life.",
+      "Import the level 70 build. Copy Copper Coil in Ring 1 with Ctrl + C in the Items tab.",
+      "Go back to the level 92 build. Paste it, press “Add to build”, and put it in Ring 1.",
+      "Read Hit DPS and Total Life again."
+     ],
+     "key": "With Doedre’s Damning: Hit DPS {o.hitDps} and life {o.life}. With Copper Coil: Hit DPS {n.hitDps} and life {n.life}. So the rare ring loses {n.hitDps % o.hitDps} of Hit DPS and gives a little life. Both answers can be right. Wear the rare ring now: she has it, it works today, and she still clears maps with it. A unique ring is a random drop, so nobody can say when it comes. Farm first: right only when this damage is what stops her now, and when she can name a place where she farms. A full answer has both numbers, one of the two, and the source of the ring. “Doedre’s Damning is better” alone does not pass, because it forgets the source."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason in your own words. Use one item of her build as your example.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": []
+      },
+      "h": {
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      }
+     },
+     "ask": "“What is the best item for this slot?” is the wrong first question for a solo self-found character. Why?",
+     "steps": [
+      "Think of one item that she wears now, such as her helmet or Ring 2.",
+      "Name its source, and say what it gives her.",
+      "Compare it with an item that she cannot plan to get."
+     ],
+     "key": "The best item has no worth when she cannot reach it. A character who trades can take any item from a list, so worth is her only question. A solo self-found character must find or make it. So reach comes first, and worth comes second: from the items that she can reach now, she takes the one that helps most. Her helmet shows it. It is only a magic item, but she made it herself, and it takes one sentinel from {h.minion.hitDps} to {o.minion.hitDps} Hit DPS. A full answer says that the source comes before the worth, and it has one example. It passes without numbers."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name three items, each with a source. Then name the one that she cannot get at her level.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist of level 36 got her items from trade. Name a self-found source for three of them. Which one can she not find herself by level 36?",
+     "steps": [
+      "Import the level 36 build. Click the Items tab.",
+      "Point at each item. Read its name, its rarity and its item level.",
+      "The item level is the level of the area or monster that gave the item.",
+      "Take off Ring 2. Read her own Hit DPS."
+     ],
+     "key": "Her ten items are all unique items. The honest source of a unique item is a random drop, so she cannot plan it. A rare item from the ground, a vendor recipe ring or a magic craft can stand in its place. The item that she cannot find is Foulborn Berek’s Respite in Ring 2. Its item level is 84, so it comes from an area of the end of the game, and she cannot go there at level 36. Without it, Hit DPS is {n.hitDps}, from {o.hitDps}. The other nine items also have item levels above 79. So an answer that names another one passes when it gives the item level as the reason. A full answer has three sources, one item and this reason."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your character. Write the source beside each item that you wear.",
+  "rule": "First ask where an item comes from. Then ask how good it is."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier, and the name of the slot"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot"
+  },
+  {
+   "number": "6",
+   "from": "PoB and builds/README.md: The Coast is an area of Act 6"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "48",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "84",
+   "from": "builds/practice/level-36.xml: the item level of Foulborn Berek’s Respite"
+  },
+  {
+   "number": "79",
+   "from": "builds/practice/level-36.xml: the lowest item level of her items is 80"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Solo self-found",
+   "meaning": "A way to play without trade and without a party. The short form is SSF."
+  },
+  {
+   "name": "Item source",
+   "meaning": "The place that an item comes from: a drop, a vendor, a quest, the crafting bench or a craft."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Orb of Alteration",
+   "url": "https://poedb.tw/us/Orb_of_Alteration"
+  },
+  {
+   "name": "poedb: Orb of Alchemy",
+   "url": "https://poedb.tw/us/Orb_of_Alchemy"
+  },
+  {
+   "name": "poedb: Regal Orb",
+   "url": "https://poedb.tw/us/Regal_Orb"
+  },
+  {
+   "name": "poedb: Ruby Ring",
+   "url": "https://poedb.tw/us/Ruby_Ring"
+  },
+  {
+   "name": "poedb: Prismatic Ring",
+   "url": "https://poedb.tw/us/Prismatic_Ring"
+  },
+  {
+   "name": "poedb: Doedre's Damning",
+   "url": "https://poedb.tw/us/Doedres_Damning"
+  },
+  {
+   "name": "poedb: Berek's Respite",
+   "url": "https://poedb.tw/us/Bereks_Respite"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Regal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
+   "alt": "The currency Regal Orb"
+  },
+  {
+   "name": "Orb of Alchemy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp",
+   "alt": "The currency Orb of Alchemy"
+  },
+  {
+   "name": "Prismatic Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring12.webp",
+   "alt": "The item base Prismatic Ring"
+  },
+  {
+   "name": "Doedre’s Damning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring3Unique.webp",
+   "alt": "The unique ring Doedre’s Damning"
+  }
+ ]
+}
