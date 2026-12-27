@@ -1,0 +1,548 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S1.4",
+ "topic": "S1",
+ "title": "Where gems come from",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s36": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A gem comes from a quest, from a vendor or from the Labyrinth. Your class decides what they offer.",
+  "more": [
+   "A **quest reward** is one item that you choose when a quest ends. You get it once.",
+   "The vendor of the act then has more gems for you.",
+   "The **Divine Font** stands at the end of the Labyrinth. It can change a skill gem into a transfigured gem.",
+   "So plan the gem first, and then the quest that gives it."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Four gems, and the quest behind each one",
+  "intro": "She is a Witch of level {s36.level} with Absolution. Switch a gem off to see what its quest gave her.",
+  "alt": "Three numbers of the level 36 build: the damage of all sentinels, the Hit DPS of one sentinel and the mana cost each second. Four switches take away one gem each, and the text names the quest that gives the gem.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Act 1: Minion Damage",
+    "start": 1,
+    "options": [
+     {
+      "label": "She does not have it",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Minion Damage"
+       ]
+      ],
+      "say": "The quest “The Caged Brute” offers this gem to a Witch. Without it, each sentinel deals less."
+     },
+     {
+      "label": "She has it",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [],
+      "say": "“The Caged Brute” is a quest of Act 1. A Witch can choose this gem as the reward, or get it from Nessa."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Act 1: Added Lightning Damage",
+    "start": 1,
+    "options": [
+     {
+      "label": "She does not have it",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "This is a second gem of “The Caged Brute”. A quest gives one reward, so the other gem comes from the vendor."
+     },
+     {
+      "label": "She has it",
+      "do": [],
+      "say": "A second gem of “The Caged Brute”. She takes one as the reward, and the other from Nessa."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Act 3: Conductivity",
+    "start": 1,
+    "options": [
+     {
+      "label": "She does not have it",
+      "do": [
+       [
+        "gemOff",
+        "Conductivity"
+       ]
+      ],
+      "say": "The quest “Lost in Love” offers this curse to a Witch."
+     },
+     {
+      "label": "She has it",
+      "do": [],
+      "say": "“Lost in Love” is a quest of Act 3. A Witch can choose this curse as the reward, or get it from Clarissa."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Act 3: Physical to Lightning",
+    "start": 1,
+    "options": [
+     {
+      "label": "She does not have it",
+      "do": [
+       [
+        "gemOff",
+        "Physical to Lightning"
+       ]
+      ],
+      "say": "In Act 2, the vendor Yeena has this gem for six classes, but not for a Witch."
+     },
+     {
+      "label": "She has it",
+      "do": [],
+      "say": "Siosa has it for her. After his quest “A Fixture of Fate” in Act 3, he has the gems of every class."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all sentinels",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Hit DPS of one sentinel",
+    "stat": "minion.hitDps"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "The gems of a Witch, in order",
+  "lines": [
+   "Act 1, “Breaking Some Eggs”: she takes Summon Raging Spirit as the reward.",
+   "Act 1, “The Siren’s Cadence”: Nessa now has Absolution for her.",
+   "Act 3, “Sever the Right Hand”: she takes Raise Spectre as the reward."
+  ],
+  "result": "Each new skill follows a quest. So she knows today what she can use tomorrow."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-12.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Raging Spirit",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the character level that the gem needs at gem level 1. Use the pointer to read it.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemData",
+         "Absolution"
+        ]
+       ]
+      }
+     },
+     "ask": "Which character level does Absolution need at gem level 1?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Summon Raging Spirit.",
+      "Click the name Summon Raging Spirit. Type Absolution, and choose the gem.",
+      "Set its Level to 1.",
+      "Hold the pointer over the gem. Read “Requires Level”."
+     ],
+     "answer": {
+      "number": "now.gemData.levelNeeded",
+      "label": "Requires Level"
+     },
+     "hint": "Check that the Level of the gem is 1. A higher gem level needs a higher character level.",
+     "why": "Absolution needs level {now.gemData.levelNeeded}. Nessa has it for a Witch after the quest “The Siren’s Cadence” at the end of Act 1. So the quest and the level come at about the same time, and she can change her skill there."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "gemData",
+         "Raise Spectre"
+        ]
+       ]
+      }
+     },
+     "ask": "Which character level does Raise Spectre need at gem level 1?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Absolution.",
+      "Click the name Absolution. Type Raise Spectre, and choose the gem.",
+      "Set its Level to 1.",
+      "Hold the pointer over the gem. Read “Requires Level”."
+     ],
+     "answer": {
+      "number": "now.gemData.levelNeeded",
+      "label": "Requires Level"
+     },
+     "hint": "Check that the Level of the gem is 1. A higher gem level needs a higher character level.",
+     "why": "Raise Spectre needs level {now.gemData.levelNeeded}. It is a reward for a Witch from the quest “Sever the Right Hand” in Act 3. A character who arrives there below this level can take the gem, but she must wait to use it."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new minion limit. It is a small whole number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "swapGem",
+         "Summon Raging Spirit",
+         "Absolution",
+         1
+        ],
+        [
+         "minionSkill",
+         "Absolution"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Absolution of gem level 1 in place of Summon Raging Spirit. What does Active Minion Limit become?",
+     "predict": "First write what you expect: more minions, fewer or the same.",
+     "steps": [
+      "Click the Skills tab. Then click the group with Summon Raging Spirit.",
+      "Click the name Summon Raging Spirit. Type Absolution, and choose the gem.",
+      "Set its Level to 1.",
+      "Read Active Minion Limit on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.limit",
+      "label": "Active Minion Limit"
+     },
+     "hint": "The limit was {base.minion.limit} spirits. Look at the number after you chose Absolution.",
+     "why": "The limit falls from {base.minion.limit} to {now.minion.limit}. One sentinel has {now.minion.hitDps} Hit DPS, and one spirit has {base.minion.hitDps}. PoB counts {base.minion.limit} spirits, but each one lives for only 5 seconds. She must use the skill again and again to keep that many. A sentinel stays for 15 seconds, and Absolution also hits by itself."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "swapGem",
+         "Absolution",
+         "Summon Raging Spirit",
+         7
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Summon Raging Spirit of gem level 7 in place of Absolution. What does Active Minion Limit become?",
+     "predict": "First write what you expect: more minions, fewer or the same.",
+     "steps": [
+      "Click the Skills tab. Then click the group with Absolution.",
+      "Click the name Absolution. Type Summon Raging Spirit, and choose the gem.",
+      "Set its Level to 7.",
+      "Read Active Minion Limit on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.limit",
+      "label": "Active Minion Limit"
+     },
+     "hint": "The limit was {o.minion.limit} sentinels. Look at the number after you chose the new gem.",
+     "why": "The limit rises from {o.minion.limit} to {now.minion.limit}. One spirit has {now.minion.hitDps} Hit DPS, and one sentinel had {o.minion.hitDps}. PoB counts {now.minion.limit} spirits, but each one lives for only 5 seconds. She must use the skill again and again to keep that many. A sentinel stays for 15 seconds, and Absolution also hits by itself."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the reward, and name the source of the gem that you leave. Your reason has one number from PoB.",
+   "guide": "From a quest reward, I take the gem that…, because…",
+   "versions": [
+    {
+     "runs": {
+      "n": {
+       "do": [
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      }
+     },
+     "ask": "“Mercy Mission” in Act 1 offers a Witch five support gems. Does she take Chance to Poison, or Infused Channelling?",
+     "steps": [
+      "Click the Skills tab, and choose Summon Raging Spirit.",
+      "Untick Chance to Poison. Read Total DPS inc. Poison under “Minion:” before and after.",
+      "Ask if she has a channelling skill for Infused Channelling.",
+      "In Act 1, Nessa has Chance to Poison only for a Ranger and a Shadow. Think what that means."
+     ],
+     "key": "She takes Chance to Poison. With it, one spirit deals {base.minion.combinedDps}, and without it {n.minion.combinedDps}: {n.minion.combinedDps % base.minion.combinedDps}. After “Mercy Mission”, the vendor Nessa has Chance to Poison for a Ranger and a Shadow only. So a Witch who leaves this reward cannot get the gem in the town. Infused Channelling helps only a channelling skill, and Summon Raging Spirit is not one. The other gems of the offer are Elemental Proliferation, Spell Cascade and Summon Phantasm. A full answer has the number and the reason about the vendor. An answer that names only the damage is half of it. An answer that says “take the reward that no vendor has for your class” is excellent."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Two things make her wait. Name where the gem comes from, and what it still needs after that.",
+   "versions": [
+    {
+     "runs": {
+      "d": {
+       "do": [
+        [
+         "gemData",
+         "Animate Weapon of Ranged Arms"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "l": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         4
+        ]
+       ]
+      }
+     },
+     "ask": "Animate Weapon of Ranged Arms needs only level {d.gemData.levelNeeded}. This character uses it from level {e.level}. Why so late?",
+     "steps": [
+      "Import the level 80 build. Click the Skills tab, and choose Animate Weapon of Ranged Arms.",
+      "Set its Level to 4. Read Total DPS inc. Poison and Active Minion Limit.",
+      "Read “of Ranged Arms” in the name: this is a transfigured gem."
+     ],
+     "key": "The low level belongs to the base gem, Animate Weapon. The version “of Ranged Arms” is a transfigured gem. No quest gives it, and no vendor of the story has it. The Divine Font at the end of a late Labyrinth can change Animate Weapon into it. So she first needs that Labyrinth. After that, the gem also needs its own levels. At gem level {l.minion.gemLevel}, one weapon deals {l.minion.combinedDps} and the limit is {l.minion.limit}. At gem level {e.minion.gemLevel}, it is {e.minion.combinedDps} and {e.minion.limit}. So she keeps Absolution until the new gem is ready. A full answer names the Divine Font, or the Labyrinth, and it says that the gem needs levels or links after that. One of the two alone is half of the answer."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give the source of the base gem, and the source of the version. Put them in order.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      }
+     },
+     "ask": "The Elementalist of level 36 uses Lightning Tendrils of Eccentricity. How does a self-found Witch get this gem, step by step?",
+     "steps": [
+      "Import the level 36 build. Click the Skills tab, and find the gem.",
+      "Ask which part of the name is the base gem, and which part is the version.",
+      "Use the sources of this lesson. Write the steps in order."
+     ],
+     "key": "First the base gem: Lightning Tendrils is a reward for a Witch from “Enemy at the Gate” in Act 1. Nessa has it too after that quest. Then the version: the Divine Font at the end of the Labyrinth changes a normal skill gem into a transfigured gem. So she plays with the normal gem first, and changes it later. By level {o.level}, a self-found Witch does not have the version, so she plays this build with normal Lightning Tendrils. A full answer has both sources in the right order. It does not need the name of the quest: “a quest or vendor in Act 1” passes. An answer that gets the version from a vendor does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before the next act, write the gems that you want from it. Write the quest beside each one.",
+  "rule": "From a quest, take the gem that no vendor has for your class."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The gem level that the questions set, and poedb, Quest: the act of the quests"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Physical to Lightning Support: Yeena has it in Act 2 after “Sharp and Cruel”"
+  },
+  {
+   "number": "3",
+   "from": "poedb: “Lost in Love”, “Sever the Right Hand” and “A Fixture of Fate” are quests of Act 3"
+  },
+  {
+   "number": "4",
+   "from": "The gem level that question 4 sets"
+  },
+  {
+   "number": "5",
+   "from": "poedb, Summon Raging Spirit: the base duration is 5 seconds"
+  },
+  {
+   "number": "15",
+   "from": "poedb, Absolution: the base duration of a sentinel is 15 seconds"
+  },
+  {
+   "number": "7",
+   "from": "The gem level that question 2 sets"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Quest reward",
+   "meaning": "One item that you choose when a quest ends. The class decides what is on offer."
+  },
+  {
+   "name": "Divine Font",
+   "meaning": "The device at the end of the Labyrinth. It can change a skill gem into a transfigured gem."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Summon Raging Spirit",
+   "url": "https://poedb.tw/us/Summon_Raging_Spirit"
+  },
+  {
+   "name": "poedb: Absolution",
+   "url": "https://poedb.tw/us/Absolution"
+  },
+  {
+   "name": "poedb: Raise Spectre",
+   "url": "https://poedb.tw/us/Raise_Spectre"
+  },
+  {
+   "name": "poedb: Chance to Poison Support",
+   "url": "https://poedb.tw/us/Chance_to_Poison_Support"
+  },
+  {
+   "name": "poedb: Mercy Mission",
+   "url": "https://poedb.tw/us/Mercy_Mission"
+  },
+  {
+   "name": "poedb: Minion Damage Support",
+   "url": "https://poedb.tw/us/Minion_Damage_Support"
+  },
+  {
+   "name": "poedb: Added Lightning Damage Support",
+   "url": "https://poedb.tw/us/Added_Lightning_Damage_Support"
+  },
+  {
+   "name": "poedb: Conductivity",
+   "url": "https://poedb.tw/us/Conductivity"
+  },
+  {
+   "name": "poedb: Physical to Lightning Support",
+   "url": "https://poedb.tw/us/Physical_to_Lightning_Support"
+  },
+  {
+   "name": "PoE Wiki: Vendor (Siosa)",
+   "url": "https://www.poewiki.net/wiki/Vendor"
+  },
+  {
+   "name": "poedb: Divine Font",
+   "url": "https://poedb.tw/us/Divine_Font"
+  },
+  {
+   "name": "poedb: Transfigured Gems",
+   "url": "https://poedb.tw/us/Transfigured_Gems"
+  },
+  {
+   "name": "poedb: Lightning Tendrils",
+   "url": "https://poedb.tw/us/Lightning_Tendrils"
+  },
+  {
+   "name": "poedb: Animate Weapon of Ranged Arms",
+   "url": "https://poedb.tw/us/Animate_Weapon_of_Ranged_Arms"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Summon Raging Spirit",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SummonElemental.webp",
+   "alt": "The skill gem Summon Raging Spirit"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Raise Spectre",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RaiseSpectre.webp",
+   "alt": "The skill gem Raise Spectre"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Conductivity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Conductivity.webp",
+   "alt": "The curse Conductivity"
+  },
+  {
+   "name": "Physical to Lightning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/PhysicalToLightning.webp",
+   "alt": "The support gem Physical to Lightning"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  }
+ ]
+}
