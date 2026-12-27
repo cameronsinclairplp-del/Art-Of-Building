@@ -1,0 +1,564 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.5",
+ "topic": "S4",
+ "title": "Rings and an amulet that fill holes",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "b92": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": []
+  },
+  "n2": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Rings and the amulet fill the holes that the big items leave.",
+  "more": [
+   "A hole is a resistance below its cap, or an attribute below its need.",
+   "The number above the need is the margin. The smallest margin is the next hole.",
+   "An Essence of Sorrow puts Dexterity on a ring for sure. The bench can do it too, with a lower number.",
+   "The base type of a ring can fill a hole alone. An Amethyst Ring has chaos resistance."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "The rings and the amulet of level 95",
+  "intro": "Take each one off, and see which hole opens. The highest chaos resistance is 75%.",
+  "alt": "Three switches: Ring 1, Ring 2 and the amulet of the level 95 build. Five tiles show Dexterity, the Dexterity that she needs, Intelligence, chaos resistance and the Effective Hit Pool.",
+  "controls": [
+   {
+    "kind": "switch",
+    "start": 1,
+    "label": "Ring 1, Honour Turn",
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "Chaos resistance falls. The pool falls with it, and with the life of the ring."
+     },
+     {
+      "label": "On",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [],
+      "say": "This Amethyst Ring holds life and two lines with chaos resistance."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "start": 1,
+    "label": "Ring 2, Storm Twirl",
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ],
+      "say": "Chaos resistance falls again. Attributes do not change."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "This Amethyst Ring holds life and chaos resistance."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "start": 1,
+    "label": "Amulet, Entropy Collar",
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "Dexterity falls below the need. Some of her gems and items do not work now."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The amulet holds Dexterity and Intelligence."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Dexterity",
+    "stat": "dex"
+   },
+   {
+    "label": "Dexterity that she needs",
+    "stat": "dexNeeded"
+   },
+   {
+    "label": "Intelligence",
+    "stat": "int"
+   },
+   {
+    "label": "Chaos resistance",
+    "stat": "resist.chaos",
+    "unit": "%"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "What Ring 2 holds at level 92",
+  "lines": [
+   "Her Ring 2, Violet Band, is an Amethyst Ring with life, lightning resistance and chaos resistance.",
+   "Without it, lightning resistance falls from {b92.resist.lightning}% to {n2.resist.lightning}%, and chaos resistance from {b92.resist.chaos}% to {n2.resist.chaos}%.",
+   "Her Effective Hit Pool falls from {b92.effectiveHitPool} to {n2.effectiveHitPool}."
+  ],
+  "result": "One small item holds two holes shut. So write down what a ring holds before you change it."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Subtract the need from what she has, for each attribute. Type the smallest of the three results, and not the attribute itself.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the smallest attribute margin of the level 92 build?",
+     "steps": [
+      "Click the Calcs tab. Find the box “Attributes”.",
+      "Read each attribute and its “Required” line.",
+      "Subtract the need from what she has, three times."
+     ],
+     "answer": {
+      "number": "now.dex - now.dexNeeded",
+      "label": "Smallest margin"
+     },
+     "hint": "The margin is what she has, less what she needs. One of the three is much smaller than the others.",
+     "why": "She has {now.dex} Dexterity and needs {now.dexNeeded}. Strength is {now.str} for {now.strNeeded}, and Intelligence is {now.int} for {now.intNeeded}. So Dexterity has the smallest margin. Each item with Dexterity is now an item that she cannot lose. A new ring must bring it too, or another slot must bring it first."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the smallest attribute margin of the level 80 build?",
+     "steps": [
+      "Click the Calcs tab. Find the box “Attributes”.",
+      "Read each attribute and its “Required” line.",
+      "Subtract the need from what she has, three times."
+     ],
+     "answer": {
+      "number": "now.int - now.intNeeded",
+      "label": "Smallest margin"
+     },
+     "hint": "The margin is what she has, less what she needs. One of the three is much smaller than the others.",
+     "why": "She has {now.int} Intelligence and needs {now.intNeeded}. Strength is {now.str} for {now.strNeeded}, and Dexterity is {now.dex} for {now.dexNeeded}. So Intelligence has the smallest margin. Each item with Intelligence is now an item that she cannot lose. A new helmet must bring it too, or another slot must bring it first."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type what she has after the change, and not what she needs.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off Ring 1, Hollow Band. What does her Dexterity become?",
+     "predict": "First write what you expect: will it still be enough?",
+     "steps": [
+      "Click the Items tab. At “Ring 1”, choose “None”.",
+      "On the left side of PoB, read Dexterity.",
+      "Look at the red line “Dexterity Required” below it."
+     ],
+     "answer": {
+      "number": "now.dex",
+      "label": "Dexterity"
+     },
+     "hint": "Read the line Dexterity, and not the red line below it. She had {base.dex} before.",
+     "why": "Her Dexterity falls from {base.dex} to {now.dex}, and she needs {now.dexNeeded}. So the red line comes. In the game, some of her gems and items stop working. The ring also gave life, so her pool falls by {now.effectiveHitPool % base.effectiveHitPool}. The next Ring 1 must bring at least 17 Dexterity, or another slot must."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off her gloves, Iron Hold. What does her Dexterity become?",
+     "predict": "First write what you expect: will it still be enough?",
+     "steps": [
+      "Click the Items tab. At “Gloves”, choose “None”.",
+      "On the left side of PoB, read Dexterity.",
+      "Look at the red line “Dexterity Required” below it."
+     ],
+     "answer": {
+      "number": "now.dex",
+      "label": "Dexterity"
+     },
+     "hint": "Read the line Dexterity, and not the red line below it. She had {before.dex} before.",
+     "why": "Her Dexterity falls from {before.dex} to {now.dex}, and she needs {now.dexNeeded}. So the red line comes. In the game, some of her gems and items stop working. At first the margin of Dexterity looked safe. But one item held more than the whole margin. The next gloves must bring at least 7 Dexterity, or a ring must."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Look at what the old ring holds, and not only at the pool.",
+   "guide": "I craft the new ring now, farm first or keep her ring, because…",
+   "versions": [
+    {
+     "runs": {
+      "am": {
+       "do": [
+        [
+         "equip",
+         "Ring 1",
+         "Rarity: RARE\nNew Ring\nAmethyst Ring\nItem Level: 83\nImplicits: 1\n+(13-19)% to Chaos Resistance\n+92 to maximum Life\n+54 to Dexterity"
+        ]
+       ]
+      },
+      "no": {
+       "do": [
+        [
+         "equip",
+         "Ring 1",
+         "Rarity: RARE\nNew Ring\nAmethyst Ring\nItem Level: 83\nImplicits: 1\n+(13-19)% to Chaos Resistance\n+92 to maximum Life\n+54 to Dexterity"
+        ],
+        [
+         "gemOff",
+         "Despair"
+        ]
+       ]
+      },
+      "off": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "A white Amethyst Ring dropped. Does she craft it with a Deafening Essence of Sorrow and wear it as Ring 1, farm first, or keep Hollow Band?",
+     "steps": [
+      "In the Items tab, hover over Hollow Band. Write down each thing that it holds.",
+      "Open it with “Edit...”. Change “Unset Ring” to “Amethyst Ring”, and Dexterity to 54.",
+      "Change “Has 1 Socket” to “+16% to Chaos Resistance”. Save, and read Effective Hit Pool.",
+      "In the Skills tab, untick Despair. Read Total DPS inc. Poison."
+     ],
+     "key": "Keep her ring is the best answer today. The new ring looks good at first. The essence gives +(51-58) to Dexterity for sure, and one essence is the whole cost of that line. With life beside it, the Effective Hit Pool goes from {base.effectiveHitPool} to {am.effectiveHitPool}, and chaos resistance from {base.resist.chaos}% to {am.resist.chaos}%. But Hollow Band is an Unset Ring, and its socket holds Despair. An Amethyst Ring has no socket. Without Despair, one Animated Weapon falls from {base.minion.combinedDps} to {no.minion.combinedDps}, which is {no.minion.combinedDps % base.minion.combinedDps} less. PoB does not warn her: it still counts the gem after the change of the ring, so he must untick it himself. The other two can be right with a plan. Craft now: only when Despair has another socket first, or when she uses the essence on a second Unset Ring. Farm first: she looks for an Unset Ring with life and chaos resistance, because its socket stays. The bench can also give +(26-30) to Dexterity for 2 Chaos Orbs, when a good ring has an open suffix. A full answer names Dexterity, the socket with Despair, the numbers in PoB and one of the three. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the base type gives and what it costs. Use a number of the diagram.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "i": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "+18% to Chaos Resistance",
+         "",
+         "implicit"
+        ]
+       ]
+      },
+      "n": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ],
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      }
+     },
+     "ask": "Both rings of the level 95 build are Amethyst Rings. Why is this a strong base type for her?",
+     "steps": [
+      "Open [poedb: Amethyst Ring](https://poedb.tw/us/Amethyst_Ring). Read its implicit modifier.",
+      "Go back to the diagram. Switch both rings off, and read chaos resistance.",
+      "Count the suffixes that a rare ring can have. Then count the holes that she must fill."
+     ],
+     "key": "Its implicit modifier is +(13-19)% to Chaos Resistance. It comes with the base type, so no craft pays for it. It also takes no suffix, and a rare ring has only three. Resistances and attributes are all suffixes, so the room for them is small. With both rings, her chaos resistance is {b.resist.chaos}%, which is the cap. Without them it is {n.resist.chaos}%. The implicit modifier of Ring 1 alone is 18%. Without that one line, her chaos resistance is {i.resist.chaos}%, and her Effective Hit Pool falls by {i.effectiveHitPool % b.effectiveHitPool}. Chaos resistance is the hardest one for her, because few other items bring it. When cold, fire or lightning is the hole, a ring with that implicit modifier is the strong one. A full answer says that the line costs no craft and no suffix. It is excellent when it adds that the best base type follows the hole."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write what the ring must hold, and one way to make it. Name the cost in materials.",
+   "versions": [
+    {
+     "runs": {
+      "e": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      },
+      "d": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "to Dexterity",
+         ""
+        ]
+       ]
+      },
+      "k": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 2",
+         "to Dexterity",
+         "+28 to Dexterity"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 Elementalist loses her Ring 2, Twin Coil. Make a new one without trade. What must it hold, and how does it get that?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. At “Ring 2”, choose “None”.",
+      "Read what turns red. Then read the four resistances and Effective Hit Pool.",
+      "Open [poedb: Crafting Bench](https://poedb.tw/us/Crafting_Bench). Find a line with Dexterity for a ring.",
+      "Choose a source for each hole: the base type, an essence, the bench or a drop."
+     ],
+     "key": "Dexterity first. Without the ring she has {n.dex}, and she needs {n.dexNeeded}. Chaos resistance falls from {e.resist.chaos}% to {n.resist.chaos}%, and the Effective Hit Pool falls by {n.effectiveHitPool % e.effectiveHitPool}. So the new ring needs at least 22 Dexterity, then chaos resistance and life. One way: a Two-Stone Ring or an Amethyst Ring from a map, and a Deafening Essence of Sorrow. It gives +(51-58) to Dexterity for sure, and the other lines come by chance. Another way: a rare ring that dropped with life and chaos resistance, and an open suffix. The bench gives +(26-30) to Dexterity for 2 Chaos Orbs, and its recipe lies in the map Volcano. With 28 Dexterity she has {k.dex}, and that is enough. If the ring has a resistance that she has enough of, Harvest can change it into another of fire, cold and lightning. Since version 3.30 that costs 300 Lifeforce of two different types. A full answer names Dexterity with the number, one source for it, and the cost in materials. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write down the three smallest margins of your character: resistances and attributes.",
+  "rule": "Before you change a ring, write down each hole that it holds shut. Look at its socket too."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "Ring 1 is a slot"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Crafting Bench: +(26—30) to Dexterity for 2 Chaos Orbs. Ring 2 is a slot"
+  },
+  {
+   "number": "3.30",
+   "from": "poedb, Version 3.30.0"
+  },
+  {
+   "number": "7",
+   "from": "The need of 111 less the 104 that she has: version 2"
+  },
+  {
+   "number": "13",
+   "from": "poedb, Amethyst Ring: +(13—19)% to Chaos Resistance"
+  },
+  {
+   "number": "16",
+   "from": "The middle of +(13-19)% to Chaos Resistance"
+  },
+  {
+   "number": "17",
+   "from": "The need of 111 less the 94 that she has: version 1"
+  },
+  {
+   "number": "18",
+   "from": "builds/ssf/ssf-95.xml: the implicit modifier of Ring 1"
+  },
+  {
+   "number": "19",
+   "from": "poedb, Amethyst Ring: +(13—19)% to Chaos Resistance"
+  },
+  {
+   "number": "22",
+   "from": "The need of 111 less the 89 that she has without the ring"
+  },
+  {
+   "number": "26",
+   "from": "poedb, Crafting Bench: +(26—30) to Dexterity"
+  },
+  {
+   "number": "28",
+   "from": "The middle of +(26-30) to Dexterity"
+  },
+  {
+   "number": "30",
+   "from": "poedb, Crafting Bench: +(26—30) to Dexterity"
+  },
+  {
+   "number": "51",
+   "from": "PoB src/Data/Essence.lua: Deafening Essence of Sorrow on a ring"
+  },
+  {
+   "number": "54",
+   "from": "The middle of +(51-58) to Dexterity"
+  },
+  {
+   "number": "58",
+   "from": "PoB src/Data/Essence.lua: Deafening Essence of Sorrow on a ring"
+  },
+  {
+   "number": "75",
+   "from": "PoB: the cap of chaos resistance"
+  },
+  {
+   "number": "80",
+   "from": "The level of the build of version 2"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build, and the life line of the ring"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build of the diagram"
+  },
+  {
+   "number": "300",
+   "from": "poedb, Version 3.30.0: 300 Lifeforce of two different types"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Essence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Essence.lua"
+  },
+  {
+   "name": "PoB code: ring.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/ring.lua"
+  },
+  {
+   "name": "poedb: Amethyst Ring",
+   "url": "https://poedb.tw/us/Amethyst_Ring"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Version 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  },
+  {
+   "name": "poedb: Harvest",
+   "url": "https://poedb.tw/us/Harvest"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Amethyst Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/AmethystRing.webp",
+   "alt": "The item base Amethyst Ring"
+  },
+  {
+   "name": "Unset Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Empty-Socket.webp",
+   "alt": "The item base Unset Ring"
+  },
+  {
+   "name": "Deafening Essence of Sorrow",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/Essence/Sorrow7.webp",
+   "alt": "The currency Deafening Essence of Sorrow"
+  },
+  {
+   "name": "Despair",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Despair.webp",
+   "alt": "The skill gem Despair"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "The currency Chaos Orb"
+  }
+ ]
+}
