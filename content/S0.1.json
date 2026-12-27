@@ -1,0 +1,353 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S0.1",
+ "topic": "S0",
+ "title": "Import a build and find the tabs",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": []
+  },
+  "b60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A build code holds a whole character. PoB opens it and works out her numbers.",
+  "more": [
+   "**Path of Building** is a free program. Its short name is PoB.",
+   "A **build code** is one long line of text: her tree, gems, items and settings.",
+   "A **tab** is one page of PoB, such as Items or Skills. The buttons are at the top left.",
+   "The **side bar** is the column on the left side. It shows her numbers in every tab."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One character at three levels",
+  "intro": "The **main skill** is the skill whose damage the side bar shows. **Total Life** is the damage that kills her when nothing else protects her. Choose a build, and read both.",
+  "alt": "Three numbers from the side bar of PoB: Total Life, Energy Shield and Effective Hit Pool. A choice changes the build: level 60, 70 or 80.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Build",
+    "options": [
+     {
+      "label": "Level 60",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [],
+      "say": "The side bar shows the main skill at the top: Absolution. Total Life stands lower."
+     },
+     {
+      "label": "Level 70",
+      "build": "builds/ssf/ssf-70.xml",
+      "do": [],
+      "say": "The main skill is Absolution again. She wears better items, so she has more life."
+     },
+     {
+      "label": "Level 80",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "The main skill is a different one now: Animate Weapon of Ranged Arms. You read the side bar in the same way."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Energy Shield",
+    "stat": "energyShield"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "One test at level {s60.level}",
+  "lines": [
+   "You import the code. The side bar shows {s60.life} Total Life.",
+   "In the Items tab, you set the slot Belt to “None”. Total Life falls to {b60.life}.",
+   "So the belt holds {s60.life - b60.life} life. You press Ctrl + Z, and the belt is back."
+  ],
+  "result": "Every lesson asks you to do such a test. It has five questions: find, change, compare, explain and transfer. When you cannot go on, use “I’m stuck” at the bottom of the screen."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-12.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read the level at the top of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Level, in the box at the top",
+    "number": "base.level"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type one number from the side bar. It is not her level, and not her Energy Shield.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her Total Life?",
+     "steps": [
+      "Look at the side bar, on the left side of PoB.",
+      "Go down the list. Find the row Total Life.",
+      "Read the number beside it."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "The row stands below Effective Hit Pool and the maximum hits. It begins with the word “Total”.",
+     "why": "She has {now.life} Total Life at level {now.level}. This number came from the code alone, so your import worked. Every lesson starts with such a check."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Import this build of level {now.level}. What is her Total Life?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Look at the side bar, on the left side of PoB.",
+      "Find the row Total Life, and read the number."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "The level box at the top must show {now.level}. The row stands below Effective Hit Pool and the maximum hits.",
+     "why": "She has {now.life} Total Life at level {now.level}. The level at the top and this number show that your import worked."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Total Life, with the belt off. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off her belt. What does Total Life become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab.",
+      "Find the slot Belt.",
+      "Click its box, and choose “None”.",
+      "Read Total Life on the side bar.",
+      "Press Ctrl + Z. The belt is back."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be lower than {base.life}. Check that the slot Belt shows “None”, and not a different slot.",
+     "why": "Total Life falls from {base.life} to {now.life}. PoB works out the whole build again after each change. So you change one thing, and you see what that thing gives."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off the belt of the level {before.level} build. What does Total Life become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Click the Items tab. Find the slot Belt.",
+      "Click its box, and choose “None”.",
+      "Read Total Life on the side bar.",
+      "Press Ctrl + Z. The belt is back."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be lower than {before.life}. Check that the slot Belt shows “None”.",
+     "why": "Total Life falls from {before.life} to {now.life}. One change moved one number, so you know its cause."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Do two tests, and then name one item. Your reason has the Total Life of both tests.",
+   "guide": "The … holds more life, because Total Life falls to … without it, and only to … without the other one.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "a": {
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      }
+     },
+     "ask": "Which of her two items holds more life: the Belt or the Body Armour?",
+     "steps": [
+      "Items tab: set the slot Belt to “None”. Write down Total Life.",
+      "Press Ctrl + Z. Check that Total Life is {base.life} again.",
+      "Set the slot Body Armour to “None”. Write down Total Life.",
+      "Press Ctrl + Z."
+     ],
+     "key": "The belt. Without the Belt, Total Life is {b.life}, so the belt holds {base.life - b.life} life. Without the Body Armour, it is {a.life}, so the body armour holds {base.life - a.life}. A full answer names the belt and gives both numbers. Watch for one mistake: if both items were off at the same time, the second number is too low."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason in your own words. You need no new number.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "Without the belt, Total Life falls. The damage of her minions stays the same. Why?",
+     "steps": [
+      "Items tab: point at the belt, and read its lines.",
+      "Look at the side bar below “Minion:”. The damage of one minion stands there.",
+      "Ask of each line on the belt: does it speak about minions?"
+     ],
+     "key": "An item gives only what its lines say. Both lines on the belt give life to her, and no line speaks about minions or damage. So Total Life falls from {base.life} to {b.life}, and the damage of one spirit stays at {b.minion.combinedDps|1}. A full answer says that the lines on the belt give life and no damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give two numbers: Total Life with the belt, and without it. Nobody lists the clicks this time.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "Import the build of level {o.level}. Do the same test there. How much Total Life does she have, and how much without her belt?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Do the test of the Change question again."
+     ],
+     "key": "Total Life is {o.life}. Without the belt, it is {n.life}. So this belt holds {o.life - n.life} life, more than the belt of level {base.level}. A full answer has both numbers. The two steps work in every build: import it, then change one thing."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Import your own character into PoB, and find Total Life on the side bar.",
+  "rule": "Change one thing, read one number, and put the thing back."
+ },
+ "facts": [
+  {
+   "number": "60",
+   "from": "The level of builds/ssf/ssf-60.xml"
+  },
+  {
+   "number": "70",
+   "from": "The level of builds/ssf/ssf-70.xml"
+  },
+  {
+   "number": "80",
+   "from": "The level of builds/ssf/ssf-80.xml"
+  }
+ ],
+ "terms": [],
+ "again": [
+  "Path of Building",
+  "Build code",
+  "Tab",
+  "Side bar",
+  "Main skill",
+  "Total Life"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  }
+ ]
+}
