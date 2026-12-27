@@ -158,6 +158,25 @@ docs/SSF.md has the rules, and docs/plan/ssf-README.md opens the plan. The secti
 - A lesson of topic S4, and each lesson whose plan says "Gold lesson: SSF craft", copies S2.2. Copy S4.2 when the item also gets a line from the bench.
 - Every other lesson copies the gold lesson of its type from the table at the top: topics S1 and S3 the PoB and the Damage lesson, topics S2 and S5 the Trade-offs lesson. It then follows "Every lesson of the section" below.
 
+### Topic S0: a word again, and every click
+
+Topic S0 is for a learner who has not read a build in PoB. A later lesson of the section can use its first two rules.
+
+- **`again`** is a list beside `terms`: words that a lesson of topics 1 to 14 defines, and that this lesson explains again. Write the meaning in one sentence at the first use, with the word in bold: “A **tab** is one page of PoB.” The word then has no button on this page, and the text file of the topic lists it with its Glossary meaning, for the deck. The check stops a word that no lesson of topics 1 to 14 defines, a word that also stands under `terms`, and a word that is not in bold in the text.
+- **Every click stands in a step.** Question 5 is the exception: he does the test of question 2 again with fewer steps.
+- **15 minutes.** Questions 1 to 4 use one stage build, version 2 and question 5 use a later one, and the diagram and the example use a third one.
+
+| Form | Lesson | Diagram | The first two questions |
+|---|---|---|---|
+| PoB | S0.1, S0.4, S0.5 | `tiles`, one `choose` that names a build or takes one thing out | Read one row of the side bar or one group. Take one item off, or untick one gem. |
+| Trade-offs | S0.2 | `tiles`, one `choose` with the slots. A swap sheet has too many numbers here. | Read the item. Take it off. |
+| Craft | S0.3 | `pool`, one `slide` for the item level | Read the prefix in the item window. Put a suffix on a free place. |
+| Damage | S0.6 | `sum`, one `switch` for the “increased” line and one for the “more” gem | Read the “more” line. Take the “increased” line off. |
+
+- `["minionIncreased"]` in a run reads the sum of “increased” damage of one minion of the main skill: `{run.minionIncreased}`. In a `sum` diagram it is the last change of each position, so put it in every option of the last control.
+- **A “Prefix:” or “Suffix:” box joins the tiers of a modifier.** With more than one tier, the row says “+#% to Fire Resistance”, and the slider “Roll:” below the box sets the tier and the value. A new choice starts in the middle. The far left is the lowest tier at its lowest value, and he can reach that place exactly, so a checked answer uses it. The slider offers every tier, also a tier that needs a higher item level than the item has. A pointer on the slider shows the name of the tier and “Level:”. A modifier with one tier keeps its whole text in the row.
+- **When fire, cold and lightning have the same maximum hit, PoB shows one row for the three: “Elemental Max Hit”.** From level 36 the stage builds are like that. Ask for “Cold Max Hit” only when the three differ.
+
 ### Every lesson of the section
 
 - `build.file` is a stage build: `builds/ssf/ssf-24.xml`. Version 2 of questions 1 and 2 is the next stage: each of its runs says `"build": "builds/ssf/ssf-36.xml"`. The page then gives the code of that build and says "This question uses its own build. Import it first."

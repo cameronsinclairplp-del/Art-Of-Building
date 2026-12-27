@@ -77,6 +77,14 @@ Each line has its source. Read the page again when you build the lesson.
 - A claim that the engine did not hold: Mindless Aggression gives less damage than Commander of Darkness on ssf-36 (S2.4). Pierce off shows -11.1% (S3.4). With 8 poisons, Minion Damage still shows 4.0% more than Vile Toxins (S3.4). The respec at level 80 is 8 points and 2 ascendancy points, not 18 (S3.5). The wand of S4.2 with the prefix alone is worse than the wand that ssf-80 wears.
 - The trigger line needs no unveil from Betrayal: its recipe is in The Refinery (S4.2).
 
+## What step 26b changed
+Every "(test)" of ssf-0.md is tried, on 27/12/2026. These inputs are different from the plan:
+- S0.2: the lowest resistance does not move for most slots, so the diagram shows Effective Hit Pool in its place. Question 1 asks which line comes with the base type, because the engine cannot count the lines. Question 3 uses Total Life and one resistance, because S0.4 teaches the maximum hit later.
+- S0.3: PoB joins the tiers in one row with a slider, and the middle of a tier is hard to reach. So question 2 uses the far left: +6% fire (524, from 493) and +5% chaos (971, from 922). Question 3 uses the best Sanguine, +39: fire maximum hit 516 and Total Life 449. PoB does offer a tier above the item level, and question 4 says so.
+- S0.4: at 75% for each element, PoB shows one row, "Elemental Max Hit". The lesson says it. Question 3 tests +6% on the belt: fire 524, cold 714.
+- S0.5: the answers are Hit DPS, not the damage with the poison, so the row is there with and without Chance to Poison: 52.4, from 68.6. With Minion Damage in its place: 66.1.
+- S0.6: the "more" line is 30% on ssf-36, 33% on ssf-48 and 36% on ssf-60. The sum of "increased" of one sentinel is 278%, 315% and 360%. Without the wand line: 3,290.9 and 9,815.2. ssf-60 without the wand: 24,801.4, and without Minion Damage: 23,385.7.
+
 ## What the stage builds showed (step 22)
 
 `BUILD=ssf-36 bash tools/engine/run.sh tools/engine/worth.lua` takes one gem, item or point away at a time. The damage is that of all minions. builds/README.md has the eight numbers of each stage and the source of every item.
