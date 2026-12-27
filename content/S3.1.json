@@ -1,0 +1,628 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.1",
+ "topic": "S3",
+ "title": "What the swap needs",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s70": {
+   "build": "builds/ssf/ssf-70.xml",
+   "do": []
+  },
+  "g": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Animate Weapon of Ranged Arms",
+     1
+    ]
+   ]
+  },
+  "l": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "gemOff",
+     "Vile Toxins"
+    ],
+    [
+     "gemOff",
+     "Pierce"
+    ]
+   ]
+  },
+  "b": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "e": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "Change to the new skill when all of its pieces exist. A swap with one piece missing makes her weaker.",
+  "more": [
+   "The four pieces here: the gem, its gem level, its links and the chance to poison.",
+   "Compare the new skill with the skill that she uses today. Use the damage of all minions for both.",
+   "Until the pieces are ready, the old skill does the work.",
+   "So the day of the swap is a number, not a level."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One piece missing",
+  "intro": "She is level 80, on the day of the swap. The skill that she leaves, three sentinels of level 70, deals {s70.minion.all}. Take a piece away.",
+  "alt": "Three numbers of the level 80 build: the damage of all weapons, the minion limit and the chance to poison. A choice sets the gem level. Three switches change a support gem, two more links and one tick.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Level of the main gem",
+    "start": 2,
+    "options": [
+     {
+      "label": "4",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        4
+       ]
+      ],
+      "say": "A few days of play are missing. The weapons are few and weak."
+     },
+     {
+      "label": "8",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        8
+       ]
+      ],
+      "say": "Half of the way. The three sentinels are still much better."
+     },
+     {
+      "label": "16",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "The gem level of the stage build. Now the swap can pay."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Chance to Poison",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Chance to Poison"
+       ]
+      ],
+      "say": "Without this link, no weapon poisons, because nothing else gives the chance."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "This link gives all of her chance to poison at this stage."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Two more links",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Void Manipulation"
+       ],
+       [
+        "gemOff",
+        "Minion Damage"
+       ]
+      ],
+      "say": "Void Manipulation and Minion Damage are gone: a body armour with three links."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Void Manipulation and Minion Damage: a body armour with five links."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Are you animating Lingering Blades?",
+    "start": 0,
+    "options": [
+     {
+      "label": "No",
+      "do": [],
+      "say": "She animates bows and wands from the ground."
+     },
+     {
+      "label": "Yes",
+      "do": [
+       [
+        "config",
+        "animateWeaponLingeringBlade",
+        true
+       ]
+      ],
+      "say": "This tick adds the damage of the blades. It needs a skill that leaves them, and she has none."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Minion limit",
+    "stat": "minion.limit"
+   },
+   {
+    "label": "Chance to poison",
+    "stat": "minion.poisonChance",
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "The level 95 build with one piece missing",
+  "lines": [
+   "The main gem at gem level 1: a limit of {g.minion.limit}, and all weapons lose {g.minion.all % e.minion.all}.",
+   "Four links and not six: they lose {l.minion.all % e.minion.all}.",
+   "No belt, so the chance to poison is {b.minion.poisonChance}%: they lose {b.minion.all % e.minion.all}."
+  ],
+  "result": "The gem level is the piece that costs most. It is also the piece that needs time."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-80.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the damage of one minion. It is not the damage of all minions together.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "What is Total DPS inc. Poison of one Animated Weapon in this build?",
+     "steps": [
+      "Find “Minion:” on the left side of PoB.",
+      "Read Total DPS inc. Poison there."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "Read the row with “Poison” in its name, under “Minion:”. The row Hit DPS does not have the poison.",
+     "why": "One weapon deals {now.minion.combinedDps}, and she has {now.minion.limit}: {now.minion.all} together. The three sentinels of level 70 deal {s70.minion.all}. So the swap pays on this day: {now.minion.all % s70.minion.all} more. One weapon alone looks weak, and that is why you always multiply."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "This build is ten levels younger, before the swap. What is the Hit DPS of one Sentinel of Absolution?",
+     "steps": [
+      "Find “Minion:” on the left side of PoB.",
+      "Read Hit DPS there."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "Read Hit DPS under “Minion:”. Her own Hit DPS is not the one that you need.",
+     "why": "One sentinel deals {now.minion.hitDps}, and she has {now.minion.limit}: {now.minion.all} together. That is the number to beat. After the swap, one weapon deals only {n.minion.combinedDps}, but she has {n.minion.limit} of them: {n.minion.all}. One minion alone never answers the question."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type how many weapons she can have. It is a small whole number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         10
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "s": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "She swaps too early, with the gem at gem level 10. What does Active Minion Limit become?",
+     "predict": "First write what you expect: how many weapons does she lose?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Set the Level of that gem to 10.",
+      "Read Active Minion Limit on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.limit",
+      "label": "Active Minion Limit"
+     },
+     "hint": "It was {o.minion.limit}. Check the Level of the main gem, not of a support gem. Then read the limit, not the damage.",
+     "why": "The limit falls from {o.minion.limit} to {now.minion.limit}, and one weapon from {o.minion.combinedDps} to {now.minion.combinedDps}. All weapons deal {now.minion.all}. The three sentinels of level 70 deal {s.minion.all}. So at this gem level the swap makes her weaker."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         12
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "s": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "She swaps too early, with the gem at gem level 12. What does Active Minion Limit become?",
+     "predict": "First write what you expect: how many weapons does she lose?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Set the Level of that gem to 12.",
+      "Read Active Minion Limit on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.limit",
+      "label": "Active Minion Limit"
+     },
+     "hint": "It was {o.minion.limit}. Check the Level of the main gem, not of a support gem. Then read the limit, not the damage.",
+     "why": "The limit falls from {o.minion.limit} to {now.minion.limit}, and one weapon from {o.minion.combinedDps} to {now.minion.combinedDps}. All weapons deal {now.minion.all}. The three sentinels of level 70 deal {s.minion.all}. So this is about the first gem level where the swap pays."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose swap or wait. Your reason has one number for each skill.",
+   "guide": "I swap when…, because all weapons deal… and all sentinels deal…",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         11
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      },
+      "t": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemOff",
+         "Void Manipulation"
+        ],
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Her new gem has gem level 11, and her body armour has five links. Swap now, or play Absolution longer?",
+     "steps": [
+      "Set the Level of Animate Weapon of Ranged Arms to 11.",
+      "Multiply Total DPS inc. Poison by Active Minion Limit.",
+      "Compare with the three sentinels of level 70: {s.minion.all} together.",
+      "Put the Level back to 16. Untick Chance to Poison, and multiply again."
+     ],
+     "key": "Wait. At gem level 11, all weapons deal {g.minion.all}, and the three sentinels deal {s.minion.all}. The gem gets its next levels in the weapon swap, and the date is close. The other pieces can move the date too. Without Chance to Poison, the ready gem deals {c.minion.all}, still a little more than the sentinels. With only three links it deals {t.minion.all}, less than the sentinels. So links count more than the poison at this stage. “Swap now” can pass with a good reason: the numbers are close, and only the new skill still gets better every day. A full answer multiplies for both skills, and names the piece that it waits for. An answer that compares one weapon with one sentinel does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "For each tick, name what must be true in the game. Then say if it is true for this build.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "l": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "config",
+         "animateWeaponLingeringBlade",
+         true
+        ]
+       ]
+      },
+      "m": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "config",
+         "multiplierSummonedMinion",
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "Two boxes in the Configuration tab belong to this skill. Which one is honest here: “Are you animating Lingering Blades?” or “# of Summoned Minions”?",
+     "steps": [
+      "Tick “Are you animating Lingering Blades?”. Read Total DPS inc. Poison, and untick it again.",
+      "Type 1 in “# of Summoned Minions (if not maximum)”. Read Effective Hit Pool.",
+      "Empty the box again."
+     ],
+     "key": "The tick for Lingering Blades raises one weapon from {o.minion.combinedDps} to {l.minion.combinedDps}. It is honest only when another skill leaves blades on the ground for her, such as the Bladefall of the level 95 build. This build has no such skill, so the tick gives damage that does not exist. The box “# of Summoned Minions” is honest at some moments. PoB counts all of her minions as alive. After a bad fight, one is left. Then Effective Hit Pool falls from {o.effectiveHitPool} to {m.effectiveHitPool}, because Bone Barrier on her tree makes her stronger for each minion. So an empty box is the good moment, and 1 is the bad one. A full answer says that the first tick has no cause here, and that the second box shows a true bad moment. One of the two with its reason is half."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the pieces that must exist first. Then say if the change pays at level 36.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "swapGem",
+         "Lightning Tendrils of Eccentricity",
+         "Lightning Tendrils"
+        ]
+       ]
+      },
+      "h": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "h6": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         6
+        ]
+       ]
+      },
+      "i": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemOff",
+         "Infused Channelling"
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist uses Lightning Tendrils of Eccentricity at level 36, and normal Lightning Tendrils at level 70. Which pieces must exist before she changes?",
+     "steps": [
+      "Import the level 36 build. Replace the main gem with Lightning Tendrils. Read Hit DPS.",
+      "Import the level 70 build. Set the Level of Lightning Tendrils to 6. Read Hit DPS.",
+      "Put the Level back to 20. Untick Infused Channelling, and read again."
+     ],
+     "key": "At level 36 the change does not pay: Hit DPS goes from {o.hitDps} to {n.hitDps}. So she waits. The first piece is the gem level. At level 70, the normal gem deals {h.hitDps} with gem level 20, and only {h6.hitDps} with gem level 6. The second piece is the links: without Infused Channelling it is {i.hitDps}. The third piece is mana, because a high gem level costs more: {h.manaCostPerSecond|1} each second, against {h6.manaCostPerSecond|1} at gem level 6. So the check is the same as for the weapons: gem, gem level, links, and what the skill needs beside it. For a self-found player, the normal gem is the easy piece, because a quest gives it. A full answer names the gem level and one other piece, and it has the two numbers of level 36.",
+     "builds": [
+      "builds/practice/level-70.xml"
+     ]
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write the pieces of your own swap on a list. Tick each one when you have it.",
+  "rule": "Swap when all pieces are there and the new number is higher. Never swap because of your level."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The gem level of the example, and the number that question 4 sets"
+  },
+  {
+   "number": "4",
+   "from": "A gem level of the diagram"
+  },
+  {
+   "number": "6",
+   "from": "The level of the gem in builds/practice/level-36.xml"
+  },
+  {
+   "number": "8",
+   "from": "A gem level of the diagram"
+  },
+  {
+   "number": "10",
+   "from": "The gem level that question 2 sets"
+  },
+  {
+   "number": "11",
+   "from": "The gem level that question 3 sets"
+  },
+  {
+   "number": "12",
+   "from": "The gem level that question 2 sets"
+  },
+  {
+   "number": "16",
+   "from": "builds/ssf/ssf-80.xml: the level of the gem"
+  },
+  {
+   "number": "20",
+   "from": "builds/practice/level-70.xml: the level of the gem"
+  },
+  {
+   "number": "36",
+   "from": "The level of the practice build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Animate Weapon of Ranged Arms",
+   "url": "https://poedb.tw/us/Animate_Weapon_of_Ranged_Arms"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "The build guide that the stage builds follow",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Summoned Minions",
+  "Animating Lingering Blades"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils of Eccentricity"
+  },
+  {
+   "name": "Infused Channelling",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/StormBarrier.webp",
+   "alt": "The support gem Infused Channelling"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Void Manipulation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/VoidManipulation.webp",
+   "alt": "The support gem Void Manipulation"
+  }
+ ]
+}

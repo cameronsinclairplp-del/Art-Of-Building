@@ -1,0 +1,5971 @@
+{
+ "lesson": "S3.1",
+ "engine": "PoB v2.69.1",
+ "answers": [
+  [
+   {
+    "number": 17442.6
+   },
+   {
+    "number": 50449.8
+   }
+  ],
+  [
+   {
+    "number": 11
+   },
+   {
+    "number": 12
+   }
+  ],
+  [
+   {
+    "key": "Wait. At gem level 11, all weapons deal 141,142, and the three sentinels deal 151,350. The gem gets its next levels in the weapon swap, and the date is close. The other pieces can move the date too. Without Chance to Poison, the ready gem deals 173,400, still a little more than the sentinels. With only three links it deals 134,075, less than the sentinels. So links count more than the poison at this stage. “Swap now” can pass with a good reason: the numbers are close, and only the new skill still gets better every day. A full answer multiplies for both skills, and names the piece that it waits for. An answer that compares one weapon with one sentinel does not pass."
+   }
+  ],
+  [
+   {
+    "key": "The tick for Lingering Blades raises one weapon from 17,443 to 19,134. It is honest only when another skill leaves blades on the ground for her, such as the Bladefall of the level 95 build. This build has no such skill, so the tick gives damage that does not exist. The box “# of Summoned Minions” is honest at some moments. PoB counts all of her minions as alive. After a bad fight, one is left. Then Effective Hit Pool falls from 87,139 to 82,916, because Bone Barrier on her tree makes her stronger for each minion. So an empty box is the good moment, and 1 is the bad one. A full answer says that the first tick has no cause here, and that the second box shows a true bad moment. One of the two with its reason is half."
+   }
+  ],
+  [
+   {
+    "key": "At level 36 the change does not pay: Hit DPS goes from 16,174 to 14,026. So she waits. The first piece is the gem level. At level 70, the normal gem deals 330,365 with gem level 20, and only 88,989 with gem level 6. The second piece is the links: without Infused Channelling it is 256,090. The third piece is mana, because a high gem level costs more: 57.1 each second, against 16.3 at gem level 6. So the check is the same as for the weapons: gem, gem level, links, and what the skill needs beside it. For a self-found player, the normal gem is the easy piece, because a quest gives it. A full answer names the gem level and one other piece, and it has the two numbers of level 36."
+   }
+  ]
+ ],
+ "runs": {
+  "lesson/base": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "lesson/s70": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "lesson/g": {
+   "attributes": {
+    "dex": [
+     139,
+     106
+    ],
+    "int": [
+     194,
+     183
+    ],
+    "str": [
+     293,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 139,
+   "dexNeeded": 106,
+   "effectiveHitPool": 129993,
+   "energyShield": 960,
+   "gem": {
+    "added": 214.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 2,
+    "own": 0,
+    "set": 1
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 31,
+    "chaos": 46,
+    "cold": 31,
+    "fire": 31,
+    "lightning": 31,
+    "own": {
+     "chaos": 15,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 31
+   },
+   "int": 194,
+   "intNeeded": 183,
+   "itemLevelNeeded": 78,
+   "level": 95,
+   "life": 6830,
+   "lifeUnreserved": 6830,
+   "lowestElementalMaxHit": 43286,
+   "lowestMaxHit": 14612,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 37565,
+    "cold": 43286,
+    "fire": 45168,
+    "lightning": 43286,
+    "physical": 14612
+   },
+   "minion": {
+    "all": 65764.3,
+    "combinedDps": 8220.53,
+    "energyShield": 84,
+    "gemLevel": 2,
+    "hitDps": 5284.63,
+    "hitsPerSecond": 2.82,
+    "life": 210,
+    "lifeCostPerSecond": 18.2,
+    "lifeRegenPerSecond": 234.2,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 100,
+    "poisonDps": 2935.9,
+    "poisonDuration": 2,
+    "poisonStacks": 5.64,
+    "resist": {
+     "chaos": 35,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 117,
+   "raw": [],
+   "resist": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "str": 293,
+   "strNeeded": 155
+  },
+  "lesson/l": {
+   "attributes": {
+    "dex": [
+     139,
+     102
+    ],
+    "int": [
+     194,
+     183
+    ],
+    "str": [
+     293,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 139,
+   "dexNeeded": 102,
+   "effectiveHitPool": 129993,
+   "energyShield": 960,
+   "gem": {
+    "added": 214.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 31,
+    "chaos": 46,
+    "cold": 31,
+    "fire": 31,
+    "lightning": 31,
+    "own": {
+     "chaos": 15,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 31
+   },
+   "int": 194,
+   "intNeeded": 183,
+   "itemLevelNeeded": 78,
+   "level": 95,
+   "life": 6830,
+   "lifeUnreserved": 6830,
+   "lowestElementalMaxHit": 43286,
+   "lowestMaxHit": 14612,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 37565,
+    "cold": 43286,
+    "fire": 45168,
+    "lightning": 43286,
+    "physical": 14612
+   },
+   "minion": {
+    "all": 372303,
+    "combinedDps": 20683.5,
+    "energyShield": 5745,
+    "gemLevel": 21,
+    "hitDps": 13296.5,
+    "hitsPerSecond": 3.84,
+    "life": 14362,
+    "lifeCostPerSecond": 40.6,
+    "lifeRegenPerSecond": 234.2,
+    "limit": 18,
+    "name": "Animated Weapon",
+    "poisonChance": 100,
+    "poisonDps": 7386.96,
+    "poisonDuration": 2,
+    "poisonStacks": 7.68,
+    "resist": {
+     "chaos": 35,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 117,
+   "raw": [],
+   "resist": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "str": 293,
+   "strNeeded": 155
+  },
+  "lesson/b": {
+   "attributes": {
+    "dex": [
+     139,
+     106
+    ],
+    "int": [
+     194,
+     183
+    ],
+    "str": [
+     293,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 139,
+   "dexNeeded": 106,
+   "effectiveHitPool": 125428,
+   "energyShield": 882,
+   "gem": {
+    "added": 214.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 31,
+    "chaos": 46,
+    "cold": 31,
+    "fire": 31,
+    "lightning": 31,
+    "own": {
+     "chaos": 15,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 31
+   },
+   "int": 194,
+   "intNeeded": 183,
+   "itemLevelNeeded": 78,
+   "level": 95,
+   "life": 6578,
+   "lifeUnreserved": 6578,
+   "lowestElementalMaxHit": 41857,
+   "lowestMaxHit": 14171,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 36517,
+    "cold": 41857,
+    "fire": 43677,
+    "lightning": 41857,
+    "physical": 14171
+   },
+   "minion": {
+    "all": 351434,
+    "combinedDps": 19524.1,
+    "energyShield": 5745,
+    "gemLevel": 21,
+    "hitDps": 15279.7,
+    "hitsPerSecond": 3.84,
+    "life": 14362,
+    "lifeCostPerSecond": 63,
+    "lifeRegenPerSecond": 197.3,
+    "limit": 18,
+    "name": "Animated Weapon",
+    "poisonChance": 50,
+    "poisonDps": 4244.37,
+    "poisonDuration": 2,
+    "poisonStacks": 3.84,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 117,
+   "raw": [],
+   "resist": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "str": 293,
+   "strNeeded": 155
+  },
+  "lesson/e": {
+   "attributes": {
+    "dex": [
+     139,
+     106
+    ],
+    "int": [
+     194,
+     183
+    ],
+    "str": [
+     293,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 139,
+   "dexNeeded": 106,
+   "effectiveHitPool": 129993,
+   "energyShield": 960,
+   "gem": {
+    "added": 214.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 31,
+    "chaos": 46,
+    "cold": 31,
+    "fire": 31,
+    "lightning": 31,
+    "own": {
+     "chaos": 15,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 31
+   },
+   "int": 194,
+   "intNeeded": 183,
+   "itemLevelNeeded": 78,
+   "level": 95,
+   "life": 6830,
+   "lifeUnreserved": 6830,
+   "lowestElementalMaxHit": 43286,
+   "lowestMaxHit": 14612,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 37565,
+    "cold": 43286,
+    "fire": 45168,
+    "lightning": 43286,
+    "physical": 14612
+   },
+   "minion": {
+    "all": 450425,
+    "combinedDps": 25023.6,
+    "energyShield": 5745,
+    "gemLevel": 21,
+    "hitDps": 16086.6,
+    "hitsPerSecond": 3.84,
+    "life": 14362,
+    "lifeCostPerSecond": 63,
+    "lifeRegenPerSecond": 234.2,
+    "limit": 18,
+    "name": "Animated Weapon",
+    "poisonChance": 100,
+    "poisonDps": 8937.01,
+    "poisonDuration": 2,
+    "poisonStacks": 7.68,
+    "resist": {
+     "chaos": 35,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 117,
+   "raw": [],
+   "resist": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 79
+   },
+   "str": 293,
+   "strNeeded": 155
+  },
+  "diagram/0-0-0-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 24093.2,
+    "combinedDps": 3011.65,
+    "energyShield": 225,
+    "gemLevel": 5,
+    "hitDps": 3011.65,
+    "hitsPerSecond": 2.385,
+    "life": 562,
+    "lifeCostPerSecond": 10.2667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-0-0-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 24455.5,
+    "combinedDps": 3056.93,
+    "energyShield": 225,
+    "gemLevel": 5,
+    "hitDps": 3056.93,
+    "hitsPerSecond": 2.385,
+    "life": 562,
+    "lifeCostPerSecond": 10.2667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-0-1-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 43796.1,
+    "combinedDps": 5474.51,
+    "energyShield": 169,
+    "gemLevel": 5,
+    "hitDps": 5474.51,
+    "hitsPerSecond": 2.385,
+    "life": 421,
+    "lifeCostPerSecond": 20.5333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-0-1-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 44456.8,
+    "combinedDps": 5557.09,
+    "energyShield": 169,
+    "gemLevel": 5,
+    "hitDps": 5557.09,
+    "hitsPerSecond": 2.385,
+    "life": 421,
+    "lifeCostPerSecond": 20.5333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-1-0-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 36223.2,
+    "combinedDps": 4527.9,
+    "energyShield": 225,
+    "gemLevel": 5,
+    "hitDps": 3697.63,
+    "hitsPerSecond": 2.385,
+    "life": 562,
+    "lifeCostPerSecond": 13.2,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 830.279,
+    "poisonDuration": 2,
+    "poisonStacks": 1.908,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-1-0-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 36666,
+    "combinedDps": 4583.26,
+    "energyShield": 225,
+    "gemLevel": 5,
+    "hitDps": 3742.91,
+    "hitsPerSecond": 2.385,
+    "life": 562,
+    "lifeCostPerSecond": 13.2,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 840.343,
+    "poisonDuration": 2,
+    "poisonStacks": 1.908,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-1-1-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 65839.8,
+    "combinedDps": 8229.97,
+    "energyShield": 169,
+    "gemLevel": 5,
+    "hitDps": 6721.26,
+    "hitsPerSecond": 2.385,
+    "life": 421,
+    "lifeCostPerSecond": 23.4667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1508.71,
+    "poisonDuration": 2,
+    "poisonStacks": 1.908,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/0-1-1-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 5,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 66662.6,
+    "combinedDps": 8332.83,
+    "energyShield": 169,
+    "gemLevel": 5,
+    "hitDps": 6805.18,
+    "hitsPerSecond": 2.385,
+    "life": 421,
+    "lifeCostPerSecond": 23.4667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 8,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1527.65,
+    "poisonDuration": 2,
+    "poisonStacks": 1.908,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-0-0-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 39609.3,
+    "combinedDps": 3960.93,
+    "energyShield": 674,
+    "gemLevel": 9,
+    "hitDps": 3960.93,
+    "hitsPerSecond": 2.565,
+    "life": 1685,
+    "lifeCostPerSecond": 14.6667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-0-0-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 41099.2,
+    "combinedDps": 4109.92,
+    "energyShield": 674,
+    "gemLevel": 9,
+    "hitDps": 4109.92,
+    "hitsPerSecond": 2.565,
+    "life": 1685,
+    "lifeCostPerSecond": 14.6667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-0-1-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 71841.2,
+    "combinedDps": 7184.12,
+    "energyShield": 506,
+    "gemLevel": 9,
+    "hitDps": 7184.12,
+    "hitsPerSecond": 2.565,
+    "life": 1264,
+    "lifeCostPerSecond": 27.8667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-0-1-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 74577.3,
+    "combinedDps": 7457.73,
+    "energyShield": 506,
+    "gemLevel": 9,
+    "hitDps": 7457.73,
+    "hitsPerSecond": 2.565,
+    "life": 1264,
+    "lifeCostPerSecond": 27.8667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-1-0-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 58205.1,
+    "combinedDps": 5820.51,
+    "energyShield": 674,
+    "gemLevel": 9,
+    "hitDps": 4753.12,
+    "hitsPerSecond": 2.565,
+    "life": 1685,
+    "lifeCostPerSecond": 17.6,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1067.39,
+    "poisonDuration": 2,
+    "poisonStacks": 2.052,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-1-0-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 60046.7,
+    "combinedDps": 6004.67,
+    "energyShield": 674,
+    "gemLevel": 9,
+    "hitDps": 4903.54,
+    "hitsPerSecond": 2.565,
+    "life": 1685,
+    "lifeCostPerSecond": 17.6,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1101.13,
+    "poisonDuration": 2,
+    "poisonStacks": 2.052,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-1-1-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 105614,
+    "combinedDps": 10561.4,
+    "energyShield": 506,
+    "gemLevel": 9,
+    "hitDps": 8625.24,
+    "hitsPerSecond": 2.565,
+    "life": 1264,
+    "lifeCostPerSecond": 32.2667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1936.14,
+    "poisonDuration": 2,
+    "poisonStacks": 2.052,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/1-1-1-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 108947,
+    "combinedDps": 10894.7,
+    "energyShield": 506,
+    "gemLevel": 9,
+    "hitDps": 8897.42,
+    "hitsPerSecond": 2.565,
+    "life": 1264,
+    "lifeCostPerSecond": 32.2667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 10,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1997.26,
+    "poisonDuration": 2,
+    "poisonStacks": 2.052,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-0-0-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 95220.7,
+    "combinedDps": 6801.48,
+    "energyShield": 3652,
+    "gemLevel": 17,
+    "hitDps": 6801.48,
+    "hitsPerSecond": 2.91,
+    "life": 9129,
+    "lifeCostPerSecond": 24.9333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-0-0-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 105846,
+    "combinedDps": 7560.45,
+    "energyShield": 3652,
+    "gemLevel": 17,
+    "hitDps": 7560.45,
+    "hitsPerSecond": 2.91,
+    "life": 9129,
+    "lifeCostPerSecond": 24.9333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-0-1-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 173400,
+    "combinedDps": 12385.7,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 12385.7,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 45.4667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-0-1-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 192785,
+    "combinedDps": 13770.4,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 13770.4,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 45.4667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-1-0-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 134075,
+    "combinedDps": 9576.79,
+    "energyShield": 3652,
+    "gemLevel": 17,
+    "hitDps": 7820.49,
+    "hitsPerSecond": 2.91,
+    "life": 9129,
+    "lifeCostPerSecond": 29.3333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1756.3,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-1-0-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 147105,
+    "combinedDps": 10507.5,
+    "energyShield": 3652,
+    "gemLevel": 17,
+    "hitDps": 8581.08,
+    "hitsPerSecond": 2.91,
+    "life": 9129,
+    "lifeCostPerSecond": 29.3333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1926.41,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-1-1-0": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "diagram/2-1-1-1": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 267880,
+    "combinedDps": 19134.3,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 15626.3,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3507.91,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q1v1/now": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q1v2/now": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q1v2/n": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q2v1/now": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 11,
+    "own": 0,
+    "set": 10
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 132399,
+    "combinedDps": 12036.3,
+    "energyShield": 828,
+    "gemLevel": 11,
+    "hitDps": 9829.91,
+    "hitsPerSecond": 2.64,
+    "life": 2069,
+    "lifeCostPerSecond": 39.6,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 11,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 2206.38,
+    "poisonDuration": 2,
+    "poisonStacks": 2.112,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q2v1/o": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q2v1/s": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q2v2/now": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 13,
+    "own": 0,
+    "set": 12
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 163136,
+    "combinedDps": 13594.7,
+    "energyShield": 1324,
+    "gemLevel": 13,
+    "hitDps": 11102.7,
+    "hitsPerSecond": 2.73,
+    "life": 3311,
+    "lifeCostPerSecond": 42.5333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 12,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 2492,
+    "poisonDuration": 2,
+    "poisonStacks": 2.184,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q2v2/o": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q2v2/s": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q3v1/s": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q3v1/g": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 12,
+    "own": 0,
+    "set": 11
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 141142,
+    "combinedDps": 12831.1,
+    "energyShield": 1047,
+    "gemLevel": 12,
+    "hitDps": 10478.8,
+    "hitsPerSecond": 2.685,
+    "life": 2618,
+    "lifeCostPerSecond": 42.5333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 11,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 2352.29,
+    "poisonDuration": 2,
+    "poisonStacks": 2.148,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q3v1/c": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 114.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 173400,
+    "combinedDps": 12385.7,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 12385.7,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 45.4667,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q3v1/t": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 56,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 5,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 134075,
+    "combinedDps": 9576.79,
+    "energyShield": 3652,
+    "gemLevel": 17,
+    "hitDps": 7820.49,
+    "hitsPerSecond": 2.91,
+    "life": 9129,
+    "lifeCostPerSecond": 29.3333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 1756.3,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q3v1/o": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q4v1/o": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q4v1/l": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 87139,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 11117,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 11117
+   },
+   "minion": {
+    "all": 267880,
+    "combinedDps": 19134.3,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 15626.3,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3507.91,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q4v1/m": {
+   "attributes": {
+    "dex": [
+     144,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     264,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "multiplierSummonedMinion": 1,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 144,
+   "dexNeeded": 111,
+   "effectiveHitPool": 82916.2,
+   "energyShield": 787,
+   "gem": {
+    "added": 159.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 17,
+    "own": 0,
+    "set": 16
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 51,
+    "chaos": 61,
+    "cold": 51,
+    "fire": 51,
+    "lightning": 51,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 51
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 65,
+   "level": 80,
+   "life": 6336,
+   "lifeUnreserved": 6336,
+   "lowestElementalMaxHit": 37328,
+   "lowestMaxHit": 10102,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 8809,
+    "cold": 38883,
+    "fire": 38883,
+    "lightning": 37328,
+    "physical": 10102
+   },
+   "minion": {
+    "all": 244196,
+    "combinedDps": 17442.6,
+    "energyShield": 2739,
+    "gemLevel": 17,
+    "hitDps": 14244.9,
+    "hitsPerSecond": 2.91,
+    "life": 6847,
+    "lifeCostPerSecond": 55.7333,
+    "lifeRegenPerSecond": 361.8,
+    "limit": 14,
+    "name": "Animated Weapon",
+    "poisonChance": 40,
+    "poisonDps": 3197.68,
+    "poisonDuration": 2,
+    "poisonStacks": 2.328,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 103,
+   "raw": [],
+   "resist": {
+    "chaos": 3,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 264,
+   "strNeeded": 155
+  },
+  "q5v1/o": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1739.17,
+   "combinedDps": 16387.6,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 43.664,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "dex": 195,
+   "dexNeeded": 55,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "gem": {
+    "added": 95.15,
+    "castTime": 0.2,
+    "effectiveness": 55,
+    "level": 8,
+    "own": 17.5,
+    "set": 6
+   },
+   "hitDps": 16174.3,
+   "hitsPerSecond": 9.3,
+   "increased": {
+    "all": 64,
+    "chaos": 64,
+    "cold": 109,
+    "fire": 84,
+    "lightning": 213,
+    "own": {
+     "chaos": 0,
+     "cold": 45,
+     "fire": 20,
+     "lightning": 149,
+     "physical": 0
+    },
+    "physical": 64
+   },
+   "int": 343,
+   "intNeeded": 83,
+   "itemLevelNeeded": 36,
+   "level": 36,
+   "life": 876,
+   "lifeUnreserved": 876,
+   "lowestElementalMaxHit": 3625,
+   "lowestMaxHit": 1043,
+   "mana": 698,
+   "manaCostPerSecond": 46.5,
+   "manaRegenPerSecond": 58.2,
+   "manaUnreserved": 230,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "points": 42,
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 195,
+   "strNeeded": 83
+  },
+  "q5v1/n": {
+   "attributes": {
+    "dex": [
+     195,
+     55
+    ],
+    "int": [
+     343,
+     83
+    ],
+    "str": [
+     195,
+     83
+    ]
+   },
+   "averageHit": 1508.21,
+   "combinedDps": 14192.6,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 53.0533,
+   "critMultiplier": 2.73,
+   "customModifiers": 0,
+   "dex": 195,
+   "dexNeeded": 55,
+   "effectiveHitPool": 2312.17,
+   "energyShield": 139,
+   "gem": {
+    "added": 190.3,
+    "castTime": 0.2,
+    "effectiveness": 110,
+    "level": 8,
+    "own": 38,
+    "set": 6
+   },
+   "hitDps": 14026.4,
+   "hitsPerSecond": 9.3,
+   "increased": {
+    "all": 64,
+    "chaos": 64,
+    "cold": 109,
+    "fire": 84,
+    "lightning": 213,
+    "own": {
+     "chaos": 0,
+     "cold": 45,
+     "fire": 20,
+     "lightning": 149,
+     "physical": 0
+    },
+    "physical": 64
+   },
+   "int": 343,
+   "intNeeded": 83,
+   "itemLevelNeeded": 36,
+   "level": 36,
+   "life": 876,
+   "lifeUnreserved": 876,
+   "lowestElementalMaxHit": 3625,
+   "lowestMaxHit": 1043,
+   "mana": 698,
+   "manaCostPerSecond": 46.5,
+   "manaRegenPerSecond": 58.2,
+   "manaUnreserved": 230,
+   "maxHit": {
+    "chaos": 1251,
+    "cold": 3625,
+    "fire": 3625,
+    "lightning": 3625,
+    "physical": 1043
+   },
+   "points": 42,
+   "raw": [],
+   "resist": {
+    "chaos": 30,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 195,
+   "strNeeded": 83
+  },
+  "q5v1/h": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     232,
+     188
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 40535.6,
+   "combinedDps": 330365,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 12,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 66.3733,
+   "critMultiplier": 4.2,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 38743.3,
+   "energyShield": 739,
+   "gem": {
+    "added": 1022.2,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 20,
+    "own": 1045.5,
+    "set": 20
+   },
+   "hitDps": 330365,
+   "hitsPerSecond": 8.15,
+   "increased": {
+    "all": 251,
+    "chaos": 251,
+    "cold": 363,
+    "fire": 363,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 112,
+     "fire": 112,
+     "lightning": 214,
+     "physical": 0
+    },
+    "physical": 251
+   },
+   "int": 232,
+   "intNeeded": 188,
+   "itemLevelNeeded": 65,
+   "level": 70,
+   "life": 3249,
+   "lifeUnreserved": 3249,
+   "lowestElementalMaxHit": 32525,
+   "lowestMaxHit": 7993,
+   "mana": 867,
+   "manaCostPerSecond": 57.05,
+   "manaRegenPerSecond": 108.6,
+   "manaUnreserved": 134,
+   "maxHit": {
+    "chaos": 3320,
+    "cold": 32525,
+    "fire": 40656,
+    "lightning": 32525,
+    "physical": 7993
+   },
+   "points": 91,
+   "raw": [],
+   "resist": {
+    "chaos": -52,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q5v1/h6": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     232,
+     188
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 10918.9,
+   "combinedDps": 88989.4,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 12,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 66.3733,
+   "critMultiplier": 4.2,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 38743.3,
+   "energyShield": 739,
+   "gem": {
+    "added": 538,
+    "castTime": 0.2,
+    "effectiveness": 100,
+    "level": 6,
+    "own": 19,
+    "set": 6
+   },
+   "hitDps": 88989.4,
+   "hitsPerSecond": 8.15,
+   "increased": {
+    "all": 251,
+    "chaos": 251,
+    "cold": 363,
+    "fire": 363,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 112,
+     "fire": 112,
+     "lightning": 214,
+     "physical": 0
+    },
+    "physical": 251
+   },
+   "int": 232,
+   "intNeeded": 188,
+   "itemLevelNeeded": 65,
+   "level": 70,
+   "life": 3249,
+   "lifeUnreserved": 3249,
+   "lowestElementalMaxHit": 32525,
+   "lowestMaxHit": 7993,
+   "mana": 867,
+   "manaCostPerSecond": 16.3,
+   "manaRegenPerSecond": 108.6,
+   "manaUnreserved": 134,
+   "maxHit": {
+    "chaos": 3320,
+    "cold": 32525,
+    "fire": 40656,
+    "lightning": 32525,
+    "physical": 7993
+   },
+   "points": 91,
+   "raw": [],
+   "resist": {
+    "chaos": -52,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q5v1/i": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     232,
+     188
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 31422,
+   "combinedDps": 256090,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionShockEffect": 12,
+    "conditionStationary": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "sigilOfPowerStages": 4,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 66.3733,
+   "critMultiplier": 4.2,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 33687.8,
+   "energyShield": 739,
+   "gem": {
+    "added": 1022.2,
+    "castTime": 0.2,
+    "effectiveness": 190,
+    "level": 20,
+    "own": 1045.5,
+    "set": 20
+   },
+   "hitDps": 256090,
+   "hitsPerSecond": 8.15,
+   "increased": {
+    "all": 251,
+    "chaos": 251,
+    "cold": 363,
+    "fire": 363,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 112,
+     "fire": 112,
+     "lightning": 214,
+     "physical": 0
+    },
+    "physical": 251
+   },
+   "int": 232,
+   "intNeeded": 188,
+   "itemLevelNeeded": 65,
+   "level": 70,
+   "life": 3249,
+   "lifeUnreserved": 3249,
+   "lowestElementalMaxHit": 28296,
+   "lowestMaxHit": 6974,
+   "mana": 867,
+   "manaCostPerSecond": 48.9,
+   "manaRegenPerSecond": 108.6,
+   "manaUnreserved": 134,
+   "maxHit": {
+    "chaos": 2889,
+    "cold": 28296,
+    "fire": 35370,
+    "lightning": 28296,
+    "physical": 6974
+   },
+   "points": 91,
+   "raw": [],
+   "resist": {
+    "chaos": -52,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 174,
+   "strNeeded": 155
+  }
+ }
+}
