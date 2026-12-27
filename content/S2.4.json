@@ -1,0 +1,554 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.4",
+ "topic": "S2",
+ "title": "The first Labyrinth and the order of ascendancy points",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "c": {
+   "do": [
+    [
+     "click",
+     "Commander of Darkness"
+    ]
+   ]
+  },
+  "m": {
+   "do": [
+    [
+     "click",
+     5415
+    ],
+    [
+     "click",
+     "Mindless Aggression"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The first ascendancy points go where the character is weak now. Later, they can move to damage.",
+  "more": [
+   "The first Labyrinth gives two points. That is one small point and one notable.",
+   "A build guide shows the last tree, with items that you do not have yet.",
+   "So ask first: which number is weakest today? Then look for the notable that repairs it.",
+   "Test each notable in PoB before you choose."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One notable at a time",
+  "intro": "A Necromancer of level 60. All ascendancy points are gone. Take one notable, with its small point.",
+  "alt": "Three numbers of the level 60 build: the Hit DPS of one sentinel, the cold resistance of the character and the life of one sentinel. A choice takes one notable of the Necromancer.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Notable",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "click",
+        5415
+       ],
+       [
+        "click",
+        26298
+       ]
+      ],
+      "say": "Without any notable, her cold resistance is below the maximum."
+     },
+     {
+      "label": "Commander of Darkness",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "click",
+        5415
+       ],
+       [
+        "click",
+        26298
+       ],
+       [
+        "click",
+        "Commander of Darkness"
+       ]
+      ],
+      "say": "30% elemental resistance for her and for her minions. More damage too."
+     },
+     {
+      "label": "Mindless Aggression",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "click",
+        5415
+       ],
+       [
+        "click",
+        26298
+       ],
+       [
+        "click",
+        "Mindless Aggression"
+       ]
+      ],
+      "say": "Damage and life for the minions. Nothing for her own resistance."
+     },
+     {
+      "label": "Essence Glutton",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "click",
+        5415
+       ],
+       [
+        "click",
+        26298
+       ],
+       [
+        "click",
+        "Essence Glutton"
+       ]
+      ],
+      "say": "Mana and energy shield from corpses. PoB shows only the small point here."
+     },
+     {
+      "label": "Plaguebringer",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "click",
+        5415
+       ],
+       [
+        "click",
+        26298
+       ],
+       [
+        "click",
+        "Plaguebringer"
+       ]
+      ],
+      "say": "It works only near corpses. PoB does not count that part here."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS of one sentinel",
+    "stat": "minion.hitDps"
+   },
+   {
+    "label": "Her cold resistance",
+    "stat": "resist.cold",
+    "unit": "%"
+   },
+   {
+    "label": "Life of one sentinel",
+    "stat": "minion.life"
+   }
+  ]
+ },
+ "example": {
+  "title": "Why the guide takes Commander of Darkness first",
+  "lines": [
+   "It gives +30% to all elemental resistances, to her and to her minions.",
+   "That is as much as the first penalty takes away.",
+   "It also gives 30% increased damage near her."
+  ],
+  "result": "One notable repairs a weak number and gives damage. From level 80, the guide does without it."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-36.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the resistance that she has without this notable. It is a whole number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         "Commander of Darkness"
+        ]
+       ]
+      }
+     },
+     "ask": "How much cold resistance does she have without Commander of Darkness?",
+     "steps": [
+      "Click the Tree tab. Search for “Commander of Darkness”, and click it to remove it.",
+      "Read Cold Resistance on the left side."
+     ],
+     "answer": {
+      "number": "now.resist.cold",
+      "label": "Cold Resistance"
+     },
+     "hint": "It was {base.resist.cold}%. Check that the notable is gone, and that you read the cold row.",
+     "why": "Cold resistance falls from {base.resist.cold}% to {now.resist.cold}%. The damage of all sentinels also falls: {now.minion.all % base.minion.all}. So this notable is mostly armour for her. A character with weak items needs that first."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": [
+        [
+         "click",
+         "Commander of Darkness"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "How much cold resistance does she have without Commander of Darkness?",
+     "steps": [
+      "Click the Tree tab. Search for “Commander of Darkness”, and click it to remove it.",
+      "Read Cold Resistance on the left side."
+     ],
+     "answer": {
+      "number": "now.resist.cold",
+      "label": "Cold Resistance"
+     },
+     "hint": "It was {o.resist.cold}%. Check that the notable is gone, and that you read the cold row.",
+     "why": "Cold resistance falls from {o.resist.cold}% to {now.resist.cold}%. Fire goes only from {o.resist.fire}% to {now.resist.fire}%, because her items give more than enough of it. So at level 70, the notable holds one element. Better items can soon do that work."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Hit DPS of one sentinel. It is not the sum of all sentinels.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "click",
+         5415
+        ],
+        [
+         "click",
+         "Mindless Aggression"
+        ]
+       ]
+      }
+     },
+     "ask": "Put Mindless Aggression in place of Commander of Darkness. What does Hit DPS under “Minion:” become?",
+     "predict": "First write what you expect: more damage or less?",
+     "steps": [
+      "Tree tab: search for “Commander of Darkness”.",
+      "Click the small point “Minion Damage, Aura Effect” in front of it. Both points leave.",
+      "Search for “Mindless Aggression”, and click it.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.minion.hitDps|1}. Check that she has two ascendancy points again, not three.",
+     "why": "Hit DPS goes from {base.minion.hitDps|1} to {now.minion.hitDps|1}: {now.minion.hitDps % base.minion.hitDps}. The notable for damage gives a little less damage here. Its good side is minion life, from {base.minion.life} to {now.minion.life}. But her cold resistance falls to {now.resist.cold}%."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "click",
+         5415
+        ],
+        [
+         "click",
+         "Mindless Aggression"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Mindless Aggression in place of Commander of Darkness. What does Hit DPS under “Minion:” become?",
+     "predict": "First write what you expect: more damage or less?",
+     "steps": [
+      "Tree tab: search for “Commander of Darkness”.",
+      "Click the small point “Minion Damage, Aura Effect” in front of it. Both points leave.",
+      "Search for “Mindless Aggression”, and click it.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.minion.hitDps|0}. Check that she has two ascendancy points again, not three.",
+     "why": "Hit DPS goes from {o.minion.hitDps} to {now.minion.hitDps}: {now.minion.hitDps % o.minion.hitDps}. The life of one sentinel rises from {o.minion.life} to {now.minion.life}. Her fire resistance falls from {o.resist.fire}% to {now.resist.fire}%, and cold and lightning hold. So with better items, she loses less than at level 36."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the first notable for this character. Your reason has one number of defence and one of damage.",
+   "guide": "My first ascendancy points go to…, because my weakest number is…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": []
+      },
+      "m": {
+       "do": [
+        [
+         "click",
+         5415
+        ],
+        [
+         "click",
+         "Mindless Aggression"
+        ]
+       ]
+      },
+      "op": {
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -30
+        ]
+       ]
+      },
+      "mp": {
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -30
+        ],
+        [
+         "click",
+         5415
+        ],
+        [
+         "click",
+         "Mindless Aggression"
+        ]
+       ]
+      }
+     },
+     "ask": "Commander of Darkness or Mindless Aggression: which one does she take in the first Labyrinth, with self-found items?",
+     "steps": [
+      "Read the three resistances and Hit DPS with Commander of Darkness.",
+      "Change to Mindless Aggression, as in question 2. Read them again.",
+      "Set “Resistance penalty” to “Act 5 (-30%)”. Compare the two again."
+     ],
+     "key": "Commander of Darkness. With it, her weakest elemental resistance is {o.resist.cold}%. With Mindless Aggression it is {m.resist.cold}%, and the Hit DPS of one sentinel is {m.minion.hitDps % o.minion.hitDps} lower. So she would lose resistance and a little damage. After the penalty of Act 5, it is {op.resist.cold}% against {mp.resist.cold}%. The sentinels live longer with Mindless Aggression: {m.minion.life} life in place of {o.minion.life}. That is a true reason, but her own death ends the fight. The answer changes with her items. A character who has 75% without the notable loses nothing on that side, and then Mindless Aggression is close. A full answer chooses Commander of Darkness with two numbers. An answer for Mindless Aggression passes only when it says how she repairs the resistance first."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name what gives the resistance now, and why she needed the notable before that.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "gemOff",
+         "Purity of Elements"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "The level 80 build does not have Commander of Darkness. Its resistances are still at the maximum. What replaced the notable?",
+     "steps": [
+      "Import the level 80 build. Read the three resistances.",
+      "Skills tab: find the aura Purity of Elements, and untick it.",
+      "Read the three resistances again."
+     ],
+     "key": "Two things: the aura Purity of Elements, and better items. With the aura, she has {o.resist.fire}%, {o.resist.cold}% and {o.resist.lightning}% fire, cold and lightning resistance. Without it, cold falls to {n.resist.cold}%, and fire and lightning hold. So the items carry fire and lightning alone, and the aura carries cold. It also gives resistance to the minions: {o.minion.resist.cold}% with it, and {n.minion.resist.cold}% without it. Now the ascendancy points are free for notables that help the minions more. In the first acts she had neither the items nor the aura at a high level. A full answer names the aura and the items. One of the two with a number passes."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Test two or three notables with two points each. Then choose one, and name the weak number that it repairs.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "click",
+         54279
+        ],
+        [
+         "click",
+         "Bastion of Elements"
+        ]
+       ]
+      },
+      "w": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "click",
+         54279
+        ],
+        [
+         "click",
+         "Shaper of Winter"
+        ]
+       ]
+      },
+      "d": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "click",
+         54279
+        ],
+        [
+         "click",
+         "Mastermind of Discord"
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist of level 36 has Liege of the Primordial. Which notable does a self-found player take first, and why?",
+     "steps": [
+      "Import the level 36 build. Tree tab: search for “Liege of the Primordial”.",
+      "Click the small point in front of it. Both points leave.",
+      "Take another notable: Bastion of Elements, Shaper of Winter or Mastermind of Discord.",
+      "Read Hit DPS and Effective Hit Pool. Then test the next one."
+     ],
+     "key": "Bastion of Elements is the strong choice for a weak pool. Effective Hit Pool goes from {o.effectiveHitPool} to {b.effectiveHitPool}: {b.effectiveHitPool % o.effectiveHitPool}. Elemental Max Hit goes from {o.maxHit.fire} to {b.maxHit.fire}, and Hit DPS stays {b.hitDps}. She has only {o.life} life, so this is her weakest side. Shaper of Winter gives less: {w.effectiveHitPool}. Mastermind of Discord gives {d.hitDps % o.hitDps} more Hit DPS and no defence. PoB counts the aegis as full, and in the game it must come back after it breaks. So the real gain is smaller. Liege of the Primordial gives two more golems, and PoB does not show what they are worth. Keeping it passes when the answer says that. A full answer names a weak number, a notable that repairs it and one tested number. An answer that takes a notable only because a guide has it does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Before each Labyrinth, name your weakest number in PoB. Test the two notables that can repair it.",
+  "rule": "First the notable that repairs a weak number. The notable for damage can wait."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "The number of the question, and the points that a Labyrinth gives: lesson 6.3"
+  },
+  {
+   "number": "5",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 5 (-30%)"
+  },
+  {
+   "number": "30",
+   "from": "PoB src/TreeData/3_30/tree.lua: Commander of Darkness"
+  },
+  {
+   "number": "36",
+   "from": "The level of the build"
+  },
+  {
+   "number": "60",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "75",
+   "from": "PoB: the maximum of an elemental resistance"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Tree3_30/tree.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/TreeData/3_30/tree.lua"
+  },
+  {
+   "name": "The build guide that the stage builds follow",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  },
+  {
+   "name": "poedb: Necromancer",
+   "url": "https://poedb.tw/us/Necromancer"
+  },
+  {
+   "name": "poedb: Elementalist",
+   "url": "https://poedb.tw/us/Elementalist"
+  },
+  {
+   "name": "poedb: Purity of Elements",
+   "url": "https://poedb.tw/us/Purity_of_Elements"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Commander of Darkness",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/CommandingTheDarkness.webp",
+   "alt": "The notable Commander of Darkness"
+  },
+  {
+   "name": "Mindless Aggression",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/GenericMinionNotable.webp",
+   "alt": "The notable Mindless Aggression"
+  },
+  {
+   "name": "Purity of Elements",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Purity.webp",
+   "alt": "The aura Purity of Elements"
+  }
+ ]
+}
