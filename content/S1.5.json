@@ -1,0 +1,441 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S1.5",
+ "topic": "S1",
+ "title": "The need list",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s24": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": []
+  },
+  "s48": {
+   "build": "builds/ssf/ssf-48.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A need list has three lines. The cheapest line that you can reach comes first.",
+  "more": [
+   "A **need list** tells you what to look for next, before you play.",
+   "Each line has three parts: a weak number, the thing that repairs it, and its source.",
+   "Take the numbers from PoB. Then test each repair in PoB before you look for it.",
+   "A line without a source that you can reach now leaves the list."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Which repair comes first?",
+  "intro": "A Necromancer of level {s48.level}. She has 75% fire, cold and lightning resistance, and a weak chaos resistance. Try one repair at a time. Read what each one costs.",
+  "alt": "A table with the numbers of the build before and after one repair. Below it stand three lists: what she gains, what she loses and what she must repair.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Repair",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [],
+      "say": "Read the numbers first. Which three are weak?"
+     },
+     {
+      "label": "Chaos: an Amethyst Ring",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "equip",
+        "Ring 2",
+        "Rarity: NORMAL\nAmethyst Ring\nItem Level: 45\nImplicits: 1\n{range:0.5}+(13-19)% to Chaos Resistance"
+       ]
+      ],
+      "say": "Source: a white ring from the ground, from level 38. It replaces a good ring, so she loses life."
+     },
+     {
+      "label": "Hits: use the Granite Flask",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "flaskOn",
+        "Flask 4"
+       ]
+      ],
+      "say": "Source: she wears it already. The number is true only while the flask works."
+     },
+     {
+      "label": "Damage: one more gem level",
+      "build": "builds/ssf/ssf-48.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Absolution",
+        12
+       ]
+      ],
+      "say": "Source: the gem itself. It needs no material, only time, and it costs a little more mana."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "The need list of a lower level",
+  "lines": [
+   "She is level {s24.level}. Fire resistance is {s24.resist.fire}%. Repair: one bench line. Source: the crafting bench, 1 Orb of Transmutation.",
+   "Three linked gems. Repair: a fourth link. Source: a helmet from the ground, from item level 25.",
+   "Gem level {s24.minion.gemLevel}. Repair: the next level. Source: she plays, and the gem grows."
+  ],
+  "result": "She does the bench line today. She looks for the helmet while she plays."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-36.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the mana that comes back each second. The cost of the skill stands in another row.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "The first weak number: how much mana does she get back each second?",
+     "steps": [
+      "Look at the left side of PoB. Find the row “Mana Cost per second”.",
+      "Now find the row “Mana Regen”. Compare the two."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond",
+      "label": "Mana Regen"
+     },
+     "hint": "Do not type the cost. Read the row “Mana Regen”.",
+     "why": "She gets {now.manaRegenPerSecond|1} mana back each second, and Absolution costs {now.manaCostPerSecond|1} while she uses it without a stop. So her mana runs out. This is a number that does not hold, so it goes on the need list. Her mana flask helps for a short time."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Does her mana hold? How much mana does she get back each second?",
+     "steps": [
+      "Look at the left side of PoB. Find the row “Mana Cost per second”.",
+      "Now find the row “Mana Regen”. Compare the two."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond",
+      "label": "Mana Regen"
+     },
+     "hint": "Do not type the cost. Read the row “Mana Regen”.",
+     "why": "She gets {now.manaRegenPerSecond|1} mana back each second, and Absolution costs {now.manaCostPerSecond|1} while she uses it without a stop. So her mana holds. This number is not weak, and it stays off the need list. A number that holds needs no repair."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Mana Regen. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "{crafted}(20-30)% increased Mana Regeneration Rate"
+        ]
+       ]
+      }
+     },
+     "ask": "Add the bench line “(20-30)% increased Mana Regeneration Rate” to Ring 1. What does Mana Regen become?",
+     "predict": "Write what you expect: does one bench line close the gap?",
+     "steps": [
+      "Click the Items tab. Double-click Ring 1, Twin Loop.",
+      "Click “Add modifier...”. Choose “Crafting Bench”, and then “(20-30)% increased Mana Regeneration Rate”.",
+      "Click “Add”, and then “Save”.",
+      "Read Mana Regen on the left side."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond",
+      "label": "Mana Regen"
+     },
+     "hint": "It was {base.manaRegenPerSecond|1}. Check that the new line stands on the ring, and that you clicked “Save”.",
+     "why": "Mana Regen goes from {base.manaRegenPerSecond|1} to {now.manaRegenPerSecond|1}. The skill still costs {now.manaCostPerSecond|1}, so this line does not close the gap alone. But it is cheap: 6 Orbs of Alteration. The Labyrinth trial in The Chamber of Sins Level 2 unlocks it, and that is in Act 2."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "{crafted}(31-40)% increased Mana Regeneration Rate"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Add the bench line “(31-40)% increased Mana Regeneration Rate” to Ring 1. What does Mana Regen become?",
+     "predict": "Write what you expect: how much does one bench line give?",
+     "steps": [
+      "Click the Items tab. Double-click Ring 1, Twin Loop.",
+      "Click “Add modifier...”. Choose “Crafting Bench”, and then “(31-40)% increased Mana Regeneration Rate”.",
+      "Click “Add”, and then “Save”.",
+      "Read Mana Regen on the left side."
+     ],
+     "answer": {
+      "number": "now.manaRegenPerSecond",
+      "label": "Mana Regen"
+     },
+     "hint": "It was {o.manaRegenPerSecond|1}. Check that the new line stands on the ring, and that you clicked “Save”.",
+     "why": "Mana Regen goes from {o.manaRegenPerSecond|1} to {now.manaRegenPerSecond|1}. But the skill costs only {now.manaCostPerSecond|1}, so she did not need it. She paid 2 Orbs of Alchemy for a number that held already. That place on the ring could hold a repair that she needs."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the line that comes first. Your reason has the two numbers and the two sources.",
+   "guide": "The first line of my need list is…, and its source is…, because…",
+   "versions": [
+    {
+     "runs": {
+      "m": {
+       "do": [
+        [
+         "setLine",
+         "Ring 1",
+         "",
+         "{crafted}(20-30)% increased Mana Regeneration Rate"
+        ]
+       ]
+      }
+     },
+     "ask": "Two weak numbers of this build: mana, and chaos resistance. Which one comes first on her need list before Act 5?",
+     "steps": [
+      "Read Mana Cost per second and Mana Regen.",
+      "Read Chaos Resistance on the left side.",
+      "Look for a source of each repair. The bench has no line of chaos resistance alone.",
+      "An Amethyst Ring has chaos resistance. It needs level 38, and she is level 36."
+     ],
+     "key": "Mana: the cost is {base.manaCostPerSecond|1} each second, and Mana Regen is {base.manaRegenPerSecond|1}. One bench line makes it {m.manaRegenPerSecond|1}, for 6 Orbs of Alteration. Chaos resistance is {base.resist.chaos}%. The bench has no line for it alone, and she cannot wear an Amethyst Ring before level 38. So mana comes first: it is weak in every fight, and its repair is in reach today. Chaos resistance can go second, with a ring from the ground as its source. An answer that puts chaos first passes only with a source that she can reach now. A rare drop with that line is one. A strong answer also says that the bench line does not close the mana gap alone. A sentinel stays for some seconds, so she does not cast without a stop."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason in your own words. One example from this lesson makes it clear.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": []
+      }
+     },
+     "ask": "A need without a source in reach leaves the list. Why is that better than keeping it?",
+     "steps": [
+      "Think of the Amethyst Ring at level 36.",
+      "Ask what she can do today about each line of her list."
+     ],
+     "key": "The list exists to tell her what to do next. A line without a source gives her nothing to do, so it only takes a place. The list has three places, and each one must be something that she can work on now. With the line on the list, she also waits for luck, and she leaves cheap repairs undone. The need is not gone. It comes back when a source opens: a new area, a bench unlock or a character level. At level 36, the Amethyst Ring is the example: from level 38, it can go on the list. A full answer says that the list is for action now, and that the line can come back later. One of the two with an example passes."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write three lines, each with a weak number, a repair and a source. Test each repair in PoB.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "borrow",
+         "Boots",
+         "builds/ssf/ssf-36.xml"
+        ]
+       ]
+      },
+      "g": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         7
+        ]
+       ]
+      },
+      "d": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/ssf/ssf-36.xml"
+        ]
+       ]
+      }
+     },
+     "builds": [
+      "builds/ssf/ssf-36.xml"
+     ],
+     "ask": "Write the need list of the Elementalist of level 36, as if she never trades. Three lines, and each line has a source that she can reach.",
+     "steps": [
+      "Import the level 36 build. Read her life, her lowest maximum hit, her resistances and her mana.",
+      "Choose three weak numbers.",
+      "Write one repair and one source for each number.",
+      "Test each repair in PoB. You can copy an item from the Necromancer of level 36.",
+      "Put the cheapest line that she can reach first."
+     ],
+     "key": "Her numbers: Hit DPS {o.hitDps}, life {o.life}, Effective Hit Pool {o.effectiveHitPool}, Physical Max Hit {o.maxHit.physical}. Her resistances are {o.resist.fire}%, {o.resist.cold}%, {o.resist.lightning}% and {o.resist.chaos}% chaos. Mana costs {o.manaCostPerSecond|1} each second, and {o.manaRegenPerSecond|1} comes back. So mana and the elemental resistances hold. Life, Physical Max Hit, chaos resistance and damage can be on the list. Two tested examples. Rare boots with life from the ground: life {b.life} and Physical Max Hit {b.maxHit.physical}, with the same Hit DPS. One more gem level: Hit DPS {g.hitDps}, and its source is time. A bad line: the rare ring for Berek’s Grip gives {d.life} life, but Hit DPS falls to {d.hitDps}. A full answer has three lines, and each has a number, a repair, a test in PoB and a source. It has them in an order with a reason. A line whose source is trade, or a unique item without a plan, does not count."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write your own need list before you play. Three lines: the number, the repair and the source.",
+  "rule": "First the cheapest line that you can reach. A line without a source waits."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The name of the slot. poedb, Crafting Bench: a resistance line of (16-20)% needs 1 Orb of Transmutation"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Crafting Bench: the line of (31-40)% needs 2 Orbs of Alchemy. Also the name of the area, and its act"
+  },
+  {
+   "number": "5",
+   "from": "The act that ends the first part of the story"
+  },
+  {
+   "number": "6",
+   "from": "poedb, Crafting Bench: the line of (20-30)% needs 6 Orbs of Alteration"
+  },
+  {
+   "number": "20",
+   "from": "PoB src/Data/ModMaster.lua: (20-30)% increased Mana Regeneration Rate"
+  },
+  {
+   "number": "30",
+   "from": "The same line"
+  },
+  {
+   "number": "31",
+   "from": "PoB src/Data/ModMaster.lua: (31-40)% increased Mana Regeneration Rate"
+  },
+  {
+   "number": "40",
+   "from": "The same line"
+  },
+  {
+   "number": "25",
+   "from": "builds/README.md: a helmet of item level 25 or more can have four sockets"
+  },
+  {
+   "number": "36",
+   "from": "The level of the build"
+  },
+  {
+   "number": "38",
+   "from": "PoB src/Data/Bases/ring.lua and poedb, Amethyst Ring: it needs level 38"
+  },
+  {
+   "number": "75",
+   "from": "builds/ssf/ssf-48.xml: her fire, cold and lightning resistance"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Need list",
+   "meaning": "Three lines: the weakest number, the thing that repairs it and its source. The cheapest line that she can reach comes first."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModMaster.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMaster.lua"
+  },
+  {
+   "name": "PoB code: Bases/ring.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/ring.lua"
+  },
+  {
+   "name": "PoB code: CalcDefence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcDefence.lua"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Amethyst Ring",
+   "url": "https://poedb.tw/us/Amethyst_Ring"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Amethyst Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/AmethystRing.webp",
+   "alt": "The item base Amethyst Ring"
+  },
+  {
+   "name": "Orb of Transmutation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp",
+   "alt": "The currency Orb of Transmutation"
+  },
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Orbs of Alchemy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp",
+   "alt": "The currency Orb of Alchemy"
+  }
+ ]
+}
