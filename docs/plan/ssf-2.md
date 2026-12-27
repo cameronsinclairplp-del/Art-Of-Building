@@ -15,7 +15,7 @@ Q3 Compare: she can renew one slot at the vendor. Which loss is worse: the boots
 Q4 Explain: why does a magic item with one right line beat a rare item with six wrong ones? Why: read the lines.
 Q5 Transfer: level-1 of the Elementalist: which vendor items would she want by level 12? Why: another class.
 Game: at each new town, open the vendor before you leave.
-Sources: poedb Vendor recipe system; poedb Merveil, the Siren; PoB Data/ModItem.lua.
+Sources: poedb Vendor recipe system; poedb Merveil, the Siren; PoB Data/ModExplicit.lua.
 Options: none.
 
 ## S2.2 Levels 12 to 24 and the first craft
@@ -31,7 +31,7 @@ Q3 Compare: 54 Orbs of Alteration on a helmet of item level 14: craft now, farm 
 Q4 Explain: why is the Iron Hat cheaper than the Iron Circlet (10 prefixes against 12)? What does each base type need (9 Strength; level 8 and 23 Intelligence)? Why: a shorter list.
 Q5 Transfer: the sceptre of lesson 11.1 in SSF: the four steps, with the cost in orbs and no price (item level 2: 1 in 50; item level 36: 1 in 232). Why: the same method.
 Game: keep each helmet of item level 14 or more until you have the prefix.
-Sources: Craft of Exile calculator; PoB Data/ModItem.lua; tools/ssf/proof-odds.lua.
+Sources: Craft of Exile calculator; PoB Data/ModExplicit.lua; tools/ssf/proof-odds.lua.
 Options: none.
 
 ## S2.3 Resistances and the two penalties
@@ -95,7 +95,7 @@ Q3 Compare: the weapon swap levels gems. Put the gems of the real skill there no
 Q4 Explain: Frostbite at level 1 takes ssf-70 from 79% to 76% cold resistance, and the lowest elemental maximum hit from 21,160 to 19,593. Why keep resistance over the cap? Why: a map curses her.
 Q5 Transfer: the Elementalist: which base type and which gems would she keep at level 60 for level-70? Why: another build.
 Game: put the gems of your next skill in the weapon swap today.
-Sources: PoB Data/ModItem.lua; builds/source/ssf-guide.xml; poedb Convening Wand.
+Sources: PoB Data/ModExplicit.lua; builds/source/ssf-guide.xml; poedb Convening Wand.
 Options: Frostbite (ssf-70, ssf-80, ssf-92).
 
 ## S2.7 Vendor recipes and the currency that the story gives

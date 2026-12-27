@@ -43,7 +43,10 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds, treeDiff
+    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds, treeDiff, baseType
+    -- A diagram can have one control for the base type and one for the item level. Then the first one says ["baseType", "Iron Hat"],
+    -- and the "pool" or "odds" that follows writes "" where the base type stands.
+    local function named(args, at) if args[at] == "" then args[at] = assert(baseType, 'a reading with "" for the base type needs a "baseType" before it') end; return unpack(args) end
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
       -- "odds" changes nothing. It reads the odds of one craft: ["odds", "Orb of Alteration", "Iron Hat", 14, "Prefix", "the text of one modifier"].
@@ -54,8 +57,9 @@ for _, job in ipairs(jobs) do
       -- "chain" changes nothing. It reads the links of one hit, and what is left of the enemy's resistance: ["chain"] or ["chain", "Fire"].
       if step[1] == "ignite" then ignite = true
       elseif step[1] == "chain" then chain = step[2] or "Lightning"
-      elseif step[1] == "pool" then pool = E.pool(unpack(step, 2))
-      elseif step[1] == "odds" then odds = E.odds(unpack(step, 2))
+      elseif step[1] == "baseType" then baseType = step[2]
+      elseif step[1] == "pool" then pool = E.pool(named({unpack(step, 2)}, 1))
+      elseif step[1] == "odds" then odds = E.odds(named({unpack(step, 2)}, 2))
       elseif step[1] == "line" then line = E.line(unpack(step, 2))
       elseif step[1] == "gemLine" then gemLine = E.gemLine(unpack(step, 2))
       -- These three change nothing: ["weight", "Ring 1", "+70 to maximum Life"], ["filled"] and ["gemData", "Spark"].

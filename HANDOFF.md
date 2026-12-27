@@ -37,7 +37,7 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 23 is in work. Items 1 and 2 are finished: every input of the 33 lessons is tested, and the plan has no "(test)" and no "(confirm)". Next: item 3, the gold lessons S2.2 and S4.2, then item 4, the two forms in docs/PATTERNS.md.
+Step 23 is in work. Items 1 and 2 are finished: every input of the 33 lessons is tested, and the plan has no "(test)" and no "(confirm)". Item 3: the gold lesson S2.2 is finished. Next: the gold lesson S4.2, then item 4, the two forms in docs/PATTERNS.md.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. No lesson of the section exists yet.

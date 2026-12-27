@@ -17,7 +17,7 @@ Q3 Compare: craft on a helmet of item level 14 again (1 in 54), farm a Bone Helm
 Q4 Explain: a Chaos Orb has 1 in 81 for this prefix on the Bone Helmet. Why do Orbs of Alteration still win? Why: 10.2: she has more of them, and a rare item leaves no room for the bench.
 Q5 Transfer: "+2" at item level 75: 0.038%, 1 in 2,637. Craft now or never? Why: weight 25.
 Game: keep one low helmet for this craft on each new character.
-Sources: Craft of Exile calculator; PoB Data/ModItem.lua; poedb Bone Helmet.
+Sources: Craft of Exile calculator; PoB Data/ModExplicit.lua; poedb Bone Helmet.
 Options: none.
 
 ## S4.2 A wand with minion gem levels and the trigger

@@ -1,0 +1,579 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.2",
+ "topic": "S2",
+ "title": "Levels 12 to 24 and the first craft",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "c14": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Iron Circlet",
+     14,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ],
+    [
+     "pool",
+     "Iron Circlet",
+     14,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "c24": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Iron Circlet",
+     24,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ],
+    [
+     "pool",
+     "Iron Circlet",
+     24,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "hat": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Iron Hat",
+     14,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ],
+    [
+     "pool",
+     "Iron Hat",
+     14,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The first SSF craft is one prefix on a magic helmet. A low item level and the right base type make it cheap.",
+  "more": [
+   "At level 12 she changes to Absolution. Each gem level makes its sentinels stronger.",
+   "“+1 to Level of all Minion Skill Gems” can come on a helmet from item level 14.",
+   "A low item level has few other prefixes beside it.",
+   "The cost is a count of materials: Orbs of Alteration. It is never a price."
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "The prefix list of a helmet",
+  "intro": "Choose a base type, and move the item level. Each block is one prefix that can come. The bright block is “+1 to Level of all Minion Skill Gems”.",
+  "alt": "A row of blocks, one for each prefix that can come on a helmet. A choice sets the base type, and a slider sets the item level. More blocks come at a higher item level, and the bright block keeps its size.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Base type",
+    "options": [
+     {
+      "label": "Iron Circlet",
+      "do": [
+       [
+        "baseType",
+        "Iron Circlet"
+       ]
+      ],
+      "say": "A helmet with energy shield. Maximum Mana can also come as a prefix, so its list is longer."
+     },
+     {
+      "label": "Iron Hat",
+      "do": [
+       [
+        "baseType",
+        "Iron Hat"
+       ]
+      ],
+      "say": "A helmet with armour. Its list is shorter, so your prefix is a larger part of it."
+     }
+    ]
+   },
+   {
+    "kind": "slide",
+    "label": "Item level",
+    "options": [
+     {
+      "label": "14",
+      "do": [
+       [
+        "pool",
+        "",
+        14,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "The prefix can come from this item level. The list is at its shortest."
+     },
+     {
+      "label": "24",
+      "do": [
+       [
+        "pool",
+        "",
+        24,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "More prefixes can come now, and the first higher tiers. Your prefix has the same weight, so its share falls."
+     },
+     {
+      "label": "45",
+      "do": [
+       [
+        "pool",
+        "",
+        45,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "The list is long now. Most new entries are higher tiers of the same prefixes."
+     },
+     {
+      "label": "68",
+      "do": [
+       [
+        "pool",
+        "",
+        68,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "Your prefix did not change. The list around it did."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Prefixes that can come",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Share of your prefix",
+    "stat": "pool.share",
+    "unit": "%",
+    "digits": 2
+   }
+  ]
+ },
+ "example": {
+  "title": "An Iron Circlet at two item levels",
+  "lines": [
+   "At item level 14, {c14.pool.count} prefixes can come on an Iron Circlet. “+1 to Level of all Minion Skill Gems” is {c14.pool.share|2}% of the list.",
+   "One Orb of Alteration gives it in {c14.odds.chance|2}% of the tries: {c14.odds.tries|0} orbs on average.",
+   "At item level 24, {c24.pool.count} prefixes can come, and it needs {c24.odds.tries|0} orbs on average."
+  ],
+  "result": "A low item level makes the first craft cheap. So she keeps a low helmet for it."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-24.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number of tries that the calculator shows. The per cent beside it is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Iron Hat",
+         14,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Iron Hat",
+         14,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Orbs of Alteration does “+1 to Level of all Minion Skill Gems” need on average, on an Iron Hat of item level 14?",
+     "steps": [
+      "Open [the calculator: Iron Hat, item level 14](https://beta.craftofexile.com/?game=poe1&group=9&class=69&item=1015&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0cjEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MTQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "The Orb of Alteration and the prefix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "At item level 14, {now.pool.count} prefixes can come on an Iron Hat. Yours is {now.pool.share|2}% of them. One Orb of Alteration gives a prefix in most tries, but not in all of them. So the chance is {now.odds.chance|2}% for each orb: {now.odds.tries|0} orbs on average. The tool can show a few tries more, and the page passes 15%."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Iron Hat",
+         24,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Iron Hat",
+         24,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Orbs of Alteration does “+1 to Level of all Minion Skill Gems” need on average, on an Iron Hat of item level 24?",
+     "steps": [
+      "Open [the calculator: Iron Hat, item level 24](https://beta.craftofexile.com/?game=poe1&group=9&class=69&item=1015&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0cjEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MjQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "The Orb of Alteration and the prefix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "At item level 24, {now.pool.count} prefixes can come on an Iron Hat. Yours is {now.pool.share|2}% of them. One Orb of Alteration gives a prefix in most tries, but not in all of them. So the chance is {now.odds.chance|2}% for each orb: {now.odds.tries|0} orbs on average. The tool can show a few tries more, and the page passes 15%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS of one sentinel when the helmet has no prefix. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Take the prefix “+1 to Level of all Minion Skill Gems” off her helmet. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Double-click the helmet, Taskmaster’s Iron Circlet of the Salamander.",
+      "At “Prefix:”, choose “None”. Then click “Save”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {base.minion.hitDps}. Check that the helmet has no prefix now, and that you clicked “Save”.",
+     "why": "The Hit DPS of one sentinel falls from {base.minion.hitDps} to {now.minion.hitDps}. Absolution goes from gem level {base.minion.gemLevel} to {now.minion.gemLevel}, and a sentinel takes its strength from the gem level. So this one prefix gives each sentinel {base.minion.hitDps % now.minion.hitDps} more Hit DPS. She has {base.minion.limit} sentinels at one time."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         ""
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the prefix “+1 to Level of all Minion Skill Gems” off her helmet. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Double-click the helmet, Taskmaster’s Iron Circlet of the Drake.",
+      "At “Prefix:”, choose “None”. Then click “Save”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {before.minion.hitDps}. Check that the helmet has no prefix now, and that you clicked “Save”.",
+     "why": "The Hit DPS of one sentinel falls from {before.minion.hitDps} to {now.minion.hitDps}. Absolution goes from gem level {before.minion.gemLevel} to {now.minion.gemLevel}, and a sentinel takes its strength from the gem level. So this one prefix gives each sentinel {before.minion.hitDps % now.minion.hitDps} more Hit DPS. She has {before.minion.limit} sentinels at one time."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Your reason has the cost in orbs and the gain in PoB.",
+   "versions": [
+    {
+     "runs": {
+      "off": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "She is level 14, and a white Iron Hat of item level 14 dropped. Does she craft the prefix now, farm first, or wear something else?",
+     "steps": [
+      "Open [the emulator: Iron Hat, item level 14](https://beta.craftofexile.com/?game=poe1&group=9&class=69&item=1015&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0cjEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MTQsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D).",
+      "Click “Orb of Transmutation”, and then click the item.",
+      "Click “Orb of Alteration”. Click the item until the prefix comes, and count your clicks.",
+      "Compare your count with the average of question 1.",
+      "Take the gain from question 2: the Hit DPS with the prefix and without it."
+     ],
+     "key": "The cost: {hat.odds.tries|0} Orbs of Alteration on average on an Iron Hat of item level 14, and {c14.odds.tries|0} on an Iron Circlet. When this lesson was written, the calculator gave 1 out of 57 tries and 1 out of 65. His own count from the emulator is random, so it can be far from the average. The gain: the Hit DPS of one Sentinel of Absolution goes from {off.minion.hitDps} to {base.minion.hitDps}, because the gem goes from level {off.minion.gemLevel} to {base.minion.gemLevel}. That is {base.minion.hitDps % off.minion.hitDps} more. Each of the three can be right. Craft now: she has the orbs, and no other use for them at this level. Farm first: she has too few orbs, so she keeps the helmet and saves each Orb of Alteration that drops. Wear something else: a helmet with life and resistances, when she dies before her minions do. A full answer names the cost in orbs, the gain in PoB and one of the three. It has no price."
+    }
+   ],
+   "guide": "I craft the first helmet now, farm first or wear something else, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say in your words why one list is shorter. Then name what each base type needs before she can wear it.",
+   "versions": [
+    {
+     "runs": {
+      "red": {
+       "do": [
+        [
+         "sockets",
+         "Helmet",
+         "R-R-R"
+        ]
+       ]
+      }
+     },
+     "ask": "The same prefix needs fewer Orbs of Alteration on an Iron Hat than on an Iron Circlet. Why? What does each base type need from her?",
+     "steps": [
+      "Open [the calculator: Iron Circlet, item level 14](https://beta.craftofexile.com/?game=poe1&group=9&class=71&item=1043&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEludDIiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MTQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read “Success chance”.",
+      "Scroll down to “Base Prefixes”. Read “Totals” at the bottom.",
+      "Compare this table with the table of the Iron Hat in question 1.",
+      "Open [poedb: Iron Hat](https://poedb.tw/us/Iron_Hat) and [poedb: Iron Circlet](https://poedb.tw/us/Iron_Circlet). Read “Requires” on each page."
+     ],
+     "key": "At item level 14, {hat.pool.count} prefixes can come on an Iron Hat, with a total weight of {hat.pool.total}. On an Iron Circlet, {c14.pool.count} can come, with {c14.pool.total}. The weight of the prefix is {hat.pool.weight} on both. A helmet with energy shield can also have maximum Mana as a prefix, in two tiers at this item level. So the craft needs {hat.odds.tries|0} orbs on average on the Iron Hat, and {c14.odds.tries|0} on the Iron Circlet. What each one needs: the Iron Hat needs 9 Strength. The Iron Circlet needs level 8 and 23 Intelligence. She has {base.str} Strength and {base.int} Intelligence, so she can wear both. A full answer can also say what the dearer base type gives. Her three gems are blue, and a helmet that needs Intelligence gets blue sockets more often. With three red sockets, the Hit DPS of one sentinel is {red.minion.hitDps}, from {base.minion.hitDps}. So her own helmet is an Iron Circlet."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write four steps in order, one item level and the cost in orbs. A plan passes on its method, and it has no price.",
+   "versions": [
+    {
+     "runs": {
+      "s2": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Driftwood Sceptre",
+         2,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      },
+      "s36": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Shadow Sceptre",
+         36,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Plan the sceptre of lesson 11.1 for a character who never trades: “+1 to Level of all Lightning Spell Skill Gems”. Write your four steps, the item level and the cost in orbs.",
+     "steps": [
+      "Open [the calculator: Driftwood Sceptre, item level 2](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=591&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MiwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W1s2XV0sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "Read “Success chance”: the tries are the cost in Orbs of Alteration.",
+      "Open [the calculator: Shadow Sceptre, item level 36](https://beta.craftofexile.com/?game=poe1&group=17&class=131&item=598&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvU2NlcHRyZTgiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MzYsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltbMjJdXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read the tries there.",
+      "Write the four steps, and say where the sceptre comes from."
+     ],
+     "key": "The four steps of an SSF craft are the same for every item. Craft the item by hand in the emulator. Find the odds in the calculator. Count the materials. Then wear the item in PoB, and choose: craft now, farm first, or wear something else. At item level 2, this prefix needs {s2.odds.tries|0} Orbs of Alteration on average. At item level 36, it needs {s36.odds.tries|0}. So a full answer chooses a sceptre of a low item level, and gives the cost as a count of orbs. It names a source that she can reach: a sceptre that dropped in the first areas. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find a white helmet with a low item level in the game. Use an Orb of Transmutation on it, and then Orbs of Alteration.",
+  "rule": "Craft the one cheap line that the build needs first. Count the materials before you spend the first orb."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier, and the number of question 1"
+  },
+  {
+   "number": "2",
+   "from": "The number of question 2, and the item level of the low sceptre in lesson 11.1"
+  },
+  {
+   "number": "12",
+   "from": "builds/README.md: the stage build of level 12, where she changes to Absolution. poedb, Absolution: the gem needs level 12"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModExplicit.lua: the prefix can come from item level 14"
+  },
+  {
+   "number": "24",
+   "from": "The level of the stage build, and the item level of her helmet"
+  },
+  {
+   "number": "45",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "68",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "15",
+   "from": "docs/SSF.md: a cost in materials passes within 15%"
+  },
+  {
+   "number": "57",
+   "from": "Craft of Exile calculator on 27 December 2026: Iron Hat, item level 14, Orb of Alteration"
+  },
+  {
+   "number": "65",
+   "from": "Craft of Exile calculator on 27 December 2026: Iron Circlet, item level 14, Orb of Alteration"
+  },
+  {
+   "number": "9",
+   "from": "PoB src/Data/Bases/helmet.lua and poedb, Iron Hat: it needs 9 Strength"
+  },
+  {
+   "number": "8",
+   "from": "PoB src/Data/Bases/helmet.lua and poedb, Iron Circlet: it needs level 8"
+  },
+  {
+   "number": "23",
+   "from": "PoB src/Data/Bases/helmet.lua and poedb, Iron Circlet: it needs 23 Intelligence"
+  },
+  {
+   "number": "11.1",
+   "from": "The lesson with the same craft for a character who trades"
+  },
+  {
+   "number": "36",
+   "from": "The item level of the sceptre in lesson 11.1"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "PoB code: Bases/helmet.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/helmet.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Iron Hat",
+   "url": "https://poedb.tw/us/Iron_Hat"
+  },
+  {
+   "name": "poedb: Iron Circlet",
+   "url": "https://poedb.tw/us/Iron_Circlet"
+  },
+  {
+   "name": "poedb: Absolution",
+   "url": "https://poedb.tw/us/Absolution"
+  },
+  {
+   "name": "poedb: Chromatic Orb",
+   "url": "https://poedb.tw/us/Chromatic_Orb"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Iron Hat",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetStr1.webp",
+   "alt": "The item base Iron Hat"
+  },
+  {
+   "name": "Iron Circlet",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetInt2.webp",
+   "alt": "The item base Iron Circlet"
+  },
+  {
+   "name": "Orb of Transmutation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp",
+   "alt": "The currency Orb of Transmutation"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  }
+ ]
+}
