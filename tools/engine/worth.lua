@@ -1,7 +1,8 @@
 -- Shows what each part of a case build is worth.
 -- It removes one part at a time (item, flask, jewel, gem, keystone or notable) and prints what is lost.
 -- Start it with: CASE=01-penance-brand bash tools/engine/run.sh tools/engine/worth.lua     or: BUILD=ssf-36 bash tools/engine/run.sh tools/engine/worth.lua
--- For an SSF stage build the damage is that of all minions: the Combined DPS of one, times the limit.
+-- or, for a case build of the SSF section: SSFCASE=01-early bash tools/engine/run.sh tools/engine/worth.lua
+-- For an SSF stage build or SSF case build the damage is that of all minions: the Combined DPS of one, times the limit.
 -- For a notable or keystone it removes only that node. In PoB, a click also removes the nodes behind it.
 local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
@@ -9,15 +10,17 @@ local top = tonumber(os.getenv("TOP") or 14)
 local case
 for _, c in ipairs(dofile(aob .. "/builds/cases/cases.lua")) do if c.id == os.getenv("CASE") then case = c end end
 local stage = os.getenv("BUILD")
-if stage then case = { id = stage, stat = "damage of all minions" } end
-assert(case, "set CASE to an id from builds/cases/cases.lua, or BUILD to a stage build such as ssf-36")
-local path = aob .. (stage and "/builds/ssf/" or "/builds/cases/") .. case.id .. ".xml"
+local ssfCase = os.getenv("SSFCASE")
+local minions = stage or ssfCase
+if minions then case = { id = minions, stat = "damage of all minions" } end
+assert(case, "set CASE to an id from builds/cases/cases.lua, BUILD to a stage build such as ssf-36, or SSFCASE to an id from builds/ssf-cases/cases.lua")
+local path = aob .. (stage and "/builds/ssf/" or ssfCase and "/builds/ssf-cases/" or "/builds/cases/") .. case.id .. ".xml"
 
 local function read()
   local o = E.raw()
   local low = math.min(o.PhysicalMaximumHitTaken, o.FireMaximumHitTaken, o.ColdMaximumHitTaken, o.LightningMaximumHitTaken)
-  local m = stage and E.minion()
-  return { dmg = stage and (m and m.all or 0) or o[case.stat] or 0, ehp = o.TotalEHP or 0, low = low }
+  local m = minions and E.minion()
+  return { dmg = minions and (m and m.all or 0) or o[case.stat] or 0, ehp = o.TotalEHP or 0, low = low }
 end
 -- A part can add its own skill group. Without it the list moves up, so find the main group again.
 local function keyOf(group)
