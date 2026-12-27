@@ -22,6 +22,7 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
 7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names. Then the same with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4.
+8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
@@ -39,7 +40,7 @@ Topics 1 to 14 are finished. To change something there, start a session on Opus 
 
 ## Where the step is
 Step 26 is finished. Nothing is held.
-SC1 and SC2 are left out: they need the three case builds in builds/ssf-cases/, and that folder does not exist. A Cowork session with the learner's own Chrome must save them. If they are not there, step 27 leaves SC3 out too and writes that here. A later step makes the case studies when the builds are there.
+A repair session of 27/12/2026 saved the three case builds in builds/ssf-cases/ and made case studies SC1 and SC2. Both are live. Step 27 makes SC3 from builds/ssf-cases/03-strong.xml: docs/plan/ssf-cases.md has its inputs, with the Worth and Ticks lines.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
@@ -62,7 +63,9 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - New in tools/engine/answers.lua: `["baseType", "Iron Hat"]` lets a `pool` diagram have one control for the base type and one for the item level. The `pool` or `odds` after it says `""` for the base type.
 - Craft of Exile on 27/12/2026, in a browser of the session, against the engine: Iron Hat, item level 14, 1 out of 57 tries (engine 53.9). Iron Circlet, item level 14, 1 out of 65 (62.0). Convening Wand, item level 77, 1 out of 288 (287.6). The same wand at 83, 1 out of 308 (293.4). A Chaos Orb on that wand, 1 out of 96 (96.2). Bone Spirit Shield, item level 83, 1 out of 327 (321.4). All are inside 15%.
 - The Glossary page takes the words under "SSF section words" from GLOSSARY.md. When a lesson explains the same word, the text of the lesson takes its place.
-- The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/, because the builds pages of poe.ninja do not open in a cloud session.
+- The three case builds are in builds/ssf-cases/: 01-early (level 91), 02-middle (level 98) and 03-strong (level 98). A Cowork session read them in the learner's own Chrome on 27/12/2026, because the builds pages of poe.ninja do not open in a cloud session. builds/ssf-cases/README.md says how they were chosen and what to know before a case study. ladder.md has the shares of the SSF ladder.
+- `bash tools/engine/run.sh tools/engine/check-cases.lua` loads these three too, and it stops a file with an item ID or account data. `SSFCASE=01-early` in place of `CASE=` runs worth.lua and ticks.lua on one of them, with the damage of all weapons.
+- **The weapon of an Animated Weapon in PoB.** PoB gives each Animated Weapon the item in Weapon 1 of an item set. The gem names the set, in "Item Set:" beside the minion. In the nine stage builds and in 01-early that is her own wand. So "take the wand off" in PoB also takes the weapon out of their hands. In 01-early the wand shows -52.2%, and its four minion lines hold -27.1%. poe.ninja named the set "Animate Guardian" in 02-middle and 03-strong, so those weapons hit with Dying Breath and with Kingmaker. 03-strong shows 445,016 for one weapon, and 288,543 with her own wand. SC1 and SC2 say this on the screen. A case study that takes a wand off must say it too.
 - The maxroll pages do not open by page fetch. The guide and both files were read in the learner's Chrome.
 
 ## What step 6 changed
@@ -111,6 +114,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 24: topic S1 (S1.1 to S1.5) with its check, and lessons S2.1, S2.3 and S2.4. Nothing is held, and no check changed.
 - Step 25: lessons S2.5 to S2.7, the check of topic S2, topic S3 (S3.1 to S3.7) and its check. SC1 is not made, because its build is not in the repo. Nothing is held, and no check changed.
 - Step 26: lessons S4.1 and S4.3 to S4.8, and the check of topic S4. SC2 is not made, because its build is not in the repo. Nothing is held, and no check changed.
+- Repair, 27/12/2026: the three SSF case builds, with their README, their list and the ladder shares. Case studies SC1 and SC2, each with eight checked questions and two written answers. check-cases.lua checks the three builds, and worth.lua and ticks.lua take `SSFCASE`. No lesson and no other check changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -173,6 +177,8 @@ No fault of docs/test-report.md is open. These things could not be tested in a c
 9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs.
 10. In step 26 the walk said once "S4.7 light: the text for Claude has no ...": the copied text was empty. The same walk passed three times after it, with the same lesson. The windows share one clipboard, so look there first.
 11. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and "Active" beside a flask (S4.8).
+12. The stage builds give her wand to each Animated Weapon as its weapon, which is how PoB works (see "The weapon of an Animated Weapon in PoB" above). So a number such as "no wand: -61.8%" on ssf-95 holds more than the lines of the wand. Lessons S2.6 and S4.2 take the wand off ssf-95, and they do not say this yet. docs/plan/ssf-README.md has the same numbers under "What the stage builds showed". Step 28 or 29 can test each of them with a plain Convening Wand in the slot, and add one sentence where the number is too high.
+13. SC1 and SC2: no test learner has done them. The steps "Calcs tab, Show Minion Stats, box Poison" and "Edit..." are the steps of lessons S3.3 and S4.6.
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
