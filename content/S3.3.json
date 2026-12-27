@@ -1,0 +1,603 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.3",
+ "topic": "S3",
+ "title": "Chance to poison at 100%",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "o": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "b": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A hit without poison loses the whole poison part. Bring the chance to 100%, and not higher.",
+  "more": [
+   "The chance adds up from many places: jewels, a belt and a support gem.",
+   "An **Abyss Jewel** fits in a jewel socket on the tree, and in the Abyssal Socket of an item.",
+   "The Ghastly Eye Jewel is the one for minions. Its suffix gives 10% to 15% chance to poison.",
+   "Take the cheapest source first. A jewel costs less than a link."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Add up to 100%",
+  "intro": "She is level 80, with one jewel on the tree and a plain belt. Add sources, and watch the chance.",
+  "alt": "Three numbers of one Animated Weapon of the level 80 build: its chance to poison, its poisons on the enemy and its Poison DPS. A choice sets the belt. Two switches change a support gem and a jewel.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Belt",
+    "options": [
+     {
+      "label": "Heavy Belt",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "Life and resistance, but no chance to poison."
+     },
+     {
+      "label": "Stygian Vise, one jewel",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "borrow",
+        "Belt",
+        "builds/ssf/ssf-92.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 1",
+        "builds/ssf/ssf-92.xml"
+       ]
+      ],
+      "say": "One Abyssal Socket, with a Ghastly Eye Jewel of 13%."
+     },
+     {
+      "label": "Darkness Enthroned, two jewels",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "borrow",
+        "Belt",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 1",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 2",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "Two Abyssal Sockets, and the belt makes the jewels in it stronger. No other single item gives so much chance."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "The jewel on the tree has the line",
+    "options": [
+     {
+      "label": "No",
+      "do": [],
+      "say": "The jewel gives life and chaos damage. Its suffix is empty."
+     },
+     {
+      "label": "Yes",
+      "do": [
+       [
+        "setLine",
+        "Jewel 26196",
+        "",
+        "Minions have 13% chance to Poison Enemies on Hit"
+       ]
+      ],
+      "say": "The suffix gives 13% more chance. One craft with Orbs of Alteration."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Chance to Poison",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Chance to Poison"
+       ]
+      ],
+      "say": "The link is free for another support gem. The items must give the chance alone."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "One link gives 40%. It is the first source that she can have."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Chance to poison",
+    "stat": "minion.poisonChance",
+    "unit": "%"
+   },
+   {
+    "label": "Poisons of one weapon",
+    "stat": "minion.poisonStacks",
+    "digits": 1
+   },
+   {
+    "label": "Poison DPS of one weapon",
+    "stat": "minion.poisonDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "The level 95 build without its belt",
+  "lines": [
+   "With the belt, each hit of a weapon poisons: {o.minion.poisonChance}%.",
+   "Without the belt, only the jewels on the tree are left: {b.minion.poisonChance}%.",
+   "The Poison DPS of one weapon falls from {o.minion.poisonDps} to {b.minion.poisonDps}."
+  ],
+  "result": "All weapons together lose {b.minion.all % o.minion.all}. So the belt is a damage item, and not only a life item."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the chance in per cent. It is the chance of one hit of one weapon.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "takeOffJewel",
+         "Whispering Stare"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the jewel “Whispering Stare” out of her belt. What does the chance to poison of one weapon become?",
+     "steps": [
+      "Items tab: under the belt, find the Abyssal Socket with “Whispering Stare”. Choose “None”.",
+      "Click the Calcs tab. Tick “Show Minion Stats” at the top.",
+      "In the box “Poison”, read “Chance to Poison”."
+     ],
+     "answer": {
+      "number": "now.minion.poisonChance",
+      "label": "Chance to Poison"
+     },
+     "hint": "It was {o.minion.poisonChance}%. Check that only this one jewel is out, and that the other jewels are still there.",
+     "why": "The chance falls from {o.minion.poisonChance}% to {now.minion.poisonChance}%. The Total DPS inc. Poison of one weapon falls from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} less. One small jewel holds as much as a good support gem."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "takeOffJewel",
+         "Green Gaze"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the jewel “Green Gaze” out of her belt. What does the chance to poison of one weapon become?",
+     "steps": [
+      "Items tab: under the belt, find the Abyssal Socket with “Green Gaze”. Choose “None”.",
+      "Click the Calcs tab. Tick “Show Minion Stats” at the top.",
+      "In the box “Poison”, read “Chance to Poison”."
+     ],
+     "answer": {
+      "number": "now.minion.poisonChance",
+      "label": "Chance to Poison"
+     },
+     "hint": "It was {o.minion.poisonChance}%. Check that only this one jewel is out, and that the other jewels are still there.",
+     "why": "The chance falls from {o.minion.poisonChance}% to {now.minion.poisonChance}%. The Total DPS inc. Poison of one weapon falls from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} less. Here the jewel is in a plain Stygian Vise, so it gives only its own 13%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon, with its poison.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "swapGem",
+         "Pierce",
+         "Chance to Poison",
+         20,
+         20
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Put Chance to Poison in place of Pierce. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "Her chance is at 100% before the change. First write if you expect any gain.",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Replace Pierce with Chance to Poison. Set its Level to 20 and its Quality to 20.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that the new gem has Level 20 and Quality 20.",
+     "why": "It rises from {o.minion.combinedDps} to {now.minion.combinedDps}. The chance was at {o.minion.poisonChance}% before, and it stays there. So all of the gain comes from the chaos damage that this support gem adds. More chance than 100% gives nothing. And her arrows do not pierce now, which PoB does not show."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Switch Chance to Poison off. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: does only the poison fall, or the hits too?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Untick Chance to Poison.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that only this support gem is off.",
+     "why": "It falls from {o.minion.combinedDps} to {now.minion.combinedDps}. The chance falls from {o.minion.poisonChance}% to {now.minion.poisonChance}%. The support gem also adds chaos damage, so the hits lose something too. This link does two jobs until better jewels do one of them."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose the support gem for this link today. Your reason has one number that PoB shows and one thing that it costs.",
+   "guide": "In this link I keep…, because the other one costs…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "m": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "swapGem",
+         "Chance to Poison",
+         "Minion Damage",
+         20,
+         20
+        ]
+       ]
+      }
+     },
+     "ask": "Her chance to poison is not at 100% yet. Does this link hold Chance to Poison or Minion Damage today?",
+     "steps": [
+      "Import the level 92 build. Read Total DPS inc. Poison and Total Life under “Minion:”.",
+      "Replace Chance to Poison with Minion Damage, Level 20 and Quality 20. Read them again.",
+      "Calcs tab: tick “Show Minion Stats”. Read “Chance to Poison” in the two cases."
+     ],
+     "key": "Both pass, with the right reason. In PoB, Minion Damage is a little better today: {m.minion.combinedDps} for one weapon, against {o.minion.combinedDps}. But the chance to poison falls from {o.minion.poisonChance}% to {m.minion.poisonChance}%. The life of one weapon falls from {o.minion.life} to {m.minion.life}, because this support gem takes minion life away. So she gives a quarter of the life of every weapon for {m.minion.combinedDps % o.minion.combinedDps} more damage. Keep Chance to Poison: that is the better choice for a player who cannot replace her weapons in the middle of a fight. Take Minion Damage: only when her weapons do not die, and when jewels give the chance. A full answer has the damage of both and names the loss of life or of chance. An answer with only “PoB shows more” is half of it."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Multiply the number on the jewel by what the belt does. Then add all jewels of the build.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "line",
+         "Belt",
+         "increased Effect of Socketed Abyss Jewels"
+        ]
+       ]
+      }
+     },
+     "ask": "Each of the two jewels in her belt says 15% chance to poison. In the sum, each one counts as 28%. Why?",
+     "steps": [
+      "Items tab: hover over the belt, Darkness Enthroned. Read its lines.",
+      "Hover over the two jewels in it, and the four Ghastly Eye Jewels on the tree.",
+      "Write the chance of each jewel, and add them."
+     ],
+     "key": "The belt says “{o.line|0}% increased Effect of Socketed Abyss Jewels”. So 15% becomes 15 times 1.88: that is 28%. The two jewels in the belt give 56% together. The four jewels on the tree give 12%, 10%, 15% and 13%: that is 50%. The sum is 106%, and PoB shows {o.minion.poisonChance}%, because the chance stops there. So the belt can lose a little and the chance still holds. This also says where each jewel belongs: the one with the highest chance goes in the belt, and the weak one goes on the tree. A full answer has the line of the belt and the sum of one jewel. It is excellent with the sum of all jewels."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write each step with its new chance. Then give the source and the cost of one step.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "a": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "cr": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "Repair the level 92 build: bring its chance to poison to 100% with the jewels that it already wears. Which jewels do you change, and in which order?",
+     "steps": [
+      "Import the level 92 build. Items tab: double-click the jewel “Cold Gaze”.",
+      "At “Suffix:”, choose “Minions have (10-15)% chance to Poison Enemies on Hit”. Click “Save”.",
+      "Read “Chance to Poison” in the Calcs tab, with “Show Minion Stats” ticked.",
+      "Do the same with the next jewel, until the chance is 100%."
+     ],
+     "key": "She starts at {o.minion.poisonChance}%. Three jewels on her tree do not have the line: Cold Gaze, Still Gaze and Dull Gaze. The first one gives {a.minion.poisonChance}%, the second one {b.minion.poisonChance}%, and the third one {c.minion.poisonChance}%. One weapon goes from {o.minion.combinedDps} to {c.minion.combinedDps}: {c.minion.combinedDps % o.minion.combinedDps} more. The order: first a jewel with taunt, because she has two of them and one taunt is enough. The last step gives less, because the chance goes over 100%. The source: a Ghastly Eye Jewel from an Abyss, and then Orbs of Alteration until the suffix comes. That is {cr.odds.tries|0} orbs on average for each jewel. She can also keep every jewel that drops with the line. A full answer has two steps with their chance, and a source with its cost in orbs. An answer that gives up all taunt passes, when it says what taunt did for her."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your own build. Read your chance to poison before you add more damage.",
+  "rule": "First 100% chance, from the cheapest source. Then more damage."
+ },
+ "facts": [
+  {
+   "number": "1.88",
+   "from": "15% with 88% increased effect: 1 plus 0.88"
+  },
+  {
+   "number": "10",
+   "from": "PoB src/Data/ModJewelAbyss.lua: Minions have (10-15)% chance to Poison Enemies on Hit. Also the jewel “Whispering Vision” of the level 95 build"
+  },
+  {
+   "number": "12",
+   "from": "The jewel “Foul Gaze” of the level 95 build"
+  },
+  {
+   "number": "13",
+   "from": "PoB: the middle of 10% to 15%, on the jewels of the stage builds"
+  },
+  {
+   "number": "15",
+   "from": "PoB src/Data/ModJewelAbyss.lua: Minions have (10-15)% chance to Poison Enemies on Hit"
+  },
+  {
+   "number": "20",
+   "from": "The level and the quality that the questions set"
+  },
+  {
+   "number": "28",
+   "from": "15% times 1.88"
+  },
+  {
+   "number": "40",
+   "from": "PoB: Chance to Poison gives 40%"
+  },
+  {
+   "number": "50",
+   "from": "The sum of 12, 10, 15 and 13"
+  },
+  {
+   "number": "56",
+   "from": "Two times 28"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "100",
+   "from": "The highest chance that does something"
+  },
+  {
+   "number": "106",
+   "from": "The sum of 56 and 50"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Abyss Jewel",
+   "meaning": "A jewel from an Abyss. It fits in a jewel socket on the tree, and in the Abyssal Socket of an item."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModJewelAbyss.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelAbyss.lua"
+  },
+  {
+   "name": "poedb: Ghastly Eye Jewel",
+   "url": "https://poedb.tw/us/Ghastly_Eye_Jewel"
+  },
+  {
+   "name": "poedb: Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  },
+  {
+   "name": "poedb: Stygian Vise",
+   "url": "https://poedb.tw/us/Stygian_Vise"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Pierce",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
+   "alt": "Picture of Pierce"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+   "alt": "The unique belt Darkness Enthroned"
+  },
+  {
+   "name": "Stygian Vise",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/AbyssBelt.webp",
+   "alt": "The belt Stygian Vise"
+  },
+  {
+   "name": "Ghastly Eye Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+   "alt": "A Ghastly Eye Jewel"
+  }
+ ]
+}
