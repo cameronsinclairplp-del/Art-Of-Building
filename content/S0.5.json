@@ -1,0 +1,518 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S0.5",
+ "topic": "S0",
+ "title": "A support gem helps only its own group",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s36": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": []
+  },
+  "p36": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": [
+    [
+     "gemOff",
+     "Physical to Lightning"
+    ]
+   ]
+  },
+  "l36": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": [
+    [
+     "gemOff",
+     "Minion Life"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A support gem helps only the skill gems that it is linked with. In a different item, the same gem gives this skill nothing.",
+  "more": [
+   "A **skill gem** gives a skill. A **support gem** makes a skill better.",
+   "A **link** joins two sockets of one item.",
+   "All gems that links join are one **socket group**. PoB lists the groups in the Skills tab.",
+   "The **gem level** is the level of one gem. It rises while you play."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five support gems, two kinds of result",
+  "intro": "She is level {s36.level} here, and her main skill is Absolution. Take one support gem out, and watch the sentinel.",
+  "alt": "The Hit DPS of one Sentinel of Absolution at level 36. A choice takes one of five support gems out. Three gems are linked with Absolution and move the number. Two are in other groups and do not.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Which support gem is out?",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [],
+      "say": "Three support gems are linked with Absolution in her helmet. The other two are in other items."
+     },
+     {
+      "label": "Physical to Lightning",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Physical to Lightning"
+       ]
+      ],
+      "say": "This gem is in the helmet, linked with Absolution. The sentinel loses damage."
+     },
+     {
+      "label": "Added Lightning Damage",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "This gem is in the helmet too. The sentinel loses damage."
+     },
+     {
+      "label": "Minion Damage",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Minion Damage"
+       ]
+      ],
+      "say": "This gem is in the helmet too. The sentinel loses damage."
+     },
+     {
+      "label": "Minion Life",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Minion Life"
+       ]
+      ],
+      "say": "This gem is in the body armour, linked with other skills. The sentinel loses nothing."
+     },
+     {
+      "label": "Feeding Frenzy",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Feeding Frenzy"
+       ]
+      ],
+      "say": "This gem is in the gloves, linked with a different skill. The sentinel loses nothing."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "stat": "minion.hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two support gems at level {s36.level}",
+  "lines": [
+   "Physical to Lightning is linked with Absolution in the helmet. Without it, the Hit DPS of one sentinel falls from {s36.minion.hitDps} to {p36.minion.hitDps}.",
+   "Minion Life is in the body armour. Without it, the Hit DPS of the sentinel stays at {l36.minion.hitDps}."
+  ],
+  "result": "Minion Life is not a bad gem. It helps the skills in its own group, and Absolution is not one of them."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-12.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Raging Spirit",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the gem that stands in the same group as the main skill. The other gems are in different items.",
+   "versions": [
+    {
+     "runs": {
+      "d": {
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      },
+      "p": {
+       "do": [
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      },
+      "n": {
+       "do": []
+      }
+     },
+     "ask": "Her main skill is Summon Raging Spirit. Which support gem is linked with it?",
+     "steps": [
+      "Click the Skills tab.",
+      "In the list on the left, click the group with Summon Raging Spirit.",
+      "The right side now shows each gem of this group.",
+      "Read the name below Summon Raging Spirit."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Minion Damage",
+        "run": "d"
+       },
+       {
+        "text": "Chance to Poison",
+        "run": "p"
+       },
+       {
+        "text": "No support gem",
+        "run": "n"
+       }
+      ],
+      "rule": {
+       "lowest": "minion.hitDps"
+      }
+     },
+     "hint": "Click the group of the main skill, and not the group with Raise Zombie.",
+     "why": "The group has two gems: Summon Raging Spirit and Chance to Poison. Minion Damage is in her body armour, in the group of Raise Zombie. So one group can have a skill gem and one support gem, or many more."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      },
+      "a": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "gemOff",
+         "Minion Life"
+        ],
+        [
+         "gemOff",
+         "Minion Speed"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ],
+        [
+         "gemOff",
+         "Minion Life"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ],
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Import this build of level {now.level}. Her main skill is Absolution. Which two support gems are linked with it?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Click the Skills tab. Click the group with Absolution.",
+      "Read the names below Absolution on the right side."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Minion Life and Minion Speed",
+        "run": "a"
+       },
+       {
+        "text": "Minion Damage and Minion Life",
+        "run": "b"
+       },
+       {
+        "text": "Added Lightning Damage and Minion Damage",
+        "run": "c"
+       }
+      ],
+      "rule": {
+       "lowest": "minion.hitDps"
+      }
+     },
+     "hint": "Click the group with Absolution, and not the group with Raise Zombie.",
+     "why": "The helmet holds Absolution, Added Lightning Damage and Minion Damage. Minion Life is in the body armour, and Minion Speed is in the gloves. So they help other skills."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS of one minion without this support gem. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      }
+     },
+     "ask": "Switch Chance to Poison off. What does the Hit DPS of one Raging Spirit become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Skills tab. Click the group with Summon Raging Spirit.",
+      "Untick the box beside Chance to Poison.",
+      "Read Hit DPS under “Minion:” on the left side.",
+      "Tick the box again."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {base.minion.hitDps}. Untick the support gem only, not Summon Raging Spirit.",
+     "why": "Hit DPS falls from {base.minion.hitDps} to {now.minion.hitDps}, which is {now.minion.hitDps % base.minion.hitDps}. Chance to Poison also adds chaos damage to each hit. One tick shows the worth of one link."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Lightning Damage"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Switch Added Lightning Damage off. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Skills tab: click the group with Absolution.",
+      "Untick the box beside Added Lightning Damage.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {before.minion.hitDps}. Untick the support gem only, not Absolution.",
+     "why": "Hit DPS falls from {before.minion.hitDps} to {now.minion.hitDps}, which is {now.minion.hitDps % before.minion.hitDps}. One tick shows the worth of one link."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name the gem that she keeps in this socket. Your reason has the Hit DPS of both gems.",
+   "guide": "She keeps …, because one spirit has … with it and … with the other gem.",
+   "versions": [
+    {
+     "runs": {
+      "n": {
+       "do": [
+        [
+         "swapGem",
+         "Chance to Poison",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Her helmet has two linked sockets, so one support gem fits. Which one does she wear there: Chance to Poison or Minion Damage?",
+     "steps": [
+      "Skills tab: click the group with Summon Raging Spirit. Read Hit DPS under “Minion:”.",
+      "Click the name Chance to Poison. Type Minion Damage, and choose the gem.",
+      "Set its Level to 5, the level of the old gem.",
+      "Read Hit DPS again. Then press Ctrl + Z until Chance to Poison is back."
+     ],
+     "key": "She keeps Chance to Poison. With it, one spirit has {base.minion.hitDps|1} Hit DPS. With Minion Damage of the same level, it has {n.minion.hitDps|1}. The poison comes on top: with it, the total is {base.minion.combinedDps|1} against {n.minion.combinedDps|1}. The difference is small, but both numbers point the same way. A full answer names one gem and gives both numbers. Watch the Level box: PoB can put a new gem at level 20, and that test is not fair."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say which skills this gem can help, and which skill the number belongs to.",
+   "versions": [
+    {
+     "runs": {
+      "n": {
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Minion Damage is in her body armour. Switch it off: the Hit DPS of one Raging Spirit stays the same. Why?",
+     "steps": [
+      "Skills tab: click the group with Raise Zombie. Untick Minion Damage.",
+      "Read Hit DPS under “Minion:” on the left side.",
+      "Read which other gems are in this group.",
+      "Tick the box again."
+     ],
+     "key": "Minion Damage is linked with Raise Zombie and Summon Phantasm in the body armour. The side bar shows the main skill, Summon Raging Spirit, and that gem is in the helmet. A support gem helps only the skills in its own socket group. So the number stays at {n.minion.hitDps|1}. The zombies do lose damage, but this number does not show them. A full answer says that the two gems are not linked."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give the Hit DPS of one sentinel with the gem and without it.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Import the build of level {o.level}. Find the group of its main skill. What does Minion Damage give there?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Read the main skill at the top of the side bar.",
+      "Find its group in the Skills tab, and do the test of the Change question."
+     ],
+     "key": "The main skill is Absolution, in the helmet. With Minion Damage, one sentinel has {o.minion.hitDps} Hit DPS. Without it, {n.minion.hitDps}. So this one link holds {n.minion.hitDps % o.minion.hitDps} of its damage. A full answer has both numbers. At level {base.level} the same gem gave the main skill nothing, because it was in a different item."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Count the support gems that are linked with your main skill.",
+  "rule": "Put your best support gems in the item that holds the main skill."
+ },
+ "facts": [
+  {
+   "number": "36",
+   "from": "The level of builds/ssf/ssf-36.xml"
+  },
+  {
+   "number": "5",
+   "from": "The gem level of Chance to Poison in builds/ssf/ssf-12.xml"
+  },
+  {
+   "number": "20",
+   "from": "The highest normal gem level, and the start setting “Default gem level” of the Skills tab"
+  }
+ ],
+ "terms": [],
+ "again": [
+  "Skill gem",
+  "Support gem",
+  "Link",
+  "Socket group",
+  "Gem level"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Chance to Poison Support",
+   "url": "https://poedb.tw/us/Chance_to_Poison_Support"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Raise Zombie",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RaiseZombie.webp",
+   "alt": "The skill gem Raise Zombie"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Physical to Lightning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/PhysicalToLightning.webp",
+   "alt": "The support gem Physical to Lightning"
+  },
+  {
+   "name": "Summon Raging Spirit",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SummonElemental.webp",
+   "alt": "The skill gem Summon Raging Spirit"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Minion Life",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionLife.webp",
+   "alt": "The support gem Minion Life"
+  },
+  {
+   "name": "Feeding Frenzy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/OffensiveMinion.webp",
+   "alt": "The support gem Feeding Frenzy"
+  },
+  {
+   "name": "Minion Speed",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionSpeed.webp",
+   "alt": "The support gem Minion Speed"
+  }
+ ]
+}
