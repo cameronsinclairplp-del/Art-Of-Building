@@ -1,0 +1,596 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.4",
+ "topic": "S4",
+ "title": "A Ghastly Eye Jewel with chance to poison",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "e60": {
+   "do": [
+    [
+     "pool",
+     "Ghastly Eye Jewel",
+     60,
+     "Suffix",
+     "Minions have (10-15)% chance to Poison Enemies on Hit"
+    ]
+   ]
+  },
+  "e83": {
+   "do": [
+    [
+     "pool",
+     "Ghastly Eye Jewel",
+     83,
+     "Suffix",
+     "Minions have (10-15)% chance to Poison Enemies on Hit"
+    ]
+   ]
+  },
+  "b95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "n95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "takeOff",
+     "Jewel 26196"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "One good line on a jewel is cheap. Three good lines on one jewel are dear.",
+  "more": [
+   "A Ghastly Eye Jewel is the Abyss Jewel for minions. Its list has “Minions have (10-15)% chance to Poison Enemies on Hit”.",
+   "The line is a suffix, and it can come from item level 60.",
+   "Orbs of Alteration bring one line. That is enough to fill the need.",
+   "So craft the one line on each empty jewel first."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One jewel of the level 95 build",
+  "intro": "This is her jewel Foul Gaze, which has four lines. Compare the one line with all four.",
+  "alt": "One control with three positions: an empty socket, a jewel with the poison line alone, and her jewel with all four lines. Three tiles show the chance to poison, the damage of all Animated Weapons and life.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "In the socket",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "takeOff",
+        "Jewel 26196"
+       ]
+      ],
+      "say": "Some hits do not poison now. All of her weapons lose damage."
+     },
+     {
+      "label": "The poison line alone",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "setLine",
+        "Jewel 26196",
+        "+26 to maximum Life",
+        ""
+       ],
+       [
+        "setLine",
+        "Jewel 26196",
+        "all Elemental Resistances",
+        ""
+       ],
+       [
+        "setLine",
+        "Jewel 26196",
+        "additional Cold Damage",
+        ""
+       ]
+      ],
+      "say": "One line fills the need. The damage is back at the number of her own jewel."
+     },
+     {
+      "label": "All four lines",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [],
+      "say": "The other lines add life and other small things. PoB shows no more damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Chance to poison",
+    "stat": "minion.poisonChance",
+    "unit": "%"
+   },
+   {
+    "label": "Damage of all Animated Weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Life",
+    "stat": "life"
+   }
+  ]
+ },
+ "example": {
+  "title": "The list of a Ghastly Eye Jewel",
+  "lines": [
+   "At item level 60, {e60.pool.count} suffixes can come. The poison line is {e60.pool.share|2}% of the list.",
+   "At item level 83, {e83.pool.count} suffixes can come. The line is {e83.pool.share|2}% of the list then.",
+   "At level 95, one jewel less costs her {n95.minion.all % b95.minion.all} of her damage."
+  ],
+  "result": "The list grows only a little with the item level. So a jewel of item level 60 is good enough."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Total DPS inc. Poison under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Total DPS inc. Poison of one Animated Weapon",
+    "number": "base.minion.combinedDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number of tries that the calculator shows. The per cent beside it is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ],
+        [
+         "pool",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Orbs of Alteration does “chance to Poison Enemies on Hit” need on average, on a Ghastly Eye Jewel of item level 83?",
+     "steps": [
+      "Open [the calculator: Ghastly Eye Jewel, item level 83](https://beta.craftofexile.com/?game=poe1&group=12&class=89&item=2493&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsQWJ5c3NTdW1tb25lciIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MywiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDk4IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D).",
+      "The Orb of Alteration and the suffix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "One Orb of Alteration gives the line in {now.odds.chance|2}% of the tries: {now.odds.tries|0} orbs on average. The gem level on a Bone Helmet needs about three times as many. The line has only one tier, so each hit is a good one: 10% to 15%. The tool can show a few tries more or less, and the page passes 15%."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Chaos Orb",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Chaos Orbs does “chance to Poison Enemies on Hit” need on average, on a rare Ghastly Eye Jewel of item level 83?",
+     "steps": [
+      "Open [the calculator: rare Ghastly Eye Jewel, item level 83](https://beta.craftofexile.com/?game=poe1&group=12&class=89&item=2493&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsQWJ5c3NTdW1tb25lciIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MywiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0NDk4IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D).",
+      "The Chaos Orb and the suffix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "One Chaos Orb gives the line in {now.odds.chance|2}% of the tries: {now.odds.tries|0} orbs on average. A rare jewel has three or four lines, so it needs fewer tries than a magic one. The other lines come by chance. The tool can show a few tries more or less, and the page passes 15%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the number of one Animated Weapon after the change, and not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "Give one jewel, Cold Gaze, the poison line in place of its taunt line. What does the Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "First write what you expect: a small gain or a large one.",
+     "steps": [
+      "Click the Items tab. Double-click the jewel Cold Gaze.",
+      "At “Suffix:”, choose “Minions have (10-15)% chance to Poison Enemies on Hit”. Then click “Save”.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "One weapon dealt {base.minion.combinedDps} before. Check that Cold Gaze has the poison line, and that you clicked “Save”.",
+     "why": "One Animated Weapon goes from {base.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % base.minion.combinedDps} more. The chance to poison goes from {base.minion.poisonChance}% to {now.minion.poisonChance}%. The taunt line showed no damage in PoB, so nothing is lost there. One line on one jewel gives almost as much as the Bone Helmet does."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "Give two jewels, Cold Gaze and Still Gaze, the poison line in place of the taunt line. What does the Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "First write what you expect: a small gain or a large one.",
+     "steps": [
+      "Click the Items tab. Double-click the jewel Cold Gaze.",
+      "At “Suffix:”, choose “Minions have (10-15)% chance to Poison Enemies on Hit”. Then click “Save”.",
+      "Do the same with the jewel Still Gaze.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "One weapon dealt {base.minion.combinedDps} before. Check that both jewels have the poison line now.",
+     "why": "One Animated Weapon goes from {base.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % base.minion.combinedDps} more. The chance to poison goes from {base.minion.poisonChance}% to {now.minion.poisonChance}%. The taunt lines showed no damage in PoB, so nothing is lost there. Two cheap jewels give more than a new helmet would."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Give the count of jewels, the cost in orbs and the gain in PoB.",
+   "guide": "I craft the jewels now, farm first or wear what dropped, because…",
+   "versions": [
+    {
+     "runs": {
+      "alt": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "ch": {
+       "do": [
+        [
+         "odds",
+         "Chaos Orb",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "one": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "two": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "three": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "She is level 92, and three of her jewels have no poison line. Does she craft them now, farm first, or wear the jewels that dropped?",
+     "steps": [
+      "Open [the emulator: Ghastly Eye Jewel, item level 83](https://beta.craftofexile.com/?game=poe1&group=12&class=89&item=2493&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsQWJ5c3NTdW1tb25lciIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MywiciI6Im5vcm1hbCIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D). Use an Orb of Transmutation once.",
+      "Use Orbs of Alteration until the poison line comes. Count your clicks.",
+      "In the Calcs tab, tick “Show Minion Stats”. Read “Chance to Poison”.",
+      "Take the cost from question 1 and the gain from question 2."
+     ],
+     "key": "The need: her chance to poison is {base.minion.poisonChance}%, and one line gives about 13%. The cost: {alt.odds.tries|0} Orbs of Alteration on average for each jewel. When this lesson was written, the calculator gave 1 out of 80 tries. His own count from the emulator is random, so it can be far from the average. The gain: one jewel lifts one Animated Weapon from {base.minion.combinedDps} to {one.minion.combinedDps}. Two jewels lift it to {two.minion.combinedDps}, at {two.minion.poisonChance}%. With the line on Dull Gaze too, the chance is {three.minion.poisonChance}%, and one weapon deals {three.minion.combinedDps}. A Chaos Orb on a rare jewel needs {ch.odds.tries|0} tries, but it changes the other lines too. Each of the three can be right. Craft now: she has the orbs for one or two jewels, and no other slot gives as much for them. Farm first: she has fewer orbs than one jewel needs. Wear what dropped: a rare jewel with the line and life came from an Abyss, and it costs nothing. A full answer names the count of jewels, the cost in orbs, the gain and one of the three. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give the reason with the need, and not with the beauty of the item. Use the diagram of this lesson.",
+   "versions": [
+    {
+     "runs": {
+      "all": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "lone": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 26196",
+         "+26 to maximum Life",
+         ""
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "all Elemental Resistances",
+         ""
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "additional Cold Damage",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Why is a magic jewel with the poison line and nothing else a good item for an SSF player?",
+     "steps": [
+      "Go back to the diagram. Compare “The poison line alone” with “All four lines”.",
+      "Read the damage in both positions, and then the life.",
+      "Think of the cost: one line in one try, or several good lines in the same try."
+     ],
+     "key": "The jewel has one job: bring the chance to poison to 100%. In the diagram, the jewel with the poison line alone gives the same damage as her jewel with four lines: {lone.minion.all}. The other lines give {all.life - lone.life} life, and that is small. So one line does almost the whole job. The cost is the second half of the answer. One line comes in one try out of about 81. Two good lines in the same try are far rarer, because the chances multiply. Lesson 11.2 shows this: there, a second line made the craft about a hundred times as dear. An SSF player pays with her own time in maps. So she fills the need on every jewel first. Later, a Regal Orb can make a magic jewel rare, and it keeps the poison line. A full answer says that the need is filled, and that more good lines on one jewel cost far more tries."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write the count of orbs, the gain and your choice. Name the item level that you use.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Cobalt Jewel",
+         84,
+         "Suffix",
+         "+(9-12)% to Global Critical Strike Multiplier"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 26196",
+         "+11% to Global Critical Strike Multiplier",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist wears Cobalt Jewels. Plan one with “to Global Critical Strike Multiplier” without trade: the steps, the cost and the gain.",
+     "steps": [
+      "Open [the calculator: Cobalt Jewel, item level 84](https://beta.craftofexile.com/?game=poe1&group=12&class=91&item=2488&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsSW50IiwibSI6W10sIm5zIjowLCJzIjpbXSwicSI6bnVsbCwicXQiOm51bGwsImwiOjg0LCJyIjoibWFnaWMiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0MTk0IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the number of tries.",
+      "Import the level 92 build of the Elementalist. Read Hit DPS.",
+      "Open the jewel Clear Shard 3. Set the “Suffix:” with this line to “None”, and click “Save”.",
+      "Read Hit DPS again. The loss is what the line gives."
+     ],
+     "key": "The steps are the same: an Orb of Transmutation, Orbs of Alteration until the line comes, then a Regal Orb when she has one. The cost: {c.odds.tries|0} Orbs of Alteration on average at item level 84. When this lesson was written, the calculator gave 1 out of 102 tries. The gain: without the line on Clear Shard 3, her Hit DPS falls from {e.hitDps|M} to {n.hitDps|M}, which is {n.hitDps % e.hitDps} less. So one Cobalt Jewel with one line costs about as much as a Ghastly Eye Jewel, and it gives less. The line is a smaller part of the list there, and many of the other lines do nothing for her. The choice is open: craft now when the orbs are there, or farm first and keep each Cobalt Jewel that drops. A full answer has the count of orbs, the gain in per cent, and the choice of the three. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at each jewel socket that you use. Find one that holds no line for your main need.",
+  "rule": "Craft one good line for each empty jewel. Look for better jewels after that."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The numbers of the questions, and “1 out of” in the calculator"
+  },
+  {
+   "number": "2",
+   "from": "The number of question 2"
+  },
+  {
+   "number": "3",
+   "from": "The name of a jewel in builds/practice/level-92.xml"
+  },
+  {
+   "number": "10",
+   "from": "PoB src/Data/ModJewelAbyss.lua: Minions have (10-15)% chance to Poison Enemies on Hit"
+  },
+  {
+   "number": "11.2",
+   "from": "The number of a lesson"
+  },
+  {
+   "number": "13",
+   "from": "The middle of (10-15)%, as PoB rounds it"
+  },
+  {
+   "number": "15",
+   "from": "PoB src/Data/ModJewelAbyss.lua: (10-15)%. docs/SSF.md: a cost in materials passes within 15%"
+  },
+  {
+   "number": "60",
+   "from": "PoB src/Data/ModJewelAbyss.lua: the line can come from item level 60"
+  },
+  {
+   "number": "80",
+   "from": "Craft of Exile calculator on 27 December 2026: Ghastly Eye Jewel, item level 83, Orb of Alteration"
+  },
+  {
+   "number": "81",
+   "from": "The engine: the average of question 1"
+  },
+  {
+   "number": "83",
+   "from": "builds/ssf/ssf-92.xml: the item level of her jewels"
+  },
+  {
+   "number": "84",
+   "from": "The item level of the Cobalt Jewel in lesson 11.2"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build of the diagram"
+  },
+  {
+   "number": "100",
+   "from": "All hits poison"
+  },
+  {
+   "number": "102",
+   "from": "Craft of Exile calculator on 27 December 2026: Cobalt Jewel, item level 84, Orb of Alteration"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModJewelAbyss.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelAbyss.lua"
+  },
+  {
+   "name": "PoB code: ModJewel.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewel.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Ghastly Eye Jewel",
+   "url": "https://poedb.tw/us/Ghastly_Eye_Jewel"
+  },
+  {
+   "name": "poedb: Cobalt Jewel",
+   "url": "https://poedb.tw/us/Cobalt_Jewel"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Ghastly Eye Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+   "alt": "The Abyss Jewel Ghastly Eye Jewel"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "The currency Chaos Orb"
+  },
+  {
+   "name": "Cobalt Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/basicint.webp",
+   "alt": "The jewel base Cobalt Jewel"
+  },
+  {
+   "name": "Regal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
+   "alt": "The currency Regal Orb"
+  }
+ ]
+}
