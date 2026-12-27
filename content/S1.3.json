@@ -1,0 +1,610 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S1.3",
+ "topic": "S1",
+ "title": "Links and gem levels before modifiers",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "a7": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Absolution",
+     6
+    ]
+   ]
+  },
+  "a8": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": []
+  },
+  "w20": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "gemLevel",
+     "Animate Weapon of Ranged Arms",
+     19
+    ]
+   ]
+  },
+  "w21": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "At a low level, one more link or one more gem level gives more than most modifiers.",
+  "more": [
+   "A support gem helps only the skill that it is linked to. So each link is a place for one more gain.",
+   "A gem level makes each minion stronger. At a low level, each step is large.",
+   "So she looks at an item in this order: sockets and links first, then the modifiers."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Links against gem levels",
+  "intro": "She is level {a8.level}, and her skill is Absolution. Move the links and the gem level. Compare one step of each.",
+  "alt": "Three numbers of the level 36 build: the damage of all sentinels, the damage of one sentinel and the mana cost each second. Two sliders set the links of the helmet and the level of Absolution.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Linked gems",
+    "start": 3,
+    "options": [
+     {
+      "label": "1",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Physical to Lightning"
+       ],
+       [
+        "gemOff",
+        "Minion Damage"
+       ],
+       [
+        "gemOff",
+        "Added Lightning Damage"
+       ]
+      ],
+      "say": "Absolution is alone. No support gem helps it."
+     },
+     {
+      "label": "2",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Physical to Lightning"
+       ],
+       [
+        "gemOff",
+        "Minion Damage"
+       ]
+      ],
+      "say": "Now Added Lightning Damage helps it."
+     },
+     {
+      "label": "3",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "gemOff",
+        "Physical to Lightning"
+       ]
+      ],
+      "say": "Minion Damage joins them. The sentinels deal more, and each one has less life."
+     },
+     {
+      "label": "4",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [],
+      "say": "Physical to Lightning joins them. This is her helmet: four linked sockets. Each support gem also raises the mana cost."
+     }
+    ]
+   },
+   {
+    "kind": "slide",
+    "label": "Level of Absolution",
+    "start": 3,
+    "options": [
+     {
+      "label": "1",
+      "do": [
+       [
+        "gemLevel",
+        "Absolution",
+        1
+       ]
+      ],
+      "say": "The gem is new. Her helmet adds one level to it."
+     },
+     {
+      "label": "3",
+      "do": [
+       [
+        "gemLevel",
+        "Absolution",
+        3
+       ]
+      ],
+      "say": "Two more levels, and she did not change an item. The gem gets them while she plays."
+     },
+     {
+      "label": "5",
+      "do": [
+       [
+        "gemLevel",
+        "Absolution",
+        5
+       ]
+      ],
+      "say": "The damage rises again. Look at the same step with one linked gem and with four."
+     },
+     {
+      "label": "7",
+      "do": [
+       [
+        "gemLevel",
+        "Absolution",
+        7
+       ]
+      ],
+      "say": "This is the level of her gem. A strong gem alone still loses to a strong gem with links."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all sentinels",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Hit DPS of one sentinel",
+    "stat": "minion.hitDps"
+   },
+   {
+    "label": "Mana cost each second",
+    "stat": "manaCostPerSecond",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "One gem level, early and late",
+  "lines": [
+   "At level {a8.level}, Absolution goes from gem level {a7.minion.gemLevel} to {a8.minion.gemLevel}. One sentinel gets {a8.minion.hitDps % a7.minion.hitDps} more Hit DPS.",
+   "At level {w21.level}, Animate Weapon of Ranged Arms goes from gem level {w20.minion.gemLevel} to {w21.minion.gemLevel}.",
+   "All her weapons together get only {w21.minion.all % w20.minion.all} more."
+  ],
+  "result": "A gem level is worth most at the start. So take it early."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-24.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the level that PoB uses for the minions. Do not type the level in the box beside the gem.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemLine",
+         "Absolution",
+         "Level:"
+        ]
+       ]
+      }
+     },
+     "ask": "The box beside Absolution shows the level of the gem alone. At which level does the gem really work?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Absolution.",
+      "Hold the pointer over the gem Absolution.",
+      "Read the line “Level” near the top, and the lines below it."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Level of the gem"
+     },
+     "hint": "The gem says how many levels come from the gem, and how many come from Global Modifiers. Add them.",
+     "why": "The gem works at level {now.gemLine}. One of these levels comes from her helmet: “+1 to Level of all Minion Skill Gems”. The helmet also holds three linked sockets. So read two things on it first: the links, and the gem level that it gives."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-12.xml",
+       "do": [
+        [
+         "gemLine",
+         "Summon Raging Spirit",
+         "Level:"
+        ]
+       ]
+      }
+     },
+     "ask": "At which level does the gem Summon Raging Spirit work in this build?",
+     "steps": [
+      "Click the Skills tab. Then click the group with Summon Raging Spirit.",
+      "Hold the pointer over the gem Summon Raging Spirit.",
+      "Read the line “Level” near the top."
+     ],
+     "answer": {
+      "number": "now.gemLine",
+      "label": "Level of the gem"
+     },
+     "hint": "No item gives an extra level here. So the line has one number only.",
+     "why": "The gem works at level {now.gemLine}, and all of it comes from the gem. No item adds a level yet. Her helmet holds two linked sockets. So read two things on it first: the links, and the gem level that it gives."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS of one minion without this support gem. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Switch Minion Damage off. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Skills tab. Then click the group with Absolution.",
+      "Untick the box beside Minion Damage.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {base.minion.hitDps}. Untick the support gem only, not Absolution.",
+     "why": "The Hit DPS of one sentinel falls from {base.minion.hitDps} to {now.minion.hitDps}. So this one link gives {base.minion.hitDps % now.minion.hitDps} more. A helmet with two linked sockets has no place for this gem. That is what the third link is worth."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-12.xml",
+       "do": [
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-12.xml",
+       "do": []
+      }
+     },
+     "ask": "Switch Chance to Poison off. What does the Hit DPS of one Raging Spirit become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Skills tab. Then click the group with Summon Raging Spirit.",
+      "Untick the box beside Chance to Poison.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one spirit was {o.minion.hitDps}. Untick the support gem only, not Summon Raging Spirit.",
+     "why": "The Hit DPS of one spirit falls from {o.minion.hitDps} to {now.minion.hitDps}. With poison, one spirit deals {now.minion.combinedDps} in place of {o.minion.combinedDps}. So this one link gives {o.minion.combinedDps % now.minion.combinedDps} more. A helmet without linked sockets has no place for this gem."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the two helmets. Your reason has the damage of all sentinels and one number of her defence.",
+   "guide": "Early in the story, I take the helmet with more links or the one with more life, because…",
+   "versions": [
+    {
+     "runs": {
+      "w": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         ""
+        ],
+        [
+         "setLine",
+         "Helmet",
+         "to Fire Resistance",
+         ""
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         "+47 to maximum Life"
+        ],
+        [
+         "gemOff",
+         "Minion Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "A white helmet has three linked sockets. A magic one has two, with life and fire resistance. Which does she wear?",
+     "steps": [
+      "Items tab: double-click the helmet. Set “Prefix:” and “Suffix:” to “None”, and save.",
+      "Read Hit DPS under “Minion:”, Total Life and Fire Resistance.",
+      "Import the build again. Set “Prefix:” to “+(40-54) to maximum Life”, and save.",
+      "Skills tab: untick Minion Damage, because the magic helmet has no place for it.",
+      "Read the same three numbers again."
+     ],
+     "key": "Her own helmet: {base.minion.all} for all sentinels, life {base.life} and fire resistance {base.resist.fire}%. The white helmet with three linked sockets: {w.minion.all}, life {w.life} and fire resistance {w.resist.fire}%. The magic helmet with two linked sockets and +47 life: {t.minion.all}, life {t.life} and fire resistance {t.resist.fire}%. So the white helmet gives {w.minion.all % t.minion.all} more damage, and it costs {t.life - w.life} life and {t.resist.fire - w.resist.fire}% fire resistance. Most of the time the white helmet is right. Resistance can come from another item or from the bench. A third link does not come so easily. The other helmet can pass, when the answer says that fire hits kill her now. The box sets the middle of the range, so another place in the range gives another life total, and it passes. A full answer has the damage of all sentinels for both and one number of defence."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say why the same step gives less later. Use the level that each gem requires.",
+   "versions": [
+    {
+     "runs": {
+      "g4": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         ""
+        ]
+       ]
+      },
+      "l20": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         19
+        ]
+       ]
+      },
+      "l21": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "On this build, one gem level gives one sentinel {base.minion.hitDps % g4.minion.hitDps} more Hit DPS. At level 95, one gem level gives all her weapons only {l21.minion.all % l20.minion.all} more. Why?",
+     "steps": [
+      "Click the Skills tab, and choose Absolution. Set its Level to 3.",
+      "Hold the pointer over the gem, and read “Requires Level”. Read Hit DPS under “Minion:”.",
+      "Set its Level to 4, and read both again.",
+      "Import the level 95 build. Do the same with its main gem at Level 19 and 20."
+     ],
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ],
+     "key": "A gem level sets the level of the minion: the minion has the level that the gem requires. At the start, one gem level is a large step. Absolution goes from level 19 to 23 there, so the sentinel gets four levels at once. At the end, one gem level gives a minion only two or three levels. The damage below the step is also much larger then, so the same gain is a smaller part of it. On this build, one sentinel goes from {g4.minion.hitDps} to {base.minion.hitDps}: {base.minion.hitDps % g4.minion.hitDps} more. At level {l21.level}, all weapons go from {l20.minion.all} to {l21.minion.all}: {l21.minion.all % l20.minion.all} more. One more weapon is in that number. A full answer says that the steps of the gem get smaller. It also passes when it says that the same step is a smaller part of a larger number. “The gem is weak at the start” alone is not full."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give the loss of each change in per cent. Then say which of the two a self-found character has at level 36.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-36.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils of Eccentricity",
+         5
+        ]
+       ]
+      },
+      "x": {
+       "build": "builds/practice/level-36.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 2"
+        ]
+       ]
+      }
+     },
+     "ask": "The Elementalist of level 36: which is worth more, one level of Lightning Tendrils of Eccentricity or her second Axiom Perpetuum? Which one can a self-found character count on?",
+     "steps": [
+      "Skills tab: set the Level of Lightning Tendrils of Eccentricity to 5. Read her own Hit DPS, and undo it with Ctrl + Z.",
+      "Items tab: choose “None” in Weapon 2. Read Hit DPS again.",
+      "Work out both losses in per cent. Then name the source of each part."
+     ],
+     "key": "Hit DPS is {o.hitDps}. With one gem level less, it is {g.hitDps}: a loss of {g.hitDps % o.hitDps}. Without the second Axiom Perpetuum, it is {x.hitDps}: a loss of {x.hitDps % o.hitDps}. So the unique sceptre is worth more. But a unique item is a random drop, so she cannot count on it by level 36. The gem level comes by itself while she plays. So the rule holds for another class too: she takes the links and the gem levels that she can plan. A unique item is luck. A full answer has both losses and names both sources. “The sceptre, because it is stronger” alone does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at each new item on the ground. Count its linked sockets before you read its modifiers.",
+  "rule": "First the links, then the gem level, then the modifiers."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier, and a gem level of the diagram"
+  },
+  {
+   "number": "2",
+   "from": "A gem level of question 4, the name of the slot, and Act 2"
+  },
+  {
+   "number": "3",
+   "from": "A gem level of the diagram"
+  },
+  {
+   "number": "4",
+   "from": "A gem level of question 4"
+  },
+  {
+   "number": "5",
+   "from": "The gem level that question 5 sets"
+  },
+  {
+   "number": "7",
+   "from": "builds/ssf/ssf-36.xml: the level of the gem"
+  },
+  {
+   "number": "19",
+   "from": "PoB src/Data/Skills/act_int.lua: Absolution of gem level 3 requires level 19. It is also a gem level that question 4 sets"
+  },
+  {
+   "number": "20",
+   "from": "The level of the gem in builds/ssf/ssf-95.xml"
+  },
+  {
+   "number": "23",
+   "from": "PoB src/Data/Skills/act_int.lua: Absolution of gem level 4 requires level 23"
+  },
+  {
+   "number": "40",
+   "from": "PoB src/Data/ModExplicit.lua: +(40-54) to maximum Life can come from item level 18"
+  },
+  {
+   "number": "54",
+   "from": "The same line"
+  },
+  {
+   "number": "47",
+   "from": "PoB src/Data/ModExplicit.lua: the middle of that range"
+  },
+  {
+   "number": "36",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: act_int.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_int.lua"
+  },
+  {
+   "name": "PoB code: Minions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Minions.lua"
+  },
+  {
+   "name": "PoB code: CalcActiveSkill.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcActiveSkill.lua"
+  },
+  {
+   "name": "poedb: Absolution",
+   "url": "https://poedb.tw/us/Absolution"
+  },
+  {
+   "name": "poedb: Summon Raging Spirit",
+   "url": "https://poedb.tw/us/Summon_Raging_Spirit"
+  },
+  {
+   "name": "poedb: Minion Damage Support",
+   "url": "https://poedb.tw/us/Minion_Damage_Support"
+  },
+  {
+   "name": "poedb: Chance to Poison Support",
+   "url": "https://poedb.tw/us/Chance_to_Poison_Support"
+  },
+  {
+   "name": "poedb: Axiom Perpetuum",
+   "url": "https://poedb.tw/us/Axiom_Perpetuum"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Added Lightning Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedLightningDamage.webp",
+   "alt": "The support gem Added Lightning Damage"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Physical to Lightning",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/PhysicalToLightning.webp",
+   "alt": "The support gem Physical to Lightning"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Summon Raging Spirit",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SummonElemental.webp",
+   "alt": "The skill gem Summon Raging Spirit"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Lightning Tendrils of Eccentricity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Axiom Perpetuum",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/AxiomPerpetuum.webp",
+   "alt": "The unique sceptre Axiom Perpetuum"
+  }
+ ]
+}
