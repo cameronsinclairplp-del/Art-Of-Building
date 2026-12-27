@@ -4,11 +4,15 @@ local aob = os.getenv("AOB")
 local E = dofile(aob .. "/tools/engine/engine.lua")
 local json = require("dkjson")
 local changes = {
-  main = E.main, part = E.part, flaskOff = E.flaskOff, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique, sockets = E.sockets, imbued = E.imbued,
+  main = E.main, part = E.part, flaskOff = E.flaskOff, flaskOn = E.flaskOn, swapGem = E.swapGem, level = E.level, equip = E.equip, takeOff = E.takeOff, click = E.click, unique = E.unique, sockets = E.sockets, imbued = E.imbued,
   custom = function(how) assert(how == "off", 'write ["custom", "off"]'); E.customOff() end,
   -- A case study lets the learner type one modifier in the Custom Modifiers box. A practice build has none.
   typeModifier = function(text) E.config({ customMods = text }) end,
   takeOffJewel = E.takeOffJewel,
+  -- The skill that the minions use: ["minionSkill", "Absolution"]. A new minion gem starts on the first skill of its minion.
+  minionSkill = E.minionSkill,
+  -- The items of the Animate Guardian: ["guardian", "Leer Cast, Festival Mask", "Dying Breath, Iron Staff"]. ["guardian"] gives it nothing.
+  guardian = E.guardian,
   -- One line of an item: ["setLine", "Ring 2", "a part of the old line", "the new line"]. See engine.lua for each of these.
   setLine = E.setLine, base = E.base, catalyst = E.catalyst, borrow = E.borrow, variant = E.variant, set = E.set, move = E.move, fullDps = E.fullDps, boss = E.boss,
   config = function(name, value) E.config({ [name] = value }) end,
@@ -39,7 +43,7 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds
+    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds, treeDiff
     for _, step in ipairs(job["do"] or {}) do
       -- "pool" changes nothing. It reads the modifiers of an item base: ["pool", "Shadow Sceptre", 36, "Prefix", "the text of one modifier"].
       -- "odds" changes nothing. It reads the odds of one craft: ["odds", "Orb of Alteration", "Iron Hat", 14, "Prefix", "the text of one modifier"].
@@ -58,6 +62,8 @@ for _, job in ipairs(jobs) do
       elseif step[1] == "weight" then weight = E.weight(unpack(step, 2))
       elseif step[1] == "filled" then filled = true
       elseif step[1] == "gemData" then gemData = E.gemData(step[2])
+      -- "treeDiff" changes nothing. It compares the tree with the tree of another build: ["treeDiff", "builds/ssf/ssf-70.xml"].
+      elseif step[1] == "treeDiff" then treeDiff = E.treeDiff(step[2])
       else
         local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
         change(unpack(step, 2))
@@ -67,6 +73,7 @@ for _, job in ipairs(jobs) do
     s.pool, s.line, s.inIgnite, s.gemLine = pool, line, ignite and inIgnite(o) or nil, gemLine
     s.chain = chain and E.chain(chain) or nil
     s.weight, s.filled, s.gemData = weight, filled and E.filled() or nil, gemData
+    s.treeDiff = treeDiff
     -- odds is for a craft. minion is the reading of a minion skill, and every run of such a skill has it.
     s.odds, s.minion = odds, E.minion()
     -- The numbers in the boxes of the Configuration tab.

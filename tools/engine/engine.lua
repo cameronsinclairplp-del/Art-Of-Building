@@ -98,6 +98,12 @@ function M.flaskOff(slot)
   s.active = false; build.itemsTab.activeItemSet[slot].active = false
   build.itemsTab:AddUndoState(); refresh()
 end
+-- Ticks the box of a flask, so that PoB counts it as in use: M.flaskOn("Flask 3"). The flasks of the SSF stage builds start without the tick.
+function M.flaskOn(slot)
+  local s = assert(build.itemsTab.slots[slot], "no slot: " .. slot); assert(s.selItemId and s.selItemId > 0, "no flask in " .. slot)
+  s.active = true; build.itemsTab.activeItemSet[slot].active = true
+  build.itemsTab:AddUndoState(); refresh()
+end
 
 -- The character level, the box at the top of PoB.
 function M.level(n) build.characterLevel = n; build.configTab:BuildModList(); refresh() end
@@ -109,6 +115,23 @@ function M.unique(slot, name)
   M.equip(slot, src.raw)
 end
 
+-- Gives the Animate Guardian its own item set: M.guardian("Leer Cast, Festival Mask", "Dying Breath, Iron Staff"). M.guardian() gives it an empty set.
+-- In PoB: Items, "Manage..." makes an item set, and the gem Animate Guardian has a box for its item set, under the gem list.
+-- Each name is a unique item from the list of PoB, in its current form. Before this, the guardian of a stage build wears her own items.
+function M.guardian(...)
+  local tab = build.itemsTab
+  local set = tab:NewItemSet(nil, "Guardian")
+  tab.itemSets[set.id] = set
+  for _, name in ipairs({ ... }) do
+    local src = assert(main.uniqueDB.list[name], "PoB has no unique item called " .. tostring(name))
+    local item = new("Item"):Item(src.raw); item:NormaliseQuality(); item:BuildModList(); tab:AddItem(item, true)
+    set[item:GetPrimarySlot()] = { selItemId = item.id }
+  end
+  local n = 0
+  each(function(gem) if gem.nameSpec == "Animate Guardian" then gem.skillMinionItemSet = set.id; gem.skillMinionItemSetCalcs = set.id; n = n + 1 end end)
+  assert(n > 0, "no gem: Animate Guardian"); refresh()
+end
+
 -- Switches off every block of the Custom Modifiers box.
 function M.customOff()
   for _, set in pairs(build.configTab.configSets) do
@@ -117,8 +140,15 @@ function M.customOff()
   build.configTab:BuildModList(); refresh()
 end
 
+-- A cluster jewel has no list of modifiers without its enchantment. Then influence is the type of its small passive skills, as PoB names it: "affliction_armour" is "15% increased Armour".
+-- Data/ClusterJewels.lua of PoB has the names. The count of passive skills is the smallest of the base, and it does not change a weight.
+local CLUSTER_COUNT = { ["Small Cluster Jewel"] = 2, ["Medium Cluster Jewel"] = 4, ["Large Cluster Jewel"] = 8 }
 local function plain(base, itemLevel, influence)
-  local item = new("Item"):Item("Rarity: MAGIC\nUntitled\n" .. base .. "\nItem Level: " .. itemLevel .. "\n" .. (influence and influence ~= "" and influence .. " Item\n" or ""))
+  local extra = ""
+  if influence and influence:find("^affliction_") then
+    extra = "Cluster Jewel Skill: " .. influence .. "\nCluster Jewel Node Count: " .. assert(CLUSTER_COUNT[base], base .. " is no cluster jewel") .. "\n"
+  elseif influence and influence ~= "" then extra = influence .. " Item\n" end
+  local item = new("Item"):Item("Rarity: MAGIC\nUntitled\n" .. base .. "\nItem Level: " .. itemLevel .. "\n" .. extra)
   assert(item.base, "PoB has no item base called " .. tostring(base))
   return item
 end
@@ -127,9 +157,12 @@ local function whole(mod) return table.concat(mod, " / ") end
 -- The modifiers that can roll on an item, in a fixed order: { id, w, text, whole, group, kind }. w is the weight. The Fossil modifiers are left out.
 local function rolls(item, itemLevel)
   local list = {}
+  -- The type of a cluster jewel is a tag of its own. PoB's craft window gives it to the weight function in the same way.
+  local skill = item.clusterJewel and item.clusterJewelSkill and item.clusterJewel.skills[item.clusterJewelSkill]
+  local include = skill and { [skill.tag] = true }
   for id, mod in pairs(item.affixes) do
     if (mod.type == "Prefix" or mod.type == "Suffix") and (mod.level or 1) <= itemLevel and not id:find("^Delve") then
-      local w = item:GetModSpawnWeight(mod)
+      local w = item:GetModSpawnWeight(mod, include)
       if w > 0 then list[#list + 1] = { id = id, w = w, text = mod[1], whole = whole(mod), group = mod.group, kind = mod.type, tags = mod.modTags or {} } end
     end
   end
@@ -257,6 +290,19 @@ function M.minion()
     -- With Blood Magic her life pays for the skill. M.stats has the same two numbers for mana.
     lifeCostPerSecond = o.LifePerSecondCost or 0, lifeRegenPerSecond = o.LifeRegenRecovery or 0,
   }
+end
+
+-- Chooses the skill that the minions of the main skill use: M.minionSkill("Absolution"). It is the second list under Main Skill, on the left side of PoB.
+-- PoB starts on the first skill of a minion. For a Sentinel of Absolution that is its weapon attack, Default Attack.
+function M.minionSkill(name)
+  local minion = assert(build.calcsTab.mainEnv.minion, "the main skill has no minion")
+  for i, s in ipairs(minion.activeSkillList) do
+    if s.activeEffect.grantedEffect.name == name then
+      local gem = build.calcsTab.mainEnv.player.mainSkill.activeEffect.srcInstance
+      gem.skillMinionSkill = i; gem.skillMinionSkillCalcs = i; return refresh()
+    end
+  end
+  error("the minion has no skill called " .. name)
 end
 
 function M.takeOff(slot) assert(build.itemsTab.slots[slot], "no slot: " .. slot):SetSelItemId(0); refresh() end
@@ -387,6 +433,34 @@ end
 
 -- The passive points that she used, without the ascendancy points. PoB shows this number above the tree.
 function M.points() return (build.spec:CountAllocNodes()) end
+
+-- Compares the tree with the tree of another build file: M.treeDiff("builds/ssf/ssf-70.xml").
+-- new is the count of passive points that only this build has, and gone is the count that only the other build has. A respec needs one refund point for each point in gone.
+-- newAscendancy and goneAscendancy count the ascendancy points in the same way. newNotables and goneNotables are the notables and keystones of both kinds, in the order of their names.
+function M.treeDiff(file)
+  local f = assert(io.open(os.getenv("AOB") .. "/" .. file, "r"), "no file: " .. file); local xml = f:read("*a"); f:close()
+  local active = xml:match('<Tree[^>]-activeSpec="(%d+)"') or "1"
+  local n, list = 0
+  for nodes in xml:gmatch('<Spec [^>]-nodes="([^"]*)"') do n = n + 1; if tostring(n) == active or not list then list = nodes end end
+  local other = {}
+  for id in assert(list, "no tree in " .. file):gmatch("%d+") do other[tonumber(id)] = true end
+  local function counts(node) return node.type ~= "ClassStart" and node.type ~= "AscendClassStart" end
+  local out = { new = 0, gone = 0, same = 0, newAscendancy = 0, goneAscendancy = 0, newNotables = {}, goneNotables = {} }
+  local function add(node, kind)
+    local key = node and node.ascendancyName and kind .. "Ascendancy" or kind
+    out[key] = out[key] + 1
+    if node and (node.type == "Notable" or node.type == "Keystone") then table.insert(out[kind .. "Notables"], node.dn) end
+  end
+  for id, node in pairs(build.spec.allocNodes) do
+    if counts(node) then if other[id] then out.same = out.same + 1 else add(node, "new") end end
+  end
+  for id in pairs(other) do
+    local node = build.spec.nodes[id]
+    if not build.spec.allocNodes[id] and (not node or counts(node)) then add(node, "gone") end
+  end
+  table.sort(out.newNotables); table.sort(out.goneNotables)
+  return out
+end
 
 -- What the main skill gem says, and the average damage that goes into one hit, before "increased" and "more".
 -- "own" comes from the gem. "added" comes from items and other gems, after the damage effectiveness.

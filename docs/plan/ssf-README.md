@@ -6,11 +6,12 @@ Read docs/plan/README.md first: the lines of a lesson and the rules for every le
 ## What differs from topics 1 to 14
 
 - **Build** names a stage build in builds/ssf/: ssf-12, ssf-24, ssf-36, ssf-48, ssf-60, ssf-70, ssf-80, ssf-92, ssf-95. A name without "ssf-" is a practice build of the Elementalist.
-- A number in brackets is from the engine on 26/12/2026. It was read on the proof stage of level 24 (tools/ssf/proof-stage.lua) or on builds/source/ssf-level95.xml.
-- "(test)" marks an input that no engine run has tried yet, because its stage build did not exist. The nine builds exist since step 22. Step 23 tries every one on the real stage builds, changes an input that moves no number, and writes the numbers in.
+- A number in brackets is from the engine on 27/12/2026, on the stage build that the lesson names. "v2" is the input and the number of version 2. `npm run answers` works each number out again when you build the lesson, so write the place of the number, not the number.
+- Step 23 tried every input of the 33 lessons. An input that moved no number, or that showed an answer too early, has changed. "What step 23 changed" below has the list.
+- A lesson here can have up to 300 words, because each question has the numbers of two versions.
 - No question asks for a price. Question 3 of a craft lesson is the three-way choice: craft now, farm first, or wear something else.
 - "Know first" can name a lesson of topics 1 to 14. He does part 1 before this section.
-- A fact about the game that the engine does not hold needs its poedb page in **Sources**. "(confirm)" marks a fact that the builder must read on that page before the lesson says it.
+- A fact about the game that the engine does not hold needs its poedb page in **Sources**. Step 23 read each page on 27/12/2026. "Facts that step 23 read on poedb" below has them. Read the page again when you build the lesson.
 
 ## What the engine showed on 26/12/2026
 
@@ -20,7 +21,7 @@ Read docs/plan/README.md first: the lines of a lesson and the rules for every le
 - What each piece holds, as the change in the damage of all weapons: no wand -61.8%; the wand without "+1 to Level of all Minion Skill Gems" -8.1%; without "Minions deal 60% increased Damage" -14.8%; no belt -22.0% (chance to poison 50%); one Ghastly Eye Jewel less -12.5% (chance 78%); gem quality 0 -11.1% (16 weapons); gem level 16 -27.5%; gem level 1 -85.4% (8 weapons).
 - Gems: Chance to Poison in place of Pierce +15.6%. Vile Toxins off -6.2%. Vile Toxins and Pierce off -17.3%. Minion Damage in place of Vile Toxins shows +30.6%: PoB does not know how many poisons the enemy has. Find that option first.
 - Defence: no Bone Offering: block 64% and 36%, effective hit pool -41.9%. No shield -63.4%. No Purity of Elements: fire resistance 63%, lowest elemental maximum hit 25,971 from 43,286. No body armour -29.3%.
-- Level 24, proof stage: life 922, resistances 75/75/73. Three Sentinels of Absolution with Hit DPS 302.5 each, at gem level 5. Without the helmet: gem level 4 and 236.8.
+- ssf-24: life 922, resistances 73/75/75. Three Sentinels of Absolution with Hit DPS 607.4 each, at gem level 5. Without the prefix of the helmet: gem level 4 and 476.8. Without the helmet: 461.1, because its socket colours go too.
 - Odds of "+1 to Level of all Minion Skill Gems" with one Orb of Alteration: Iron Hat 1 in 54 at item level 14 and 1 in 92 at 24; Iron Circlet 1 in 62 and 1 in 108. On a helmet the prefix needs item level 14 and has weight 250. On a wand and on a spirit shield it needs item level 60 and has weight 400.
 
 ## What the builders must add to the engine
@@ -28,8 +29,13 @@ Read docs/plan/README.md first: the lines of a lesson and the rules for every le
 - `minion`: done in step 21. A text can say {base.minion.combinedDps}. engine.lua lists the fields.
 - `odds`: the chance of one modifier from one try of a method, and the average count of the currency. Done in step 21 for the Orb of Transmutation, Alteration and Augmentation, the Regal Orb, the Chaos Orb, the Orb of Alchemy and every essence. It works for jewels and flasks. A small cluster jewel (lesson S4.7) still needs its enchantment in the item, because the enchantment changes the weights.
 - `source`: each item of a stage build names its source. tools/ssf/check.lua stops an item without one, and an item level that the stage cannot reach. Done in step 22.
-- An Animate Guardian with the item set that its gem names, and a spectre by its name (lessons S3.6 and S5.4).
-- The count of points that differ between two trees of builds/source/ssf-guide.xml (lesson S3.5).
+- Done in step 23, and engine.lua says how each works:
+  - `["minionSkill", "Absolution"]` chooses the skill that the minions use. A new minion gem starts on the first skill of its minion (lesson S1.4).
+  - `["treeDiff", "builds/ssf/ssf-70.xml"]` reads the points that leave and the new points against another build, with the ascendancy points apart (lesson S3.5).
+  - `["guardian", "Leer Cast, Festival Mask"]` gives the Animate Guardian an item set of its own. PoB counts its items for the other minions (lessons S3.6 and S5.4). Before this change the guardian of a stage build wears her item set, which is the default of PoB.
+  - `["flaskOn", "Flask 3"]` ticks a flask. The flasks of the stage builds have no tick (lesson S4.8).
+  - `odds` and `pool` take the type of a cluster jewel in place of an influence: "affliction_armour" (lesson S4.7).
+- A spectre by its name is not needed: ssf-92 names its Carnage Chieftain, and Raise Spectre as the main skill shows its rows. "Raise Spectre: Enable buffs" moves no number there. The buff of the spectre is the option "Minions use Frenzy Charges".
 
 ## Facts of patch 3.30 that the plan uses
 
@@ -37,7 +43,7 @@ Each line has its source. Read the page again when you build the lesson.
 
 - Skills: the 3.30 notes change nothing in Animate Weapon, Absolution, Summon Raging Spirit, Raise Zombie, Raise Spectre, Animate Guardian, Herald of Purity, poison, wither or the Necromancer. Stone Golem gives less. A Bone Helmet has "Minions deal (20-30)% increased Damage". Source: poedb, Version 3.30.0.
 - Animate Weapon of Ranged Arms: tags Duration, Minion, Spell, Physical. It animates a ranged weapon item or a Lingering Blade. 5 to 14 weapons by gem level, and quality gives up to 2 more. Source: poedb, Animate Weapon of Ranged Arms.
-- A transfigured gem comes from the Divine Font of the Labyrinth: it changes a gem into a transfigured version. Source: poedb, Divine Font. (confirm) which Labyrinth, and how many uses.
+- A transfigured gem comes from the Divine Font of the Labyrinth. One of its options is "Transform a non-Transfigured Skill Gem to a Transfigured version". The Normal Labyrinth gives 1 craft with 2 options, the Cruel 1 with 3, the Merciless 1 with 4 and the Eternal 2 with 4. poedb does not say in which Labyrinth this option can come, so a lesson says only: look at the font after each Labyrinth. Source: poedb, Divine Font and Transfigured Gems.
 - Drops: from Act 6, magic and rare items have an Item Tier from 2 to 5. The tier changes the tier of the modifiers, the base level, the quality and the sockets. Source: poedb, Version 3.30.0.
 - Vendor recipes in 3.30: two rare items with the same name give a Chaos Orb, and three give an Exalted Orb. One normal, one magic, one rare and one unique item of one base type give one Orb of Chance. No vendor sells an Orb of Chance. Source: poedb, Version 3.30.0.
 - Crafting bench in 3.30: an option that cost an Orb of Chance costs an Orb of Alteration. The recipes for meta-modifiers are in Nightmare Maps. Four new meta-modifiers protect one or two prefixes or suffixes. Source: poedb, Version 3.30.0.
@@ -48,11 +54,34 @@ Each line has its source. Read the page again when you build the lesson.
 - The guide levels with Summon Raging Spirit to the end of Act 1, then Absolution, and changes to Animate Weapon of Ranged Arms near level 80. Its notes say: gem level matters more than quality for a minion gem, but quality gives Animate Weapon two more weapons; all Ghastly Eye Jewels need chance to poison; do not use the Animate Guardian below gem level 15. Source: builds/source/ssf-guide.xml, Notes.
 - The league content of 3.30 (Fates, Viscera and the Wickerman) gives lasting bonuses to a character. No stage build uses it, so that a later patch does not break the builds. Lesson S3.7 names it as a source. Source: poedb, Version 3.30.0.
 
+## Facts that step 23 read on poedb (27/12/2026)
+
+- Quests: Summon Raging Spirit is a Witch's reward of "Breaking Some Eggs". Nessa has Absolution for a Witch after "The Siren's Cadence". Raise Spectre is a reward of "Sever the Right Hand". Chance to Poison is a Witch's reward of "Mercy Mission", and Nessa does not have it for a Witch. Source: the table "Quest" on the page of each gem.
+- Vendor recipes: an Iron Ring and a blue skill gem give a Sapphire Ring (red: Ruby, green: Topaz). Nessa gives 1 Orb of Alteration for 4 Orbs of Augmentation. A Bestiary recipe gives 2 Orbs of Regret. Source: poedb, Vendor recipe system.
+- Merveil, the Siren deals cold damage. Source: poedb, Merveil, the Siren.
+- One Orb of Regret gives one passive skill refund point. Source: poedb, Orb of Regret.
+- Crafting bench, as "line: cost, the place that the column Unlock names". Source: poedb, Crafting Bench.
+  - +(16-20)% to one resistance: 1 Orb of Transmutation, from the start. +(21-28)%: 1 Orb of Alchemy, The Belly of the Beast Level 2. +(29-35)%: 3 Chaos Orbs, Doedre's Cesspool.
+  - Five linked sockets: 150 Orbs of Fusing, "Excavation". Six: 1,500 Orbs of Fusing, "Port". The page says that socket recipes are in the Azurite Mine, and that other recipes are in areas of the story and in maps.
+  - "Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown": 3 Chaos Orbs, The Refinery. It is not an unveil.
+  - "Minions deal increased Damage" on a one-hand weapon: (25-34)% for 4 Orbs of Augmentation, The Lunaris Temple Level 2. (35-44)% for 2 Orbs of Alchemy, "Fields". (45-54)% for 4 Chaos Orbs, "Armoury".
+  - "Minions have (11-15)% increased maximum Life" on a shield or ring: 4 Orbs of Augmentation, The Lunaris Temple Level 2.
+- The Carnage Chieftain is in The Old Fields, and its skill gives Frenzy Charges. Source: poedb, Carnage Chieftain.
+- poewiki.net does not answer a script from the cloud session. Use poedb.
+
+## What step 23 changed
+
+- The Sentinel numbers are those of its skill Absolution: 607.4 on ssf-24, not 302.5.
+- Another build, because the first one could not show the number: S2.6 (the gem level on ssf-95), S3.4 (only ssf-95 has Vile Toxins), S4.1 (a Bone Helmet needs level 73), S4.5, S4.6 (only ssf-95 has Eldritch implicit modifiers).
+- An input that moved no number: a shield base type with more block (she is at the cap of 75%), so S4.3 is about the cap. "Raise Spectre: Enable buffs", so S3.6 uses "Minions use Frenzy Charges". The flasks had no tick, so S4.8 ticks one.
+- A claim that the engine did not hold: Mindless Aggression gives less damage than Commander of Darkness on ssf-36 (S2.4). Pierce off shows -11.1% (S3.4). With 8 poisons, Minion Damage still shows 4.0% more than Vile Toxins (S3.4). The respec at level 80 is 8 points and 2 ascendancy points, not 18 (S3.5). The wand of S4.2 with the prefix alone is worse than the wand that ssf-80 wears.
+- The trigger line needs no unveil from Betrayal: its recipe is in The Refinery (S4.2).
+
 ## What the stage builds showed (step 22)
 
 `BUILD=ssf-36 bash tools/engine/run.sh tools/engine/worth.lua` takes one gem, item or point away at a time. The damage is that of all minions. builds/README.md has the eight numbers of each stage and the source of every item.
 
-- **The skill of the Sentinel.** A Sentinel of Absolution has three skills in PoB: Default Attack, Absolution and Empowered Absolution. PoB starts on Default Attack, which is the wrong one. The stage builds choose Absolution. The numbers 302.5 and 236.8 above, and "+27.7%" for one gem level, come from Default Attack. On ssf-24 one Sentinel has 607.4, and three have 1,822. Step 23 works these lines out again.
+- **The skill of the Sentinel.** A Sentinel of Absolution has three skills in PoB: Default Attack, Absolution and Empowered Absolution. PoB starts on Default Attack, which is the wrong one. The stage builds choose Absolution. On ssf-24 one Sentinel has 607.4, and three have 1,822. One gem level, from 4 to 5, gives +27.4%.
 - ssf-12: Chance to Poison -24.0%, shield: effective hit pool -16.5%.
 - ssf-24: wand -25.4%, Minion Damage -25.2%, helmet -24.1%, shield: effective hit pool -18.7%.
 - ssf-36: Physical to Lightning -25.8%, wand -18.7%, helmet -18.3%.
