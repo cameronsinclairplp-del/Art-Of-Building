@@ -1,0 +1,618 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.1",
+ "topic": "S4",
+ "title": "A helmet with minion gem levels",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "c73": {
+   "do": [
+    [
+     "pool",
+     "Bone Helmet",
+     73,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "c75": {
+   "do": [
+    [
+     "pool",
+     "Bone Helmet",
+     75,
+     "Prefix",
+     "+2 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "one": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+107 to maximum Life",
+     ""
+    ],
+    [
+     "setLine",
+     "Helmet",
+     "+33% to Fire Resistance",
+     ""
+    ],
+    [
+     "setLine",
+     "Helmet",
+     "to Intelligence",
+     ""
+    ]
+   ]
+  },
+  "regal": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+33% to Fire Resistance",
+     ""
+    ],
+    [
+     "setLine",
+     "Helmet",
+     "to Intelligence",
+     ""
+    ]
+   ]
+  },
+  "bench": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+33% to Fire Resistance",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Make the rare line first, on a magic item. Then a Regal Orb and the bench fill the rest.",
+  "more": [
+   "The rare line is “+1 to Level of all Minion Skill Gems”. Orbs of Alteration bring it.",
+   "A Regal Orb makes the magic helmet rare, and it adds one more line.",
+   "The bench then adds one line that you choose.",
+   "The base type can give a line too. A Bone Helmet has minion damage."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Her helmet, one step at a time",
+  "intro": "Go through the craft, and read what each step gives. The base type is the one of her own helmet.",
+  "alt": "One control with the four steps of the craft. Four tiles show the damage of all Animated Weapons, life, Intelligence and the Intelligence that she needs.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The craft so far",
+    "options": [
+     {
+      "label": "No helmet",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ],
+      "say": "The gem is one level lower, and she has one Animated Weapon less."
+     },
+     {
+      "label": "Orbs of Alteration",
+      "do": [
+       [
+        "setLine",
+        "Helmet",
+        "+107 to maximum Life",
+        ""
+       ],
+       [
+        "setLine",
+        "Helmet",
+        "+33% to Fire Resistance",
+        ""
+       ],
+       [
+        "setLine",
+        "Helmet",
+        "to Intelligence",
+        ""
+       ]
+      ],
+      "say": "The prefix is there. All of the damage comes from this step."
+     },
+     {
+      "label": "Regal Orb",
+      "do": [
+       [
+        "setLine",
+        "Helmet",
+        "+33% to Fire Resistance",
+        ""
+       ],
+       [
+        "setLine",
+        "Helmet",
+        "to Intelligence",
+        ""
+       ]
+      ],
+      "say": "The helmet is rare now, with one more line. Here it is life. In the game, chance chooses the line."
+     },
+     {
+      "label": "Crafting bench",
+      "do": [
+       [
+        "setLine",
+        "Helmet",
+        "+33% to Fire Resistance",
+        ""
+       ]
+      ],
+      "say": "The bench adds Intelligence. Now she has as much as her gems and items need."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all Animated Weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Life",
+    "stat": "life"
+   },
+   {
+    "label": "Intelligence",
+    "stat": "int"
+   },
+   {
+    "label": "Intelligence that she needs",
+    "stat": "intNeeded"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two tiers of the gem prefix, and the room for the bench",
+  "lines": [
+   "At item level 73, {c73.pool.count} prefixes can come on a Bone Helmet. +1 is {c73.pool.share|2}% of the list.",
+   "+2 can come from item level 75. It is {c75.pool.share|2}% of the list there.",
+   "After a Regal Orb she has {regal.int} Intelligence, and she needs {regal.intNeeded}. The bench lifts it to {bench.int}."
+  ],
+  "result": "The orbs bring the line that the bench cannot give. The bench repairs what is missing."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-80.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Total DPS inc. Poison under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Total DPS inc. Poison of one Animated Weapon",
+    "number": "base.minion.combinedDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number of tries that the calculator shows. The per cent beside it is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Bone Helmet",
+         73,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Bone Helmet",
+         73,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Orbs of Alteration does “+1 to Level of all Minion Skill Gems” need on average, on a Bone Helmet of item level 73?",
+     "steps": [
+      "Open [the calculator: Bone Helmet, item level 73](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "The Orb of Alteration and the prefix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "One Orb of Alteration gives the prefix in {now.odds.chance|2}% of the tries: {now.odds.tries|0} orbs on average. A Bone Helmet needs level 73, so its item level is high, and {now.pool.count} prefixes can come on it. The Iron Hat of level 14 had a short list and needed far fewer orbs. The tool can show a few tries more, and the page passes 15%."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Chaos Orb",
+         "Bone Helmet",
+         84,
+         "Prefix",
+         [
+          "+1 to Level of all Minion Skill Gems",
+          "+2 to Level of all Minion Skill Gems"
+         ]
+        ]
+       ]
+      }
+     },
+     "ask": "A rare Bone Helmet has item level 84. How many Chaos Orbs does the prefix “to Level of all Minion Skill Gems” need on average, with +1 or +2?",
+     "steps": [
+      "Open [the calculator: rare Bone Helmet, item level 84](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "The Chaos Orb and the prefix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "One Chaos Orb gives the prefix in {now.odds.chance|2}% of the tries: {now.odds.tries|0} orbs on average. A Chaos Orb gives a rare item new modifiers, and a rare item can have three prefixes. So it needs fewer tries than an Orb of Alteration. But the other lines come by chance, and all of them change with each try. The tool can show a few tries more, and the page passes 15%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the number of one Animated Weapon with the new helmet, and not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "base",
+         "Helmet",
+         "Bone Helmet"
+        ]
+       ]
+      }
+     },
+     "ask": "Give her helmet the base type Bone Helmet, with the same lines. What does the Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Double-click the helmet, Still Brow, and click “Edit...”.",
+      "Change “Magistrate Crown” to “Bone Helmet”.",
+      "Delete the line that starts with “LevelReq”.",
+      "Add this line at the end: “Minions deal 25% increased Damage”. Save, and wear it.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "One weapon dealt {base.minion.combinedDps} before. Check that the base type is Bone Helmet, and that the new line is there.",
+     "why": "One Animated Weapon goes from {base.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % base.minion.combinedDps} more. The other lines of the helmet are the same. The gain is the implicit modifier of the Bone Helmet, “Minions deal (20-30)% increased Damage”. No orb pays for it, because it comes with the base type. So choose the base type before the first orb."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "base",
+         "Helmet",
+         "Bone Helmet"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Give her helmet the base type Bone Helmet, with the same lines. What does the Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Double-click the helmet, Still Brow, and click “Edit...”.",
+      "Change “Praetor Crown” to “Bone Helmet”.",
+      "Delete the line that starts with “LevelReq”.",
+      "Add this line at the end: “Minions deal 25% increased Damage”. Save, and wear it.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "One weapon dealt {before.minion.combinedDps} before. Check that the base type is Bone Helmet, and that the new line is there.",
+     "why": "One Animated Weapon goes from {before.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % before.minion.combinedDps} more. The other lines of the helmet are the same. The gain is the implicit modifier of the Bone Helmet, “Minions deal (20-30)% increased Damage”. No orb pays for it, because it comes with the base type. So choose the base type before the first orb."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Give the cost in orbs and the gain in PoB.",
+   "guide": "I craft the Bone Helmet now, farm first or keep her helmet, because…",
+   "versions": [
+    {
+     "runs": {
+      "bone": {
+       "do": [
+        [
+         "base",
+         "Helmet",
+         "Bone Helmet"
+        ]
+       ]
+      },
+      "low": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Iron Hat",
+         14,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      },
+      "alt": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Bone Helmet",
+         73,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "She is level 80. A white Bone Helmet of item level 73 dropped. Does she craft it now, farm first, or keep her helmet?",
+     "steps": [
+      "Open [the emulator: Bone Helmet, item level 73](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6Im5vcm1hbCIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D). Use an Orb of Transmutation on the item once.",
+      "Use Orbs of Alteration until the prefix comes. Count your clicks.",
+      "Use a Regal Orb. Look at the line that it adds.",
+      "Compare your count with the average of question 1. Then take the gain from question 2."
+     ],
+     "key": "The cost: {alt.odds.tries|0} Orbs of Alteration on average for the prefix, then one Regal Orb and one bench line. When this lesson was written, the calculator gave 1 out of 264 tries. The bench line “+(21-25) to Intelligence” costs 2 Orbs of Alchemy, and its recipe lies in The Western Forest. His own count from the emulator is random, so it can be far from the average. The gain: one Animated Weapon goes from {base.minion.combinedDps} to {bone.minion.combinedDps}, which is {bone.minion.combinedDps % base.minion.combinedDps} more. Her helmet has the same prefix already, so only the base type gives something new. Each of the three can be right. Craft now: she has the orbs, and no cheaper need is open. Farm first: she has too few orbs, so the white helmet waits in her stash. Keep her helmet: the gain is small, and the wand or the jewels need the same orbs. A new character on an Iron Hat of item level 14 pays only {low.odds.tries|0} orbs for the same prefix. A full answer names the cost in orbs, the gain in PoB and one of the three. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give a reason, and use both numbers of tries. A smaller number of tries alone is not a reason.",
+   "versions": [
+    {
+     "runs": {
+      "alt": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Bone Helmet",
+         73,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      },
+      "ch": {
+       "do": [
+        [
+         "odds",
+         "Chaos Orb",
+         "Bone Helmet",
+         73,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "On the same Bone Helmet, a Chaos Orb needs fewer tries than an Orb of Alteration. Why does this lesson still use Orbs of Alteration?",
+     "steps": [
+      "Open [the calculator with the Chaos Orb](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read “Success chance”.",
+      "Open [the calculator with the Orb of Alteration](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read it there too.",
+      "Count the lines that a magic item can have. Then count the lines of a rare item.",
+      "Think of the last two steps of the craft: the Regal Orb and the bench."
+     ],
+     "key": "A Chaos Orb needs {ch.odds.tries|0} tries on average, and an Orb of Alteration needs {alt.odds.tries|0}. The first reason is the room on the item. A magic item has one prefix and one suffix at most. So after the Regal Orb there is still room for the bench line. A Chaos Orb fills a rare item with four to six lines at once. The prefix can come with three bad lines, and the item can be full. The second reason is the stock. The two orbs are two different currencies, and a count of one says nothing about the other. She must look at her own stash: how many of each does she have, and what else needs them? A full answer names the open room for the bench, or the control over the other lines. It also says that the two counts are different orbs. An answer that uses Chaos Orbs is right too, when her stash has many of them and she accepts the lines that come."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Say yes or no, with the cost in orbs and the gain in PoB. Do not use the odds of +1.",
+   "versions": [
+    {
+     "runs": {
+      "alt": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Bone Helmet",
+         75,
+         "Prefix",
+         "+2 to Level of all Minion Skill Gems"
+        ]
+       ]
+      },
+      "two": {
+       "do": [
+        [
+         "base",
+         "Helmet",
+         "Bone Helmet"
+        ],
+        [
+         "setLine",
+         "Helmet",
+         "+1 to Level of all Minion Skill Gems",
+         "+2 to Level of all Minion Skill Gems"
+        ]
+       ]
+      },
+      "bone": {
+       "do": [
+        [
+         "base",
+         "Helmet",
+         "Bone Helmet"
+        ]
+       ]
+      }
+     },
+     "ask": "From item level 75, “+2 to Level of all Minion Skill Gems” can come on a Bone Helmet. Does an SSF player craft it?",
+     "steps": [
+      "Open [the calculator for +2, item level 75](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3NSwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjoxLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read the number of tries.",
+      "In PoB, open the Bone Helmet of question 2 with “Edit...”.",
+      "Change “+1” to “+2” in the line for minion gems. Save, and wear it.",
+      "Read Total DPS inc. Poison under “Minion:”. Compare it with question 2."
+     ],
+     "key": "No, not with Orbs of Alteration. The line needs {alt.odds.tries|0} orbs on average. When this lesson was written, the calculator gave 1 out of 2,722 tries. That is about ten times the cost of +1, because its weight is 25 and the weight of +1 is 250. The gain: one Animated Weapon goes from {bone.minion.combinedDps} with +1 to {two.minion.combinedDps} with +2, which is {two.minion.combinedDps % bone.minion.combinedDps} more. So she takes +1, stops there, and spends the next orbs on another slot. While she rolls for +1 on a helmet of item level 75 or higher, +2 can come by luck. Then she keeps it. A full answer has the count of orbs, the gain and a clear no. A yes passes too, with a reason that holds against ten times the cost. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Keep one helmet of a low item level in your stash for your next character. Look for the white base types with a line for your build.",
+  "rule": "Choose the base type first. Roll the line that the bench cannot give. Then let the bench repair the rest."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier, and the number of question 1"
+  },
+  {
+   "number": "2",
+   "from": "The text of the modifier, the number of question 2, and poedb, Crafting Bench: 2 Orbs of Alchemy"
+  },
+  {
+   "number": "14",
+   "from": "The first item level at which the prefix can come on a helmet: PoB src/Data/ModExplicit.lua"
+  },
+  {
+   "number": "15",
+   "from": "docs/SSF.md: a cost in materials passes within 15%"
+  },
+  {
+   "number": "20",
+   "from": "poedb, Bone Helmet: Minions deal (20—30)% increased Damage"
+  },
+  {
+   "number": "21",
+   "from": "poedb, Crafting Bench: +(21—25) to Intelligence, for 2 Orbs of Alchemy, The Western Forest"
+  },
+  {
+   "number": "25",
+   "from": "The middle of (20-30)%, which PoB gives a Bone Helmet. The weight of +2 in PoB src/Data/ModExplicit.lua. The top of the bench line"
+  },
+  {
+   "number": "30",
+   "from": "poedb, Bone Helmet: Minions deal (20—30)% increased Damage"
+  },
+  {
+   "number": "73",
+   "from": "poedb, Bone Helmet: it needs level 73"
+  },
+  {
+   "number": "75",
+   "from": "PoB src/Data/ModExplicit.lua: +2 can come from item level 75"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "84",
+   "from": "The item level of version 2: a drop in high maps"
+  },
+  {
+   "number": "250",
+   "from": "PoB src/Data/ModExplicit.lua: the weight of +1"
+  },
+  {
+   "number": "264",
+   "from": "Craft of Exile calculator on 27 December 2026: Bone Helmet, item level 73, Orb of Alteration"
+  },
+  {
+   "number": "2,722",
+   "from": "Craft of Exile calculator on 27 December 2026: Bone Helmet, item level 75, Orb of Alteration, tier 1"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Bone Helmet",
+   "url": "https://poedb.tw/us/Bone_Helmet"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Regal Orb",
+   "url": "https://poedb.tw/us/Regal_Orb"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Bone Helmet",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/BoneHelm.webp",
+   "alt": "The item base Bone Helmet"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "The currency Chaos Orb"
+  },
+  {
+   "name": "Regal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
+   "alt": "The currency Regal Orb"
+  }
+ ]
+}
