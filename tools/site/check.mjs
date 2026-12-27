@@ -43,7 +43,7 @@ if (CONTENT === join(ROOT, 'content')) {
   for (const [name, change] of [['only four questions', c => c.pop()], ['a question from a lesson that is not live', c => { c[0].from = '9.9'; }], ['a lesson without a question', c => { c.find(x => x.lessons.length > 1).lessons.shift(); }], ['question 3, which Claude marks', c => { c[0].question = 3; }]]) { const p = broken(change); if (!p.length) report('the gate', [`it does not stop a topic check with ${name}`]); else console.log(`  stopped: a topic check with ${name} -> ${p[0]}`); }
   for (const t of topics) if (!t.check && t.lessons.every((_, i) => ids.includes(`${t.id}.${i + 1}`))) console.log(`to do: all lessons of topic ${t.id} are live, and it has no topic check yet`);
   // A check of an SSF topic works the same way.
-  { const s = structuredClone(course().ssf.topics[0]), all = s.lessons.map((_, i) => `${s.id}.${i + 1}`); s.check = all.map(id => ({from: id, question: 1, lessons: [id]}));
+  { const s = structuredClone(course().ssf.topics[0]), all = s.lessons.map((_, i) => `${s.id}.${i + 1}`); s.check = all.slice(0, 5).map((id, i) => ({from: id, question: 1, lessons: i < 4 ? [id] : all.slice(4)})); // five questions for all lessons of the topic
     if (checkProblems(all, [s]).length) report('the gate', [`it stops a good check of topic ${s.id}: ${checkProblems(all, [s])[0]}`]);
     s.check[0].from = '1.1'; const p = checkProblems([...all, '1.1'], [s]); if (!p.length) report('the gate', ['it does not stop a check of an SSF topic with a question of topic 1']); else console.log(`  stopped: a check of an SSF topic with a question of topic 1 -> ${p[0]}`); }
   const page = join(ROOT, 'docs/config-coverage.md');
