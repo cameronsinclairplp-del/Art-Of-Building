@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section is on the site with its five topics and its first two lessons, S2.2 and S4.2. Its other lessons come in steps 24 to 27. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topic S1 with its check, lessons S2.1 to S2.4, and S4.2. Its other lessons come in steps 25 to 27. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -21,11 +21,12 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
+7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names, then S2.1 to S2.4.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 24: topic S1 (five lessons), and lessons S2.1, S2.3 and S2.4.
+Step 25: lessons S2.5 to S2.7 (three), topic S3 (seven lessons), and case study SC1.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
@@ -37,7 +38,8 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 24: all of its lessons and the check of topic S1 are done. What is left: the finish line.
+Step 25 has not started. Topic S1 with its check and S2.1 to S2.4 are live. First lesson: S2.5. After S2.7, add the check of topic S2.
+SC1 needs the three case builds in builds/ssf-cases/, and that folder does not exist yet. A Cowork session with the learner's own Chrome must save them. If they are not there, step 25 leaves SC1 out and writes that here.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
@@ -106,6 +108,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 21: the base of the SSF section: the readings `minion` and `odds`, the section in the site with its colours, words and "My SSF plan", and a check that stops trade in it.
 - Step 22: the nine stage builds of the SSF course character, their check, their table with a source for every item, and the list of options with their home lessons.
 - Step 23: every input of the 33 SSF lessons tested in the engine, each poedb fact read, the gold lessons S2.2 and S4.2 live, and their two forms in docs/PATTERNS.md.
+- Step 24: topic S1 (S1.1 to S1.5) with its check, and lessons S2.1, S2.3 and S2.4. Nothing is held, and no check changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -328,3 +331,9 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 27/12/2026, step 23: in S4.2, questions 3 and 4 are all in PoB, and the tools are in questions 1 and 5. A step with a link takes the build code off the card, and question 4 needs the code of the level 92 build.
 - 27/12/2026, step 23: in S4.2 her own wand beats the craft at level 80 (the craft is 7% below it). The key says so, and "keep her wand" is a right answer. The lesson stays, because the three-way choice needs a case where the craft loses.
 - 27/12/2026, step 23: the written questions of both gold lessons have one version, as in lesson 11.1. The second stage of the plan (v2) is in questions 1 and 2 and in question 4 of S4.2.
+- 27/12/2026, step 24: all ten items of the level 36 Elementalist are unique items of item level 80 or more. So S1.1 says that a self-found Witch cannot have any of them at that level.
+- 27/12/2026, step 24: poedb lists no quest and no vendor of Acts 1 and 2 with Physical to Lightning for a Witch. S1.4 names Siosa in Act 3 as her source. tools/ssf/defs.lua says "Intruders in Black" for this gem, and no lesson uses that.
+- 27/12/2026, step 24: S1.4 does not say in which Labyrinth the Divine Font offers a transfigured gem, because poedb does not say it.
+- 27/12/2026, step 24: S1.5 question 1 reads Mana Regen, because the mana cost of levels 36 and 70 is too close for two versions. The bench has no line for chaos resistance alone, so its source there is an Amethyst Ring.
+- 27/12/2026, step 24: in S2.3 question 5 the Elementalist loses the lightning line of her belt. Almost all her items have an open suffix, so the question of the plan had no wrong answer.
+- 27/12/2026, step 24: in S2.4 a notable leaves only when its small point leaves too (point 5415 for Commander of Darkness, 54279 for Liege of the Primordial). A click on the notable alone gives a tree with three points. At level 36, Bastion of Elements gives the Elementalist 89% more Effective Hit Pool, so it is the strong answer of question 5.
