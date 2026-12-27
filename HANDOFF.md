@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topics S1, S2 and S3 with their checks, and S4.2. Its other lessons come in steps 26 and 27. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topics S1 to S4 with their checks. Topic S5 comes in step 27. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -21,14 +21,14 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
-7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names. Then the same with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3.
+7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names. Then the same with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 26: topic S4, lessons S4.1 and S4.3 to S4.8 (seven), and case study SC2.
+Step 27: topic S5 (S5.1 to S5.6, six lessons), case study SC3, and the five decks S1 to S5.
 - Model: Opus 5.6
-- Effort: Medium
+- Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -38,8 +38,8 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 26 is running. Done in it: S4.1, S4.3, S4.4, S4.5, S4.6, S4.7, S4.8.
-SC1 is left out: it needs the three case builds in builds/ssf-cases/, and that folder does not exist. A Cowork session with the learner's own Chrome must save them. If they are not there, step 26 leaves SC2 out too and writes that here. A later step makes the case studies when the builds are there.
+Step 26 is finished. Nothing is held.
+SC1 and SC2 are left out: they need the three case builds in builds/ssf-cases/, and that folder does not exist. A Cowork session with the learner's own Chrome must save them. If they are not there, step 27 leaves SC3 out too and writes that here. A later step makes the case studies when the builds are there.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
@@ -110,6 +110,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 23: every input of the 33 SSF lessons tested in the engine, each poedb fact read, the gold lessons S2.2 and S4.2 live, and their two forms in docs/PATTERNS.md.
 - Step 24: topic S1 (S1.1 to S1.5) with its check, and lessons S2.1, S2.3 and S2.4. Nothing is held, and no check changed.
 - Step 25: lessons S2.5 to S2.7, the check of topic S2, topic S3 (S3.1 to S3.7) and its check. SC1 is not made, because its build is not in the repo. Nothing is held, and no check changed.
+- Step 26: lessons S4.1 and S4.3 to S4.8, and the check of topic S4. SC2 is not made, because its build is not in the repo. Nothing is held, and no check changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -170,6 +171,8 @@ No fault of docs/test-report.md is open. These things could not be tested in a c
 7. Craft of Exile in the SSF lessons: the tries in the keys are from 27/12/2026.
 8. poedb does not say in which Labyrinth the Divine Font can offer to change a gem into its other form. Lesson S1.4 of the plan names the font without a Labyrinth.
 9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs.
+10. In step 26 the walk said once "S4.7 light: the text for Claude has no ...": the copied text was empty. The same walk passed three times after it, with the same lesson. The windows share one clipboard, so look there first.
+11. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and "Active" beside a flask (S4.8).
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
@@ -345,3 +348,11 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 27/12/2026, step 25: S2.6 question 1, version 2 asks for "+2 ... on a helmet", item level 75. S3.1 question 4 asks about the two ticks, because the tree question is in S3.5. In S3.1 question 5, the Elementalist uses the transfigured gem at level 36 and the normal one at level 70, the opposite of the plan.
 - 27/12/2026, step 25: S3.3 question 5 changes three jewels that the level 92 build already wears, and not new ones. The chance then goes 79%, 92%, 100%. S3.2 question 5 reads DoT DPS of case study 10.
 - 27/12/2026, step 25: S3.7 has a diagram with one piece of the level 95 build at a time, because the site has no view that joins a need to a content. S3.5 has a diagram with the count of leaving points, because no view lays two trees over each other.
+- 27/12/2026, step 26: a base type changes in PoB with "Edit...": the new name, and the implicit modifier as a line. The engine gave the same number for the text and for the change `base`.
+- 27/12/2026, step 26: version 2 of question 1 in S4.1 and S4.4 uses a Chaos Orb on a rare item. The versions of the plan were less than 15% apart.
+- 27/12/2026, step 26: S4.5 question 3 is new. The plan asked for an essence with a resistance on a ring, and there is none: on a ring those essences give damage. The lesson uses an Essence of Sorrow, and shows that Ring 1 holds the gem Despair in its socket. PoB still counts that gem after the ring is gone, so the learner unticks it.
+- 27/12/2026, step 26: PoB counts a sixth gem even without a sixth link. So S4.6 takes Pierce off to show five links.
+- 27/12/2026, step 26: S4.8 question 3 counts every tier of the flask suffix: 1 out of 29 in the engine, 1 out of 30 on Craft of Exile. The 1 in 86 of the plan is one tier. S4.8 defines "Flask".
+- 27/12/2026, step 26: the diagram of S4.7 has one control, the item level, because one position cannot join the type of a cluster jewel from a second control.
+- 27/12/2026, step 26: Craft of Exile against the engine: poison line on a Ghastly Eye Jewel 1 out of 80 (81), with a Chaos Orb 36 (35), Enduring Composure 57 and 72 (56 and 74), Life from Death 23 and 28 (22 and 26), Cobalt Jewel 102 (100), life essence with a block line 6 (5.3). All are inside 15%.
+- 27/12/2026, step 26: the check of topic S4 has S4.2 question 1, S4.3 question 2, S4.4 question 2, S4.5 question 2 and S4.7 question 2. S4.6 stands with S4.3, and S4.8 with S4.7.

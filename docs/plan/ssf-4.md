@@ -11,7 +11,7 @@ Know first: S2.2, 10.2, 10.4.
 Terms: none.
 Diagram: the helmet in three states: magic with the prefix, rare after a Regal Orb, rare with a bench line.
 Example: "+1 to Level of all Minion Skill Gems": weight 250 from item level 14. "+2" needs item level 75 and has weight 25.
-Q1 Find: the odds of "+1" with one Orb of Alteration on a Bone Helmet of item level 73 (0.391%, 1 in 256); v2 item level 84 (0.353%, 1 in 283). Why: a high item level costs more.
+Q1 Find: the odds of "+1" with one Orb of Alteration on a Bone Helmet of item level 73 (0.391%, 1 in 256); v2 a Chaos Orb on a rare one at item level 84 (step 26: a version by item level was within 15% of the first). Why: a high item level costs more.
 Q2 Change: put her helmet's lines on a Bone Helmet; read the damage of all weapons (256,576, +5.1%); v2 ssf-92 (442,557, +5.5%). Why: step 4. The gain is the implicit modifier.
 Q3 Compare: craft on a helmet of item level 14 again (1 in 54), farm a Bone Helmet (level 73, 1 in 256), or keep her helmet? Why: the three-way choice.
 Q4 Explain: a Chaos Orb has 1 in 81 for this prefix on the Bone Helmet. Why do Orbs of Alteration still win? Why: 10.2: she has more of them, and a rare item leaves no room for the bench.
@@ -59,7 +59,7 @@ Know first: 11.2, S3.3.
 Terms: none.
 Diagram: the suffixes of a Ghastly Eye Jewel as blocks. He marks lines, and the odds show.
 Example: ssf-95: one jewel less: chance to poison 78%, damage of all weapons -12.5%.
-Q1 Find: the item level that "Minions have (10-15)% chance to Poison Enemies on Hit" needs, and its share of the suffixes at item level 83 (60; 1.81%); v2 its share at item level 60 (2.00%). Why: the odds start there. Weight 400.
+Q1 Find: the Orbs of Alteration for "Minions have (10-15)% chance to Poison Enemies on Hit" at item level 83 (1 in 81); v2 Chaos Orbs on a rare one (1 in 35). The example has the shares: 1.81% at item level 83, 2.00% at 60. Weight 400.
 Q2 Change: write the line on one of her jewels in place of the taunt line; read the chance to poison (79%, +4.7% damage); v2 on two jewels (92%, +9.5%). Why: step 4.
 Q3 Compare: Orbs of Alteration for the one line (1 in 81), a Chaos Orb for the line with others (1 in 35), or the jewels that dropped? Why: the three-way choice.
 Q4 Explain: why is a jewel with the one line and nothing else a good item in SSF? Why: a need filled is worth more than a perfect item.
@@ -77,7 +77,7 @@ Diagram: her resistances and attributes against their needs. A ring with three l
 Example: ssf-95: Dexterity 139 for 106 needed. Her two Amethyst Rings give 38% and 40% chaos resistance, each from the base type and one line.
 Q1 Find: her smallest attribute margin (Dexterity: 124 for 111 needed); v2 ssf-80 (Intelligence: 195 for 183). Why: the hole to fill.
 Q2 Change: take off Ring 1; read the attribute that turns red (Dexterity 94 for 111); v2 take off the gloves of ssf-80 (Dexterity 104 for 111). Why: what the item holds.
-Q3 Compare: Ring 2 of ssf-92 holds lightning resistance (68% without it) and chaos resistance (13% without it). An essence for the resistance, a Harvest change of a resistance that she has too much of (300 Lifeforce of two kinds), or a new base type? Why: three sources for one hole.
+Q3 Compare: Ring 2 of ssf-92 holds lightning resistance (68% without it) and chaos resistance (13% without it). Step 26 built another one: an elemental essence gives damage on a ring, not resistance. So: a Deafening Essence of Sorrow on an Amethyst Ring (+(51-58) Dexterity), farm first, or keep Ring 1, whose socket holds Despair? Why: what the old ring holds.
 Q4 Explain: why is an Amethyst Ring a strong base type for her? Why: an implicit modifier is a line that no craft costs.
 Q5 Transfer: Ring 2 of level-92 of the Elementalist holds her Dexterity (8.2). Make it without trade. Why: the same hole.
 Game: write your three smallest margins.
@@ -125,7 +125,7 @@ Diagram: five flasks. He ticks each one, and the numbers move while it is in use
 Example: the flasks of a stage build have no tick. ssf-95 with all five in use: armour 9,871, from 6,091.
 Q1 Find: tick her Granite Flask; read the armour (8,593, from 3,846); v2 ssf-95 (9,871, from 6,091). Why: a number that is true for seconds.
 Q2 Change: take "53% increased Armour during Effect" off that flask; read the armour in use (6,741); v2 the physical maximum hit (12,673, from 13,006). Why: what one suffix gives.
-Q3 Compare: Orbs of Alteration for that suffix on a Granite Flask of item level 80 (1.164%, 1 in 86), a flask that dropped, or her flask as it is? In 3.30 a beast craft for a flask needs a red beast. Why: the three-way choice.
+Q3 Compare: Orbs of Alteration for any tier of that suffix on a Granite Flask of item level 80 (1 in 29; 1 in 86 is one tier only), farm first, or a white flask that dropped? In 3.30 a beast craft for a flask needs a red beast. Why: the three-way choice.
 Q4 Explain: why is a flask the right first craft for a new SSF character? Why: a short list and a low cost.
 Q5 Transfer (outcome): for ssf-92, choose one project of this topic. Give its cost in materials, its gain in PoB and the choice: craft now, farm first, or wear something else. Why: the outcome of topic S4.
 Game: craft the two suffixes that your character misses.
