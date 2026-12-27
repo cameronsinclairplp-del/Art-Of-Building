@@ -1,0 +1,2175 @@
+{
+ "lesson": "S0.3",
+ "engine": "PoB v2.69.1",
+ "answers": [
+  [
+   {
+    "number": 17
+   },
+   {
+    "number": 47
+   }
+  ],
+  [
+   {
+    "number": 524
+   },
+   {
+    "number": 971
+   }
+  ],
+  [
+   {
+    "key": "The suffix. With +6% Fire Resistance, Fire Max Hit is 524, and Total Life stays at 426. With the best Sanguine, +39, Fire Max Hit is 516, and Total Life is 449. So the weakest suffix does more against fire than the strongest Sanguine. The life helps against every damage type, but only a little. An answer that takes the life for this reason passes too, when it has both numbers. A full answer also sees that the suffix takes a free place, and the prefix takes the place of a line that she has."
+   }
+  ],
+  [
+   {
+    "key": "The item level decides. Her belt has item level 9, and Sanguine needs item level 11. So no currency can give her this tier on this belt. PoB does not check it: the slider offers every tier on every item. She needs a new belt from an area of a higher level. A full answer says that the item level of the belt is too low for the tier. It also says that PoB offers the tier anyway, so she must check “Level:” by herself."
+   }
+  ],
+  [
+   {
+    "key": "The prefix is Taskmaster’s: “+1 to Level of all Minion Skill Gems”. It needs item level 14. The suffix is “of the Salamander”: Fire Resistance. This tier needs item level 12. So an item of level 14 or more can hold both. A full answer has both lines and both item levels. Later in this section she makes this helmet by herself, and these two numbers tell her which helmet to pick up."
+   }
+  ]
+ ],
+ "runs": {
+  "lesson/base": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "lesson/life": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "line": 32,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "lesson/str": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "line": 15,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "diagram/0": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "pool": {
+    "at": 2,
+    "count": 4,
+    "groups": 4,
+    "share": 25,
+    "total": 4000,
+    "weight": 1000,
+    "weights": [
+     1000,
+     1000,
+     1000,
+     1000
+    ]
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "diagram/1": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "pool": {
+    "at": 3,
+    "count": 9,
+    "groups": 8,
+    "share": 13.6986,
+    "total": 7300,
+    "weight": 1000,
+    "weights": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     500,
+     500,
+     300
+    ]
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "diagram/2": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "pool": {
+    "at": 5,
+    "count": 13,
+    "groups": 8,
+    "share": 8.84956,
+    "total": 11300,
+    "weight": 1000,
+    "weights": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     500,
+     500,
+     300
+    ]
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "diagram/3": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "pool": {
+    "at": 6,
+    "count": 18,
+    "groups": 8,
+    "share": 6.41026,
+    "total": 15600,
+    "weight": 1000,
+    "weights": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     500,
+     500,
+     300,
+     300
+    ]
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "diagram/4": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "pool": {
+    "at": 7,
+    "count": 23,
+    "groups": 8,
+    "share": 5.10204,
+    "total": 19600,
+    "weight": 1000,
+    "weights": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     500,
+     500,
+     500,
+     500,
+     300,
+     300
+    ]
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "diagram/5": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "pool": {
+    "at": 8,
+    "count": 28,
+    "groups": 8,
+    "share": 4.1841,
+    "total": 23900,
+    "weight": 1000,
+    "weights": [
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     1000,
+     500,
+     500,
+     500,
+     500,
+     300,
+     300,
+     300
+    ]
+   },
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "q1v1/now": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "line": 17,
+   "lowestElementalMaxHit": 493,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 493,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "q1v2/now": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "line": 47,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q2v1/now": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 524,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 524,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 6,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "q2v2/now": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 971,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 5,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q2v2/before": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q3v1/s": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 540.074,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 426,
+   "lifeUnreserved": 426,
+   "lowestElementalMaxHit": 524,
+   "lowestMaxHit": 493,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 426,
+    "cold": 657,
+    "fire": 524,
+    "lightning": 542,
+    "physical": 493
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 6,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "q3v1/p": {
+   "attributes": {
+    "dex": [
+     39,
+     22
+    ],
+    "int": [
+     82,
+     33
+    ],
+    "str": [
+     34,
+     33
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 39,
+   "dexNeeded": 22,
+   "effectiveHitPool": 564.502,
+   "energyShield": 67,
+   "gem": {
+    "added": 6.5,
+    "castTime": 0.5,
+    "effectiveness": 100,
+    "level": 4,
+    "own": 0,
+    "set": 4
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 2.1,
+   "increased": {
+    "all": 49,
+    "chaos": 49,
+    "cold": 49,
+    "fire": 49,
+    "lightning": 49,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 49
+   },
+   "int": 82,
+   "intNeeded": 33,
+   "itemLevelNeeded": 8,
+   "level": 12,
+   "life": 449,
+   "lifeUnreserved": 449,
+   "lowestElementalMaxHit": 516,
+   "lowestMaxHit": 516,
+   "mana": 225,
+   "manaCostPerSecond": 14.7,
+   "manaRegenPerSecond": 7.9,
+   "manaUnreserved": 191,
+   "maxHit": {
+    "chaos": 449,
+    "cold": 688,
+    "fire": 516,
+    "lightning": 567,
+    "physical": 516
+   },
+   "minion": {
+    "all": 1696.29,
+    "combinedDps": 84.8147,
+    "energyShield": 0,
+    "gemLevel": 4,
+    "hitDps": 68.557,
+    "hitsPerSecond": 2.45614,
+    "life": 101,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 20,
+    "name": "Raging Spirit",
+    "poisonChance": 40,
+    "poisonDps": 4.18821,
+    "poisonDuration": 2,
+    "poisonStacks": 1.96491,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Summon Raging Spirit"
+   },
+   "points": 13,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 25,
+    "fire": 0,
+    "lightning": 9
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 34,
+   "strNeeded": 33
+  },
+  "q5v1/o": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  }
+ }
+}

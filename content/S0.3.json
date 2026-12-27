@@ -1,0 +1,488 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S0.3",
+ "topic": "S0",
+ "title": "Prefix, suffix, tier and item level",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "life": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": [
+    [
+     "line",
+     "Ring 2",
+     "+32 to maximum Life"
+    ]
+   ]
+  },
+  "str": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": [
+    [
+     "line",
+     "Ring 2",
+     "+15 to Strength"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The lines that come at random are of two kinds, prefix and suffix. The item level decides how strong they can be.",
+  "more": [
+   "A magic item has a blue name. It holds one **prefix** and one **suffix** at most.",
+   "A rare item has a yellow name. It holds three of each at most.",
+   "A **tier** is one strength of a modifier.",
+   "The **item level** is a number on each item. A stronger tier needs a higher item level."
+  ]
+ },
+ "diagram": {
+  "view": "pool",
+  "title": "The prefix list of a Leather Belt",
+  "intro": "Move the item level of a belt from the ground. Each block is one prefix that can come. The bright block is the weakest life tier, “+(3-9) to maximum Life”.",
+  "alt": "A row of blocks, one for each prefix that can come on a Leather Belt. A slider sets the item level. A higher item level adds stronger tiers, so the bright block becomes a smaller part of the list.",
+  "controls": [
+   {
+    "kind": "slide",
+    "label": "Item level",
+    "options": [
+     {
+      "label": "1",
+      "do": [
+       [
+        "pool",
+        "Leather Belt",
+        1,
+        "Prefix",
+        "+(3-9) to maximum Life"
+       ]
+      ],
+      "say": "Only the weakest tier of life can come. Its name is Hale."
+     },
+     {
+      "label": "5",
+      "do": [
+       [
+        "pool",
+        "Leather Belt",
+        5,
+        "Prefix",
+        "+(3-9) to maximum Life"
+       ]
+      ],
+      "say": "A second life tier opens: Healthy, +(10-24). Other new prefixes open too."
+     },
+     {
+      "label": "11",
+      "do": [
+       [
+        "pool",
+        "Leather Belt",
+        11,
+        "Prefix",
+        "+(3-9) to maximum Life"
+       ]
+      ],
+      "say": "The third life tier opens: Sanguine, +(25-39)."
+     },
+     {
+      "label": "18",
+      "do": [
+       [
+        "pool",
+        "Leather Belt",
+        18,
+        "Prefix",
+        "+(3-9) to maximum Life"
+       ]
+      ],
+      "say": "The fourth life tier opens: Stalwart, +(40-54)."
+     },
+     {
+      "label": "24",
+      "do": [
+       [
+        "pool",
+        "Leather Belt",
+        24,
+        "Prefix",
+        "+(3-9) to maximum Life"
+       ]
+      ],
+      "say": "The fifth life tier opens: Stout, +(55-69)."
+     },
+     {
+      "label": "30",
+      "do": [
+       [
+        "pool",
+        "Leather Belt",
+        30,
+        "Prefix",
+        "+(3-9) to maximum Life"
+       ]
+      ],
+      "say": "The sixth life tier opens: Robust, +(70-84). The weak tiers can still come, so a high item level is no promise."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Prefixes that can come",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Share of the weakest life tier",
+    "stat": "pool.share",
+    "unit": "%",
+    "digits": 1
+   }
+  ]
+ },
+ "example": {
+  "title": "The name of a magic item names its modifiers",
+  "lines": [
+   "Take the ring “Sanguine Sapphire Ring of the Wrestler”.",
+   "Sapphire Ring is the base type. It brings Cold Resistance.",
+   "Sanguine stands before it. This is the prefix: +{life.line} to maximum Life.",
+   "“of the Wrestler” stands after it. This is the suffix: +{str.line} to Strength."
+  ],
+  "result": "The prefix stands in front, and the suffix stands behind. A rare item has a name without this meaning, so read its lines."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-12.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Total Life on the side bar. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Total Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the life of the prefix alone. The belt has a second line with life, and that one is not the prefix.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "line",
+         "Belt",
+         "+17 to maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "Open her belt in the item window. How much life does its prefix give?",
+     "steps": [
+      "Click the Items tab. Double-click the Healthy Leather Belt in the list of items.",
+      "PoB opens the item window. Find the box “Prefix:”.",
+      "Read the lines of the item. The implicit modifier stands above the division.",
+      "Type the life of the line below it."
+     ],
+     "answer": {
+      "number": "now.line",
+      "label": "Life of the prefix"
+     },
+     "hint": "The first life line comes with the base type, Leather Belt. The prefix is Healthy, and its line stands below.",
+     "why": "The prefix Healthy gives +{now.line} to maximum Life. The box “Suffix:” says “None”, so this belt has a free place for one suffix."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "line",
+         "Belt",
+         "+47 to maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "Open Plain Cord, the belt of this build, in the item window. How much life does its prefix give?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Items tab: double-click Plain Cord in the list of items.",
+      "Find the first box “Prefix:”. Read the lines of the item.",
+      "Type the life of the line below the division."
+     ],
+     "answer": {
+      "number": "now.line",
+      "label": "Life of the prefix"
+     },
+     "hint": "The first life line comes with the base type, Leather Belt. The prefix stands below the division.",
+     "why": "The prefix gives +{now.line} to maximum Life. Plain Cord is a rare item, so it has three boxes for a prefix. Two of them say “None”."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new maximum hit of one damage type. A maximum hit is the largest hit that she survives.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "",
+         "+6% to Fire Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Give the belt the lowest tier of Fire Resistance as its suffix. What does Fire Max Hit become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "In the item window of the belt, click the box “Suffix:”.",
+      "Choose “+#% to Fire Resistance”.",
+      "Move the slider “Roll:” below it to the far left. The line now says +6%.",
+      "Click “Save”.",
+      "Read Fire Max Hit on the side bar."
+     ],
+     "answer": {
+      "number": "now.maxHit.fire",
+      "label": "Fire Max Hit"
+     },
+     "hint": "It was {base.maxHit.fire}. Check that the line says +6%, and that you clicked “Save”.",
+     "why": "Fire Max Hit rises from {base.maxHit.fire} to {now.maxHit.fire}. The slider holds every tier of the modifier: the weakest on the left, the strongest on the right. A free suffix is a free place, so this gain costs no other line."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "",
+         "+5% to Chaos Resistance"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Give Plain Cord the lowest tier of Chaos Resistance as its third suffix. What does Chaos Max Hit become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Items tab: double-click Plain Cord.",
+      "Click the box “Suffix:” that says “None”. Choose “+#% to Chaos Resistance”.",
+      "Move the slider “Roll:” below it to the far left. The line now says +5%.",
+      "Click “Save”.",
+      "Read Chaos Max Hit on the side bar."
+     ],
+     "answer": {
+      "number": "now.maxHit.chaos",
+      "label": "Chaos Max Hit"
+     },
+     "hint": "It was {before.maxHit.chaos}. Check that the line says +5%, and that you clicked “Save”.",
+     "why": "Chaos Max Hit rises from {before.maxHit.chaos} to {now.maxHit.chaos}. The slider holds every tier, and the weakest is on the left. A rare item has three places for a suffix, and this belt used only two."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the two. Your reason has Fire Max Hit for both, and one other thing that the choice changes.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "",
+         "+6% to Fire Resistance"
+        ]
+       ]
+      },
+      "p": {
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "+17 to maximum Life",
+         "+39 to maximum Life"
+        ]
+       ]
+      }
+     },
+     "ask": "You can make her belt better in two ways: the new suffix, or the life tier Sanguine in place of Healthy. Which one helps more against fire?",
+     "steps": [
+      "Import the build again, so that the belt has no suffix. Double-click the belt.",
+      "Move the slider “Roll:” below “Prefix:”. Point at it, and read the name of the tier.",
+      "Stop at the right end of the tier Sanguine: +39. Click “Save”.",
+      "Read Fire Max Hit and Total Life."
+     ],
+     "key": "The suffix. With +6% Fire Resistance, Fire Max Hit is {s.maxHit.fire}, and Total Life stays at {s.life}. With the best Sanguine, +39, Fire Max Hit is {p.maxHit.fire}, and Total Life is {p.life}. So the weakest suffix does more against fire than the strongest Sanguine. The life helps against every damage type, but only a little. An answer that takes the life for this reason passes too, when it has both numbers. A full answer also sees that the suffix takes a free place, and the prefix takes the place of a line that she has."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give the number that decides, and the number that Sanguine needs. Then say what PoB does not check.",
+   "versions": [
+    {
+     "ask": "PoB let you put Sanguine on her belt. In the game, it cannot come on this belt. Why?",
+     "steps": [
+      "Items tab: point at the belt. Read “Item Level”.",
+      "Open the belt, and point at the slider “Roll:” below “Prefix:”.",
+      "Move it to Sanguine, and read “Level:”."
+     ],
+     "key": "The item level decides. Her belt has item level 9, and Sanguine needs item level 11. So no currency can give her this tier on this belt. PoB does not check it: the slider offers every tier on every item. She needs a new belt from an area of a higher level. A full answer says that the item level of the belt is too low for the tier. It also says that PoB offers the tier anyway, so she must check “Level:” by herself."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give two names and two numbers. The numbers stand beside “Level:” in the item window.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Import the build of level {o.level}. Its helmet is Taskmaster’s Iron Circlet of the Salamander. What are its prefix and its suffix? Which item level does each one need?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Items tab: double-click the helmet.",
+      "Point at the box “Prefix:”, and read “Level:”.",
+      "Point at the slider “Roll:” below “Suffix:”, and read “Level:”."
+     ],
+     "key": "The prefix is Taskmaster’s: “+1 to Level of all Minion Skill Gems”. It needs item level 14. The suffix is “of the Salamander”: Fire Resistance. This tier needs item level 12. So an item of level 14 or more can hold both. A full answer has both lines and both item levels. Later in this section she makes this helmet by herself, and these two numbers tell her which helmet to pick up."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Read one rare item that you wear. Say which lines are prefixes and which are suffixes.",
+  "rule": "First read the item level. It decides which tiers can come."
+ },
+ "facts": [
+  {
+   "number": "3",
+   "from": "ModExplicit.lua: the life prefix Hale, +(3-9), from item level 1"
+  },
+  {
+   "number": "9",
+   "from": "ModExplicit.lua: the life prefix Hale, +(3-9). Also the item level of the belt in builds/ssf/ssf-12.xml"
+  },
+  {
+   "number": "1",
+   "from": "ModExplicit.lua: Hale needs item level 1. Also the text of the modifier of the helmet"
+  },
+  {
+   "number": "5",
+   "from": "ModExplicit.lua: Healthy needs item level 5. Also the lowest value of the first chaos resistance tier, +(5-10)%"
+  },
+  {
+   "number": "10",
+   "from": "ModExplicit.lua: Healthy, +(10-24)"
+  },
+  {
+   "number": "24",
+   "from": "ModExplicit.lua: Healthy, +(10-24). Stout needs item level 24"
+  },
+  {
+   "number": "11",
+   "from": "ModExplicit.lua: Sanguine needs item level 11"
+  },
+  {
+   "number": "25",
+   "from": "ModExplicit.lua: Sanguine, +(25-39)"
+  },
+  {
+   "number": "39",
+   "from": "ModExplicit.lua: Sanguine, +(25-39)"
+  },
+  {
+   "number": "18",
+   "from": "ModExplicit.lua: Stalwart needs item level 18"
+  },
+  {
+   "number": "40",
+   "from": "ModExplicit.lua: Stalwart, +(40-54)"
+  },
+  {
+   "number": "54",
+   "from": "ModExplicit.lua: Stalwart, +(40-54)"
+  },
+  {
+   "number": "55",
+   "from": "ModExplicit.lua: Stout, +(55-69)"
+  },
+  {
+   "number": "69",
+   "from": "ModExplicit.lua: Stout, +(55-69)"
+  },
+  {
+   "number": "30",
+   "from": "ModExplicit.lua: Robust needs item level 30"
+  },
+  {
+   "number": "70",
+   "from": "ModExplicit.lua: Robust, +(70-84)"
+  },
+  {
+   "number": "84",
+   "from": "ModExplicit.lua: Robust, +(70-84)"
+  },
+  {
+   "number": "6",
+   "from": "ModExplicit.lua: the lowest value of the first fire resistance tier, +(6-11)%"
+  },
+  {
+   "number": "14",
+   "from": "ModExplicit.lua: the prefix Taskmaster’s needs item level 14"
+  },
+  {
+   "number": "12",
+   "from": "ModExplicit.lua: the suffix “of the Salamander” needs item level 12"
+  }
+ ],
+ "terms": [],
+ "again": [
+  "Prefix",
+  "Suffix",
+  "Tier",
+  "Item level"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB data: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Sapphire Ring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring6.webp",
+   "alt": "The item base Sapphire Ring"
+  }
+ ]
+}
