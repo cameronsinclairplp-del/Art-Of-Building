@@ -1,0 +1,679 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.2",
+ "topic": "S4",
+ "title": "A wand with minion gem levels and the trigger",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "calc": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Convening Wand",
+     77,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ],
+    [
+     "pool",
+     "Convening Wand",
+     77,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "w95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "w95none": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "w95lvl": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+1 to Level of all Minion Skill Gems",
+     ""
+    ]
+   ]
+  },
+  "w95dmg": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions deal 60% increased Damage",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The wand holds most of her damage. Orbs of Alteration give it one line, and the bench gives it one more.",
+  "more": [
+   "“+1 to Level of all Minion Skill Gems” can come on a Convening Wand from item level 60.",
+   "The bench cannot give that prefix, so the orbs must.",
+   "The bench gives one line to an item, and it must learn each line first.",
+   "One bench line is a trigger: it casts the spells in the wand."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Her wand at level 95, line by line",
+  "intro": "This is the wand that she has at level 95. Take one line off, and read the damage of all her Animated Weapons.",
+  "alt": "Three switches, one for each line of the wand of level 95: the gem level, the minion damage and the trigger. Three tiles show the damage of all Animated Weapons, their count and the gem level.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "“+1 to Level of all Minion Skill Gems”",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "+1 to Level of all Minion Skill Gems",
+        ""
+       ]
+      ],
+      "say": "The gem loses one level. Each weapon is weaker, and she has one weapon less."
+     },
+     {
+      "label": "On",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [],
+      "say": "The gem gains one level. Each weapon is stronger, and she has one weapon more."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "“Minions deal 60% increased Damage”",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "Minions deal 60% increased Damage",
+        ""
+       ]
+      ],
+      "say": "Each weapon deals less. The count and the gem level stay."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "Each weapon deals more. The bench can give a lower tier of this line."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "The trigger line of the bench",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "setLine",
+        "Weapon 1",
+        "Trigger a Socketed Spell",
+        ""
+       ],
+       [
+        "setLine",
+        "Weapon 1",
+        "Spells Triggered this way",
+        ""
+       ]
+      ],
+      "say": "PoB shows the same numbers. It counts Bone Offering as active in both positions."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The line casts Desecrate and Bone Offering for her. So she never stops to cast them."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all Animated Weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Animated Weapons at one time",
+    "stat": "minion.limit"
+   },
+   {
+    "label": "Level of the gem",
+    "stat": "minion.gemLevel"
+   }
+  ]
+ },
+ "example": {
+  "title": "What the wand of level 95 holds",
+  "lines": [
+   "At level 95, her {w95.minion.limit} Animated Weapons deal {w95.minion.all} together.",
+   "Without the wand, they deal {w95none.minion.all}. That is {w95none.minion.all % w95.minion.all} less.",
+   "Without “+1 to Level of all Minion Skill Gems” alone, they deal {w95lvl.minion.all % w95.minion.all} less.",
+   "Without “Minions deal 60% increased Damage” alone, they deal {w95dmg.minion.all % w95.minion.all} less."
+  ],
+  "result": "One slot holds more than half of her damage. So the wand is her first large craft."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-80.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Total DPS inc. Poison under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Total DPS inc. Poison of one Animated Weapon",
+    "number": "base.minion.combinedDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the number of tries that the calculator shows. The per cent beside it is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Convening Wand",
+         77,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Convening Wand",
+         77,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Orbs of Alteration does “+1 to Level of all Minion Skill Gems” need on average, on a Convening Wand of item level 77?",
+     "steps": [
+      "Open [the calculator: Convening Wand, item level 77](https://beta.craftofexile.com/?game=poe1&group=17&class=123&item=417&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kTWluaW9uMiIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3NywiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "The Orb of Alteration and the prefix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "At item level 77, {now.pool.count} prefixes can come on a Convening Wand. Yours is {now.pool.share|2}% of them. So one Orb of Alteration gives it in {now.odds.chance|2}% of the tries: {now.odds.tries|0} orbs on average. The prefix can come from item level 60, and its weight is the same above that. The tool can show a few tries more, and the page passes 15%."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Chaos Orb",
+         "Convening Wand",
+         83,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Convening Wand",
+         83,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "How many Chaos Orbs does “+1 to Level of all Minion Skill Gems” need on average, on a rare Convening Wand of item level 83?",
+     "steps": [
+      "Open [the calculator: rare Convening Wand, item level 83](https://beta.craftofexile.com/?game=poe1&group=17&class=123&item=417&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kTWluaW9uMiIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MywiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "The Chaos Orb and the prefix are set. Find “Success chance” under “Calculations”.",
+      "Read the number of tries: “1 out of … tries”."
+     ],
+     "answer": {
+      "number": "now.odds.tries",
+      "label": "Tries"
+     },
+     "hint": "The line says “1 out of … tries”. Type the number in the middle, and not the per cent.",
+     "why": "A Chaos Orb gives a rare item new modifiers, and a rare item can have three prefixes. So one Chaos Orb gives the prefix in {now.odds.chance|2}% of the tries: {now.odds.tries|0} orbs on average. That is fewer tries than with Orbs of Alteration. But count each kind of orb by itself, because she finds them at different rates. The tool can show a few tries more, and the page passes 15%."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the number of one Animated Weapon after the change, and not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 62% increased Damage",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions have 15% increased Attack and Cast Speed",
+         ""
+        ]
+       ]
+      }
+     },
+     "ask": "Give her wand the craft of this lesson: “+1 to Level of all Minion Skill Gems” as its only modifier. What does the Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Double-click the wand, Choir Splinter.",
+      "At the first “Prefix:”, choose “+1 to Level of all Minion Skill Gems”.",
+      "At the first “Suffix:”, choose “None”. Then click “Save”.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "One weapon dealt {base.minion.combinedDps} before. Check that the first prefix is the gem level, and that each “Suffix:” says “None”.",
+     "why": "One Animated Weapon falls from {base.minion.combinedDps} to {now.minion.combinedDps}. The gem gains a level, from {base.minion.gemLevel} to {now.minion.gemLevel}. But the wand loses “Minions deal 62% increased Damage” and its suffix. So the prefix of the craft alone is {now.minion.combinedDps % base.minion.combinedDps} below her wand. Question 3 adds the line of the bench."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions have 9% increased Attack and Cast Speed",
+         ""
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Her wand has the prefix of this lesson, and a Regal Orb gave it a suffix. Take the suffix off. What does the Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Double-click the wand, Choir Needle.",
+      "At the first “Suffix:”, choose “None”. Then click “Save”.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "One weapon dealt {before.minion.combinedDps} before. Check that the first “Suffix:” says “None”, and that you clicked “Save”.",
+     "why": "One Animated Weapon falls from {before.minion.combinedDps} to {now.minion.combinedDps}. The suffix was “Minions have 9% increased Attack and Cast Speed”. The gem stays at level {now.minion.gemLevel}, because the prefix stays. Now the wand is the craft of this lesson: the prefix from Orbs of Alteration, and the trigger from the bench. It is {now.minion.combinedDps % before.minion.combinedDps} below her wand."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Give the cost in orbs and the number in PoB.",
+   "versions": [
+    {
+     "runs": {
+      "b50": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 62% increased Damage",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions have 15% increased Attack and Cast Speed",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "{crafted}Minions deal 50% increased Damage"
+        ]
+       ]
+      },
+      "b30": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 62% increased Damage",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions have 15% increased Attack and Cast Speed",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "{crafted}Minions deal 30% increased Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "She is level 80. A white Convening Wand of item level 77 dropped. Does she craft it now, farm first, or keep her wand?",
+     "steps": [
+      "Click the Items tab. Double-click the wand, Choir Splinter.",
+      "At the first “Prefix:”, choose “+1 to Level of all Minion Skill Gems”. At the first “Suffix:”, choose “None”.",
+      "Click “Add modifier...”. Choose “Crafting Bench”, and then “Minions deal (45-54)% increased Damage”.",
+      "Click “Add”, and then “Save”. Read Total DPS inc. Poison under “Minion:”.",
+      "Take the cost in Orbs of Alteration from question 1."
+     ],
+     "key": "The cost: {calc.odds.tries|0} Orbs of Alteration on average for the prefix. When this lesson was written, the calculator gave 1 out of 288 tries. Then the bench line “Minions deal (45-54)% increased Damage” costs 4 Chaos Orbs, and poedb names “Armoury” as the place of its recipe. The line with (25-34)% costs 4 Orbs of Augmentation, and its recipe lies in The Lunaris Temple Level 2. The number in PoB: one Animated Weapon deals {b50.minion.combinedDps} with the higher line, and {b30.minion.combinedDps} with the lower one. With her own wand it deals {base.minion.combinedDps}. So the craft is {b50.minion.combinedDps % base.minion.combinedDps} below her wand today. Each of the three can be right. Craft now: she has the orbs, and the gem level is the hard part of the wand of level 95. Farm first: she has too few orbs, or the bench has not learned the higher line. Keep her wand: PoB shows more damage with it today. A full answer names the cost in orbs, the number in PoB and one of the three. It has no price."
+    }
+   ],
+   "guide": "I craft the wand now, farm first or keep her wand, because…"
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the bench cannot give. Then say what she gives up for her one bench line.",
+   "versions": [
+    {
+     "runs": {
+      "b92": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "dmg": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Weapon 1",
+         "Trigger a Socketed Spell",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Spells Triggered this way",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "",
+         "{crafted}Minions deal 50% increased Damage"
+        ]
+       ]
+      },
+      "noBO": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Bone Offering"
+        ]
+       ]
+      },
+      "ess": {
+       "do": [
+        [
+         "odds",
+         "Screaming Essence of Fear",
+         "Convening Wand",
+         77,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "The bench gives minion damage for sure. Why do the orbs give the gem level first? Why is her bench line the trigger?",
+     "steps": [
+      "Click the Items tab. Double-click the wand, Choir Needle.",
+      "Click “Remove” beside each of its last two lines, the trigger.",
+      "Click “Add modifier...”, and choose “Crafting Bench”. Look for the gem level of minions in the list.",
+      "Choose “Minions deal (45-54)% increased Damage”. Click “Add”, and then “Save”.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "key": "The bench cannot give the gem level: its list in PoB has no such line, and the list on poedb has none. So Orbs of Alteration must give it, and that is the dear part: {calc.odds.tries|0} orbs on average. Minion damage can wait, because the bench gives it for sure. An essence also gives minion damage for sure. But then the gem level must come by luck beside it. That needs {ess.odds.tries|0} Screaming Essences of Fear on average at item level 77. The bench gives one line to an item, so she must choose that line. With “Minions deal (45-54)% increased Damage” in place of the trigger, one Animated Weapon deals {dmg.minion.combinedDps}, from {b92.minion.combinedDps}. That is {dmg.minion.combinedDps % b92.minion.combinedDps} more. The trigger line costs 3 Chaos Orbs, and its recipe lies in The Refinery, in Act 9. It casts Desecrate and Bone Offering for her. PoB counts Bone Offering as active in both cases, so it shows no number for the trigger. Without Bone Offering, her Effective Hit Pool is {noBO.effectiveHitPool}, from {b92.effectiveHitPool}. A full answer says what the bench cannot give, and what her one bench line gives up."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write the craft in order, with the count of orbs. A plan has no price.",
+   "versions": [
+    {
+     "runs": {
+      "sh": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Bone Spirit Shield",
+         83,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      },
+      "sh1": {
+       "do": [
+        [
+         "setLine",
+         "Weapon 2",
+         "",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Plan the same craft for her shield: “+1 to Level of all Minion Skill Gems” on a Bone Spirit Shield of item level 83. Write the steps, the cost and the bench line.",
+     "steps": [
+      "Open [the emulator: Bone Spirit Shield, item level 83](https://beta.craftofexile.com/?game=poe1&group=16&class=117&item=958&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9TaGllbGRzL1NoaWVsZEludDMiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODMsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D). Craft the prefix by hand, and count the orbs.",
+      "Open [the calculator for this craft](https://beta.craftofexile.com/?game=poe1&group=16&class=117&item=958&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9TaGllbGRzL1NoaWVsZEludDMiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODMsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read “Success chance”.",
+      "Open [poedb: Crafting Bench](https://poedb.tw/us/Crafting_Bench). Find a line for minions that a shield can have.",
+      "Write the steps in order, with the bench line, “Require” and “Unlock”."
+     ],
+     "key": "The steps are the same for every item. Craft it by hand in the emulator, and find the odds in the calculator. Count the materials. Then wear the item in PoB, and choose. On a Bone Spirit Shield of item level 83, the prefix needs {sh.odds.tries|0} Orbs of Alteration on average. When this lesson was written, the calculator gave 1 out of 327 tries. His own count from the emulator is random, so it can be far from the average. This base type is a shield for minions, so the prefix can come on it. Her Mosaic Kite Shield cannot have it. A bench line for a shield is “Minions have (11-15)% increased maximum Life”. Under “Require” it costs 4 Orbs of Augmentation, and “Unlock” names The Lunaris Temple Level 2. The number in PoB: with one more gem level, one Animated Weapon deals {sh1.minion.combinedDps}, from {base.minion.combinedDps}. But a new shield also loses the block and the life of her own shield. So a full answer has the count of orbs, the bench line with its place, and the choice of the three. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open the crafting bench in your hideout. Find the lines for your weapon, and the ones that it has not learned.",
+  "rule": "Roll the line that the bench cannot give. Then let the bench give its one line."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The text of the modifier, and the number of question 1"
+  },
+  {
+   "number": "2",
+   "from": "The number of question 2, and poedb, Crafting Bench: The Lunaris Temple Level 2"
+  },
+  {
+   "number": "3",
+   "from": "The number of question 3, and poedb, Crafting Bench: the trigger line costs 3 Chaos Orbs"
+  },
+  {
+   "number": "4",
+   "from": "poedb, Crafting Bench: 4 Chaos Orbs, and 4 Orbs of Augmentation"
+  },
+  {
+   "number": "9",
+   "from": "poedb, The Refinery: Act 9. The suffix of the wand of level 92 has 9%"
+  },
+  {
+   "number": "11",
+   "from": "poedb, Crafting Bench: Minions have (11—15)% increased maximum Life, for a shield"
+  },
+  {
+   "number": "15",
+   "from": "docs/SSF.md: a cost in materials passes within 15%. The top of the bench line for a shield"
+  },
+  {
+   "number": "25",
+   "from": "poedb, Crafting Bench: Minions deal (25—34)% increased Damage, for a one-handed weapon"
+  },
+  {
+   "number": "34",
+   "from": "poedb, Crafting Bench: Minions deal (25—34)% increased Damage"
+  },
+  {
+   "number": "45",
+   "from": "poedb, Crafting Bench and PoB src/Data/ModMaster.lua: Minions deal (45-54)% increased Damage"
+  },
+  {
+   "number": "54",
+   "from": "poedb, Crafting Bench and PoB src/Data/ModMaster.lua: Minions deal (45-54)% increased Damage"
+  },
+  {
+   "number": "60",
+   "from": "PoB src/Data/ModExplicit.lua: the prefix can come on a wand from item level 60. A line of the wand of level 95 has 60%"
+  },
+  {
+   "number": "62",
+   "from": "builds/ssf/ssf-80.xml: a line of her wand"
+  },
+  {
+   "number": "77",
+   "from": "builds/ssf/ssf-80.xml: the item level of her wand"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "83",
+   "from": "builds/ssf/ssf-92.xml: the item level of her wand"
+  },
+  {
+   "number": "92",
+   "from": "The level of the stage build of version 2 and of question 4"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build of the diagram"
+  },
+  {
+   "number": "288",
+   "from": "Craft of Exile calculator on 27 December 2026: Convening Wand, item level 77, Orb of Alteration"
+  },
+  {
+   "number": "327",
+   "from": "Craft of Exile calculator on 27 December 2026: Bone Spirit Shield, item level 83, Orb of Alteration"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Trigger",
+   "meaning": "A line or a gem that casts a spell for the character. She does not press a key for that spell."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "PoB code: ModMaster.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModMaster.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: The Refinery",
+   "url": "https://poedb.tw/us/The_Refinery"
+  },
+  {
+   "name": "poedb: Convening Wand",
+   "url": "https://poedb.tw/us/Convening_Wand"
+  },
+  {
+   "name": "poedb: Bone Spirit Shield",
+   "url": "https://poedb.tw/us/Bone_Spirit_Shield"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Convening Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp",
+   "alt": "The item base Convening Wand"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "The currency Chaos Orb"
+  },
+  {
+   "name": "Bone Offering",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/BoneOffering.webp",
+   "alt": "The skill gem Bone Offering"
+  },
+  {
+   "name": "Bone Spirit Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt3.webp",
+   "alt": "The item base Bone Spirit Shield"
+  }
+ ]
+}
