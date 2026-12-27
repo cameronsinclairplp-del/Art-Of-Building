@@ -1,0 +1,467 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S0.2",
+ "topic": "S0",
+ "title": "Items: what one item gives",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": []
+  },
+  "w60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "b60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "An item gives only what its lines say. Take it off, and the side bar shows what it gave.",
+  "more": [
+   "She wears each item in a **slot**, such as Belt.",
+   "Each line on an item is a **modifier**.",
+   "The **base type** is the kind of an item, such as Calling Wand. Its own line is the **implicit modifier**.",
+   "A **rare item** has random modifiers and a yellow name. A **unique item** has its own name and always the same modifiers."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Take one item off",
+  "intro": "She is level {s60.level} here. Press a slot to take its item off. The numbers show what that item gave.",
+  "alt": "Three numbers of the level 60 build: the Hit DPS of one Sentinel of Absolution, Total Life and Effective Hit Pool. Buttons take off one item each.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Which slot is empty?",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [],
+      "say": "She wears all her items. Press a slot, and its item comes off."
+     },
+     {
+      "label": "Weapon 1",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "Her wand. All its lines speak about minions, so only the damage of the sentinel falls."
+     },
+     {
+      "label": "Weapon 2",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 2"
+       ]
+      ],
+      "say": "Her shield. It holds a little minion damage, and life, energy shield and resistance."
+     },
+     {
+      "label": "Helmet",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ],
+      "say": "Her helmet. One line gives a level to each minion gem. Another line gives life."
+     },
+     {
+      "label": "Body Armour",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ],
+      "say": "Her body armour. No line gives life. It gives armour, energy shield and resistance, so Effective Hit Pool falls."
+     },
+     {
+      "label": "Amulet",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "Her amulet. It gives life and mana regeneration. The three numbers show only the life."
+     },
+     {
+      "label": "Ring 1",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "The first ring. Its life moves two numbers here."
+     },
+     {
+      "label": "Belt",
+      "build": "builds/ssf/ssf-60.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ],
+      "say": "Her belt. It holds more life than any other item that she wears."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "stat": "minion.hitDps"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "A wand and a belt at level {s60.level}",
+  "lines": [
+   "Weapon 1 to “None”: the Hit DPS of one sentinel falls from {s60.minion.hitDps} to {w60.minion.hitDps}. Total Life stays at {w60.life}.",
+   "Belt to “None”: Total Life falls from {s60.life} to {b60.life}. The Hit DPS of the sentinel stays."
+  ],
+  "result": "The wand holds damage, and the belt holds life. In a **swap**, one item leaves and another comes. So first ask what the item that leaves gave."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-24.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose one line of the shield. The other lines can be on many kinds of item.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Read the shield in Weapon 2, Elm Ward. Which of its lines comes with the base type?",
+     "steps": [
+      "Click the Items tab.",
+      "Point at the item in the slot Weapon 2.",
+      "Read the text from the top. A thin line divides the implicit modifier from the other modifiers.",
+      "Read the line above that division."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The line with Life"
+       },
+       {
+        "text": "The line with Spell Damage"
+       },
+       {
+        "text": "The line with Cold Resistance"
+       },
+       {
+        "text": "The line with Lightning Resistance"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Yew_Spirit_Shield"
+      }
+     },
+     "hint": "The base type is Yew Spirit Shield. Its own line stands first, above the modifiers that came at random.",
+     "why": "Every Yew Spirit Shield has a line of “increased Spell Damage”. It is the implicit modifier. The other three lines came at random, so a second shield of this kind can have different ones."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Read the shield in Weapon 2, Marrow Guard. Which of its lines comes with the base type?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Click the Items tab. Point at the item in the slot Weapon 2.",
+      "Read the text from the top. Find the line above the division."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The line with Life"
+       },
+       {
+        "text": "The line with Lightning Resistance"
+       },
+       {
+        "text": "The line with the damage of minions"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://poedb.tw/us/Bone_Spirit_Shield"
+      }
+     },
+     "hint": "The base type is Bone Spirit Shield. Its own line stands first.",
+     "why": "Every Bone Spirit Shield has a line “Minions deal increased Damage”. It is the implicit modifier. The life came at random, and she added the resistance at the crafting bench."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Hit DPS of one sentinel without the wand. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off her wand. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Find the slot Weapon 1.",
+      "Click its box, and choose “None”.",
+      "Read Hit DPS under “Minion:” on the left side.",
+      "Press Ctrl + Z. The wand is back."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {base.minion.hitDps}. Check that the slot Weapon 1 shows “None”.",
+     "why": "The Hit DPS of one sentinel falls from {base.minion.hitDps} to {now.minion.hitDps}, which is {now.minion.hitDps % base.minion.hitDps}. Every line of the wand speaks about minions. So one item holds a large part of her damage."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off the wand of the level {before.level} build. What does the Hit DPS of one Sentinel of Absolution become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Click the Items tab. Find the slot Weapon 1.",
+      "Click its box, and choose “None”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "The Hit DPS of one sentinel was {before.minion.hitDps}. Check that the slot Weapon 1 shows “None”.",
+     "why": "The Hit DPS of one sentinel falls from {before.minion.hitDps} to {now.minion.hitDps}, which is {now.minion.hitDps % before.minion.hitDps}. All the lines of the wand speak about minions."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name the ring that leaves. Your reason has Total Life and one resistance for each ring.",
+   "guide": "Ring … leaves, because without it…",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      }
+     },
+     "ask": "She finds a better ring. It must take the place of one ring that she wears. Which one leaves: Ring 1 or Ring 2?",
+     "steps": [
+      "Items tab: set Ring 1 to “None”. Write down Total Life and Lightning Resistance.",
+      "Press Ctrl + Z.",
+      "Set Ring 2 to “None”. Write down Total Life and Cold Resistance.",
+      "Press Ctrl + Z."
+     ],
+     "key": "Ring 2 leaves. Without Ring 1, Total Life is {a.life}, and Lightning Resistance falls from {base.resist.lightning}% to {a.resist.lightning}%. Without Ring 2, Total Life is {b.life}, and Cold Resistance falls only from {base.resist.cold}% to {b.resist.cold}%. So Ring 2 gives less of both. The damage of her minions does not move in either test. A full answer names Ring 2 and gives the numbers of both tests. The item that gives least goes first."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what decides which number an item moves. Use the wand and one ring as examples.",
+   "versions": [
+    {
+     "runs": {
+      "w": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "r": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Her wand moved damage and no life. Her ring moved life and no damage. Why?",
+     "steps": [
+      "Items tab: point at the wand, and read its lines.",
+      "Point at Ring 1, and read its lines.",
+      "Compare the words on the two items."
+     ],
+     "key": "The modifiers decide, not the slot. Each line of the wand speaks about minions: their damage and their speed. Without it, Total Life stays at {w.life}. The lines of Ring 1 speak about her life and her resistances. Without it, the Hit DPS of one sentinel stays at {r.minion.hitDps}. A ring with a line for minions could move damage too. A full answer says that the lines decide, and it names a line of each item."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give one number with the wand and one without it. Then say what kind of thing the wand gave.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Import the build of level {o.level}. Take the wand off. What did it give her?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Read Hit DPS under “Minion:” and Total Life.",
+      "Take off the item in Weapon 1, and read both numbers again."
+     ],
+     "key": "The Hit DPS of one sentinel falls from {o.minion.hitDps} to {n.minion.hitDps}, which is {n.minion.hitDps % o.minion.hitDps}. Total Life stays at {n.life}. So the wand gave damage and no life. A full answer has both Hit DPS numbers and says that life did not move. The same test works for each slot of any build."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take one item off your own build in PoB. Write what it gave you.",
+  "rule": "Read what the old item gives before you put a new one on."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The names of the slots Weapon 1 and Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "The names of the slots Weapon 2 and Ring 2"
+  },
+  {
+   "number": "60",
+   "from": "The level of builds/ssf/ssf-60.xml"
+  }
+ ],
+ "terms": [],
+ "again": [
+  "Slot",
+  "Modifier",
+  "Base type",
+  "Implicit modifier",
+  "Rare item",
+  "Unique item",
+  "Swap"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Yew Spirit Shield",
+   "url": "https://poedb.tw/us/Yew_Spirit_Shield"
+  },
+  {
+   "name": "poedb: Bone Spirit Shield",
+   "url": "https://poedb.tw/us/Bone_Spirit_Shield"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Bone Spirit Shield",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt3.webp",
+   "alt": "The item base Bone Spirit Shield"
+  }
+ ]
+}

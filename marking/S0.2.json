@@ -1,0 +1,2718 @@
+{
+ "lesson": "S0.2",
+ "engine": "PoB v2.69.1",
+ "answers": [
+  [
+   {
+    "choice": 1,
+    "text": "The line with Spell Damage"
+   },
+   {
+    "choice": 2,
+    "text": "The line with the damage of minions"
+   }
+  ],
+  [
+   {
+    "number": 453.367
+   },
+   {
+    "number": 2942.1
+   }
+  ],
+  [
+   {
+    "key": "Ring 2 leaves. Without Ring 1, Total Life is 861, and Lightning Resistance falls from 75% to 58%. Without Ring 2, Total Life is 870, and Cold Resistance falls only from 75% to 72%. So Ring 2 gives less of both. The damage of her minions does not move in either test. A full answer names Ring 2 and gives the numbers of both tests. The item that gives least goes first."
+   }
+  ],
+  [
+   {
+    "key": "The modifiers decide, not the slot. Each line of the wand speaks about minions: their damage and their speed. Without it, Total Life stays at 922. The lines of Ring 1 speak about her life and her resistances. Without it, the Hit DPS of one sentinel stays at 607. A ring with a line for minions could move damage too. A full answer says that the lines decide, and it names a line of each item."
+   }
+  ],
+  [
+   {
+    "key": "The Hit DPS of one sentinel falls from 11,053 to 8,653, which is 22%. Total Life stays at 2,438. So the wand gave damage and no life. A full answer has both Hit DPS numbers and says that life did not move. The same test works for each slot of any build."
+   }
+  ]
+ ],
+ "runs": {
+  "lesson/base": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "lesson/s60": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "lesson/w60": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 5771.63,
+   "combinedDps": 15627.8,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 15627.8,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 335,
+    "chaos": 335,
+    "cold": 335,
+    "fire": 335,
+    "lightning": 335,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 340
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 74404.2,
+    "combinedDps": 24801.4,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 24801.4,
+    "hitsPerSecond": 3.36,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "lesson/b60": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     124,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 11230.1,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3290,
+   "lifeUnreserved": 3290,
+   "lowestElementalMaxHit": 16208,
+   "lowestMaxHit": 4164,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2697,
+    "cold": 16208,
+    "fire": 16208,
+    "lightning": 16208,
+    "physical": 4164
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 262.2,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 124,
+   "strNeeded": 130
+  },
+  "diagram/0": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "diagram/1": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 5771.63,
+   "combinedDps": 15627.8,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 15627.8,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 335,
+    "chaos": 335,
+    "cold": 335,
+    "fire": 335,
+    "lightning": 335,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 340
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 74404.2,
+    "combinedDps": 24801.4,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 24801.4,
+    "hitsPerSecond": 3.36,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "diagram/2": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 6663.52,
+   "combinedDps": 18042.8,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 7074.17,
+   "energyShield": 522,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18042.8,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 403,
+    "chaos": 403,
+    "cold": 403,
+    "fire": 403,
+    "lightning": 403,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 408
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3322,
+   "lifeUnreserved": 3322,
+   "lowestElementalMaxHit": 9610,
+   "lowestMaxHit": 4117,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 79.1,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2723,
+    "cold": 16017,
+    "fire": 16017,
+    "lightning": 9610,
+    "physical": 4117
+   },
+   "minion": {
+    "all": 94347.1,
+    "combinedDps": 31449,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 31449,
+    "hitsPerSecond": 3.62667,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 263.4,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 60
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "diagram/3": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 5499.07,
+   "combinedDps": 14889.8,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 11043.8,
+   "energyShield": 474,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 15,
+    "own": 591,
+    "set": 15
+   },
+   "hitDps": 14889.8,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 401,
+    "chaos": 401,
+    "cold": 401,
+    "fire": 401,
+    "lightning": 401,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 401
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3355,
+   "lifeUnreserved": 3355,
+   "lowestElementalMaxHit": 15954,
+   "lowestMaxHit": 4102,
+   "mana": 653,
+   "manaCostPerSecond": 48.7385,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2750,
+    "cold": 15954,
+    "fire": 15954,
+    "lightning": 15954,
+    "physical": 4102
+   },
+   "minion": {
+    "all": 77908,
+    "combinedDps": 25969.3,
+    "energyShield": 652,
+    "gemLevel": 15,
+    "hitDps": 25969.3,
+    "hitsPerSecond": 3.62667,
+    "life": 5552,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 260.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "diagram/4": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 6940.65,
+   "energyShield": 277,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 54,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 11978,
+   "lowestMaxHit": 3890,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 11978,
+    "fire": 15971,
+    "lightning": 15971,
+    "physical": 3890
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 68,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "diagram/5": {
+   "attributes": {
+    "dex": [
+     74,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     134,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 74,
+   "dexNeeded": 93,
+   "effectiveHitPool": 11346.5,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3333,
+   "lifeUnreserved": 3333,
+   "lowestElementalMaxHit": 16388,
+   "lowestMaxHit": 4207,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 73.8,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2732,
+    "cold": 16388,
+    "fire": 16388,
+    "lightning": 16388,
+    "physical": 4207
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 263.9,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 134,
+   "strNeeded": 130
+  },
+  "diagram/6": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 11406,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3355,
+   "lifeUnreserved": 3355,
+   "lowestElementalMaxHit": 16479,
+   "lowestMaxHit": 4229,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 73.8,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2750,
+    "cold": 16479,
+    "fire": 16479,
+    "lightning": 16479,
+    "physical": 4229
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 264.7,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "diagram/7": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     124,
+     130
+    ]
+   },
+   "averageHit": 6768.76,
+   "combinedDps": 18327.7,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 11230.1,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 16,
+    "own": 700,
+    "set": 15
+   },
+   "hitDps": 18327.7,
+   "hitsPerSecond": 2.70769,
+   "increased": {
+    "all": 411,
+    "chaos": 411,
+    "cold": 411,
+    "fire": 411,
+    "lightning": 411,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 416
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3290,
+   "lifeUnreserved": 3290,
+   "lowestElementalMaxHit": 16208,
+   "lowestMaxHit": 4164,
+   "mana": 653,
+   "manaCostPerSecond": 51.4462,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2697,
+    "cold": 16208,
+    "fire": 16208,
+    "lightning": 16208,
+    "physical": 4164
+   },
+   "minion": {
+    "all": 96707,
+    "combinedDps": 32235.7,
+    "energyShield": 768,
+    "gemLevel": 16,
+    "hitDps": 32235.7,
+    "hitsPerSecond": 3.65333,
+    "life": 6539,
+    "lifeCostPerSecond": 8.12308,
+    "lifeRegenPerSecond": 262.2,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 124,
+   "strNeeded": 130
+  },
+  "q1v1/now": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q1v2/now": {
+   "attributes": {
+    "dex": [
+     64,
+     55
+    ],
+    "int": [
+     162,
+     83
+    ],
+    "str": [
+     109,
+     83
+    ]
+   },
+   "averageHit": 1441.97,
+   "combinedDps": 2573.36,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 64,
+   "dexNeeded": 55,
+   "effectiveHitPool": 1964.58,
+   "energyShield": 241,
+   "gem": {
+    "added": 50.35,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 8,
+    "own": 169,
+    "set": 7
+   },
+   "hitDps": 2573.36,
+   "hitsPerSecond": 1.78462,
+   "increased": {
+    "all": 329,
+    "chaos": 329,
+    "cold": 329,
+    "fire": 329,
+    "lightning": 334,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 5
+    },
+    "physical": 334
+   },
+   "int": 162,
+   "intNeeded": 83,
+   "itemLevelNeeded": 30,
+   "level": 36,
+   "life": 1538,
+   "lifeUnreserved": 1538,
+   "lowestElementalMaxHit": 7116,
+   "lowestMaxHit": 1779,
+   "mana": 416,
+   "manaCostPerSecond": 60.6769,
+   "manaRegenPerSecond": 35.8,
+   "manaUnreserved": 55,
+   "maxHit": {
+    "chaos": 1672,
+    "cold": 7116,
+    "fire": 7116,
+    "lightning": 7116,
+    "physical": 1779
+   },
+   "minion": {
+    "all": 10851.4,
+    "combinedDps": 3617.12,
+    "energyShield": 195,
+    "gemLevel": 8,
+    "hitDps": 3617.12,
+    "hitsPerSecond": 2.33333,
+    "life": 1164,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 55.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 70,
+     "fire": 70,
+     "lightning": 70
+    },
+    "skill": "Absolution"
+   },
+   "points": 42,
+   "raw": [],
+   "resist": {
+    "chaos": 8,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 109,
+   "strNeeded": 83
+  },
+  "q2v1/now": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     58
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 58,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1360.1,
+    "combinedDps": 453.367,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 453.367,
+    "hitsPerSecond": 1.8,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q2v2/now": {
+   "attributes": {
+    "dex": [
+     64,
+     55
+    ],
+    "int": [
+     162,
+     83
+    ],
+    "str": [
+     109,
+     83
+    ]
+   },
+   "averageHit": 1280.57,
+   "combinedDps": 2285.33,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 64,
+   "dexNeeded": 55,
+   "effectiveHitPool": 1964.58,
+   "energyShield": 241,
+   "gem": {
+    "added": 50.35,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 8,
+    "own": 169,
+    "set": 7
+   },
+   "hitDps": 2285.33,
+   "hitsPerSecond": 1.78462,
+   "increased": {
+    "all": 280,
+    "chaos": 280,
+    "cold": 280,
+    "fire": 280,
+    "lightning": 285,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 5
+    },
+    "physical": 285
+   },
+   "int": 162,
+   "intNeeded": 83,
+   "itemLevelNeeded": 30,
+   "level": 36,
+   "life": 1538,
+   "lifeUnreserved": 1538,
+   "lowestElementalMaxHit": 7116,
+   "lowestMaxHit": 1779,
+   "mana": 416,
+   "manaCostPerSecond": 60.6769,
+   "manaRegenPerSecond": 35.8,
+   "manaUnreserved": 55,
+   "maxHit": {
+    "chaos": 1672,
+    "cold": 7116,
+    "fire": 7116,
+    "lightning": 7116,
+    "physical": 1779
+   },
+   "minion": {
+    "all": 8826.29,
+    "combinedDps": 2942.1,
+    "energyShield": 195,
+    "gemLevel": 8,
+    "hitDps": 2942.1,
+    "hitsPerSecond": 2.17333,
+    "life": 1164,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 55.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 70,
+     "fire": 70,
+     "lightning": 70
+    },
+    "skill": "Absolution"
+   },
+   "points": 42,
+   "raw": [],
+   "resist": {
+    "chaos": 8,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 109,
+   "strNeeded": 83
+  },
+  "q2v2/before": {
+   "attributes": {
+    "dex": [
+     64,
+     55
+    ],
+    "int": [
+     162,
+     83
+    ],
+    "str": [
+     109,
+     83
+    ]
+   },
+   "averageHit": 1441.97,
+   "combinedDps": 2573.36,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 64,
+   "dexNeeded": 55,
+   "effectiveHitPool": 1964.58,
+   "energyShield": 241,
+   "gem": {
+    "added": 50.35,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 8,
+    "own": 169,
+    "set": 7
+   },
+   "hitDps": 2573.36,
+   "hitsPerSecond": 1.78462,
+   "increased": {
+    "all": 329,
+    "chaos": 329,
+    "cold": 329,
+    "fire": 329,
+    "lightning": 334,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 5
+    },
+    "physical": 334
+   },
+   "int": 162,
+   "intNeeded": 83,
+   "itemLevelNeeded": 30,
+   "level": 36,
+   "life": 1538,
+   "lifeUnreserved": 1538,
+   "lowestElementalMaxHit": 7116,
+   "lowestMaxHit": 1779,
+   "mana": 416,
+   "manaCostPerSecond": 60.6769,
+   "manaRegenPerSecond": 35.8,
+   "manaUnreserved": 55,
+   "maxHit": {
+    "chaos": 1672,
+    "cold": 7116,
+    "fire": 7116,
+    "lightning": 7116,
+    "physical": 1779
+   },
+   "minion": {
+    "all": 10851.4,
+    "combinedDps": 3617.12,
+    "energyShield": 195,
+    "gemLevel": 8,
+    "hitDps": 3617.12,
+    "hitsPerSecond": 2.33333,
+    "life": 1164,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 55.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 70,
+     "fire": 70,
+     "lightning": 70
+    },
+    "skill": "Absolution"
+   },
+   "points": 42,
+   "raw": [],
+   "resist": {
+    "chaos": 8,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 109,
+   "strNeeded": 83
+  },
+  "q3v1/a": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1104.98,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 861,
+   "lifeUnreserved": 861,
+   "lowestElementalMaxHit": 2355,
+   "lowestMaxHit": 989,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 861,
+    "cold": 3956,
+    "fire": 3663,
+    "lightning": 2355,
+    "physical": 989
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 28.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 58
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q3v1/b": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     79,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1115.05,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 870,
+   "lifeUnreserved": 870,
+   "lowestElementalMaxHit": 3564,
+   "lowestMaxHit": 998,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 870,
+    "cold": 3564,
+    "fire": 3696,
+    "lightning": 3992,
+    "physical": 998
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 28.4,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 72,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 79,
+   "strNeeded": 58
+  },
+  "q4v1/w": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     58
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 58,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 1360.1,
+    "combinedDps": 453.367,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 453.367,
+    "hitsPerSecond": 1.8,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q4v1/r": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 154.911,
+   "combinedDps": 262.158,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1104.98,
+   "energyShield": 128,
+   "gem": {
+    "added": 22.8,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 5,
+    "own": 81.5,
+    "set": 4
+   },
+   "hitDps": 262.158,
+   "hitsPerSecond": 1.69231,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 64,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 5,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 861,
+   "lifeUnreserved": 861,
+   "lowestElementalMaxHit": 2355,
+   "lowestMaxHit": 989,
+   "mana": 300,
+   "manaCostPerSecond": 38.9231,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 861,
+    "cold": 3956,
+    "fire": 3663,
+    "lightning": 2355,
+    "physical": 989
+   },
+   "minion": {
+    "all": 1822.35,
+    "combinedDps": 607.449,
+    "energyShield": 96,
+    "gemLevel": 5,
+    "hitDps": 607.449,
+    "hitsPerSecond": 1.92,
+    "life": 577,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 28.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Absolution"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 58
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "q5v1/o": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 2811.26,
+   "combinedDps": 7352.52,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 12,
+    "own": 351,
+    "set": 11
+   },
+   "hitDps": 7352.52,
+   "hitsPerSecond": 2.61538,
+   "increased": {
+    "all": 366,
+    "chaos": 366,
+    "cold": 366,
+    "fire": 366,
+    "lightning": 366,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 51,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 33159.5,
+    "combinedDps": 11053.2,
+    "energyShield": 394,
+    "gemLevel": 12,
+    "hitDps": 11053.2,
+    "hitsPerSecond": 3.49333,
+    "life": 2352,
+    "lifeCostPerSecond": 9.15385,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q5v1/n": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 2447.54,
+   "combinedDps": 6401.25,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 12,
+    "own": 351,
+    "set": 11
+   },
+   "hitDps": 6401.25,
+   "hitsPerSecond": 2.61538,
+   "increased": {
+    "all": 305,
+    "chaos": 305,
+    "cold": 305,
+    "fire": 305,
+    "lightning": 305,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 310
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 51,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 25959,
+    "combinedDps": 8653,
+    "energyShield": 394,
+    "gemLevel": 12,
+    "hitDps": 8653,
+    "hitsPerSecond": 3.2,
+    "life": 2352,
+    "lifeCostPerSecond": 9.15385,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  }
+ }
+}
