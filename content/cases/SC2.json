@@ -1,0 +1,962 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "SC2",
+ "title": "A character in the middle, taken apart",
+ "store": "case-s2-middle-character",
+ "file": "builds/ssf-cases/02-middle.xml",
+ "topic": "S4",
+ "lead": "This is a real level {base.level} Necromancer from the SSF Covens ladder. She stands near the middle of all characters with this skill. She wears two unique items. Her other items are rare, with lines from the bench and from Eldritch currency. Find out what each craft gives her.",
+ "see": [
+  {
+   "label": "Total DPS inc. Poison of one weapon",
+   "value": "{base.minion.combinedDps}"
+  },
+  {
+   "label": "weapons at one time",
+   "value": "secret"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Find “Minion:” on the left side of PoB. Total DPS inc. Poison must show about {base.minion.combinedDps}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "helm0": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+2 to Level of all Minion Skill Gems",
+     ""
+    ]
+   ]
+  },
+  "helm1": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "+2 to Level of all Minion Skill Gems",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "helm92": {
+   "do": [
+    [
+     "borrow",
+     "Helmet",
+     "builds/ssf/ssf-92.xml",
+     "Helmet"
+    ]
+   ]
+  },
+  "noJewel": {
+   "do": [
+    [
+     "takeOff",
+     "Belt Abyssal Socket 1"
+    ]
+   ]
+  },
+  "noBelt": {
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "noDespair": {
+   "do": [
+    [
+     "gemOff",
+     "Despair"
+    ]
+   ]
+  },
+  "noMinionDmg": {
+   "do": [
+    [
+     "gemOff",
+     "Minion Damage"
+    ]
+   ]
+  },
+  "noVoid": {
+   "do": [
+    [
+     "gemOff",
+     "Void Manipulation"
+    ]
+   ]
+  },
+  "noCluster": {
+   "do": [
+    [
+     "takeOffJewel",
+     "Brood Solace"
+    ]
+   ]
+  },
+  "noAG": {
+   "do": [
+    [
+     "gemOff",
+     "Animate Guardian"
+    ]
+   ]
+  },
+  "noFF": {
+   "do": [
+    [
+     "config",
+     "feedingFrenzyFeedingFrenzyActive",
+     false
+    ]
+   ]
+  },
+  "noHelmDespair": {
+   "do": [
+    [
+     "setLine",
+     "Helmet",
+     "Despair Curse Effect",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "noGloveMinion": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "Minions deal 14%",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "noGloveSupp": {
+   "do": [
+    [
+     "setLine",
+     "Gloves",
+     "chance to Suppress",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "noBootGolem": {
+   "do": [
+    [
+     "setLine",
+     "Boots",
+     "Stone Golems",
+     "",
+     "implicit"
+    ]
+   ]
+  },
+  "noWand": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noHelmet": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "noEndurance": {
+   "do": [
+    [
+     "config",
+     "useEnduranceCharges",
+     false
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "body92": {
+   "do": [
+    [
+     "borrow",
+     "Body Armour",
+     "builds/ssf/ssf-92.xml",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noEB": {
+   "do": [
+    [
+     "gemOff",
+     "Eternal Blessing"
+    ]
+   ]
+  },
+  "noPurity": {
+   "do": [
+    [
+     "gemOff",
+     "Purity of Elements"
+    ]
+   ]
+  },
+  "noBone": {
+   "do": [
+    [
+     "gemOff",
+     "Bone Offering"
+    ]
+   ]
+  },
+  "noRing1": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "alt2": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Giantslayer Helmet",
+     85,
+     "Prefix",
+     "+2 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "altAny": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Giantslayer Helmet",
+     85,
+     "Prefix",
+     [
+      "+1 to Level of all Minion Skill Gems",
+      "+2 to Level of all Minion Skill Gems"
+     ]
+    ]
+   ]
+  },
+  "chaos2": {
+   "do": [
+    [
+     "odds",
+     "Chaos Orb",
+     "Giantslayer Helmet",
+     85,
+     "Prefix",
+     "+2 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "chaosAny": {
+   "do": [
+    [
+     "odds",
+     "Chaos Orb",
+     "Giantslayer Helmet",
+     85,
+     "Prefix",
+     [
+      "+1 to Level of all Minion Skill Gems",
+      "+2 to Level of all Minion Skill Gems"
+     ]
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": "S1",
+   "box": "skill",
+   "ask": "How many Animated Weapons does she have at one time?",
+   "about": "Type the number of weapons. PoB shows it as the limit of her minions.",
+   "steps": [
+    "Look at the left side of PoB.",
+    "Read Active Minion Limit."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Active Minion Limit",
+      "number": "base.minion.limit"
+     }
+    ]
+   },
+   "hint": "Her own Hit DPS is 0, so do not look there. The row has the words Minion Limit.",
+   "why": [
+    {
+     "text": "She has {base.minion.limit} Animated Weapons. One weapon deals {base.minion.combinedDps}, so all of them deal {base.minion.all} each second."
+    },
+    {
+     "text": "Her items raise the gem to level {base.minion.gemLevel}. The helmet gives two of those levels, and the wand gives two more."
+    },
+    {
+     "text": "Without the line of the helmet the gem has level {helm0.minion.gemLevel}. Then she has {helm0.minion.limit} weapons, and each weapon is weaker too."
+    }
+   ]
+  },
+  {
+   "topic": "S3",
+   "box": "poison",
+   "ask": "One weapon deals damage with its hits and with its poisons. Which row is larger?",
+   "about": "Compare two rows under “Minion:”. One is for the hits, and one is for the poisons.",
+   "steps": [
+    "Find “Minion:” on the left side of PoB.",
+    "Read the two rows above Total DPS inc. Poison."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "minion.hitDps"
+    },
+    "choices": [
+     {
+      "text": "Poison DPS",
+      "run": "base",
+      "stat": "minion.poisonDps"
+     },
+     {
+      "text": "Hit DPS",
+      "run": "base",
+      "stat": "minion.hitDps"
+     },
+     {
+      "text": "They are the same"
+     }
+    ]
+   },
+   "hint": "Total DPS inc. Poison is the sum of the two rows.",
+   "why": [
+    {
+     "text": "The hits deal {base.minion.hitDps}, and the poisons deal {base.minion.poisonDps}. So the hits are {base.minion.hitDps / base.minion.combinedDps|p} of one weapon."
+    },
+    {
+     "text": "Minion Damage and Void Manipulation help both rows. No gem in her links is only for the poison."
+    },
+    {
+     "text": "The share is close to that of case study SC1. Better items made both rows larger, and they did not change the kind of damage."
+    }
+   ]
+  },
+  {
+   "topic": "S3",
+   "box": "chance",
+   "ask": "Take one jewel out of the belt Darkness Enthroned. What does the chance to poison of one weapon become?",
+   "about": "Type the chance in per cent. Both jewels of the belt give the same chance, so take either one.",
+   "steps": [
+    "Items tab: under the belt, find an Abyssal Socket with “Grim Portent”. Choose “None”.",
+    "Click the Calcs tab. Tick “Show Minion Stats” at the top.",
+    "In the box “Poison”, read “Chance to Poison”. Then put the jewel back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Chance to Poison",
+      "number": "noJewel.minion.poisonChance"
+     }
+    ]
+   },
+   "hint": "It was {base.minion.poisonChance}%. Check that only one jewel is out.",
+   "why": [
+    {
+     "bars": {
+      "title": "Chance to poison of one weapon, in per cent",
+      "stat": "minion.poisonChance",
+      "show": "0",
+      "rows": [
+       {
+        "label": "With everything",
+        "run": "base"
+       },
+       {
+        "label": "Without one jewel of the belt",
+        "run": "noJewel",
+        "main": true
+       },
+       {
+        "label": "Without the belt and its two jewels",
+        "run": "noBelt"
+       }
+      ]
+     }
+    },
+    {
+     "text": "She has no gem for the chance to poison. Six Ghastly Eye Jewels give all of it: two in the belt and four on the tree."
+    },
+    {
+     "text": "The belt doubles its two jewels. So one jewel in the belt gives as much chance as two jewels on the tree."
+    },
+    {
+     "text": "The early character of case study SC1 needed the gem Chance to Poison. Here Minion Damage has that socket."
+    }
+   ]
+  },
+  {
+   "topic": "S1",
+   "box": "gem",
+   "ask": "Which of these three holds the most damage? Test each one.",
+   "about": "Take one thing away, read the damage of one weapon, and put it back. The largest fall is the answer.",
+   "steps": [
+    "Skills tab: untick Despair in the group of the helmet. Read Total DPS inc. Poison under “Minion:”.",
+    "Tick it again. Do the same with Minion Damage, in the group of the body armour.",
+    "Tree tab: click the jewel socket with Brood Solace, and set it to None. Read the number.",
+    "Put the jewel back."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "minion.combinedDps"
+    },
+    "choices": [
+     {
+      "text": "The large cluster jewel Brood Solace",
+      "run": "noCluster"
+     },
+     {
+      "text": "The curse Despair",
+      "run": "noDespair"
+     },
+     {
+      "text": "The support gem Minion Damage",
+      "run": "noMinionDmg"
+     }
+    ]
+   },
+   "hint": "One of them takes about two fifths of the damage away.",
+   "why": [
+    {
+     "bars": {
+      "title": "Damage of all weapons that she loses without it",
+      "stat": "minion.all",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Despair",
+        "run": "noDespair",
+        "main": true
+       },
+       {
+        "label": "Minion Damage",
+        "run": "noMinionDmg"
+       },
+       {
+        "label": "Void Manipulation",
+        "run": "noVoid"
+       },
+       {
+        "label": "Brood Solace, the large cluster jewel",
+        "run": "noCluster"
+       },
+       {
+        "label": "Darkness Enthroned, the belt",
+        "run": "noBelt"
+       },
+       {
+        "label": "Animate Guardian",
+        "run": "noAG"
+       },
+       {
+        "label": "The tick “Feeding Frenzy active”",
+        "run": "noFF"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Despair lowers the chaos resistance of the enemy. It helps the hits and the poisons, and it costs her no socket in the six links."
+    },
+    {
+     "text": "The Animate Guardian has no damage of its own that matters. It carries unique items that give damage to every minion near it."
+    },
+    {
+     "text": "The cluster jewel gives her minions damage on each of its small passive skills. It also holds two jewel sockets."
+    }
+   ]
+  },
+  {
+   "topic": "S4",
+   "box": "eldritch",
+   "ask": "Take the implicit modifier “12% increased Despair Curse Effect” off her helmet. What does Total DPS inc. Poison of one weapon become?",
+   "about": "Type the damage of one weapon without this line. Eldritch currency put the line on the helmet.",
+   "steps": [
+    "Click the Items tab. Double-click the helmet, Maelstrom Keep, and click “Edit...”.",
+    "Delete the line “12% increased Despair Curse Effect”.",
+    "Change “Implicits: 2” to “Implicits: 1”. Save, and wear it.",
+    "Read Total DPS inc. Poison under “Minion:”. Then import the build again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DPS inc. Poison",
+      "number": "noHelmDespair.minion.combinedDps"
+     }
+    ]
+   },
+   "hint": "It was {base.minion.combinedDps}. It must fall by a few per cent.",
+   "why": [
+    {
+     "bars": {
+      "title": "What she loses without one Eldritch implicit modifier: damage of all weapons, or effective hit pool",
+      "stat": "minion.all",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Helmet: 12% increased Despair Curse Effect, in damage",
+        "run": "noHelmDespair",
+        "main": true
+       },
+       {
+        "label": "Gloves: Minions deal 14% increased Damage, in damage",
+        "run": "noGloveMinion"
+       },
+       {
+        "label": "Boots: 39% increased Effect of the Buff granted by your Stone Golems, in hit pool",
+        "run": "noBootGolem",
+        "stat": "raw.TotalEHP"
+       },
+       {
+        "label": "Gloves: +5% chance to Suppress Spell Damage, in hit pool",
+        "run": "noGloveSupp",
+        "stat": "raw.TotalEHP"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Her helmet, her gloves and her boots have two Eldritch implicit modifiers each. An Eldritch Ember gives one, and an Eldritch Ichor gives the other."
+    },
+    {
+     "text": "Each line is small. But it costs no prefix and no suffix, so it is a gain on top of a finished item."
+    },
+    {
+     "text": "This currency changes only the implicit modifiers. So it comes last in a craft project, when the other lines are safe."
+    }
+   ]
+  },
+  {
+   "topic": "S4",
+   "box": "bench",
+   "ask": "Which line lets her wand hold more than one line from the crafting bench?",
+   "about": "An item takes one line from the bench. One line on this wand changes that rule.",
+   "steps": [
+    "Items tab: click “Bramble Call”, and read it.",
+    "Find the lines that PoB marks as crafted. Read the first of them."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 0,
+     "source": "https://poedb.tw/us/Crafting_Bench"
+    },
+    "choices": [
+     {
+      "text": "Can have up to 3 Crafted Modifiers"
+     },
+     {
+      "text": "Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown"
+     },
+     {
+      "text": "+1 to Level of all Minion Skill Gems"
+     }
+    ]
+   },
+   "hint": "This line gives no damage and no defence of its own.",
+   "why": [
+    {
+     "text": "Three lines came with the wand, and three come from the bench. The first bench line takes one place, and it opens two more."
+    },
+    {
+     "text": "Each bench line needs its recipe. The trigger recipe is in The Refinery. In patch 3.30 the recipe for the first line is in a Nightmare Map."
+    },
+    {
+     "text": "The speed of her minions is an unveiled modifier. The bench learns it from veiled items, and those come only from Betrayal."
+    },
+    {
+     "text": "Without this wand she has {noWand.minion.limit} weapons, and she loses {noWand.minion.all % base.minion.all|0} of the damage."
+    }
+   ]
+  },
+  {
+   "topic": "S4",
+   "box": "tick",
+   "ask": "Configuration tab: untick “Do you use Endurance Charges?”. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Then find the item that gives her the charges.",
+   "steps": [
+    "Click the Configuration tab. Find “Do you use Endurance Charges?”, and remove the tick.",
+    "Read Effective Hit Pool and Phys Max Hit on the left side.",
+    "Set the tick again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the charges",
+      "number": "noEndurance.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "A bit less than three quarters is left.",
+   "why": [
+    {
+     "text": "The pool falls from {base.raw.TotalEHP} to {noEndurance.raw.TotalEHP}. Phys Max Hit falls from {base.maxHit.physical} to {noEndurance.maxHit.physical}."
+    },
+    {
+     "text": "The tick has a cause. Her small cluster jewel has Enduring Composure, which gives one Endurance Charge each second after a hit."
+    },
+    {
+     "text": "Her boots regenerate life for each charge. She regenerates {base.raw.LifeRegenRecovery} life each second with the charges, and {noEndurance.raw.LifeRegenRecovery} without them."
+    },
+    {
+     "text": "So the tick is honest in a long fight. It is not true for the first hit. poe.ninja set it, and not the player."
+    }
+   ]
+  },
+  {
+   "topic": "S4",
+   "box": "covenant",
+   "ask": "Take off the body armour The Covenant. What does Total DPS inc. Poison of one weapon become?",
+   "about": "Type the damage of one weapon without the robe. Then read what a rare body armour gives in this slot.",
+   "steps": [
+    "Items tab: set the slot Body Armour to None.",
+    "Read Total DPS inc. Poison under “Minion:”.",
+    "Put The Covenant back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DPS inc. Poison",
+      "number": "noBody.minion.combinedDps"
+     }
+    ]
+   },
+   "hint": "Less than a half is left.",
+   "why": [
+    {
+     "text": "The robe gives her links a seventh gem: “Socketed Gems are Supported by Level 29 Added Chaos Damage Support”. No rare item has that line."
+    },
+    {
+     "text": "With the rare body armour of the course character at level 92 in this slot, one weapon deals {body92.minion.combinedDps}."
+    },
+    {
+     "text": "That armour gives her {body92.raw.Armour} armour in place of {base.raw.Armour}. The Effective Hit Pool rises from {base.raw.TotalEHP} to {body92.raw.TotalEHP}."
+    },
+    {
+     "text": "So the robe is a gain in damage and a loss in armour. Her shield, her block and her Endurance Charges repair the loss."
+    },
+    {
+     "text": "The robe also adds a life cost. Her weapons cost {base.raw.LifePerSecondCost} life each second with it, and {body92.raw.LifePerSecondCost} without it."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "skill"
+  ],
+  "damage": [
+   "poison",
+   "chance",
+   "gem",
+   "eldritch"
+  ],
+  "defence": [
+   "tick",
+   "covenant"
+  ],
+  "foot": [
+   "bench",
+   "craft",
+   "choice"
+  ]
+ },
+ "boxes": {
+  "skill": {
+   "name": "Animated Weapons",
+   "value": "{base.minion.limit} at one time, {base.minion.combinedDps} each",
+   "until": "Main skill"
+  },
+  "poison": {
+   "name": "Hits and poisons",
+   "value": "Hits {base.minion.hitDps}, poisons {base.minion.poisonDps}",
+   "until": "Two kinds of damage"
+  },
+  "chance": {
+   "name": "Chance to poison",
+   "value": "{base.minion.poisonChance}%, all of it from six jewels",
+   "until": "Chance"
+  },
+  "gem": {
+   "name": "Despair",
+   "value": "Without it: −{noDespair.minion.all % base.minion.all|0} damage",
+   "until": "Biggest piece"
+  },
+  "craft": {
+   "name": "Her helmet",
+   "value": "Method, odds, materials",
+   "until": "Reason"
+  },
+  "eldritch": {
+   "name": "Eldritch implicit modifiers",
+   "value": "Six small lines on three items",
+   "until": "Implicit modifiers"
+  },
+  "bench": {
+   "name": "Three bench lines",
+   "value": "One line opens the other two",
+   "until": "Crafting bench"
+  },
+  "tick": {
+   "name": "Endurance Charges",
+   "value": "Without the tick: −{noEndurance.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "One tick"
+  },
+  "covenant": {
+   "name": "The Covenant",
+   "value": "Without it: −{noBody.minion.all % base.minion.all|0} damage",
+   "until": "Body Armour"
+  },
+  "choice": {
+   "name": "Your own helmet",
+   "value": "Craft now, farm first, or wear something else",
+   "until": "Reason"
+  }
+ },
+ "worth": [
+  {
+   "title": "Damage of all weapons that she loses without it",
+   "stat": "minion.all",
+   "rows": [
+    {
+     "label": "The Covenant",
+     "run": "noBody",
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "run": "noDespair",
+     "main": true
+    },
+    {
+     "label": "Minion Damage",
+     "run": "noMinionDmg"
+    },
+    {
+     "label": "Void Manipulation",
+     "run": "noVoid"
+    },
+    {
+     "label": "Brood Solace, the large cluster jewel",
+     "run": "noCluster"
+    },
+    {
+     "label": "Bramble Call, the wand",
+     "run": "noWand"
+    },
+    {
+     "label": "Darkness Enthroned",
+     "run": "noBelt"
+    },
+    {
+     "label": "Animate Guardian",
+     "run": "noAG"
+    },
+    {
+     "label": "Maelstrom Keep, the helmet",
+     "run": "noHelmet"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Oblivion Bastion, the shield",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Eternal Blessing",
+     "run": "noEB"
+    },
+    {
+     "label": "Purity of Elements",
+     "run": "noPurity"
+    },
+    {
+     "label": "Bone Offering",
+     "run": "noBone",
+     "main": true
+    },
+    {
+     "label": "Cataclysm Loop, the ring",
+     "run": "noRing1"
+    },
+    {
+     "label": "Eagle Touch, the gloves",
+     "run": "noGloves"
+    },
+    {
+     "label": "The tick for Endurance Charges",
+     "run": "noEndurance"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": "S4",
+   "box": "craft",
+   "ask": "Rebuild her helmet as a craft project. Name the method for “+2 to Level of all Minion Skill Gems”, the odds, and the materials.",
+   "about": "Use the four steps of a craft project. Say which line is luck, and which line the bench can give."
+  },
+  {
+   "topic": "S4",
+   "box": "choice",
+   "ask": "On your own character: do you craft that helmet now, farm first, or wear something else?",
+   "about": "Give the cost in materials and the gain in PoB. Then choose one of the three, and say why."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder, near the middle of all characters with this skill. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, Poison DPS {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, effective hit pool {base.raw.TotalEHP}, Phys Max Hit {base.maxHit.physical}. Unique items: The Covenant and Darkness Enthroned.",
+  "rules": [
+   "Written 1 passes when it names a method that can give “+2 to Level of all Minion Skill Gems” on a helmet, gives the odds or the average count of the currency, and says that a life or resistance line can come from the bench. Orbs of Alteration and then a Regal Orb pass, and Chaos Orbs pass. The answer must say that +2 needs item level 75 or higher, or that +1 is far more likely. A count within 15% of the facts below is right. An answer without a count is half.",
+   "Written 2 passes when it gives the cost in materials, the gain from PoB, and one of the three choices with a reason that fits the learner's own character. Each of the three can be right. Craft now: the orbs are there and the helmet is the next need. Farm first: too few orbs, or no base of item level 75. Wear something else: a helmet with +1 is far cheaper and gives most of the gain. An answer without a cost is half. It has no price.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Her helmet: Maelstrom Keep, a Giantslayer Helmet of item level 85, with +2 to Level of all Minion Skill Gems, 41% increased Armour, +140 to maximum Life, 17% increased Stun and Block Recovery, and two Eldritch implicit modifiers. It has no bench line, so one suffix is open for the bench.",
+   "The prefix “+2 to Level of all Minion Skill Gems” needs item level 75 and has weight 25. “+1 to Level of all Minion Skill Gems” needs item level 14 and has weight 250. Source: PoB src/Data/ModExplicit.lua.",
+   "Odds from the engine on a Giantslayer Helmet of item level 85. One Orb of Alteration gives +2 in 1 out of {alt2.odds.tries|0} tries, and +1 or +2 in 1 out of {altAny.odds.tries|0}. One Chaos Orb gives +2 in 1 out of {chaos2.odds.tries|0} tries, and +1 or +2 in 1 out of {chaosAny.odds.tries|0}.",
+   "The gain in PoB. With +1 in place of +2, one weapon deals {helm1.minion.combinedDps} and she has {helm1.minion.limit} weapons. With +2 it is {base.minion.combinedDps} and {base.minion.limit}. Without the line it is {helm0.minion.combinedDps}.",
+   "With the helmet of the course character at level 92, which has +1, life and cold resistance: one weapon deals {helm92.minion.combinedDps}, and the effective hit pool is {helm92.raw.TotalEHP}, from {base.raw.TotalEHP}.",
+   "Without the whole helmet she loses {noHelmet.minion.all % base.minion.all|0} of the damage of all weapons and {noHelmet.raw.TotalEHP % base.raw.TotalEHP|0} of the pool.",
+   "The other pieces: without The Covenant one weapon deals {noBody.minion.combinedDps}. Without Despair {noDespair.minion.combinedDps}. Without the tick for Endurance Charges the pool is {noEndurance.raw.TotalEHP}."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 27/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "url": "https://poedb.tw/us/Animate_Weapon_of_Ranged_Arms"
+  },
+  {
+   "name": "Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "Version 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  },
+  {
+   "name": "Enduring Composure",
+   "url": "https://poedb.tw/us/Enduring_Composure"
+  },
+  {
+   "name": "Lesser Eldritch Ember",
+   "url": "https://poedb.tw/us/Lesser_Eldritch_Ember"
+  },
+  {
+   "name": "Lesser Eldritch Ichor",
+   "url": "https://poedb.tw/us/Lesser_Eldritch_Ichor"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  }
+ ],
+ "facts": [
+  {
+   "number": "0",
+   "source": "Her own Hit DPS. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "1",
+   "source": "The text of the wand, and the count of implicit modifiers after the change. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "2",
+   "source": "The text of the helmet, and its count of implicit modifiers. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "3",
+   "source": "The text of the wand: Can have up to 3 Crafted Modifiers. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "3.30",
+   "source": "The patch. poedb, Version 3.30.0, read on 27/12/2026: the recipes for meta-modifiers are in Nightmare Maps"
+  },
+  {
+   "number": "5",
+   "source": "The text of the gloves. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "8",
+   "source": "The text of the wand. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "12",
+   "source": "The text of the helmet. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "14",
+   "source": "The text of the gloves. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "29",
+   "source": "The text of The Covenant. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "39",
+   "source": "The text of the boots. PoB v2.69.1, builds/ssf-cases/02-middle.xml"
+  },
+  {
+   "number": "92",
+   "source": "The level of the stage build builds/ssf/ssf-92.xml"
+  }
+ ]
+}
