@@ -1,0 +1,569 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.6",
+ "topic": "S2",
+ "title": "Levels 60 to 70: what to keep for maps",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s60": {
+   "build": "builds/ssf/ssf-60.xml",
+   "do": []
+  },
+  "s70": {
+   "build": "builds/ssf/ssf-70.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "Before maps, keep the base types and the gems that the next skill needs. Leave the rest on the ground.",
+  "more": [
+   "An item level decides if a base type is worth a place in the stash.",
+   "A gem needs time to get its levels. It also gets them in the weapon swap.",
+   "Orbs can repair an item in one minute. They cannot give a gem its levels.",
+   "So start the gems first, and look for the items second."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What she kept for the swap",
+  "intro": "She is level 80, on the day of the swap to Animate Weapon of Ranged Arms. Switch off what she did not prepare.",
+  "alt": "Three numbers of the level 80 build: the damage of all weapons, the damage of one weapon and the minion limit. Three switches say if the main gem and its support gems have their levels, and if she kept a wand.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "The main gem was in the weapon swap",
+    "start": 1,
+    "options": [
+     {
+      "label": "No: gem level 1",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        1
+       ]
+      ],
+      "say": "She got the gem today. One weapon is weak, and the limit is low too."
+     },
+     {
+      "label": "Yes: gem level 16",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "The gem got its levels while she played with Absolution."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Its support gems were there too",
+    "start": 1,
+    "options": [
+     {
+      "label": "No: gem level 1",
+      "do": [
+       [
+        "gemLevel",
+        "Chance to Poison",
+        1
+       ],
+       [
+        "gemLevel",
+        "Added Chaos Damage",
+        1
+       ],
+       [
+        "gemLevel",
+        "Minion Damage",
+        1
+       ],
+       [
+        "gemLevel",
+        "Void Manipulation",
+        1
+       ]
+      ],
+      "say": "Four support gems at gem level 1. They change the damage of one weapon. The limit stays."
+     },
+     {
+      "label": "Yes: all have their levels",
+      "do": [],
+      "say": "The support gems got their levels at the same time."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "She has a wand for minions",
+    "start": 1,
+    "options": [
+     {
+      "label": "No: an empty hand",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "The wand gives minion damage and speed. She can craft this part in one hour."
+     },
+     {
+      "label": "Yes: a Convening Wand",
+      "do": [],
+      "say": "A white Convening Wand from her stash, with a few orbs."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Damage of one weapon",
+    "stat": "minion.combinedDps"
+   },
+   {
+    "label": "Minion limit",
+    "stat": "minion.limit"
+   }
+  ]
+ },
+ "example": {
+  "title": "A Convening Wand drops at level 60",
+  "lines": [
+   "The wand needs 183 Intelligence, and she has {s60.int}. So she cannot wear it today.",
+   "At level 70 she has {s70.int} Intelligence, because a bench line on her helmet helps.",
+   "Its item level decides if the best prefix for minions can come on it."
+  ],
+  "result": "She keeps the wand for later only when its item level is high enough. In question 1 you find that number."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the item level. It is the lowest one where this line can come.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Can this dropped Convening Wand take “+1 to Level of all Minion Skill Gems”? Which item level does the wand need for it?",
+     "steps": [
+      "Open [Craft of Exile: Convening Wand, item level 84](https://beta.craftofexile.com/?game=poe1&group=17&class=123&item=417&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9XYW5kcy9XYW5kTWluaW9uMiIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4NCwiciI6Im5vcm1hbCIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D).",
+      "In “Base Prefixes”, find the row with “Level of all Minion Skill Gems”.",
+      "Read the number under “ILvl”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "14"
+       },
+       {
+        "text": "45"
+       },
+       {
+        "text": "60"
+       },
+       {
+        "text": "75"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+      }
+     },
+     "hint": "Read the column “ILvl”, not the column “Tiers” and not the weight. “ILvl” is the item level that the best tier of the row needs.",
+     "why": "It needs item level 60. The same words on a helmet need only 14. A Convening Wand from an earlier area can never have the line, and no currency changes that. So she reads the item level first, and leaves a low wand on the ground."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "The best tier for a helmet is “+2 to Level of all Minion Skill Gems”. Which item level does the helmet need for it?",
+     "steps": [
+      "Open [Craft of Exile: Iron Circlet, item level 84](https://beta.craftofexile.com/?game=poe1&group=9&class=71&item=1043&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEludDIiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D).",
+      "In “Base Prefixes”, find the row with “Level of all Minion Skill Gems”.",
+      "Read the number under “ILvl”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "14"
+       },
+       {
+        "text": "60"
+       },
+       {
+        "text": "75"
+       },
+       {
+        "text": "84"
+       }
+      ],
+      "rule": {
+       "fact": 2,
+       "source": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+      }
+     },
+     "hint": "Read the column “ILvl”, not the column “Tiers” and not the weight. “ILvl” is the item level that the best tier of the row needs.",
+     "why": "It needs item level 75. The first tier, “+1”, needs only 14. So a low helmet is good for the first craft, and a helmet from maps is good for the last one. She keeps one of each."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon, with its poison. It is not the damage of all weapons.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         1
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "She did not level this gem in time: it has gem level 1. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: does the damage of one weapon fall by a third, by half or by more?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Click that gem, and set its Level to 1.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that the main gem has Level 1, and that its support gems have their old levels.",
+     "why": "One weapon falls from {o.minion.combinedDps} to {now.minion.combinedDps}, and the limit from {o.minion.limit} to {now.minion.limit}. So all weapons together lose {now.minion.all % o.minion.all}. The items did not change. A gem without levels makes the best items useless."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         1
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "She did not level this gem in time: it has gem level 1. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: does the damage of one weapon fall by a third, by half or by more?",
+     "steps": [
+      "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+      "Click that gem, and set its Level to 1.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that the main gem has Level 1, and that its support gems have their old levels.",
+     "why": "One weapon falls from {o.minion.combinedDps} to {now.minion.combinedDps}, and the limit from {o.minion.limit} to {now.minion.limit}. So all weapons together lose {now.minion.all % o.minion.all}. The items did not change. That is why the gem goes in the weapon swap long before she uses it."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one side. Your reason has one number from PoB, and it says what time does to each thing.",
+   "guide": "In the weapon swap I put…, because time…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "l": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         1
+        ]
+       ]
+      },
+      "h": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         16
+        ]
+       ]
+      },
+      "w": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      }
+     },
+     "ask": "She is level 60, and still uses Absolution. Does she put the gems of the next skill in the weapon swap, or a second wand?",
+     "steps": [
+      "Set the Level of Animate Weapon of Ranged Arms to 16. Read Total DPS inc. Poison and Active Minion Limit.",
+      "Put the Level back to 20.",
+      "Items tab: take off Weapon 1. Read the same two numbers.",
+      "Ask which of the two she can repair in one evening."
+     ],
+     "key": "The gems. With gem level 1, all weapons deal {l.minion.all}. With gem level 16, they deal {h.minion.all}, against {o.minion.all} at the end. So the levels from 1 to 16 are most of the way. Without the wand, all weapons deal {w.minion.all}. That is a large loss too, but she can craft a wand from a white one when she needs it. Gem levels need experience, and no orb gives it to her. A second wand in the weapon swap does nothing while it is there: it only holds sockets. So the best answer uses both. Any wand and shield with enough sockets go in the weapon swap, and hold the gems of the next skill. A full answer has a number for the gem level, and it says that a gem needs time and an item does not. An answer for the wand passes only when it uses the wand for its sockets."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what a map can do to her resistance. Then say what the points over the maximum do.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      },
+      "f": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": [
+        [
+         "config",
+         "playerCursedWithFrostbite",
+         1
+        ]
+       ]
+      },
+      "o8": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "f8": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "config",
+         "playerCursedWithFrostbite",
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "Before maps, she keeps items that give more resistance than the maximum. Why? Test it on the level 80 build.",
+     "steps": [
+      "Import the level 80 build. Read Cold Resistance and Cold Max Hit.",
+      "Configuration tab: find “Frostbite:” under the curses on you. Type 1.",
+      "Read the two numbers again. Then empty the box."
+     ],
+     "key": "A map can curse her, and a curse takes resistance away. At level 80 she has {o8.resist.cold}% cold resistance. With Frostbite at level 1 it is {f8.resist.cold}%, and Cold Max Hit falls from {o8.maxHit.cold} to {f8.maxHit.cold}. The level 70 build has more cold resistance over the maximum. The same curse takes it only from {o.resist.cold}% to {f.resist.cold}%, and Cold Max Hit from {o.maxHit.cold} to {f.maxHit.cold}. So the points over the maximum are not wasted: the curse takes them first. PoB shows them as “Overcap” in the Calcs tab. A full answer names a curse or a map modifier, and it says that the extra points go first. The rule of the guide is 15% over the maximum for each element."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name one base type and the gems that start now. Give the reason for each one.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "l": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "gemLevel",
+         "Lightning Tendrils",
+         1
+        ]
+       ]
+      }
+     },
+     "ask": "Plan for the Elementalist at level 60, for the day of level 70. Which base type does she keep, and which gems does she start now?",
+     "steps": [
+      "Import the level 70 build. Skills tab: read the gems of the main group.",
+      "Set the Level of Lightning Tendrils to 1. Read Hit DPS before and after.",
+      "Items tab: read the base type of Weapon 1. Think which line she wants on it."
+     ],
+     "key": "The gems first: Lightning Tendrils and its four support gems, because they make the damage. With Lightning Tendrils at gem level 1, Hit DPS falls from {o.hitDps} to {l.hitDps}. Then the base type: she uses an Imbued Wand. The line that she wants is “+1 to Level of all Lightning Spell Skill Gems”, and a wand can have it from item level 2. So here the item level hardly matters for that line, and a low wand even makes the craft cheaper. That is the opposite of the Convening Wand. A full answer names the main gem and one support gem, one base type, and a reason for each one. It is excellent when it says that a low item level is good for this wand. A list of finished rare items does not pass, because she cannot plan a drop."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at the gems of your next skill. Put them in the weapon swap today.",
+  "rule": "Before you keep an item, read its item level. Before you leave a gem, ask if you need it later."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The gem level that question 2 sets, the text of the modifier and the level of the curse in question 4"
+  },
+  {
+   "number": "2",
+   "from": "The text of the modifier in PoB: +2 to Level of all Minion Skill Gems. Also the item level of “+1 to Level of all Lightning Spell Skill Gems” on a wand in PoB src/Data/ModExplicit.lua"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModExplicit.lua: “+1 to Level of all Minion Skill Gems” on a helmet"
+  },
+  {
+   "number": "15",
+   "from": "builds/source/ssf-guide.xml: the notes of the guide"
+  },
+  {
+   "number": "16",
+   "from": "builds/ssf/ssf-80.xml: the level of the gem"
+  },
+  {
+   "number": "20",
+   "from": "builds/ssf/ssf-95.xml: the level of the gem"
+  },
+  {
+   "number": "45",
+   "from": "An answer that is not right"
+  },
+  {
+   "number": "60",
+   "from": "PoB src/Data/ModExplicit.lua: “+1 to Level of all Minion Skill Gems” on a wand. Also the level of the stage build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "75",
+   "from": "PoB src/Data/ModExplicit.lua: “+2 to Level of all Minion Skill Gems” on a helmet"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "84",
+   "from": "An item level that has every tier"
+  },
+  {
+   "number": "183",
+   "from": "PoB src/Data/Bases/wand.lua: the Intelligence that a Convening Wand needs"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  },
+  {
+   "name": "PoB code: wand.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Bases/wand.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Convening Wand",
+   "url": "https://poedb.tw/us/Convening_Wand"
+  },
+  {
+   "name": "poedb: Frostbite",
+   "url": "https://poedb.tw/us/Frostbite"
+  },
+  {
+   "name": "The build guide that the stage builds follow",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Frostbite"
+ ],
+ "pictures": [
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LighteningTouch.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Iron Circlet",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetInt2.webp",
+   "alt": "The item base Iron Circlet"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Convening Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp",
+   "alt": "The item base Convening Wand"
+  },
+  {
+   "name": "Imbued Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Wand3.webp",
+   "alt": "Imbued Wand"
+  },
+  {
+   "name": "Frostbite",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FrostBite.webp",
+   "alt": "The curse Frostbite"
+  }
+ ]
+}

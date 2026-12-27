@@ -107,7 +107,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-3 of 14 options have a lesson.
+4 of 14 options have a lesson.
 
 ### General
 
@@ -121,7 +121,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Frostbite | none yet |
+| Frostbite | S2.6 |
 
 ### In combat
 
