@@ -1,0 +1,563 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.7",
+ "topic": "S4",
+ "title": "A small cluster jewel",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "a68": {
+   "do": [
+    [
+     "pool",
+     "Small Cluster Jewel",
+     68,
+     "Prefix",
+     "1 Added Passive Skill is Enduring Composure",
+     "affliction_armour"
+    ]
+   ]
+  },
+  "b95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A small cluster jewel gives one strong notable for a few points.",
+  "more": [
+   "Its type is fixed when it drops: “Added Small Passive Skills grant: …”. The type decides which notable can come.",
+   "The item level opens the notable. Above that level, the list only gets longer.",
+   "Orbs of Alteration bring the notable. The lowest item level that allows it is the cheapest one."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Which prefixes can come?",
+  "intro": "This is a small cluster jewel with 15% increased Armour. Choose its item level, and see how long the list is.",
+  "alt": "One control: the item level of a small cluster jewel for armour. Two tiles show how many prefixes can come, and the weight of all of them together.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Item level",
+    "options": [
+     {
+      "label": "1",
+      "do": [
+       [
+        "pool",
+        "Small Cluster Jewel",
+        1,
+        "Prefix",
+        "",
+        "affliction_armour"
+       ]
+      ],
+      "say": "Only lines for the small passive skills can come. Enduring Composure cannot."
+     },
+     {
+      "label": "50",
+      "do": [
+       [
+        "pool",
+        "Small Cluster Jewel",
+        50,
+        "Prefix",
+        "",
+        "affliction_armour"
+       ]
+      ],
+      "say": "The first notables can come now. Enduring Composure is still too high."
+     },
+     {
+      "label": "68",
+      "do": [
+       [
+        "pool",
+        "Small Cluster Jewel",
+        68,
+        "Prefix",
+        "",
+        "affliction_armour"
+       ]
+      ],
+      "say": "Enduring Composure can come now on the type with armour. This is the cheapest level for it."
+     },
+     {
+      "label": "84",
+      "do": [
+       [
+        "pool",
+        "Small Cluster Jewel",
+        84,
+        "Prefix",
+        "",
+        "affliction_armour"
+       ]
+      ],
+      "say": "More prefixes can come. So each one of them is a smaller part of the list."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Prefixes that can come",
+    "stat": "pool.count"
+   },
+   {
+    "label": "Weight of all of them",
+    "stat": "pool.total"
+   }
+  ]
+ },
+ "example": {
+  "title": "Plague Spark, the small cluster jewel of level 95",
+  "lines": [
+   "It adds 3 passive skills. Two of them are small, with 15% increased Armour each.",
+   "The third one is the notable, Enduring Composure. It gives an Endurance Charge every second after a hit.",
+   "She can have {b95.raw.EnduranceChargesMax} of them. At item level 68, the notable is {a68.pool.share|2}% of the prefix list."
+  ],
+  "result": "The jewel costs one point for the socket and one for each passive skill."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the Armour after the change. Then you know what the points give without the charges.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Jewel 49080"
+        ]
+       ]
+      }
+     },
+     "ask": "Take out the small cluster jewel of the level 92 build. What does her Armour become?",
+     "steps": [
+      "Click the Items tab. Find the socket with “Early, Small Cluster Jewel”.",
+      "Set this socket to “None”. Leave the Medium Cluster Jewel in its socket.",
+      "Read Armour on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "Two jewels have the name Early. Take out only the small one. She had {base.raw.Armour} before.",
+     "why": "Her Armour falls from {base.raw.Armour} to {now.raw.Armour}, and her Effective Hit Pool falls by {now.effectiveHitPool % base.effectiveHitPool}. That is little for three points. But PoB does not count the Endurance Charges yet, and they are the real reason for this jewel. The next question adds them."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "takeOff",
+         "Jewel 55190"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Take out the small cluster jewel of the level 95 build. What does her Armour become?",
+     "steps": [
+      "Click the Items tab. Find the socket with “Plague Spark, Small Cluster Jewel”.",
+      "Set this socket to “None”.",
+      "Read Armour on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "Take out only this one jewel. She had {before.raw.Armour} before.",
+     "why": "Her Armour falls from {before.raw.Armour} to {now.raw.Armour}, and her Effective Hit Pool falls by {now.effectiveHitPool % before.effectiveHitPool}. That is little for four points. But PoB does not count the Endurance Charges yet, and they are the real reason for this jewel. The next question adds them."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the Effective Hit Pool with the option ticked and the jewel in its socket.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "config",
+         "useEnduranceCharges",
+         true
+        ]
+       ]
+      }
+     },
+     "ask": "Tick “Do you use Endurance Charges?”. What does the Effective Hit Pool of the level 92 build become?",
+     "predict": "First write what you expect: a small gain or a large one.",
+     "steps": [
+      "Import the build again, so that the jewel is back.",
+      "Click the Configuration tab. Find “Do you use Endurance Charges?”, and tick it.",
+      "Read Effective Hit Pool on the left side."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {base.effectiveHitPool}. Check that the small cluster jewel is in its socket again.",
+     "why": "Her pool goes from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool} more. Her Physical Max Hit goes from {base.maxHit.physical} to {now.maxHit.physical}. The tick is honest here, because Enduring Composure gives one charge every second after a hit. It is not true for the first hit of a fight. So use both numbers: {base.effectiveHitPool} at the start, and the higher one later."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "config",
+         "useEnduranceCharges",
+         true
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick “Do you use Endurance Charges?”. What does the Effective Hit Pool of the level 95 build become?",
+     "predict": "First write what you expect: a small gain or a large one.",
+     "steps": [
+      "Import the build again, so that the jewel is back.",
+      "Click the Configuration tab. Find “Do you use Endurance Charges?”, and tick it.",
+      "Read Effective Hit Pool on the left side."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {before.effectiveHitPool}. Check that the small cluster jewel is in its socket again.",
+     "why": "Her pool goes from {before.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % before.effectiveHitPool} more. Her Physical Max Hit goes from {before.maxHit.physical} to {now.maxHit.physical}. The tick is honest here, because Enduring Composure gives one charge every second after a hit. It is not true for the first hit of a fight. So use both numbers: {before.effectiveHitPool} at the start, and the higher one later."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Give the number of tries, the points and the pool.",
+   "guide": "I craft the jewel now, farm first or put the points somewhere else, because…",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Small Cluster Jewel",
+         68,
+         "Prefix",
+         "1 Added Passive Skill is Enduring Composure",
+         [],
+         "affliction_armour"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Small Cluster Jewel",
+         83,
+         "Prefix",
+         "1 Added Passive Skill is Enduring Composure",
+         [],
+         "affliction_armour"
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "config",
+         "useEnduranceCharges",
+         true
+        ]
+       ]
+      },
+      "n": {
+       "do": [
+        [
+         "takeOff",
+         "Jewel 49080"
+        ]
+       ]
+      }
+     },
+     "ask": "You have no small cluster jewel yet. Do you craft Enduring Composure now, farm first, or put the three points on the tree?",
+     "steps": [
+      "Open [the calculator: small cluster jewel, item level 68](https://beta.craftofexile.com/?game=poe1&group=4&class=188&item=2498.41&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25TbWFsbCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo2OCwiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI2MDAxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the number of tries.",
+      "Open [the same calculator, item level 83](https://beta.craftofexile.com/?game=poe1&group=4&class=188&item=2498.41&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25TbWFsbCIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo4MywiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI2MDAxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read it again.",
+      "Compare two numbers from PoB: without the jewel, and with the jewel and the tick.",
+      "Choose one of the three, and give your reason."
+     ],
+     "key": "The cost: {a.odds.tries|0} Orbs of Alteration on average at item level 68, and {b.odds.tries|0} at item level 83. When this lesson was written, the calculator gave 1 out of 57 and 1 out of 72. So a jewel of item level 68 is better for this craft than one of item level 83. The gain: without the jewel, the pool is {n.effectiveHitPool}. With the jewel and the charges, it is {t.effectiveHitPool}. The jewel must have the type with increased Armour, and that is luck: no Orb of Alteration changes the type. Each of the three can be right. Craft now: she has a jewel of the right type and about 60 orbs. Farm first: she has the wrong type or too few orbs. Points on the tree: she is still far from any socket, so the jewel costs many more points than three. A full answer names the tries, the points, the pool and one of the three. It is excellent when it says that the pool with the tick needs hits first. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what PoB counts, and what the character has in the game. Use both numbers from PoB.",
+   "versions": [
+    {
+     "runs": {
+      "t": {
+       "do": [
+        [
+         "config",
+         "useEnduranceCharges",
+         true
+        ]
+       ]
+      },
+      "nt": {
+       "do": [
+        [
+         "takeOff",
+         "Jewel 49080"
+        ],
+        [
+         "config",
+         "useEnduranceCharges",
+         true
+        ]
+       ]
+      },
+      "n": {
+       "do": [
+        [
+         "takeOff",
+         "Jewel 49080"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the small cluster jewel out, and leave the tick for Endurance Charges. The pool is still high. Why is this number not honest?",
+     "steps": [
+      "In the Items tab, set the socket with “Early, Small Cluster Jewel” to “None”.",
+      "Leave “Do you use Endurance Charges?” ticked. Read Effective Hit Pool.",
+      "Take the tick away, and read it again."
+     ],
+     "key": "With the tick and no jewel, PoB shows {nt.effectiveHitPool}. Without the tick it shows {n.effectiveHitPool}. The tick does not ask where the charges come from. PoB believes it, and counts {n.raw.EnduranceChargesMax} Endurance Charges. But without Enduring Composure nothing in this build gives her a charge. So in the game she has none, and the true pool is {n.effectiveHitPool}. The rule is: tick an option only when you can name its cause in the build. Here the cause is one notable on one jewel. When the jewel goes, the tick must go too. A full answer says that nothing gives her the charges, and that the lower number is the true one. It is excellent when it names the other mistake: a jewel without the tick looks weak, and a player throws it away."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give both numbers of tries, and the reason for the difference. Then write the item level that you would keep.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Medium Cluster Jewel",
+         68,
+         "Prefix",
+         "1 Added Passive Skill is Life from Death",
+         [],
+         "affliction_minion_life"
+        ],
+        [
+         "pool",
+         "Medium Cluster Jewel",
+         68,
+         "Prefix",
+         "1 Added Passive Skill is Life from Death",
+         "affliction_minion_life"
+        ]
+       ]
+      },
+      "b": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Medium Cluster Jewel",
+         84,
+         "Prefix",
+         "1 Added Passive Skill is Life from Death",
+         [],
+         "affliction_minion_life"
+        ],
+        [
+         "pool",
+         "Medium Cluster Jewel",
+         84,
+         "Prefix",
+         "1 Added Passive Skill is Life from Death",
+         "affliction_minion_life"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "pool",
+         "Medium Cluster Jewel",
+         50,
+         "Prefix",
+         "1 Added Passive Skill is Life from Death",
+         "affliction_minion_life"
+        ]
+       ]
+      }
+     },
+     "ask": "A Medium Cluster Jewel for minion life can have Life from Death. Why does the same craft cost more at item level 84 than at 68?",
+     "steps": [
+      "Open [the calculator: Medium Cluster Jewel, item level 68](https://beta.craftofexile.com/?game=poe1&group=4&class=176&item=2497.29&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25NZWRpdW0iLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6NjgsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI1OTE0IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the number of tries.",
+      "Open [the same calculator, item level 84](https://beta.craftofexile.com/?game=poe1&group=4&class=176&item=2497.29&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvSmV3ZWxzL0pld2VsUGFzc2l2ZVRyZWVFeHBhbnNpb25NZWRpdW0iLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI1OTE0IiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read it again.",
+      "Compare the two lists of prefixes on the site. Count what is new at 84."
+     ],
+     "key": "At item level 68 it takes {a.odds.tries|0} Orbs of Alteration on average, and at item level 84 it takes {b.odds.tries|0}. When this lesson was written, the calculator gave 1 out of 23 and 1 out of 28. The notable is the same, and its weight is the same. But the list is longer: {a.pool.count} prefixes can come at 68, and {b.pool.count} at 84. The new ones are higher tiers of lines for the small passive skills. So the notable is {a.pool.share|2}% of the list at 68, and {b.pool.share|2}% at 84. The player keeps the jewel of item level 68 for this craft. One of item level 50 is even better: the notable is {c.pool.share|2}% of the list there. The other way round is right when a line of a high tier is the goal, because only a high item level opens it. A full answer has both numbers and says that more prefixes share the list. It is excellent when it says that a higher item level is not always better. This is the opposite of the Bone Helmet, where the item level opens the good line."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Keep the next small cluster jewel with increased Armour that drops. Read its item level.",
+  "rule": "Before you craft a cluster jewel, count its points. Compare them with the same points on the tree."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "An item level of the diagram, and “1 out of” in the calculator"
+  },
+  {
+   "number": "3",
+   "from": "builds/ssf/ssf-95.xml: Adds 3 Passive Skills"
+  },
+  {
+   "number": "15",
+   "from": "PoB src/Data/ClusterJewels.lua: 15% increased Armour"
+  },
+  {
+   "number": "23",
+   "from": "Craft of Exile calculator on 27 December 2026: Medium Cluster Jewel, item level 68"
+  },
+  {
+   "number": "28",
+   "from": "Craft of Exile calculator on 27 December 2026: Medium Cluster Jewel, item level 84"
+  },
+  {
+   "number": "50",
+   "from": "PoB src/Data/ModJewelCluster.lua: the first notables come at item level 50"
+  },
+  {
+   "number": "57",
+   "from": "Craft of Exile calculator on 27 December 2026: small cluster jewel, item level 68"
+  },
+  {
+   "number": "60",
+   "from": "The average of the craft, as a round number"
+  },
+  {
+   "number": "68",
+   "from": "PoB src/Data/ModJewelCluster.lua: Enduring Composure needs item level 68"
+  },
+  {
+   "number": "72",
+   "from": "Craft of Exile calculator on 27 December 2026: small cluster jewel, item level 83"
+  },
+  {
+   "number": "83",
+   "from": "The item level of the second calculator"
+  },
+  {
+   "number": "84",
+   "from": "PoB src/Data/ModJewelCluster.lua: the item level of the highest tiers"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ClusterJewels.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ClusterJewels.lua"
+  },
+  {
+   "name": "PoB code: ModJewelCluster.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelCluster.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Enduring Composure",
+   "url": "https://poedb.tw/us/Enduring_Composure"
+  },
+  {
+   "name": "poedb: Life from Death",
+   "url": "https://poedb.tw/us/Life_from_Death"
+  },
+  {
+   "name": "poedb: Small Cluster Jewel",
+   "url": "https://poedb.tw/us/Small_Cluster_Jewel"
+  }
+ ],
+ "options": [
+  "Endurance Charges"
+ ],
+ "pictures": [
+  {
+   "name": "Small Cluster Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/NewGemBase1.webp",
+   "alt": "The Small Cluster Jewel"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Medium Cluster Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/NewGemBase2.webp",
+   "alt": "The Medium Cluster Jewel"
+  }
+ ]
+}
