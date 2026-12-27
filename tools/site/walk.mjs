@@ -73,7 +73,8 @@ async function walk(id, scheme) {
     await page.goto(`${SITE}#/lesson/${id}/1`); await page.getByRole('heading', {level: 1, name: l.idea.sentence.replaceAll('**', '')}).waitFor();
     let word = false;
     for (let n = 1; n <= 11; n++) {
-      if (!word && await page.locator('.word').count()) { word = true; await tryWord(page, say, see); }
+      // The answer box of question 2 is grey until he writes what he expects, so write it before the word test looks at the screen.
+      if (!word && await page.locator('.word').count()) { word = true; const expect = page.getByLabel('What do you expect?'); if (await expect.count()) await expect.fill('less'); await tryWord(page, say, see); }
       if (n === 1) { // Both "I'm stuck" buttons.
         await page.getByText('I’m stuck', {exact: true}).last().click(); await page.getByLabel('What confuses you?').fill('A test of the walker');
         await see('01-stuck');
