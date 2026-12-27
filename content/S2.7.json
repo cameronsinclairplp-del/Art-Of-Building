@@ -1,0 +1,629 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.7",
+ "topic": "S2",
+ "title": "Vendor recipes and the currency that the story gives",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "hat": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Iron Hat",
+     14,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
+  },
+  "a": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": []
+  },
+  "b": {
+   "build": "builds/ssf/ssf-70.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A vendor recipe turns drops into the currency that a craft needs. Know the few that pay.",
+  "more": [
+   "You sell the right items together, and the vendor offers another item for them.",
+   "Orbs of low value become a better orb: four for one, or two for one.",
+   "Another act can have another recipe.",
+   "Recipes change with a new version. So read the notes of the version before you trust a list."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What each craft needs",
+  "intro": "Every craft here is “+1 to Level of all Minion Skill Gems” with Orbs of Alteration. Choose the item, and read how many orbs she must collect.",
+  "alt": "Three numbers of a craft: the average count of Orbs of Alteration, the chance of one orb, and the number of prefixes that can come. A choice sets the item and its item level.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Item",
+    "options": [
+     {
+      "label": "Iron Hat, item level 14",
+      "do": [
+       [
+        "odds",
+        "Orb of Alteration",
+        "Iron Hat",
+        14,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ],
+       [
+        "pool",
+        "Iron Hat",
+        14,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "The cheapest one. She can collect these orbs in the story, with one recipe."
+     },
+     {
+      "label": "Iron Circlet, item level 24",
+      "do": [
+       [
+        "odds",
+        "Orb of Alteration",
+        "Iron Circlet",
+        24,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ],
+       [
+        "pool",
+        "Iron Circlet",
+        24,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "A little later in the story, the same line costs more orbs."
+     },
+     {
+      "label": "Bone Helmet, item level 68",
+      "do": [
+       [
+        "odds",
+        "Orb of Alteration",
+        "Bone Helmet",
+        68,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ],
+       [
+        "pool",
+        "Bone Helmet",
+        68,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "Now the list of prefixes is long. She needs a recipe for orbs on most days."
+     },
+     {
+      "label": "Convening Wand, item level 77",
+      "do": [
+       [
+        "odds",
+        "Orb of Alteration",
+        "Convening Wand",
+        77,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ],
+       [
+        "pool",
+        "Convening Wand",
+        77,
+        "Prefix",
+        "+1 to Level of all Minion Skill Gems"
+       ]
+      ],
+      "say": "A craft for maps. Drops alone do not pay for it, so she starts to collect in the story."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Orbs of Alteration on average",
+    "stat": "odds.tries",
+    "digits": 0
+   },
+   {
+    "label": "Chance of one orb",
+    "stat": "odds.chance",
+    "unit": "%",
+    "digits": 2
+   },
+   {
+    "label": "Prefixes that can come",
+    "stat": "pool.count"
+   }
+  ]
+ },
+ "example": {
+  "title": "From the smallest orbs to one Orb of Alteration",
+  "lines": [
+   "Nessa in Act 1 gives 1 Orb of Augmentation for 4 Orbs of Transmutation.",
+   "She gives 1 Orb of Alteration for 4 Orbs of Augmentation.",
+   "So 16 Orbs of Transmutation become 1 Orb of Alteration.",
+   "Yeena in Act 2 gives 1 Orb of Regret for 2 Orbs of Scouring. That orb gives back one passive point."
+  ],
+  "result": "Pick up every small orb from the first area. They never stop."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-70.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the reward of version 3.30. The page also names the old reward.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "In version 3.30, a vendor takes three rare items with the same name. What does she get for them?",
+     "steps": [
+      "Open [poedb: Version 3.30.0](https://poedb.tw/us/Version_3.30.0).",
+      "Press Ctrl+F, and search for “with the same name”.",
+      "Read the line about three rare items."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Chaos Orb"
+       },
+       {
+        "text": "Exalted Orb"
+       },
+       {
+        "text": "Orb of Alchemy"
+       },
+       {
+        "text": "Regal Orb"
+       }
+      ],
+      "rule": {
+       "fact": 1,
+       "source": "https://poedb.tw/us/Version_3.30.0"
+      }
+     },
+     "hint": "Read the reward after “now”. The words in brackets after “previously” are the old reward.",
+     "why": "Three rare items with the same name give an Exalted Orb. Before 3.30 they gave an Orb of Alchemy or a Regal Orb. It is rare to find three, so nobody can plan it. Two of them give a Chaos Orb. The recipe list on poedb still shows the old rewards."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "In version 3.30, a vendor takes two rare items with the same name. What does she get for them?",
+     "steps": [
+      "Open [poedb: Version 3.30.0](https://poedb.tw/us/Version_3.30.0).",
+      "Press Ctrl+F, and search for “with the same name”.",
+      "Read the line about two rare items."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "Chaos Orb"
+       },
+       {
+        "text": "Exalted Orb"
+       },
+       {
+        "text": "Orb of Alchemy"
+       },
+       {
+        "text": "Regal Orb"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Version_3.30.0"
+      }
+     },
+     "hint": "Read the reward after “now”. The words in brackets after “previously” are the old reward.",
+     "why": "Two rare items with the same name give a Chaos Orb. Before 3.30 they gave an Orb of Chance or an Orb of Alchemy. Three with the same name give even more: an Exalted Orb. So read the names of your rare items before you sell them. The recipe list on poedb still shows the old rewards."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the count of Orbs of Augmentation. The page passes it within 15%.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Iron Hat",
+         14,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Iron Hat",
+         14,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "She crafts “+1 to Level of all Minion Skill Gems” on an Iron Hat of item level 14. She has only Orbs of Augmentation. How many does she need on average?",
+     "predict": "First write what you expect: more than 100 or less?",
+     "steps": [
+      "Open [the calculator: Iron Hat, item level 14](https://beta.craftofexile.com/?game=poe1&group=9&class=69&item=1015&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0cjEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MTQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "Read “Success chance”: 1 out of how many tries. That is the count of Orbs of Alteration.",
+      "Nessa gives one Orb of Alteration for 4 Orbs of Augmentation. Multiply."
+     ],
+     "answer": {
+      "number": "now.odds.tries * 4",
+      "label": "Orbs of Augmentation"
+     },
+     "hint": "First find the tries. Then one Orb of Alteration costs 4 Orbs of Augmentation, so the count gets larger, not smaller.",
+     "why": "The craft needs {now.odds.tries|0} Orbs of Alteration on average, so {now.odds.tries * 4|0} Orbs of Augmentation. Now the cost is a task that she can start today. Most characters find both orbs, so the real number is lower."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Iron Hat",
+         24,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ],
+        [
+         "pool",
+         "Iron Hat",
+         24,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "She crafts “+1 to Level of all Minion Skill Gems” on an Iron Hat of item level 24. She has only Orbs of Augmentation. How many does she need on average?",
+     "predict": "First write what you expect: more than 100 or less?",
+     "steps": [
+      "Open [the calculator: Iron Hat, item level 24](https://beta.craftofexile.com/?game=poe1&group=9&class=69&item=1015&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldFN0cjEiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6MjQsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D).",
+      "Read “Success chance”: 1 out of how many tries. That is the count of Orbs of Alteration.",
+      "Nessa gives one Orb of Alteration for 4 Orbs of Augmentation. Multiply."
+     ],
+     "answer": {
+      "number": "now.odds.tries * 4",
+      "label": "Orbs of Augmentation"
+     },
+     "hint": "First find the tries. Then one Orb of Alteration costs 4 Orbs of Augmentation, so the count gets larger, not smaller.",
+     "why": "The craft needs {now.odds.tries|0} Orbs of Alteration on average, so {now.odds.tries * 4|0} Orbs of Augmentation. At item level 14 it is {hat.odds.tries * 4|0}. So the low helmet from the first areas saves many orbs. The recipe and the item level work together."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one way to use her time. Your reason names a cost in time and one currency.",
+   "guide": "I pick up… and I leave…, because my next craft needs…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "In the story, does she pick up every rare item for the vendor, or only the base types that she wants to keep?",
+     "steps": [
+      "Think how long one full inventory takes: pick up, go to the town, sell, come back.",
+      "Think what the vendor gives for rare items that do not match.",
+      "Read your notes of lesson S2.6: which base types and which item levels did she keep?"
+     ],
+     "key": "Only a few items. In the story, each area has far more rare items than she can carry. Each full inventory costs her time in the town. Most rare items do not match, so a vendor gives small parts of orbs for them. The better plan has three lines. First, every orb: small orbs take no time. Second, the base types of lesson S2.6 with the right item level. Third, items for one recipe that she wants now, such as an item with linked red, green and blue sockets for a Chromatic Orb. Two rare items with the same name are luck: she reads the names, but does not collect for it. “Every rare item” can pass for the very first areas, when she has empty places and needs her first orbs. Then the answer must say when she stops. A full answer has a cost in time, and one currency that she collects for a craft."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say how she can still get an Orb of Chance. Then say what is the safer plan for the item.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "In version 3.30, no vendor has an Orb of Chance. What changes for a plan that needs one unique item, such as Darkness Enthroned?",
+     "steps": [
+      "Open [poedb: Version 3.30.0](https://poedb.tw/us/Version_3.30.0). Search for “Orbs of Chance”.",
+      "Read what changed: the chance of a unique item, the drops and the vendors.",
+      "Open [poedb: Darkness Enthroned](https://poedb.tw/us/Darkness_Enthroned). Read what drops it."
+     ],
+     "key": "Two things changed together. One Orb of Chance now makes a unique item more often than before. But the orbs are much rarer, and no vendor offers them. One recipe still gives one orb: a normal, a magic, a rare and a unique item of the same base type. So she cannot collect many orbs and try again and again. An Orb of Chance is a lucky try on a good base type. It is not a plan. Darkness Enthroned has a source of its own: the page names the monsters that drop it, the Abyssal Liches. So the plan is to go where they are, and lesson S3.7 shows how. A full answer has both sides: the orb is rare now, and the item has a source that she can farm. An answer that says “collect Orbs of Chance” does not pass. An answer that keeps one or two orbs for a good base type, beside the farm, is excellent."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write one line for each slot: the item, its source and its cost. Then test one part of the plan in PoB.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": []
+      },
+      "p": {
+       "build": "builds/ssf/ssf-36.xml",
+       "do": [
+        [
+         "config",
+         "resistancePenalty",
+         -60
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      }
+     },
+     "ask": "Plan the way from level 36 to level 70, without trade. What does she change, where does each thing come from, and which recipe pays for it?",
+     "steps": [
+      "Import the level 36 build. Set “Resistance penalty” to “Act 10 (-60%)”. Read the resistances.",
+      "Import the level 70 build. Read the same rows, and Hit DPS under “Minion:”.",
+      "In both builds, read the Items tab and the Skills tab.",
+      "Write your plan: one line for each slot, and one for the gems."
+     ],
+     "key": "With the penalty of Act 10, the items of level 36 leave her at {p.resist.fire}%, {p.resist.cold}% and {p.resist.lightning}% fire, cold and lightning. The level 70 build has {b.resist.fire}%, {b.resist.cold}% and {b.resist.lightning}%. One sentinel goes from {a.minion.hitDps} to {b.minion.hitDps} Hit DPS. A good plan has these lines. Armour, belt, amulet and rings: rare items that drop, read for life and resistance. The missing resistance: the crafting bench, for Orbs of Alchemy or Chaos Orbs. The helmet: a base type with a low item level, and Orbs of Alteration until “+1 to Level of all Minion Skill Gems” comes. The wand: a white Convening Wand, and Orbs of Alteration until the minion damage comes. The gems: levels from play, and a quest or a vendor for each new gem. The recipes: 4 Orbs of Augmentation for 1 Orb of Alteration, and 2 Orbs of Scouring for 1 Orb of Regret. A full answer has a source for each slot, one craft with its count of orbs, and one recipe that pays for it. It uses one number from PoB. A plan that waits for one perfect item does not pass, because no source gives it.",
+     "builds": [
+      "builds/ssf/ssf-70.xml"
+     ]
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Choose two recipes, and pick up only for them in the next act.",
+  "rule": "Count what your next craft needs first. Then pick up what turns into it."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "poedb, Vendor recipe system: one orb for four, or one for two. Also the text of the modifier"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Vendor recipe system: 2 Orbs of Scouring"
+  },
+  {
+   "number": "3.30",
+   "from": "poedb: Version 3.30.0"
+  },
+  {
+   "number": "4",
+   "from": "poedb, Vendor recipe system: Nessa in Act 1 gives an orb for 4 smaller ones"
+  },
+  {
+   "number": "16",
+   "from": "4 times 4: Orbs of Transmutation for one Orb of Alteration"
+  },
+  {
+   "number": "3.30.0",
+   "from": "The title of the page on poedb"
+  },
+  {
+   "number": "2.6",
+   "from": "The number of the lesson"
+  },
+  {
+   "number": "3.7",
+   "from": "The number of the lesson"
+  },
+  {
+   "number": "10",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 10 (-60%)"
+  },
+  {
+   "number": "60",
+   "from": "PoB src/Modules/ConfigOptions.lua: Act 10 (-60%)"
+  },
+  {
+   "number": "14",
+   "from": "PoB src/Data/ModExplicit.lua: the prefix can come on a helmet from item level 14"
+  },
+  {
+   "number": "15",
+   "from": "docs/SSF.md: a cost in materials passes within 15%"
+  },
+  {
+   "number": "24",
+   "from": "The second item level of question 2, and of the diagram"
+  },
+  {
+   "number": "36",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "68",
+   "from": "An item level of the diagram"
+  },
+  {
+   "number": "70",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "77",
+   "from": "An item level of the diagram, and the item level of the wand of level 80"
+  },
+  {
+   "number": "100",
+   "from": "A round number for his guess"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Version 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  },
+  {
+   "name": "poedb: Vendor recipe system",
+   "url": "https://poedb.tw/us/Vendor_recipe_system"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "Chaos Orb"
+  },
+  {
+   "name": "Exalted Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp",
+   "alt": "Exalted Orb"
+  },
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Regal Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp",
+   "alt": "The currency Regal Orb"
+  },
+  {
+   "name": "Orb of Alchemy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp",
+   "alt": "The currency Orb of Alchemy"
+  },
+  {
+   "name": "Iron Hat",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetStr1.webp",
+   "alt": "The item base Iron Hat"
+  },
+  {
+   "name": "Iron Circlet",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetInt2.webp",
+   "alt": "The item base Iron Circlet"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Orbs of Alchemy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp",
+   "alt": "The currency Orb of Alchemy"
+  },
+  {
+   "name": "Convening Wand",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp",
+   "alt": "The item base Convening Wand"
+  },
+  {
+   "name": "Orb of Augmentation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp",
+   "alt": "The currency Orb of Augmentation"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+   "alt": "The unique belt Darkness Enthroned"
+  },
+  {
+   "name": "Orb of Regret",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyPassiveSkillRefund.webp",
+   "alt": "An Orb of Regret"
+  },
+  {
+   "name": "Bone Helmet",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/BoneHelm.webp",
+   "alt": "A Bone Helmet"
+  },
+  {
+   "name": "Orbs of Augmentation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp",
+   "alt": "The currency Orb of Augmentation"
+  },
+  {
+   "name": "Orbs of Transmutation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp",
+   "alt": "The currency Orb of Transmutation"
+  },
+  {
+   "name": "Orbs of Scouring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyConvertToNormal.webp",
+   "alt": "Orb of Scouring"
+  },
+  {
+   "name": "Orb of Chance",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeRandomly.webp",
+   "alt": "The currency Orb of Chance"
+  },
+  {
+   "name": "Orbs of Chance",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeRandomly.webp",
+   "alt": "The currency Orb of Chance"
+  }
+ ]
+}
