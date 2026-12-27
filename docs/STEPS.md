@@ -108,7 +108,7 @@ Finish line: all 102 lessons, ten case studies, 14 topic checks and both exams a
 
 ## The SSF section: steps 21 to 29
 
-Nine more sessions build the SSF section. docs/SSF.md is its spec, and docs/plan/ssf-README.md opens its plan. "In every step" above holds for each of them.
+Ten more sessions build the SSF section. docs/SSF.md is its spec, and docs/plan/ssf-README.md opens its plan. "In every step" above holds for each of them.
 **Run-through.** The learner chose it again on 26/12/2026: no step waits for his test or his approval. Make the choice yourself and write it in HANDOFF.md.
 
 | Step | Work | Model | Effort | Ultracode |
@@ -119,12 +119,14 @@ Nine more sessions build the SSF section. docs/SSF.md is its spec, and docs/plan
 | 24 | Topic S1 (5), and S2.1, S2.3, S2.4 (3) | Opus 5.6 | Medium | off |
 | 25 | S2.5 to S2.7 (3), topic S3 (7), case SC1 | Opus 5.6 | Medium | off |
 | 26 | Topic S4: S4.1, S4.3 to S4.8 (7), case SC2 | Opus 5.6 | Medium | off |
-| 27 | Topic S5 (6), case SC3, the 5 decks | Opus 5.6 | High | off |
-| 28 | 5 test learners, one for each topic | Sonnet 5.6 | Medium | off |
+| 26b | The section stands alone: topic S0 (6), and words that show their meaning | Opus 5.6 | High | off |
+| 27 | Topic S5 (6), case SC3, the 6 decks | Opus 5.6 | High | off |
+| 28 | 6 test learners, one for each topic, each one cold | Sonnet 5.6 | Medium | off |
 | 29 | Repair what they found | Opus 5.6 | High | off |
 
 If the Fable limit stops step 23: wait for the reset, or finish the step with Opus 5.6 at High. Work that is already pushed stays.
-Before step 25, a Cowork session with the learner's own Chrome must save the three case builds in builds/ssf-cases/. If they are not there, step 25 does its lessons, leaves SC1 out and writes that in HANDOFF.md. Steps 26 and 27 do the same.
+Before step 25, a Cowork session with the learner's own Chrome must save the three case builds in builds/ssf-cases/. If they are not there, step 25 does its lessons, leaves SC1 out and writes that in HANDOFF.md. Steps 26 and 27 do the same. A session of 27/12/2026 saved the three builds and made SC1 and SC2.
+Step 26b came on 27/12/2026, after step 26: the learner wants to start the section with no lesson of topics 1 to 14 behind him (docs/adr/0011).
 
 ### Step 21. The base of the section
 Read: all of docs/SSF.md, and in docs/SPEC.md: lesson_format, marking, engine, design.
@@ -154,14 +156,27 @@ Read: all of docs/SSF.md, docs/plan/ssf-README.md and ssf-1.md to ssf-5.md, docs
 4. Add the two forms to docs/PATTERNS.md under "The SSF section": how the screens divide the idea, how the diagram works, and one good and one bad question for each.
 Finish line: no "(test)" and no "(confirm)" is left in the plan. The two gold lessons are live, and PATTERNS.md is enough for another model to write lesson S1.1.
 
+### Step 26b. The section stands alone
+Read docs/adr/0011, <stand_alone> in docs/SSF.md and docs/plan/ssf-0.md first. The decisions are made there. This step builds them.
+1. The word button. On every lesson, case study and topic check of the site, a word of the Glossary that the page does not teach is a button at its first use on a screen. A click shows its meaning on the same screen, and a second click hides it. It works with the keyboard, in light and in dark. Some words are also everyday words: more, less, link, tab, tier, slot. Choose a rule for them, so that the buttons are no noise, and write the rule in docs/PATTERNS.md. `npm run walk` clicks one word in lesson S1.1 and reads its meaning.
+2. Add "Elementalist" to "SSF section words" in GLOSSARY.md: she is the character of topics 1 to 14, and a question of the section uses her only as a different build.
+3. `again`. A lesson file can list words of topics 1 to 14 under `again`. The gate stops a word there that no lesson defines, a word that also stands under `terms`, and a word that is not in the text. tools/site/check.mjs breaks one copy for each of the three. The text file of a topic lists these words with their Glossary meaning, so that the deck has them.
+4. Topic S0 in the site: content/course.json, the two schemas, the types and the themes. "Continue" of the section starts at S0.1. Home and the page SSF say "New to Path of Building? Start with topic S0." in place of "Do part 1 of the course first."
+5. Lessons S0.1 to S0.6 from docs/plan/ssf-0.md, one commit each. Try each "(test)" first.
+6. The topic check of S0, with the five questions that the plan names.
+7. Question 5 of lesson S2.2 asks for "the sceptre of lesson 11.1". Give the facts of that sceptre on the screen, so that the question needs no other lesson. Then search every live lesson and case study of the section for a number of a lesson of topics 1 to 14, in the texts and in the facts, and repair each one the same way. Lessons S2.4, S2.7, S4.4, S4.6 and S4.8 have such numbers.
+8. docs/PATTERNS.md gets the forms of topic S0, `again` and the word button. HANDOFF.md, "Learn now": the SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14.
+Finish line: topic S0 is live with six lessons and its check. The walk passes for S0.1, TS0 and the word button. No page of the section says "part 1 first". Topics 1 to 14 work as before.
+
 ### Steps 24 to 27. Lessons
-Follow "Steps 7 to 17. Lessons" above. After the last lesson of a topic, add its topic check. Make the case study of the step from docs/plan/ssf-cases.md, when its build is in builds/ssf-cases/. Step 27 also makes the five decks with docs/DECK-PROMPT.md.
+Follow "Steps 7 to 17. Lessons" above. After the last lesson of a topic, add its topic check. Make the case study of the step from docs/plan/ssf-cases.md, when its build is in builds/ssf-cases/. Step 27 also makes the six decks, S0 to S5, with docs/DECK-PROMPT.md.
 Finish line: every lesson and case study of the step is live, or in content/held/ with its problem in HANDOFF.md.
 
 ### Step 28. Test learners
-As step 19, with five agents, one for each topic of the section, and three at a time at most. Each case study goes to the agent of the topic that it follows. They write docs/ssf-test-report.md and change no lesson.
-Finish line: the report covers 33 lessons and the case studies that exist.
+As step 19, with six agents, one for each topic of the section, S0 to S5, and three at a time at most. Each case study goes to the agent of the topic that it follows. They write docs/ssf-test-report.md and change no lesson.
+Each agent is a cold learner (docs/adr/0011). It has done topic S0 and the SSF lessons before its own topic, and no lesson of topics 1 to 14. It may click a word button. It writes down each word and each idea that a screen used and that neither the screen, topic S0 nor a word button explained.
+Finish line: the report covers 39 lessons and the case studies that exist.
 
 ### Step 29. Repair
 As step 20, for docs/ssf-test-report.md.
-Finish line: all 33 lessons, five topic checks, five decks and the case studies are live, and every report line is closed or under "Still open". Then "Next session" in HANDOFF.md says that the SSF section is finished.
+Finish line: all 39 lessons, six topic checks, six decks and the case studies are live, and every report line is closed or under "Still open". Then "Next session" in HANDOFF.md says that the SSF section is finished.

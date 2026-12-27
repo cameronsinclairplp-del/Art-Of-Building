@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topics S1 to S4 with their checks. Topic S5 comes in step 27. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topics S1 to S4 with their checks. Topic S0 comes in step 26b, and topic S5 in step 27. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -21,13 +21,13 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
-7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names. Then the same with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4.
+7. The SSF section. Until step 26b is live, it needs part 1 first: its lessons use words that only part 1 explains. After step 26b it starts at lesson S0.1 and needs no lesson of topics 1 to 14. With part 1 done: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names. Then the same with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4.
 8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 27: topic S5 (S5.1 to S5.6, six lessons), case study SC3, and the five decks S1 to S5.
+Step 26b: the section stands alone. The word button, `again`, topic S0 (S0.1 to S0.6, six lessons) with its check, and lesson S2.2 without "lesson 11.1".
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -35,19 +35,22 @@ Step 27: topic S5 (S5.1 to S5.6, six lessons), case study SC3, and the five deck
 - Permission mode: Auto
 - Paste: `Do the next step in HANDOFF.md.`
 
+After step 26b comes step 27: topic S5 (S5.1 to S5.6, six lessons), case study SC3, and the six decks S0 to S5. Opus 5.6, High, Ultracode off.
 Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 21 to 29" in docs/STEPS.md.
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
 Step 26 is finished. Nothing is held.
 A repair session of 27/12/2026 saved the three case builds in builds/ssf-cases/ and made case studies SC1 and SC2. Both are live. Step 27 makes SC3 from builds/ssf-cases/03-strong.xml: docs/plan/ssf-cases.md has its inputs, with the Worth and Ticks lines.
+A design session of 27/12/2026 added step 26b, and it comes before step 27. Nothing of step 26b is built. Its decisions are in docs/adr/0011, <stand_alone> of docs/SSF.md and docs/plan/ssf-0.md, and its eight items are in docs/STEPS.md.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
 - builds/ssf/ holds ssf-12, ssf-24, ssf-36, ssf-48, ssf-60, ssf-70, ssf-80, ssf-92 and ssf-95. tools/ssf/defs.lua has the design: each item with its source, its area and its item level. `bash tools/ssf/make.sh` makes them again. The table is the part "SSF stage builds" of builds/README.md.
 - The damage of all minions, from ssf-12 to ssf-95: 1,696, 1,822, 10,851, 33,159, 96,707, 151,350, 244,196, 419,416, 450,425.
 - tools/ssf/check.lua stops a stage build with: an item, gem or bench line without a source or from a later area, an item level more than 2 above its area, too many sockets for its item level, too few attributes, less than 75% elemental resistance from level 36, too many points, a tick without a cause, or less damage than the stage before.
-- The spec is docs/SSF.md. The plan is docs/plan/ssf-README.md, ssf-1.md to ssf-5.md and ssf-cases.md: 33 lessons in five topics, S1 to S5, and three case studies. Decisions 0006 to 0010 are in docs/adr/.
+- The spec is docs/SSF.md. The plan is docs/plan/ssf-README.md, ssf-0.md to ssf-5.md and ssf-cases.md: 39 lessons in six topics, S0 to S5, and three case studies. Decisions 0006 to 0011 are in docs/adr/.
+- The section stands alone from step 26b (decision 0011). Before that step, the 27 live lessons need part 1: the site says "Do part 1 of the course first", and each lesson uses 9 to 19 words that only a lesson of topics 1 to 14 explains. Topic S0 teaches them on the Necromancer, a lesson can teach a word again under `again`, and a word of the Glossary shows its meaning at a click.
 - The learner chose on 26/12/2026: true SSF, a separate section, the guide's stages with the level 95 character as the end target, "craft now, farm first, or wear something else", item sources when the build needs them, case studies of this skill from the SSF ladder, and a run-through of about eight sessions.
 - builds/source/ssf-guide.xml is the guide's file: 19 trees, 15 skill sets and 18 item sets, on the 3.30 tree. builds/source/ssf-level95.xml is the end target. tools/ssf/level95/ holds its item texts, each checked against a hash of the source.
 - `bash tools/ssf/prove.sh` prints SSF PROOF READY. It makes a stage build of level 24 by script, reads minion numbers in a new engine, and proves the craft odds. tools/ci/check.sh runs it.
@@ -115,6 +118,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 25: lessons S2.5 to S2.7, the check of topic S2, topic S3 (S3.1 to S3.7) and its check. SC1 is not made, because its build is not in the repo. Nothing is held, and no check changed.
 - Step 26: lessons S4.1 and S4.3 to S4.8, and the check of topic S4. SC2 is not made, because its build is not in the repo. Nothing is held, and no check changed.
 - Repair, 27/12/2026: the three SSF case builds, with their README, their list and the ladder shares. Case studies SC1 and SC2, each with eight checked questions and two written answers. check-cases.lua checks the three builds, and worth.lua and ticks.lua take `SSFCASE`. No lesson and no other check changed.
+- Design session, 27/12/2026: the learner asked whether the SSF section can be started with no lesson of topics 1 to 14. It cannot yet. Decision 0011, <stand_alone> in docs/SSF.md, the plan of topic S0 in docs/plan/ssf-0.md with numbers from the engine, and step 26b in docs/STEPS.md. No lesson, no check and no page of the site changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -362,3 +366,5 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 27/12/2026, step 26: the diagram of S4.7 has one control, the item level, because one position cannot join the type of a cluster jewel from a second control.
 - 27/12/2026, step 26: Craft of Exile against the engine: poison line on a Ghastly Eye Jewel 1 out of 80 (81), with a Chaos Orb 36 (35), Enduring Composure 57 and 72 (56 and 74), Life from Death 23 and 28 (22 and 26), Cobalt Jewel 102 (100), life essence with a block line 6 (5.3). All are inside 15%.
 - 27/12/2026, step 26: the check of topic S4 has S4.2 question 1, S4.3 question 2, S4.4 question 2, S4.5 question 2 and S4.7 question 2. S4.6 stands with S4.3, and S4.8 with S4.7.
+- 27/12/2026, design session: the section gets a start topic, S0, in place of "part 1 first" (decision 0011). The other choice was to build nothing and keep part 1 as the way in: 14 lessons and 290 minutes on the Elementalist. The learner wants to start with the Necromancer, so S0 teaches the same ideas on her stage builds in six lessons of 15 minutes.
+- 27/12/2026, design session: step 26b runs on Opus 5.6, because its decisions are made: the rules are in docs/SSF.md and each question of topic S0 has its input in the plan. Topic S0 uses ssf-12, ssf-24, ssf-36, ssf-48 and ssf-60, and it leaves out the four inputs that lessons S1.1, S1.3, S1.4 and S2.1 already ask.

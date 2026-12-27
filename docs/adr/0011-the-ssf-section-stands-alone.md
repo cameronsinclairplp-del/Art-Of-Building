@@ -1,0 +1,7 @@
+# The SSF section stands alone
+
+Decision 0006 let the learner start the SSF section after part 1 of the course: 14 lessons, 290 minutes, and case study 1. On 27/12/2026 he asked to start the section at its first lesson with nothing from topics 1 to 14 behind him, because he has not finished them. A check of the 27 live SSF lessons on that day showed three things. The site says "Do part 1 of the course first". Each lesson uses 9 to 19 words that only a lesson of topics 1 to 14 explains, such as build code, prefix, tier, link and "more". The plan names 42 lessons of topics 1 to 14 under "Know first", and 37 of them are not in part 1.
+
+So the section gets a start topic of its own, S0, with six short lessons on the Necromancer. They teach what the section needs from part 1: import a build, read an item, prefix and suffix, the numbers of defence, links, and "increased" against "more". A lesson of the section may teach a word of topics 1 to 14 again, in its own sentence, and the Glossary keeps the one home of the word. On every page of the site, a word of the Glossary that the page does not teach shows its meaning at a click. No screen of the section sends him to a lesson of topics 1 to 14 as a thing that he must do first.
+
+The cost is one more build session, six lessons that say again what part 1 says, and a second place where a word is taught. A learner who did part 1 takes the topic check of S0 and starts at S1.1. The other choice was to keep "part 1 first" and build nothing. He did not want that.

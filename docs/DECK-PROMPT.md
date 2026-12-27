@@ -22,7 +22,8 @@ Open the page of that topic. It holds the text of its live lessons. If it does n
 13. https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/13.txt
 14. https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/14.txt
 
-The SSF section has its own topics, S1 to S5:
+The SSF section has its own topics, S0 to S5. Topic S0 comes with step 26b, and its file exists from then:
+- https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S0.txt
 - https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S1.txt
 - https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S2.txt
 - https://cameronsinclairplp-del.github.io/Art-Of-Building/topics/S3.txt

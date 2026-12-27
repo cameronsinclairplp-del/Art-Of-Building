@@ -1,7 +1,7 @@
 # The SSF section
 
 This file is the spec of the SSF section. docs/SPEC.md stays the spec of topics 1 to 14, and every rule there holds here unless this file says another thing.
-Steps 21 to 29 of docs/STEPS.md build the section. The plan of its lessons is in docs/plan/ssf-README.md, ssf-1.md to ssf-5.md and ssf-cases.md.
+Steps 21 to 29 of docs/STEPS.md build the section. The plan of its lessons is in docs/plan/ssf-README.md, ssf-0.md to ssf-5.md and ssf-cases.md.
 
 <goal>
 Teach the learner to take any character from level 1 to a strong endgame with no trade: solo self-found (SSF).
@@ -27,9 +27,12 @@ He likes map blasting and Ritual. He does not want Kingsmarch shipments, so no l
 </rules>
 
 <section_map>
-The section is separate from topics 1 to 14. It has its own entry in the menu, its own block on Home with its own "Continue" button, and its own numbers: topics S1 to S5, lessons S1.1 to S5.6, case studies SC1 to SC3.
-33 lessons, 165 questions, 5 topic checks, 5 decks and 3 case studies. Each topic opens with its outcome sentence, and its last question tests that sentence.
-He can start the section after part 1 of the course. A lesson names the lessons of topics 1 to 14 that he must know first.
+The section is separate from topics 1 to 14. It has its own entry in the menu, its own block on Home with its own "Continue" button, and its own numbers: topics S0 to S5, lessons S0.1 to S5.6, case studies SC1 to SC3.
+39 lessons, 195 questions, 6 topic checks, 6 decks and 3 case studies. Each topic opens with its outcome sentence, and its last question tests that sentence.
+The section stands alone (docs/adr/0011). He can start at lesson S0.1 with no lesson of topics 1 to 14 behind him. <stand_alone> below has the rules.
+
+S0. Start here (6). "I can import a build, read its numbers, and say what one item or one gem gives."
+Import a build and find the tabs; Items: what one item gives; Prefix, suffix, tier and item level; Read what keeps her alive; A support gem helps only its own group; "Increased" adds, "more" multiplies.
 
 S1. SSF thinking (5). "I can say what a character needs next, and where it comes from without trade."
 What changes without trade; Read a minion build in PoB; Links and gem levels before modifiers; Where gems come from; The need list.
@@ -42,6 +45,18 @@ A helmet with minion gem levels; A wand with minion gem levels and the trigger; 
 S5. Compare and decide without a price (6). "I can compare two items that I own, and say when a unique item is worth the farm."
 Two rare items on a swap sheet for a minion build; Darkness Enthroned against a rare belt; The Covenant: a unique item that changes the build; Unique items for the Animate Guardian; The next five upgrades in order; The same rules on another build.
 </section_map>
+
+<stand_alone>
+The learner asked for this on 27/12/2026: he starts the section at its first lesson, and he has not finished topics 1 to 14.
+1. Topic S0 teaches what the section needs from part 1, on the stage builds: the import, the tabs, an item and its modifiers, prefix and suffix, tier and item level, resistance and maximum hit, links, "increased" and "more". Each lesson has 15 minutes and writes out every click.
+2. "Continue" of the section starts at S0.1. Home and the page SSF say: "New to Path of Building? Start with topic S0." No page says "Do part 1 first".
+3. A learner who did part 1 takes the topic check of S0. When he passes it, he starts at S1.1.
+4. A lesson of the section may teach a word of topics 1 to 14 again. It says the meaning in its own sentence at the first use, with the word in bold, and it lists the word under `again`, not under `terms`. The Glossary keeps one home for each word.
+5. On every lesson, case study and topic check of the site, a word of the Glossary that the page does not teach is a button at its first use on a screen. A click shows its meaning on the same screen. So a lesson does not need to explain a word that it only uses.
+6. No screen of the section sends him to a lesson of topics 1 to 14 as a thing that he must do first. "Know first" names lessons of the section only. A link "more about this" is allowed.
+7. A question can use the Elementalist or another build of topics 1 to 14 as a different build. The screen then gives its code, and the Glossary says who she is. The question needs nothing from her lessons.
+8. The test learners of step 28 start cold: each one has done topic S0 and the SSF lessons before its own topic, and nothing else.
+</stand_alone>
 
 <course_character>
 The SSF course character is a second fixed character: a Witch who becomes a Necromancer. She is separate from the Elementalist and from his live character (docs/adr/0003 and 0007).

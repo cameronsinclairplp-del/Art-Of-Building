@@ -1,6 +1,6 @@
 # The teaching plan of the SSF section
 
-docs/SSF.md is the spec. This plan has one file for each topic, ssf-1.md to ssf-5.md, and ssf-cases.md for the three case studies.
+docs/SSF.md is the spec. This plan has one file for each topic, ssf-0.md to ssf-5.md, and ssf-cases.md for the three case studies.
 Read docs/plan/README.md first: the lines of a lesson and the rules for every lesson are the same here.
 
 ## What differs from topics 1 to 14
@@ -10,7 +10,7 @@ Read docs/plan/README.md first: the lines of a lesson and the rules for every le
 - Step 23 tried every input of the 33 lessons. An input that moved no number, or that showed an answer too early, has changed. "What step 23 changed" below has the list.
 - A lesson here can have up to 300 words, because each question has the numbers of two versions.
 - No question asks for a price. Question 3 of a craft lesson is the three-way choice: craft now, farm first, or wear something else.
-- "Know first" can name a lesson of topics 1 to 14. He does part 1 before this section.
+- From 27/12/2026 the section stands alone (docs/adr/0011, and <stand_alone> in docs/SSF.md). ssf-0.md plans topic S0, which teaches what the section needs from part 1. A lesson of topics 1 to 14 under "Know first" in ssf-1.md to ssf-5.md is now only a note for the builder: it names the ideas that the lesson leans on. Topic S0, the lesson itself or a click on the word must give each of them.
 - A fact about the game that the engine does not hold needs its poedb page in **Sources**. Step 23 read each page on 27/12/2026. "Facts that step 23 read on poedb" below has them. Read the page again when you build the lesson.
 
 ## What the engine showed on 26/12/2026
