@@ -1,0 +1,599 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.6",
+ "topic": "S4",
+ "title": "Body armour: the base, six links and Eldritch implicit modifiers",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "n": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "plain": {
+   "do": [
+    [
+     "setLine",
+     "Body Armour",
+     "+27 to Strength",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "+266 to Armour",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "65% increased Armour",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "+68 to maximum Energy",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "+126 to maximum Life",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "+41% to Fire",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "22% increased Stun",
+     ""
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "taken as Fire",
+     "",
+     "implicit"
+    ],
+    [
+     "setLine",
+     "Body Armour",
+     "maximum Fire Resistance",
+     "",
+     "implicit"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The body armour has three jobs: six links, defence and two implicit modifiers.",
+  "more": [
+   "Links stay on their item. They do not move to a new body armour.",
+   "So choose the base type and the lines first. Link the armour that you will keep.",
+   "An Eldritch Ember or an Eldritch Ichor changes one implicit modifier. The other lines and the links stay.",
+   "So the implicit modifiers come last."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three layers of one body armour",
+  "intro": "This is Phoenix Shell of the level 95 build. Switch each layer off, and see which number it moves.",
+  "alt": "Three switches for the body armour of level 95: the sixth link, its lines and its two implicit modifiers. Three tiles show the damage of all Animated Weapons, the Effective Hit Pool and fire resistance.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "The sixth link, with Pierce",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "gemOff",
+        "Pierce"
+       ]
+      ],
+      "say": "She has five links now. Only the damage falls."
+     },
+     {
+      "label": "On",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [],
+      "say": "The sixth link is damage. It gives no defence."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Its lines",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "setLine",
+        "Body Armour",
+        "+27 to Strength",
+        ""
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "+266 to Armour",
+        ""
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "65% increased Armour",
+        ""
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "+68 to maximum Energy",
+        ""
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "+126 to maximum Life",
+        ""
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "+41% to Fire",
+        ""
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "22% increased Stun",
+        ""
+       ]
+      ],
+      "say": "Only the base type is left. Her defence falls, and fire resistance falls below its cap."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The lines give armour, energy shield, life and fire resistance."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Its two implicit modifiers",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "setLine",
+        "Body Armour",
+        "taken as Fire",
+        "",
+        "implicit"
+       ],
+       [
+        "setLine",
+        "Body Armour",
+        "maximum Fire Resistance",
+        "",
+        "implicit"
+       ]
+      ],
+      "say": "The pool falls a little. This is the smallest layer."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "One line helps against physical hits. The other one lifts the cap of fire resistance."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all Animated Weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Fire resistance",
+    "stat": "resist.fire",
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "Level 95 without the body armour",
+  "lines": [
+   "With Phoenix Shell, her Effective Hit Pool is {base.effectiveHitPool}, and her fire resistance is {base.resist.fire}%.",
+   "Without it, they are {n.effectiveHitPool} and {n.resist.fire}%. She also has one Animated Weapon less.",
+   "With the bare base type and no other line, the pool is {plain.effectiveHitPool}."
+  ],
+  "result": "Most of the defence comes from the lines, and not from the base type alone."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the largest physical hit that she survives. The Effective Hit Pool is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the Physical Max Hit of the level 95 build, and which implicit modifier of Phoenix Shell raises it?",
+     "steps": [
+      "On the left side of PoB, read Phys Max Hit.",
+      "Click the Items tab. Hover over the body armour, Phoenix Shell.",
+      "Read the two implicit modifiers at the top. Find the one with “Physical Damage”."
+     ],
+     "answer": {
+      "number": "now.maxHit.physical",
+      "label": "Phys Max Hit"
+     },
+     "hint": "The line stands below Effective Hit Pool. It is the maximum hit for physical damage.",
+     "why": "She survives a physical hit of {now.maxHit.physical}. The implicit modifier is “11% of Physical Damage from Hits taken as Fire Damage”. It moves a part of each physical hit to fire. Her fire resistance is {now.resist.fire}%, so that part does little to her. The Eldritch Ichor gives this kind of line, and it can come on a body armour of item level 75 or higher."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the Physical Max Hit of the level 92 build, and does her body armour have an implicit modifier that raises it?",
+     "steps": [
+      "On the left side of PoB, read Phys Max Hit.",
+      "Click the Items tab. Hover over the body armour, Hollow Mail.",
+      "Look for an implicit modifier at the top of the item."
+     ],
+     "answer": {
+      "number": "now.maxHit.physical",
+      "label": "Phys Max Hit"
+     },
+     "hint": "The line stands below Effective Hit Pool. It is the maximum hit for physical damage.",
+     "why": "She survives a physical hit of {now.maxHit.physical}. Hollow Mail has no implicit modifier at all, so two places are open. An Eldritch Ichor can bring “of Physical Damage from Hits taken as Fire Damage”. It moves a part of each physical hit to fire, and her fire resistance is {now.resist.fire}%. The body armour of the level 95 build has that line."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the maximum hit after the change, and not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Body Armour",
+         "taken as Fire",
+         "",
+         "implicit"
+        ]
+       ]
+      }
+     },
+     "ask": "Take “11% of Physical Damage from Hits taken as Fire Damage” off Phoenix Shell. What does her Physical Max Hit become?",
+     "predict": "First write what you expect: a small loss or a large one.",
+     "steps": [
+      "Click the Items tab. Double-click the body armour, Phoenix Shell, and click “Edit...”.",
+      "Delete the line “11% of Physical Damage from Hits taken as Fire Damage”.",
+      "Change “Implicits: 2” to “Implicits: 1”. Save, and wear it.",
+      "Read Phys Max Hit on the left side."
+     ],
+     "answer": {
+      "number": "now.maxHit.physical",
+      "label": "Phys Max Hit"
+     },
+     "hint": "It was {base.maxHit.physical}. Check that you deleted only this one line, and that you saved the item.",
+     "why": "Her Physical Max Hit falls from {base.maxHit.physical} to {now.maxHit.physical}: {now.maxHit.physical % base.maxHit.physical} less. The Effective Hit Pool falls by {now.effectiveHitPool % base.effectiveHitPool}. The damage of her weapons does not change. So one implicit modifier is a real gain against the hits that kill. It is a small gain beside the lines of the armour."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Helmet",
+         "taken as Lightning",
+         "",
+         "implicit"
+        ]
+       ]
+      }
+     },
+     "ask": "Take “6% of Physical Damage from Hits taken as Lightning Damage” off her helmet. What does her Physical Max Hit become?",
+     "predict": "First write what you expect: a small loss or a large one.",
+     "steps": [
+      "Click the Items tab. Double-click the helmet, Vortex Visor, and click “Edit...”.",
+      "Delete the line “6% of Physical Damage from Hits taken as Lightning Damage”.",
+      "Change “Implicits: 2” to “Implicits: 1”. Save, and wear it.",
+      "Read Phys Max Hit on the left side."
+     ],
+     "answer": {
+      "number": "now.maxHit.physical",
+      "label": "Phys Max Hit"
+     },
+     "hint": "It was {base.maxHit.physical}. Check that you deleted only this one line, and that you saved the item.",
+     "why": "Her Physical Max Hit falls from {base.maxHit.physical} to {now.maxHit.physical}: {now.maxHit.physical % base.maxHit.physical} less. The helmet has the same kind of line as the body armour, with a smaller number. So the same Eldritch Ichor helps on both items, and more on the body armour."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Name the cost of the links, and the hole that the new armour opens.",
+   "guide": "I link the new body armour now, farm first or keep the old one, because…",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "d": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Body Armour",
+         "builds/ssf/ssf-95.xml",
+         "Body Armour"
+        ]
+       ]
+      },
+      "five": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Pierce"
+        ]
+       ]
+      },
+      "dfive": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Body Armour",
+         "builds/ssf/ssf-95.xml",
+         "Body Armour"
+        ],
+        [
+         "gemOff",
+         "Pierce"
+        ]
+       ]
+      }
+     },
+     "ask": "At level 92, a body armour like Phoenix Shell drops with five links. Does she link it now, farm first, or keep Hollow Mail with its six links?",
+     "steps": [
+      "In the level 95 build, click Phoenix Shell in the item list. Press Ctrl+C.",
+      "Import the level 92 build. Click the Items tab, and press Ctrl+V. Save the item, and wear it.",
+      "Read Phys Max Hit, Effective Hit Pool and the four resistances.",
+      "Untick Pierce, so that she has five links. Read Total DPS inc. Poison."
+     ],
+     "key": "Keep Hollow Mail for now is the strongest answer. With the new armour, her Physical Max Hit goes from {b.maxHit.physical} to {d.maxHit.physical}. But lightning resistance falls from {b.resist.lightning}% to {d.resist.lightning}%, because Hollow Mail holds that hole shut. So her Effective Hit Pool falls from {b.effectiveHitPool} to {d.effectiveHitPool}. The sixth link is not there either. With five links in the new armour, one Animated Weapon deals {dfive.minion.combinedDps}, from {b.minion.combinedDps}. The bench gives six links for 1,500 Orbs of Fusing. Single orbs can do it sooner or never, because they have no end. Each of the three can be right. Link it now: she has the 1,500 orbs, and a ring or a boot can bring the lightning resistance. Farm first: she keeps the armour in her stash, collects Orbs of Fusing, and crafts the resistance on another slot. Keep Hollow Mail: it has six links and no open hole. PoB does not check links, so he must untick the gem himself. A full answer names the cost of six links, the lost resistance and one of the three. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what each step can destroy, and what it leaves alone. No number is needed.",
+   "versions": [
+    {
+     "ask": "Why do the Eldritch implicit modifiers come last on a body armour, after the lines and the links?",
+     "steps": [
+      "Open [poedb: Lesser Eldritch Ember](https://poedb.tw/us/Lesser_Eldritch_Ember). Read what it replaces.",
+      "Think of a Chaos Orb on the same armour. What does it change?",
+      "Think of a new base type. What happens to the links and the Embers of the old one?"
+     ],
+     "key": "An Ember replaces the implicit modifier of the Searing Exarch, and an Ichor replaces the one of the Eater of Worlds. The page on poedb says that each one leaves the other kind alone. They do not change the prefixes, the suffixes or the links. So she can use them at any time without a risk for the finished item. That is why they can wait. The other direction is the reason to wait: an Ember on an armour that she replaces next week is lost. The same is true for links. A new base type starts with no links of the old one, and 1,500 Orbs of Fusing do not come back. So the order is: the base type, the lines, the links, and then the implicit modifiers. Each step stands on the one before it. A full answer says that Embers and Ichors leave the lines and the links alone, and that they are lost with the item. An answer that puts cheap Embers early on an armour that she keeps for a long time also passes, when it names that reason."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write the three jobs with a number for two of them. Then write your order.",
+   "versions": [
+    {
+     "runs": {
+      "e": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      },
+      "i": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Body Armour",
+         "Critical Strike Multiplier for Spell",
+         "",
+         "implicit"
+        ],
+        [
+         "setLine",
+         "Body Armour",
+         "Wrath has",
+         "",
+         "implicit"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 Elementalist wears Grey Mantle. Which three jobs does it do, and in which order does an SSF player make it?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. Read Hit DPS and Effective Hit Pool.",
+      "In the Items tab, hover over Grey Mantle. Read its sockets, its lines and its implicit modifiers.",
+      "Set the body armour to “None”, and read the pool. Then wear it again.",
+      "Open Grey Mantle with “Edit...”, delete the two implicit lines, and read Hit DPS."
+     ],
+     "key": "The first job is defence. Without Grey Mantle, her Effective Hit Pool falls from {e.effectiveHitPool} to {n.effectiveHitPool}, which is {n.effectiveHitPool % e.effectiveHitPool} less, and fire resistance falls to {n.resist.fire}%. The second job is six links for Lightning Tendrils. The third job is two implicit modifiers. Here they are for damage: without them, Hit DPS falls from {e.hitDps|M} to {i.hitDps|M}, which is {i.hitDps % e.hitDps} less. The order is the same as for the Necromancer. First the base type, a Saintly Chainmail from a map. Then the lines: two defence prefixes and resistances, and no life, because of her Life Mastery from lesson 11.5. Then six links: 1,500 Orbs of Fusing at the bench. The Ember and the Ichor come last. Until then she plays with five links, which cost 150 Orbs of Fusing. A full answer has the three jobs, two numbers from PoB, and the order with the links after the lines. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at your body armour in the game. Decide if it is the last one of this character.",
+  "rule": "Link the armour that you keep. Then add the implicit modifiers."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The count of implicit modifiers after the change"
+  },
+  {
+   "number": "2",
+   "from": "The count of implicit modifiers on her items"
+  },
+  {
+   "number": "6",
+   "from": "builds/ssf/ssf-95.xml: the implicit modifier of her helmet"
+  },
+  {
+   "number": "11",
+   "from": "builds/ssf/ssf-95.xml: the implicit modifier of the body armour"
+  },
+  {
+   "number": "11.5",
+   "from": "The number of a lesson"
+  },
+  {
+   "number": "75",
+   "from": "PoB src/Data/ModEldritch.lua: the line needs item level 75"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  },
+  {
+   "number": "150",
+   "from": "poedb, Crafting Bench: Five Linked Sockets, 150 Orbs of Fusing"
+  },
+  {
+   "number": "1,500",
+   "from": "poedb, Crafting Bench: Six Linked Sockets, 1,500 Orbs of Fusing"
+  }
+ ],
+ "terms": [],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModEldritch.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModEldritch.lua"
+  },
+  {
+   "name": "poedb: Lesser Eldritch Ember",
+   "url": "https://poedb.tw/us/Lesser_Eldritch_Ember"
+  },
+  {
+   "name": "poedb: Lesser Eldritch Ichor",
+   "url": "https://poedb.tw/us/Lesser_Eldritch_Ichor"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Orb of Fusing",
+   "url": "https://poedb.tw/us/Orb_of_Fusing"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Pierce",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
+   "alt": "The support gem Pierce"
+  },
+  {
+   "name": "Orbs of Fusing",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollSocketLinks.webp",
+   "alt": "The currency Orb of Fusing"
+  },
+  {
+   "name": "Saintly Chainmail",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt3C.webp",
+   "alt": "The item base Saintly Chainmail"
+  },
+  {
+   "name": "Lesser Eldritch Ember",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CleansingFireOrbRank1.webp",
+   "alt": "The currency Lesser Eldritch Ember"
+  },
+  {
+   "name": "Lesser Eldritch Ichor",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/TangleOrbRank1.webp",
+   "alt": "The currency Lesser Eldritch Ichor"
+  },
+  {
+   "name": "Lightning Tendrils",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/LightningTendrils.webp",
+   "alt": "The skill gem Lightning Tendrils"
+  },
+  {
+   "name": "Chaos Orb",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp",
+   "alt": "The currency Chaos Orb"
+  }
+ ]
+}
