@@ -1,0 +1,883 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "SC1",
+ "title": "An early character, taken apart",
+ "store": "case-s1-early-character",
+ "file": "builds/ssf-cases/01-early.xml",
+ "topic": "S3",
+ "lead": "This is a real level {base.level} Necromancer from the SSF Covens ladder. She has never traded. Her items are drops, with lines from the crafting bench. Find out where her damage comes from, what keeps her alive, and what you can copy first.",
+ "see": [
+  {
+   "label": "Total DPS inc. Poison of one weapon",
+   "value": "{base.minion.combinedDps}"
+  },
+  {
+   "label": "weapons at one time",
+   "value": "secret"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Find “Minion:” on the left side of PoB. Total DPS inc. Poison must show about {base.minion.combinedDps}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "q0": {
+   "do": [
+    [
+     "gemQuality",
+     "Animate Weapon of Ranged Arms",
+     0
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noCtp": {
+   "do": [
+    [
+     "gemOff",
+     "Chance to Poison"
+    ]
+   ]
+  },
+  "noBelt": {
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "noAdded": {
+   "do": [
+    [
+     "gemOff",
+     "Added Chaos Damage"
+    ]
+   ]
+  },
+  "noDespair": {
+   "do": [
+    [
+     "gemOff",
+     "Despair"
+    ]
+   ]
+  },
+  "noPierce": {
+   "do": [
+    [
+     "gemOff",
+     "Pierce"
+    ]
+   ]
+  },
+  "noGmp": {
+   "do": [
+    [
+     "gemOff",
+     "Greater Multiple Projectiles"
+    ]
+   ]
+  },
+  "noFF": {
+   "do": [
+    [
+     "config",
+     "feedingFrenzyFeedingFrenzyActive",
+     false
+    ]
+   ]
+  },
+  "noWand": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noLines": {
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions deal 60%",
+     ""
+    ],
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions have 18% increased Attack and Cast Speed",
+     ""
+    ],
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions deal 22%",
+     ""
+    ],
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions have 42%",
+     ""
+    ]
+   ]
+  },
+  "toMinion": {
+   "do": [
+    [
+     "swapGem",
+     "Pierce",
+     "Minion Damage"
+    ]
+   ]
+  },
+  "toVoid": {
+   "do": [
+    [
+     "swapGem",
+     "Pierce",
+     "Void Manipulation"
+    ]
+   ]
+  },
+  "toUnbound": {
+   "do": [
+    [
+     "swapGem",
+     "Pierce",
+     "Unbound Ailments"
+    ]
+   ]
+  },
+  "toVile": {
+   "do": [
+    [
+     "swapGem",
+     "Pierce",
+     "Vile Toxins"
+    ]
+   ]
+  },
+  "gmpToMinion": {
+   "do": [
+    [
+     "swapGem",
+     "Greater Multiple Projectiles",
+     "Minion Damage"
+    ]
+   ]
+  },
+  "noShield": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "noEB": {
+   "do": [
+    [
+     "gemOff",
+     "Eternal Blessing"
+    ]
+   ]
+  },
+  "noPurity": {
+   "do": [
+    [
+     "gemOff",
+     "Purity of Elements"
+    ]
+   ]
+  },
+  "noBoots": {
+   "do": [
+    [
+     "takeOff",
+     "Boots"
+    ]
+   ]
+  },
+  "noMountain": {
+   "do": [
+    [
+     "click",
+     "As The Mountain"
+    ]
+   ]
+  },
+  "noRing2": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  },
+  "noJade": {
+   "do": [
+    [
+     "flaskOff",
+     "Flask 2"
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": "S1",
+   "box": "skill",
+   "ask": "How many Animated Weapons does she have at one time?",
+   "about": "Type the number of weapons. PoB shows it as the limit of her minions.",
+   "steps": [
+    "Look at the left side of PoB.",
+    "Read Active Minion Limit."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Active Minion Limit",
+      "number": "base.minion.limit"
+     }
+    ]
+   },
+   "hint": "Her own Hit DPS is 0, so do not look there. The row has the words Minion Limit.",
+   "why": [
+    {
+     "text": "She has {base.minion.limit} Animated Weapons. One weapon deals {base.minion.combinedDps}, so all of them deal {base.minion.all} each second."
+    },
+    {
+     "text": "The level and the quality of the gem decide the number. With quality 0 she has {q0.minion.limit} weapons."
+    },
+    {
+     "text": "Her body armour gives +1 to the level of its gems. Without it the gem has level {noBody.minion.gemLevel}, and she has {noBody.minion.limit} weapons."
+    }
+   ]
+  },
+  {
+   "topic": "S3",
+   "box": "poison",
+   "ask": "One weapon deals damage with its hits and with its poisons. Which row is larger?",
+   "about": "Compare two rows under “Minion:”. One is for the hits, and one is for the poisons.",
+   "steps": [
+    "Find “Minion:” on the left side of PoB.",
+    "Read the two rows above Total DPS inc. Poison."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "minion.hitDps"
+    },
+    "choices": [
+     {
+      "text": "Poison DPS",
+      "run": "base",
+      "stat": "minion.poisonDps"
+     },
+     {
+      "text": "Hit DPS",
+      "run": "base",
+      "stat": "minion.hitDps"
+     },
+     {
+      "text": "They are the same"
+     }
+    ]
+   },
+   "hint": "Total DPS inc. Poison is the sum of the two rows.",
+   "why": [
+    {
+     "text": "The hits deal {base.minion.hitDps}, and the poisons deal {base.minion.poisonDps}. So the hits are {base.minion.hitDps / base.minion.combinedDps|p} of one weapon."
+    },
+    {
+     "text": "Each weapon keeps {base.minion.poisonStacks|1} poisons on the enemy. Her links have no support gem that makes a poison stronger, such as Unbound Ailments."
+    },
+    {
+     "text": "Greater Multiple Projectiles and Pierce help the hits to reach many enemies. They clear a map fast, and they add nothing to the poison."
+    }
+   ]
+  },
+  {
+   "topic": "S3",
+   "box": "chance",
+   "ask": "Untick the support gem Chance to Poison. What does the chance to poison of one weapon become?",
+   "about": "Type the chance in per cent. It is the chance of one hit of one weapon.",
+   "steps": [
+    "Skills tab: click the group with Animate Weapon of Ranged Arms.",
+    "Untick Chance to Poison.",
+    "Click the Calcs tab. Tick “Show Minion Stats” at the top.",
+    "In the box “Poison”, read “Chance to Poison”. Then tick the gem again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Chance to Poison",
+      "number": "noCtp.minion.poisonChance"
+     }
+    ]
+   },
+   "hint": "It was {base.minion.poisonChance}%. Check that only this one support gem is off.",
+   "why": [
+    {
+     "bars": {
+      "title": "Chance to poison of one weapon, in per cent",
+      "stat": "minion.poisonChance",
+      "show": "0",
+      "rows": [
+       {
+        "label": "With everything",
+        "run": "base"
+       },
+       {
+        "label": "Without the support gem Chance to Poison",
+        "run": "noCtp",
+        "main": true
+       },
+       {
+        "label": "Without the belt and its two jewels",
+        "run": "noBelt"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The gem gives a part of the chance, and five Ghastly Eye Jewels give the rest. Two of them are in the belt, which makes them stronger."
+    },
+    {
+     "text": "Without the gem one weapon loses {noCtp.minion.combinedDps % base.minion.combinedDps|0} of its damage. The gem also adds chaos damage to each hit."
+    },
+    {
+     "text": "With more chance on the jewels, this socket is free for a support gem with more damage."
+    }
+   ]
+  },
+  {
+   "topic": "S1",
+   "box": "gem",
+   "ask": "Which of these three holds the most damage? Test each one.",
+   "about": "Take one thing away, read the damage of one weapon, and put it back. The largest fall is the answer.",
+   "steps": [
+    "Skills tab: untick Added Chaos Damage, and read Total DPS inc. Poison under “Minion:”.",
+    "Tick it again. Then untick Chance to Poison, read the number, and tick it again.",
+    "Do the same with the gem Despair. It is in the group of the helmet."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "minion.combinedDps"
+    },
+    "choices": [
+     {
+      "text": "The curse Despair",
+      "run": "noDespair"
+     },
+     {
+      "text": "The support gem Chance to Poison",
+      "run": "noCtp"
+     },
+     {
+      "text": "The support gem Added Chaos Damage",
+      "run": "noAdded"
+     }
+    ]
+   },
+   "hint": "One of them takes more than a third of the damage away.",
+   "why": [
+    {
+     "bars": {
+      "title": "Damage of all weapons that she loses without it",
+      "stat": "minion.all",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Added Chaos Damage",
+        "run": "noAdded",
+        "main": true
+       },
+       {
+        "label": "Despair",
+        "run": "noDespair"
+       },
+       {
+        "label": "Chance to Poison",
+        "run": "noCtp"
+       },
+       {
+        "label": "Darkness Enthroned, the belt",
+        "run": "noBelt"
+       },
+       {
+        "label": "The tick “Feeding Frenzy active”",
+        "run": "noFF"
+       },
+       {
+        "label": "Pierce",
+        "run": "noPierce"
+       }
+      ]
+     }
+    },
+    {
+     "text": "A weapon of this skill has little damage of its own. Added Chaos Damage gives each hit chaos damage, and a poison grows from that damage."
+    },
+    {
+     "text": "Despair lowers the chaos resistance of the enemy. So it helps the hits and the poisons at the same time."
+    },
+    {
+     "text": "Without Greater Multiple Projectiles the number rises to {noGmp.minion.combinedDps}. That gem gives more projectiles and less damage, and PoB counts one projectile."
+    }
+   ]
+  },
+  {
+   "topic": 5,
+   "box": "shield",
+   "ask": "Take off Weapon 2, the shield Agony Bulwark. What does the Effective Hit Pool become?",
+   "about": "Type the new Effective Hit Pool. Then look which layers are gone.",
+   "steps": [
+    "Items tab: set the slot Weapon 2 to None.",
+    "Read Effective Hit Pool, Block Chance and Cold Resistance on the side bar.",
+    "Put the shield back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the shield",
+      "number": "noShield.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "Less than a third is left.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that she loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Agony Bulwark, the shield",
+        "run": "noShield",
+        "main": true
+       },
+       {
+        "label": "Eternal Blessing",
+        "run": "noEB"
+       },
+       {
+        "label": "Purity of Elements",
+        "run": "noPurity"
+       },
+       {
+        "label": "Tempest Slippers, the boots",
+        "run": "noBoots"
+       },
+       {
+        "label": "As The Mountain, on the tree",
+        "run": "noMountain"
+       },
+       {
+        "label": "Rune Circle, the amethyst ring",
+        "run": "noRing2"
+       },
+       {
+        "label": "The Jade Flask",
+        "run": "noJade"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The shield holds three layers. Block falls from {base.raw.BlockChance}% to {noShield.raw.BlockChance}%, cold resistance from {base.resist.cold}% to {noShield.resist.cold}%, and life from {base.life} to {noShield.life}."
+    },
+    {
+     "text": "Eternal Blessing is a layer that you do not see. She has Blood Magic, so an aura reserves life. This gem makes Purity of Elements free."
+    },
+    {
+     "text": "Without Eternal Blessing she has {noEB.raw.LifeUnreserved} life to use, and not {base.life}."
+    }
+   ]
+  },
+  {
+   "topic": "S2",
+   "box": "weak",
+   "ask": "Which kind of damage has the lowest maximum hit?",
+   "about": "Read the lines for the maximum hit on the side bar. The lowest one is the hit that kills her first.",
+   "steps": [
+    "Read the five lines “… Max Hit” on the side bar.",
+    "Find the lowest number."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "maxHit.chaos"
+    },
+    "choices": [
+     {
+      "text": "Physical",
+      "run": "base",
+      "stat": "maxHit.physical"
+     },
+     {
+      "text": "Lightning",
+      "run": "base",
+      "stat": "maxHit.lightning"
+     },
+     {
+      "text": "Cold",
+      "run": "base",
+      "stat": "maxHit.cold"
+     },
+     {
+      "text": "Chaos",
+      "run": "base",
+      "stat": "maxHit.chaos"
+     }
+    ]
+   },
+   "hint": "It is not one of the three elements. Purity of Elements and her items fill those.",
+   "why": [
+    {
+     "text": "Chaos Max Hit is {base.maxHit.chaos}, and Phys Max Hit is {base.maxHit.physical}. An elemental hit must be about {base.maxHit.lightning} or more."
+    },
+    {
+     "text": "Her chaos resistance is {base.resist.chaos}%. All of it comes from one amethyst ring. Without that ring Chaos Max Hit is {noRing2.maxHit.chaos}."
+    },
+    {
+     "text": "The story takes chaos resistance away two times, and Purity of Elements does not give it back. A self-found character repairs it last."
+    }
+   ]
+  },
+  {
+   "topic": "S2",
+   "box": "source",
+   "ask": "Which line on her wand comes from the crafting bench?",
+   "about": "PoB shows a crafted line in its own colour. Find it on the wand.",
+   "steps": [
+    "Items tab: click “Blood Cry”, and read it.",
+    "Look for the line that PoB marks as crafted."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 1,
+     "source": "https://poedb.tw/us/Crafting_Bench"
+    },
+    "choices": [
+     {
+      "text": "Minions deal 60% increased Damage"
+     },
+     {
+      "text": "Trigger a Socketed Spell when you Use a Skill, with a 8 second Cooldown"
+     },
+     {
+      "text": "Minions have 18% increased Attack and Cast Speed"
+     }
+    ]
+   },
+   "hint": "It is near the end of the item, and it has two lines.",
+   "why": [
+    {
+     "text": "The trigger line is a bench line. Its recipe is in The Refinery, and it costs 3 Chaos Orbs. The other lines came with the item."
+    },
+    {
+     "text": "The wand casts Desecrate and Bone Offering for her. So she needs no button for them."
+    },
+    {
+     "text": "In PoB she loses {noWand.minion.all % base.minion.all|0} of the damage without this wand. Its four lines for minions hold only {noLines.minion.all % base.minion.all|0}."
+    },
+    {
+     "text": "The rest is PoB. It gives her wand to each Animated Weapon, as the weapon that it hits with. In the game an Animated Weapon uses the weapon that she animates."
+    }
+   ]
+  },
+  {
+   "topic": "S3",
+   "box": "hardest",
+   "ask": "Which of these three items can she not make with currency and the bench?",
+   "about": "Currency can make a rare item. Look for the item that only drops.",
+   "steps": [
+    "Items tab: point at each of the three items.",
+    "Read which one is a unique item."
+   ],
+   "answer": {
+    "rule": {
+     "fact": 2,
+     "source": "https://poedb.tw/us/Darkness_Enthroned"
+    },
+    "choices": [
+     {
+      "text": "The wand Blood Cry"
+     },
+     {
+      "text": "The shield Agony Bulwark"
+     },
+     {
+      "text": "The belt Darkness Enthroned"
+     }
+    ]
+   },
+   "hint": "Two of them are rare items. A rare item has a name of two words that the game made up.",
+   "why": [
+    {
+     "text": "Darkness Enthroned is a unique item, and only the Abyssal Liches drop it. So she had to find Abyss, again and again."
+    },
+    {
+     "text": "The belt makes its two jewels 77% stronger. Without it she loses {noBelt.minion.all % base.minion.all|0} of the damage, and the chance to poison falls to {noBelt.minion.poisonChance}%."
+    },
+    {
+     "text": "The wand and the shield are rare items. She can make such an item from a good base type, and the bench adds one line."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "skill"
+  ],
+  "damage": [
+   "poison",
+   "chance",
+   "gem",
+   "support"
+  ],
+  "defence": [
+   "shield",
+   "weak"
+  ],
+  "foot": [
+   "source",
+   "hardest",
+   "next"
+  ]
+ },
+ "boxes": {
+  "skill": {
+   "name": "Animated Weapons",
+   "value": "{base.minion.limit} at one time, {base.minion.combinedDps} each",
+   "until": "Main skill"
+  },
+  "poison": {
+   "name": "Hits and poisons",
+   "value": "Hits {base.minion.hitDps}, poisons {base.minion.poisonDps}",
+   "until": "Two kinds of damage"
+  },
+  "chance": {
+   "name": "Chance to poison",
+   "value": "{base.minion.poisonChance}%. Without the gem: {noCtp.minion.poisonChance}%",
+   "until": "Chance"
+  },
+  "gem": {
+   "name": "Added Chaos Damage",
+   "value": "Without it: −{noAdded.minion.all % base.minion.all|0} damage",
+   "until": "Biggest piece"
+  },
+  "support": {
+   "name": "One support gem",
+   "value": "Change it, test it, say why",
+   "until": "Reason"
+  },
+  "shield": {
+   "name": "Agony Bulwark",
+   "value": "Without it: −{noShield.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Weapon 2"
+  },
+  "weak": {
+   "name": "Chaos damage",
+   "value": "Chaos Max Hit {base.maxHit.chaos}, resistance {base.resist.chaos}%",
+   "until": "Weak point"
+  },
+  "source": {
+   "name": "The trigger line",
+   "value": "It comes from the crafting bench",
+   "until": "Item sources"
+  },
+  "hardest": {
+   "name": "Darkness Enthroned",
+   "value": "Only one kind of enemy drops it",
+   "until": "Hardest item"
+  },
+  "next": {
+   "name": "Your own character",
+   "value": "What do you take first?",
+   "until": "Reason"
+  }
+ },
+ "worth": [
+  {
+   "title": "Damage of all weapons that she loses without it",
+   "stat": "minion.all",
+   "rows": [
+    {
+     "label": "Added Chaos Damage",
+     "run": "noAdded",
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "run": "noDespair"
+    },
+    {
+     "label": "The four minion lines of the wand",
+     "run": "noLines",
+     "main": true
+    },
+    {
+     "label": "Chance to Poison",
+     "run": "noCtp"
+    },
+    {
+     "label": "Darkness Enthroned",
+     "run": "noBelt"
+    },
+    {
+     "label": "Foulborn Skin of the Loyal",
+     "run": "noBody"
+    },
+    {
+     "label": "The tick “Feeding Frenzy active”",
+     "run": "noFF"
+    },
+    {
+     "label": "Pierce",
+     "run": "noPierce"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Agony Bulwark, the shield",
+     "run": "noShield",
+     "main": true
+    },
+    {
+     "label": "Eternal Blessing",
+     "run": "noEB",
+     "main": true
+    },
+    {
+     "label": "Purity of Elements",
+     "run": "noPurity"
+    },
+    {
+     "label": "Tempest Slippers, the boots",
+     "run": "noBoots"
+    },
+    {
+     "label": "As The Mountain",
+     "run": "noMountain"
+    },
+    {
+     "label": "Rune Circle, the amethyst ring",
+     "run": "noRing2"
+    },
+    {
+     "label": "The Jade Flask",
+     "run": "noJade"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": "S3",
+   "box": "support",
+   "ask": "Put another support gem in place of Pierce or of Greater Multiple Projectiles. Test it, and say what she gains and what she loses.",
+   "about": "Name the gem, and the number of one weapon before and after. Then say what PoB does not show."
+  },
+  {
+   "topic": "S1",
+   "box": "next",
+   "ask": "What do you take from this character for your own character first, and what do you farm for it?",
+   "about": "Name one piece, and the place that it comes from without trade. Say what your character still lacks for it."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, Poison DPS {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, effective hit pool {base.raw.TotalEHP}, block {base.raw.BlockChance}%, spell block {base.raw.SpellBlockChance}%, Phys Max Hit {base.maxHit.physical}, Chaos Max Hit {base.maxHit.chaos}, chaos resistance {base.resist.chaos}%.",
+  "rules": [
+   "Written 1 passes when it names a support gem, gives the number of one weapon before and after from PoB, and says one thing that PoB does not show: fewer projectiles, or no pierce. Minion Damage, Void Manipulation and Unbound Ailments pass. Vile Toxins passes only when the answer says that PoB counts no poison on the enemy. An answer without the loss is half.",
+   "Written 2 passes when it names one piece of this character, says where that piece comes from without trade, and says what the learner's own character must have or farm first. Good pieces: the trigger line from the bench, Ghastly Eye Jewels with chance to poison, Darkness Enthroned from the Abyssal Liches, a shield with life and block, or Eternal Blessing with Purity of Elements. An answer without a source is half.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "The links: Animate Weapon of Ranged Arms, Added Chaos Damage, Chance to Poison, Greater Multiple Projectiles, Pierce and Unleash, in a unique body armour with six linked sockets that cannot change.",
+   "Pierce to Minion Damage at the same level: one weapon goes from {base.minion.combinedDps} to {toMinion.minion.combinedDps}. To Void Manipulation: {toVoid.minion.combinedDps}. To Unbound Ailments: {toUnbound.minion.combinedDps}. To Vile Toxins: {toVile.minion.combinedDps}, because PoB counts no poison on the enemy.",
+   "Greater Multiple Projectiles to Minion Damage: {gmpToMinion.minion.combinedDps}. Without Greater Multiple Projectiles and nothing in its place: {noGmp.minion.combinedDps}. The gem gives more projectiles and less damage, and PoB counts one projectile. Without Pierce and nothing in its place: {noPierce.minion.combinedDps}.",
+   "Without Added Chaos Damage one weapon has {noAdded.minion.combinedDps}, without Despair {noDespair.minion.combinedDps}, and without Chance to Poison {noCtp.minion.combinedDps} with a chance to poison of {noCtp.minion.poisonChance}%. Without the belt the chance is {noBelt.minion.poisonChance}%.",
+   "Without the wand PoB shows {noWand.minion.combinedDps} for one weapon. Without its four minion lines it shows {noLines.minion.combinedDps}. PoB gives her wand to each Animated Weapon as its weapon, and the game does not.",
+   "Without the shield the effective hit pool is {noShield.raw.TotalEHP}. Without Eternal Blessing her unreserved life is {noEB.raw.LifeUnreserved} of {base.life}, because Blood Magic lets Purity of Elements reserve life. Without the amethyst ring her Chaos Max Hit is {noRing2.maxHit.chaos}.",
+   "Sources: the trigger line on the wand is a bench line from The Refinery, for 3 Chaos Orbs. The life lines on both rings are bench lines. Darkness Enthroned drops only from the Abyssal Liches. The body armour is a unique drop."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 27/12/2026. The name is removed.",
+ "sources": [
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "url": "https://poedb.tw/us/Animate_Weapon_of_Ranged_Arms"
+  },
+  {
+   "name": "Chance to Poison Support",
+   "url": "https://poedb.tw/us/Chance_to_Poison_Support"
+  },
+  {
+   "name": "Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  },
+  {
+   "name": "Purity of Elements",
+   "url": "https://poedb.tw/us/Purity_of_Elements"
+  }
+ ],
+ "facts": [
+  {
+   "number": "0",
+   "source": "Her own Hit DPS, and the quality that the test sets. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  },
+  {
+   "number": "1",
+   "source": "The name of the slot, and the text of the body armour: +1 to Level of Socketed Gems. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  },
+  {
+   "number": "2",
+   "source": "The name of the slot. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  },
+  {
+   "number": "3",
+   "source": "poedb, Crafting Bench, read on 27/12/2026: the trigger line costs 3 Chaos Orbs, and its recipe is in The Refinery"
+  },
+  {
+   "number": "8",
+   "source": "The text of the wand. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  },
+  {
+   "number": "18",
+   "source": "The text of the wand. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  },
+  {
+   "number": "60",
+   "source": "The text of the wand. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  },
+  {
+   "number": "77",
+   "source": "The text of the belt: 77% increased Effect of Socketed Abyss Jewels. PoB v2.69.1, builds/ssf-cases/01-early.xml"
+  }
+ ]
+}
