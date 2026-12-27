@@ -43,7 +43,7 @@ local out = {}
 for _, job in ipairs(jobs) do
   local ok, err = pcall(function()
     E.load(aob .. "/" .. job.build)
-    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds, treeDiff, baseType
+    local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds, treeDiff, baseType, minionIncreased
     -- A diagram can have one control for the base type and one for the item level. Then the first one says ["baseType", "Iron Hat"],
     -- and the "pool" or "odds" that follows writes "" where the base type stands.
     local function named(args, at) if args[at] == "" then args[at] = assert(baseType, 'a reading with "" for the base type needs a "baseType" before it') end; return unpack(args) end
@@ -67,6 +67,8 @@ for _, job in ipairs(jobs) do
       elseif step[1] == "filled" then filled = true
       elseif step[1] == "gemData" then gemData = E.gemData(step[2])
       -- "treeDiff" changes nothing. It compares the tree with the tree of another build: ["treeDiff", "builds/ssf/ssf-70.xml"].
+      -- "minionIncreased" changes nothing. It reads the sum of "increased" damage of one minion: ["minionIncreased"].
+      elseif step[1] == "minionIncreased" then minionIncreased = E.minionIncreased()
       elseif step[1] == "treeDiff" then treeDiff = E.treeDiff(step[2])
       else
         local change = assert(changes[step[1]], "unknown change: " .. tostring(step[1]))
@@ -77,7 +79,7 @@ for _, job in ipairs(jobs) do
     s.pool, s.line, s.inIgnite, s.gemLine = pool, line, ignite and inIgnite(o) or nil, gemLine
     s.chain = chain and E.chain(chain) or nil
     s.weight, s.filled, s.gemData = weight, filled and E.filled() or nil, gemData
-    s.treeDiff = treeDiff
+    s.treeDiff, s.minionIncreased = treeDiff, minionIncreased
     -- odds is for a craft. minion is the reading of a minion skill, and every run of such a skill has it.
     s.odds, s.minion = odds, E.minion()
     -- The numbers in the boxes of the Configuration tab.

@@ -115,7 +115,7 @@ async function walk(id, scheme) {
     }
     if (id === 'S1.1' && !word) say('no screen has a word button');
     // A lesson of the SSF section goes back to the page of the section.
-    if (isSsf(id)) { await page.getByRole('heading', {level: 2, name: 'The five topics'}).waitFor(); await see('ssf-after'); await page.goto(`${SITE}#/`); }
+    if (isSsf(id)) { await page.getByRole('heading', {level: 2, name: 'The six topics'}).waitFor(); await see('ssf-after'); await page.goto(`${SITE}#/`); }
     await page.getByRole('heading', {name: 'The 14 topics'}).waitFor(); await see('home-after');
     const t = await alone(async () => { await button('Learner report').click(); await has('Copied.', 'report'); return clip(); });
     for (const x of ['A test of the walker', 'RHW', `${id} question 4`]) if (!t.includes(x)) say(`the learner report has no "${x}"`);
@@ -199,7 +199,7 @@ async function pages(scheme) {
   page.on('console', m => m.type() === 'error' && problem(`pages ${scheme}: console: ${m.text()}`)); page.on('pageerror', e => problem(`pages ${scheme}: ${e.message}`));
   try {
     for (const p of ['ssf', 'decks', 'cases', 'checks', 'exams', 'exam/1', 'exam/2', 'guide', 'glossary', 'sources']) { await page.goto(`${SITE}#/${p}`); await page.locator('.band h1').waitFor(); for (const x of await page.evaluate(look)) problem(`${p} ${scheme}: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-${p.replace('/', '-')}.png`), fullPage: true}); }
-    // The SSF section: from the menu, and on Home under the 14 topics. Each place shows its five topics with all their lessons.
+    // The SSF section: from the menu, and on Home under the 14 topics. Each place shows its six topics with all their lessons.
     await page.goto(`${SITE}#/`); await page.getByRole('heading', {level: 2, name: 'The SSF section'}).waitFor();
     for (const where of ['Home', 'the SSF page']) {
       if (where !== 'Home') { await page.getByRole('link', {name: 'SSF', exact: true}).click(); await page.getByRole('heading', {level: 1, name: 'Build a character with no trade'}).waitFor(); }
@@ -227,7 +227,7 @@ async function pages(scheme) {
       await page.getByRole('button', {name: 'Next', exact: true}).click(); await page.waitForFunction(i => location.hash === `#/lesson/${i}/1`, now);
       console.log(`warm-up works in ${scheme}`);
     }
-    if (scheme === 'light') for (const old of ['starter/choose-the-core.html', 'cases/case-01.html', 'decks/00-choose-the-core.txt', 'topics/1.txt', 'topics/14.txt', 'topics/S1.txt', 'topics/S5.txt']) { const r = await page.request.get(SITE + old); if (!r.ok()) problem(`${old} answers ${r.status()}`); }
+    if (scheme === 'light') for (const old of ['starter/choose-the-core.html', 'cases/case-01.html', 'decks/00-choose-the-core.txt', 'topics/1.txt', 'topics/14.txt', 'topics/S0.txt', 'topics/S5.txt']) { const r = await page.request.get(SITE + old); if (!r.ok()) problem(`${old} answers ${r.status()}`); }
   } catch (e) { problem(`pages ${scheme} stopped: ${e.message.split('\n')[0]}`); }
   await ctx.close();
 }
@@ -249,7 +249,7 @@ async function check(t, scheme) {
     await all(0); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await see('less');
     const shown = await page.locator('main .lessons li').count(); if (shown !== t.check[0].lessons.length) problem(`${who}: it shows ${shown} lessons, and ${t.check[0].lessons.length} are right`);
     await page.reload(); await page.getByRole('heading', {level: 1, name: 'You got 4 of 5 on the first try'}).waitFor(); await button('Do the check again').click();
-    await all(); await page.getByRole('heading', {level: 1, name: 'You got 5 of 5 on the first try'}).waitFor(); await see('skip'); await button('Skip the topic').click(); await page.getByRole('heading', {name: isSsf(t.id) ? 'The five topics' : 'The 14 topics'}).waitFor();
+    await all(); await page.getByRole('heading', {level: 1, name: 'You got 5 of 5 on the first try'}).waitFor(); await see('skip'); await button('Skip the topic').click(); await page.getByRole('heading', {name: isSsf(t.id) ? 'The six topics' : 'The 14 topics'}).waitFor();
     const done = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('art-of-building')).done)); for (let i = 1; i <= t.lessons.length; i++) if (!done.includes(`${t.id}.${i}`)) problem(`${who}: lesson ${t.id}.${i} is not skipped`);
     console.log(`${who}: walked`);
   } catch (e) { problem(`${who} stopped: ${e.message.split('\n')[0]}`); if (shots) await page.screenshot({path: join(shots, `check-${t.id}-${scheme}-stopped.png`)}).catch(() => {}); }

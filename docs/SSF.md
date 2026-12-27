@@ -116,6 +116,7 @@ The SSF section uses the same lesson player, the same marking and the same check
 - Glossary, Sources and the coverage table take the SSF lessons too. The table of the section comes from content/ssf-options.json.
 - A warm-up of an SSF lesson comes from an SSF lesson, and a warm-up of topics 1 to 14 comes from topics 1 to 14.
 Topic colours: fill, text on the fill, coloured text in light mode, coloured text in dark mode. `npm run walk` checks each pair for a contrast of 4.5:1.
+S0 #B3A6D9 #1C1533 #5B4B94 #BDB2E2
 S1 #C9A66B #2A1E08 #7A5A1E #D4B47C
 S2 #8FBF9F #0E2416 #2F6B45 #9CCBAB
 S3 #9FB4C7 #0F1C28 #3F5F7A #A9BDCF

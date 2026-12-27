@@ -10,7 +10,7 @@ const COLOURS = [
   '#FFDD33 #211A00 #7B6802 #FFDD33', '#34C759 #002206 #0A7B2F #34C759', '#1DB990 #002117 #03795C #1DB990', '#FF5A4F #340907 #CC2423 #FD7265',
   '#FF6AC9 #2F0922 #BE298F #FF6AC9', '#E27BF0 #290D2D #A33EB1 #E27BF0',
 ];
-const SSF = ['#C9A66B #2A1E08 #7A5A1E #D4B47C', '#8FBF9F #0E2416 #2F6B45 #9CCBAB', '#9FB4C7 #0F1C28 #3F5F7A #A9BDCF', '#D98E73 #2E120A #9A4A2E #E09A80', '#B5B35C #23220A #6A681B #C2C06C'];
+const SSF = ['#B3A6D9 #1C1533 #5B4B94 #BDB2E2', '#C9A66B #2A1E08 #7A5A1E #D4B47C', '#8FBF9F #0E2416 #2F6B45 #9CCBAB', '#9FB4C7 #0F1C28 #3F5F7A #A9BDCF', '#D98E73 #2E120A #9A4A2E #E09A80', '#B5B35C #23220A #6A681B #C2C06C'];
 
 const base = defineTheme({
   name: 'aob', extends: neutralTheme,
@@ -35,5 +35,5 @@ const make = (id: TopicId, colours: string) => { const [fill, on, light, dark] =
   name: `aob-${id}`, extends: base,
   tokens: {'--color-accent': [fill, fill], '--color-on-accent': [on, on], '--color-text-accent': [light, dark], '--color-icon-accent': [light, dark]},
 }); };
-/** The theme of a topic by its id: 0 to 14, or S1 to S5. */
-export const themes = Object.fromEntries([...[COLOURS[0], ...COLOURS].map((c, i) => [i, make(i, c)]), ...SSF.map((c, i) => [`S${i + 1}`, make(`S${i + 1}`, c)])]) as Record<TopicId, ReturnType<typeof make>>;
+/** The theme of a topic by its id: 0 to 14, or S0 to S5. */
+export const themes = Object.fromEntries([...[COLOURS[0], ...COLOURS].map((c, i) => [i, make(i, c)]), ...SSF.map((c, i) => [`S${i}`, make(`S${i}`, c)])]) as Record<TopicId, ReturnType<typeof make>>;

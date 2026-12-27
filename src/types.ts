@@ -13,7 +13,7 @@ export type Diagram = {
   show: {label: string; unit?: string; digits?: number}[];
   states: Record<string, {v: number[]; sheet?: Sheet; pool?: {weights: number[]; at: number}}>;
 };
-/** 1 to 14, or S1 to S5 for the SSF section. 0 is "Start here". */
+/** 1 to 14, or S0 to S5 for the SSF section. 0 is "Start here". */
 export type TopicId = number | string;
 export type Lesson = {
   id: string; topic: TopicId; title: string; minutes: number;

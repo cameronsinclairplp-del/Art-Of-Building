@@ -1,4 +1,4 @@
-// Makes dist/topics/1.txt to 14.txt, and S1.txt to S5.txt for the SSF section: the text of the live lessons of each topic. The deck chat reads them.
+// Makes dist/topics/1.txt to 14.txt, and S0.txt to S5.txt for the SSF section: the text of the live lessons of each topic. The deck chat reads them.
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pack, screenText, SCREENS} from '../../shared/lesson.js';
@@ -19,4 +19,4 @@ for (const t of allTopics()) {
   if (!mine.length) text.push('\nThis topic has no live lesson yet.');
   writeFileSync(join(ROOT, `dist/topics/${t.id}.txt`), text.join('\n') + '\n');
 }
-console.log('topics/1.txt to 14.txt and S1.txt to S5.txt written');
+console.log('topics/1.txt to 14.txt and S0.txt to S5.txt written');

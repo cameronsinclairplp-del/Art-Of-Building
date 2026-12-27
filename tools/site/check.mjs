@@ -32,7 +32,7 @@ for (const file of new Set([...studies.map(c => c.file), ...good.flatMap(l => [l
   if (!file.startsWith('builds/cases/') && /<Input name="customMods" string="[^"]*\S/.test(xml)) report(file, ['it has a custom modifier']);
 }
 // Decks: a question, one tab, an answer. The name starts with the topic: 03-damage.txt, or S1-ssf-thinking.txt for the SSF section, which has no trade.
-for (const f of readdirSync(join(ROOT, 'public/decks'))) readFileSync(join(ROOT, 'public/decks', f), 'utf8').trim().split(/\r?\n/).forEach((line, i) => { if (!i && !/^(\d\d|S[1-5])-.+\.txt$/.test(f)) report(`public/decks/${f}`, ['its name must start with a topic, such as 03- or S1-']); if (f.startsWith('S')) report(`public/decks/${f}`, shopping([{at: `line ${i + 1}`, t: line}])); if (!/^[^\t]*\S[^\t]*\t[^\t]*\S[^\t]*$/.test(line)) report(`public/decks/${f}`, [`line ${i + 1} is not a question, one tab and an answer`]); });
+for (const f of readdirSync(join(ROOT, 'public/decks'))) readFileSync(join(ROOT, 'public/decks', f), 'utf8').trim().split(/\r?\n/).forEach((line, i) => { if (!i && !/^(\d\d|S[0-5])-.+\.txt$/.test(f)) report(`public/decks/${f}`, ['its name must start with a topic, such as 03- or S1-']); if (f.startsWith('S')) report(`public/decks/${f}`, shopping([{at: `line ${i + 1}`, t: line}])); if (!/^[^\t]*\S[^\t]*\t[^\t]*\S[^\t]*$/.test(line)) report(`public/decks/${f}`, [`line ${i + 1} is not a question, one tab and an answer`]); });
 
 if (CONTENT === join(ROOT, 'content')) {
   report('content/exams.json', examProblems(json(join(CONTENT, 'exams.json'))));

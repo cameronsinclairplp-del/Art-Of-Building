@@ -431,6 +431,12 @@ function M.increased()
   return out
 end
 
+-- The sum of "increased" damage of one minion of the main skill, for every damage type: the row "Total Increased" of Calcs, with "Show Minion Stats".
+function M.minionIncreased()
+  local skill = assert(build.calcsTab.mainEnv.minion, "the main skill has no minion").mainSkill
+  return skill.skillModList:Sum("INC", skill.skillCfg, "Damage")
+end
+
 -- The passive points that she used, without the ascendancy points. PoB shows this number above the tree.
 function M.points() return (build.spec:CountAllocNodes()) end
 

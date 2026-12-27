@@ -96,7 +96,7 @@ _Avoid_: the guide, the meta build
 The Glossary page of the site shows these words with this text, until a lesson explains the word.
 
 **SSF section**:
-The part of the site about solo self-found play. It has its own topics, S1 to S5, and its own **Case studies**.
+The part of the site about solo self-found play. It has its own topics, S0 to S5, and its own **Case studies**.
 _Avoid_: add-on, expansion, bonus course
 
 **SSF course character**:

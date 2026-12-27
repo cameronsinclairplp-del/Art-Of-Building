@@ -48,15 +48,15 @@ function TopicCards({list, mode}: {list: Topic[]; mode: Mode}) {
 /** The SSF section: its own "Continue", then its topics. Home shows it under the 14 topics, and the page SSF opens with it. */
 function SsfBlock({mode, alone}: {mode: Mode; alone?: boolean}) {
   const next = nextItem(ssfPath);
-  return <section className="ssf"><Heading level={2}>{alone ? 'The five topics' : 'The SSF section'}</Heading>
-    {!alone && <p className="gap">Take a character from level 1 to maps with no trade: solo self-found (SSF). Do part 1 of the course first.</p>}
+  return <section className="ssf"><Heading level={2}>{alone ? 'The six topics' : 'The SSF section'}</Heading>
+    {!alone && <p className="gap">Take a character from level 1 to maps with no trade: solo self-found (SSF). New to Path of Building? Start with topic S0.</p>}
     <div className="gap">{next ? <Continue next={next} mode={mode} /> : <Card><p>{ssfPath.length ? 'Every live lesson of this section is done.' : 'No lesson of this section is live yet. The cards show what comes.'}</p></Card>}</div>
     <TopicCards list={course.ssf.topics} mode={mode} /></section>;
 }
 
 export function Ssf() {
   const s = useStore(), studies = ssfPath.filter(i => course.ssf.cases.some(c => c.id === i.key));
-  return <><Band over="SSF section" title="Build a character with no trade"><p>Solo self-found (SSF): every item comes from a drop, a vendor, the bench or your own craft. Do part 1 of the course first.</p></Band><main className="wrap home">
+  return <><Band over="SSF section" title="Build a character with no trade"><p>Solo self-found (SSF): every item comes from a drop, a vendor, the bench or your own craft. New to Path of Building? Start with topic S0.</p></Band><main className="wrap home">
     <SsfBlock mode={s.mode} alone />
     {studies.length > 0 && <section><Heading level={2}>Case studies</Heading><ul className="firsts">{studies.map(i => <First key={i.key} i={i} mode={s.mode} />)}</ul></section>}
     <section><Card><Heading level={2}>My SSF plan</Heading><p className="gap">The reasons that you write in this section stand together on one page.</p><Button label="Open My SSF plan" href="#/guide" /></Card></section>

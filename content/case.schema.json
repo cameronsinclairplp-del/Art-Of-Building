@@ -5,7 +5,7 @@
  "additionalProperties": false,
  "required": ["id", "title", "store", "file", "topic", "lead", "see", "steps", "runs", "questions", "map", "boxes", "worth", "written", "marking", "note", "sources", "facts"],
  "definitions": {
-  "topic": {"oneOf": [{"type": "integer", "minimum": 1, "maximum": 14}, {"enum": ["S1", "S2", "S3", "S4", "S5"]}]},
+  "topic": {"oneOf": [{"type": "integer", "minimum": 1, "maximum": 14}, {"enum": ["S0", "S1", "S2", "S3", "S4", "S5"]}]},
   "text": {"type": "string", "minLength": 1},
   "names": {"type": "array", "items": {"$ref": "#/definitions/text"}},
   "rows": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["label", "run"], "properties": {
