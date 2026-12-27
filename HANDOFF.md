@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topic S1 with its check, lessons S2.1 to S2.4, and S4.2. Its other lessons come in steps 25 to 27. Start with the check of topic 1, about 20 minutes.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topics S1, S2 and S3 with their checks, and S4.2. Its other lessons come in steps 26 and 27. Start with the check of topic 1, about 20 minutes.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -21,12 +21,12 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
-7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names, then S2.1 to S2.4.
+7. The SSF section, at any time after topic 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1 (about 20 minutes), then the lessons that it names. Then the same with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 25: lessons S2.5 to S2.7 (three), topic S3 (seven lessons), and case study SC1.
+Step 26: topic S4, lessons S4.1 and S4.3 to S4.8 (seven), and case study SC2.
 - Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
@@ -38,8 +38,8 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 25 has started. Done: S2.5 to S2.7, the check of topic S2 and S3.1 to S3.7. Next: the check of topic S3.
-SC1 needs the three case builds in builds/ssf-cases/, and that folder does not exist yet. A Cowork session with the learner's own Chrome must save them. If they are not there, step 25 leaves SC1 out and writes that here.
+Step 25 is finished, without SC1. Step 26 has not started.
+SC1 is left out: it needs the three case builds in builds/ssf-cases/, and that folder does not exist. A Cowork session with the learner's own Chrome must save them. If they are not there, step 26 leaves SC2 out too and writes that here. A later step makes the case studies when the builds are there.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
@@ -62,7 +62,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - New in tools/engine/answers.lua: `["baseType", "Iron Hat"]` lets a `pool` diagram have one control for the base type and one for the item level. The `pool` or `odds` after it says `""` for the base type.
 - Craft of Exile on 27/12/2026, in a browser of the session, against the engine: Iron Hat, item level 14, 1 out of 57 tries (engine 53.9). Iron Circlet, item level 14, 1 out of 65 (62.0). Convening Wand, item level 77, 1 out of 288 (287.6). The same wand at 83, 1 out of 308 (293.4). A Chaos Orb on that wand, 1 out of 96 (96.2). Bone Spirit Shield, item level 83, 1 out of 327 (321.4). All are inside 15%.
 - The Glossary page takes the words under "SSF section words" from GLOSSARY.md. When a lesson explains the same word, the text of the lesson takes its place.
-- The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/ before step 25, because the builds pages of poe.ninja do not open in a cloud session.
+- The three case builds are not in the repo. A Cowork session with the learner's own Chrome must save them in builds/ssf-cases/, because the builds pages of poe.ninja do not open in a cloud session.
 - The maxroll pages do not open by page fetch. The guide and both files were read in the learner's Chrome.
 
 ## What step 6 changed
@@ -109,6 +109,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 22: the nine stage builds of the SSF course character, their check, their table with a source for every item, and the list of options with their home lessons.
 - Step 23: every input of the 33 SSF lessons tested in the engine, each poedb fact read, the gold lessons S2.2 and S4.2 live, and their two forms in docs/PATTERNS.md.
 - Step 24: topic S1 (S1.1 to S1.5) with its check, and lessons S2.1, S2.3 and S2.4. Nothing is held, and no check changed.
+- Step 25: lessons S2.5 to S2.7, the check of topic S2, topic S3 (S3.1 to S3.7) and its check. SC1 is not made, because its build is not in the repo. Nothing is held, and no check changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -165,7 +166,7 @@ No fault of docs/test-report.md is open. These things could not be tested in a c
 3. Prices, the trade site and poe.ninja: they change each day. A key never marks a price.
 4. Facts that only the game shows: the bench price in lesson 10.4, the results of a recombinator, and what a golem or a flask does in a long fight.
 5. Lesson 14.4, question 5: no test learner built a whole character for it.
-6. The SSF lessons S2.2 and S4.2: the item window of PoB with “Prefix:”, “Suffix:”, “Add modifier...” and “Remove”. The steps were read from the code of PoB v2.69.1, and the engine did the same changes by script.
+6. The SSF lessons S2.2 and S4.2, and the PoB steps of topics S2 and S3, such as "Compare:" in the Tree tab with its red points (S3.5): the item window of PoB with “Prefix:”, “Suffix:”, “Add modifier...” and “Remove”. The steps were read from the code of PoB v2.69.1, and the engine did the same changes by script.
 7. Craft of Exile in the SSF lessons: the tries in the keys are from 27/12/2026.
 8. poedb does not say in which Labyrinth the Divine Font can offer to change a gem into its other form. Lesson S1.4 of the plan names the font without a Labyrinth.
 9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs.
@@ -337,3 +338,10 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 27/12/2026, step 24: S1.5 question 1 reads Mana Regen, because the mana cost of levels 36 and 70 is too close for two versions. The bench has no line for chaos resistance alone, so its source there is an Amethyst Ring.
 - 27/12/2026, step 24: in S2.3 question 5 the Elementalist loses the lightning line of her belt. Almost all her items have an open suffix, so the question of the plan had no wrong answer.
 - 27/12/2026, step 24: in S2.4 a notable leaves only when its small point leaves too (point 5415 for Commander of Darkness, 54279 for Liege of the Primordial). A click on the notable alone gives a tree with three points. At level 36, Bastion of Elements gives the Elementalist 89% more Effective Hit Pool, so it is the strong answer of question 5.
+- 27/12/2026, step 25: poedb says that since 3.26.0 the Animate Guardian keeps its items when it dies, but she cannot summon it again in that area. The plan said that the items are lost. S3.6 teaches the new rule, and docs/plan/ssf-3.md is corrected. The older text on the same poedb page still has the old rule.
+- 27/12/2026, step 25: the title "lvl 80 (Respec 18 points)" in the guide counts the new points. Only 8 points of the main tree leave, and 2 of the ascendancy, which cost five refund points each. S3.5 question 1 teaches this. He counts the red points with "Compare:" in the guide's own file.
+- 27/12/2026, step 25: S3.5 question 2, version 2 reads Life Recovery with "Has a Minion Died Recently?" in place of the Blood Magic question of the plan. The option needed a home, and Life from Death is a new notable of that respec. Blood Magic is in question 4.
+- 27/12/2026, step 25: S3.4 question 1, version 2 reads Hit DPS, because the two values of Total DPS inc. Poison are less than 2% apart. Minion Damage in the sixth link is at level 20 and quality 20, so it shows 34% more, and not the 30.6% of the plan.
+- 27/12/2026, step 25: S2.6 question 1, version 2 asks for "+2 ... on a helmet", item level 75. S3.1 question 4 asks about the two ticks, because the tree question is in S3.5. In S3.1 question 5, the Elementalist uses the transfigured gem at level 36 and the normal one at level 70, the opposite of the plan.
+- 27/12/2026, step 25: S3.3 question 5 changes three jewels that the level 92 build already wears, and not new ones. The chance then goes 79%, 92%, 100%. S3.2 question 5 reads DoT DPS of case study 10.
+- 27/12/2026, step 25: S3.7 has a diagram with one piece of the level 95 build at a time, because the site has no view that joins a need to a content. S3.5 has a diagram with the count of leaving points, because no view lays two trees over each other.
