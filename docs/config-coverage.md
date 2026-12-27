@@ -107,7 +107,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-0 of 14 options have a lesson.
+1 of 14 options have a lesson.
 
 ### General
 
@@ -145,5 +145,5 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Boss | none yet |
+| Boss | S1.2 |
 | Chaos Resistance | none yet |

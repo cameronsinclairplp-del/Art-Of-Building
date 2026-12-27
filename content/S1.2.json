@@ -1,0 +1,487 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S1.2",
+ "topic": "S1",
+ "title": "Read a minion build in PoB",
+ "minutes": 25,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s80": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A minion build has no damage of its own. Read one minion, and then how many she has.",
+  "more": [
+   "A **minion** is a creature or a weapon that fights for her. The skill is hers. The hit is not.",
+   "On the left side of PoB, “Minion:” shows one minion.",
+   "The **minion limit** is how many of them she can have at one time.",
+   "Multiply the two: that is the damage of all minions. PoB does not show it."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "One skill, two numbers",
+  "intro": "She is level {s80.level}. Choose the main skill, and move its gem level. Watch which of the numbers moves.",
+  "alt": "Four numbers of the level 80 build: the damage of one minion, the minion limit, the damage of all minions and her own Hit DPS. They change with the main skill and with its gem level.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Main skill",
+    "options": [
+     {
+      "label": "Animate Weapon of Ranged Arms",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "Her main skill. The weapons shoot, and their hits also poison. So the damage of one weapon is its hits and its poison together."
+     },
+     {
+      "label": "Raise Zombie",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "main",
+        "Raise Zombie"
+       ]
+      ],
+      "say": "These zombies protect her and take hits. They have no good support gems, so their damage is low."
+     }
+    ]
+   },
+   {
+    "kind": "slide",
+    "label": "Level of the gem",
+    "start": 3,
+    "options": [
+     {
+      "label": "4",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        4
+       ],
+       [
+        "gemLevel",
+        "Raise Zombie",
+        4
+       ]
+      ],
+      "say": "The first levels. One minion is weak, and she has few of them."
+     },
+     {
+      "label": "8",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        8
+       ],
+       [
+        "gemLevel",
+        "Raise Zombie",
+        8
+       ]
+      ],
+      "say": "Both numbers rise with the gem level: the damage of one minion, and often the limit."
+     },
+     {
+      "label": "12",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        12
+       ],
+       [
+        "gemLevel",
+        "Raise Zombie",
+        12
+       ]
+      ],
+      "say": "The damage of all minions grows faster than the damage of one."
+     },
+     {
+      "label": "16",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        16
+       ],
+       [
+        "gemLevel",
+        "Raise Zombie",
+        16
+       ]
+      ],
+      "say": "This is the level of her main gem at this stage."
+     },
+     {
+      "label": "20",
+      "do": [
+       [
+        "gemLevel",
+        "Animate Weapon of Ranged Arms",
+        20
+       ],
+       [
+        "gemLevel",
+        "Raise Zombie",
+        20
+       ]
+      ],
+      "say": "The last level that a gem reaches by itself."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of one minion",
+    "stat": "minion.combinedDps"
+   },
+   {
+    "label": "Minion limit",
+    "stat": "minion.limit"
+   },
+   {
+    "label": "Damage of all minions",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Her own Hit DPS",
+    "stat": "hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "The weapons of level {s80.level}",
+  "lines": [
+   "One Animated Weapon has a Hit DPS of {s80.minion.hitDps}.",
+   "Its poison adds {s80.minion.poisonDps}. PoB shows both together as “Total DPS inc. Poison”: {s80.minion.combinedDps}.",
+   "She has {s80.minion.limit} weapons at one time. All of them deal {s80.minion.all}."
+  ],
+  "result": "First read one minion with its poison. Then multiply by the minion limit."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the full damage of one minion. The damage of all minions is a different number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is the full damage of one Animated Weapon, with its poison?",
+     "steps": [
+      "Look at the left side of PoB. Find the word “Minion:”.",
+      "Below it, find the row “Total DPS inc. Poison”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "Hit DPS leaves the poison out. Read the row whose name ends with “Poison”, and that has “Total DPS” in it.",
+     "why": "One weapon deals {now.minion.combinedDps}. Its hits are {now.minion.hitDps} of that, and its poison is {now.minion.poisonDps}. She has {now.minion.limit} weapons at one time, so all of them deal {now.minion.all}. Her own Hit DPS is {now.hitDps}, because she does not hit."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the Hit DPS of one Sentinel of Absolution? A sentinel has no poison here, so this is its full damage.",
+     "steps": [
+      "Look at the left side of PoB. Find the word “Minion:”.",
+      "Below it, find the row “Hit DPS”."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "PoB can show two rows with this name. Her own row stands higher. Read the row below “Minion:”.",
+     "why": "One sentinel deals {now.minion.hitDps}. She has {now.minion.limit} sentinels at one time, so all of them deal {now.minion.all}. Absolution also hits by itself, and that is her own Hit DPS of {now.hitDps}. The sentinels are the larger part."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new minion limit. It is a small whole number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemQuality",
+         "Animate Weapon of Ranged Arms",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Set the quality of Animate Weapon of Ranged Arms to 0. What does Active Minion Limit become?",
+     "predict": "First write what you expect: more weapons, fewer or the same.",
+     "steps": [
+      "Click the Skills tab. Choose the group with Animate Weapon of Ranged Arms.",
+      "Set its Quality to 0.",
+      "Read Active Minion Limit on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.limit",
+      "label": "Active Minion Limit"
+     },
+     "hint": "The limit was {base.minion.limit}. Change the main gem only, and not a support gem.",
+     "why": "The limit falls from {base.minion.limit} to {now.minion.limit}. One weapon still deals {now.minion.combinedDps}, so that row does not move. But all weapons together fall by {now.minion.all % base.minion.all}. Look at the row of one minion alone, and you miss this loss."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "gemQuality",
+         "Animate Weapon of Ranged Arms",
+         20
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Set the quality of Animate Weapon of Ranged Arms to 20. What does Active Minion Limit become?",
+     "predict": "First write what you expect: more weapons, fewer or the same.",
+     "steps": [
+      "Click the Skills tab. Choose the group with Animate Weapon of Ranged Arms.",
+      "Set its Quality to 20.",
+      "Read Active Minion Limit on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.limit",
+      "label": "Active Minion Limit"
+     },
+     "hint": "The limit was {o.minion.limit}. Change the main gem only, and not a support gem.",
+     "why": "The limit rises from {o.minion.limit} to {now.minion.limit}. One weapon still deals {now.minion.combinedDps}, so that row does not move. But all weapons together rise by {now.minion.all % o.minion.all}. Look at the row of one minion alone, and you miss this gain."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the two. Your reason has the loss of each one, for all weapons together.",
+   "guide": "For my minion gem, I first want more gem level or more quality, because…",
+   "versions": [
+    {
+     "runs": {
+      "l": {
+       "do": [
+        [
+         "gemLevel",
+         "Animate Weapon of Ranged Arms",
+         19
+        ]
+       ]
+      },
+      "q": {
+       "do": [
+        [
+         "gemQuality",
+         "Animate Weapon of Ranged Arms",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Her main gem has level 20 and quality 20. Which part would you get first: the last gem level, or the quality?",
+     "steps": [
+      "Multiply Total DPS inc. Poison by Active Minion Limit. Write it down.",
+      "Set the Level of the gem to 19. Multiply the two numbers again.",
+      "Set the Level back to 20, and the Quality to 0. Multiply once more.",
+      "Compare the two losses. Then ask what each part costs her."
+     ],
+     "key": "All weapons deal {base.minion.all}. One gem level less: {l.minion.combinedDps} for one weapon and a limit of {l.minion.limit}, so {l.minion.all}, a loss of {l.minion.all % base.minion.all}. No quality: the same {q.minion.combinedDps} for one weapon and a limit of {q.minion.limit}, so {q.minion.all}, a loss of {q.minion.all % base.minion.all}. So the quality is worth a little more than the last level. The cost is different. A gem gets its levels by itself while she plays. Quality needs Gemcutter’s Prisms, and the gem stops at 20%. Both answers can pass. Quality first: it is the larger number, and she has the materials. Level first: it comes without materials, so she can keep the prisms for later. A full answer multiplies the damage of one weapon by the limit. An answer that reads only one weapon misses the quality, and does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name the enemy that each choice means. Then say which choice is honest for a normal map.",
+   "versions": [
+    {
+     "runs": {
+      "n": {
+       "do": [
+        [
+         "config",
+         "enemyIsBoss",
+         "None"
+        ]
+       ]
+      }
+     },
+     "ask": "“Is the enemy a Boss?” at “No” gives one weapon much more damage. Which choice gives the honest number for a map, and why?",
+     "steps": [
+      "Click the Configuration tab. Find “Is the enemy a Boss?”.",
+      "Choose “No”. Read Total DPS inc. Poison under “Minion:”.",
+      "Put the choice back to “Guardian/Pinnacle Boss”."
+     ],
+     "key": "With “No”, one weapon deals {n.minion.combinedDps}, from {base.minion.combinedDps}: {n.minion.combinedDps % base.minion.combinedDps} more. Nothing in her build changed. A boss has resistances and takes less damage, and “No” means a normal enemy. This answer of PoB works on minions in the same way as on her own hits. For the many normal enemies of a map, “No” is honest. For the boss at the end of the map, “Standard Boss” is honest. For the hardest bosses, “Guardian/Pinnacle Boss” is honest. The rule: use one choice for every comparison, or the numbers do not compare. A full answer names the enemy of its choice. “No, because the number is higher” does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the minion. Then give the damage of one minion, and how often it attacks.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "build": "builds/cases/09-dominating-blow.xml",
+       "do": []
+      }
+     },
+     "ask": "Read the minion in another build. What is its name, what is its Hit DPS, and what is its Attack/Cast Rate?",
+     "steps": [
+      "Import the build of case study 9. Its main skill is Dominating Blow of Inspiring.",
+      "Find “Minion:” on the left side.",
+      "Read the three things there. Then read her own Hit DPS above it."
+     ],
+     "key": "The minion is the Sentinel of Dominance. Its Hit DPS is {c.minion.hitDps}, and its Attack/Cast Rate is {c.minion.hitsPerSecond|2}. The own Hit DPS of the character is {c.hitDps}, many times more. So this build has a minion, but it is not a minion build: the character does the work with her own hits. A full answer has the name and both numbers. It is a strong answer when it also says that the minion is the small part here. PoB shows no minion limit for this skill, so an answer about the damage of all minions is not needed."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Open your own build. Read the minion rows, and multiply the damage of one minion by the limit.",
+  "rule": "One minion, then the limit. A build with many minions needs both numbers."
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The quality that question 2 sets"
+  },
+  {
+   "number": "4",
+   "from": "A gem level of the diagram"
+  },
+  {
+   "number": "8",
+   "from": "A gem level of the diagram"
+  },
+  {
+   "number": "9",
+   "from": "The number of the case study"
+  },
+  {
+   "number": "12",
+   "from": "A gem level of the diagram"
+  },
+  {
+   "number": "16",
+   "from": "builds/ssf/ssf-80.xml: the level of the gem"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "19",
+   "from": "The gem level that question 3 sets"
+  },
+  {
+   "number": "20",
+   "from": "builds/ssf/ssf-95.xml: the level and the quality of the gem. poedb, Gemcutter’s Prism: the maximum quality is 20%"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Minion",
+   "meaning": "A creature or a weapon that fights for the character. A skill makes it, and it deals its own hits."
+  },
+  {
+   "name": "Minion limit",
+   "meaning": "How many minions of one skill she can have at one time. PoB shows it as “Active Minion Limit”."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "PoB code: Minions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Minions.lua"
+  },
+  {
+   "name": "PoB code: BuildDisplayStats.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/BuildDisplayStats.lua"
+  },
+  {
+   "name": "poedb: Animate Weapon of Ranged Arms",
+   "url": "https://poedb.tw/us/Animate_Weapon_of_Ranged_Arms"
+  },
+  {
+   "name": "poedb: Gemcutter's Prism",
+   "url": "https://poedb.tw/us/Gemcutters_Prism"
+  }
+ ],
+ "options": [
+  "Boss"
+ ],
+ "pictures": [
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Raise Zombie",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RaiseZombie.webp",
+   "alt": "The skill gem Raise Zombie"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Gemcutter’s Prisms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyGemQuality.webp",
+   "alt": "The currency Gemcutter’s Prism"
+  },
+  {
+   "name": "Dominating Blow of Inspiring",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/DominatingBlow.webp",
+   "alt": "The skill gem Dominating Blow of Inspiring"
+  }
+ ]
+}
