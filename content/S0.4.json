@@ -1,0 +1,382 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S0.4",
+ "topic": "S0",
+ "title": "Read what keeps her alive",
+ "minutes": 15,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s36": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": []
+  },
+  "r36": {
+   "build": "builds/ssf/ssf-36.xml",
+   "do": [
+    [
+     "takeOff",
+     "Ring 2"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A resistance takes a share of a hit away before it reaches her life. So each damage type has its own maximum hit.",
+  "more": [
+   "A **resistance** is that share, in per cent. It is for fire, cold, lightning or chaos damage.",
+   "The **maximum hit** is the largest single hit that she survives.",
+   "**Energy shield** is a second pool on top of life.",
+   "The **Effective Hit Pool** is the damage that enemies must deal before she dies, with all her protection counted."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five damage types, five maximum hits",
+  "intro": "She is level {s36.level} here. Take one item off, and see which maximum hit falls most.",
+  "alt": "Five numbers of the level 36 build: the maximum hit for physical, fire, cold, lightning and chaos damage. Four buttons take off one item each or none.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Take off",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [],
+      "say": "Fire, cold and lightning are the same, because each resistance is 75%. Then PoB shows one row for the three: Elemental Max Hit."
+     },
+     {
+      "label": "Ring 1",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 1"
+       ]
+      ],
+      "say": "This ring holds cold resistance. Cold Max Hit falls far. The other numbers lose only the life of the ring."
+     },
+     {
+      "label": "Ring 2",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "takeOff",
+        "Ring 2"
+       ]
+      ],
+      "say": "This ring holds more cold resistance, so Cold Max Hit falls even more."
+     },
+     {
+      "label": "Belt",
+      "build": "builds/ssf/ssf-36.xml",
+      "do": [
+       [
+        "takeOff",
+        "Belt"
+       ]
+      ],
+      "say": "The belt gives life, and she has lightning resistance to spare. So all five numbers fall by a small part."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Phys Max Hit",
+    "stat": "maxHit.physical"
+   },
+   {
+    "label": "Fire Max Hit",
+    "stat": "maxHit.fire"
+   },
+   {
+    "label": "Cold Max Hit",
+    "stat": "maxHit.cold"
+   },
+   {
+    "label": "Lightning Max Hit",
+    "stat": "maxHit.lightning"
+   },
+   {
+    "label": "Chaos Max Hit",
+    "stat": "maxHit.chaos"
+   }
+  ]
+ },
+ "example": {
+  "title": "What 75% resistance does",
+  "lines": [
+   "At level {s36.level}, a physical hit of {s36.maxHit.physical} is the largest that she survives.",
+   "Her Cold Resistance is {s36.resist.cold}%. So only one quarter of a cold hit arrives.",
+   "She survives a cold hit of {s36.maxHit.cold}. That is {s36.maxHit.cold / s36.maxHit.physical} times as large.",
+   "Without Ring 2, Cold Resistance is {r36.resist.cold}%, and Cold Max Hit is {r36.maxHit.cold}."
+  ],
+  "result": "Her life fell a little. The cold hit that she survives fell by {r36.maxHit.cold % s36.maxHit.cold}."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-12.xml",
+  "name": "Witch, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Total Life on the side bar. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Total Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the largest lightning hit that she survives. Do not type her resistance in per cent.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "What is her Lightning Max Hit? Read her Lightning Resistance too.",
+     "steps": [
+      "Look at the side bar, on the left side of PoB.",
+      "Find the rows that end with “Max Hit”. Read Lightning Max Hit.",
+      "Go further down. Read Lightning Resistance."
+     ],
+     "answer": {
+      "number": "now.maxHit.lightning",
+      "label": "Lightning Max Hit"
+     },
+     "hint": "Each damage type has its own row. The rows stand together, above Total Life.",
+     "why": "Her Lightning Resistance is {now.resist.lightning}%, and she survives a lightning hit of {now.maxHit.lightning}. Her Phys Max Hit is only {now.maxHit.physical}. These two rows belong together: more resistance means a larger maximum hit."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Import this build of level {now.level}. What is her Lightning Max Hit? Read her Lightning Resistance too.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Find the rows that end with “Max Hit”. Read Lightning Max Hit.",
+      "Go further down. Read Lightning Resistance."
+     ],
+     "answer": {
+      "number": "now.maxHit.lightning",
+      "label": "Lightning Max Hit"
+     },
+     "hint": "Each damage type has its own row. The rows stand together, above Total Life.",
+     "why": "Her Lightning Resistance is {now.resist.lightning}%, so one quarter of a lightning hit arrives. She survives a lightning hit of {now.maxHit.lightning}, and a physical hit of {now.maxHit.physical}."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the new Lightning Max Hit. Do not type the difference, and do not type Total Life.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      }
+     },
+     "ask": "Take off her gloves. What does Lightning Max Hit become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Click the Items tab. Find the slot Gloves.",
+      "Click its box, and choose “None”.",
+      "Read Lightning Max Hit and Lightning Resistance on the side bar.",
+      "Press Ctrl + Z. The gloves are back."
+     ],
+     "answer": {
+      "number": "now.maxHit.lightning",
+      "label": "Lightning Max Hit"
+     },
+     "hint": "It was {base.maxHit.lightning}. Check that the slot Gloves shows “None”.",
+     "why": "Lightning Max Hit falls from {base.maxHit.lightning} to {now.maxHit.lightning}. The gloves held all of her Lightning Resistance: it is now {now.resist.lightning}%. They also held a little life, so the other maximum hits fall too, but less."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-24.xml",
+       "do": []
+      }
+     },
+     "ask": "Take off Ring 1 of the level {before.level} build. What does Lightning Max Hit become?",
+     "predict": "First write what you expect: higher, lower or the same.",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Click the Items tab. Find the slot Ring 1.",
+      "Click its box, and choose “None”.",
+      "Read Lightning Max Hit and Lightning Resistance on the side bar."
+     ],
+     "answer": {
+      "number": "now.maxHit.lightning",
+      "label": "Lightning Max Hit"
+     },
+     "hint": "It was {before.maxHit.lightning}. Check that Ring 1 is empty, and not Ring 2.",
+     "why": "Lightning Max Hit falls from {before.maxHit.lightning} to {now.maxHit.lightning}. Lightning Resistance fell from {before.resist.lightning}% to {now.resist.lightning}%. The last points of a high resistance protect her most."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the two. Your reason has two maximum hits.",
+   "guide": "I add … resistance, because…",
+   "versions": [
+    {
+     "runs": {
+      "f": {
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "",
+         "+6% to Fire Resistance"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "setLine",
+         "Belt",
+         "",
+         "+6% to Cold Resistance"
+        ]
+       ]
+      }
+     },
+     "ask": "Her belt has a free place for one suffix. Does she add fire resistance or cold resistance?",
+     "steps": [
+      "On the side bar, read Fire Max Hit and Cold Max Hit.",
+      "Ask which of the two hits kills her first.",
+      "Test it as in lesson S0.3: double-click the belt, and add the resistance at “Suffix:”."
+     ],
+     "key": "Fire resistance. Her Fire Max Hit is {base.maxHit.fire}, and her Cold Max Hit is {base.maxHit.cold}. So a fire hit kills her first. With +6% Fire Resistance, Fire Max Hit rises to {f.maxHit.fire}. With +6% Cold Resistance, Cold Max Hit rises to {c.maxHit.cold}, but fire is still the weak side. The rule: raise the lowest maximum hit first. Chaos Max Hit is lower still, at {base.maxHit.chaos}, and an answer that sees this is a very good one. A belt of item level 9 cannot have chaos resistance, because its weakest tier needs item level 16. A full answer chooses fire and has both numbers."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what is the same for both hits, and what is different. Two rows of the side bar are enough.",
+   "versions": [
+    {
+     "ask": "Her life is the same for every hit. Why is her Cold Max Hit higher than her Fire Max Hit?",
+     "steps": [
+      "On the side bar, read Fire Resistance and Cold Resistance.",
+      "Read Fire Max Hit and Cold Max Hit again.",
+      "Put the two pairs side by side."
+     ],
+     "runs": {
+      "o": {
+       "do": []
+      }
+     },
+     "key": "Her Cold Resistance is {o.resist.cold}%, and her Fire Resistance is {o.resist.fire}%. Resistance takes a share of the hit away before it reaches her life. A quarter of a cold hit does not arrive, and a fire hit arrives whole. So a cold hit must be larger to kill her: {o.maxHit.cold}, against {o.maxHit.fire} for fire. A full answer names the resistance as the cause, and says that life is the same."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name one damage type, its maximum hit and its resistance.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      }
+     },
+     "ask": "Import the build of level {o.level}. For which damage type does she survive the smallest hit, and what is her resistance to it?",
+     "steps": [
+      "Press “Copy build code” on this card, and import that build.",
+      "Read every row that ends with “Max Hit”. Fire, cold and lightning share the row Elemental Max Hit here.",
+      "Find the resistance of the lowest one."
+     ],
+     "key": "Chaos damage. Her Chaos Max Hit is {o.maxHit.chaos}, and her Chaos Resistance is {o.resist.chaos}%. A resistance below zero makes a hit larger. Physical damage is next, with {o.maxHit.physical}. Fire, cold and lightning are far higher, with {o.maxHit.fire} each. A full answer names chaos, the maximum hit and the resistance. Topic S2 shows where the minus comes from, and how she repairs it."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Find the lowest maximum hit of your own build. Name the resistance that belongs to it.",
+  "rule": "Raise the lowest maximum hit first."
+ },
+ "facts": [
+  {
+   "number": "75",
+   "from": "The resistances of builds/ssf/ssf-36.xml, and the cap of each one"
+  },
+  {
+   "number": "36",
+   "from": "The level of builds/ssf/ssf-36.xml"
+  },
+  {
+   "number": "1",
+   "from": "The name of the slot Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "The name of the slot Ring 2"
+  },
+  {
+   "number": "6",
+   "from": "ModExplicit.lua: the lowest value of the first fire and cold resistance tier, +(6-11)%"
+  },
+  {
+   "number": "9",
+   "from": "The item level of the belt in builds/ssf/ssf-12.xml"
+  },
+  {
+   "number": "16",
+   "from": "ModExplicit.lua: the first chaos resistance tier needs item level 16"
+  },
+  {
+   "number": "0.3",
+   "from": "The number of the lesson about prefix and suffix"
+  }
+ ],
+ "terms": [],
+ "again": [
+  "Resistance",
+  "Maximum hit",
+  "Effective Hit Pool",
+  "Energy shield"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB data: ModExplicit.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModExplicit.lua"
+  }
+ ],
+ "options": [],
+ "pictures": []
+}
