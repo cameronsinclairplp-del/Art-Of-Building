@@ -107,7 +107,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-2 of 14 options have a lesson.
+3 of 14 options have a lesson.
 
 ### General
 
@@ -128,7 +128,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Option | Lesson |
 | - | - |
 | Endurance Charges | none yet |
-| Feeding Frenzy active | none yet |
+| Feeding Frenzy active | S2.5 |
 | Minions use Frenzy Charges | none yet |
 | Minion Died Recently | none yet |
 | Summoned Minions | none yet |

@@ -1,0 +1,3669 @@
+{
+ "lesson": "S2.5",
+ "engine": "PoB v2.69.1",
+ "answers": [
+  [
+   {
+    "number": 6227
+   },
+   {
+    "number": 18560
+   }
+  ],
+  [
+   {
+    "number": 4213
+   },
+   {
+    "number": 12232
+   }
+  ],
+  [
+   {
+    "key": "Purity of Elements. Without it, her fire resistance falls from 75% to 70%, and the largest fire hit that she survives falls from 11,336 to 9,447. Her minions fall from 75% to 70% resistance. The Hit DPS of one sentinel falls a little too, from 11,053 to 10,842. In its place, mana regeneration goes from 62.6 to 74.5 each second, and life regeneration from 202 to 234. But her skill uses 51.0 mana each second, so her mana was enough before. The change repairs a number that was not weak. The other side can pass with one good reason: her items give the 5% fire resistance that is missing, and she needs the life regeneration. A full answer has one number that rises and one that falls, and it says that both sides use the same budget of mana."
+   }
+  ],
+  [
+   {
+    "key": "Each time a minion dies, all the others get back 5% of their maximum life. She has zombies, sentinels, spectres and phantasms. Some of them die often, and the sentinels leave after a few seconds. So the zombies in front get life again and again. PoB reads one moment, with all minions alive. It does not play a fight, so it cannot count a death. The life of one zombie is 6,227 with the mastery and 6,227 without it. A full answer has both parts: many minions give many deaths, and PoB does not count events in a fight. An answer that says “it does nothing, because PoB shows no change” does not pass."
+   }
+  ],
+  [
+   {
+    "key": "It has 11,896 life. Its fire, cold and lightning resistances are 75%, 75% and 75%. Its chaos resistance is -18%. So it is quite safe against elemental hits. It is weak against chaos damage, and against large physical hits. So the character must be able to make the minion again, and here the main skill does that. A full answer has the life, one elemental resistance and the chaos resistance, and it names chaos damage as the weak side. “It is at the maximum, so it is safe” misses the chaos resistance, and does not pass."
+   }
+  ]
+ ],
+ "runs": {
+  "lesson/base": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 2811.26,
+   "combinedDps": 7352.52,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 12,
+    "own": 351,
+    "set": 11
+   },
+   "hitDps": 7352.52,
+   "hitsPerSecond": 2.61538,
+   "increased": {
+    "all": 366,
+    "chaos": 366,
+    "cold": 366,
+    "fire": 366,
+    "lightning": 366,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 51,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 33159.5,
+    "combinedDps": 11053.2,
+    "energyShield": 394,
+    "gemLevel": 12,
+    "hitDps": 11053.2,
+    "hitsPerSecond": 3.49333,
+    "life": 2352,
+    "lifeCostPerSecond": 9.15385,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "lesson/z": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 15,
+    "own": 0,
+    "set": 14
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 326,
+    "chaos": 326,
+    "cold": 326,
+    "fire": 326,
+    "lightning": 326,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 326
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 5652.78,
+    "combinedDps": 942.13,
+    "energyShield": 0,
+    "gemLevel": 15,
+    "hitDps": 942.13,
+    "hitsPerSecond": 1.5641,
+    "life": 6227,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 6,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "lesson/e": {
+   "attributes": {
+    "dex": [
+     44
+    ],
+    "int": [
+     112,
+     81
+    ],
+    "str": [
+     94,
+     58
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": 0,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 44,
+   "effectiveHitPool": 1174.25,
+   "energyShield": 128,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 9,
+    "own": 0,
+    "set": 8
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.29412,
+   "increased": {
+    "all": 59,
+    "chaos": 59,
+    "cold": 59,
+    "fire": 59,
+    "lightning": 59,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 59
+   },
+   "int": 112,
+   "intNeeded": 81,
+   "itemLevelNeeded": 20,
+   "level": 24,
+   "life": 922,
+   "lifeUnreserved": 922,
+   "lowestElementalMaxHit": 3889,
+   "lowestMaxHit": 1050,
+   "mana": 300,
+   "manaCostPerSecond": 31.0588,
+   "manaRegenPerSecond": 13.7,
+   "manaUnreserved": 71,
+   "maxHit": {
+    "chaos": 922,
+    "cold": 4200,
+    "fire": 3889,
+    "lightning": 4200,
+    "physical": 1050
+   },
+   "minion": {
+    "all": 610.49,
+    "combinedDps": 122.098,
+    "energyShield": 0,
+    "gemLevel": 9,
+    "hitDps": 122.098,
+    "hitsPerSecond": 1.23077,
+    "life": 1251,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 29,
+    "limit": 5,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 40,
+     "fire": 40,
+     "lightning": 40
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 28,
+   "raw": [],
+   "resist": {
+    "chaos": 0,
+    "cold": 75,
+    "fire": 73,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 94,
+   "strNeeded": 58
+  },
+  "diagram/0-0-0-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.36471,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 30.0235,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 31428.2,
+    "combinedDps": 4489.74,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 4489.74,
+    "hitsPerSecond": 1.57265,
+    "life": 20611,
+    "lifeCostPerSecond": 5.45882,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-0-0-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.36471,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 30.0235,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 36449.4,
+    "combinedDps": 5207.06,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 5207.06,
+    "hitsPerSecond": 1.65812,
+    "life": 20611,
+    "lifeCostPerSecond": 5.45882,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-0-1-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 30.8,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 31940.6,
+    "combinedDps": 4562.94,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 4562.94,
+    "hitsPerSecond": 1.59829,
+    "life": 20611,
+    "lifeCostPerSecond": 5.6,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-0-1-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 30.8,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 37013.1,
+    "combinedDps": 5287.58,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 5287.58,
+    "hitsPerSecond": 1.68376,
+    "life": 20611,
+    "lifeCostPerSecond": 5.6,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-1-0-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.36471,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 38.2118,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 31428.2,
+    "combinedDps": 4489.74,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 4489.74,
+    "hitsPerSecond": 1.57265,
+    "life": 32212,
+    "lifeCostPerSecond": 6.82353,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-1-0-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.36471,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 38.2118,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 36449.4,
+    "combinedDps": 5207.06,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 5207.06,
+    "hitsPerSecond": 1.65812,
+    "life": 32212,
+    "lifeCostPerSecond": 6.82353,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-1-1-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 31940.6,
+    "combinedDps": 4562.94,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 4562.94,
+    "hitsPerSecond": 1.59829,
+    "life": 32212,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/0-1-1-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 425,
+    "chaos": 425,
+    "cold": 425,
+    "fire": 425,
+    "lightning": 425,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 425
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 37013.1,
+    "combinedDps": 5287.58,
+    "energyShield": 0,
+    "gemLevel": 21,
+    "hitDps": 5287.58,
+    "hitsPerSecond": 1.68376,
+    "life": 32212,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-0-0-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 24676.5,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 24676.5,
+   "hitsPerSecond": 2.75385,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 57.8308,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 148722,
+    "combinedDps": 49574,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 49574,
+    "hitsPerSecond": 3.77333,
+    "life": 11778,
+    "lifeCostPerSecond": 9.63846,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-0-0-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 24676.5,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 24676.5,
+   "hitsPerSecond": 2.75385,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 57.8308,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 172538,
+    "combinedDps": 57512.6,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 57512.6,
+    "hitsPerSecond": 3.98667,
+    "life": 11778,
+    "lifeCostPerSecond": 9.63846,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-0-1-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-0-1-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 174846,
+    "combinedDps": 58282,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 58282,
+    "hitsPerSecond": 4.04,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-1-0-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 24676.5,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 24676.5,
+   "hitsPerSecond": 2.75385,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 57.8308,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 148722,
+    "combinedDps": 49574,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 49574,
+    "hitsPerSecond": 3.77333,
+    "life": 11778,
+    "lifeCostPerSecond": 9.63846,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-1-0-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 24676.5,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 15890,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 24676.5,
+   "hitsPerSecond": 2.75385,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 12023,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 57.8308,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 359,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 12023,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 172538,
+    "combinedDps": 57512.6,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 57512.6,
+    "hitsPerSecond": 3.98667,
+    "life": 11778,
+    "lifeCostPerSecond": 9.63846,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 59,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-1-1-0": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 151350,
+    "combinedDps": 50449.8,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 50449.8,
+    "hitsPerSecond": 3.84,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "diagram/1-1-1-1": {
+   "attributes": {
+    "dex": [
+     114,
+     111
+    ],
+    "int": [
+     195,
+     183
+    ],
+    "str": [
+     174,
+     155
+    ]
+   },
+   "averageHit": 8960.75,
+   "combinedDps": 25228,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 114,
+   "dexNeeded": 111,
+   "effectiveHitPool": 17463.8,
+   "energyShield": 737,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 200,
+    "level": 21,
+    "own": 1217.5,
+    "set": 20
+   },
+   "hitDps": 25228,
+   "hitsPerSecond": 2.81538,
+   "increased": {
+    "all": 465,
+    "chaos": 465,
+    "cold": 465,
+    "fire": 465,
+    "lightning": 465,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 470
+   },
+   "int": 195,
+   "intNeeded": 183,
+   "itemLevelNeeded": 61,
+   "level": 70,
+   "life": 4553,
+   "lifeUnreserved": 4553,
+   "lowestElementalMaxHit": 21160,
+   "lowestMaxHit": 5717,
+   "mana": 754,
+   "manaCostPerSecond": 59.1231,
+   "manaRegenPerSecond": 96.9,
+   "manaUnreserved": 89,
+   "maxHit": {
+    "chaos": 4029,
+    "cold": 22042,
+    "fire": 21160,
+    "lightning": 21160,
+    "physical": 5717
+   },
+   "minion": {
+    "all": 174846,
+    "combinedDps": 58282,
+    "energyShield": 1315,
+    "gemLevel": 21,
+    "hitDps": 58282,
+    "hitsPerSecond": 4.04,
+    "life": 11778,
+    "lifeCostPerSecond": 9.85385,
+    "lifeRegenPerSecond": 358.5,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 93,
+   "raw": [],
+   "resist": {
+    "chaos": -13,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 78,
+    "lightning": 78
+   },
+   "str": 174,
+   "strNeeded": 155
+  },
+  "q1v1/now": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 15,
+    "own": 0,
+    "set": 14
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 326,
+    "chaos": 326,
+    "cold": 326,
+    "fire": 326,
+    "lightning": 326,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 326
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 5652.78,
+    "combinedDps": 942.13,
+    "energyShield": 0,
+    "gemLevel": 15,
+    "hitDps": 942.13,
+    "hitsPerSecond": 1.5641,
+    "life": 6227,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 6,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q1v2/now": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 18,
+    "own": 0,
+    "set": 17
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 371,
+    "chaos": 371,
+    "cold": 371,
+    "fire": 371,
+    "lightning": 371,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 35,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 15223.6,
+    "combinedDps": 2174.8,
+    "energyShield": 0,
+    "gemLevel": 18,
+    "hitDps": 2174.8,
+    "hitsPerSecond": 1.5812,
+    "life": 18560,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "q2v1/now": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 15,
+    "own": 0,
+    "set": 14
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 326,
+    "chaos": 326,
+    "cold": 326,
+    "fire": 326,
+    "lightning": 326,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 326
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 30.8,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 5652.78,
+    "combinedDps": 942.13,
+    "energyShield": 0,
+    "gemLevel": 15,
+    "hitDps": 942.13,
+    "hitsPerSecond": 1.5641,
+    "life": 4213,
+    "lifeCostPerSecond": 5.6,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 6,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q2v1/o": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 15,
+    "own": 0,
+    "set": 14
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 326,
+    "chaos": 326,
+    "cold": 326,
+    "fire": 326,
+    "lightning": 326,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 326
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 5652.78,
+    "combinedDps": 942.13,
+    "energyShield": 0,
+    "gemLevel": 15,
+    "hitDps": 942.13,
+    "hitsPerSecond": 1.5641,
+    "life": 6227,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 6,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q2v2/now": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 18,
+    "own": 0,
+    "set": 17
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 371,
+    "chaos": 371,
+    "cold": 371,
+    "fire": 371,
+    "lightning": 371,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 29.4,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 15223.6,
+    "combinedDps": 2174.8,
+    "energyShield": 0,
+    "gemLevel": 18,
+    "hitDps": 2174.8,
+    "hitsPerSecond": 1.5812,
+    "life": 12232,
+    "lifeCostPerSecond": 5.6,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "q2v2/o": {
+   "attributes": {
+    "dex": [
+     94,
+     93
+    ],
+    "int": [
+     162,
+     134
+    ],
+    "str": [
+     154,
+     130
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 94,
+   "dexNeeded": 93,
+   "effectiveHitPool": 12000.4,
+   "energyShield": 600,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 18,
+    "own": 0,
+    "set": 17
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 371,
+    "chaos": 371,
+    "cold": 371,
+    "fire": 371,
+    "lightning": 371,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 134,
+   "itemLevelNeeded": 58,
+   "level": 60,
+   "life": 3556,
+   "lifeUnreserved": 3556,
+   "lowestElementalMaxHit": 17317,
+   "lowestMaxHit": 4431,
+   "mana": 653,
+   "manaCostPerSecond": 35,
+   "manaRegenPerSecond": 88.7,
+   "manaUnreserved": 72,
+   "maxHit": {
+    "chaos": 2915,
+    "cold": 17317,
+    "fire": 17317,
+    "lightning": 17317,
+    "physical": 4431
+   },
+   "minion": {
+    "all": 15223.6,
+    "combinedDps": 2174.8,
+    "energyShield": 0,
+    "gemLevel": 18,
+    "hitDps": 2174.8,
+    "hitsPerSecond": 1.5812,
+    "life": 18560,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 272.3,
+    "limit": 7,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 78,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76
+   },
+   "str": 154,
+   "strNeeded": 130
+  },
+  "q3v1/o": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 2811.26,
+   "combinedDps": 7352.52,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 12,
+    "own": 351,
+    "set": 11
+   },
+   "hitDps": 7352.52,
+   "hitsPerSecond": 2.61538,
+   "increased": {
+    "all": 366,
+    "chaos": 366,
+    "cold": 366,
+    "fire": 366,
+    "lightning": 366,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 51,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 33159.5,
+    "combinedDps": 11053.2,
+    "energyShield": 394,
+    "gemLevel": 12,
+    "hitDps": 11053.2,
+    "hitsPerSecond": 3.49333,
+    "life": 2352,
+    "lifeCostPerSecond": 9.15385,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Absolution"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q3v1/n": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 2811.26,
+   "combinedDps": 7179.52,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 12,
+    "own": 351,
+    "set": 11
+   },
+   "hitDps": 7179.52,
+   "hitsPerSecond": 2.55385,
+   "increased": {
+    "all": 366,
+    "chaos": 366,
+    "cold": 366,
+    "fire": 366,
+    "lightning": 366,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 9447,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 49.8,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 228,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 9447,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 32526.7,
+    "combinedDps": 10842.2,
+    "energyShield": 394,
+    "gemLevel": 12,
+    "hitDps": 10842.2,
+    "hitsPerSecond": 3.42667,
+    "life": 2352,
+    "lifeCostPerSecond": 8.93846,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 70,
+     "fire": 70,
+     "lightning": 70
+    },
+    "skill": "Absolution"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 70,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q3v1/s": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 2811.26,
+   "combinedDps": 7179.52,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 6,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.65,
+    "effectiveness": 190,
+    "level": 12,
+    "own": 351,
+    "set": 11
+   },
+   "hitDps": 7179.52,
+   "hitsPerSecond": 2.55385,
+   "increased": {
+    "all": 366,
+    "chaos": 366,
+    "cold": 366,
+    "fire": 366,
+    "lightning": 366,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 5
+    },
+    "physical": 371
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 9447,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 49.8,
+   "manaRegenPerSecond": 74.5,
+   "manaUnreserved": 171,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 9447,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 32526.7,
+    "combinedDps": 10842.2,
+    "energyShield": 394,
+    "gemLevel": 12,
+    "hitDps": 10842.2,
+    "hitsPerSecond": 3.42667,
+    "life": 2352,
+    "lifeCostPerSecond": 8.93846,
+    "lifeRegenPerSecond": 233.6,
+    "limit": 3,
+    "name": "Sentinel of Absolution",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 70,
+     "fire": 70,
+     "lightning": 70
+    },
+    "skill": "Absolution"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 70,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q4v1/o": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 15,
+    "own": 0,
+    "set": 14
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 326,
+    "chaos": 326,
+    "cold": 326,
+    "fire": 326,
+    "lightning": 326,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 326
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 5652.78,
+    "combinedDps": 942.13,
+    "energyShield": 0,
+    "gemLevel": 15,
+    "hitDps": 942.13,
+    "hitsPerSecond": 1.5641,
+    "life": 6227,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 6,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 57,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q4v1/m": {
+   "attributes": {
+    "dex": [
+     89,
+     75
+    ],
+    "int": [
+     162,
+     109
+    ],
+    "str": [
+     114,
+     109
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -30,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 89,
+   "dexNeeded": 75,
+   "effectiveHitPool": 3284.09,
+   "energyShield": 396,
+   "gem": {
+    "added": 0,
+    "castTime": 0.85,
+    "effectiveness": 100,
+    "level": 15,
+    "own": 0,
+    "set": 14
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 326,
+    "chaos": 326,
+    "cold": 326,
+    "fire": 326,
+    "lightning": 326,
+    "own": {
+     "chaos": 0,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 326
+   },
+   "int": 162,
+   "intNeeded": 109,
+   "itemLevelNeeded": 42,
+   "level": 48,
+   "life": 2438,
+   "lifeUnreserved": 2438,
+   "lowestElementalMaxHit": 11336,
+   "lowestMaxHit": 2834,
+   "mana": 524,
+   "manaCostPerSecond": 39.2,
+   "manaRegenPerSecond": 62.6,
+   "manaUnreserved": 41,
+   "maxHit": {
+    "chaos": 1998,
+    "cold": 11336,
+    "fire": 11336,
+    "lightning": 11336,
+    "physical": 2834
+   },
+   "minion": {
+    "all": 5652.78,
+    "combinedDps": 942.13,
+    "energyShield": 0,
+    "gemLevel": 15,
+    "hitDps": 942.13,
+    "hitsPerSecond": 1.5641,
+    "life": 6227,
+    "lifeCostPerSecond": 7,
+    "lifeRegenPerSecond": 202.3,
+    "limit": 6,
+    "name": "Raised Zombie",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": 20,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Raise Zombie"
+   },
+   "points": 56,
+   "raw": [],
+   "resist": {
+    "chaos": -22,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 75,
+    "fire": 75,
+    "lightning": 75
+   },
+   "str": 114,
+   "strNeeded": 109
+  },
+  "q5v1/c": {
+   "attributes": {
+    "dex": [
+     136,
+     121
+    ],
+    "int": [
+     410,
+     293
+    ],
+    "str": [
+     164,
+     159
+    ]
+   },
+   "combinedDps": 7941470,
+   "config": {
+    "BrandsAttachedToEnemy": 1,
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "conditionEnemyChilledEffect": 13,
+    "conditionShockEffect": 15,
+    "configResonanceCount": 50,
+    "maniaDebuffsCount": 15,
+    "multiplierNearbyEnemies": 1,
+    "multiplierNearbyRareOrUniqueEnemies": 1,
+    "multiplierRage": 40,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 100,
+   "critMultiplier": 4.55,
+   "customModifiers": 0,
+   "dex": 136,
+   "dexNeeded": 121,
+   "effectiveHitPool": 185869,
+   "energyShield": 5556,
+   "gem": {
+    "added": 0,
+    "castTime": 1,
+    "effectiveness": 520.4,
+    "level": 24,
+    "own": 0,
+    "set": 21
+   },
+   "hitDps": 7893660,
+   "hitsPerSecond": 8.2062,
+   "increased": {
+    "all": 1538.75,
+    "chaos": 1538.75,
+    "cold": 1616.75,
+    "fire": 1616.75,
+    "lightning": 1616.75,
+    "own": {
+     "chaos": 0,
+     "cold": 78,
+     "fire": 78,
+     "lightning": 78,
+     "physical": 92
+    },
+    "physical": 1630.75
+   },
+   "int": 410,
+   "intNeeded": 293,
+   "itemLevelNeeded": 84,
+   "level": 96,
+   "life": 1,
+   "lifeUnreserved": 1,
+   "lowestElementalMaxHit": 37285,
+   "lowestMaxHit": 16666,
+   "mana": 889,
+   "manaCostPerSecond": 38.9795,
+   "manaRegenPerSecond": 15.6,
+   "manaUnreserved": 111,
+   "maxHit": {
+    "cold": 47642,
+    "fire": 37285,
+    "lightning": 38980,
+    "physical": 16666
+   },
+   "minion": {
+    "all": 0,
+    "combinedDps": 52499.3,
+    "energyShield": 0,
+    "gemLevel": 24,
+    "hitDps": 50986.1,
+    "hitsPerSecond": 3.56627,
+    "life": 11896,
+    "lifeCostPerSecond": 0,
+    "lifeRegenPerSecond": 0,
+    "limit": 0,
+    "name": "Sentinel of Dominance",
+    "poisonChance": 0,
+    "poisonDps": 0,
+    "poisonDuration": 0,
+    "poisonStacks": 0,
+    "resist": {
+     "chaos": -18,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Dominating Blow of Inspiring"
+   },
+   "points": 119,
+   "raw": [],
+   "resist": {
+    "chaos": -76,
+    "cold": 85,
+    "fire": 80,
+    "lightning": 81
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 85,
+    "fire": 80,
+    "lightning": 81
+   },
+   "str": 164,
+   "strNeeded": 159
+  }
+ }
+}

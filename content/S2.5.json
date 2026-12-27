@@ -1,0 +1,545 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S2.5",
+ "topic": "S2",
+ "title": "Levels 36 to 60: auras, spectres and minions that stay alive",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "z": {
+   "build": "builds/ssf/ssf-48.xml",
+   "do": [
+    [
+     "main",
+     "Raise Zombie"
+    ]
+   ]
+  },
+  "e": {
+   "build": "builds/ssf/ssf-24.xml",
+   "do": [
+    [
+     "main",
+     "Raise Zombie"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A dead minion deals no damage. Minion life, minion resistance and one mastery keep it alive.",
+  "more": [
+   "The zombies stand in front of her and take the hits. So their life protects her too.",
+   "A **spectre** is a minion that she makes from the corpse of an enemy.",
+   "An aura such as Purity of Elements also reaches her minions.",
+   "Reservation is one budget. So choose the auras that repair a weak number."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What keeps a minion alive",
+  "intro": "She is a Necromancer of level 70. Choose a minion. Then switch one part off, and watch its life and its resistance.",
+  "alt": "Four numbers of the level 70 build: the life of one minion, its cold resistance, its Hit DPS and the cold resistance of the character. A choice sets the minion, and three switches change a support gem, an aura and one tick.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Minion",
+    "options": [
+     {
+      "label": "Raised Zombie",
+      "build": "builds/ssf/ssf-70.xml",
+      "do": [
+       [
+        "main",
+        "Raise Zombie"
+       ]
+      ],
+      "say": "It stands in front and takes hits. Its own damage is small."
+     },
+     {
+      "label": "Sentinel of Absolution",
+      "build": "builds/ssf/ssf-70.xml",
+      "do": [],
+      "say": "It deals the damage of this build. It leaves after a few seconds, so its life matters less."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Minion Life",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Minion Life"
+       ]
+      ],
+      "say": "This support gem is linked to Raise Zombie. It does nothing for a sentinel."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "One link of the zombies gives them much more life."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Purity of Elements",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Purity of Elements"
+       ]
+      ],
+      "say": "She loses resistance. Her minions of this level hold their maximum without the aura."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The aura gives resistance to her and to all of her minions."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Is Feeding Frenzy active?",
+    "start": 0,
+    "options": [
+     {
+      "label": "No",
+      "do": [],
+      "say": "PoB counts no buff. This is the start position of the tick."
+     },
+     {
+      "label": "Yes",
+      "do": [
+       [
+        "config",
+        "feedingFrenzyFeedingFrenzyActive",
+        true
+       ]
+      ],
+      "say": "A minion with this support gem hits, and then all minions have the buff. They deal more damage. Their life stays."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Life of one minion",
+    "stat": "minion.life"
+   },
+   {
+    "label": "Its cold resistance",
+    "stat": "minion.resist.cold",
+    "unit": "%"
+   },
+   {
+    "label": "Hit DPS of one minion",
+    "stat": "minion.hitDps"
+   },
+   {
+    "label": "Her cold resistance",
+    "stat": "resist.cold",
+    "unit": "%"
+   }
+  ]
+ },
+ "example": {
+  "title": "The zombies of level 24",
+  "lines": [
+   "One Raised Zombie has {e.minion.life} life and {e.minion.resist.cold}% cold resistance.",
+   "The two penalties of the story take resistance from her. They take nothing from a minion.",
+   "At level 48, one zombie has {z.minion.resist.cold}% cold resistance, with the help of her aura."
+  ],
+  "result": "Life and resistance grow with the gem level, one support gem and one aura. The mastery then heals the others when one dies."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-48.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Hit DPS under “Minion:” on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Hit DPS of one Sentinel of Absolution",
+    "number": "base.minion.hitDps|1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the life of one zombie. It is a whole number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the Total Life of one Raised Zombie in this build?",
+     "steps": [
+      "At the top left of PoB, find Main Skill. Choose the group with Raise Zombie.",
+      "Read Total Life under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.life",
+      "label": "Total Life"
+     },
+     "hint": "Look under “Minion:”, not at her own life. Her own life is much smaller. Check that Main Skill shows Raise Zombie.",
+     "why": "One zombie has {now.minion.life} life, and she has only {now.life}. It has {now.minion.resist.cold}% cold resistance. She has {now.minion.limit} of them. An enemy must go through all of that before it reaches her."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ]
+       ]
+      }
+     },
+     "ask": "What is the Total Life of one Raised Zombie in this build?",
+     "steps": [
+      "At the top left of PoB, find Main Skill. Choose the group with Raise Zombie.",
+      "Read Total Life under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.life",
+      "label": "Total Life"
+     },
+     "hint": "Look under “Minion:”, not at her own life. Her own life is much smaller. Check that Main Skill shows Raise Zombie.",
+     "why": "One zombie has {now.minion.life} life, and she has only {now.life}. It has {now.minion.resist.cold}% cold resistance. A gem level gives life to a minion. So the zombies grow while she plays, without a new item."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the life without the support gem. It is a whole number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ],
+        [
+         "gemOff",
+         "Minion Life"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ]
+       ]
+      }
+     },
+     "ask": "Switch Minion Life off. What does the Total Life of one Raised Zombie become?",
+     "predict": "First write what you expect: how much of its life does the zombie lose?",
+     "steps": [
+      "Skills tab: click the group with Raise Zombie. Untick Minion Life.",
+      "At the top left of PoB, choose Raise Zombie at Main Skill.",
+      "Read Total Life under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be lower than {o.minion.life}. Check that only Minion Life is off.",
+     "why": "The life falls from {o.minion.life} to {now.minion.life}: {now.minion.life % o.minion.life}. One link gives almost half as much life again. She can get this support gem in the story, so it is a cheap repair."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ],
+        [
+         "gemOff",
+         "Minion Life"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-60.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ]
+       ]
+      }
+     },
+     "ask": "Switch Minion Life off. What does the Total Life of one Raised Zombie become?",
+     "predict": "First write what you expect: how much of its life does the zombie lose?",
+     "steps": [
+      "Skills tab: click the group with Raise Zombie. Untick Minion Life.",
+      "At the top left of PoB, choose Raise Zombie at Main Skill.",
+      "Read Total Life under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.life",
+      "label": "Total Life"
+     },
+     "hint": "It must be lower than {o.minion.life}. Check that only Minion Life is off.",
+     "why": "The life falls from {o.minion.life} to {now.minion.life}: {now.minion.life % o.minion.life}. The gem has more levels now, so its part is larger than at level 48. Leave it in the group of the zombies."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one side. Your reason has one number that rises and one that falls.",
+   "guide": "I keep the mana for…, because her weakest number is…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "gemOff",
+         "Purity of Elements"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "gemOff",
+         "Purity of Elements"
+        ],
+        [
+         "gemLevel",
+         "Clarity",
+         11
+        ],
+        [
+         "gemLevel",
+         "Vitality",
+         11
+        ]
+       ]
+      }
+     },
+     "ask": "Her mana is almost full of auras. Purity of Elements, or higher levels of Clarity and Vitality in its place?",
+     "steps": [
+      "Read her Fire Resistance, and Hit DPS under “Minion:”.",
+      "Skills tab: untick Purity of Elements. Read them again.",
+      "Set the Level of Clarity to 11, and the Level of Vitality to 11.",
+      "Read Mana Regen and Life Regen on the left side."
+     ],
+     "key": "Purity of Elements. Without it, her fire resistance falls from {o.resist.fire}% to {n.resist.fire}%, and the largest fire hit that she survives falls from {o.maxHit.fire} to {n.maxHit.fire}. Her minions fall from {o.minion.resist.fire}% to {n.minion.resist.fire}% resistance. The Hit DPS of one sentinel falls a little too, from {o.minion.hitDps} to {n.minion.hitDps}. In its place, mana regeneration goes from {o.manaRegenPerSecond|1} to {s.manaRegenPerSecond|1} each second, and life regeneration from {o.minion.lifeRegenPerSecond|0} to {s.minion.lifeRegenPerSecond|0}. But her skill uses {o.manaCostPerSecond|1} mana each second, so her mana was enough before. The change repairs a number that was not weak. The other side can pass with one good reason: her items give the 5% fire resistance that is missing, and she needs the life regeneration. A full answer has one number that rises and one that falls, and it says that both sides use the same budget of mana."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the mastery does in a fight. Then say why a number in PoB cannot show it.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ]
+       ]
+      },
+      "m": {
+       "build": "builds/ssf/ssf-48.xml",
+       "do": [
+        [
+         "main",
+         "Raise Zombie"
+        ],
+        [
+         "click",
+         48290
+        ]
+       ]
+      }
+     },
+     "ask": "The build guide calls one mastery the most important point: “Minions Recover 5% of Life on Minion Death”. In PoB it moves no number. Why?",
+     "steps": [
+      "Tree tab: search for “on Minion Death”, and find the mastery that lights up.",
+      "Read Total Life under “Minion:”. Remove the mastery, and read it again.",
+      "Think of a fight with many minions, when one of them dies."
+     ],
+     "key": "Each time a minion dies, all the others get back 5% of their maximum life. She has zombies, sentinels, spectres and phantasms. Some of them die often, and the sentinels leave after a few seconds. So the zombies in front get life again and again. PoB reads one moment, with all minions alive. It does not play a fight, so it cannot count a death. The life of one zombie is {o.minion.life} with the mastery and {m.minion.life} without it. A full answer has both parts: many minions give many deaths, and PoB does not count events in a fight. An answer that says “it does nothing, because PoB shows no change” does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Give its life and its two kinds of resistance. Then say what can still kill it.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "build": "builds/cases/09-dominating-blow.xml",
+       "do": []
+      }
+     },
+     "ask": "Case study 9 also has a minion: the Sentinel of Dominance. Read its life and its resistances. Is it safe?",
+     "steps": [
+      "Import the build of case study 9. Read Total Life under “Minion:”.",
+      "Click the Calcs tab. Tick “Show Minion Stats” at the top.",
+      "Read its Fire Resistance, and its Chaos Resistance.",
+      "Untick “Show Minion Stats” again."
+     ],
+     "key": "It has {c.minion.life} life. Its fire, cold and lightning resistances are {c.minion.resist.fire}%, {c.minion.resist.cold}% and {c.minion.resist.lightning}%. Its chaos resistance is {c.minion.resist.chaos}%. So it is quite safe against elemental hits. It is weak against chaos damage, and against large physical hits. So the character must be able to make the minion again, and here the main skill does that. A full answer has the life, one elemental resistance and the chaos resistance, and it names chaos damage as the weak side. “It is at the maximum, so it is safe” misses the chaos resistance, and does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "In your next area, watch which minion dies first. Then read its life and its resistances in PoB.",
+  "rule": "Keep the minions alive first. A mastery, a support gem and an aura do that, and none of them needs a good item."
+ },
+ "facts": [
+  {
+   "number": "5",
+   "from": "The text of the mastery in PoB: Minions Recover 5% of Life on Minion Death. Also 75% less 70%, the fire resistance that is missing"
+  },
+  {
+   "number": "9",
+   "from": "The number of the case study"
+  },
+  {
+   "number": "11",
+   "from": "The gem level that question 3 sets"
+  },
+  {
+   "number": "24",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "36",
+   "from": "A level of the title: the stage build"
+  },
+  {
+   "number": "60",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "48",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "70",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Spectre",
+   "meaning": "A minion that she makes from the corpse of an enemy. It keeps the skills of that enemy."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: Minions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Minions.lua"
+  },
+  {
+   "name": "poedb: Raise Spectre",
+   "url": "https://poedb.tw/us/Raise_Spectre"
+  },
+  {
+   "name": "poedb: Minion Life Support",
+   "url": "https://poedb.tw/us/Minion_Life_Support"
+  },
+  {
+   "name": "The build guide that the stage builds follow",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Feeding Frenzy active"
+ ],
+ "pictures": [
+  {
+   "name": "Vitality",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Vitality.webp",
+   "alt": "The aura Vitality"
+  },
+  {
+   "name": "Absolution",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp",
+   "alt": "The skill gem Absolution"
+  },
+  {
+   "name": "Raise Zombie",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RaiseZombie.webp",
+   "alt": "The skill gem Raise Zombie"
+  },
+  {
+   "name": "Purity of Elements",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Purity.webp",
+   "alt": "The aura Purity of Elements"
+  },
+  {
+   "name": "Minion Life",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionLife.webp",
+   "alt": "The support gem Minion Life"
+  },
+  {
+   "name": "Feeding Frenzy",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/OffensiveMinion.webp",
+   "alt": "The support gem Feeding Frenzy"
+  },
+  {
+   "name": "Clarity",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Clarity.webp",
+   "alt": "The aura Clarity"
+  }
+ ]
+}
