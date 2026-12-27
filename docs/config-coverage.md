@@ -107,14 +107,14 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 ## The SSF section
 
-6 of 14 options have a lesson.
+9 of 14 options have a lesson.
 
 ### General
 
 | Option | Lesson |
 | - | - |
 | Resistance penalty | S2.3 |
-| Ailment calculation mode | none yet |
+| Ailment calculation mode | S3.2 |
 | Disable EHP gain when hit | none yet |
 
 ### Map and curses on you
@@ -138,7 +138,7 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 
 | Option | Lesson |
 | - | - |
-| Withered Stacks | none yet |
+| Withered Stacks | S3.2 |
 | Poison on enemy | none yet |
 
 ### Enemy stats
@@ -146,4 +146,4 @@ Made by "npm run answers" from the lesson files. Do not write in it.
 | Option | Lesson |
 | - | - |
 | Boss | S1.2 |
-| Chaos Resistance | none yet |
+| Chaos Resistance | S3.2 |

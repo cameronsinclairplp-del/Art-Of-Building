@@ -1,0 +1,510 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.2",
+ "topic": "S3",
+ "title": "Poison from minions",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "o": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": []
+  }
+ },
+ "idea": {
+  "sentence": "A hit that poisons adds one poison. All poisons on the enemy count together.",
+  "more": [
+   "**Poison** is an ailment. It deals chaos damage for 2 seconds, after the hit is over.",
+   "That is **damage over time**: the enemy loses life each second without a new hit.",
+   "So speed and chance make more poisons, and a bigger hit makes each poison bigger.",
+   "**Withered** makes the enemy take more chaos damage, from hits and from poison."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Count the poisons",
+  "intro": "One Animated Weapon of level 80 shoots a boss. Change one thing, and watch the count of poisons and the damage.",
+  "alt": "Three numbers of one Animated Weapon of the level 80 build: the poisons on the enemy, its Poison DPS and its Hit DPS. A choice sets Withered on the enemy. Three switches change a support gem, the chaos resistance of the enemy and the way that PoB counts poison.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Withered on the enemy",
+    "start": 0,
+    "options": [
+     {
+      "label": "0",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "PoB starts with an empty box: no Withered at all."
+     },
+     {
+      "label": "5",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "config",
+        "multiplierWitheredStackCount",
+        5
+       ]
+      ],
+      "say": "Each one adds 6% to the chaos damage that the enemy takes. The count of poisons stays."
+     },
+     {
+      "label": "15",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "config",
+        "multiplierWitheredStackCount",
+        15
+       ]
+      ],
+      "say": "15 is the maximum. Hits and poison rise together, because both are chaos damage here."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Added Chaos Damage",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Added Chaos Damage"
+       ]
+      ],
+      "say": "Each hit is smaller, so each poison is smaller too. The count of poisons stays."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "The support gem adds chaos damage to each hit, and a poison grows from it."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Enemy Chaos Resistance",
+    "start": 0,
+    "options": [
+     {
+      "label": "Empty: 30%",
+      "do": [],
+      "say": "An empty box gives the resistance of a boss. The boss setting fills it."
+     },
+     {
+      "label": "0%",
+      "do": [
+       [
+        "config",
+        "enemyChaosResist",
+        0
+       ]
+      ],
+      "say": "An enemy without chaos resistance takes more. Few bosses are like that."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Ailment calculation mode",
+    "start": 0,
+    "options": [
+     {
+      "label": "Average",
+      "do": [],
+      "say": "PoB counts all poisons, from every hit. This is the honest choice."
+     },
+     {
+      "label": "Crits Only",
+      "do": [
+       [
+        "config",
+        "ailmentMode",
+        "CRIT"
+       ]
+      ],
+      "say": "PoB counts only the poisons from critical strikes. Her weapons have few, so almost nothing is left."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Poisons of one weapon",
+    "stat": "minion.poisonStacks",
+    "digits": 1
+   },
+   {
+    "label": "Poison DPS of one weapon",
+    "stat": "minion.poisonDps"
+   },
+   {
+    "label": "Hit DPS of one weapon",
+    "stat": "minion.hitDps"
+   }
+  ]
+ },
+ "example": {
+  "title": "One weapon of level 80, counted by hand",
+  "lines": [
+   "It hits {o.minion.hitsPerSecond|2} times each second, and {o.minion.poisonChance}% of the hits poison.",
+   "Each poison lasts 2 seconds. So {o.minion.poisonStacks|2} poisons are on the enemy at one time.",
+   "One poison deals {o.minion.poisonDps / o.minion.poisonStacks|0} damage each second."
+  ],
+  "result": "All together: {o.minion.poisonDps} Poison DPS. The hits of the same weapon deal {o.minion.hitDps}."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the damage of the poisons of one weapon. It is without the hits.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the Poison DPS of one Animated Weapon in this build?",
+     "steps": [
+      "Find “Minion:” on the left side of PoB.",
+      "Read Poison DPS there."
+     ],
+     "answer": {
+      "number": "now.minion.poisonDps",
+      "label": "Poison DPS"
+     },
+     "hint": "Read under “Minion:”. “Total Damage per Poison” is one poison over its whole time. “Total DPS inc. Poison” has the hits too.",
+     "why": "One weapon deals {now.minion.poisonDps} Poison DPS. It hits {now.minion.hitsPerSecond|2} times each second, all hits poison, and each poison lasts 2 seconds. So {now.minion.poisonStacks|2} poisons of one weapon are there at one time. The Calcs tab shows that number as “Poison Stacks”."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "What is the Poison DPS of one Animated Weapon in this build?",
+     "steps": [
+      "Find “Minion:” on the left side of PoB.",
+      "Read Poison DPS there."
+     ],
+     "answer": {
+      "number": "now.minion.poisonDps",
+      "label": "Poison DPS"
+     },
+     "hint": "Read under “Minion:”. “Total Damage per Poison” is one poison over its whole time. “Total DPS inc. Poison” has the hits too.",
+     "why": "One weapon deals {now.minion.poisonDps} Poison DPS. It hits {now.minion.hitsPerSecond|2} times each second, but only {now.minion.poisonChance}% of the hits poison. So {now.minion.poisonStacks|2} poisons of one weapon are there at one time. With a chance of 100%, there would be more. Lesson S3.3 repairs that."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon, hits and poison together.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "config",
+         "multiplierWitheredStackCount",
+         15
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Put 15 Withered on the enemy. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: does only the poison rise, or the hits too?",
+     "steps": [
+      "Configuration tab: find “# of Withered Stacks”. Type 15.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. It must rise. Check that the box holds 15.",
+     "why": "One weapon goes from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} more. Each Withered adds 6% to the chaos damage that the enemy takes, and 15 is the maximum. The hits rise as well, because her weapons deal chaos damage. So Withered is the best helper of this build."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "config",
+         "multiplierWitheredStackCount",
+         15
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Put 15 Withered on the enemy. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: does only the poison rise, or the hits too?",
+     "steps": [
+      "Configuration tab: find “# of Withered Stacks”. Type 15.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. It must rise. Check that the box holds 15.",
+     "why": "One weapon goes from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} more. The hits rise in the same way as the poison. The tick has a cause: Unnatural Strength on her tree gives her minions a chance to apply Withered on hit. Many weapons that hit fast soon make 15."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Name what each support gem changes: the count of poisons or their size. Then choose, with two numbers.",
+   "guide": "I keep…, because without it the poison…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "f": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemOff",
+         "Faster Attacks"
+        ]
+       ]
+      },
+      "a": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "gemOff",
+         "Added Chaos Damage"
+        ]
+       ]
+      }
+     },
+     "ask": "Two of her support gems feed the poison in different ways: Faster Attacks and Added Chaos Damage. Which one does she keep, if she can keep only one?",
+     "steps": [
+      "Untick Faster Attacks. Read Poison DPS and Total DPS inc. Poison.",
+      "Tick it again. Untick Added Chaos Damage, and read the two numbers again.",
+      "Calcs tab: tick “Show Minion Stats”. Compare “Poison Stacks” in the two cases."
+     ],
+     "key": "Added Chaos Damage. With both, one weapon has {o.minion.poisonDps} Poison DPS. Without Faster Attacks it is {f.minion.poisonDps}, and without Added Chaos Damage it is {a.minion.poisonDps}. The whole weapon goes from {o.minion.combinedDps} to {f.minion.combinedDps} in the first case, and to {a.minion.combinedDps} in the second. The two gems work in different ways. Faster Attacks makes more poisons: {o.minion.poisonStacks|2} against {f.minion.poisonStacks|2} without it. Added Chaos Damage makes each poison bigger, and the count stays at {a.minion.poisonStacks|2}. More speed also puts Withered on the enemy sooner, and PoB does not show that. So Faster Attacks can pass with that reason and its number. A full answer has the loss of each gem, and it says which one changes the count and which one changes the size."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say which damage a poison grows from. Then say why the change of damage type does not matter for it.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      },
+      "u": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "click",
+         "Unnatural Strength"
+        ]
+       ]
+      }
+     },
+     "ask": "Take Unnatural Strength off the tree. The Hit DPS of one weapon falls a lot, but its Poison DPS stays. Why?",
+     "steps": [
+      "Tree tab: search for “Unnatural Strength”, and click it to remove it.",
+      "Read Hit DPS and Poison DPS under “Minion:”.",
+      "Hover over the notable. Read what it gives to minions."
+     ],
+     "key": "Hit DPS falls from {o.minion.hitDps} to {u.minion.hitDps}, and Poison DPS stays at {u.minion.poisonDps}. The notable gives Unholy Might to her minions. With it, all of their physical damage becomes chaos damage. The hits like that: a boss has armour against physical damage, and Void Manipulation helps only chaos damage. But a poison grows from physical damage and chaos damage alike. So for the poison it does not matter which of the two the hit has. The notable also gives a chance to apply Withered, and Withered helps the poison very much. PoB shows that only when you type a number in “# of Withered Stacks”. A full answer says that poison counts both types. It is excellent when it also names Withered as the hidden part. “Poison is always the same” without a reason does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the kind of damage that kills here. Then say what is the same as in the poison build.",
+   "versions": [
+    {
+     "runs": {
+      "c": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/cases/10-essence-drain.xml",
+       "do": [
+        [
+         "config",
+         "multiplierWitheredStackCount",
+         0
+        ]
+       ]
+      }
+     },
+     "ask": "Case study 10 uses Essence Drain. Is it hits, poison or another damage over time that kills? And does Withered help it?",
+     "steps": [
+      "Import the build of case study 10. Read Hit DPS on the left side.",
+      "Read DoT DPS. DoT is short for damage over time.",
+      "Configuration tab: type 0 in “# of Withered Stacks”. Read DoT DPS again."
+     ],
+     "key": "It is another damage over time. DoT DPS is {c.raw.TotalDotDPS|M}, and Hit DPS is only {c.hitDps|M}. Essence Drain puts one effect on the enemy that deals chaos damage each second. It is not a poison, and PoB shows no Poison DPS. So more hits do not add more of it. That is the difference to the weapons, where each hit adds a new poison. The same thing is Withered: without it, DoT DPS falls to {n.raw.TotalDotDPS|M}. The box holds 15 in that build. Both builds deal chaos damage, so both want Withered on the enemy. A full answer says “another damage over time”, has one number, and names Withered or chaos damage as the part that is the same. An answer that calls it poison does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Count what gives your enemy Withered, and how fast. Look at the icon under the life bar of a boss.",
+  "rule": "For poison, ask two questions: how many poisons, and how big is each one?"
+ },
+ "facts": [
+  {
+   "number": "0",
+   "from": "The number that question 5 sets, and a position of the diagram"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Poison, and PoB: a poison lasts 2 seconds"
+  },
+  {
+   "number": "3.3",
+   "from": "The number of the lesson"
+  },
+  {
+   "number": "5",
+   "from": "A position of the diagram"
+  },
+  {
+   "number": "6",
+   "from": "PoB src/Modules/ConfigOptions.lua and poedb, Withered: 6% increased chaos damage taken"
+  },
+  {
+   "number": "10",
+   "from": "The number of the case study"
+  },
+  {
+   "number": "15",
+   "from": "PoB src/Modules/ConfigOptions.lua and poedb, Withered: up to 15 stacks"
+  },
+  {
+   "number": "30",
+   "from": "PoB: the chaos resistance of a Pinnacle boss"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "100",
+   "from": "poedb: a chance to poison of 100% poisons with every hit"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Poison",
+   "meaning": "An ailment that deals chaos damage for 2 seconds. Each hit can add a new one, and all of them count together."
+  },
+  {
+   "name": "Damage over time",
+   "meaning": "Damage that takes life each second, without a new hit. Poison and ignite are examples."
+  },
+  {
+   "name": "Withered",
+   "meaning": "An effect on the enemy: it takes 6% more chaos damage for each one, up to 15."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: CalcOffence.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcOffence.lua"
+  },
+  {
+   "name": "poedb: Poison",
+   "url": "https://poedb.tw/us/Poison"
+  },
+  {
+   "name": "poedb: Withered",
+   "url": "https://poedb.tw/us/Withered"
+  },
+  {
+   "name": "poedb: Unnatural Strength",
+   "url": "https://poedb.tw/us/Unnatural_Strength"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Withered Stacks",
+  "Chaos Resistance",
+  "Ailment calculation mode"
+ ],
+ "pictures": [
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  },
+  {
+   "name": "Essence Drain",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/SiphonGem.webp",
+   "alt": "Essence Drain"
+  },
+  {
+   "name": "Unnatural Strength",
+   "src": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/OffensiveMinionNotable.webp",
+   "alt": "The notable Unnatural Strength"
+  },
+  {
+   "name": "Added Chaos Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedChaosDamage.webp",
+   "alt": "The support gem Added Chaos Damage"
+  },
+  {
+   "name": "Void Manipulation",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/VoidManipulation.webp",
+   "alt": "The support gem Void Manipulation"
+  }
+ ]
+}
