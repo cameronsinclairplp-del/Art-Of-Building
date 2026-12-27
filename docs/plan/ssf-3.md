@@ -91,8 +91,8 @@ Diagram: three helper minions as switches. The damage of all weapons and her def
 Example: the guide's first spectres are two Carnage Chieftains from The Old Fields in Act 2. Its notes: no Animate Guardian below gem level 15.
 Q1 Find: Raise Spectre as the main skill; read the count and the life of one Carnage Chieftain (2; 100,057); v2 the life of the Animate Guardian (67,769). Why: a helper must live.
 Q2 Change: tick "Minions use Frenzy Charges"; read the Combined DPS of one weapon (31,108, from 26,214); v2 its hits each second (4.13, from 3.88). Why: +18.7%. The spectre gives the charges.
-Q3 Compare: Leer Cast dropped. On her: effective hit pool -21.0%, cold resistance 43%. On the guardian: +11.0%. Or in the stash until the gem is level 20 (guardian life 64,736, against 35,292 at level 15)? Why: a dead guardian loses its items.
-Q4 Explain: the notes of the level 95 character name four unique items that its guardian "had". Which rule of the guide keeps a guardian and its items alive? Why: gem level before items.
+Q3 Compare: Leer Cast dropped. On her: effective hit pool -21.0%, cold resistance 43%. On the guardian: +11.0%. Or in the stash until the gem is level 20 (guardian life 64,736, against 35,292 at level 15)? Why: since 3.26.0 a dead guardian keeps its items, but she cannot summon it again in that area (poedb Animate Guardian).
+Q4 Explain: the notes of the level 95 character name four unique items that its guardian "had". The guide has the rule: no guardian below gem level 15 with all bonuses. Why does it still make sense when the items are safe? Why: gem level before items.
 Q5 Transfer: level-92 of the Elementalist: her four golems (3.10). What do they give, and what does she lose when one dies? Why: the same reading.
 Game: write what each of your helper minions gives.
 Sources: PoB Data/Spectres.lua; poedb Carnage Chieftain; builds/source/ssf-guide.xml.

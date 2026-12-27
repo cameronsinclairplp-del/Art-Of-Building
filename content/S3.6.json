@@ -1,0 +1,576 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.6",
+ "topic": "S3",
+ "title": "Spectres and the Animate Guardian",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "s": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": [
+    [
+     "main",
+     "Raise Spectre"
+    ]
+   ]
+  },
+  "o": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": []
+  },
+  "f": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": [
+    [
+     "config",
+     "minionsUseFrenzyCharges",
+     true
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Some minions are there for what they give to the others. Their own damage does not matter.",
+  "more": [
+   "A spectre gives what the monster gave in life. So choose the monster for its skill.",
+   "The **Animate Guardian** wears items. Some of them help all minions near it.",
+   "A helper gives nothing when it is dead. So its life is the first number to read.",
+   "PoB counts some helpers alone. For others you set a tick."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three helpers and what they give",
+  "intro": "She is level 92. Switch each helper on, and watch who gains: her weapons or she.",
+  "alt": "Two numbers of the level 92 build: the damage of all Animated Weapons and her Effective Hit Pool. Three switches turn on the Frenzy Charges of the Carnage Chieftains, a Leer Cast on the Animate Guardian and the stone golem.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Frenzy Charges from the Carnage Chieftains",
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "PoB starts without the tick, even when the spectres are in the build."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "config",
+        "minionsUseFrenzyCharges",
+        true
+       ]
+      ],
+      "say": "More speed and more damage for every weapon. The spectres must live, and stand near."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Leer Cast on the Animate Guardian",
+    "options": [
+     {
+      "label": "Off",
+      "do": [],
+      "say": "The guardian fights, but it gives nothing to the others."
+     },
+     {
+      "label": "On",
+      "do": [
+       [
+        "guardian",
+        "Leer Cast, Festival Mask"
+       ]
+      ],
+      "say": "The helmet gives damage to all friends near it. The guardian now needs a safe place."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Stone golem",
+    "start": 1,
+    "options": [
+     {
+      "label": "Off",
+      "do": [
+       [
+        "gemOff",
+        "Summon Stone Golem of Safeguarding"
+       ]
+      ],
+      "say": "Her weapons lose nothing. She does."
+     },
+     {
+      "label": "On",
+      "do": [],
+      "say": "This golem helps her defence, and not the damage."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "Two spectres from Act 2",
+  "lines": [
+   "The guide starts with two Carnage Chieftains from The Old Fields.",
+   "Both together deal only {s.minion.all} damage each second by themselves.",
+   "But their skill gives Frenzy Charges to friends near them.",
+   "With the charges, her weapons go from {o.minion.all} to {f.minion.all}."
+  ],
+  "result": "The gift is {f.minion.all - o.minion.all}. Their own damage is a small part of that."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the life of one helper. A helper must live, or its gift ends.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "main",
+         "Raise Spectre"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "How much life does one Carnage Chieftain have?",
+     "steps": [
+      "At the top left of PoB, find Main Skill.",
+      "Choose the group with Raise Spectre, and choose Raise Spectre in it.",
+      "Read Total Life under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.life",
+      "label": "Total Life"
+     },
+     "hint": "Read under “Minion:”, and not in her own list. The name of the minion stands beside the skill.",
+     "why": "One Carnage Chieftain has {now.minion.life} life. She has {now.minion.limit} of them. That is much more than one Animated Weapon, which has {o.minion.life}. The support gem Minion Life stands in the group of the helpers, because their life matters more than their damage."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      },
+      "e": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian"
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      }
+     },
+     "ask": "How much life does the Animate Guardian have?",
+     "steps": [
+      "At the top left of PoB, find Main Skill.",
+      "Choose the group with Animate Guardian, and choose Animate Guardian in it.",
+      "Read Total Life under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.life",
+      "label": "Total Life"
+     },
+     "hint": "Read under “Minion:”, and not in her own list. The name of the minion stands beside the skill.",
+     "why": "It has {now.minion.life} life. In this build PoB lets it wear her own items, because it has no item set yet. With no items it has {e.minion.life}. So the life comes from the gem level and from Minion Life, and only a little from the items."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type one number of one weapon, with the charges that the spectres give.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "config",
+         "minionsUseFrenzyCharges",
+         true
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick “Do your Minions use Frenzy Charges?”. What does Total DPS inc. Poison of one Animated Weapon become?",
+     "predict": "Two Carnage Chieftains give these charges. First write how much you expect from one tick.",
+     "steps": [
+      "Configuration tab: tick “Do your Minions use Frenzy Charges?”.",
+      "Read Total DPS inc. Poison under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. It must rise. Check that Main Skill shows Animate Weapon of Ranged Arms.",
+     "why": "It rises from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} more. The weapons hit {now.minion.hitsPerSecond|2} times each second, and not {o.minion.hitsPerSecond|2}, and each hit is stronger too. The tick has a cause: the two Carnage Chieftains give the charges. Without them, the tick is not honest."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "config",
+         "minionsUseFrenzyCharges",
+         true
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick “Do your Minions use Frenzy Charges?”. What does Hit DPS of one Animated Weapon become?",
+     "predict": "Two Carnage Chieftains give these charges. First write how much you expect from one tick.",
+     "steps": [
+      "Configuration tab: tick “Do your Minions use Frenzy Charges?”.",
+      "Read Hit DPS under “Minion:” on the left side."
+     ],
+     "answer": {
+      "number": "now.minion.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {o.minion.hitDps}. It must rise. Check that Main Skill shows Animate Weapon of Ranged Arms.",
+     "why": "It rises from {o.minion.hitDps} to {now.minion.hitDps}: {now.minion.hitDps % o.minion.hitDps} more. The weapons hit {now.minion.hitsPerSecond|2} times each second, and not {o.minion.hitsPerSecond|2}. The poison rises with them, because more hits make more poisons. The tick has a cause: the two Carnage Chieftains. When they die, take the tick away."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose who wears the helmet, or if it waits. Use one number of damage and one of life.",
+   "guide": "Leer Cast goes to…, because…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "h": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "unique",
+         "Helmet",
+         "Leer Cast, Festival Mask"
+        ]
+       ]
+      },
+      "g": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ]
+       ]
+      },
+      "a": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ],
+        [
+         "gemLevel",
+         "Animate Guardian",
+         15
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      }
+     },
+     "ask": "Leer Cast dropped. Does she wear it, does the Animate Guardian wear it, or does it wait in the stash?",
+     "steps": [
+      "Items tab: find Leer Cast in the list of unique items. Put it on her, and read Effective Hit Pool.",
+      "Put her own helmet back. Click “Manage...”, and make an item set with only Leer Cast.",
+      "Skills tab: choose Animate Guardian, and set its item set to the new one.",
+      "Read Total DPS inc. Poison of one weapon, and the life of the guardian."
+     ],
+     "key": "The guardian wears it, when its gem has a high level. On the guardian, all weapons go from {o.minion.all} to {g.minion.all}: {g.minion.all % o.minion.all} more, and she loses nothing. On her, the damage is almost the same, {h.minion.all}, but her Effective Hit Pool falls from {o.effectiveHitPool} to {h.effectiveHitPool}, and her cold resistance to {h.resist.cold}%. So on her it costs too much. The stash is right while the gem is low: the guardian has {b.minion.life} life with a gem of level 15, and {a.minion.life} with level 20. The spell uses up the item, so she cannot take it back. Since version 3.26.0 a dead guardian keeps its items, but she cannot summon it again in that area. So a guardian that dies early gives nothing for the rest of the map. A full answer has the gain on the guardian, and it names the loss on her or the life of the guardian."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what happens when the guardian dies. Then say which number the rule of the guide protects.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ],
+        [
+         "gemLevel",
+         "Animate Guardian",
+         13
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      }
+     },
+     "ask": "The guide says: no Animate Guardian until its gem level is 15, with all bonuses. The guardian keeps its items when it dies. So why does the rule still make sense?",
+     "steps": [
+      "Open the page “Animate Guardian” on poedb. Read what happens after its death.",
+      "In the level 92 build, set the gem to level 13. Her items add two levels.",
+      "Read the life of the guardian, and set the gem back to level 20."
+     ],
+     "key": "Because a dead guardian is gone for the whole area. The gem says that she cannot summon it again there. So the items are safe, but their gift is off until the next map. In a boss fight that is the whole fight. The rule protects the life of the guardian: with 15 levels in all it has {c.minion.life} life, and with 22 it has {a.minion.life}. With less life it dies more often, and then its socket is better for another helper. Before version 3.26.0 the rule was even stronger, because the items were lost with it. The older text lower on the same page still says that, so read the version history. A full answer says that the guardian cannot come back in that area, and that its life comes from the gem level. An answer that says “the items are lost” does not pass: that rule is old."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the gift of each golem in one word. Then choose the one that you protect first, with its number.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "f": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Summon Flame Golem"
+        ]
+       ]
+      },
+      "l": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Summon Lightning Golem"
+        ]
+       ]
+      },
+      "i": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Summon Ice Golem"
+        ]
+       ]
+      },
+      "s": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "gemOff",
+         "Summon Stone Golem"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 Elementalist has four golems. What does each one give, and which loss hurts most when it dies?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. Skills tab: open the group with the golems.",
+      "Untick one golem, and read Hit DPS, Mana Regen and Effective Hit Pool.",
+      "Tick it again, and do the same with the next one."
+     ],
+     "key": "Hit DPS is {b.hitDps|M} with all four. Without the flame golem it is {f.hitDps|M}, without the ice golem {i.hitDps|M}, and without the lightning golem {l.hitDps|M}. The lightning golem also gives mana: her regeneration falls from {b.manaRegenPerSecond|0} to {l.manaRegenPerSecond|1} each second, and her skill costs {l.manaCostPerSecond|1}. So without it she runs out of mana. That loss hurts most, because then she cannot use her skill at all. The stone golem gives defence: Effective Hit Pool falls from {b.effectiveHitPool} to {s.effectiveHitPool}. The rule is the same as for the Necromancer: read the gift, and then the life of the helper. A golem can come back after its cooldown, and that is easier than a guardian. A full answer has a gift for each golem, and one choice with its number. An answer that protects the flame golem for the damage passes only when it names the mana problem too."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write one line for each of your helper minions: what does it give?",
+  "rule": "Read the life of a helper before you give it a good item."
+ },
+ "facts": [
+  {
+   "number": "2",
+   "from": "poedb, Carnage Chieftain: The Old Fields, in Act 2"
+  },
+  {
+   "number": "3.26.0",
+   "from": "poedb, Animate Guardian, version history"
+  },
+  {
+   "number": "13",
+   "from": "The level that the question sets: her items add 2, so the sum is 15"
+  },
+  {
+   "number": "15",
+   "from": "The guide: no Animate Guardian until the level with all bonuses is 15. Also a level that question 3 sets"
+  },
+  {
+   "number": "20",
+   "from": "The level of the gem in the build"
+  },
+  {
+   "number": "22",
+   "from": "PoB: gem level 20 and 2 levels from her items"
+  },
+  {
+   "number": "92",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Animate Guardian",
+   "meaning": "A skill that puts armour and a weapon on one minion, the guardian. The items stay on it, and some of them help all friends near it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Animate Guardian",
+   "url": "https://poedb.tw/us/Animate_Guardian"
+  },
+  {
+   "name": "poedb: Carnage Chieftain",
+   "url": "https://poedb.tw/us/Carnage_Chieftain"
+  },
+  {
+   "name": "poedb: Raise Spectre",
+   "url": "https://poedb.tw/us/Raise_Spectre"
+  },
+  {
+   "name": "PoB code: Spectres.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Spectres.lua"
+  },
+  {
+   "name": "PoB code: ConfigOptions.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/ConfigOptions.lua"
+  },
+  {
+   "name": "The build guide that the stage builds follow",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [
+  "Minions use Frenzy Charges"
+ ],
+ "pictures": [
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon of Ranged Arms"
+  },
+  {
+   "name": "Raise Spectre",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RaiseSpectre.webp",
+   "alt": "The skill gem Raise Spectre"
+  },
+  {
+   "name": "Leer Cast",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp",
+   "alt": "The unique helmet Leer Cast"
+  },
+  {
+   "name": "Animate Guardian",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateArmour.webp",
+   "alt": "The gem Animate Guardian"
+  },
+  {
+   "name": "Minion Life",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionLife.webp",
+   "alt": "The support gem Minion Life"
+  }
+ ]
+}
