@@ -1,0 +1,536 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S3.7",
+ "topic": "S3",
+ "title": "An Atlas that drops what you need",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "o": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": []
+  },
+  "b": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": [
+    [
+     "borrow",
+     "Belt",
+     "builds/ssf/ssf-95.xml"
+    ],
+    [
+     "borrow",
+     "Belt Abyssal Socket 1",
+     "builds/ssf/ssf-95.xml"
+    ],
+    [
+     "borrow",
+     "Belt Abyssal Socket 2",
+     "builds/ssf/ssf-95.xml"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Your need list chooses the content. A plan for currency does not.",
+  "more": [
+   "The **Atlas** is the map of the endgame. It has a passive tree of its own.",
+   "Its points decide which content comes in your maps, and how good it is.",
+   "Some content never comes at random. A **Thread** brings it.",
+   "So first ask which content drops your need. Then give your points to that content."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Which need pays most?",
+  "intro": "She is level 92. Give her one piece of the level 95 build, and see what it changes.",
+  "alt": "Two numbers of the level 92 build: the damage of all Animated Weapons and her Effective Hit Pool. A choice replaces one piece of equipment with the piece of the level 95 build.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The new piece",
+    "options": [
+     {
+      "label": "None",
+      "do": [],
+      "say": "The level 92 build as it is. Its chance to poison is still too low."
+     },
+     {
+      "label": "Belt and its jewels",
+      "do": [
+       [
+        "borrow",
+        "Belt",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 1",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 2",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "Far more damage from one slot. The belt has one source, and the jewels come from the same content."
+     },
+     {
+      "label": "Wand",
+      "do": [
+       [
+        "borrow",
+        "Weapon 1",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "A little more damage. It is a craft, so it needs orbs, and no special content."
+     },
+     {
+      "label": "Gloves",
+      "do": [
+       [
+        "borrow",
+        "Gloves",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "A little more damage, but less defence. A rare pair can drop in any map."
+     },
+     {
+      "label": "Ring",
+      "do": [
+       [
+        "borrow",
+        "Ring 1",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "More defence from chaos resistance. The base type drops in any map."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "From one need to one plan",
+  "lines": [
+   "The need: her chance to poison is {o.minion.poisonChance}%.",
+   "The repair: Darkness Enthroned with two good jewels. All weapons go to {b.minion.all}.",
+   "The source: the Abyssal Liches, and jewels from every Abyss.",
+   "The content: Abyss. In version 3.30 it does not come at random."
+  ],
+  "result": "The plan: Atlas points for Abyss, and an Abyss Thread in the map."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Active Minion Limit on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Active Minion Limit",
+    "number": "base.minion.limit"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Choose the right answer from the page. You need no number.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "Which monsters can drop Darkness Enthroned?",
+     "steps": [
+      "Open [Darkness Enthroned](https://poedb.tw/us/Darkness_Enthroned) on poedb.",
+      "Find the line “may drop from”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The Abyssal Liches"
+       },
+       {
+        "text": "Any map boss"
+       },
+       {
+        "text": "Any monster in a Breach"
+       },
+       {
+        "text": "The Elder"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Darkness_Enthroned"
+      }
+     },
+     "hint": "The name of the league that brought Abyss Jewels helps. Read the line under the item.",
+     "why": "The Abyssal Liches drop it. The last Abyss of a map can open the Abyssal Depths, and a Lich waits there. So this need has one source, and an Orb of Chance is only a lucky try. One source is good news: she knows where to go."
+    },
+    {
+     "runs": {
+      "now": {
+       "do": []
+      }
+     },
+     "ask": "In version 3.30, which item puts an Abyss in a map for certain?",
+     "steps": [
+      "Open [the notes of the version](https://poedb.tw/us/Version_3.30.0) on poedb.",
+      "Search for “Threads”."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "An Abyss Thread"
+       },
+       {
+        "text": "An Abyss Scarab"
+       },
+       {
+        "text": "An Orb of Chance"
+       },
+       {
+        "text": "A Stygian Vise"
+       }
+      ],
+      "rule": {
+       "fact": 0,
+       "source": "https://poedb.tw/us/Version_3.30.0"
+      }
+     },
+     "hint": "Scarabs left the game in this version. Look for the item type that took their place.",
+     "why": "An Abyss Thread. She puts it in the Map Device together with the map. Scarabs are gone from the game, so an older guide that names them does not help. The Abyss Thread is one of ten kinds, and a Frayed Thread gives a random one."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon with the new belt.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Give her the belt of the level 95 build, with its two jewels. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: how high does her chance to poison go?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, copy the belt and the two jewels in it.",
+      "Import the level 92 build to a new build. Paste the three items, and put them on.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that both jewels are in the Abyssal Sockets of the belt.",
+     "why": "One weapon goes from {o.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % o.minion.combinedDps} more. The chance to poison goes from {o.minion.poisonChance}% to {now.minion.poisonChance}%. All weapons together have {now.minion.all}. That is what the farm can give her, so it is worth many maps.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Give her the belt of the level 95 build, but keep her own jewel in it. What does Total DPS inc. Poison of one weapon become?",
+     "predict": "First write what you expect: is the belt or the jewels the larger part?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, copy the belt.",
+      "Import the level 92 build to a new build. Paste the belt, and put it on.",
+      "Check that “Green Gaze” is in the first Abyssal Socket, and that the second one is empty.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {o.minion.combinedDps}. Check that only her own jewel is in the belt.",
+     "why": "One weapon goes from {o.minion.combinedDps} to {now.minion.combinedDps}: only {now.minion.combinedDps % o.minion.combinedDps} more. The chance to poison is {now.minion.poisonChance}%. The belt alone is not the prize: its lines make good jewels better. So look for the jewels first, because they drop much more often.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one content for the first points. Your reason is a line of her need list.",
+   "guide": "The first points go to…, because her need is…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "g": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "She has her first points on the Atlas tree. Does she give them to Abyss, to Essence or to Ritual?",
+     "steps": [
+      "Write three needs of the level 92 build. The diagram and lesson S3.3 help you.",
+      "Write beside each need which content drops it or crafts it.",
+      "Count the needs of each content."
+     ],
+     "key": "Abyss. Her weakest number is the chance to poison: {o.minion.poisonChance}%. Its repair is Ghastly Eye Jewels, a Stygian Vise and Darkness Enthroned, and all three belong to Abyss. With the best set, all weapons go from {o.minion.all} to {b.minion.all}. Essence is second. An essence makes a rare item with one line that she chooses, so it repairs life or resistance on gloves, boots or rings. Better gloves give {g.minion.all}, so that gain is smaller. Ritual is third. It offers items for points, and she cannot know which ones. That is good for a wide list, but not for one need. Essence first can pass, when the need list starts with a resistance or life that does not hold. A full answer names the need, its number and the content. An answer with “most currency per hour” does not pass."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the currency is for in each case.",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "A guide for trade players gives its Atlas points to the content with the most currency for each hour. Why is that the wrong plan for her?",
+     "steps": [
+      "Think of a trade player with a full stash of orbs. What is the next step?",
+      "Think of her with the same stash. What is her next step?",
+      "Which of her needs can an orb repair?"
+     ],
+     "key": "A trade player changes currency into the item that is missing. So any content is good, when it gives much currency. She cannot do that step. For her, an orb is only worth what it crafts. A pile of Divine Orbs does not become a Darkness Enthroned. So she must go where the item itself drops, and she must meet that content often. Some currency still helps her: Orbs of Alteration, Orbs of Fusing and essences are crafts. So a plan that gives those is good for her as well. A full answer says that she cannot change currency into items. It is excellent when it also names the orbs that she can use."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write one line for each missing piece: the need, the source and the content.",
+   "versions": [
+    {
+     "runs": {
+      "a": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "v": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-92.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-92.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Write the swap plan of the level 80 build. For each piece that is missing, name its source and the content that drops it.",
+     "steps": [
+      "Import the level 80 build. Read chance to poison, resistances, links and gem levels.",
+      "Write each weak number as a need.",
+      "Add the source, and then the content or the craft.",
+      "Put the lines in order: the cheapest line that gives much comes first."
+     ],
+     "key": "Her numbers: chance to poison {a.minion.poisonChance}%, chaos resistance {a.resist.chaos}%, {a.minion.limit} weapons, and {a.minion.combinedDps} for one weapon. A good plan has these lines. One: chance to poison. A Stygian Vise and Ghastly Eye Jewels come from Abyss, with an Abyss Thread, and Orbs of Alteration make the suffix. One such belt with one jewel already gives {v.minion.poisonChance}%. Two: chaos resistance. Amethyst Rings drop in any map, and an Essence of Envy gives the line on armour. The level 92 build has {n.resist.chaos}%. Three: more weapons. The level of her gems gives them. So does a helmet with “+1 to Level of all Minion Skill Gems”, made with Orbs of Alteration. Four: the sixth link, with Orbs of Fusing that she saves on the way. Five: Darkness Enthroned from the Abyssal Liches, as the long goal of the same content. Two lines need Abyss, so the first Atlas points go there. A full answer has four lines with a source that needs no other player, an order, and one content for the points. A line without a source leaves the list."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Join each line of your need list to one kind of content. Give your next Atlas points to the content with the most lines.",
+  "rule": "Points follow needs. When the need is gone, move the points."
+ },
+ "facts": [
+  {
+   "number": "3.30",
+   "from": "The version of the game"
+  },
+  {
+   "number": "3.30.0",
+   "from": "The name of the page on poedb"
+  },
+  {
+   "number": "1",
+   "from": "The line of the helmet"
+  },
+  {
+   "number": "3.3",
+   "from": "The number of the lesson"
+  },
+  {
+   "number": "80",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the stage build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the stage build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Atlas",
+   "meaning": "The map of the endgame. It holds all maps, and it has a passive tree that changes what comes in them."
+  },
+  {
+   "name": "Thread",
+   "meaning": "An item for the Map Device. It puts one kind of content in the map, such as Abyss. It replaced the Scarab in version 3.30."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Version 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  },
+  {
+   "name": "poedb: Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  },
+  {
+   "name": "poedb: Abyss",
+   "url": "https://poedb.tw/us/Abyss"
+  },
+  {
+   "name": "poedb: Abyssal Depths",
+   "url": "https://poedb.tw/us/Abyssal_Depths"
+  },
+  {
+   "name": "poedb: Essence of Envy",
+   "url": "https://poedb.tw/us/Deafening_Essence_of_Envy"
+  },
+  {
+   "name": "poedb: Ghastly Eye Jewel",
+   "url": "https://poedb.tw/us/Ghastly_Eye_Jewel"
+  },
+  {
+   "name": "The items of the stage builds and their sources",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+   "alt": "The unique belt Darkness Enthroned"
+  },
+  {
+   "name": "Stygian Vise",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/AbyssBelt.webp",
+   "alt": "The belt Stygian Vise"
+  },
+  {
+   "name": "Orbs of Fusing",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollSocketLinks.webp",
+   "alt": "An Orb of Fusing"
+  },
+  {
+   "name": "Orb of Chance",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeRandomly.webp",
+   "alt": "The currency Orb of Chance"
+  }
+ ]
+}

@@ -38,7 +38,7 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 25 has started. Done: S2.5 to S2.7, the check of topic S2 and S3.1 to S3.6. Next: S3.7 and the check of topic S3.
+Step 25 has started. Done: S2.5 to S2.7, the check of topic S2 and S3.1 to S3.7. Next: the check of topic S3.
 SC1 needs the three case builds in builds/ssf-cases/, and that folder does not exist yet. A Cowork session with the learner's own Chrome must save them. If they are not there, step 25 leaves SC1 out and writes that here.
 
 ## The SSF section
