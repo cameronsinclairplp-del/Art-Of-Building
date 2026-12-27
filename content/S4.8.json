@@ -1,0 +1,609 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S4.8",
+ "topic": "S4",
+ "title": "Flasks",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "b": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "f": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "flaskOn",
+     "Flask 2"
+    ],
+    [
+     "flaskOn",
+     "Flask 3"
+    ],
+    [
+     "flaskOn",
+     "Flask 4"
+    ],
+    [
+     "flaskOn",
+     "Flask 5"
+    ]
+   ]
+  },
+  "p": {
+   "do": [
+    [
+     "pool",
+     "Granite Flask",
+     80,
+     "Prefix",
+     ""
+    ]
+   ]
+  },
+  "q": {
+   "do": [
+    [
+     "pool",
+     "Granite Flask",
+     80,
+     "Suffix",
+     ""
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A **flask** is the cheapest craft in the game: one prefix and one suffix.",
+  "more": [
+   "The base type gives the effect: a Granite Flask gives Armour, and a Quicksilver Flask gives speed.",
+   "The suffix can repair a thing that your items do not: bleeding, a curse, or too little Armour.",
+   "PoB counts a flask only when you tick “Active” for it. Its number is true for some seconds only."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Three white flasks at level 80",
+  "intro": "These three flasks have no prefix and no suffix. Use each one, and see which number it moves.",
+  "alt": "Three switches: the Quartz Flask, the Granite Flask and the Quicksilver Flask of the level 80 build. Three tiles show Armour, the Effective Hit Pool and movement speed.",
+  "controls": [
+   {
+    "kind": "switch",
+    "label": "Quartz Flask",
+    "options": [
+     {
+      "label": "Not in use",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "Only her items work now."
+     },
+     {
+      "label": "In use",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "flaskOn",
+        "Flask 3"
+       ]
+      ],
+      "say": "She suppresses some spell damage. The pool rises a little."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Granite Flask",
+    "options": [
+     {
+      "label": "Not in use",
+      "do": [],
+      "say": "Her Armour comes from her items alone."
+     },
+     {
+      "label": "In use",
+      "do": [
+       [
+        "flaskOn",
+        "Flask 4"
+       ]
+      ],
+      "say": "A white flask alone gives a large part of her Armour. The pool rises too."
+     }
+    ]
+   },
+   {
+    "kind": "switch",
+    "label": "Quicksilver Flask",
+    "options": [
+     {
+      "label": "Not in use",
+      "do": [],
+      "say": "She has her normal speed."
+     },
+     {
+      "label": "In use",
+      "do": [
+       [
+        "flaskOn",
+        "Flask 5"
+       ]
+      ],
+      "say": "She moves faster. Speed is no part of the pool."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Armour",
+    "stat": "raw.Armour"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Movement speed, as a multiplier",
+    "stat": "raw.EffectiveMovementSpeedMod"
+   }
+  ]
+ },
+ "example": {
+  "title": "What the flasks of level 95 add",
+  "lines": [
+   "In the stage builds, no flask has a tick. So the numbers of the course are the numbers without flasks.",
+   "At level 95, her Effective Hit Pool is {b.effectiveHitPool}. With all of her flasks in use, it is {f.effectiveHitPool}.",
+   "Her elemental resistances do not rise with the flask that gives them, because they are at the cap."
+  ],
+  "result": "Choose a suffix that fills a real hole. A line above a cap gives nothing."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool, with no flask in use",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the Armour while the flask is in use. The number without the flask is a different one.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      }
+     },
+     "ask": "Tick the Granite Flask of the level 92 build. What does her Armour become?",
+     "steps": [
+      "Click the Items tab. Find the slot “Flask 3”, with the Granite Flask.",
+      "Tick “Active” beside it.",
+      "Read Armour on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "She had {base.raw.Armour} before. Check that only Flask 3 has the tick.",
+     "why": "Her Armour goes from {base.raw.Armour} to {now.raw.Armour}: more than double. Her Physical Max Hit goes from {base.maxHit.physical} to {now.maxHit.physical}. One magic flask does this, and it costs almost nothing. But the number is true only for some seconds. When the flask is empty, she has {base.raw.Armour} again. So a flask helps in a dangerous moment, and it does not replace the lines on her items."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "flaskOn",
+         "Flask 2"
+        ]
+       ]
+      },
+      "before": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Tick the Granite Flask of the level 95 build. What does her Armour become?",
+     "steps": [
+      "Click the Items tab. Find the slot “Flask 2”, with the Granite Flask.",
+      "Tick “Active” beside it.",
+      "Read Armour on the left side of PoB."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "She had {before.raw.Armour} before. Check that only Flask 2 has the tick.",
+     "why": "Her Armour goes from {before.raw.Armour} to {now.raw.Armour}. Her Physical Max Hit goes from {before.maxHit.physical} to {now.maxHit.physical}. One magic flask does this, and it costs almost nothing. But the number is true only for some seconds. When the flask is empty, she has {before.raw.Armour} again. So a flask helps in a dangerous moment, and it does not replace the lines on her items."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the number with the flask in use and the suffix gone. So the tick must stay.",
+   "versions": [
+    {
+     "runs": {
+      "full": {
+       "do": [
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      },
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Flask 3",
+         "increased Armour during",
+         ""
+        ],
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      }
+     },
+     "ask": "Take “53% increased Armour during Effect” off the Granite Flask, and use it. What does her Armour become?",
+     "predict": "First write what you expect: how much of the gain comes from the suffix?",
+     "steps": [
+      "In the Items tab, double-click the Granite Flask.",
+      "Set “Suffix:” to “None”, and click “Save”.",
+      "Check that “Active” is still ticked for Flask 3. Read Armour."
+     ],
+     "answer": {
+      "number": "now.raw.Armour",
+      "label": "Armour"
+     },
+     "hint": "It must be more than {base.raw.Armour}, because the base type still gives Armour. Check the tick.",
+     "why": "With the suffix she has {full.raw.Armour} Armour in use. Without it she has {now.raw.Armour}. So the base type gives the larger part of the gain, and the suffix gives the rest. The suffix raises all of her Armour, and not only the part of the flask. So it gives more when her items have more Armour."
+    },
+    {
+     "runs": {
+      "full": {
+       "do": [
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      },
+      "now": {
+       "do": [
+        [
+         "setLine",
+         "Flask 3",
+         "increased Armour during",
+         ""
+        ],
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      }
+     },
+     "ask": "Take “53% increased Armour during Effect” off the Granite Flask of level 92, and use it. What does her Physical Max Hit become?",
+     "predict": "First write what you expect: a small loss or a large one.",
+     "steps": [
+      "In the Items tab, double-click the Granite Flask.",
+      "Set “Suffix:” to “None”, and click “Save”.",
+      "Check that “Active” is still ticked for Flask 3. Read Phys Max Hit."
+     ],
+     "answer": {
+      "number": "now.maxHit.physical",
+      "label": "Phys Max Hit"
+     },
+     "hint": "It must be more than {base.maxHit.physical}, because the base type still gives Armour. Check the tick.",
+     "why": "With the suffix she survives a physical hit of {full.maxHit.physical}. Without it she survives {now.maxHit.physical}. The loss looks small, and there is a reason. Armour takes a large share of a small hit, and only a small share of a large one. So this suffix helps most against many small hits."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Give the number of tries, and say what the line changes for her.",
+   "guide": "I craft the flask now, farm first or wear the one that dropped, because…",
+   "versions": [
+    {
+     "runs": {
+      "o": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Granite Flask",
+         80,
+         "Suffix",
+         [
+          "(41-45)% increased Armour during Effect",
+          "(46-50)% increased Armour during Effect",
+          "(51-55)% increased Armour during Effect"
+         ]
+        ]
+       ]
+      },
+      "l": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Granite Flask",
+         30,
+         "Suffix",
+         [
+          "(41-45)% increased Armour during Effect"
+         ]
+        ]
+       ]
+      },
+      "w": {
+       "do": [
+        [
+         "setLine",
+         "Flask 3",
+         "increased Armour during",
+         ""
+        ],
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      },
+      "f": {
+       "do": [
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      }
+     },
+     "ask": "You need “increased Armour during Effect” on a Granite Flask. Do you craft it now, farm first, or wear a white flask that dropped?",
+     "steps": [
+      "Open [the calculator: Granite Flask, item level 80](https://beta.craftofexile.com/?game=poe1&group=5&class=25&item=1435&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvRmxhc2tzL0ZsYXNrVXRpbGl0eTUiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODAsInIiOiJtYWdpYyIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI0MDYxIiwidCI6bnVsbCwiYiI6dHJ1ZSwicyI6bnVsbH1dfV0%3D). Read the number of tries.",
+      "Open [the emulator with the same flask](https://beta.craftofexile.com/?game=poe1&group=5&class=25&item=1435&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvRmxhc2tzL0ZsYXNrVXRpbGl0eTUiLCJtIjpbXSwibnMiOjAsInMiOltdLCJxIjpudWxsLCJxdCI6bnVsbCwibCI6ODAsInIiOiJub3JtYWwiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D). Use Orbs of Alteration until the line comes.",
+      "Count your clicks. Then compare the numbers of questions 1 and 2."
+     ],
+     "key": "The cost: {o.odds.tries|0} Orbs of Alteration on average at item level 80, for any tier of the line. On a flask of item level 30 it is {l.odds.tries|0}. When this lesson was written, the calculator gave 1 out of 30 at item level 80. The count from the emulator is random, so it can be far from the average. The gain: with a white flask in use, the Effective Hit Pool is {w.effectiveHitPool}. With the suffix it is {f.effectiveHitPool}. Each of the three can be right. Craft now: she has about 30 of these orbs, and this is the cheapest project of the topic. Farm first: she needs the orbs for a jewel or for the Bone Helmet, and they give more damage. Wear the white one: it already gives a large part of the gain, and it costs nothing. Bestiary can add a chosen line to a flask too. Since version 3.30 that needs a red beast, so it is not the cheap way now. A full answer names the tries, what the line changes and one of the three. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Give two reasons: one from the item, and one from the need. No number is needed.",
+   "versions": [
+    {
+     "ask": "Why is a flask the right first craft for a new character in SSF?",
+     "steps": [
+      "Think of the count of lines on a flask. Compare it with a rare helmet.",
+      "Think of what happens after a bad result.",
+      "Think of two things that kill a new character, and that a suffix stops."
+     ],
+     "key": "The item: a flask has one prefix and one suffix at most. So only two things must be right, and one Orb of Alteration rolls both again. A rare helmet has six lines, and a bad one can ruin it. The base type gives most of the effect, so a bad result still works. The orbs are common, because they drop in each area. The need: a new character has no answer to bleeding, to a curse or to being frozen. Few other items at that level have one. A flask suffix stops such a thing at once. The flask also stays useful, because its number does not depend on the level of the character. So the craft is cheap, small and useful for a long time. It is also good practice: the learner sees item level, prefix, suffix and tries on a small item first. A full answer has the short list of lines and one real need. An answer that puts the links of the main skill first also passes, when it says that links decide the damage."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write four things: the project, the cost in materials, the gain in PoB and your choice. This is the outcome of topic S4.",
+   "versions": [
+    {
+     "runs": {
+      "h": {
+       "do": [
+        [
+         "takeOff",
+         "Helmet"
+        ]
+       ]
+      },
+      "j": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "jo": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "fl": {
+       "do": [
+        [
+         "flaskOn",
+         "Flask 3"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "takeOff",
+         "Jewel 49080"
+        ]
+       ]
+      },
+      "ct": {
+       "do": [
+        [
+         "config",
+         "useEnduranceCharges",
+         true
+        ]
+       ]
+      },
+      "r": {
+       "do": [
+        [
+         "takeOff",
+         "Ring 2"
+        ]
+       ]
+      }
+     },
+     "ask": "The level 92 build has materials for one project. Which project of this topic do you choose: craft now, farm first, or wear something else?",
+     "steps": [
+      "Import the level 92 build again, so that nothing is changed.",
+      "Read Total DPS inc. Poison, Effective Hit Pool and the smallest margin.",
+      "Choose one project from lessons S4.1 to S4.8. Test it in PoB.",
+      "Write the cost from its calculator, the gain and your choice."
+     ],
+     "key": "More than one project passes. The strongest one for damage is the poison line on a Ghastly Eye Jewel. It costs {jo.odds.tries|0} Orbs of Alteration on average, and one Animated Weapon goes from {base.minion.combinedDps} to {j.minion.combinedDps}. Her chance to poison goes from {base.minion.poisonChance}% to {j.minion.poisonChance}%. The strongest one for defence is a ring: her chaos resistance is only {base.resist.chaos}%, and the cap is 75%. The wand, the helmet, the shield and the small cluster jewel are done already, so a new craft there gains little. The small cluster jewel shows how to check that. Without it, the pool is {c.effectiveHitPool}, and with it and the charges it is {ct.effectiveHitPool}. The flask has its suffix too. The body armour needs the most materials and gives the least now. Craft now is right for the jewel when she has about 80 orbs. Farm first is right when she wants the six links of a new body armour. Wear something else is right when a ring with chaos resistance dropped. A full answer has one project, its cost in materials, its gain in PoB and one of the three choices with a reason. It has no price. An answer without a number from PoB is not full."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at your five flasks. Name the thing that killed you last, and find the suffix against it.",
+  "rule": "Craft the two suffixes that your character misses. One Orb of Alteration changes both lines."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "“1 out of” in the calculator"
+  },
+  {
+   "number": "2",
+   "from": "The number of a flask slot"
+  },
+  {
+   "number": "3",
+   "from": "The number of a flask slot"
+  },
+  {
+   "number": "3.30",
+   "from": "poedb, Version 3.30.0"
+  },
+  {
+   "number": "4",
+   "from": "The number of a topic"
+  },
+  {
+   "number": "4.1",
+   "from": "The number of a lesson"
+  },
+  {
+   "number": "4.8",
+   "from": "The number of a lesson"
+  },
+  {
+   "number": "30",
+   "from": "Craft of Exile calculator on 27 December 2026: Granite Flask, item level 80. The item level of the Granite Flask in ssf-80"
+  },
+  {
+   "number": "53",
+   "from": "builds/ssf/ssf-92.xml: the suffix of the Granite Flask"
+  },
+  {
+   "number": "75",
+   "from": "PoB: the cap of chaos resistance"
+  },
+  {
+   "number": "80",
+   "from": "The item level of the calculator. The level of the build of the diagram. The tries for a Ghastly Eye Jewel, as a round number"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  }
+ ],
+ "terms": [
+  {
+   "name": "Flask",
+   "meaning": "An item with charges. She drinks it, and it gives life or an effect for some seconds. Kills fill it again."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModFlask.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModFlask.lua"
+  },
+  {
+   "name": "Craft of Exile",
+   "url": "https://beta.craftofexile.com/?game=poe1"
+  },
+  {
+   "name": "poedb: Granite Flask",
+   "url": "https://poedb.tw/us/Granite_Flask"
+  },
+  {
+   "name": "poedb: Flasks",
+   "url": "https://poedb.tw/us/Flasks"
+  },
+  {
+   "name": "poedb: Version 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  }
+ ],
+ "options": [],
+ "pictures": [
+  {
+   "name": "Granite Flask",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/granite.webp",
+   "alt": "The flask Granite Flask"
+  },
+  {
+   "name": "Orb of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Quartz Flask",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/phaseflask01.webp",
+   "alt": "The item base Quartz Flask"
+  },
+  {
+   "name": "Quicksilver Flask",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/sprint.webp",
+   "alt": "The item base Quicksilver Flask"
+  },
+  {
+   "name": "Ghastly Eye Jewel",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+   "alt": "The Abyss Jewel Ghastly Eye Jewel"
+  }
+ ]
+}
