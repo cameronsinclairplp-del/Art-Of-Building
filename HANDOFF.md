@@ -1,7 +1,7 @@
 # Handoff
 
 ## Learn now
-Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has topics S0 to S4 with their checks, and it needs no lesson of topics 1 to 14. Topic S5 comes in step 27. For the course, start with the check of topic 1, about 20 minutes. For the SSF section, start at number 7.
+Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The SSF section has all its lessons too: topics S0 to S5 with their checks, three case studies and six decks. It needs no lesson of topics 1 to 14. For the course, start with the check of topic 1, about 20 minutes. For the SSF section, start at number 7.
 1. Reload the site first, so that the browser shows the new version.
 2. Topic check 1: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/1 (about 20 minutes). Five right on the first try skip topic 1. Fewer than five: the page shows which lessons to do, so do only those.
 3. The rest of part 1, in the order of Home. Skip a lesson that the check covered.
@@ -21,15 +21,15 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
-7. The SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/S0.1 (15 minutes). A learner who did part 1 takes the check of topic S0 first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S0 (about 20 minutes). Then one topic at a time, the check and the lessons that it names: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4.
-8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2.
+7. The SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/S0.1 (15 minutes). A learner who did part 1 takes the check of topic S0 first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S0 (about 20 minutes). Then one topic at a time, the check and the lessons that it names: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S5.
+8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2. After topic S5, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC3.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 27: topic S5 (S5.1 to S5.6, six lessons) with its check, case study SC3 from builds/ssf-cases/03-strong.xml, and the six decks S0 to S5.
-- Model: Opus 5.6
-- Effort: High
+Step 28: six test learners for the SSF section, one agent for each topic S0 to S5, three at a time at most. Each one starts cold. They write docs/ssf-test-report.md and change no lesson.
+- Model: Sonnet 5.6
+- Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
@@ -39,7 +39,7 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 27: the lessons, the check, SC3 and the six decks are done. Next: this file, and the live site.
+Step 27 is finished. Step 28 has not started.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
@@ -162,6 +162,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - tools/builds/grow.lua looks for a better tree: `BUILD=level-92 ROUNDS=20 bash tools/engine/run.sh tools/builds/grow.lua`. It takes minutes. trees.py puts the result in trees.lua.
 - The repair builds are level-92 with one change, so a change to level-92 changes them too.
 - `bash tools/engine/run.sh tools/engine/one-hit.lua` writes docs/pob-map/one-hit.md again. It stops when its result is not the Hit DPS of PoB.
+- Step 27: topic S5 (S5.1 to S5.6) with its check, case study SC3, and the six decks S0 to S5. All 39 lessons of the section are live. Nothing is held, and no check of a lesson changed.
 
 ## Needs Opus High
 Nothing.
@@ -180,9 +181,11 @@ No fault of docs/test-report.md is open. These things could not be tested in a c
 10. In step 26 the walk said once "S4.7 light: the text for Claude has no ...": the copied text was empty. The same walk passed three times after it, with the same lesson. The windows share one clipboard, so look there first. In step 26b it came once for lesson 0.0, and the next two walks passed.
 11. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and "Active" beside a flask (S4.8).
 12. The stage builds give her wand to each Animated Weapon as its weapon, which is how PoB works (see "The weapon of an Animated Weapon in PoB" above). So a number such as "no wand: -61.8%" on ssf-95 holds more than the lines of the wand. Lessons S2.6 and S4.2 take the wand off ssf-95, and they do not say this yet. docs/plan/ssf-README.md has the same numbers under "What the stage builds showed". Step 28 or 29 can test each of them with a plain Convening Wand in the slot, and add one sentence where the number is too high.
-13. SC1 and SC2: no test learner has done them. The steps "Calcs tab, Show Minion Stats, box Poison" and "Edit..." are the steps of lessons S3.3 and S4.6.
+13. SC1, SC2 and SC3: no test learner has done them. SC3 also asks for the list with the item set below the main skill, which was read from the code of PoB v2.69.1. The steps "Calcs tab, Show Minion Stats, box Poison" and "Edit..." are the steps of lessons S3.3 and S4.6.
 14. Lesson S1.3, question 3: a step says to choose “+(40-54) to maximum Life” at “Prefix:”. PoB joins the tiers in one row, so the row says “+# to maximum Life”, and the slider “Roll:” sets the tier (docs/PATTERNS.md, "Topic S0"). Step 26b found it and did not change it, because it is outside that step. The numbers of the lesson are right.
 15. Topic S0: the item window with the slider “Roll:” and the pointer texts with “Level:” (S0.3) were read from the code of PoB v2.69.1. No test learner has seen them.
+16. In step 27 the walk said once "exam light: the first text leaves out the skill" while it walked S5.2, and the next two walks passed. It is the same fault as number 9.
+17. The guardian of lesson S5.4 and of SC3: PoB does not show a gain for Windscream, Asenath's Gentle Touch and Zahndethus' Cassock. The texts say that PoB leaves it out, and nobody tested it in the game.
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
@@ -375,3 +378,11 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 27/12/2026, step 26b: the topic check of S0 uses question 2 of S0.1, S0.3, S0.4, S0.5 and S0.6. S0.2 stands with S0.3.
 - 27/12/2026, step 26b: S2.2, S2.4, S4.4 and S4.6 had a number of a lesson of topics 1 to 14, and each is repaired. The numbers in S2.7 and S4.8 are lessons of the section, and SC1 and SC2 have none.
 - 27/12/2026, step 26b: tools/site/walk.mjs writes "What do you expect?" before it tests the word button. In lesson 0.0 the first such word is on question 2, where the answer box is grey until that line is written. The walk measured the grey text.
+- 28/12/2026, step 27: many inputs of topic S5 changed, because a number stood in an earlier lesson or two versions were too close. docs/plan/ssf-5.md, "What step 27 changed", has the list.
+- 28/12/2026, step 27: S5.3 does not say that The Covenant gives Blood Magic. That keystone is on her tree, and the robe adds a base life cost.
+- 28/12/2026, step 27: S5.4 uses the rule of version 3.26.0: a dead guardian keeps its items, and she cannot summon it again in that area.
+- 28/12/2026, step 27: the check of topic S5 has question 2 of S5.1, S5.2, S5.3 and S5.5, and question 1 of S5.4. S5.6 stands with S5.5.
+- 28/12/2026, step 27: SC3 question 7 takes the shield off, and not the spectres: the file names no spectre, and Raise Spectre moves no number. Question 8 takes Mistress of Sacrifice off, and its answer gives the shares of the other ascendancies.
+- 28/12/2026, step 27: new in tools/engine: `["minionItems", "Animate Weapon of Ranged Arms", "Default"]` chooses the item set of a minion that wears items. SC3 needs it for the number that PoB shows too high: 288,543 for one weapon, and not 445,016.
+- 28/12/2026, step 27: a run of a case study can name another build, as a run of a lesson can. SC3 uses it to put items of the strong character on ssf-95 for the marking facts. The change is one property in content/case.schema.json and one word in shared/case.js. It weakens no check.
+- 28/12/2026, step 27: the decks have 60 to 65 cards each. The name of a deck is the topic number and the topic name, such as S5-compare-and-decide-without-a-price.txt.

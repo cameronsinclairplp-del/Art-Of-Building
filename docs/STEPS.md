@@ -125,7 +125,7 @@ Ten more sessions build the SSF section. docs/SSF.md is its spec, and docs/plan/
 | 29 | Repair what they found | Opus 5.6 | High | off |
 
 If the Fable limit stops step 23: wait for the reset, or finish the step with Opus 5.6 at High. Work that is already pushed stays.
-Before step 25, a Cowork session with the learner's own Chrome must save the three case builds in builds/ssf-cases/. If they are not there, step 25 does its lessons, leaves SC1 out and writes that in HANDOFF.md. Steps 26 and 27 do the same. A session of 27/12/2026 saved the three builds and made SC1 and SC2.
+Before step 25, a Cowork session with the learner's own Chrome must save the three case builds in builds/ssf-cases/. If they are not there, step 25 does its lessons, leaves SC1 out and writes that in HANDOFF.md. Steps 26 and 27 do the same. A session of 27/12/2026 saved the three builds and made SC1 and SC2. Step 27 made SC3.
 Step 26b came on 27/12/2026, after step 26: the learner wants to start the section with no lesson of topics 1 to 14 behind him (docs/adr/0011).
 
 ### Step 21. The base of the section

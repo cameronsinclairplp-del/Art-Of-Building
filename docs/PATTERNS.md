@@ -137,7 +137,7 @@ Add it to `check` of the topic in content/course.json after the last lesson of t
 ## A case study
 
 Copy content/cases/C1.json, then change it part by part. docs/plan/cases.md gives the inputs. content/case.schema.json holds the form.
-- `runs`: each test is a list of changes to the build in `file`. `base` has no change. All the text can use every run: {noShield.raw.TotalEHP}. A raw name is a name in PoB's output.
+- `runs`: each test is a list of changes to the build in `file`. A run with `build` uses another build, as SC3 does for ssf-95 in its marking facts. `["minionItems", "Animate Weapon of Ranged Arms", "Default"]` chooses the item set of a minion that wears items. `base` has no change. All the text can use every run: {noShield.raw.TotalEHP}. A raw name is a name in PoB's output.
 - `questions`: 8 to 11 that the page checks. Each one has `ask`, the whole question, and `about`, what it asks. `sub` is one optional line of background between them. `answer` is `numbers` (one or two boxes to type in) or `choices` with a `rule`. `highest` and `lowest` let the engine decide. A choice can have its own `stat`, and a choice without a run says "the same". `fact` needs a source.
 - `why` is a list of blocks: `text`, `bars`, `mix` (one strip with shares) and `list` (a large number, a name and a reason). `loss` in `bars` shows how much is gone against `base`. Each `bars` block needs a `title` that says what its numbers are.
 - `boxes` and `map`: one box for each question. `until` is the name before the answer, and `secret` hides the picture. Neither may give the answer away.

@@ -97,3 +97,12 @@ Q5 Transfer (outcome): for a skill that he has never played, write the stages fr
 Game: write this plan for your next character before you make it.
 Sources: builds/README.md; docs/SSF.md; poedb Version 3.30.0.
 Options: none.
+
+## What step 27 changed
+All six lessons are made. These inputs are different from the plan above:
+- S5.1: question 1 reads Effective Hit Pool in both versions. The diagram is on ssf-95. The transfer question puts Twin Coil in Ring 1 or Ring 2 of the Elementalist of level 70.
+- S5.2: question 1 reads Total Life without the belt, because S3.3 does the 28% of a jewel already. Version 2 of question 2 is ssf-80 with the belt and two jewels, because S3.7 asks ssf-92. After the three poison jewels, the belt frees the link of Chance to Poison: 591,027 for all weapons.
+- S5.3: question 1 reads the pool, because the two damage numbers are within 2%. The diagram is on ssf-80 with Faster Attacks. The robe does not give Blood Magic. That keystone is on her tree, and the robe adds a base life cost. No boss drops the robe.
+- S5.4: question 3 uses the rule of version 3.26.0. The transfer question is Windscream for the Elementalist with Doedre's Damning.
+- S5.5: version 2 of question 1 asks which item of ssf-95 takes damage away: the helmet, -8.7%. Question 2 is Ring 1 (102,700) and the boots on ssf-80 (92,099). Question 3 sets the poison jewels against a new wand, by the gain for each orb, because S5.2 has the belt against the jewels.
+- S5.6: the diagram is Ethereal Knives with one slot off at a time, because the answers of questions 1 and 2 are on Righteous Fire and Arc.
