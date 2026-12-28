@@ -1,0 +1,613 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S5.4",
+ "topic": "S5",
+ "title": "Unique items for the Animate Guardian",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "four": {
+   "do": [
+    [
+     "guardian",
+     "Leer Cast, Festival Mask",
+     "Dying Breath, Iron Staff",
+     "Asenath's Gentle Touch, Silk Gloves",
+     "Windscream, Reinforced Greaves"
+    ]
+   ]
+  },
+  "l": {
+   "do": [
+    [
+     "guardian",
+     "Leer Cast, Festival Mask"
+    ]
+   ]
+  },
+  "d": {
+   "do": [
+    [
+     "guardian",
+     "Dying Breath, Iron Staff"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The Animate Guardian wears items for the other minions. Their worth shows in the minion rows, and not in hers.",
+  "more": [
+   "Some unique items have a line for “Allies”. On her, she pays a whole slot for it.",
+   "On the guardian, the same line costs her no slot.",
+   "The spell uses up the item. She cannot take it back.",
+   "So ask one question of each unique item in the stash: who could use it?"
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "What the guardian gives to the weapons",
+  "intro": "Level 95. The guardian starts with no items. Give it one item at a time, and then all four. Watch which number moves.",
+  "alt": "Six choices for the items of the Animate Guardian. Two tiles show the damage of all Animated Weapons and the Effective Hit Pool of the Necromancer.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "The guardian wears",
+    "options": [
+     {
+      "label": "Nothing",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "guardian"
+       ]
+      ],
+      "say": "It fights, but it gives nothing to the others."
+     },
+     {
+      "label": "Leer Cast",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "guardian",
+        "Leer Cast, Festival Mask"
+       ]
+      ],
+      "say": "You and allies near it deal 50% increased Damage."
+     },
+     {
+      "label": "Dying Breath",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "guardian",
+        "Dying Breath, Iron Staff"
+       ]
+      ],
+      "say": "Allies near it deal 18% increased Damage. Curses on enemies near it are stronger."
+     },
+     {
+      "label": "Asenath's Gentle Touch",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "guardian",
+        "Asenath's Gentle Touch, Silk Gloves"
+       ]
+      ],
+      "say": "It curses with Temporal Chains, and that slows enemies. PoB shows no change here."
+     },
+     {
+      "label": "Windscream",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "guardian",
+        "Windscream, Reinforced Greaves"
+       ]
+      ],
+      "say": "It allows one more curse. PoB shows no change here."
+     },
+     {
+      "label": "All four",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "guardian",
+        "Leer Cast, Festival Mask",
+        "Dying Breath, Iron Staff",
+        "Asenath's Gentle Touch, Silk Gloves",
+        "Windscream, Reinforced Greaves"
+       ]
+      ],
+      "say": "The damage rises, and her own number stays the same."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all Animated Weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "The guardian of the level 95 character",
+  "lines": [
+   "The real character gave its guardian Leer Cast, Dying Breath, Asenath's Gentle Touch and Windscream.",
+   "In PoB, the guardian needs an item set of its own. The level 95 build has none yet, so PoB leaves the gift out.",
+   "Without the gift, all her weapons deal {base.minion.all}."
+  ],
+  "result": "The build is stronger than PoB says. Four old unique items are missing from the count."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the damage of one weapon. The main skill stays Animate Weapon of Ranged Arms.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      }
+     },
+     "ask": "Give the guardian its four items. What is Total DPS inc. Poison of one Animated Weapon now?",
+     "steps": [
+      "In the Items tab, click “Manage...” and then “New”. Name the item set Guardian, and choose it.",
+      "In the list of unique items, hold Ctrl and click Leer Cast, Dying Breath, Asenath's Gentle Touch and Windscream.",
+      "Choose her own item set again. In the Skills tab, click Animate Guardian, and set its item set to Guardian.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {base.minion.combinedDps}. Check that Animate Guardian uses the item set Guardian, and that she wears her own set.",
+     "why": "One weapon goes from {base.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % base.minion.combinedDps} more. All weapons together deal {now.minion.all}. Her life and her Effective Hit Pool did not move. So this worth stands only in the minion rows. A player who looks at her numbers finds nothing."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      }
+     },
+     "ask": "Give the guardian its four items. What is Total DPS inc. Poison of one Animated Weapon now?",
+     "steps": [
+      "In the Items tab, click “Manage...” and then “New”. Name the item set Guardian, and choose it.",
+      "In the list of unique items, hold Ctrl and click Leer Cast, Dying Breath, Asenath's Gentle Touch and Windscream.",
+      "Choose her own item set again. In the Skills tab, click Animate Guardian, and set its item set to Guardian.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {b.minion.combinedDps}. Check that Animate Guardian uses the item set Guardian, and that she wears her own set.",
+     "why": "One weapon goes from {b.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % b.minion.combinedDps} more. All weapons together deal {now.minion.all}. Her life and her Effective Hit Pool did not move. So this worth stands only in the minion rows. A player who looks at her numbers finds nothing."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon with three items left on the guardian.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "guardian",
+         "Dying Breath, Iron Staff",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      },
+      "f": {
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      },
+      "x": {
+       "do": [
+        [
+         "guardian",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      }
+     },
+     "ask": "Take only Leer Cast from the guardian. What does Total DPS inc. Poison become?",
+     "predict": "First write which of the four items gives the most.",
+     "steps": [
+      "Do question 1 first, so that the guardian has its four items.",
+      "In the Items tab, choose the item set Guardian. Set the slot of Leer Cast to “None”.",
+      "Choose her own item set again.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "With all four it was {f.minion.combinedDps}. Only the helmet of the guardian leaves.",
+     "why": "One weapon falls from {f.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % f.minion.combinedDps} less. What is left comes from Dying Breath. With only the gloves and the boots, it is {x.minion.combinedDps}, the same as with no item. Those two help in a fight, because Temporal Chains slows enemies. PoB does not turn that into damage."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      },
+      "f": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      },
+      "x": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Asenath's Gentle Touch, Silk Gloves",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      }
+     },
+     "ask": "Take only Dying Breath from the guardian. What does Total DPS inc. Poison become?",
+     "predict": "First write which of the four items gives the most.",
+     "steps": [
+      "Do question 1 first, so that the guardian has its four items.",
+      "In the Items tab, choose the item set Guardian. Set the slot of Dying Breath to “None”.",
+      "Choose her own item set again.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "With all four it was {f.minion.combinedDps}. Only the staff of the guardian leaves.",
+     "why": "One weapon falls from {f.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % f.minion.combinedDps} less. What is left comes from Leer Cast. With only the gloves and the boots, it is {x.minion.combinedDps}, the same as with no item. Those two help in a fight, because Temporal Chains slows enemies. PoB does not turn that into damage."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one of the three. Name the gain, and what she risks in a map.",
+   "guide": "The guardian gets…, because the gain is… and the risk is…",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff"
+        ]
+       ]
+      },
+      "o": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ]
+       ]
+      },
+      "h": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff"
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      },
+      "lo": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff"
+        ],
+        [
+         "gemLevel",
+         "Animate Guardian",
+         15
+        ],
+        [
+         "main",
+         "Animate Guardian"
+        ]
+       ]
+      }
+     },
+     "ask": "She has one Leer Cast and one Dying Breath, and Animate Guardian is at level 15. Does she give both now, give only Leer Cast, or wait for level 20?",
+     "steps": [
+      "Import the level 92 build. Make the item set Guardian with only these two items.",
+      "Read Total DPS inc. Poison with both, and with Leer Cast alone.",
+      "Set Main Skill to Animate Guardian. Read Total Life under “Minion:” with the gem at 20 and at 15.",
+      "Open [poedb: Animate Guardian](https://poedb.tw/us/Animate_Guardian). Read what the gem says about its death."
+     ],
+     "key": "Give both now is the strongest answer. With both items, all weapons go from {b.minion.all} to {g.minion.all}: {g.minion.all % b.minion.all}. The gain is the same at gem level 15, because the items give it and not the gem. The risk is the life of the guardian: {lo.minion.life} at level 15, against {h.minion.life} at level 20. When it dies, it keeps its items. That is the rule since version 3.26.0. But she cannot summon it again in that area, so the gift is off for the rest of the map. She does not lose the items, and that is why waiting saves nothing. Only Leer Cast can pass: it gives {o.minion.all}, and Dying Breath stays in the stash for another character of the league. The items cannot come back, so this is a real reason. Wait for level 20 can pass only in a map where the guardian dies at once, because then its gem gives nothing. An answer that waits because “the items are lost when it dies” does not pass. That rule is old, and older text on the same page still says it. A full answer has the gain, the life and the rule of the death."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Compare the two users of Leer Cast. Name what each one gives up for it.",
+   "versions": [
+    {
+     "runs": {
+      "g": {
+       "do": [
+        [
+         "guardian",
+         "Leer Cast, Festival Mask"
+        ]
+       ]
+      },
+      "h": {
+       "do": [
+        [
+         "unique",
+         "Helmet",
+         "Leer Cast, Festival Mask"
+        ]
+       ]
+      }
+     },
+     "ask": "Leer Cast is a weak helmet for most characters. Why is it a strong item on the guardian?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, put Leer Cast on her. Read Effective Hit Pool and the resistances.",
+      "Put her own helmet back. Give Leer Cast to the guardian, in its own item set.",
+      "Hold the pointer over Leer Cast. Which lines hurt the one who wears it?"
+     ],
+     "key": "An item is good or bad only for its user. On her, Leer Cast takes the place of a rare helmet with life, resistances and energy shield. Her Effective Hit Pool falls from {base.effectiveHitPool} to {h.effectiveHitPool}, and lightning resistance from {base.resist.lightning}% to {h.resist.lightning}%. On the guardian, there was no helmet before, so nothing leaves. The line “25% reduced Damage” hurts only the one who wears it. The guardian is there for its gift, so its own damage does not matter. The good line works for all allies within 7.5 metres, and the user does not matter for that. All weapons go from {base.minion.all} to {g.minion.all} in this case. So the same item is a bad swap on her and a free gain on the guardian. The user changed, and not the item. A full answer names one loss on her, and says that the guardian gives up nothing."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Choose one user or the stash. Give Hit DPS and Effective Hit Pool for the first user.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "n": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "takeOff",
+         "Ring 1"
+        ]
+       ]
+      },
+      "w": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "unique",
+         "Boots",
+         "Windscream, Reinforced Greaves"
+        ],
+        [
+         "borrow",
+         "Ring 1",
+         "builds/practice/level-70.xml",
+         "Ring 1"
+        ]
+       ]
+      },
+      "x": {
+       "do": [
+        [
+         "guardian",
+         "Windscream, Reinforced Greaves"
+        ]
+       ]
+      }
+     },
+     "ask": "Windscream lies in the stash. Does it go to the level 92 Elementalist, who casts two curses, to the guardian of the Necromancer, or does it stay there?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. Read Hit DPS and Effective Hit Pool.",
+      "Her ring Doedre's Damning allows one more curse. Take it off, and read Hit DPS.",
+      "Wear Windscream from the list of unique items, with the ring still off. Read both numbers.",
+      "Which line of Windscream did the work?"
+     ],
+     "key": "It stays in the stash while she has the ring, and it is a good second plan. The line “You can apply an additional Curse” is what counts. She casts Conductivity and Assassin's Mark, so she needs one more curse than usual. Doedre's Damning gives it: without the ring, Hit DPS falls from {b.hitDps|M} to {n.hitDps|M}. Windscream does the same job from another slot. With Windscream and a rare ring, Copper Coil, Hit DPS is {w.hitDps|M}. But her rare boots leave, so the Effective Hit Pool falls from {b.effectiveHitPool} to {w.effectiveHitPool}, and fire resistance to {w.resist.fire}%. So the unique item has two possible users. For an Elementalist without the ring, it is worth the slot. For this one, the ring is cheaper. On the guardian it moves no number in PoB: all weapons stay at {x.minion.all}. It can help there with a second curse, and that is a fair answer when it says that PoB does not show it. A full answer names the line, one user, and what that user gives up."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Look at the unique items in your stash. Write beside each one which minion or which build could use it.",
+  "rule": "Read the lines with “Allies” and “additional” first."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The number of question 1"
+  },
+  {
+   "number": "7.5",
+   "from": "poedb, Leer Cast: You and Allies within 7.5 metres"
+  },
+  {
+   "number": "15",
+   "from": "The level of the gem in this question"
+  },
+  {
+   "number": "18",
+   "from": "poedb, Dying Breath: Allies within 7.5 metres gain 18% increased Damage"
+  },
+  {
+   "number": "20",
+   "from": "The level of the gem in builds/ssf/ssf-92.xml"
+  },
+  {
+   "number": "25",
+   "from": "poedb, Leer Cast: 25% reduced Damage"
+  },
+  {
+   "number": "50",
+   "from": "poedb, Leer Cast: 50% increased Damage"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  },
+  {
+   "number": "3.26.0",
+   "from": "poedb, Animate Guardian, version history: the guardian keeps its items when it dies"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Animate Guardian",
+   "url": "https://poedb.tw/us/Animate_Guardian"
+  },
+  {
+   "name": "poedb: Leer Cast",
+   "url": "https://poedb.tw/us/Leer_Cast"
+  },
+  {
+   "name": "poedb: Dying Breath",
+   "url": "https://poedb.tw/us/Dying_Breath"
+  },
+  {
+   "name": "poedb: Asenath's Gentle Touch",
+   "url": "https://poedb.tw/us/Asenaths_Gentle_Touch"
+  },
+  {
+   "name": "poedb: Windscream",
+   "url": "https://poedb.tw/us/Windscream"
+  },
+  {
+   "name": "PoB code: act_str.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Skills/act_str.lua"
+  },
+  {
+   "name": "The file builds/source/ssf-guide.xml",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  }
+ ],
+ "pictures": [
+  {
+   "name": "Leer Cast",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp",
+   "alt": "The unique helmet Leer Cast"
+  },
+  {
+   "name": "Dying Breath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/DyingBreath.webp",
+   "alt": "The unique staff Dying Breath"
+  },
+  {
+   "name": "Asenath's Gentle Touch",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/AsenathsGentleTouch.webp",
+   "alt": "The unique gloves Asenath's Gentle Touch"
+  },
+  {
+   "name": "Windscream",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Boots/Windscream.webp",
+   "alt": "The unique boots Windscream"
+  },
+  {
+   "name": "Animate Guardian",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateArmour.webp",
+   "alt": "The skill gem Animate Guardian"
+  }
+ ],
+ "terms": [],
+ "options": []
+}
