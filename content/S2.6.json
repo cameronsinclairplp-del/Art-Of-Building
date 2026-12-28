@@ -22,7 +22,7 @@
   "more": [
    "An item level decides if a base type is worth a place in the stash.",
    "A gem needs time to get its levels. It also gets them in the weapon swap.",
-   "Orbs can repair an item in one minute. They cannot give a gem its levels.",
+   "Orbs can repair an item. They cannot give a gem its levels.",
    "So start the gems first, and look for the items second."
   ]
  },
@@ -116,7 +116,7 @@
         ""
        ]
       ],
-      "say": "A white Convening Wand is easy to find. She can craft its lines on the day of the swap."
+      "say": "A white Convening Wand is easy to find. Its lines need many orbs, so she saves her orbs in the story."
      },
      {
       "label": "Yes: two lines",
@@ -375,10 +375,10 @@
      },
      "ask": "She is level 60, and still uses Absolution. Does she put the gems of the next skill in the weapon swap, or a second wand?",
      "steps": [
-      "Set the Level of Animate Weapon of Ranged Arms to 16. Read Total DPS inc. Poison and Active Minion Limit.",
-      "Put the Level back to 20.",
-      "Items tab: open Weapon 1 with “Edit...”, delete the lines below the implicit modifier, and save. Read the same two numbers.",
-      "Ask which of the two she can repair in one evening."
+      "Use the build of this lesson. Set the Level of Animate Weapon of Ranged Arms to 16. Read Total DPS inc. Poison and Active Minion Limit.",
+      "Put the Level back.",
+      "Items tab: open Weapon 1 with “Edit...”, delete the lines below the implicit modifier, and save. Read them again.",
+      "Ask which of the two more orbs can repair."
      ],
      "key": "The gems. With gem level 1, all weapons deal {l.minion.all}. With gem level 16, they deal {h.minion.all}, against {o.minion.all} at the end. So the levels from 1 to 16 are most of the way. With a white Convening Wand, all weapons deal {w.minion.all}. That loss is smaller, and she can craft the lines when she needs them. Gem levels need experience, and no orb gives it to her. A second wand in the weapon swap does nothing while it is there: it only holds sockets. So the best answer uses both. Any wand and shield with enough sockets go in the weapon swap, and hold the gems of the next skill. A full answer has a number for the gem level, and it says that a gem needs time and an item does not. An answer for the wand passes only when it uses the wand for its sockets."
     }
@@ -390,12 +390,12 @@
    "versions": [
     {
      "runs": {
-      "o": {
-       "build": "builds/ssf/ssf-70.xml",
+      "o8": {
+       "build": "builds/ssf/ssf-80.xml",
        "do": []
       },
-      "f": {
-       "build": "builds/ssf/ssf-70.xml",
+      "f8": {
+       "build": "builds/ssf/ssf-80.xml",
        "do": [
         [
          "config",
@@ -404,12 +404,12 @@
         ]
        ]
       },
-      "o8": {
-       "build": "builds/ssf/ssf-80.xml",
+      "o": {
+       "build": "builds/ssf/ssf-70.xml",
        "do": []
       },
-      "f8": {
-       "build": "builds/ssf/ssf-80.xml",
+      "f": {
+       "build": "builds/ssf/ssf-70.xml",
        "do": [
         [
          "config",
