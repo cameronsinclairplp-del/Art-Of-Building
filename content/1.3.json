@@ -418,17 +418,17 @@
   },
   {
    "kind": "explain",
-   "about": "Say what the red lines mean for her items and gems in the game. The answer is not a damage number.",
+   "about": "Say what the rows with “Required” mean for her items and gems in the game. The answer is not a damage number.",
    "versions": [
     {
-     "ask": "Take off the Amulet. Hit DPS stays at {noAmulet.hitDps}, but the side bar shows red lines. What happens to her in the game?",
+     "ask": "Take off the Amulet. Hit DPS stays at {noAmulet.hitDps}, but the side bar shows new rows with “Required”. What happens to her in the game?",
      "steps": [
       "In the Items tab, click the box of Amulet and choose None.",
       "On the side bar, read Strength and “Strength Required”.",
       "Read Dexterity and “Dexterity Required” too.",
       "Put the amulet back."
      ],
-     "key": "Without the amulet, Strength is {noAmulet.str}, and {noAmulet.strNeeded} is required. Dexterity is {noAmulet.dex}, and {noAmulet.dexNeeded} is required. In the game, an item or a gem does nothing while its requirement is not met. So she loses gems and items, and her real damage falls. PoB counts them all the same and only shows the red lines. A full answer says that the requirement is not met, and that Hit DPS in PoB is then wrong."
+     "key": "Without the amulet, Strength is {noAmulet.str}, and {noAmulet.strNeeded} is required. Dexterity is {noAmulet.dex}, and {noAmulet.dexNeeded} is required. In the game, an item or a gem does nothing while its requirement is not met. So she loses gems and items, and her real damage falls. PoB counts them all the same and only shows the rows with “Required”. A full answer says that the requirement is not met, and that Hit DPS in PoB is then wrong."
     }
    ]
   },
