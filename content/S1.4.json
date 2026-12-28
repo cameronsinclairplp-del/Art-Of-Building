@@ -48,7 +48,7 @@
       "label": "She has it",
       "build": "builds/ssf/ssf-36.xml",
       "do": [],
-      "say": "“The Caged Brute” is a quest of Act 1. A Witch can choose this gem as the reward, or get it from Nessa."
+      "say": "“The Caged Brute” is a quest of Act 1. A Witch can choose this gem as the reward, or get it from Nessa, the vendor of Act 1."
      }
     ]
    },
@@ -92,7 +92,7 @@
      {
       "label": "She has it",
       "do": [],
-      "say": "“Lost in Love” is a quest of Act 3. A Witch can choose this curse as the reward, or get it from Clarissa."
+      "say": "“Lost in Love” is a quest of Act 3. A Witch can choose this curse as the reward, or get it from Clarissa, a vendor of Act 3."
      }
     ]
    },
@@ -253,7 +253,7 @@
       "label": "Active Minion Limit"
      },
      "hint": "The limit was {base.minion.limit} spirits. Look at the number after you chose Absolution.",
-     "why": "The limit falls from {base.minion.limit} to {now.minion.limit}. One sentinel has {now.minion.hitDps} Hit DPS, and one spirit has {base.minion.hitDps}. PoB counts {base.minion.limit} spirits, but each one lives for only 5 seconds. She must use the skill again and again to keep that many. A sentinel stays for 15 seconds, and Absolution also hits by itself."
+     "why": "The limit falls from {base.minion.limit} to {now.minion.limit}. One spirit has {base.minion.hitDps} Hit DPS. One sentinel has {now.minion.hitDps}, when you choose “Absolution” in the list below the main skill. PoB counts {base.minion.limit} spirits, but each one lives for only 5 seconds. She must use the skill again and again to keep that many. A sentinel stays for 15 seconds, and Absolution also hits by itself."
     },
     {
      "runs": {
@@ -309,7 +309,7 @@
      "ask": "“Mercy Mission” in Act 1 offers a Witch five support gems. Does she take Chance to Poison, or Infused Channelling?",
      "steps": [
       "Click the Skills tab, and choose Summon Raging Spirit.",
-      "Untick Chance to Poison. Read Total DPS inc. Poison under “Minion:” before and after.",
+      "Under “Minion:”, read “Combined DPS”. Untick Chance to Poison. Now read “Total DPS inc. Ignite”, because no poison is left.",
       "Ask if she has a channelling skill for Infused Channelling.",
       "In Act 1, Nessa has Chance to Poison only for a Ranger and a Shadow. Think what that means."
      ],
