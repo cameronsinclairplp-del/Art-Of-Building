@@ -1,0 +1,505 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S5.1",
+ "topic": "S5",
+ "title": "Two rare items on a swap sheet for a minion build",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "off": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "new": {
+   "do": [
+    [
+     "borrow",
+     "Gloves",
+     "builds/ssf/ssf-95.xml"
+    ]
+   ]
+  },
+  "e": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "iron": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Gloves",
+     "builds/ssf/ssf-92.xml"
+    ]
+   ]
+  },
+  "bare": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A swap for a minion build has two sides: her own numbers, and the numbers of her minions.",
+  "more": [
+   "A **swap sheet** has three lists: what she gains, what she loses and what she must repair.",
+   "Her own numbers are defence, resistances and attributes. The minion rows are damage and life.",
+   "One item can be better on one side and worse on the other side.",
+   "Read both sides before you choose. Then plan the repair."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "The gloves of a level 95 build",
+  "intro": "This Necromancer wears Ghoul Fingers. Take them off, or put on the older gloves, Iron Hold. Read her rows first, and then the minion rows.",
+  "alt": "A table with the numbers of the level 95 build before and after a change of gloves. Below it stand three lists: what she gains, what she loses and what she must repair.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Gloves",
+    "options": [
+     {
+      "label": "Ghoul Fingers",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [],
+      "say": "She wears these now. The implicit modifier says “Minions deal 14% increased Damage”."
+     },
+     {
+      "label": "Iron Hold",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "borrow",
+        "Gloves",
+        "builds/ssf/ssf-92.xml"
+       ]
+      ],
+      "say": "These gloves have life, Dexterity and chaos resistance. They have nothing for minions."
+     },
+     {
+      "label": "None",
+      "build": "builds/ssf/ssf-95.xml",
+      "do": [
+       [
+        "takeOff",
+        "Gloves"
+       ]
+      ],
+      "say": "This is the whole worth of the slot. The minion rows fall only because of one line."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "Two pairs of gloves in level 95 numbers",
+  "lines": [
+   "With Ghoul Fingers, all her Animated Weapons together deal {e.minion.all}. Her life is {e.life}.",
+   "With Iron Hold, they deal {iron.minion.all}. Her life is {iron.life}.",
+   "But her Dexterity rises from {e.dex} to {iron.dex}. She needs {e.dexNeeded}, so she has no use for it here."
+  ],
+  "result": "At level 95, Ghoul Fingers win. Dexterity above the need has no worth."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the pool without the gloves. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the gloves off. What is her Effective Hit Pool now?",
+     "steps": [
+      "In the Items tab, find the slot Gloves. Choose “None”.",
+      "Read Effective Hit Pool on the left side.",
+      "Read Chaos Resistance too, and Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {base.effectiveHitPool}. The slot Gloves must show “None”.",
+     "why": "Her pool falls from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool}. Chaos resistance falls from {base.resist.chaos}% to {now.resist.chaos}%, and Dexterity from {base.dex} to {now.dex}. Total DPS inc. Poison does not move. So Iron Hold works on one side only. That is the first half of the sheet: what leaves with the old item."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Take the gloves off. What is her Effective Hit Pool now?",
+     "steps": [
+      "In the Items tab, find the slot Gloves. Choose “None”.",
+      "Read Effective Hit Pool on the left side.",
+      "Read Chaos Resistance too, and Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {b.effectiveHitPool}. The slot Gloves must show “None”.",
+     "why": "Her pool falls from {b.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % b.effectiveHitPool}. Dexterity falls from {b.dex} to {now.dex}, and she needs {now.dexNeeded}. Chaos resistance stays {now.resist.chaos}%, because this pair has no such line. Total DPS inc. Poison does not move. So these gloves work on one side only: hers."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the number of one Animated Weapon, with the new gloves on.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear the gloves of the level 95 build, Ghoul Fingers. What does Total DPS inc. Poison become?",
+     "predict": "First write what you expect: which side gains, and which side loses?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, click Ghoul Fingers in the item list. Press Ctrl+C.",
+      "Import the level 92 build to a new build. In the Items tab, press Ctrl+V. Save the item, and wear it.",
+      "Read Total DPS inc. Poison under “Minion:”.",
+      "Read her own numbers too: the pool, the resistances and Dexterity."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {base.minion.combinedDps}. The slot Gloves must show Ghoul Fingers.",
+     "why": "One weapon goes from {base.minion.combinedDps} to {now.minion.combinedDps}, which is {now.minion.combinedDps % base.minion.combinedDps}. The implicit modifier “Minions deal 14% increased Damage” does that. Her side loses: the pool goes from {base.effectiveHitPool} to {now.effectiveHitPool}, and chaos resistance from {base.resist.chaos}% to {now.resist.chaos}%. The new gloves have three elemental resistances, but those stood at their caps already.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear the gloves of the level 95 build, Ghoul Fingers. What does Total DPS inc. Poison become?",
+     "predict": "First write what you expect: which side gains, and which side loses?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, click Ghoul Fingers in the item list. Press Ctrl+C.",
+      "Import the level 80 build to a new build. In the Items tab, press Ctrl+V. Save the item, and wear it.",
+      "Read Total DPS inc. Poison under “Minion:”.",
+      "Read her own numbers too: the pool, the resistances and Dexterity."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {b.minion.combinedDps}. The slot Gloves must show Ghoul Fingers.",
+     "why": "One weapon goes from {b.minion.combinedDps} to {now.minion.combinedDps}, which is {now.minion.combinedDps % b.minion.combinedDps}. Her pool rises too, from {b.effectiveHitPool} to {now.effectiveHitPool}, because the old pair had less life and no chaos resistance to lose. So both big numbers rise. But Dexterity falls from {b.dex} to {now.dex}, and she needs {now.dexNeeded}. That is the line to repair.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose one pair of gloves. Name one gain, one loss and one repair, each with a number.",
+   "guide": "She wears…, because she gains… and loses…. First she repairs…",
+   "versions": [
+    {
+     "runs": {
+      "g": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "r": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "setLine",
+         "Amulet",
+         "",
+         "+30 to Dexterity"
+        ]
+       ]
+      }
+     },
+     "ask": "Which gloves does the level 92 build wear, Iron Hold or Ghoul Fingers? What must she repair after the swap?",
+     "steps": [
+      "Read Dexterity with each pair. Look for the red line “Dexterity Required”.",
+      "Read the four resistances and Effective Hit Pool with each pair.",
+      "The amulet, Sun Drop, has an open suffix. The bench gives +(26-30) to Dexterity for 2 Chaos Orbs."
+     ],
+     "key": "Ghoul Fingers, but only after a repair, is the strongest answer. The gain: all weapons together go from {base.minion.all} to {g.minion.all}, which is {g.minion.all % base.minion.all}. Life goes from {base.life} to {g.life}. The loss: the pool falls by {g.effectiveHitPool % base.effectiveHitPool}, and chaos resistance goes from {base.resist.chaos}% to {g.resist.chaos}%. The repair: Dexterity is {g.dex}, and she needs {g.dexNeeded}. She misses {g.dexNeeded - g.dex}. The amulet has an open suffix, and the bench gives 26 to 30 Dexterity for 2 Chaos Orbs. A bad result of 26 is not enough. With 30 she has {r.dex}. Iron Hold also passes: she keeps them until an item with Dexterity drops, because {g.minion.all % base.minion.all} damage is a small gain. An answer that wears the new pair with {g.dex} Dexterity does not pass. A full answer has a gain, a loss and a repair. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what the game does and what PoB does. Name the requirement that breaks.",
+   "versions": [
+    {
+     "runs": {
+      "g": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "x": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "gemOff",
+         "Faster Attacks"
+        ],
+        [
+         "gemOff",
+         "Pierce"
+        ],
+        [
+         "gemOff",
+         "Chance to Poison"
+        ]
+       ]
+      }
+     },
+     "ask": "PoB shows more damage with the new gloves. Why can the better gloves make her weaker for one day in the game?",
+     "steps": [
+      "Wear Ghoul Fingers on the level 92 build.",
+      "In the Skills tab, open the group of the body armour.",
+      "Hold the pointer over Animate Weapon of Ranged Arms and its supports. Read how much Dexterity each one needs."
+     ],
+     "key": "The old gloves gave 40 Dexterity, and the new ones give none. So she has {g.dex}. Animate Weapon of Ranged Arms needs 94, Chance to Poison 96, Pierce 97 and Faster Attacks 111. PoB shows a red line, but it still counts all four gems. The game does not: a gem stops when its requirement breaks. Here the main skill itself stops, so she has no Animated Weapons at all. The gain of {g.minion.all % base.minion.all} in PoB becomes zero damage. The weakness lasts until she repairs Dexterity, and that can be one bench line. So the order matters: first the repair, then the gloves. A full answer says that a requirement breaks, and that PoB does not switch the gems off. An answer that names only the lost chaos resistance is not wrong, but it misses the reason that stops the build."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Name the slot for the ring. Give the attribute numbers for both slots, and one gain.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "one": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/practice/level-92.xml",
+         "Ring 2"
+        ]
+       ]
+      },
+      "two": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 2",
+         "builds/practice/level-92.xml",
+         "Ring 2"
+        ]
+       ]
+      }
+     },
+     "ask": "A level 70 Elementalist finds Twin Coil. It has life, Dexterity and chaos resistance. Does it replace Copper Coil in Ring 1 or Blue Loop in Ring 2?",
+     "steps": [
+      "Import the level 92 build of the Elementalist. Items tab: click Twin Coil. Press Ctrl+C.",
+      "Import her level 70 build to a new build. Items tab: press Ctrl+V. Save the item.",
+      "Wear it in Ring 1. Read Hit DPS, the pool, Strength and Dexterity.",
+      "Put Copper Coil back. Wear it in Ring 2, and read the same rows."
+     ],
+     "key": "Ring 1 is the strong answer. There Copper Coil leaves. The pool goes from {b.effectiveHitPool} to {one.effectiveHitPool}, life from {b.life} to {one.life}, and chaos resistance from {b.resist.chaos}% to {one.resist.chaos}%. Dexterity is {one.dex}, and she needs {one.dexNeeded}. Strength stays {one.str}, and she needs {one.strNeeded}. Nothing breaks. In Ring 2, Blue Loop leaves with its Strength. The pool is almost the same, {two.effectiveHitPool}, but Strength is {two.str} and she needs {two.strNeeded}. One gem stops. She also has {two.dex} Dexterity, far more than she needs. Hit DPS is {b.hitDps} in each case, so damage does not decide. Her skill deals the damage herself, so her sheet has no minion rows. The rule is the same: gain, loss, repair. A full answer chooses Ring 1 and names the Strength that Ring 2 loses.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Copy one new rare item from the game with Ctrl+C. Paste it in PoB before you wear it.",
+  "rule": "First her numbers, then the minion rows, then the repair."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot Ring 1"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Crafting Bench: +(26–30) to Dexterity costs 2 Chaos Orbs"
+  },
+  {
+   "number": "14",
+   "from": "builds/ssf/ssf-95.xml: the implicit modifier of Ghoul Fingers"
+  },
+  {
+   "number": "26",
+   "from": "poedb, Crafting Bench: +(26–30) to Dexterity, the lowest result"
+  },
+  {
+   "number": "30",
+   "from": "poedb, Crafting Bench: +(26–30) to Dexterity, the highest result"
+  },
+  {
+   "number": "40",
+   "from": "builds/ssf/ssf-92.xml: Iron Hold, +40 to Dexterity"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "80",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  },
+  {
+   "number": "94",
+   "from": "PoB, builds/ssf/ssf-92.xml: Animate Weapon of Ranged Arms needs 94 Dexterity"
+  },
+  {
+   "number": "96",
+   "from": "PoB, builds/ssf/ssf-92.xml: Chance to Poison needs 96 Dexterity"
+  },
+  {
+   "number": "97",
+   "from": "PoB, builds/ssf/ssf-92.xml: Pierce needs 97 Dexterity"
+  },
+  {
+   "number": "111",
+   "from": "PoB, builds/ssf/ssf-92.xml: Faster Attacks needs 111 Dexterity"
+  }
+ ],
+ "again": [
+  "Swap sheet"
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ItemsTab.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Classes/ItemsTab.lua"
+  },
+  {
+   "name": "PoB code: CalcPerform.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Modules/CalcPerform.lua"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "The file builds/README.md",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "pictures": [
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  },
+  {
+   "name": "Pierce",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
+   "alt": "The support gem Pierce"
+  },
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  }
+ ],
+ "terms": [],
+ "options": []
+}
