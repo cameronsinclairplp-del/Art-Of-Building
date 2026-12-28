@@ -10,14 +10,25 @@
   },
   "o": {
    "build": "builds/ssf/ssf-95.xml",
-   "do": []
+   "do": [
+    [
+     "config",
+     "multiplierPoisonOnEnemy",
+     8
+    ]
+   ]
   },
   "v": {
    "build": "builds/ssf/ssf-95.xml",
    "do": [
     [
+     "config",
+     "multiplierPoisonOnEnemy",
+     8
+    ],
+    [
      "gemOff",
-     "Vile Toxins"
+     "Pierce"
     ]
    ]
   },
@@ -25,12 +36,17 @@
    "build": "builds/ssf/ssf-95.xml",
    "do": [
     [
-     "gemOff",
-     "Vile Toxins"
+     "config",
+     "multiplierPoisonOnEnemy",
+     8
     ],
     [
      "gemOff",
      "Pierce"
+    ],
+    [
+     "gemOff",
+     "Vile Toxins"
     ]
    ]
   }
@@ -125,11 +141,12 @@
  "example": {
   "title": "Six, five and four links at level 95",
   "lines": [
+   "Set the enemy first: 8 poisons in “# of Poison on enemy”.",
    "Six links: all weapons deal {o.minion.all}.",
-   "Vile Toxins off leaves five: {v.minion.all}. That is {v.minion.all % o.minion.all} less.",
-   "Pierce off too leaves four: {t.minion.all}. That is {t.minion.all % o.minion.all} less than with six."
+   "Pierce off leaves five: {v.minion.all}. That is {v.minion.all % o.minion.all} less.",
+   "Vile Toxins off too leaves four: {t.minion.all}. That is {t.minion.all % o.minion.all} less than with six."
   ],
-  "result": "The last link holds the smallest part. The first links hold the build."
+  "result": "The last link can hold the smallest part, when the weakest gem sits in it. The first links hold the build."
  },
  "build": {
   "file": "builds/ssf/ssf-95.xml",
