@@ -180,7 +180,7 @@
  "example": {
   "title": "One gem level, early and late",
   "lines": [
-   "At level {a8.level}, Absolution goes from gem level {a7.minion.gemLevel} to {a8.minion.gemLevel}. One sentinel gets {a8.minion.hitDps % a7.minion.hitDps} more Hit DPS.",
+   "At level {a8.level}, Absolution goes from gem level {a7.minion.gemLevel} to {a8.minion.gemLevel}, with the level of her helmet. One sentinel gets {a8.minion.hitDps % a7.minion.hitDps} more Hit DPS.",
    "At level {w21.level}, Animate Weapon of Ranged Arms goes from gem level {w20.minion.gemLevel} to {w21.minion.gemLevel}.",
    "All her weapons together get only {w21.minion.all % w20.minion.all} more."
   ],
@@ -257,7 +257,8 @@
       "label": "Level of the gem"
      },
      "hint": "No item gives an extra level here. So the line has one number only.",
-     "why": "The gem works at level {now.gemLine}, and all of it comes from the gem. No item adds a level yet. Her helmet holds two linked sockets. So read two things on it first: the links, and the gem level that it gives."
+     "why": "The gem works at level {now.gemLine}, and all of it comes from the gem. No item adds a level yet. Her helmet holds two linked sockets. So read two things on it first: the links, and the gem level that it gives.",
+     "about": "Type the level in the line “Level” of the gem. That is the level that PoB uses for the minions."
     }
    ]
   },
@@ -318,7 +319,7 @@
       "label": "Hit DPS"
      },
      "hint": "The Hit DPS of one spirit was {o.minion.hitDps}. Untick the support gem only, not Summon Raging Spirit.",
-     "why": "The Hit DPS of one spirit falls from {o.minion.hitDps} to {now.minion.hitDps}. With poison, one spirit deals {now.minion.combinedDps} in place of {o.minion.combinedDps}. So this one link gives {o.minion.combinedDps % now.minion.combinedDps} more. A helmet without linked sockets has no place for this gem."
+     "why": "The Hit DPS of one spirit falls from {o.minion.hitDps} to {now.minion.hitDps}. With its burning and its poison, one spirit goes from {o.minion.combinedDps} to {now.minion.combinedDps}. So this one link gives {o.minion.combinedDps % now.minion.combinedDps} more. A helmet without linked sockets has no place for this gem."
     }
    ]
   },
