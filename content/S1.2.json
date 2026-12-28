@@ -162,10 +162,10 @@
   "title": "The weapons of level {s80.level}",
   "lines": [
    "One Animated Weapon has a Hit DPS of {s80.minion.hitDps}.",
-   "Its poison adds {s80.minion.poisonDps}. PoB shows both together as “Total DPS inc. Poison”: {s80.minion.combinedDps}.",
+   "Its poisons add {s80.minion.poisonDps}. PoB shows the sum as “Total DPS inc. Poison”: {s80.minion.combinedDps}.",
    "She has {s80.minion.limit} weapons at one time. All of them deal {s80.minion.all}."
   ],
-  "result": "First read one minion with its poison. Then multiply by the minion limit."
+  "result": "First read one minion with its poison. The row “Poison DPS” is one poison only, so do not use it. Then multiply by the minion limit."
  },
  "build": {
   "file": "builds/ssf/ssf-95.xml",
@@ -205,7 +205,7 @@
       "label": "Total DPS inc. Poison"
      },
      "hint": "Hit DPS leaves the poison out. Read the row whose name ends with “Poison”, and that has “Total DPS” in it.",
-     "why": "One weapon deals {now.minion.combinedDps}. Its hits are {now.minion.hitDps} of that, and its poison is {now.minion.poisonDps}. She has {now.minion.limit} weapons at one time, so all of them deal {now.minion.all}. Her own Hit DPS is {now.hitDps}, because she does not hit."
+     "why": "One weapon deals {now.minion.combinedDps}. Its hits are {now.minion.hitDps} of that, and all its poisons are {now.minion.poisonDps}. The row “Poison DPS” is lower, because it counts one poison only. She has {now.minion.limit} weapons at one time, so all of them deal {now.minion.all}. Her own Hit DPS is {now.hitDps}, because she does not hit."
     },
     {
      "runs": {
@@ -322,7 +322,7 @@
       "Multiply Total DPS inc. Poison by Active Minion Limit. Write it down.",
       "Set the Level of the gem to 19. Multiply the two numbers again.",
       "Set the Level back to 20, and the Quality to 0. Multiply once more.",
-      "Compare the two losses. Then ask what each part costs her."
+      "Compare the two losses. Levels need time. Quality needs Gemcutter’s Prisms, a currency that drops."
      ],
      "key": "All weapons deal {base.minion.all}. One gem level less: {l.minion.combinedDps} for one weapon and a limit of {l.minion.limit}, so {l.minion.all}, a loss of {l.minion.all % base.minion.all}. No quality: the same {q.minion.combinedDps} for one weapon and a limit of {q.minion.limit}, so {q.minion.all}, a loss of {q.minion.all % base.minion.all}. So the quality is worth a little more than the last level. The cost is different. A gem gets its levels by itself while she plays. Quality needs Gemcutter’s Prisms, and the gem stops at 20%. Both answers can pass. Quality first: it is the larger number, and she has the materials. Level first: it comes without materials, so she can keep the prisms for later. A full answer multiplies the damage of one weapon by the limit. An answer that reads only one weapon misses the quality, and does not pass."
     }
