@@ -433,11 +433,12 @@
   {
    "topic": "S3",
    "box": "poison",
-   "ask": "One weapon deals damage with its hits and with its poisons. Which row is larger?",
-   "about": "Compare two rows under “Minion:”. One is for the hits, and one is for the poisons.",
+   "ask": "One weapon deals damage with its hits and with its poisons. Which part is larger?",
+   "about": "Compare two parts of one weapon. The row “Poison DPS” shows only one poison, so it is not enough.",
    "steps": [
-    "Find “Minion:” on the left side of PoB.",
-    "Read the two rows above Total DPS inc. Poison."
+    "Find “Minion:” on the left side of PoB. Read Hit DPS and Total DPS inc. Poison.",
+    "Take Hit DPS away from the total. The rest is all her poisons.",
+    "Compare the rest with Hit DPS."
    ],
    "answer": {
     "rule": {
@@ -445,7 +446,7 @@
     },
     "choices": [
      {
-      "text": "Hit DPS",
+      "text": "The hits",
       "run": "base",
       "stat": "minion.hitDps"
      },
@@ -453,13 +454,13 @@
       "text": "They are the same"
      },
      {
-      "text": "Poison DPS",
+      "text": "All poisons together",
       "run": "base",
       "stat": "minion.poisonDps"
      }
     ]
    },
-   "hint": "In the two case studies before this one, the hits were larger. Read the rows again here.",
+   "hint": "Total DPS inc. Poison is the hits and all poisons. In the two case studies before this one, the hits were larger. Work it out again here.",
    "why": [
     {
      "text": "The poisons deal {base.minion.poisonDps}, and the hits deal {base.minion.hitDps}. So the poisons are {base.minion.poisonDps / base.minion.combinedDps|p} of one weapon."
@@ -967,7 +968,7 @@
   }
  ],
  "marking": {
-  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder, near the top twentieth for damage of the characters with this skill at level 95 or higher. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, Poison DPS {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, energy shield {base.energyShield}, effective hit pool {base.raw.TotalEHP}. Unique items: The Covenant, Darkness Enthroned, Aegis Aurora, Ashes of the Stars, Amanamu's Gaze and Rumi's Concoction. The guardian wears Kingmaker, Leer Cast, Zahndethus' Cassock, Asenath's Gentle Touch and Windscream. PoB is too high here: with her own item set one weapon deals {own.minion.combinedDps}.",
+  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder, near the top twentieth for damage of the characters with this skill at level 95 or higher. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, all poisons together {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, energy shield {base.energyShield}, effective hit pool {base.raw.TotalEHP}. Unique items: The Covenant, Darkness Enthroned, Aegis Aurora, Ashes of the Stars, Amanamu's Gaze and Rumi's Concoction. The guardian wears Kingmaker, Leer Cast, Zahndethus' Cassock, Asenath's Gentle Touch and Windscream. PoB is too high here: with her own item set one weapon deals {own.minion.combinedDps}.",
   "rules": [
    "Written 1 passes when it names one unique item with a reason why it is hard to get, says what only that item gives, and names one thing that the slot no longer gives and where she has it now. Ashes of the Stars and The Covenant are the two best answers. Darkness Enthroned passes too. An answer without the repair is half. An answer that calls an item hard only because it is strong is half.",
    "Written 2 passes when it has five upgrades, each with a gain from PoB and a source without trade, in an order with a reason. The order must look at the cost: an upgrade that must drop by luck cannot be the plan for this week. Kingmaker and Leer Cast for the guardian early is a strong order, because Leer Cast is a unique item of low level and Kingmaker has a vendor recipe. An answer that gives gains without sources is half. An answer that orders only by gain is half. It has no price.",
