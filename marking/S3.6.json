@@ -20,7 +20,7 @@
   ],
   [
    {
-    "key": "The guardian wears it, when its gem has a high level. On the guardian, all weapons go from 419,416 to 465,708: 11% more, and she loses nothing. On her, the damage is almost the same, 467,742, but her Effective Hit Pool falls from 95,162 to 75,134, and her cold resistance to 43%. So on her it costs too much. The stash is right while the gem is low: the guardian has 35,819 life with a gem of level 15, and 65,303 with level 20. The spell uses up the item, so she cannot take it back. Since version 3.26.0 a dead guardian keeps its items, but she cannot summon it again in that area. So a guardian that dies early gives nothing for the rest of the map. A full answer has the gain on the guardian, and it names the loss on her or the life of the guardian."
+    "key": "The guardian wears it, when its gem has a high level. On the guardian, all weapons go from 419,416 to 465,708: 11% more, and she loses nothing. On her, they go only to 425,405, because her own helmet has a minion gem level. PoB shows 467,742 at first: a guardian without its own item set wears her helmet too, and the line counts two times. Her Effective Hit Pool falls from 95,162 to 75,134, and her cold resistance to 43%. So on her it costs too much. The stash is right while the gem is low: the guardian has 35,819 life with a gem of level 15, and 65,303 with level 20. The spell uses up the item, so she cannot take it back. Since version 3.26.0 a dead guardian keeps its items, but she cannot summon it again in that area. So a guardian that dies early gives nothing for the rest of the map. A full answer has the gain on the guardian, and it names the loss on her or the life of the guardian."
    }
   ],
   [
@@ -2514,11 +2514,11 @@
    "hitDps": 0,
    "hitsPerSecond": 1.46667,
    "increased": {
-    "all": 126,
-    "chaos": 136,
-    "cold": 126,
-    "fire": 126,
-    "lightning": 126,
+    "all": 76,
+    "chaos": 86,
+    "cold": 76,
+    "fire": 76,
+    "lightning": 76,
     "own": {
      "chaos": 10,
      "cold": 0,
@@ -2526,7 +2526,7 @@
      "lightning": 0,
      "physical": 0
     },
-    "physical": 126
+    "physical": 76
    },
    "int": 184,
    "intNeeded": 183,
@@ -2547,11 +2547,11 @@
     "physical": 11854
    },
    "minion": {
-    "all": 467742,
-    "combinedDps": 31182.8,
+    "all": 425405,
+    "combinedDps": 28360.3,
     "energyShield": 7066,
     "gemLevel": 20,
-    "hitDps": 23693.5,
+    "hitDps": 21549.2,
     "hitsPerSecond": 3.855,
     "life": 17665,
     "lifeCostPerSecond": 57.2,
@@ -2559,7 +2559,7 @@
     "limit": 15,
     "name": "Animated Weapon",
     "poisonChance": 66,
-    "poisonDps": 7489.28,
+    "poisonDps": 6811.16,
     "poisonDuration": 2,
     "poisonStacks": 5.0886,
     "resist": {
@@ -2923,6 +2923,122 @@
    "resist": {
     "chaos": 52,
     "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 79,
+    "lightning": 78
+   },
+   "str": 214,
+   "strNeeded": 155
+  },
+  "q3v1/two": {
+   "attributes": {
+    "dex": [
+     149,
+     111
+    ],
+    "int": [
+     184,
+     183
+    ],
+    "str": [
+     214,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 149,
+   "dexNeeded": 111,
+   "effectiveHitPool": 75134.3,
+   "energyShield": 725,
+   "gem": {
+    "added": 210.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 20,
+    "own": 0,
+    "set": 19
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.46667,
+   "increased": {
+    "all": 126,
+    "chaos": 136,
+    "cold": 126,
+    "fire": 126,
+    "lightning": 126,
+    "own": {
+     "chaos": 10,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 126
+   },
+   "int": 184,
+   "intNeeded": 183,
+   "itemLevelNeeded": 70,
+   "level": 92,
+   "life": 6688,
+   "lifeUnreserved": 6688,
+   "lowestElementalMaxHit": 16705,
+   "lowestMaxHit": 11854,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 19308,
+    "cold": 16705,
+    "fire": 41762,
+    "lightning": 40092,
+    "physical": 11854
+   },
+   "minion": {
+    "all": 467742,
+    "combinedDps": 31182.8,
+    "energyShield": 7066,
+    "gemLevel": 20,
+    "hitDps": 23693.5,
+    "hitsPerSecond": 3.855,
+    "life": 17665,
+    "lifeCostPerSecond": 57.2,
+    "lifeRegenPerSecond": 187.3,
+    "limit": 15,
+    "name": "Animated Weapon",
+    "poisonChance": 66,
+    "poisonDps": 7489.28,
+    "poisonDuration": 2,
+    "poisonStacks": 5.0886,
+    "resist": {
+     "chaos": 20,
+     "cold": 83,
+     "fire": 83,
+     "lightning": 83
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 115,
+   "raw": [],
+   "resist": {
+    "chaos": 52,
+    "cold": 43,
     "fire": 79,
     "lightning": 78
    },
