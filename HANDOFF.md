@@ -39,7 +39,7 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 28 runs in the same session as step 29: six test learners, three at a time. Topics S0, S1 and S2 are at work. The repairs of the known faults 12 and 14 are done.
+Step 28 runs in the same session as step 29. docs/ssf-test-report.md has topic S0. The learners of S1, S2 and S3 are at work, and S4 and S5 wait. The repairs of S0 are done.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
