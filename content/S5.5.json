@@ -51,7 +51,7 @@
     [
      "setLine",
      "Jewel 26196",
-     "",
+     "additional Chaos Damage",
      "Minions have 13% chance to Poison Enemies on Hit"
     ]
    ]
@@ -95,7 +95,7 @@
       "say": "This is the build today."
      },
      {
-      "label": "Poison on three jewels",
+      "label": "Poison on two jewels",
       "build": "builds/ssf/ssf-92.xml",
       "do": [
        [
@@ -109,15 +109,9 @@
         "Jewel 61419",
         "chance to Taunt",
         "Minions have 13% chance to Poison Enemies on Hit"
-       ],
-       [
-        "setLine",
-        "Jewel 26196",
-        "",
-        "Minions have 13% chance to Poison Enemies on Hit"
        ]
       ],
-      "say": "Cost: three jewels from an Abyss, and Orbs of Alteration. She can start now."
+      "say": "Cost: two jewels from an Abyss, and Orbs of Alteration. She can start now."
      },
      {
       "label": "Two items for the guardian",
@@ -196,9 +190,9 @@
   "lines": [
    "Each new jewel with poison takes about {o.odds.tries|0} Orbs of Alteration.",
    "The first one brings all weapons from {base.minion.all} to {a.minion.all}. The second one brings them to {b.minion.all}.",
-   "The third one brings them to {c.minion.all}. It costs the same and gives less, because the chance goes over 100%."
+   "The third one must take the place of Dull Gaze, which gives chaos damage. Then they deal {c.minion.all}."
   ],
-  "result": "The third jewel can move down in the list, behind a different upgrade."
+  "result": "The third jewel costs the same and takes damage away. So two jewels are enough."
  },
  "build": {
   "file": "builds/ssf/ssf-92.xml",
@@ -276,10 +270,9 @@
      },
      "ask": "Which item of the level 95 build gives the level 92 build the most damage?",
      "steps": [
-      "Import the level 95 build. In the Items tab, copy the belt, its two jewels, the wand, the gloves and Ring 1 with Ctrl+C.",
-      "Import the level 92 build to a new build. Paste them with Ctrl+V.",
-      "Wear one. Read Total DPS inc. Poison. Then wear her own item again.",
-      "Do the same with the next one."
+      "Import the level 92 build. Click Compare, then “Import...”, and paste the code of the level 95 build.",
+      "Click Items there. “Equip” in a row puts that item on her. The belt has two more rows: “Belt Abyssal Socket”.",
+      "After each item, read Total DPS inc. Poison. Then choose her own item in the Items tab again."
      ],
      "answer": {
       "choices": [
@@ -354,10 +347,9 @@
      },
      "ask": "Which item of the level 95 build takes damage away from the level 92 build?",
      "steps": [
-      "Import the level 95 build. In the Items tab, copy the helmet, the wand, the gloves and the boots with Ctrl+C.",
-      "Import the level 92 build to a new build. Paste them with Ctrl+V.",
-      "Wear one. Read Total DPS inc. Poison. Then wear her own item again.",
-      "Do the same with the next one."
+      "Import the level 92 build. Click Compare, then “Import...”, and paste the code of the level 95 build.",
+      "Click Items there. “Equip” in a row puts that item on her. Test the helmet, the wand, the gloves and the boots.",
+      "After each item, read Total DPS inc. Poison. Then choose her own item in the Items tab again."
      ],
      "answer": {
       "choices": [
@@ -404,22 +396,35 @@
          "builds/ssf/ssf-95.xml"
         ]
        ]
+      },
+      "nd": {
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "gemOff",
+         "Despair"
+        ]
+       ]
       }
      },
      "ask": "Wear Ring 1 of the level 95 build, Honour Turn. What does Effective Hit Pool become?",
      "predict": "First write what you expect: does this ring open a hole?",
      "steps": [
       "Import the level 95 build. Items tab: click Honour Turn, and press Ctrl+C.",
-      "Import the level 92 build to a new build. Press Ctrl+V, save, and wear it in Ring 1.",
+      "Import the level 92 build to a new build. Press Ctrl+V, click “Add to build”, and wear it in Ring 1.",
       "Read Effective Hit Pool on the left side.",
-      "Read Dexterity, and look for a red line below it."
+      "Read Dexterity, and look for the row “Dexterity Required” below it."
      ],
      "answer": {
       "number": "now.effectiveHitPool",
       "label": "Effective Hit Pool"
      },
      "hint": "It was {base.effectiveHitPool}, and it rises. Check that Hollow Band is off, and that Violet Band is still in Ring 2.",
-     "why": "The pool goes from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool} more. Chaos resistance goes from {base.resist.chaos}% to {now.resist.chaos}%. But Dexterity falls from {base.dex} to {now.dex}, and she needs {now.dexNeeded}. So this upgrade has a second line in its cost: 2 Chaos Orbs for Dexterity at the bench. The list needs the whole cost.",
+     "why": "The pool goes from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool} more. Chaos resistance goes from {base.resist.chaos}% to {now.resist.chaos}%. But Dexterity falls from {base.dex} to {now.dex}, and she needs {now.dexNeeded}. So the cost has a second line: 2 Chaos Orbs for Dexterity at the bench. And Hollow Band has a socket with Despair in it. Honour Turn has none. Without Despair, all weapons deal {nd.minion.all} and not {base.minion.all}. So the curse needs a new socket first.",
      "builds": [
       "builds/ssf/ssf-95.xml"
      ]
@@ -445,7 +450,7 @@
      "predict": "First write what you expect: which line of the new boots does the work?",
      "steps": [
       "Import the level 92 build. Items tab: click Long Tread, and press Ctrl+C.",
-      "Import the level 80 build to a new build. Press Ctrl+V, save, and wear it.",
+      "Import the level 80 build to a new build. Press Ctrl+V, click “Add to build”, and wear it.",
       "Read Effective Hit Pool on the left side.",
       "Read Chaos Resistance too."
      ],
@@ -494,12 +499,6 @@
          "Jewel 61419",
          "chance to Taunt",
          "Minions have 13% chance to Poison Enemies on Hit"
-        ],
-        [
-         "setLine",
-         "Jewel 26196",
-         "",
-         "Minions have 13% chance to Poison Enemies on Hit"
         ]
        ]
       },
@@ -544,7 +543,7 @@
       "A jewel takes about {oj.odds.tries|0} orbs. The wand takes about {ow.odds.tries|0} for its gem level alone.",
       "Divide each gain by its orbs."
      ],
-     "key": "The jewels first. The wand gives the larger gain in one step: one weapon goes from {b.minion.combinedDps} to {w.minion.combinedDps}, which is {w.minion.combinedDps % b.minion.combinedDps}. But “+1 to Level of all Minion Skill Gems” alone takes about {ow.odds.tries|0} Orbs of Alteration. Her own wand has that line already. The gain of the new wand comes from 60% increased minion damage, which must come on top of it. So she can spend all 300 orbs and have no gain at all. One jewel with poison gives {a.minion.combinedDps % b.minion.combinedDps} for about {oj.odds.tries|0} orbs. For the same 300 orbs she can make three jewels on average. Then one weapon deals {c.minion.combinedDps}, which is {c.minion.combinedDps % b.minion.combinedDps}. The number of orbs is only an average, so she can be unlucky with a jewel too. But then she loses {oj.odds.tries|0} orbs and not all of them. The wand first can pass only with a reason. One example is a wand that has one of the two lines already. A full answer has both gains, both costs in orbs and the division. It has no price.",
+     "key": "The jewels first. The wand gives the larger gain in one step: one weapon goes from {b.minion.combinedDps} to {w.minion.combinedDps}, which is {w.minion.combinedDps % b.minion.combinedDps}. But “+1 to Level of all Minion Skill Gems” alone takes about {ow.odds.tries|0} Orbs of Alteration. Her own wand has that line already. The gain of the new wand comes from 60% increased minion damage, which must come on top of it. So she can spend all 300 orbs and have no gain at all. One jewel with poison gives {a.minion.combinedDps % b.minion.combinedDps} for about {oj.odds.tries|0} orbs. For the same 300 orbs she can make two such jewels on average, and she keeps the rest. Then one weapon deals {c.minion.combinedDps}, which is {c.minion.combinedDps % b.minion.combinedDps}. The number of orbs is only an average, so she can be unlucky with a jewel too. But then she loses {oj.odds.tries|0} orbs and not all of them. The wand first can pass only with a reason. One example is a wand that has one of the two lines already. A full answer has both gains, both costs in orbs and the division. It has no price.",
      "builds": [
       "builds/ssf/ssf-95.xml"
      ]
@@ -584,12 +583,6 @@
          "Minions have 13% chance to Poison Enemies on Hit"
         ],
         [
-         "setLine",
-         "Jewel 26196",
-         "",
-         "Minions have 13% chance to Poison Enemies on Hit"
-        ],
-        [
          "guardian",
          "Leer Cast, Festival Mask",
          "Dying Breath, Iron Staff"
@@ -608,12 +601,6 @@
          "setLine",
          "Jewel 61419",
          "chance to Taunt",
-         "Minions have 13% chance to Poison Enemies on Hit"
-        ],
-        [
-         "setLine",
-         "Jewel 26196",
-         "",
          "Minions have 13% chance to Poison Enemies on Hit"
         ],
         [
@@ -645,7 +632,7 @@
       "On the level 92 build, wear nothing new, but do the two cheapest upgrades together.",
       "Compare the two results."
      ],
-     "key": "Because a list is for what she can do next, and she cannot do “find The Covenant”. It drops when it drops. The Covenant alone brings all weapons from {b.minion.all} to {v.minion.all}. The three jewels and the two items for the guardian bring them to {s.minion.all}, and she can have both this week. If she waits for the robe, she plays all that time with {b.minion.all}. The stronger character then clears harder maps, and those maps bring more drops. So the cheap upgrades also bring the big one closer. A trade player has a wallet: any orb becomes any item, so the largest gain for the money comes first. She has a stash. Each material does only its own job, so the question is what these orbs can do. When the robe drops, it goes on at once, with its repairs. A full answer says that a drop cannot be planned, and gives one number for the cheap upgrades. An answer that keeps a white Spidersilk Robe and some Orbs of Chance ready is excellent."
+     "key": "Because a list is for what she can do next, and she cannot do “find The Covenant”. It drops when it drops. The Covenant alone brings all weapons from {b.minion.all} to {v.minion.all}. The two jewels and the two items for the guardian bring them to {s.minion.all}, and she can have both this week. If she waits for the robe, she plays all that time with {b.minion.all}. The stronger character then clears harder maps, and those maps bring more drops. So the cheap upgrades also bring the big one closer. A trade player has a wallet: any orb becomes any item, so the largest gain for the money comes first. She has a stash. Each material does only its own job, so the question is what these orbs can do. When the robe drops, it goes on at once, with its repairs. A full answer says that a drop cannot be planned, and gives one number for the cheap upgrades. An answer that keeps a white Spidersilk Robe and some Orbs of Chance ready is excellent."
     }
    ]
   },
@@ -706,11 +693,9 @@
        "build": "builds/practice/level-70.xml",
        "do": [
         [
-         "setLine",
+         "borrow",
          "Gloves",
-         "",
-         "Inflict Lightning Exposure on Hit, applying -11% to Lightning Resistance",
-         "implicit"
+         "builds/practice/level-92.xml"
         ],
         [
          "borrow",
@@ -728,10 +713,9 @@
      },
      "ask": "A level 70 Elementalist plays without trade. Her level 92 build shows where she wants to be. Which three item upgrades come first?",
      "steps": [
-      "Import both builds. Copy the gloves, Twin Coil, the body armour and the wand from level 92 to level 70.",
-      "Wear one at a time. Read Hit DPS, Effective Hit Pool and the red lines of the attributes.",
-      "For each gain, find the one line that does the work.",
-      "Write three upgrades with their source, the cheapest gain first."
+      "Import the level 70 build. In the Compare tab, import the code of the level 92 build. Click Items there.",
+      "“Equip” the gloves, Twin Coil, the body armour and the wand, one at a time. Read Hit DPS, Effective Hit Pool and the attributes.",
+      "For each gain, find the one line that does the work."
      ],
      "key": "A strong list has these three. One: the gloves. Hit DPS goes from {b.hitDps} to {g.hitDps}, which is {g.hitDps % b.hitDps}. One implicit modifier does all of it: “Inflict Lightning Exposure on Hit”. An Eldritch Ichor gives it, on gloves of item level 75 or higher. Her own pair has item level 68, so she needs a new rare pair from a map first. Two: a ring like Twin Coil in place of Copper Coil. The pool goes from {b.effectiveHitPool} to {r.effectiveHitPool}, and chaos resistance from {b.resist.chaos}% to {r.resist.chaos}%. A rare ring from the ground or an essence can do that. Three: the body armour. The pool goes to {a.effectiveHitPool}, and Hit DPS to {a.hitDps}. The defence comes from prefixes and resistances, and that is an essence craft on a Saintly Chainmail. All three together give {x.hitDps} Hit DPS and a pool of {x.effectiveHitPool}. The wand looks like the best item, with {w.hitDps}. But its base type, Prophecy Wand, asks for {w.intNeeded} Intelligence, and she has {w.int}. So it needs a repair first, and its gem level takes many Orbs of Alteration. Another order passes when each line has a gain, a source without trade and no broken requirement. A full answer has three such lines. It has no price.",
      "builds": [
@@ -841,6 +825,11 @@
    "name": "Darkness Enthroned",
    "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
    "alt": "The unique belt Darkness Enthroned"
+  },
+  {
+   "name": "Despair",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Despair.webp",
+   "alt": "The skill gem Despair"
   }
  ],
  "terms": [],
