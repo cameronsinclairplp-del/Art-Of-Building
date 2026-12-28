@@ -203,7 +203,7 @@
      "predict": "First write what you expect: how much damage goes, and how much life comes?",
      "steps": [
       "Import the level 92 build. In the Items tab, click Pit Strap in the item list. Press Ctrl+C.",
-      "Import the level 95 build to a new build. Items tab: press Ctrl+V. Save the belt, and wear it.",
+      "Import the level 95 build to a new build. Items tab: press Ctrl+V. Click “Add to build”, and wear it.",
       "Read Total DPS inc. Poison under “Minion:”."
      ],
      "answer": {
@@ -246,8 +246,8 @@
      "ask": "Wear Darkness Enthroned of the level 95 build with its two jewels. What does Total DPS inc. Poison become?",
      "predict": "First write what you expect: how much damage comes, and how much life goes?",
      "steps": [
-      "Import the level 95 build. In the Items tab, copy the belt and its two jewels with Ctrl+C.",
-      "Import the level 80 build to a new build. In the Items tab, paste the three items with Ctrl+V. Wear them.",
+      "Import the level 80 build. Click Compare, then “Import...”, and paste the code of the level 95 build.",
+      "Click Items there. In the row Belt, click “Equip”. Do the same in the two rows with “Belt Abyssal Socket”.",
       "Read Total DPS inc. Poison under “Minion:”."
      ],
      "answer": {
@@ -286,12 +286,6 @@
          "setLine",
          "Jewel 61419",
          "chance to Taunt",
-         "Minions have 13% chance to Poison Enemies on Hit"
-        ],
-        [
-         "setLine",
-         "Jewel 26196",
-         "",
          "Minions have 13% chance to Poison Enemies on Hit"
         ]
        ]
@@ -332,12 +326,6 @@
          "Minions have 13% chance to Poison Enemies on Hit"
         ],
         [
-         "setLine",
-         "Jewel 26196",
-         "",
-         "Minions have 13% chance to Poison Enemies on Hit"
-        ],
-        [
          "borrow",
          "Belt",
          "builds/ssf/ssf-95.xml"
@@ -370,12 +358,6 @@
          "Minions have 13% chance to Poison Enemies on Hit"
         ],
         [
-         "setLine",
-         "Jewel 26196",
-         "",
-         "Minions have 13% chance to Poison Enemies on Hit"
-        ],
-        [
          "borrow",
          "Belt",
          "builds/ssf/ssf-95.xml"
@@ -394,8 +376,8 @@
          "swapGem",
          "Chance to Poison",
          "Minion Damage",
-         20,
-         20
+         17,
+         0
         ]
        ]
       },
@@ -413,14 +395,14 @@
        ]
       }
      },
-     "ask": "Level 92: does she farm the Abyssal Liches for Darkness Enthroned, craft poison on three tree jewels, or keep all as it is?",
+     "ask": "Level 92: does she farm the Abyssal Liches for Darkness Enthroned, craft poison on two tree jewels, or keep all as it is?",
      "steps": [
       "Import the level 92 build. Read Total DPS inc. Poison.",
-      "On Cold Gaze, Still Gaze and Dull Gaze, choose the suffix “Minions have (10-15)% chance to Poison Enemies on Hit”. Read the damage.",
-      "Start again. Wear the belt of the level 95 build with its two jewels. Read the damage.",
+      "On Cold Gaze and Still Gaze, choose the suffix “Minions have (10-15)% chance to Poison Enemies on Hit”. Read the damage.",
+      "Start again. “Equip” the belt and its two jewels, as in the question before this one. Read the damage.",
       "Then do both. Is the gain the sum of the two?"
      ],
-     "key": "Craft first, and farm after that, is the strongest answer. All weapons deal {b.minion.all} now. With the poison line on three jewels, they deal {c.minion.all}: {c.minion.all % b.minion.all}. Each new jewel comes from an Abyss and takes about {cr.odds.tries|0} Orbs of Alteration. So she can start today. She gives up the taunt line on two jewels. With the belt and two good jewels, they deal {d.minion.all}: {d.minion.all % b.minion.all}. That is more, but nobody knows when a Lich drops the belt. The two gains do not add up. With both, she has {cd.minion.all}, because her chance to poison was at {c.minion.poisonChance}% already. So after the craft the belt looks weak. But then it opens a link: Minion Damage can take the place of the gem Chance to Poison. All weapons then deal {m.minion.all}, and the chance is still {m.minion.poisonChance}%. The farm first also passes, when she plays Abyss for its jewels anyway: the jewels drop there, and the belt is luck on top. Keep all as it is does not pass, because the craft is cheap. A full answer has a gain and a cost for two ways. It has no price.",
+     "key": "Craft first, and farm after that, is the strongest answer. All weapons deal {b.minion.all} now. With the poison line on two jewels, they deal {c.minion.all}: {c.minion.all % b.minion.all}. Each new jewel comes from an Abyss and takes about {cr.odds.tries|0} Orbs of Alteration. So she can start today. She gives up the taunt line on the two. With the belt and two good jewels, they deal {d.minion.all}: {d.minion.all % b.minion.all}. That is more, but nobody knows when a Lich drops the belt. The two gains do not add up. With both, she has {cd.minion.all}, the same as with the belt alone, because the chance stops at 100%. But then it opens a link: Minion Damage can take the place of the gem Chance to Poison. With the level and quality of the old gem, all weapons then deal {m.minion.all}, and the chance is {m.minion.poisonChance}%. The farm first also passes, when she plays Abyss for its jewels anyway: the jewels drop there, and the belt is luck on top. Keep all as it is does not pass, because the craft is cheap. A full answer has a gain and a cost for two ways. It has no price.",
      "builds": [
       "builds/ssf/ssf-95.xml"
      ]
