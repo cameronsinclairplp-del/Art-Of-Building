@@ -54,7 +54,7 @@ async function tryWord(page, say, see) {
   const press = {'a click': () => b.click(), 'the Enter key': async () => { await b.focus(); await page.keyboard.press('Enter'); }};
   for (const [how, act] of Object.entries(press)) {
     await act(); const open = await note.textContent({timeout: 3000}).catch(() => '');
-    if (!map.terms.some(x => t.startsWith(x.name.toLowerCase()) && open === `${x.name}: ${x.meaning}`)) say(`${how} on the word "${t}" opens "${open}"`);
+    if (!map.terms.some(x => t.replace(/^orbs of /, 'orb of ').startsWith(x.name.toLowerCase()) && open === `${x.name}: ${x.meaning}`)) say(`${how} on the word "${t}" opens "${open}"`);
     if (how === 'a click') await see('word');
     await act(); if (await note.count()) say(`a second time, ${how} does not close the word "${t}"`);
   }
