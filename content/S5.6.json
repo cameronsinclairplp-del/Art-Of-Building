@@ -1,0 +1,465 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S5.6",
+ "topic": "S5",
+ "title": "The same rules on another build",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "b": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "h": {
+   "do": [
+    [
+     "takeOff",
+     "Helmet"
+    ]
+   ]
+  },
+  "a": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "The rules do not belong to the Necromancer. They work for any build.",
+  "more": [
+   "Take one slot off at a time. The slot with the largest loss needs the first plan.",
+   "Give each piece a source: a drop, a vendor, the bench or a craft.",
+   "Count the materials. Then choose: craft now, farm first, or wear something else.",
+   "A build is good for SSF when no piece of it needs luck."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Which slot does this build plan first?",
+  "intro": "An Assassin with Ethereal Knives, at level 80. She has no minions. Take one slot off at a time, and look for the largest loss.",
+  "alt": "Five choices for the slots of an Ethereal Knives build. Two tiles show the Combined DPS and the Effective Hit Pool, with the slot on or off.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Slot",
+    "options": [
+     {
+      "label": "All on",
+      "build": "builds/practice/ethereal-knives.xml",
+      "do": [],
+      "say": "Both numbers of the whole build."
+     },
+     {
+      "label": "Weapon off",
+      "build": "builds/practice/ethereal-knives.xml",
+      "do": [
+       [
+        "takeOff",
+        "Weapon 1"
+       ]
+      ],
+      "say": "A caster keeps much of her damage in one item. That item needs the first plan."
+     },
+     {
+      "label": "Body armour off",
+      "build": "builds/practice/ethereal-knives.xml",
+      "do": [
+       [
+        "takeOff",
+        "Body Armour"
+       ]
+      ],
+      "say": "This slot holds the defence. It is the second plan."
+     },
+     {
+      "label": "Amulet off",
+      "build": "builds/practice/ethereal-knives.xml",
+      "do": [
+       [
+        "takeOff",
+        "Amulet"
+       ]
+      ],
+      "say": "A small loss in both numbers. A rare drop from the ground can fill this slot for a long time."
+     },
+     {
+      "label": "Helmet off",
+      "build": "builds/practice/ethereal-knives.xml",
+      "do": [
+       [
+        "takeOff",
+        "Helmet"
+       ]
+      ],
+      "say": "No damage goes, and some defence does."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Combined DPS",
+    "stat": "combinedDps"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "A need list for Righteous Fire",
+  "lines": [
+   "This Chieftain wears only rare items, so each piece can come without trade. He is level {base.level}.",
+   "Without the body armour, his Effective Hit Pool falls from {base.effectiveHitPool} to {b.effectiveHitPool}. Source: a map drop and one essence.",
+   "Without the helmet, it is {h.effectiveHitPool}. Without the amulet, it is {a.effectiveHitPool}. Source: any rare item from the ground."
+  ],
+  "result": "For defence, the body armour comes first. The weapon is for you to test."
+ },
+ "build": {
+  "file": "builds/practice/righteous-fire.xml",
+  "name": "Righteous Fire Chieftain, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the damage that is left without the weapon.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "o": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Void Sceptre",
+         75,
+         "Prefix",
+         "+1 to Level of all Fire Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the sceptre off. What does DoT DPS become?",
+     "steps": [
+      "In the Items tab, find the slot Weapon 1. Read the lines of the sceptre.",
+      "Choose “None” in that slot.",
+      "Read DoT DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.raw.TotalDotDPS",
+      "label": "DoT DPS"
+     },
+     "hint": "It was {base.combinedDps}. The slot Weapon 1 must show “None”.",
+     "why": "It falls from {base.combinedDps} to {now.combinedDps}: {now.combinedDps % base.combinedDps} less. So this one item goes on the list first. Its rare line is “+1 to Level of all Fire Spell Skill Gems”. On a white Void Sceptre of item level 75, that takes about {o.odds.tries|0} Orbs of Alteration. The method is the same as for the wand of the Necromancer. Only the word in the line is different."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      },
+      "x": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "o": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Void Sceptre",
+         75,
+         "Prefix",
+         "+1 to Level of all Lightning Spell Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Take the sceptre off. What does Hit DPS become?",
+     "steps": [
+      "In the Items tab, find the slot Weapon 1. Read the lines of the sceptre.",
+      "Choose “None” in that slot.",
+      "Read Hit DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {x.hitDps}. The slot Weapon 1 must show “None”.",
+     "why": "It falls from {x.hitDps} to {now.hitDps}: {now.hitDps % x.hitDps} less. So this one item goes on the list first. Its rare line is “+1 to Level of all Lightning Spell Skill Gems”. On a white Void Sceptre of item level 75, that takes about {o.odds.tries|0} Orbs of Alteration. The method is the same as for the wand of the Necromancer. Only the word in the line is different."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage with five links. That is the build before the player has the orbs for the sixth link.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "gemOff",
+         "Inspiration"
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Play this build with five links: switch Inspiration off. What does DoT DPS become?",
+     "predict": "First write what you expect: is the sixth link more or less than the sceptre?",
+     "steps": [
+      "In the Skills tab, click the group of the main skill. It has six links.",
+      "Untick Inspiration. Now she has the five links of a normal drop.",
+      "Read DoT DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.raw.TotalDotDPS",
+      "label": "DoT DPS"
+     },
+     "hint": "It was {base.combinedDps} with six links. Check that the sceptre is on again.",
+     "why": "It falls from {base.combinedDps} to {now.combinedDps}: {now.combinedDps % base.combinedDps} less. The sceptre holds {base.combinedDps - s.combinedDps}, and the sixth link holds {base.combinedDps - now.combinedDps}. So the sceptre comes before the link. The build works with five links, and that is what makes it a good choice for SSF. Six links cost 1,500 Orbs of Fusing at the bench, so they wait."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "gemOff",
+         "Arcane Surge"
+        ]
+       ]
+      },
+      "x": {
+       "build": "builds/practice/arc.xml",
+       "do": []
+      },
+      "s": {
+       "build": "builds/practice/arc.xml",
+       "do": [
+        [
+         "takeOff",
+         "Weapon 1"
+        ]
+       ]
+      }
+     },
+     "ask": "Play this build with five links: switch Arcane Surge off. What does Hit DPS become?",
+     "predict": "First write what you expect: is the sixth link more or less than the sceptre?",
+     "steps": [
+      "In the Skills tab, click the group of the main skill. It has six links.",
+      "Untick Arcane Surge. Now she has the five links of a normal drop.",
+      "Read Hit DPS on the left side."
+     ],
+     "answer": {
+      "number": "now.hitDps",
+      "label": "Hit DPS"
+     },
+     "hint": "It was {x.hitDps} with six links. Check that the sceptre is on again.",
+     "why": "It falls from {x.hitDps} to {now.hitDps}: {now.hitDps % x.hitDps} less. The sceptre holds {x.hitDps - s.hitDps}, and the sixth link holds {x.hitDps - now.hitDps}. So the sceptre comes before the link. But this link is worth a lot for a sixth link. Test each support gem before you leave one out. Six links cost 1,500 Orbs of Fusing at the bench, so they wait."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose a skill that you want to play. Name the piece with the weakest source.",
+   "guide": "My next SSF build is…, and the piece without a sure source is…",
+   "versions": [
+    {
+     "ask": "Which skill do you play in your next SSF league, and which of its pieces has no sure source?",
+     "steps": [
+      "Choose one skill. Take a build of this course or a guide that you like, and import it.",
+      "Take each unique item off, one at a time. Read the damage and the Effective Hit Pool.",
+      "Write a source beside each piece: a drop, a vendor, the bench or a craft.",
+      "Mark the piece that needs luck. Can a rare item stand in its place?"
+     ],
+     "key": "Every skill can pass. The answer needs three parts. One: a skill, and the build that was tested in PoB. Two: the piece without a sure source, with the number that the build loses without it. A unique item with no named boss is such a piece. So is a rare item with two rare lines at once. Three: what stands in its place until it comes, with its number. An example from this course: the Necromancer without The Covenant deals less than half of what she can deal later. But her rare body armour carries her through maps, so the build still works. A build that does nothing before one unique item drops is a poor choice for a first character. It can be a good second one, when the item lies in the stash already. An answer such as “everything is easy to get” does not pass without a test. A full answer has one number with the piece and one without it. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name the topic, and what in it was only an example. Then name one rule that stays.",
+   "versions": [
+    {
+     "ask": "The next build has no minions. Which topic of this section changes most for it, and what stays the same?",
+     "steps": [
+      "Think of the topics: SSF thinking, the story, first maps and the skill swap, craft projects, and this one.",
+      "For each topic, ask: was it a rule, or an example with minions?",
+      "Write one line that you would search for on a weapon of the new build."
+     ],
+     "key": "First maps and the skill swap changes most. The spectres, the Animate Guardian, the chance to poison and the number of weapons belong to one build. A Righteous Fire build has none of them. It asks for life and regeneration in their place. The craft projects change in their lines, and not in their steps. The helmet with minion gem levels becomes a sceptre with fire gem levels. Still she finds the base, checks the item level, counts the orbs, and chooses one of three. The story changes in its gems and quest rewards. SSF thinking does not change at all. The weakest number comes first, each item needs a source, and a material does its own job. Compare and decide stays too: gain, loss, repair, and gain for each material. Another topic can pass, when the answer says which part was an example. A full answer names one topic, one example that goes and one rule that stays."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write it as a table with one line for each stage. Any skill is right when every piece has a source.",
+   "versions": [
+    {
+     "runs": {
+      "s": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      },
+      "m": {
+       "build": "builds/ssf/ssf-70.xml",
+       "do": []
+      },
+      "w": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Convening Wand",
+         83,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "Choose a skill that you have never played. Plan it for SSF from level 1 to maps, without a single trade.",
+     "steps": [
+      "Write the levelling skill, and the quest or the vendor that gives its gem.",
+      "Write the real skill. List the pieces that must exist before the swap.",
+      "Write a need list for the story, for the first maps and for later maps. Each line has a source.",
+      "Write one craft project: base, item level, method and the count of materials."
+     ],
+     "key": "This is the outcome of the section. Mark five parts. One: the levelling skill has a gem that a quest or a vendor gives early. Two: the swap has a list of pieces, and not only a level. Three: there is a need list for each stage, and each line has a weak number, a repair and a source. Four: one craft project has a base, an item level, a method, and a count of materials. It ends with one of the three: craft now, farm first, or wear something else. Five: no line needs another player. The Necromancer of the section is an example. She plays Absolution through the story, up to {m.minion.all} damage from all minions at level {m.level}. She swaps to Animate Weapon of Ranged Arms at level {s.level}, when the gem, its supports and the first levels are there. Her craft project is a wand with minion gem levels: about {w.odds.tries|0} Orbs of Alteration on a Convening Wand of item level 83. A plan passes with four of the five parts. It is excellent when it says what happens if one piece never drops. A plan that needs trade, or a stage without a source, does not pass."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Save this plan. Read it before you make your next SSF character.",
+  "rule": "First the pieces with a sure source. Luck comes on top."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot Weapon 1, level 1, and +1 to Level of the gems"
+  },
+  {
+   "number": "75",
+   "from": "builds/practice/righteous-fire.xml and arc.xml: the item level of the sceptre"
+  },
+  {
+   "number": "80",
+   "from": "The level of the build"
+  },
+  {
+   "number": "83",
+   "from": "builds/ssf/ssf-92.xml: the item level of her wand"
+  },
+  {
+   "number": "1,500",
+   "from": "poedb, Crafting Bench: Six Linked Sockets, 1,500 Orbs of Fusing"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModItem.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModItem.lua"
+  },
+  {
+   "name": "poedb: Void Sceptre",
+   "url": "https://poedb.tw/us/Void_Sceptre"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "poedb: Orb of Alteration",
+   "url": "https://poedb.tw/us/Orb_of_Alteration"
+  },
+  {
+   "name": "The file builds/README.md",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  },
+  {
+   "name": "The file docs/SSF.md",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/docs/SSF.md"
+  }
+ ],
+ "pictures": [
+  {
+   "name": "Inspiration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ReducedManaCost.webp",
+   "alt": "The support gem Inspiration"
+  },
+  {
+   "name": "Arcane Surge",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/ArcaneSurge.webp",
+   "alt": "The support gem Arcane Surge"
+  },
+  {
+   "name": "Righteous Fire",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RighteousFire.webp",
+   "alt": "The skill gem Righteous Fire"
+  },
+  {
+   "name": "Ethereal Knives",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/EtherealKnives.webp",
+   "alt": "The skill gem Ethereal Knives"
+  },
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  }
+ ],
+ "terms": [],
+ "options": []
+}
