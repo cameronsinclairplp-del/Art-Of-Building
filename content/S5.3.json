@@ -34,8 +34,8 @@
      "swapGem",
      "Added Chaos Damage",
      "Faster Attacks",
-     20,
-     20
+     15,
+     0
     ]
    ]
   }
@@ -90,8 +90,8 @@
         "swapGem",
         "Added Chaos Damage",
         "Faster Attacks",
-        20,
-        20
+        15,
+        0
        ]
       ],
       "say": "The item brings Added Chaos Damage. So Faster Attacks can take the place of her own gem."
@@ -109,8 +109,8 @@
         "swapGem",
         "Added Chaos Damage",
         "Faster Attacks",
-        20,
-        20
+        15,
+        0
        ],
        [
         "setLine",
@@ -131,9 +131,9 @@
   "lines": [
    "Before, all her Animated Weapons together deal {a.minion.all}.",
    "Step one: they deal {c.minion.all}. The support on the item has Level 29, and her own gem had Level 15.",
-   "Step two: they deal {f.minion.all}. Her own Added Chaos Damage did nothing any more, because only the higher level counts."
+   "Step two: Faster Attacks, with the same Level 15, takes the place of her own Added Chaos Damage. They deal {f.minion.all}."
   ],
-  "result": "The second step costs one gem. A player who stops after step one leaves it out."
+  "result": "Her own gem did nothing any more, because only the higher level counts. A player who stops after step one leaves the free link out."
  },
  "build": {
   "file": "builds/ssf/ssf-92.xml",
@@ -351,7 +351,7 @@
          "setLine",
          "Amulet",
          "",
-         "+33% to Lightning Resistance"
+         "+16% to Fire and Lightning Resistances"
         ]
        ]
       },
@@ -396,7 +396,7 @@
       "Look at the sockets of Hollow Mail. What does the new robe need before the skill works in it?",
       "Open [poedb: The Covenant](https://poedb.tw/us/The_Covenant). Look for a boss that drops it."
      ],
-     "key": "Yes, and not today, is the strongest answer. The gain is the largest of this section: all weapons go from {b.minion.all} to {c.minion.all}, and to {m.minion.all} with the free link. Three things must be ready first. One: six links. The links stay in Hollow Mail, and the bench asks 1,500 Orbs of Fusing for six links on a new robe. Every socket takes every gem, but a socket in the colour of a gem adds 10% quality. With green sockets for her green gems, all weapons deal {g.minion.all}, and the lost weapon comes back. Two: lightning resistance. It falls from {b.resist.lightning}% to {c.resist.lightning}%, and one line on the amulet brings it back to {r.resist.lightning}%. Three: defence. The pool is still {r.effectiveHitPool} after that repair, from {b.effectiveHitPool}. The source is weak: poedb names no boss that drops it. So she cannot farm one place for it. An Orb of Chance on a white Spidersilk Robe can make it, or another unique robe. So she keeps every such robe and every Orb of Chance, and she collects the links in the meantime. No can pass too: a player who dies often does not give up {c.effectiveHitPool % b.effectiveHitPool} of the pool for damage. The guide of this build also wears The Jinxed Juju with it. That amulet would open a second hole: lightning resistance is {j.resist.lightning}% then. A full answer has the gain, one thing that must be ready and a source. It has no price."
+     "key": "Yes, and not today, is the strongest answer. The gain is the largest of this section: all weapons go from {b.minion.all} to {c.minion.all}, and to {m.minion.all} with the free link. Three things must be ready first. One: six links. The links stay in Hollow Mail, and the bench asks 1,500 Orbs of Fusing for six links on a new robe. Every socket takes every gem, but a socket in the colour of a gem adds 10% quality. With green sockets for her green gems, all weapons deal {g.minion.all}, and the lost weapon comes back. Two: lightning resistance. It falls from {b.resist.lightning}% to {c.resist.lightning}%, and the amulet has a lightning line already. The bench line “to Fire and Lightning Resistances” can go beside it. With 16% she has {r.resist.lightning}%. Three: defence. The pool is still {r.effectiveHitPool} after that repair, from {b.effectiveHitPool}. The source is weak: poedb names no boss that drops it. So she cannot farm one place for it. An Orb of Chance on a white Spidersilk Robe can make it, or another unique robe. So she keeps every such robe and every Orb of Chance, and she collects the links in the meantime. No can pass too: a player who dies often does not give up {c.effectiveHitPool % b.effectiveHitPool} of the pool for damage. The guide of this build also wears The Jinxed Juju with it. That amulet would open a second hole: lightning resistance is {j.resist.lightning}% then. A full answer has the gain, one thing that must be ready and a source. It has no price."
     }
    ]
   },
@@ -565,6 +565,10 @@
   {
    "number": "1,500",
    "from": "poedb, Crafting Bench: Six Linked Sockets, 1,500 Orbs of Fusing"
+  },
+  {
+   "number": "16",
+   "from": "poedb, Crafting Bench, and PoB src/Data/ModMaster.lua: +(13-16)% to Fire and Lightning Resistances"
   }
  ],
  "sources": [
