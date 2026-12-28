@@ -329,8 +329,8 @@
          "swapGem",
          "Chance to Poison",
          "Minion Damage",
-         20,
-         20
+         17,
+         0
         ]
        ]
       }
@@ -338,10 +338,10 @@
      "ask": "Her chance to poison is not at 100% yet. Does this link hold Chance to Poison or Minion Damage today?",
      "steps": [
       "Import the level 92 build. Read Total DPS inc. Poison and Total Life under “Minion:”.",
-      "Replace Chance to Poison with Minion Damage, Level 20 and Quality 20. Read them again.",
+      "Replace Chance to Poison with Minion Damage. Give it Level 17 and Quality 0, as the old gem has. Read them again.",
       "Calcs tab: tick “Show Minion Stats”. Read “Chance to Poison” in the two cases."
      ],
-     "key": "Both pass, with the right reason. In PoB, Minion Damage is a little better today: {m.minion.combinedDps} for one weapon, against {o.minion.combinedDps}. But the chance to poison falls from {o.minion.poisonChance}% to {m.minion.poisonChance}%. The life of one weapon falls from {o.minion.life} to {m.minion.life}, because this support gem takes minion life away. So she gives a quarter of the life of every weapon for {m.minion.combinedDps % o.minion.combinedDps} more damage. Keep Chance to Poison: that is the better choice for a player who cannot replace her weapons in the middle of a fight. Take Minion Damage: only when her weapons do not die, and when jewels give the chance. A full answer has the damage of both and names the loss of life or of chance. An answer with only “PoB shows more” is half of it."
+     "key": "Chance to Poison. With the same level and quality, Minion Damage gives one weapon {m.minion.combinedDps}, against {o.minion.combinedDps}. The chance to poison falls from {o.minion.poisonChance}% to {m.minion.poisonChance}%. The life of one weapon falls from {o.minion.life} to {m.minion.life}, because this support gem takes minion life away. So the link loses damage, and a quarter of the life of every weapon. The two damage numbers are close. So Minion Damage can come back later, when jewels bring the chance to 100% without the gem. A full answer has the damage of both, and it names the loss of life or of chance. An answer that chooses Minion Damage passes only when it gives the chance another source first. The two gems must have the same level and quality: a gem of level 20 against one of level 17 is no fair test."
     }
    ]
   },
@@ -523,6 +523,14 @@
   {
    "number": "106",
    "from": "The sum of 56 and 50"
+  },
+  {
+   "number": "17",
+   "from": "builds/ssf/ssf-92.xml: the level of Chance to Poison"
+  },
+  {
+   "number": "0",
+   "from": "builds/ssf/ssf-92.xml: the quality of Chance to Poison"
   }
  ],
  "terms": [
