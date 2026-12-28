@@ -1,0 +1,604 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S5.2",
+ "topic": "S5",
+ "title": "Darkness Enthroned against a rare belt",
+ "minutes": 30,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "t": {
+   "build": "builds/ssf/ssf-92.xml",
+   "do": []
+  },
+  "none": {
+   "do": [
+    [
+     "setLine",
+     "Belt",
+     "increased Effect of Socketed",
+     ""
+    ]
+   ]
+  },
+  "low": {
+   "do": [
+    [
+     "setLine",
+     "Belt",
+     "increased Effect of Socketed",
+     "50% increased Effect of Socketed Abyss Jewels"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "A unique item is worth the farm when it gives what no rare item can, and she can repair what it takes.",
+  "more": [
+   "Darkness Enthroned is a belt with two Abyssal Sockets. It makes their jewels stronger.",
+   "No rare belt has that line. That is what the farm is for.",
+   "But the belt has no life line and no resistance line.",
+   "So ask two questions: what does only this item give, and who repairs the rest?"
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Three belts at level 92",
+  "intro": "This Necromancer wears a rare Stygian Vise with one jewel. Try Darkness Enthroned with that same jewel, and then with two good jewels. Read what she gains and what she loses.",
+  "alt": "A table with the numbers of the level 92 build before and after a change of the belt. Below it stand three lists: what she gains, what she loses and what she must repair.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Belt",
+    "options": [
+     {
+      "label": "The rare belt, one jewel",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [],
+      "say": "Pit Strap has life and fire resistance, and one Abyssal Socket."
+     },
+     {
+      "label": "Darkness Enthroned, her one jewel",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "borrow",
+        "Belt",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "The second socket is empty. The gain is small, and life falls."
+     },
+     {
+      "label": "Darkness Enthroned, two good jewels",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "borrow",
+        "Belt",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 1",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 2",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "Now the belt has something to make stronger. The jewels are half of this item."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "The level 95 build and the roll of the belt",
+  "lines": [
+   "Her belt says “88% increased Effect of Socketed Abyss Jewels”. All weapons together deal {base.minion.all}.",
+   "The lowest roll is 50%. With that belt, they deal {low.minion.all}.",
+   "Without the line, the belt is only two sockets. They deal {none.minion.all}."
+  ],
+  "result": "The first belt that drops is good enough. She does not farm for a better roll."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-95.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Life on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Life",
+    "number": "base.life"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Type the life that PoB shows without the belt. Do not type the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      }
+     },
+     "ask": "Read the lines of Darkness Enthroned. Then take it off. What is her Life now?",
+     "steps": [
+      "Items tab: hold the pointer over the belt. Look for life or a resistance.",
+      "In the slot Belt, choose “None”.",
+      "Read Life on the left side."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Life"
+     },
+     "hint": "It was {base.life}. The slot Belt must show “None”.",
+     "why": "Life falls from {base.life} to {now.life}. The belt has no life line and no resistance line. The small loss comes from the two jewels, which leave with their sockets. They have life lines, and the belt makes those stronger too. A rare belt can give more than 100 life and a resistance. That is the loss that comes with this unique item."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "takeOff",
+         "Belt"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Read the lines of the rare belt, Ox Strap. Then take it off. What is her Life now?",
+     "steps": [
+      "Items tab: hold the pointer over the belt. Look for life or a resistance.",
+      "In the slot Belt, choose “None”.",
+      "Read Life on the left side."
+     ],
+     "answer": {
+      "number": "now.life",
+      "label": "Life"
+     },
+     "hint": "It was {b.life}. The slot Belt must show “None”.",
+     "why": "Life falls from {b.life} to {now.life}. The rare belt has life, Strength and fire resistance, and nothing for her minions. The damage does not move at all. Darkness Enthroned is the opposite: no life line and no resistance, but more damage. So the swap asks for a repair on her side."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the damage of one weapon with the other belt on. Then read her life too.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-92.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear the rare belt of the level 92 build, Pit Strap, with her jewel Whispering Stare in it. What does Total DPS inc. Poison become?",
+     "predict": "First write what you expect: how much damage goes, and how much life comes?",
+     "steps": [
+      "Import the level 92 build. In the Items tab, click Pit Strap in the item list. Press Ctrl+C.",
+      "Import the level 95 build to a new build. Items tab: press Ctrl+V. Save the belt, and wear it.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {base.minion.combinedDps}. The belt must be Pit Strap, with one jewel in it.",
+     "why": "One weapon falls from {base.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % base.minion.combinedDps}. The chance to poison falls from {base.minion.poisonChance}% to {now.minion.poisonChance}%. Life rises from {base.life} to {now.life}, and the pool from {base.effectiveHitPool} to {now.effectiveHitPool}. So the rare belt gives a little defence for a lot of damage. For this build, the unique item wins.",
+     "builds": [
+      "builds/ssf/ssf-92.xml"
+     ]
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear Darkness Enthroned of the level 95 build with its two jewels. What does Total DPS inc. Poison become?",
+     "predict": "First write what you expect: how much damage comes, and how much life goes?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, copy the belt and its two jewels with Ctrl+C.",
+      "Import the level 80 build to a new build. In the Items tab, paste the three items with Ctrl+V. Wear them.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {b.minion.combinedDps}. Both Abyssal Sockets of the belt must have a jewel.",
+     "why": "One weapon rises from {b.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % b.minion.combinedDps}. The chance to poison goes from {b.minion.poisonChance}% to {now.minion.poisonChance}%. Life falls from {b.life} to {now.life}. No rare belt can do this for her damage. For this build, the unique item wins, if she can get it.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose what she does first. Name the gain and the cost of two of the three.",
+   "guide": "First she…, because it gives… and costs…. Then…",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": []
+      },
+      "c": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "d": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "cd": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "m": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "swapGem",
+         "Chance to Poison",
+         "Minion Damage",
+         20,
+         20
+        ]
+       ]
+      },
+      "cr": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      }
+     },
+     "ask": "Level 92: does she farm the Abyssal Liches for Darkness Enthroned, craft poison on three tree jewels, or keep all as it is?",
+     "steps": [
+      "Import the level 92 build. Read Total DPS inc. Poison.",
+      "On Cold Gaze, Still Gaze and Dull Gaze, choose the suffix “Minions have (10-15)% chance to Poison Enemies on Hit”. Read the damage.",
+      "Start again. Wear the belt of the level 95 build with its two jewels. Read the damage.",
+      "Then do both. Is the gain the sum of the two?"
+     ],
+     "key": "Craft first, and farm after that, is the strongest answer. All weapons deal {b.minion.all} now. With the poison line on three jewels, they deal {c.minion.all}: {c.minion.all % b.minion.all}. Each new jewel comes from an Abyss and takes about {cr.odds.tries|0} Orbs of Alteration. So she can start today. She gives up the taunt line on two jewels. With the belt and two good jewels, they deal {d.minion.all}: {d.minion.all % b.minion.all}. That is more, but nobody knows when a Lich drops the belt. The two gains do not add up. With both, she has {cd.minion.all}, because her chance to poison was at {c.minion.poisonChance}% already. So after the craft the belt looks weak. But then it opens a link: Minion Damage can take the place of the gem Chance to Poison. All weapons then deal {m.minion.all}, and the chance is still {m.minion.poisonChance}%. The farm first also passes, when she plays Abyss for its jewels anyway: the jewels drop there, and the belt is luck on top. Keep all as it is does not pass, because the craft is cheap. A full answer has a gain and a cost for two ways. It has no price.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Name two slots and the lines on them. Say what they repair.",
+   "versions": [
+    {
+     "runs": {
+      "g": {
+       "do": [
+        [
+         "takeOff",
+         "Gloves"
+        ]
+       ]
+      },
+      "o": {
+       "do": [
+        [
+         "takeOff",
+         "Body Armour"
+        ]
+       ]
+      }
+     },
+     "ask": "Her belt gives no life line and no resistance. How does the level 95 build still have good life and resistances?",
+     "steps": [
+      "In the Items tab, hold the pointer over the gloves, the body armour, the boots and the amulet.",
+      "Write down each line with life or an elemental resistance.",
+      "Take the gloves off, and read Life. Then wear them again."
+     ],
+     "key": "Other slots carry the lines that a rare belt would give. Her gloves have 126 life and three elemental resistances. Without them, Life falls from {base.life} to {g.life}. Her body armour has 126 life and 41% fire resistance. Without it, fire resistance is {o.resist.fire}%. The boots have 112 life and cold resistance, and the amulet has a little of all elemental resistances. Purity of Elements gives resistances too. So her life is {base.life}, and the three elemental resistances stand at their caps, with a belt that helps with none of it. That is the second question of this lesson: who repairs what the item takes? She had strong gloves and a strong body armour first. Then the unique belt was free. With weak rare items, the same belt would open a hole. A full answer names two slots with their lines, and says that they must come before the belt."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Answer yes or no, with one gain and two losses in numbers.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "unique",
+         "Ring 1",
+         "Berek's Grip, Two-Stone Ring"
+        ]
+       ]
+      }
+     },
+     "ask": "A level 70 Elementalist with lightning spells wears the rare ring Copper Coil. Is the unique ring Berek's Grip worth a farm for her?",
+     "steps": [
+      "Import the build. Read Hit DPS, Life and Dexterity.",
+      "In the Items tab, find Berek's Grip in the list of unique items. Hold Ctrl and click it.",
+      "Check that it is in Ring 1. Read the three numbers again.",
+      "Which line of the ring can no rare ring have? Does she need it?"
+     ],
+     "key": "No. Hit DPS goes from {b.hitDps} to {g.hitDps}: {g.hitDps % b.hitDps}. Life falls from {b.life} to {g.life}. Dexterity falls from {b.dex} to {g.dex}, and she needs {g.dexNeeded}, so some of her gems stop. The first question: what does only this ring give? Leech of life against shocked enemies, and leech of energy shield against frozen enemies. That can help, but it does not repair a weak number of hers today. The second question: who repairs what it takes? Nobody yet, because Copper Coil holds the Dexterity. So the ring fails both questions, and she does not farm for it. If it drops, she keeps it in the stash for a build with free Dexterity. A yes can pass only when the answer names the leech as the need, and a slot that repairs the Dexterity. A full answer has the small gain, the two losses and the word no. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Think of one unique item that you want. Write what only that item gives.",
+  "rule": "If a rare item can give it, do not farm for the unique item."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot Ring 1"
+  },
+  {
+   "number": "10",
+   "from": "poedb, Ghastly Eye Jewel: the lowest roll of the suffix"
+  },
+  {
+   "number": "15",
+   "from": "poedb, Ghastly Eye Jewel: the highest roll of the suffix"
+  },
+  {
+   "number": "41",
+   "from": "builds/ssf/ssf-95.xml: the body armour, +41% to Fire Resistance"
+  },
+  {
+   "number": "50",
+   "from": "poedb, Darkness Enthroned: (50–100)% increased Effect of Socketed Abyss Jewels"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "80",
+   "from": "The level of the build"
+  },
+  {
+   "number": "88",
+   "from": "builds/ssf/ssf-95.xml: the line of the belt"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  },
+  {
+   "number": "100",
+   "from": "builds/ssf/ssf-92.xml: the belt Pit Strap has +107 to maximum Life"
+  },
+  {
+   "number": "112",
+   "from": "builds/ssf/ssf-95.xml: the life line of the boots"
+  },
+  {
+   "number": "126",
+   "from": "builds/ssf/ssf-95.xml: the life line of the gloves and of the body armour"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  },
+  {
+   "name": "poedb: Ghastly Eye Jewel",
+   "url": "https://poedb.tw/us/Ghastly_Eye_Jewel"
+  },
+  {
+   "name": "poedb: Berek's Grip",
+   "url": "https://poedb.tw/us/Bereks_Grip"
+  },
+  {
+   "name": "PoB code: belt.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/belt.lua"
+  },
+  {
+   "name": "The file builds/README.md",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "pictures": [
+  {
+   "name": "Chance to Poison",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/LesserPoison.webp",
+   "alt": "The support gem Chance to Poison"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+   "alt": "The unique belt Darkness Enthroned"
+  },
+  {
+   "name": "Berek's Grip",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Rings/BereksGrip.webp",
+   "alt": "The unique ring Berek's Grip"
+  }
+ ],
+ "terms": [],
+ "options": []
+}
