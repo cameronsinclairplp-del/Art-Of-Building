@@ -394,9 +394,9 @@
      "ask": "She is level 80. A white Bone Helmet of item level 73 dropped. Does she craft it now, farm first, or keep her helmet?",
      "steps": [
       "Open [the emulator: Bone Helmet, item level 73](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6Im5vcm1hbCIsImlmIjpbXSwiaXAiOltdLCJlIjpbXSwicCI6e30sImRpIjpbXSwiaWciOjAsIm1zIjowLCJmIjpbImEiXSwicHQiOm51bGwsImlkIjpudWxsfQ%3D%3D). Use an Orb of Transmutation on the item once.",
-      "Use Orbs of Alteration until the prefix comes. Count your clicks.",
+      "Use Orbs of Alteration until the prefix comes. Count your clicks, and stop after 30.",
       "Use a Regal Orb. Look at the line that it adds.",
-      "Compare your count with the average of question 1. Then take the gain from question 2."
+      "Take the average of question 1 for the cost, and the gain from question 2."
      ],
      "key": "The cost: {alt.odds.tries|0} Orbs of Alteration on average for the prefix, then one Regal Orb and one bench line. When this lesson was written, the calculator gave 1 out of 264 tries. The bench line “+(21-25) to Intelligence” costs 2 Orbs of Alchemy, and its recipe lies in The Western Forest. His own count from the emulator is random, so it can be far from the average. The gain: one Animated Weapon goes from {base.minion.combinedDps} to {bone.minion.combinedDps}, which is {bone.minion.combinedDps % base.minion.combinedDps} more. Her helmet has the same prefix already, so only the base type gives something new. Each of the three can be right. Craft now: she has the orbs, and no cheaper need is open. Farm first: she has too few orbs, so the white helmet waits in her stash. Keep her helmet: the gain is small, and the wand or the jewels need the same orbs. A new character on an Iron Hat of item level 14 pays only {low.odds.tries|0} orbs for the same prefix. A full answer names the cost in orbs, the gain in PoB and one of the three. It has no price."
     }
@@ -437,8 +437,8 @@
      "steps": [
       "Open [the calculator with the Chaos Orb](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C5%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6InJhcmUiLCJpZiI6W10sImlwIjpbXSwiZSI6W10sInAiOnt9LCJkaSI6W10sImlnIjowLCJtcyI6MCwiZiI6WyJhIl0sInB0IjpudWxsLCJpZCI6bnVsbH0%3D&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read “Success chance”.",
       "Open [the calculator with the Orb of Alteration](https://beta.craftofexile.com/?game=poe1&group=9&class=73&item=1107&method=0%2C1%2C0&flags=&details=eyJpIjoiTWV0YWRhdGEvSXRlbXMvQXJtb3Vycy9IZWxtZXRzL0hlbG1ldEF0bGFzMSIsIm0iOltdLCJucyI6MCwicyI6W10sInEiOm51bGwsInF0IjpudWxsLCJsIjo3MywiciI6Im1hZ2ljIiwiaWYiOltdLCJpcCI6W10sImUiOltdLCJwIjp7fSwiZGkiOltdLCJpZyI6MCwibXMiOjAsImYiOlsiYSJdLCJwdCI6bnVsbCwiaWQiOm51bGx9&reqs=W3sidCI6ImFuZCIsIm0iOm51bGwsImUiOlt7ImkiOiI5NDUiLCJ0IjpudWxsLCJiIjp0cnVlLCJzIjpudWxsfV19XQ%3D%3D). Read it there too.",
-      "Count the lines that a magic item can have. Then count the lines of a rare item.",
-      "Think of the last two steps of the craft: the Regal Orb and the bench."
+      "A Chaos Orb gives a rare item all new lines. Count the lines that a magic item and a rare item can have.",
+      "Think of the Regal Orb and the bench at the end of the craft."
      ],
      "key": "A Chaos Orb needs {ch.odds.tries|0} tries on average, and an Orb of Alteration needs {alt.odds.tries|0}. The first reason is the room on the item. A magic item has one prefix and one suffix at most. So after the Regal Orb there is still room for the bench line. A Chaos Orb fills a rare item with four to six lines at once. The prefix can come with three bad lines, and the item can be full. The second reason is the stock. The two orbs are two different currencies, and a count of one says nothing about the other. She must look at her own stash: how many of each does she have, and what else needs them? A full answer names the open room for the bench, or the control over the other lines. It also says that the two counts are different orbs. An answer that uses Chaos Orbs is right too, when her stash has many of them and she accepts the lines that come."
     }
