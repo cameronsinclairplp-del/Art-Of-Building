@@ -1,0 +1,638 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S5.3",
+ "topic": "S5",
+ "title": "The Covenant: a unique item that changes the build",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "a": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": []
+  },
+  "c": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": [
+    [
+     "unique",
+     "Body Armour",
+     "The Covenant, Spidersilk Robe"
+    ]
+   ]
+  },
+  "f": {
+   "build": "builds/ssf/ssf-80.xml",
+   "do": [
+    [
+     "unique",
+     "Body Armour",
+     "The Covenant, Spidersilk Robe"
+    ],
+    [
+     "swapGem",
+     "Added Chaos Damage",
+     "Faster Attacks",
+     20,
+     20
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Some unique items change how the build works. Count the whole change, one step at a time.",
+  "more": [
+   "Step one: wear the item, and read what it gives and what it takes.",
+   "Step two: use what it opens. The Covenant gives a support to its gems, so one link is free.",
+   "Step three: repair the hole that the old item leaves.",
+   "Read the swap sheet after each step. The first step alone can look like a bad swap."
+  ]
+ },
+ "diagram": {
+  "view": "sheet",
+  "title": "Three steps at level 80",
+  "intro": "This Necromancer has Hollow Mail, a rare body armour. Go through the steps from left to right. After each step, read the lists below the table.",
+  "alt": "A table with the numbers of the level 80 build before and after each step. Below it stand three lists: what she gains, what she loses and what she must repair.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Step",
+    "options": [
+     {
+      "label": "Before",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [],
+      "say": "Hollow Mail gives armour, energy shield, and cold and lightning resistance."
+     },
+     {
+      "label": "1. Wear it",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "unique",
+        "Body Armour",
+        "The Covenant, Spidersilk Robe"
+       ]
+      ],
+      "say": "The damage jumps. The pool falls, and cold resistance opens a hole."
+     },
+     {
+      "label": "2. Use the free link",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "unique",
+        "Body Armour",
+        "The Covenant, Spidersilk Robe"
+       ],
+       [
+        "swapGem",
+        "Added Chaos Damage",
+        "Faster Attacks",
+        20,
+        20
+       ]
+      ],
+      "say": "The item brings Added Chaos Damage. So Faster Attacks can take the place of her own gem."
+     },
+     {
+      "label": "3. Repair",
+      "build": "builds/ssf/ssf-80.xml",
+      "do": [
+       [
+        "unique",
+        "Body Armour",
+        "The Covenant, Spidersilk Robe"
+       ],
+       [
+        "swapGem",
+        "Added Chaos Damage",
+        "Faster Attacks",
+        20,
+        20
+       ],
+       [
+        "setLine",
+        "Ring 1",
+        "",
+        "+33% to Cold Resistance"
+       ]
+      ],
+      "say": "One line of cold resistance on a ring closes the hole. The pool comes back in part."
+     }
+    ]
+   }
+  ],
+  "show": []
+ },
+ "example": {
+  "title": "What the three steps did",
+  "lines": [
+   "Before, all her Animated Weapons together deal {a.minion.all}.",
+   "Step one: they deal {c.minion.all}. The support on the item has Level 29, and her own gem had Level 15.",
+   "Step two: they deal {f.minion.all}. Her own Added Chaos Damage did nothing any more, because only the higher level counts."
+  ],
+  "result": "The second step costs one gem. A player who stops after step one leaves it out."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "This is step one. Type what is left of the pool, and not the difference.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear The Covenant. What does her Effective Hit Pool become?",
+     "steps": [
+      "In the Items tab, find The Covenant in the list of unique items at the right. Hold Ctrl and click it.",
+      "Read Effective Hit Pool on the left side.",
+      "Read the four resistances too, and Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {base.effectiveHitPool}, and it falls. The slot Body Armour must show The Covenant.",
+     "why": "The pool falls from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool}. The armour of Hollow Mail is gone, and lightning resistance falls from {base.resist.lightning}% to {now.resist.lightning}%. On the other side, one weapon rises from {base.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % base.minion.combinedDps}. She has {now.minion.limit} weapons now, from {base.minion.limit}, because a robe from the list has only blue sockets. Step one shows a large gain and a large loss."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear The Covenant. What does her Effective Hit Pool become?",
+     "steps": [
+      "In the Items tab, find The Covenant in the list of unique items at the right. Hold Ctrl and click it.",
+      "Read Effective Hit Pool on the left side.",
+      "Read the four resistances too, and Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {b.effectiveHitPool}, and it falls. The slot Body Armour must show The Covenant.",
+     "why": "The pool falls from {b.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % b.effectiveHitPool}. Her rare body armour was better here, so she loses more than at level 92. Fire resistance falls from {b.resist.fire}% to {now.resist.fire}%. On the other side, one weapon rises from {b.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % b.minion.combinedDps}. A better rare item makes the same unique item cost more."
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "This is step two, with The Covenant on. Type the damage of one weapon after the gem change.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "swapGem",
+         "Added Chaos Damage",
+         "Minion Damage"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ]
+       ]
+      }
+     },
+     "ask": "The Covenant brings Added Chaos Damage. Put Minion Damage in place of her own Added Chaos Damage. What does Total DPS inc. Poison become?",
+     "predict": "First write what you expect: does the loss of her own gem cost any damage?",
+     "steps": [
+      "Wear The Covenant. Then open the Skills tab, and click the group with Animate Weapon of Ranged Arms.",
+      "Replace Added Chaos Damage with Minion Damage. Set its Level to 17 and its Quality to 0, as before.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {c.minion.combinedDps} with The Covenant alone. Check the Level of the new gem.",
+     "why": "One weapon goes from {c.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % c.minion.combinedDps} more. Her own gem gave nothing, because the item brings the same support with Level 29. So this gain has no loss of damage behind it. But Minion Damage takes minion life: one weapon has {now.minion.life}, from {c.minion.life}. And the skill costs more life each second."
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "swapGem",
+         "Added Chaos Damage",
+         "Minion Damage"
+        ]
+       ]
+      },
+      "c": {
+       "build": "builds/ssf/ssf-95.xml",
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ]
+       ]
+      }
+     },
+     "ask": "The Covenant brings Added Chaos Damage. Put Minion Damage in place of her own Added Chaos Damage. What does Total DPS inc. Poison become?",
+     "predict": "First write what you expect: does the loss of her own gem cost any damage?",
+     "steps": [
+      "Wear The Covenant. Then open the Skills tab, and click the group with Animate Weapon of Ranged Arms.",
+      "Replace Added Chaos Damage with Minion Damage. Set its Level to 18 and its Quality to 20, as before.",
+      "Read Total DPS inc. Poison under “Minion:”."
+     ],
+     "answer": {
+      "number": "now.minion.combinedDps",
+      "label": "Total DPS inc. Poison"
+     },
+     "hint": "It was {c.minion.combinedDps} with The Covenant alone. Check the Level and the Quality of the new gem.",
+     "why": "One weapon goes from {c.minion.combinedDps} to {now.minion.combinedDps}: {now.minion.combinedDps % c.minion.combinedDps} more. Her own gem gave nothing, because the item brings the same support with Level 29. So this gain has no loss of damage behind it. But Minion Damage takes minion life: one weapon has {now.minion.life}, from {c.minion.life}. So her weapons die sooner."
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Choose yes or no for her today. Name what must be ready before she can wear it.",
+   "guide": "She farms or does not farm for The Covenant now, because… First she needs…",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": []
+      },
+      "c": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ]
+       ]
+      },
+      "m": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "swapGem",
+         "Added Chaos Damage",
+         "Minion Damage"
+        ]
+       ]
+      },
+      "r": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "swapGem",
+         "Added Chaos Damage",
+         "Minion Damage"
+        ],
+        [
+         "setLine",
+         "Amulet",
+         "",
+         "+33% to Lightning Resistance"
+        ]
+       ]
+      },
+      "g": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "swapGem",
+         "Added Chaos Damage",
+         "Minion Damage"
+        ],
+        [
+         "sockets",
+         "Body Armour",
+         "G-G-B-G-G-B"
+        ]
+       ]
+      },
+      "j": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "unique",
+         "Amulet",
+         "The Jinxed Juju, Citrine Amulet"
+        ]
+       ]
+      }
+     },
+     "ask": "Is The Covenant worth a farm for the level 92 build? What must be ready first?",
+     "steps": [
+      "Do step one and step two on the level 92 build. Write each gain and each loss.",
+      "Look for the slot that can give the lost lightning resistance.",
+      "Look at the sockets of Hollow Mail. What does the new robe need before the skill works in it?",
+      "Open [poedb: The Covenant](https://poedb.tw/us/The_Covenant). Look for a boss that drops it."
+     ],
+     "key": "Yes, and not today, is the strongest answer. The gain is the largest of this section: all weapons go from {b.minion.all} to {c.minion.all}, and to {m.minion.all} with the free link. Three things must be ready first. One: six links. The links stay in Hollow Mail, and the bench asks 1,500 Orbs of Fusing for six links on a new robe. Every socket takes every gem, but a socket in the colour of a gem adds 10% quality. With green sockets for her green gems, all weapons deal {g.minion.all}, and the lost weapon comes back. Two: lightning resistance. It falls from {b.resist.lightning}% to {c.resist.lightning}%, and one line on the amulet brings it back to {r.resist.lightning}%. Three: defence. The pool is still {r.effectiveHitPool} after that repair, from {b.effectiveHitPool}. The source is weak: poedb names no boss that drops it. So she cannot farm one place for it. An Orb of Chance on a white Spidersilk Robe can make it, or another unique robe. So she keeps every such robe and every Orb of Chance, and she collects the links in the meantime. No can pass too: a player who dies often does not give up {c.effectiveHitPool % b.effectiveHitPool} of the pool for damage. The guide of this build also wears The Jinxed Juju with it. That amulet would open a second hole: lightning resistance is {j.resist.lightning}% then. A full answer has the gain, one thing that must be ready and a source. It has no price."
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Use the mana cost and the mana that comes back. Then name what pays for the skill instead.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": []
+      },
+      "x": {
+       "do": [
+        [
+         "click",
+         "Blood Magic"
+        ]
+       ]
+      },
+      "cx": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ],
+        [
+         "click",
+         "Blood Magic"
+        ]
+       ]
+      }
+     },
+     "ask": "She has Blood Magic on her tree before she owns The Covenant. Why does she take it with a rare body armour?",
+     "steps": [
+      "In the Tree tab, type Blood Magic in the search box. Hold the pointer over it, and read it.",
+      "Click it, so that it is off. Read Mana Cost per second and Mana Regen under the numbers of the skill.",
+      "Compare the two. Then click it again."
+     ],
+     "key": "Blood Magic is a keystone on the passive tree. It takes away all mana, and her skills cost life instead. Without it, Animate Weapon of Ranged Arms costs {x.manaCostPerSecond} mana each second while she casts, and only {x.manaRegenPerSecond} comes back. So her mana is gone after a few seconds. With the keystone, the skill costs life. She has {b.life} life, and {b.minion.lifeRegenPerSecond|0} comes back each second, so she can pay. The keystone also gives more maximum life: without it she has {x.life}. The Covenant does not do the same thing. Its line says that skills gain a base life cost on top. So without the keystone, she would pay life and mana together, and her mana would still run out. With the keystone, the line of the robe costs her nothing new. That is why the robe fits this tree. A full answer has the two mana numbers, and says that life pays now. It is excellent when it also says that the robe alone does not solve her mana."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Use the same three steps for a different item. Name what she needs at each step.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-92.xml",
+       "do": []
+      },
+      "m": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ]
+       ]
+      },
+      "a": {
+       "build": "builds/practice/level-92.xml",
+       "do": [
+        [
+         "unique",
+         "Belt",
+         "Mageblood, Heavy Belt"
+        ],
+        [
+         "setLine",
+         "Belt",
+         "Leftmost",
+         "Leftmost 4 Magic Utility Flasks constantly apply their Flask Effects to you"
+        ],
+        [
+         "equip",
+         "Flask 5",
+         "Rarity: MAGIC\nAmethyst Flask\n--------\n"
+        ]
+       ]
+      }
+     },
+     "ask": "A level 92 Elementalist plays SSF. The unique belt Mageblood keeps up to four magic utility flasks working all the time. What does she need before the belt is worth it?",
+     "steps": [
+      "Import the build. Read Hit DPS, Effective Hit Pool and Chaos Resistance.",
+      "Wear Mageblood from the list of unique items. Move the slider “Leftmost” to 4. Read them again.",
+      "Craft a magic Amethyst Flask, and wear it in Flask 5. Read them again.",
+      "Look at her other flasks. Which ones are magic utility flasks?"
+     ],
+     "key": "Step one, the belt alone, is a loss. Hit DPS stays {m.hitDps|M}. Her old belt had life and two resistances. So the pool falls from {b.effectiveHitPool} to {m.effectiveHitPool}, and chaos resistance from {b.resist.chaos}% to {m.resist.chaos}%. Step two is to use what it opens: four good flasks. She has three magic utility flasks: Diamond, Granite and Quicksilver. With an Amethyst Flask as the fourth one, chaos resistance is {a.resist.chaos}%, and the pool is {a.effectiveHitPool}. Those flasks cost her only bases from the ground and Orbs of Alteration, so she makes them before the belt. Step three is the repair: the life that the old belt had. In SSF the belt is a lucky drop. Poedb says that it can drop anywhere, and that an Orb of Chance can make it. So she does not farm for it, and she does not plan the build around it. A full answer names the four flasks, the loss of the first step and one repair. It has no price."
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Take one unique item that you want to farm. Write its three steps before you start.",
+  "rule": "Wear it, use what it opens, repair the hole."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The number of the step"
+  },
+  {
+   "number": "2",
+   "from": "The number of the step"
+  },
+  {
+   "number": "3",
+   "from": "The number of the step"
+  },
+  {
+   "number": "4",
+   "from": "poedb, Mageblood: Leftmost (2–4) Magic Utility Flasks"
+  },
+  {
+   "number": "5",
+   "from": "The slot Flask 5"
+  },
+  {
+   "number": "10",
+   "from": "poedb, patch 3.29: a matching socket gives +10% quality"
+  },
+  {
+   "number": "15",
+   "from": "builds/ssf/ssf-80.xml: the level of Added Chaos Damage"
+  },
+  {
+   "number": "17",
+   "from": "builds/ssf/ssf-92.xml: the level of Added Chaos Damage"
+  },
+  {
+   "number": "18",
+   "from": "builds/ssf/ssf-95.xml: the level of Added Chaos Damage"
+  },
+  {
+   "number": "0",
+   "from": "builds/ssf/ssf-92.xml: the quality of Added Chaos Damage"
+  },
+  {
+   "number": "20",
+   "from": "builds/ssf/ssf-95.xml: the quality of Added Chaos Damage"
+  },
+  {
+   "number": "29",
+   "from": "poedb, The Covenant: Supported by Level 29 Added Chaos Damage"
+  },
+  {
+   "number": "80",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "1,500",
+   "from": "poedb, Crafting Bench: Six Linked Sockets, 1,500 Orbs of Fusing"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "poedb: The Covenant",
+   "url": "https://poedb.tw/us/The_Covenant"
+  },
+  {
+   "name": "PoB code: body.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/Uniques/body.lua"
+  },
+  {
+   "name": "poedb: Orb of Chance",
+   "url": "https://poedb.tw/us/Orb_of_Chance"
+  },
+  {
+   "name": "poedb: Version 3.30.0",
+   "url": "https://poedb.tw/us/Version_3.30.0"
+  },
+  {
+   "name": "poedb: Mageblood",
+   "url": "https://poedb.tw/us/Mageblood"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "The file builds/source/ssf-guide.xml",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/source/ssf-guide.xml"
+  }
+ ],
+ "pictures": [
+  {
+   "name": "Faster Attacks",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp",
+   "alt": "The support gem Faster Attacks"
+  },
+  {
+   "name": "Minion Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/MinionDamage.webp",
+   "alt": "The support gem Minion Damage"
+  },
+  {
+   "name": "Added Chaos Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedChaosDamage.webp",
+   "alt": "The support gem Added Chaos Damage"
+  },
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp",
+   "alt": "The skill gem Animate Weapon"
+  },
+  {
+   "name": "Mageblood",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/InjectorBelt.webp",
+   "alt": "The unique belt Mageblood"
+  },
+  {
+   "name": "Orb of Chance",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyUpgradeRandomly.webp",
+   "alt": "The currency Orb of Chance"
+  }
+ ],
+ "terms": [],
+ "options": []
+}
