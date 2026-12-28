@@ -1,0 +1,848 @@
+{
+ "$schema": "./lesson.schema.json",
+ "id": "S5.5",
+ "topic": "S5",
+ "title": "The next five upgrades in order",
+ "minutes": 35,
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "a": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 36634",
+     "chance to Taunt",
+     "Minions have 13% chance to Poison Enemies on Hit"
+    ]
+   ]
+  },
+  "b": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 36634",
+     "chance to Taunt",
+     "Minions have 13% chance to Poison Enemies on Hit"
+    ],
+    [
+     "setLine",
+     "Jewel 61419",
+     "chance to Taunt",
+     "Minions have 13% chance to Poison Enemies on Hit"
+    ]
+   ]
+  },
+  "c": {
+   "do": [
+    [
+     "setLine",
+     "Jewel 36634",
+     "chance to Taunt",
+     "Minions have 13% chance to Poison Enemies on Hit"
+    ],
+    [
+     "setLine",
+     "Jewel 61419",
+     "chance to Taunt",
+     "Minions have 13% chance to Poison Enemies on Hit"
+    ],
+    [
+     "setLine",
+     "Jewel 26196",
+     "",
+     "Minions have 13% chance to Poison Enemies on Hit"
+    ]
+   ]
+  },
+  "o": {
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Ghastly Eye Jewel",
+     83,
+     "Suffix",
+     "Minions have (10-15)% chance to Poison Enemies on Hit"
+    ]
+   ]
+  }
+ },
+ "idea": {
+  "sentence": "Order the upgrades by the gain for each material that she has, and not by the size of the gain.",
+  "more": [
+   "Write each upgrade with two numbers: what it gives in PoB, and what it costs in materials.",
+   "Then divide. A small gain for few orbs can come first.",
+   "An item that must drop has no place in the order. She takes it when it comes.",
+   "After each upgrade, work out the next one again."
+  ]
+ },
+ "diagram": {
+  "view": "tiles",
+  "title": "Five upgrades of the level 92 build",
+  "intro": "Try each upgrade alone. Read the gain in the tiles, and the cost in the line below them. Then put the five in order.",
+  "alt": "Five upgrades for the level 92 build and the build without them. Two tiles show the damage of all Animated Weapons and the Effective Hit Pool. A line below gives the cost of each upgrade.",
+  "controls": [
+   {
+    "kind": "choose",
+    "label": "Upgrade",
+    "options": [
+     {
+      "label": "None",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [],
+      "say": "This is the build today."
+     },
+     {
+      "label": "Poison on three jewels",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "setLine",
+        "Jewel 36634",
+        "chance to Taunt",
+        "Minions have 13% chance to Poison Enemies on Hit"
+       ],
+       [
+        "setLine",
+        "Jewel 61419",
+        "chance to Taunt",
+        "Minions have 13% chance to Poison Enemies on Hit"
+       ],
+       [
+        "setLine",
+        "Jewel 26196",
+        "",
+        "Minions have 13% chance to Poison Enemies on Hit"
+       ]
+      ],
+      "say": "Cost: three jewels from an Abyss, and Orbs of Alteration. She can start now."
+     },
+     {
+      "label": "Two items for the guardian",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "guardian",
+        "Leer Cast, Festival Mask",
+        "Dying Breath, Iron Staff"
+       ]
+      ],
+      "say": "Cost: one Leer Cast and one Dying Breath. Both are uniques of low level, so look in the stash first."
+     },
+     {
+      "label": "Gloves with a minion line",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "borrow",
+        "Gloves",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "Cost: rare gloves, one Lesser Eldritch Ember or a better one, and a repair for Dexterity."
+     },
+     {
+      "label": "Darkness Enthroned, two jewels",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "borrow",
+        "Belt",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 1",
+        "builds/ssf/ssf-95.xml"
+       ],
+       [
+        "borrow",
+        "Belt Abyssal Socket 2",
+        "builds/ssf/ssf-95.xml"
+       ]
+      ],
+      "say": "Cost: nobody knows. The belt drops only from the Abyssal Liches."
+     },
+     {
+      "label": "The Covenant",
+      "build": "builds/ssf/ssf-92.xml",
+      "do": [
+       [
+        "unique",
+        "Body Armour",
+        "The Covenant, Spidersilk Robe"
+       ]
+      ],
+      "say": "Cost: nobody knows, and then six links again. The largest gain is also the hardest to plan."
+     }
+    ]
+   }
+  ],
+  "show": [
+   {
+    "label": "Damage of all Animated Weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
+ },
+ "example": {
+  "title": "The same cost three times",
+  "lines": [
+   "Each new jewel with poison takes about {o.odds.tries|0} Orbs of Alteration.",
+   "The first one brings all weapons from {base.minion.all} to {a.minion.all}. The second one brings them to {b.minion.all}.",
+   "The third one brings them to {c.minion.all}. It costs the same and gives less, because the chance goes over 100%."
+  ],
+  "result": "The third jewel can move down in the list, behind a different upgrade."
+ },
+ "build": {
+  "file": "builds/ssf/ssf-92.xml",
+  "name": "Necromancer, level {base.level}",
+  "steps": [
+   "Press “Copy build code”.",
+   "In PoB, click Import/Export Build at the top left.",
+   "Go down to “To import a build, enter URL or code here:”. Paste the code into that box.",
+   "Choose “Import to a new build”. Then click Import.",
+   "Read Effective Hit Pool on the left side of PoB. Check that it shows the number on this screen."
+  ],
+  "see": [
+   {
+    "label": "Effective Hit Pool",
+    "number": "base.effectiveHitPool"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "kind": "find",
+   "about": "Compare the damage of one weapon with each item.",
+   "versions": [
+    {
+     "runs": {
+      "belt": {
+       "do": [
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "wand": {
+       "do": [
+        [
+         "borrow",
+         "Weapon 1",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "gl": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "r": {
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "base": {
+       "do": []
+      }
+     },
+     "ask": "Which item of the level 95 build gives the level 92 build the most damage?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, copy the belt, its two jewels, the wand, the gloves and Ring 1 with Ctrl+C.",
+      "Import the level 92 build to a new build. Paste them with Ctrl+V.",
+      "Wear one. Read Total DPS inc. Poison. Then wear her own item again.",
+      "Do the same with the next one."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The wand, Empyrean Needle",
+        "run": "wand"
+       },
+       {
+        "text": "The belt, Darkness Enthroned, with its two jewels",
+        "run": "belt"
+       },
+       {
+        "text": "The gloves, Ghoul Fingers",
+        "run": "gl"
+       },
+       {
+        "text": "Ring 1, Honour Turn",
+        "run": "r"
+       }
+      ],
+      "rule": {
+       "highest": "minion.combinedDps"
+      }
+     },
+     "hint": "Her weapons do not poison with each hit yet. Which item repairs that?",
+     "why": "The belt with its two jewels: one weapon goes from {base.minion.combinedDps} to {belt.minion.combinedDps}, which is {belt.minion.combinedDps % base.minion.combinedDps}. The wand gives {wand.minion.combinedDps}, and the gloves give {gl.minion.combinedDps}. With the ring it is {r.minion.combinedDps}, so the ring gives no damage. This is the order by size. It says nothing about the cost yet.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    },
+    {
+     "runs": {
+      "h": {
+       "do": [
+        [
+         "borrow",
+         "Helmet",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "wand": {
+       "do": [
+        [
+         "borrow",
+         "Weapon 1",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "gl": {
+       "do": [
+        [
+         "borrow",
+         "Gloves",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "bo": {
+       "do": [
+        [
+         "borrow",
+         "Boots",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "base": {
+       "do": []
+      }
+     },
+     "ask": "Which item of the level 95 build takes damage away from the level 92 build?",
+     "steps": [
+      "Import the level 95 build. In the Items tab, copy the helmet, the wand, the gloves and the boots with Ctrl+C.",
+      "Import the level 92 build to a new build. Paste them with Ctrl+V.",
+      "Wear one. Read Total DPS inc. Poison. Then wear her own item again.",
+      "Do the same with the next one."
+     ],
+     "answer": {
+      "choices": [
+       {
+        "text": "The boots, Damnation Road",
+        "run": "bo"
+       },
+       {
+        "text": "The gloves, Ghoul Fingers",
+        "run": "gl"
+       },
+       {
+        "text": "The helmet, Vortex Visor",
+        "run": "h"
+       },
+       {
+        "text": "The wand, Empyrean Needle",
+        "run": "wand"
+       }
+      ],
+      "rule": {
+       "lowest": "minion.combinedDps"
+      }
+     },
+     "hint": "One of her own items has a line with minion gem levels. She loses it with the swap.",
+     "why": "The helmet. One weapon goes from {base.minion.combinedDps} to {h.minion.combinedDps}, and she has {h.minion.limit} weapons in place of {base.minion.limit}. All of them together lose {h.minion.all % base.minion.all}. Her own helmet has “+1 to Level of all Minion Skill Gems”, and the new one has more life in its place. So a level 95 item is no upgrade by itself. Test it before it goes on the list.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "change",
+   "about": "Type the pool with the new item on. Then look for a requirement that breaks.",
+   "versions": [
+    {
+     "runs": {
+      "now": {
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "Wear Ring 1 of the level 95 build, Honour Turn. What does Effective Hit Pool become?",
+     "predict": "First write what you expect: does this ring open a hole?",
+     "steps": [
+      "Import the level 95 build. Items tab: click Honour Turn, and press Ctrl+C.",
+      "Import the level 92 build to a new build. Press Ctrl+V, save, and wear it in Ring 1.",
+      "Read Effective Hit Pool on the left side.",
+      "Read Dexterity, and look for a red line below it."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {base.effectiveHitPool}, and it rises. Check that Hollow Band is off, and that Violet Band is still in Ring 2.",
+     "why": "The pool goes from {base.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % base.effectiveHitPool} more. Chaos resistance goes from {base.resist.chaos}% to {now.resist.chaos}%. But Dexterity falls from {base.dex} to {now.dex}, and she needs {now.dexNeeded}. So this upgrade has a second line in its cost: 2 Chaos Orbs for Dexterity at the bench. The list needs the whole cost.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    },
+    {
+     "runs": {
+      "now": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": [
+        [
+         "borrow",
+         "Boots",
+         "builds/ssf/ssf-92.xml"
+        ]
+       ]
+      },
+      "b": {
+       "build": "builds/ssf/ssf-80.xml",
+       "do": []
+      }
+     },
+     "ask": "Wear the boots of the level 92 build, Long Tread. What does Effective Hit Pool become?",
+     "predict": "First write what you expect: which line of the new boots does the work?",
+     "steps": [
+      "Import the level 92 build. Items tab: click Long Tread, and press Ctrl+C.",
+      "Import the level 80 build to a new build. Press Ctrl+V, save, and wear it.",
+      "Read Effective Hit Pool on the left side.",
+      "Read Chaos Resistance too."
+     ],
+     "answer": {
+      "number": "now.effectiveHitPool",
+      "label": "Effective Hit Pool"
+     },
+     "hint": "It was {b.effectiveHitPool}, and it rises. Two pairs have the name Long Tread. The new pair has chaos resistance.",
+     "why": "The pool goes from {b.effectiveHitPool} to {now.effectiveHitPool}: {now.effectiveHitPool % b.effectiveHitPool} more. Life stays {now.life}. The only big change is chaos resistance, from {b.resist.chaos}% to {now.resist.chaos}%. So the upgrade is one suffix, and not a new pair of boots. An Essence of Envy or an Amethyst Ring can bring the same line. The list needs the line, and then its cheapest source.",
+     "builds": [
+      "builds/ssf/ssf-92.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "compare",
+   "about": "Divide each gain by its orbs. Choose what gets the orbs first.",
+   "guide": "The orbs go to… first, because… for each 100 orbs",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": []
+      },
+      "a": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "c": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "w": {
+       "do": [
+        [
+         "borrow",
+         "Weapon 1",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      },
+      "oj": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
+      },
+      "ow": {
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Convening Wand",
+         83,
+         "Prefix",
+         "+1 to Level of all Minion Skill Gems"
+        ]
+       ]
+      }
+     },
+     "ask": "She has 300 Orbs of Alteration. Does she put them in poison jewels, or in a new wand like the one of the level 95 build?",
+     "steps": [
+      "Wear the wand of the level 95 build. Read Total DPS inc. Poison, and write the gain in per cent.",
+      "Take it off. On Cold Gaze, choose the suffix with chance to poison. Write that gain.",
+      "A jewel takes about {oj.odds.tries|0} orbs. The wand takes about {ow.odds.tries|0} for its gem level alone.",
+      "Divide each gain by its orbs."
+     ],
+     "key": "The jewels first. The wand gives the larger gain in one step: one weapon goes from {b.minion.combinedDps} to {w.minion.combinedDps}, which is {w.minion.combinedDps % b.minion.combinedDps}. But “+1 to Level of all Minion Skill Gems” alone takes about {ow.odds.tries|0} Orbs of Alteration. Her own wand has that line already. The gain of the new wand comes from 60% increased minion damage, which must come on top of it. So she can spend all 300 orbs and have no gain at all. One jewel with poison gives {a.minion.combinedDps % b.minion.combinedDps} for about {oj.odds.tries|0} orbs. For the same 300 orbs she can make three jewels on average. Then one weapon deals {c.minion.combinedDps}, which is {c.minion.combinedDps % b.minion.combinedDps}. The number of orbs is only an average, so she can be unlucky with a jewel too. But then she loses {oj.odds.tries|0} orbs and not all of them. The wand first can pass only with a reason. One example is a wand that has one of the two lines already. A full answer has both gains, both costs in orbs and the division. It has no price.",
+     "builds": [
+      "builds/ssf/ssf-95.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "explain",
+   "about": "Say what happens in the weeks before the big item drops. One number of the diagram helps.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "do": []
+      },
+      "v": {
+       "do": [
+        [
+         "unique",
+         "Body Armour",
+         "The Covenant, Spidersilk Robe"
+        ]
+       ]
+      },
+      "s": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff"
+        ]
+       ]
+      },
+      "t": {
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "guardian",
+         "Leer Cast, Festival Mask",
+         "Dying Breath, Iron Staff"
+        ],
+        [
+         "borrow",
+         "Belt",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 1",
+         "builds/ssf/ssf-95.xml"
+        ],
+        [
+         "borrow",
+         "Belt Abyssal Socket 2",
+         "builds/ssf/ssf-95.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "The Covenant gives the largest gain in the list. Why does it not stand first?",
+     "steps": [
+      "Go back to the diagram. Read the damage with The Covenant alone.",
+      "On the level 92 build, wear nothing new, but do the two cheapest upgrades together.",
+      "Compare the two results."
+     ],
+     "key": "Because a list is for what she can do next, and she cannot do “find The Covenant”. It drops when it drops. The Covenant alone brings all weapons from {b.minion.all} to {v.minion.all}. The three jewels and the two items for the guardian bring them to {s.minion.all}, and she can have both this week. If she waits for the robe, she plays all that time with {b.minion.all}. The stronger character then clears harder maps, and those maps bring more drops. So the cheap upgrades also bring the big one closer. A trade player has a wallet: any orb becomes any item, so the largest gain for the money comes first. She has a stash. Each material does only its own job, so the question is what these orbs can do. When the robe drops, it goes on at once, with its repairs. A full answer says that a drop cannot be planned, and gives one number for the cheap upgrades. An answer that keeps a white Spidersilk Robe and some Orbs of Chance ready is excellent."
+    }
+   ]
+  },
+  {
+   "kind": "transfer",
+   "about": "Write three lines: the upgrade, its gain in PoB, and its source. Put the cheapest gain first.",
+   "versions": [
+    {
+     "runs": {
+      "b": {
+       "build": "builds/practice/level-70.xml",
+       "do": []
+      },
+      "g": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "",
+         "Inflict Lightning Exposure on Hit, applying -11% to Lightning Resistance",
+         "implicit"
+        ]
+       ]
+      },
+      "r": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Ring 1",
+         "builds/practice/level-92.xml",
+         "Ring 2"
+        ]
+       ]
+      },
+      "a": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Body Armour",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      },
+      "w": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "borrow",
+         "Weapon 1",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      },
+      "x": {
+       "build": "builds/practice/level-70.xml",
+       "do": [
+        [
+         "setLine",
+         "Gloves",
+         "",
+         "Inflict Lightning Exposure on Hit, applying -11% to Lightning Resistance",
+         "implicit"
+        ],
+        [
+         "borrow",
+         "Ring 1",
+         "builds/practice/level-92.xml",
+         "Ring 2"
+        ],
+        [
+         "borrow",
+         "Body Armour",
+         "builds/practice/level-92.xml"
+        ]
+       ]
+      }
+     },
+     "ask": "A level 70 Elementalist plays without trade. Her level 92 build shows where she wants to be. Which three item upgrades come first?",
+     "steps": [
+      "Import both builds. Copy the gloves, Twin Coil, the body armour and the wand from level 92 to level 70.",
+      "Wear one at a time. Read Hit DPS, Effective Hit Pool and the red lines of the attributes.",
+      "For each gain, find the one line that does the work.",
+      "Write three upgrades with their source, the cheapest gain first."
+     ],
+     "key": "A strong list has these three. One: the gloves. Hit DPS goes from {b.hitDps} to {g.hitDps}, which is {g.hitDps % b.hitDps}. One implicit modifier does all of it: “Inflict Lightning Exposure on Hit”. An Eldritch Ichor gives it, on gloves of item level 75 or higher. Her own pair has item level 68, so she needs a new rare pair from a map first. Two: a ring like Twin Coil in place of Copper Coil. The pool goes from {b.effectiveHitPool} to {r.effectiveHitPool}, and chaos resistance from {b.resist.chaos}% to {r.resist.chaos}%. A rare ring from the ground or an essence can do that. Three: the body armour. The pool goes to {a.effectiveHitPool}, and Hit DPS to {a.hitDps}. The defence comes from prefixes and resistances, and that is an essence craft on a Saintly Chainmail. All three together give {x.hitDps} Hit DPS and a pool of {x.effectiveHitPool}. The wand looks like the best item, with {w.hitDps}. But its base type, Prophecy Wand, asks for {w.intNeeded} Intelligence, and she has {w.int}. So it needs a repair first, and its gem level takes many Orbs of Alteration. Another order passes when each line has a gain, a source without trade and no broken requirement. A full answer has three such lines. It has no price.",
+     "builds": [
+      "builds/practice/level-92.xml"
+     ]
+    }
+   ]
+  }
+ ],
+ "game": {
+  "task": "Write your next five upgrades with their gain and their cost. Do the first one today.",
+  "rule": "The best gain for what lies in your stash comes first."
+ },
+ "facts": [
+  {
+   "number": "1",
+   "from": "The slot Ring 1, and +1 to Level of all Minion Skill Gems on her items"
+  },
+  {
+   "number": "2",
+   "from": "poedb, Crafting Bench: +(26–30) to Dexterity costs 2 Chaos Orbs"
+  },
+  {
+   "number": "60",
+   "from": "builds/ssf/ssf-95.xml: the wand, Minions deal 60% increased Damage"
+  },
+  {
+   "number": "68",
+   "from": "builds/practice/level-70.xml: the item level of her gloves"
+  },
+  {
+   "number": "70",
+   "from": "The level of the build"
+  },
+  {
+   "number": "75",
+   "from": "PoB src/Data/ModEldritch.lua: the line needs item level 75"
+  },
+  {
+   "number": "80",
+   "from": "The level of the build"
+  },
+  {
+   "number": "92",
+   "from": "The level of the build"
+  },
+  {
+   "number": "95",
+   "from": "The level of the build"
+  },
+  {
+   "number": "100",
+   "from": "The chance to poison stops at 100%, and the count for the division"
+  },
+  {
+   "number": "300",
+   "from": "The count of orbs in this question"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Path of Building v2.69.1",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/tag/v2.69.1"
+  },
+  {
+   "name": "PoB code: ModJewelAbyss.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModJewelAbyss.lua"
+  },
+  {
+   "name": "PoB code: ModItem.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModItem.lua"
+  },
+  {
+   "name": "PoB code: ModEldritch.lua",
+   "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/blob/v2.69.1/src/Data/ModEldritch.lua"
+  },
+  {
+   "name": "poedb: Ghastly Eye Jewel",
+   "url": "https://poedb.tw/us/Ghastly_Eye_Jewel"
+  },
+  {
+   "name": "poedb: Crafting Bench",
+   "url": "https://poedb.tw/us/Crafting_Bench"
+  },
+  {
+   "name": "The file builds/README.md",
+   "url": "https://github.com/cameronsinclairplp-del/Art-Of-Building/blob/main/builds/README.md"
+  }
+ ],
+ "pictures": [
+  {
+   "name": "Orbs of Alteration",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollMagic.webp",
+   "alt": "The currency Orb of Alteration"
+  },
+  {
+   "name": "Leer Cast",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp",
+   "alt": "The unique helmet Leer Cast"
+  },
+  {
+   "name": "Dying Breath",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/DyingBreath.webp",
+   "alt": "The unique staff Dying Breath"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+   "alt": "The unique belt Darkness Enthroned"
+  }
+ ],
+ "terms": [],
+ "options": []
+}
