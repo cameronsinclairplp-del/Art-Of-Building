@@ -127,6 +127,45 @@ _Avoid_: budget, price, value
 The end of an SSF **Craft project**: craft now, farm first, or wear something else, with the reason.
 _Avoid_: craft or buy, verdict
 
+**Orb of Transmutation**:
+A currency that makes a normal item magic.
+
+**Orb of Alteration**:
+A currency that gives a magic item new random modifiers. The old ones go. You can use it again and again, until the right modifier comes.
+
+**Orb of Augmentation**:
+A currency that adds one random modifier to a magic item that has a free place.
+
+**Regal Orb**:
+A currency that makes a magic item rare and adds one random modifier.
+
+**Orb of Alchemy**:
+A currency that makes a normal item rare.
+
+**Chaos Orb**:
+A currency that gives a rare item new random modifiers. The old ones go.
+
+**Orb of Scouring**:
+A currency that takes all modifiers off an item.
+
+**Orb of Fusing**:
+A currency that changes the links of an item at random.
+
+**Chromatic Orb**:
+A currency that changes the socket colours of an item at random.
+
+**Orb of Regret**:
+A currency that gives back one passive point.
+
+**Labyrinth**:
+A place full of traps. At its end she gets two ascendancy points.
+
+**Mastery**:
+A point in the middle of a group of points on the passive tree. You choose one of its lines.
+
+**Weapon swap**:
+The second pair of weapon slots. She does not use it in the fight, but the gems in it still get experience.
+
 ## Game language
 
 **Pulse**:

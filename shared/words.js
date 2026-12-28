@@ -24,7 +24,7 @@ const EVERYDAY = {
   flask: (before, word, after) => !/^ \d/.test(after), // the slot Flask 2
 };
 // These words keep their capital letter inside a sentence.
-const PROPER = new Set(['atlas', 'elementalist', 'fortified', 'hex', 'infusion', 'mark', 'pantheon', 'thread', 'withered']);
+const PROPER = new Set(['atlas', 'elementalist', 'fortified', 'hex', 'infusion', 'labyrinth', 'mark', 'pantheon', 'thread', 'withered']);
 const isProper = name => PROPER.has(name.toLowerCase()) || / \p{Lu}/u.test(name);
 
 /**
@@ -33,6 +33,7 @@ const isProper = name => PROPER.has(name.toLowerCase()) || / \p{Lu}/u.test(name)
  */
 export function finder(terms, names = []) {
   const all = new Map(terms.map(t => [t.name.toLowerCase(), t.name]));
+  for (const t of terms) if (t.name.startsWith('Orb of ')) all.set(t.name.replace('Orb', 'Orbs').toLowerCase(), t.name); // “54 Orbs of Alteration”
   if (!all.size) return () => [];
   // The longest name first: “critical strike chance” is one word, and not “critical strike”.
   const by = list => [...list].sort((a, b) => b.length - a.length).map(safe).join('|');
