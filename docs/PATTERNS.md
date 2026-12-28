@@ -89,6 +89,7 @@ Some words of the Glossary are everyday words too. They are a button only where 
 | mark, class, swap, trigger, flask, armour | the word of the Glossary | the marks of an exam, the class of an item, “weapon swap”, a check with the name Trigger, “Flask 2”, “body armour” |
 
 When a button stands where it says nothing, or a word has none where he needs it, change `EVERYDAY` in shared/words.js and this table. `npm run walk` opens and closes one word in each lesson, with the mouse and with the keyboard. S1.1 must have one.
+- A word that no lesson explains, such as an orb, the Labyrinth, a mastery or the weapon swap, gets its button from “SSF section words” in GLOSSARY.md. “Orbs of Alteration” finds “Orb of Alteration”.
 
 ## Numbers and words
 
@@ -183,6 +184,11 @@ Topic S0 is for a learner who has not read a build in PoB. A later lesson of the
 - The diagram and the example use a third stage, or a change that no checked question asks. In a `switch` or `choose` diagram, the options of the first control name that build.
 - Her own Hit DPS is 0. A number of a minion is a place such as `{base.minion.hitDps}`. Say beside it that it is for one minion. `{base.minion.limit}` is how many she has at one time, and `{base.minion.all}` is the damage of all of them, for a tile or an example. A run of a skill without minions has no `minion`, and the check then stops the text.
 - A checked answer is a number that PoB shows, so it is the number of one minion. He reads it under “Minion:” on the left side of PoB. A Sentinel of Absolution has the row “Hit DPS”: `minion.hitDps`. An Animated Weapon poisons, so its row is “Total DPS inc. Poison”: `minion.combinedDps`. Write the label of the answer as PoB writes it.
+- **The row “Poison DPS” under “Minion:” is one poison.** `minion.poisonDps` is all poisons of one minion together, so it is not that row. A question about all poisons says: Total DPS inc. Poison less Hit DPS. A minion that also ignites, such as the Raging Spirit of ssf-12, has no row “Total DPS inc. Poison”: its rows are “Combined DPS” and “Total DPS inc. Ignite”.
+- **“Copy build code” gives the build of the first run of a version.** When the runs of a question use two builds, list a run of the build that the steps change first.
+- **A wand comes off only against a white wand.** PoB also takes it out of the hands of the Animated Weapons, so an empty hand shows too much (S4.2, S2.6).
+- **Two gems in one test have the same level and quality** (S3.3). **A bench line needs an item without a modifier of its group**: PoB takes two mana regeneration lines on one ring, and the game does not (S1.5).
+- **A new item set becomes hers when she chooses it.** After “New” and the items, a step says to choose the Default set again (S3.6, S5.4).
 - “Total DPS inc. Poison” has a full stop inside. Keep it out of `about`, which has two sentences at most.
 - A stage build from step 22 holds its magic and rare items in the crafted form. He double-clicks the item and sets a “Prefix:” or “Suffix:” box: “None” takes the line off, and the text of a modifier puts it on. Then he clicks “Save”. In the run, `["setLine", "Helmet", "the old text", ""]` takes a line off, and a new text in the last place puts one on. The item of level 95 is a plain item without these boxes.
 - A socket of the colour of its gem gives the gem quality in PoB. So “take the item off” loses more than “take the line off”. Ask for the line when the lesson is about the line.
