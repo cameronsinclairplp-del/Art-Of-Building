@@ -107,7 +107,7 @@
         "Minions have 13% chance to Poison Enemies on Hit"
        ]
       ],
-      "say": "The suffix gives 13% more chance. One craft with Orbs of Alteration."
+      "say": "The suffix gives 13% more chance. In the game, a new jewel with this line takes its place."
      }
     ]
    },
@@ -445,6 +445,29 @@
          "Minions have (10-15)% chance to Poison Enemies on Hit"
         ]
        ]
+      },
+      "d": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "setLine",
+         "Jewel 36634",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 61419",
+         "chance to Taunt",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ],
+        [
+         "setLine",
+         "Jewel 26196",
+         "additional Chaos Damage",
+         "Minions have 13% chance to Poison Enemies on Hit"
+        ]
+       ]
       }
      },
      "ask": "Repair the level 92 build: bring its chance to poison to 100% with the jewels that it already wears. Which jewels do you change, and in which order?",
@@ -454,7 +477,7 @@
       "Read “Chance to Poison” in the Calcs tab, with “Show Minion Stats” ticked.",
       "Do the same with the next jewel, until the chance is 100%."
      ],
-     "key": "She starts at {o.minion.poisonChance}%. Three jewels on her tree do not have the line: Cold Gaze, Still Gaze and Dull Gaze. The first one gives {a.minion.poisonChance}%, the second one {b.minion.poisonChance}%, and the third one {c.minion.poisonChance}%. One weapon goes from {o.minion.combinedDps} to {c.minion.combinedDps}: {c.minion.combinedDps % o.minion.combinedDps} more. The order: first a jewel with taunt, because she has two of them and one taunt is enough. The last step gives less, because the chance goes over 100%. The source: a Ghastly Eye Jewel from an Abyss, and then Orbs of Alteration until the suffix comes. That is {cr.odds.tries|0} orbs on average for each jewel. She can also keep every jewel that drops with the line. A full answer has two steps with their chance, and a source with its cost in orbs. An answer that gives up all taunt passes, when it says what taunt did for her."
+     "key": "She starts at {o.minion.poisonChance}%. Three jewels on her tree do not have the line: Cold Gaze, Still Gaze and Dull Gaze. The first one gives {a.minion.poisonChance}%, the second one {b.minion.poisonChance}%, and the third one {c.minion.poisonChance}%. One weapon goes from {o.minion.combinedDps} to {b.minion.combinedDps} with the first two: {b.minion.combinedDps % o.minion.combinedDps} more. The order: first a jewel with taunt, because she has two of them and one taunt is enough. The last step needs care. In PoB the line fills the empty suffix of Dull Gaze. In the game, a new jewel takes its place, and the chaos damage of Dull Gaze leaves. Then one weapon deals {d.minion.combinedDps}, and with two new jewels {b.minion.combinedDps}. So stop at two. The source: a Ghastly Eye Jewel from an Abyss, and then Orbs of Alteration until the suffix comes. That is {cr.odds.tries|0} orbs on average for each jewel. She can also keep every jewel that drops with the line. A full answer has two steps with their chance, and a source with its cost in orbs. An answer that gives up all taunt passes, when it says what taunt did for her."
     }
    ]
   }
