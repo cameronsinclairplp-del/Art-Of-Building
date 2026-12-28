@@ -189,6 +189,10 @@ Topic S0 is for a learner who has not read a build in PoB. A later lesson of the
 - **A wand comes off only against a white wand.** PoB also takes it out of the hands of the Animated Weapons, so an empty hand shows too much (S4.2, S2.6).
 - **Two gems in one test have the same level and quality** (S3.3). **A bench line needs an item without a modifier of its group**: PoB takes two mana regeneration lines on one ring, and the game does not (S1.5).
 - **A new item set becomes hers when she chooses it.** After “New” and the items, a step says to choose the Default set again (S3.6, S5.4).
+- **The guardian gets its item set at Main Skill**, on the left side of PoB, and not in the Skills tab. Before that it wears her items, so an aura helmet on her counts two times. A run that puts Leer Cast on her also has `["guardian"]`, which gives the guardian an empty set.
+- **Several items of a second build** come from the Compare tab: “Import...”, then Items, then “Equip” in the row. Ctrl+C holds one item only. After Ctrl+V the button is “Add to build”.
+- **An item that leaves takes everything with it**: the gem in the socket of a ring, or the other lines of a jewel. A run that adds a line to a full jewel shows too much.
+- **A jewel comes off in the Items tab.** A click on its socket in the Tree tab takes the point out.
 - “Total DPS inc. Poison” has a full stop inside. Keep it out of `about`, which has two sentences at most.
 - A stage build from step 22 holds its magic and rare items in the crafted form. He double-clicks the item and sets a “Prefix:” or “Suffix:” box: “None” takes the line off, and the text of a modifier puts it on. Then he clicks “Save”. In the run, `["setLine", "Helmet", "the old text", ""]` takes a line off, and a new text in the last place puts one on. The item of level 95 is a plain item without these boxes.
 - A socket of the colour of its gem gives the gem quality in PoB. So “take the item off” loses more than “take the line off”. Ask for the line when the lesson is about the line.

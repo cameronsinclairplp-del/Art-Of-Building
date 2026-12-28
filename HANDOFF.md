@@ -27,19 +27,15 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 28: six test learners for the SSF section, one agent for each topic S0 to S5, three at a time at most. Each one starts cold. They write docs/ssf-test-report.md and change no lesson.
-- Model: Sonnet 5.6
+The SSF section is finished, and so is the course. To change something, start a session on Opus 5.6 at Medium and say what is wrong.
+- Model: Opus 5.6
 - Effort: Medium
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
-- Paste: `Do the next step in HANDOFF.md.`
-
-Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 21 to 29" in docs/STEPS.md.
-Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-All six reports are in docs/ssf-test-report.md, and every fault has a repair. The last checks of step 29 run.
+Every step is done. Step 29 was the last one.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
@@ -117,6 +113,8 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 26b: the section stands alone: the word button on every lesson, case study and topic check, `again`, topic S0 (S0.1 to S0.6) with its check, and four SSF lessons without a lesson number of topics 1 to 14.
 - Repair, 27/12/2026: the three SSF case builds, with their README, their list and the ladder shares. Case studies SC1 and SC2, each with eight checked questions and two written answers. check-cases.lua checks the three builds, and worth.lua and ticks.lua take `SSFCASE`. No lesson and no other check changed.
 - Design session, 27/12/2026: the learner asked whether the SSF section can be started with no lesson of topics 1 to 14. It cannot yet. Decision 0011, <stand_alone> in docs/SSF.md, the plan of topic S0 in docs/plan/ssf-0.md with numbers from the engine, and step 26b in docs/STEPS.md. No lesson, no check and no page of the site changed.
+- Step 28: six test learners did the 39 SSF lessons and SC1, SC2 and SC3. docs/ssf-test-report.md has 25 wrong, 26 unclear and 1 too hard. The learners changed no lesson.
+- Step 29: every fault of docs/ssf-test-report.md is repaired, one commit for each lesson or case study. 39 lessons, six topic checks, six decks and three case studies are live. Nothing is held, and no check of a lesson is weaker.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -168,7 +166,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 Nothing.
 
 ## Still open
-No fault of docs/test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
+No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
 3. Prices, the trade site and poe.ninja: they change each day. A key never marks a price.
@@ -177,15 +175,14 @@ No fault of docs/test-report.md is open. These things could not be tested in a c
 6. The SSF lessons S2.2 and S4.2, and the PoB steps of topics S2 and S3, such as "Compare:" in the Tree tab with its red points (S3.5): the item window of PoB with “Prefix:”, “Suffix:”, “Add modifier...” and “Remove”. The steps were read from the code of PoB v2.69.1, and the engine did the same changes by script.
 7. Craft of Exile in the SSF lessons: the tries in the keys are from 27/12/2026.
 8. poedb does not say in which Labyrinth the Divine Font can offer to change a gem into its other form. Lesson S1.4 of the plan names the font without a Labyrinth.
-9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs.
+9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs. In step 27 it came once for "exam light", and the next two walks passed.
 10. In step 26 the walk said once "S4.7 light: the text for Claude has no ...": the copied text was empty. The same walk passed three times after it, with the same lesson. The windows share one clipboard, so look there first. In step 26b it came once for lesson 0.0, and the next two walks passed.
-11. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and "Active" beside a flask (S4.8).
-12. The stage builds give her wand to each Animated Weapon as its weapon, which is how PoB works (see "The weapon of an Animated Weapon in PoB" above). So a number such as "no wand: -61.8%" on ssf-95 holds more than the lines of the wand. Lessons S2.6 and S4.2 take the wand off ssf-95, and they do not say this yet. docs/plan/ssf-README.md has the same numbers under "What the stage builds showed". Step 28 or 29 can test each of them with a plain Convening Wand in the slot, and add one sentence where the number is too high.
-13. SC1, SC2 and SC3: no test learner has done them. SC3 also asks for the list with the item set below the main skill, which was read from the code of PoB v2.69.1. The steps "Calcs tab, Show Minion Stats, box Poison" and "Edit..." are the steps of lessons S3.3 and S4.6.
-14. Lesson S1.3, question 3: a step says to choose “+(40-54) to maximum Life” at “Prefix:”. PoB joins the tiers in one row, so the row says “+# to maximum Life”, and the slider “Roll:” sets the tier (docs/PATTERNS.md, "Topic S0"). Step 26b found it and did not change it, because it is outside that step. The numbers of the lesson are right.
-15. Topic S0: the item window with the slider “Roll:” and the pointer texts with “Level:” (S0.3) were read from the code of PoB v2.69.1. No test learner has seen them.
-16. In step 27 the walk said once "exam light: the first text leaves out the skill" while it walked S5.2, and the next two walks passed. It is the same fault as number 9.
-17. The guardian of lesson S5.4 and of SC3: PoB does not show a gain for Windscream, Asenath's Gentle Touch and Zahndethus' Cassock. The texts say that PoB leaves it out, and nobody tested it in the game.
+11. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and the box beside a flask (S4.8).
+12. The PoB window in SC1, SC2 and SC3: the test learners did all steps in the engine. SC3 asks for the list with the item set below the main skill, and S3.6 and S5.4 use the same list. It was read from the code of PoB v2.69.1.
+13. Topic S0: the item window with the slider “Roll:” and the pointer texts with “Level:” (S0.3) were read from the code of PoB v2.69.1. The test learner did the same changes in the engine.
+14. The guardian of lesson S5.4 and of SC3: PoB does not show a gain for Windscream, Asenath's Gentle Touch and Zahndethus' Cassock. The texts say that PoB leaves it out, and nobody tested it in the game.
+15. The Compare tab in S5.2 and S5.5: “Equip” in the view Items puts an item of the second build on her. The rows with “Belt Abyssal Socket” were read from the code of PoB v2.69.1.
+16. www.poewiki.net blocks a cloud session. So three game rules were checked on poedb and in the data of PoB only: a gem stops when its requirement breaks (S5.1), the life cost of The Covenant (S5.3), and how the trigger of a wand takes its spells in turn (S4.2).
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
@@ -386,3 +383,10 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 28/12/2026, step 27: new in tools/engine: `["minionItems", "Animate Weapon of Ranged Arms", "Default"]` chooses the item set of a minion that wears items. SC3 needs it for the number that PoB shows too high: 288,543 for one weapon, and not 445,016.
 - 28/12/2026, step 27: a run of a case study can name another build, as a run of a lesson can. SC3 uses it to put items of the strong character on ssf-95 for the marking facts. The change is one property in content/case.schema.json and one word in shared/case.js. It weakens no check.
 - 28/12/2026, step 27: the decks have 60 to 65 cards each. The name of a deck is the topic number and the topic name, such as S5-compare-and-decide-without-a-price.txt.
+- 28/12/2026, steps 28 and 29: both ran in one session, because the learner asked for that. The six test learners were agents on the model and effort of step 28, three at a time at most.
+- 28/12/2026, step 28: the test learner of S0 opened the keys before the end, so the builder read the six S0 lessons too. That gave three unclear lines.
+- 28/12/2026, step 29: 13 words are new under "SSF section words" in GLOSSARY.md: ten kinds of orb, Labyrinth, Mastery and Weapon swap. shared/words.js finds "Orbs of Alteration" too, and tools/site/walk.mjs knows that plural. The walk still stops a word that opens a wrong meaning.
+- 28/12/2026, step 29: the level 92 build needs two new poison jewels, not three (S3.3, S3.4, S4.4, S5.2, S5.5). A third one takes the place of Dull Gaze, and its chaos damage leaves: 28,164 for one weapon, against 28,694 with two.
+- 28/12/2026, step 29: the wand of S2.6 and S4.2 is compared with a white Convening Wand, and not with an empty hand. PoB gives her wand to the Animated Weapons too.
+- 28/12/2026, step 29: Leer Cast on her counts one time. A guardian without its own item set wears her items in PoB, so its helmet counted again. S3.6 and S5.4 now use a guardian with an empty item set, and they say what PoB shows at first.
+- 28/12/2026, step 29: "red line" for a requirement is gone from the section, and from lessons 1.3, 2.1 and 9.1. PoB shows a row "Dexterity Required" and a warning, and the row is not red. Case study 9 takes its jewel off in the Items tab, because the Tree tab has no "None".

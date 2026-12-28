@@ -2,7 +2,21 @@
 
 Six test learners, one for each topic S0 to S5, did all 39 lessons and three case studies from the text of the screens. Each one started cold: topic S0 and the SSF lessons before its own topic, and no lesson of topics 1 to 14. They worked out the answers in the engine, and then compared them with the key. They changed no lesson.
 
+**Status after step 29 (28/12/2026): closed.** Every line under "Wrong", "Unclear" and "Too hard" has a repair, one commit for each lesson or case study. The lines under "Could not test" need the PoB window, the game or another site. They stand in HANDOFF.md under "Still open". The text below is the report as the test learners wrote it.
+
+Totals: 25 wrong, 26 unclear, 1 too hard.
+
+## Faults that came back in more than one topic
+Status: all are repaired (step 29), and docs/PATTERNS.md has a rule for each.
+1. The row "Poison DPS" of PoB is one poison, and the texts used it for all poisons (S1.2, S3.2, S3.3, SC1, SC2, SC3).
+2. The button of a question copied a different build from the one in the steps, or there was no button (S1.4, S2.6, S3.1, S4.4). The builder found S1.4 and S4.4 with a script over all 39 lessons.
+3. A new gem of level 20 stood against an old gem of a lower level (S3.3, S5.2, S5.3).
+4. A new item or modifier took nothing away in PoB, and it does in the game: the socket of a ring, the chaos damage of a jewel, a second modifier of one group (S1.5, S3.3, S4.4, S5.3, S5.5).
+5. A step named a button that has another name, or stands in another place (S4.8, S5.1, S5.2, S5.4, S5.5, SC2).
+6. Leer Cast on her counted two times, because a guardian without its own item set wears her items too (S3.6, S5.4). The builder found the cause.
+
 ## Topic S0: Start here
+Status: every fault is repaired (step 29). "Could not test" is open.
 Lessons done: S0.1, S0.2, S0.3, S0.4, S0.5, S0.6. Case study: none (the topic folder holds none).
 Answers that matched the key: 42 of 42.
 
@@ -22,6 +36,7 @@ Nothing.
 - This learner wrote the choices and the text answers down after it had opened the key. So the 42 of 42 proves the numbers, and not that the choices are easy to find.
 
 ## Topic S1: SSF thinking
+Status: every fault is repaired (step 29). "Could not test" is open.
 Lessons done: S1.1, S1.2, S1.3, S1.4, S1.5. Case study: none in this topic.
 Answers that matched the key: 35 of 35. Where the key allows two choices, or the question is written, I counted my answer as a match. Every number in the keys that I ran came out of the engine, except the point in S1.4 question 2 below.
 
@@ -50,6 +65,7 @@ Nothing.
 - The drop areas in S1.1 ("The Coast") and the game's refusal in S1.5 were not tried in the game. The refusal rests on the shared modifier group in the PoB data and the game's one-modifier-per-group rule.
 
 ## Topic S2: The story, self-found
+Status: every fault is repaired (step 29). "Could not test" is open.
 Lessons done: S2.1, S2.2, S2.3, S2.4, S2.5, S2.6, S2.7. Case study: none in this topic.
 Answers that matched the key: 49 of 49 (each version of questions 1 and 2 counted once).
 Note on method: the numbers of S2.1 to S2.4 were run before I opened the keys, but I wrote them into the answers file after. S2.5 to S2.7 were written before their keys.
@@ -74,6 +90,7 @@ Nothing.
 - www.poewiki.net is blocked here. I used poedb for the 3.30 notes, the vendor prices, the ring recipe, the bench costs and the helmet requirements. All agree with the screens.
 
 ## Topic S3: First maps and the skill swap
+Status: every fault is repaired (step 29). "Could not test" is open.
 Lessons done: S3.1 to S3.7, both versions of each checked question. Case study: SC1.
 Answers that matched the key: 34 of 36 page-checked answers (S3.2 question 1, both versions, differ: see the first fault). Written answers: 20 of 21 agree (S3.1 question 4 half: I did not see that the count box is honest after a bad fight).
 ### Wrong
@@ -94,7 +111,31 @@ Nothing.
 - What happens in the game: the Pierce and pack claims, the Lingering Blades, the life of helpers in a fight.
 - The Claude marking of the written answers.
 
+## Topic S4: SSF craft projects, cheapest first
+Status: every fault is repaired (step 29). "Could not test" is open.
+Lessons done: S4.1 to S4.8, both versions of each question. Case study: SC2 (8 questions, 2 written).
+Answers that matched the key: 66 of 66.
+
+### Wrong
+- SC2, question 4, step 3: the screen says "Tree tab: click the jewel socket with Brood Solace, and set it to None." The Tree tab has no "None". PoB source (PassiveTreeView.lua): a left click on a taken socket takes the point out, and a right click opens the Items tab. Engine test of the left click: points 120 to 107, one weapon 104,061 to 78,065. A second click (step 4, "Put the jewel back") gives 108 points and still 78,065, so the cluster points stay lost. Repair: "Items tab: find the socket with Brood Solace, and set it to None." Step 4 then works as "choose Brood Solace again".
+- S4.8, question 3, step 2: the screen says "Open the emulator with the same flask. Use Orbs of Alteration until the line comes." The link opens a white Granite Flask, and "Orb of Alteration" is struck out there (checked in a browser). A cold learner is stuck. Repair: add "Click 'Orb of Transmutation', and then click the flask." before the Alterations.
+
+### Unclear
+- SC2, written 1: "Use the four steps of a craft project." No S4 screen and no earlier learner screen lists the four steps. S2.2, question 5 also says "your four steps" without a list. The list is in docs/SSF.md, and in the S2.2 marking key. A learner can take it for the four steps of the helmet diagram of S4.1 (none, Alteration, Regal, bench). Repair: name them on the screen: emulator, calculator, count of materials, wear it in PoB and choose.
+- S4.8, idea and questions 1 and 2: "Tick “Active”". PoB shows no word "Active" at a flask. There is only a box left of the flask slot, with the hint "Activate this flask." (ItemSlotControl.lua: the box has no label). Repair: "Tick the box left of the slot."
+- S4.1, question 4: "Chaos Orb". No earlier SSF screen and no word button says what it does. The question needs it (it gives a rare item all new modifiers). Repair: one sentence on the screen.
+- S4.2, "See it move" and question 4: "Desecrate" and "Bone Offering". No screen up to here says what either one does, but the question asks why the trigger is worth the bench line. S4.3 explains Bone Offering only later. Repair: "Desecrate makes corpses. Bone Offering uses one and gives her block for some seconds."
+
+### Too hard
+- S4.1, question 3, step 2 (and S4.2, question 5, step 1): craft by hand until the prefix comes and count. The average is 264 clicks (Bone Helmet) and 327 clicks (Bone Spirit Shield) by the calculator, and a run can be far longer. Repair: let the learner stop after about 30 clicks and use the average.
+
+### Could not test
+- The PoB window: clicks were checked in the engine and in PoB's source, not by hand in the program.
+- poewiki.net answered 403 (Cloudflare) today. So the rotation of the trigger (one spell for each use, or all) and the Harvest cost in the S4.5 marking key are not checked against the wiki.
+- Craft of Exile: the calculator links of S4 were opened. Their numbers are within the 15% that the page passes. A full craft by hand in the emulator was not done.
+
 ## Topic S5: Compare and decide without a price
+Status: every fault is repaired (step 29). "Could not test" is open.
 Lessons done: S5.1, S5.2, S5.3, S5.4, S5.5, S5.6 (both versions of each question). Case study: SC3.
 Answers that matched the key: 47 of 48. The one that differed is S5.4 question 5: the steps only try Windscream with the ring off, so I did not reach the key's answer. Not counted: S5.6 questions 3 and 5 and the two written questions of SC3 are open. I answered them only in short.
 All numbers of the keys that I checked come out of the engine. The faults are in steps, in claims and in the set-up behind some numbers.
