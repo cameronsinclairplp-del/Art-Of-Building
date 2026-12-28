@@ -272,11 +272,12 @@
   {
    "topic": "S3",
    "box": "poison",
-   "ask": "One weapon deals damage with its hits and with its poisons. Which row is larger?",
-   "about": "Compare two rows under “Minion:”. One is for the hits, and one is for the poisons.",
+   "ask": "One weapon deals damage with its hits and with its poisons. Which part is larger?",
+   "about": "Compare two parts of one weapon. The row “Poison DPS” shows only one poison, so it is not enough.",
    "steps": [
-    "Find “Minion:” on the left side of PoB.",
-    "Read the two rows above Total DPS inc. Poison."
+    "Find “Minion:” on the left side of PoB. Read Hit DPS and Total DPS inc. Poison.",
+    "Take Hit DPS away from the total. The rest is all her poisons.",
+    "Compare the rest with Hit DPS."
    ],
    "answer": {
     "rule": {
@@ -284,12 +285,12 @@
     },
     "choices": [
      {
-      "text": "Poison DPS",
+      "text": "All poisons together",
       "run": "base",
       "stat": "minion.poisonDps"
      },
      {
-      "text": "Hit DPS",
+      "text": "The hits",
       "run": "base",
       "stat": "minion.hitDps"
      },
@@ -298,7 +299,7 @@
      }
     ]
    },
-   "hint": "Total DPS inc. Poison is the sum of the two rows.",
+   "hint": "Total DPS inc. Poison is the hits and all poisons. Half of it is the line to compare with.",
    "why": [
     {
      "text": "The hits deal {base.minion.hitDps}, and the poisons deal {base.minion.poisonDps}. So the hits are {base.minion.hitDps / base.minion.combinedDps|p} of one weapon."
@@ -806,7 +807,7 @@
   }
  ],
  "marking": {
-  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, Poison DPS {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, effective hit pool {base.raw.TotalEHP}, block {base.raw.BlockChance}%, spell block {base.raw.SpellBlockChance}%, Phys Max Hit {base.maxHit.physical}, Chaos Max Hit {base.maxHit.chaos}, chaos resistance {base.resist.chaos}%.",
+  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, all poisons together {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, effective hit pool {base.raw.TotalEHP}, block {base.raw.BlockChance}%, spell block {base.raw.SpellBlockChance}%, Phys Max Hit {base.maxHit.physical}, Chaos Max Hit {base.maxHit.chaos}, chaos resistance {base.resist.chaos}%.",
   "rules": [
    "Written 1 passes when it names a support gem, gives the number of one weapon before and after from PoB, and says one thing that PoB does not show: fewer projectiles, or no pierce. Minion Damage, Void Manipulation and Unbound Ailments pass. Vile Toxins passes only when the answer says that PoB counts no poison on the enemy. An answer without the loss is half.",
    "Written 2 passes when it names one piece of this character, says where that piece comes from without trade, and says what the learner's own character must have or farm first. Good pieces: the trigger line from the bench, Ghastly Eye Jewels with chance to poison, Darkness Enthroned from the Abyssal Liches, a shield with life and block, or Eternal Blessing with Purity of Elements. An answer without a source is half.",
