@@ -30,7 +30,7 @@
   "view": "tiles",
   "title": "What she kept for the swap",
   "intro": "She is level 80, on the day of the swap to Animate Weapon of Ranged Arms. Switch off what she did not prepare.",
-  "alt": "Three numbers of the level 80 build: the damage of all weapons, the damage of one weapon and the minion limit. Three switches say if the main gem and its support gems have their levels, and if she kept a wand.",
+  "alt": "Three numbers of the level 80 build: the damage of all weapons, the damage of one weapon and the minion limit. Three switches say if the main gem and its support gems have their levels, and if her wand has its lines.",
   "controls": [
    {
     "kind": "switch",
@@ -97,23 +97,31 @@
    },
    {
     "kind": "switch",
-    "label": "She has a wand for minions",
+    "label": "Her wand has its two minion lines",
     "start": 1,
     "options": [
      {
-      "label": "No: an empty hand",
+      "label": "No: a white wand",
       "do": [
        [
-        "takeOff",
-        "Weapon 1"
+        "setLine",
+        "Weapon 1",
+        "Minions deal 62% increased Damage",
+        ""
+       ],
+       [
+        "setLine",
+        "Weapon 1",
+        "Minions have 15% increased Attack and Cast Speed",
+        ""
        ]
       ],
-      "say": "The wand gives minion damage and speed. She can craft this part in one hour."
+      "say": "A white Convening Wand is easy to find. She can craft its lines on the day of the swap."
      },
      {
-      "label": "Yes: a Convening Wand",
+      "label": "Yes: two lines",
       "do": [],
-      "say": "A white Convening Wand from her stash, with a few orbs."
+      "say": "More minion damage, and more attack speed. Orbs of Alteration and a Regal Orb gave them."
      }
     ]
    }
@@ -339,8 +347,28 @@
        "build": "builds/ssf/ssf-95.xml",
        "do": [
         [
-         "takeOff",
-         "Weapon 1"
+         "setLine",
+         "Weapon 1",
+         "+1 to Level of all Minion Skill Gems",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Minions deal 60% increased Damage",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Trigger a Socketed Spell",
+         ""
+        ],
+        [
+         "setLine",
+         "Weapon 1",
+         "Spells Triggered this way",
+         ""
         ]
        ]
       }
@@ -349,10 +377,10 @@
      "steps": [
       "Set the Level of Animate Weapon of Ranged Arms to 16. Read Total DPS inc. Poison and Active Minion Limit.",
       "Put the Level back to 20.",
-      "Items tab: take off Weapon 1. Read the same two numbers.",
+      "Items tab: open Weapon 1 with “Edit...”, delete the lines below the implicit modifier, and save. Read the same two numbers.",
       "Ask which of the two she can repair in one evening."
      ],
-     "key": "The gems. With gem level 1, all weapons deal {l.minion.all}. With gem level 16, they deal {h.minion.all}, against {o.minion.all} at the end. So the levels from 1 to 16 are most of the way. Without the wand, all weapons deal {w.minion.all}. That is a large loss too, but she can craft a wand from a white one when she needs it. Gem levels need experience, and no orb gives it to her. A second wand in the weapon swap does nothing while it is there: it only holds sockets. So the best answer uses both. Any wand and shield with enough sockets go in the weapon swap, and hold the gems of the next skill. A full answer has a number for the gem level, and it says that a gem needs time and an item does not. An answer for the wand passes only when it uses the wand for its sockets."
+     "key": "The gems. With gem level 1, all weapons deal {l.minion.all}. With gem level 16, they deal {h.minion.all}, against {o.minion.all} at the end. So the levels from 1 to 16 are most of the way. With a white Convening Wand, all weapons deal {w.minion.all}. That loss is smaller, and she can craft the lines when she needs them. Gem levels need experience, and no orb gives it to her. A second wand in the weapon swap does nothing while it is there: it only holds sockets. So the best answer uses both. Any wand and shield with enough sockets go in the weapon swap, and hold the gems of the next skill. A full answer has a number for the gem level, and it says that a gem needs time and an item does not. An answer for the wand passes only when it uses the wand for its sockets."
     }
    ]
   },
