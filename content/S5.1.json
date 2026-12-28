@@ -208,7 +208,7 @@
      "predict": "First write what you expect: which side gains, and which side loses?",
      "steps": [
       "Import the level 95 build. In the Items tab, click Ghoul Fingers in the item list. Press Ctrl+C.",
-      "Import the level 92 build to a new build. In the Items tab, press Ctrl+V. Save the item, and wear it.",
+      "Import the level 92 build to a new build. In the Items tab, press Ctrl+V. Click “Add to build”, and wear it.",
       "Read Total DPS inc. Poison under “Minion:”.",
       "Read her own numbers too: the pool, the resistances and Dexterity."
      ],
@@ -243,7 +243,7 @@
      "predict": "First write what you expect: which side gains, and which side loses?",
      "steps": [
       "Import the level 95 build. In the Items tab, click Ghoul Fingers in the item list. Press Ctrl+C.",
-      "Import the level 80 build to a new build. In the Items tab, press Ctrl+V. Save the item, and wear it.",
+      "Import the level 80 build to a new build. In the Items tab, press Ctrl+V. Click “Add to build”, and wear it.",
       "Read Total DPS inc. Poison under “Minion:”.",
       "Read her own numbers too: the pool, the resistances and Dexterity."
      ],
@@ -293,7 +293,7 @@
      },
      "ask": "Which gloves does the level 92 build wear, Iron Hold or Ghoul Fingers? What must she repair after the swap?",
      "steps": [
-      "Read Dexterity with each pair. Look for the red line “Dexterity Required”.",
+      "Read Dexterity with each pair. Look for the row “Dexterity Required” below it.",
       "Read the four resistances and Effective Hit Pool with each pair.",
       "The amulet, Sun Drop, has an open suffix. The bench gives +(26-30) to Dexterity for 2 Chaos Orbs."
      ],
@@ -344,7 +344,7 @@
       "In the Skills tab, open the group of the body armour.",
       "Hold the pointer over Animate Weapon of Ranged Arms and its supports. Read how much Dexterity each one needs."
      ],
-     "key": "The old gloves gave 40 Dexterity, and the new ones give none. So she has {g.dex}. Animate Weapon of Ranged Arms needs 94, Chance to Poison 96, Pierce 97 and Faster Attacks 111. PoB shows a red line, but it still counts all four gems. The game does not: a gem stops when its requirement breaks. Here the main skill itself stops, so she has no Animated Weapons at all. The gain of {g.minion.all % base.minion.all} in PoB becomes zero damage. The weakness lasts until she repairs Dexterity, and that can be one bench line. So the order matters: first the repair, then the gloves. A full answer says that a requirement breaks, and that PoB does not switch the gems off. An answer that names only the lost chaos resistance is not wrong, but it misses the reason that stops the build."
+     "key": "The old gloves gave 40 Dexterity, and the new ones give none. So she has {g.dex}. Animate Weapon of Ranged Arms needs 94, Chance to Poison 96, Pierce 97 and Faster Attacks 97. PoB shows a warning, but it still counts all four gems. The game does not: a gem stops when its requirement breaks. Here the main skill itself stops, so she has no Animated Weapons at all. The gain of {g.minion.all % base.minion.all} in PoB becomes zero damage. The weakness lasts until she repairs Dexterity, and that can be one bench line. So the order matters: first the repair, then the gloves. A full answer says that a requirement breaks, and that PoB does not switch the gems off. An answer that names only the lost chaos resistance is not wrong, but it misses the reason that stops the build."
     }
    ]
   },
@@ -384,7 +384,7 @@
      "ask": "A level 70 Elementalist finds Twin Coil. It has life, Dexterity and chaos resistance. Does it replace Copper Coil in Ring 1 or Blue Loop in Ring 2?",
      "steps": [
       "Import the level 92 build of the Elementalist. Items tab: click Twin Coil. Press Ctrl+C.",
-      "Import her level 70 build to a new build. Items tab: press Ctrl+V. Save the item.",
+      "Import her level 70 build to a new build. Items tab: press Ctrl+V. Click “Add to build”.",
       "Wear it in Ring 1. Read Hit DPS, the pool, Strength and Dexterity.",
       "Put Copper Coil back. Wear it in Ring 2, and read the same rows."
      ],
