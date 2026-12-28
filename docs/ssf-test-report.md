@@ -93,3 +93,34 @@ Nothing.
 - The pictures, the diagrams as drawn, and clicks in the PoB window. Changes were made in the engine. The claim about item sets rests on the PoB source (ItemSetListControl: "New" does not make the set current) and the engine.
 - What happens in the game: the Pierce and pack claims, the Lingering Blades, the life of helpers in a fight.
 - The Claude marking of the written answers.
+
+## Topic S5: Compare and decide without a price
+Lessons done: S5.1, S5.2, S5.3, S5.4, S5.5, S5.6 (both versions of each question). Case study: SC3.
+Answers that matched the key: 47 of 48. The one that differed is S5.4 question 5: the steps only try Windscream with the ring off, so I did not reach the key's answer. Not counted: S5.6 questions 3 and 5 and the two written questions of SC3 are open. I answered them only in short.
+All numbers of the keys that I checked come out of the engine. The faults are in steps, in claims and in the set-up behind some numbers.
+
+### Wrong
+- S5.4, question 1, step 3 (both versions): "In the Skills tab, click Animate Guardian, and set its item set to Guardian." The Skills tab has no box for an item set. PoB source: the box is in the side bar under Main Skill (Modules/Build.lua, mainSkillMinion, lines 2140 to 2160), and a second one is in the Calcs tab. SkillsTab.lua only loads and saves the value. A learner is stuck, and questions 2 and 3 depend on this step. Repair: "At Main Skill, choose the group of the gloves, and Animate Guardian in the box below. In the list under it, choose Guardian. Then set Main Skill back to Animate Weapon of Ranged Arms." S3.6 (screens, about line 86) has the same wording.
+- S5.2 question 2 version 2; S5.5 question 1 (both versions) and question 5: the steps copy three to five items with Ctrl+C in one build, then paste them all in another. The clipboard holds one item. PoB copies only the selected item (ItemListControl.lua, OnSelCopy: Copy(item:BuildRaw())). Each Ctrl+C replaces the one before, so Ctrl+V gives only the last item. The learner also has to import the other build to paste, so the first one is gone. Repair: one item at a time (copy, go to the other build, paste, go back), or give the items another way.
+- S5.2 question 3 (key); S5.5 "See it move", "Worked example" and the why of question 3: a new poison jewel is priced at about 81 Orbs of Alteration. That count is for the poison suffix alone. The numbers 471,304 and 29,457 need each jewel to keep its old lines too: 28 life, and on Dull Gaze also "16 to 22 additional Chaos Damage". Dull Gaze has two prefixes, so Alteration cannot make that jewel at all. With three jewels that have only the poison line, all weapons deal 450,622, not 471,304 (one weapon 28,164, not 29,457). Life falls from 6,770 to 6,515. So "the third one brings them to 471,304" is false: two new jewels give 459,095, and the third takes damage away. The key says she gives up only the taunt line. Repair: use the numbers of jewels without the old lines and say what leaves, or count only Cold Gaze and Still Gaze and name the lost life.
+- S5.5 question 1 version 1 and question 2 version 1: Honour Turn takes the place of Hollow Band. Hollow Band is an Unset Ring, and its socket holds Despair (ssf-92, Skills, slot Ring 1). The Amethyst Ring has no socket, so in the game she loses her curse. PoB keeps the gem. With Despair off, one weapon is 18,168, not 25,954 (all weapons 290,684, not 415,263). The why texts name only Dexterity as the cost. Repair: say that Despair needs a new socket, or take another ring.
+- S5.3 "See it move" step 2 and "Worked example" (level 80): 615,801 needs a Faster Attacks of level 20 and quality 20. Her body armour gems are level 15, quality 0. With the new gem at 15 and 0, all weapons deal 564,678. The text even says "her own gem had Level 15" and does not name the level of the new one. Repair: use 564,678, or say the level and quality.
+- S5.2 question 3 (key): "Minion Damage can take the place of the gem Chance to Poison. All weapons then deal 591,027." This needs a Minion Damage of level 20 and quality 20. The gem that leaves is level 17, quality 0. At 17 and 0 the number is 567,351.
+- S5.1 question 3 step 1, S5.5 question 2 version 1 step 4 and question 5 step 2: they name a red line "Dexterity Required". In PoB the side bar row has a green label and a white number (BuildDisplayStats.lua line 136: colour DEXTERITY, which is RANGER green, and no warning colour). The red thing is the "Warnings" count. Repair: "the row Dexterity Required". Outside this topic, the same words are in content 2.1 and S4.5, and "red lines" in 1.3 and 9.1.
+- S5.1 question 2 and question 5, S5.2 question 2 version 1, S5.5 question 2: "Save the item" after Ctrl+V. For a pasted item the button says "Add to build". PoB shows "Save" only for an item that the build already has (ItemsTab.lua, line 377). S1.1 uses the right name.
+- S5.1 question 4 (key): it says four gems need more than 84 Dexterity, and that Faster Attacks needs 111. In the body armour group, which the step opens, Faster Attacks needs 97. The 111 is the other Faster Attacks, in the boots with Shield Charge. So five gems are over 84.
+
+### Unclear
+- S5.3 question 3 (key): "one line on the amulet brings it back to 78%". Sun Drop already has "+33% to Lightning Resistance", so it cannot take a second line of that kind. The run behind the key adds exactly that second line. Only a two-element bench line can do it, and it needs a roll of 15 or more (13 gives 76%, 16 gives 78%). Name the line.
+- S5.4 question 4: with Leer Cast on her, PoB shows all weapons at 561,664. That is more than with Leer Cast on the guardian (506,015). The steps read only pool and resistances, and the why calls it "a bad swap on her" with no word on damage. PoB seems to count the line twice on her (minion "increased" sum: 290 before, 340 on the guardian, 390 on her). A learner who looks at the damage concludes the opposite of the lesson.
+- S5.5 question 5 (key): "All three together give ... a pool of 50,010". With the three items that the steps copy (Static Grip, Twin Coil, Grey Mantle), the pool is 50,988. The key's number is for her own gloves with only the exposure line added. Hit DPS is 434,720 both ways.
+- SC3 question 8 (why): "poe.ninja chose the set of the guardian." No screen and no word button that I read says what poe.ninja is.
+
+### Too hard
+Nothing.
+
+### Could not test
+- The PoB window itself. The steps about buttons, boxes and the clipboard were checked in the PoB source, and the numbers in the engine.
+- poewiki.net: curl got a block page today. So I could not check the game rule that a gem stops when its requirement breaks (S5.1 question 4), or how the life cost of The Covenant works with Blood Magic (S5.3 question 4).
+- SC3: the ladder shares (one in twenty, 99% Necromancers).
+- Pictures and the clickable diagrams.
