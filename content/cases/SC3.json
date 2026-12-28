@@ -1,0 +1,1073 @@
+{
+ "$schema": "../case.schema.json",
+ "id": "SC3",
+ "title": "A strong character, taken apart",
+ "store": "case-s3-strong-character",
+ "file": "builds/ssf-cases/03-strong.xml",
+ "topic": "S5",
+ "lead": "This is a real level {base.level} Necromancer from the SSF Covens ladder. Of the characters with this skill at level 95 or higher, only about one in twenty shows more damage. She wears six unique items, and her guardian wears five more. Find out what each one gives her, and which number of PoB you cannot trust.",
+ "see": [
+  {
+   "label": "Total DPS inc. Poison of one weapon",
+   "value": "{base.minion.combinedDps}"
+  },
+  {
+   "label": "weapons at one time",
+   "value": "secret"
+  }
+ ],
+ "steps": [
+  "Copy the build code.",
+  "In PoB, open Import/Export Build. Paste the code into the import box.",
+  "Choose “Import to a new build”. Then click Import.",
+  "Find “Minion:” on the left side of PoB. Total DPS inc. Poison must show about {base.minion.combinedDps}."
+ ],
+ "runs": {
+  "base": {
+   "do": []
+  },
+  "noGP": {
+   "do": [
+    [
+     "takeOff",
+     "Belt Abyssal Socket 2"
+    ]
+   ]
+  },
+  "noBelt": {
+   "do": [
+    [
+     "takeOff",
+     "Belt"
+    ]
+   ]
+  },
+  "noDespair": {
+   "do": [
+    [
+     "gemOff",
+     "Despair"
+    ]
+   ]
+  },
+  "noUA": {
+   "do": [
+    [
+     "gemOff",
+     "Unbound Ailments"
+    ]
+   ]
+  },
+  "noMD": {
+   "do": [
+    [
+     "gemOff",
+     "Minion Damage"
+    ]
+   ]
+  },
+  "noVoid": {
+   "do": [
+    [
+     "gemOff",
+     "Void Manipulation"
+    ]
+   ]
+  },
+  "noAsh": {
+   "do": [
+    [
+     "takeOff",
+     "Amulet"
+    ]
+   ]
+  },
+  "noBody": {
+   "do": [
+    [
+     "takeOff",
+     "Body Armour"
+    ]
+   ]
+  },
+  "noWand": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 1"
+    ]
+   ]
+  },
+  "noAG": {
+   "do": [
+    [
+     "gemOff",
+     "Animate Guardian"
+    ]
+   ]
+  },
+  "noFA": {
+   "do": [
+    [
+     "gemOff",
+     "Faster Attacks"
+    ]
+   ]
+  },
+  "gLeer": {
+   "do": [
+    [
+     "guardian",
+     "Leer Cast, Festival Mask"
+    ]
+   ]
+  },
+  "gKing": {
+   "do": [
+    [
+     "guardian",
+     "Kingmaker, Despot Axe"
+    ]
+   ]
+  },
+  "gRest": {
+   "do": [
+    [
+     "guardian",
+     "Windscream, Reinforced Greaves",
+     "Zahndethus' Cassock, Sage's Robe",
+     "Asenath's Gentle Touch, Silk Gloves"
+    ]
+   ]
+  },
+  "noAegis": {
+   "do": [
+    [
+     "takeOff",
+     "Weapon 2"
+    ]
+   ]
+  },
+  "shield2": {
+   "do": [
+    [
+     "borrow",
+     "Weapon 2",
+     "builds/ssf-cases/02-middle.xml"
+    ]
+   ]
+  },
+  "esBlock": {
+   "do": [
+    [
+     "config",
+     "DisableEHPGainOnBlock",
+     false
+    ]
+   ]
+  },
+  "noMis": {
+   "do": [
+    [
+     "click",
+     "Mistress of Sacrifice"
+    ]
+   ]
+  },
+  "noStr": {
+   "do": [
+    [
+     "click",
+     "Unnatural Strength"
+    ]
+   ]
+  },
+  "noMind": {
+   "do": [
+    [
+     "click",
+     "Mindless Aggression"
+    ]
+   ]
+  },
+  "noBar": {
+   "do": [
+    [
+     "click",
+     "Bone Barrier"
+    ]
+   ]
+  },
+  "noBone": {
+   "do": [
+    [
+     "gemOff",
+     "Bone Offering"
+    ]
+   ]
+  },
+  "noEB": {
+   "do": [
+    [
+     "gemOff",
+     "Eternal Blessing"
+    ]
+   ]
+  },
+  "noRing": {
+   "do": [
+    [
+     "takeOff",
+     "Ring 1"
+    ]
+   ]
+  },
+  "noGloves": {
+   "do": [
+    [
+     "takeOff",
+     "Gloves"
+    ]
+   ]
+  },
+  "noRumi": {
+   "do": [
+    [
+     "takeOff",
+     "Flask 2"
+    ]
+   ]
+  },
+  "noEnd": {
+   "do": [
+    [
+     "config",
+     "useEnduranceCharges",
+     false
+    ]
+   ]
+  },
+  "own": {
+   "do": [
+    [
+     "minionItems",
+     "Animate Weapon of Ranged Arms",
+     "Default"
+    ]
+   ]
+  },
+  "body95": {
+   "do": [
+    [
+     "borrow",
+     "Body Armour",
+     "builds/ssf/ssf-95.xml"
+    ]
+   ]
+  },
+  "amu95": {
+   "do": [
+    [
+     "borrow",
+     "Amulet",
+     "builds/ssf/ssf-95.xml"
+    ]
+   ]
+  },
+  "s95": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": []
+  },
+  "u1": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Body Armour",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  },
+  "u2": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "guardian",
+     "Kingmaker, Despot Axe",
+     "Leer Cast, Festival Mask"
+    ]
+   ]
+  },
+  "u3": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Belt",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "borrow",
+     "Belt Abyssal Socket 1",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "borrow",
+     "Belt Abyssal Socket 2",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  },
+  "u4": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Amulet",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  },
+  "u5": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Weapon 1",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  },
+  "u6": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Weapon 2",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  },
+  "u7": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Helmet",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  },
+  "uall": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "borrow",
+     "Body Armour",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "guardian",
+     "Kingmaker, Despot Axe",
+     "Leer Cast, Festival Mask"
+    ],
+    [
+     "borrow",
+     "Belt",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "borrow",
+     "Belt Abyssal Socket 1",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "borrow",
+     "Belt Abyssal Socket 2",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "borrow",
+     "Amulet",
+     "builds/ssf-cases/03-strong.xml"
+    ],
+    [
+     "borrow",
+     "Weapon 1",
+     "builds/ssf-cases/03-strong.xml"
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "topic": "S1",
+   "box": "skill",
+   "ask": "How many Animated Weapons does she have at one time?",
+   "about": "Type the number of weapons. PoB shows it as the limit of her minions.",
+   "steps": [
+    "Look at the left side of PoB.",
+    "Read Active Minion Limit."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Active Minion Limit",
+      "number": "base.minion.limit"
+     }
+    ]
+   },
+   "hint": "Her own Hit DPS is 0, so do not look there. The row has the words Minion Limit.",
+   "why": [
+    {
+     "text": "She has {base.minion.limit} Animated Weapons. Each more level of the gem can bring one more weapon."
+    },
+    {
+     "text": "Her items raise the gem to level {base.minion.gemLevel}. The helmet gives two levels, the wand gives one, and the amulet Ashes of the Stars gives one."
+    },
+    {
+     "text": "Without the amulet the gem has level {noAsh.minion.gemLevel}, and she has {noAsh.minion.limit} weapons. So three weapons go with one level and the quality of the amulet."
+    }
+   ]
+  },
+  {
+   "topic": "S3",
+   "box": "poison",
+   "ask": "One weapon deals damage with its hits and with its poisons. Which row is larger?",
+   "about": "Compare two rows under “Minion:”. One is for the hits, and one is for the poisons.",
+   "steps": [
+    "Find “Minion:” on the left side of PoB.",
+    "Read the two rows above Total DPS inc. Poison."
+   ],
+   "answer": {
+    "rule": {
+     "highest": "minion.hitDps"
+    },
+    "choices": [
+     {
+      "text": "Hit DPS",
+      "run": "base",
+      "stat": "minion.hitDps"
+     },
+     {
+      "text": "They are the same"
+     },
+     {
+      "text": "Poison DPS",
+      "run": "base",
+      "stat": "minion.poisonDps"
+     }
+    ]
+   },
+   "hint": "In the two case studies before this one, the hits were larger. Read the rows again here.",
+   "why": [
+    {
+     "text": "The poisons deal {base.minion.poisonDps}, and the hits deal {base.minion.hitDps}. So the poisons are {base.minion.poisonDps / base.minion.combinedDps|p} of one weapon."
+    },
+    {
+     "text": "Two gems in her links help only the poison: Unbound Ailments and Vile Toxins. So the balance is not the one of the two case studies before this one."
+    },
+    {
+     "text": "Without Unbound Ailments the hits stay the same, and the poisons fall to {noUA.minion.poisonDps}."
+    }
+   ]
+  },
+  {
+   "topic": "S5",
+   "box": "chance",
+   "ask": "Take the jewel Grim Prism out of the belt. What does the chance to poison of one weapon become?",
+   "about": "Type the chance in per cent. The belt Darkness Enthroned makes this jewel stronger.",
+   "steps": [
+    "Items tab: under the belt, find the Abyssal Socket with “Grim Prism”. Choose “None”.",
+    "Click the Calcs tab. Tick “Show Minion Stats” at the top.",
+    "In the box “Poison”, read “Chance to Poison”. Then put the jewel back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Chance to Poison",
+      "number": "noGP.minion.poisonChance"
+     }
+    ]
+   },
+   "hint": "It was {base.minion.poisonChance}%. Check that the other jewel is still in the belt.",
+   "why": [
+    {
+     "bars": {
+      "title": "Chance to poison of one weapon, in per cent",
+      "stat": "minion.poisonChance",
+      "show": "0",
+      "rows": [
+       {
+        "label": "With everything",
+        "run": "base"
+       },
+       {
+        "label": "Without Grim Prism",
+        "run": "noGP",
+        "main": true
+       },
+       {
+        "label": "Without the belt and its two jewels",
+        "run": "noBelt"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The jewel says 15%. The belt has 94% increased Effect of Socketed Abyss Jewels, so the jewel counts almost two times."
+    },
+    {
+     "text": "The belt and its two jewels hold half of her chance. Without them she needs a gem for it, and a gem in her links must go."
+    },
+    {
+     "text": "So the belt does the same work here as in the lessons of this topic: it frees a link."
+    }
+   ]
+  },
+  {
+   "topic": "S5",
+   "box": "gem",
+   "ask": "Which of these three holds the most damage of one weapon? Test each one.",
+   "about": "Take one thing away, read the damage of one weapon, and put it back. The largest fall is the answer.",
+   "steps": [
+    "Items tab: set the belt Darkness Enthroned to None. Read Total DPS inc. Poison under “Minion:”. Put it back, and check its two jewels.",
+    "Skills tab: untick Despair in the group of Ring 2. Read the number, and tick it again.",
+    "Do the same with Unbound Ailments, in the group of the body armour."
+   ],
+   "answer": {
+    "rule": {
+     "lowest": "minion.combinedDps"
+    },
+    "choices": [
+     {
+      "text": "The curse Despair",
+      "run": "noDespair"
+     },
+     {
+      "text": "The support gem Unbound Ailments",
+      "run": "noUA"
+     },
+     {
+      "text": "The belt Darkness Enthroned with its two jewels",
+      "run": "noBelt"
+     }
+    ]
+   },
+   "hint": "Two of them take more than a third of the damage. Compare those two again.",
+   "why": [
+    {
+     "bars": {
+      "title": "Damage of all weapons that she loses without it",
+      "stat": "minion.all",
+      "loss": true,
+      "rows": [
+       {
+        "label": "The Covenant, the body armour",
+        "run": "noBody"
+       },
+       {
+        "label": "Darkness Enthroned and its two jewels",
+        "run": "noBelt",
+        "main": true
+       },
+       {
+        "label": "Despair",
+        "run": "noDespair"
+       },
+       {
+        "label": "Unbound Ailments",
+        "run": "noUA"
+       },
+       {
+        "label": "Minion Damage",
+        "run": "noMD"
+       },
+       {
+        "label": "Ashes of the Stars, the amulet",
+        "run": "noAsh"
+       },
+       {
+        "label": "Animate Guardian",
+        "run": "noAG"
+       }
+      ]
+     }
+    },
+    {
+     "text": "The belt gives chance to poison, added damage and attack speed at one time. That is why it is so large."
+    },
+    {
+     "text": "Despair is one gem in a ring with a socket. It costs no unique item, and it holds almost as much."
+    },
+    {
+     "text": "The Covenant holds a little more than the belt for all weapons, because one weapon goes too. For a single weapon the belt holds more."
+    }
+   ]
+  },
+  {
+   "topic": "S5",
+   "box": "guardian",
+   "ask": "Untick the gem Animate Guardian. What does Total DPS inc. Poison of one weapon become?",
+   "about": "Type the damage of one weapon without the guardian. Then look at the five unique items that the guardian wears.",
+   "steps": [
+    "Skills tab: click the group of the gloves. Untick Animate Guardian.",
+    "Read Total DPS inc. Poison under “Minion:”, and tick the gem again.",
+    "Items tab: at the top, choose the item set “Animate Guardian”. Read its five items, and choose “Default” again."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DPS inc. Poison",
+      "number": "noAG.minion.combinedDps"
+     }
+    ]
+   },
+   "hint": "It was {base.minion.combinedDps}. It must fall by a bit less than a fifth.",
+   "why": [
+    {
+     "bars": {
+      "title": "Damage of one weapon, with these items on the guardian",
+      "stat": "minion.combinedDps",
+      "rows": [
+       {
+        "label": "All five items",
+        "run": "base",
+        "main": true
+       },
+       {
+        "label": "Only Kingmaker",
+        "run": "gKing"
+       },
+       {
+        "label": "Only Leer Cast",
+        "run": "gLeer"
+       },
+       {
+        "label": "Only the other three",
+        "run": "gRest"
+       },
+       {
+        "label": "No guardian",
+        "run": "noAG"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Leer Cast gives nearby allies 50% increased damage. Kingmaker gives them 50% to critical strike multiplier."
+    },
+    {
+     "text": "Kingmaker also gives her Fortification. So the Effective Hit Pool falls from {base.raw.TotalEHP} to {noAG.raw.TotalEHP} without the guardian."
+    },
+    {
+     "text": "Windscream allows one more curse, and Asenath’s Gentle Touch curses enemies on hit. PoB shows no gain for them here, and that does not make them useless."
+    },
+    {
+     "text": "Kingmaker also has a vendor recipe: Soul Taker, Heartbreaker and an Orb of Fusing. Those two are unique items too."
+    }
+   ]
+  },
+  {
+   "topic": "S5",
+   "box": "shield",
+   "ask": "Take off the shield Aegis Aurora. What does the Effective Hit Pool become?",
+   "about": "Type the pool without the shield. This item holds more defence than any other item that she wears.",
+   "steps": [
+    "Items tab: set the slot Weapon 2 to None.",
+    "Read Effective Hit Pool on the left side.",
+    "Put Aegis Aurora back."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the shield",
+      "number": "noAegis.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "It was {base.raw.TotalEHP}. About a third is left.",
+   "why": [
+    {
+     "text": "The pool falls from {base.raw.TotalEHP} to {noAegis.raw.TotalEHP}. Most of the loss is block, because a shield gives the first part of her block chance."
+    },
+    {
+     "text": "With the rare shield of case study SC2 in this slot, the pool is {shield2.raw.TotalEHP}. So a good rare shield holds most of it."
+    },
+    {
+     "text": "What only Aegis Aurora gives: each block brings back energy shield, 2% of her armour. The pool in PoB leaves this out, because “Disable EHP gain when hit” has a tick."
+    },
+    {
+     "text": "Without that tick PoB shows {esBlock.raw.TotalEHP}. That number counts on a long row of blocks, so the tick is the honest one."
+    }
+   ]
+  },
+  {
+   "topic": "S5",
+   "box": "ascendancy",
+   "ask": "Of all characters with this skill, 99% are Necromancers. Take the notable Mistress of Sacrifice away. What does the Effective Hit Pool become?",
+   "about": "Type the pool without this notable. It shows why almost nobody plays the skill with another ascendancy.",
+   "steps": [
+    "Tree tab: find the Necromancer points in the middle of the tree.",
+    "Click Mistress of Sacrifice, and read Effective Hit Pool.",
+    "Undo it with Ctrl + Z."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Effective Hit Pool without the notable",
+      "number": "noMis.raw.TotalEHP"
+     }
+    ]
+   },
+   "hint": "Less than a half is left. Check that no other point went away.",
+   "why": [
+    {
+     "bars": {
+      "title": "Effective hit pool that she loses without it",
+      "stat": "raw.TotalEHP",
+      "loss": true,
+      "rows": [
+       {
+        "label": "Mistress of Sacrifice",
+        "run": "noMis",
+        "main": true
+       },
+       {
+        "label": "The tick for Endurance Charges",
+        "run": "noEnd"
+       },
+       {
+        "label": "Bone Barrier, a second Necromancer notable",
+        "run": "noBar"
+       }
+      ]
+     }
+    },
+    {
+     "text": "Her Bone Offering gives block to her minions. With this notable it gives block to her too. Without the gem the pool is the same: {noBone.raw.TotalEHP}."
+    },
+    {
+     "text": "Unnatural Strength and Mindless Aggression belong to the Necromancer too. Without the first, one weapon deals {noStr.minion.combinedDps}. Without the second, it deals {noMind.minion.combinedDps}."
+    },
+    {
+     "text": "The other ascendancies on the SSF ladder: Reliquarian 0.8%, Guardian 0.2%, Luminary 0.2%, and a Witch without an ascendancy 0.1%. The list has 1,261 characters."
+    }
+   ]
+  },
+  {
+   "topic": "S5",
+   "box": "set",
+   "ask": "PoB lets her weapons hit with Kingmaker, the axe of the guardian. Choose her own item set for them. What does Total DPS inc. Poison of one weapon become?",
+   "about": "Type the damage with the right item set. An Animated Weapon cannot use the guardian’s axe in the game.",
+   "steps": [
+    "On the left side, find the main skill Animate Weapon of Ranged Arms.",
+    "Below it, a list shows “Animate Guardian”. That is an item set. Choose “Default”.",
+    "Read Total DPS inc. Poison under “Minion:”."
+   ],
+   "answer": {
+    "numbers": [
+     {
+      "label": "Total DPS inc. Poison",
+      "number": "own.minion.combinedDps"
+     }
+    ]
+   },
+   "hint": "It was {base.minion.combinedDps}. It must fall by about a third.",
+   "why": [
+    {
+     "text": "One weapon deals {own.minion.combinedDps}, and not {base.minion.combinedDps}. All weapons deal {own.minion.all}, and not {base.minion.all}."
+    },
+    {
+     "text": "PoB gives an Animated Weapon the item in Weapon 1 of an item set. poe.ninja chose the set of the guardian. Kingmaker is a large axe, so the hits were too large."
+    },
+    {
+     "text": "In the game she animates a ranged weapon or a Lingering Blade. The stage builds of this course use the item set “Default” too."
+    },
+    {
+     "text": "The order of the pieces stays almost the same. So use this build to learn what each piece gives, and do not hope for its damage."
+    }
+   ]
+  }
+ ],
+ "map": {
+  "top": [
+   "skill"
+  ],
+  "damage": [
+   "poison",
+   "chance",
+   "gem",
+   "guardian"
+  ],
+  "defence": [
+   "shield",
+   "ascendancy"
+  ],
+  "foot": [
+   "set",
+   "unique",
+   "five"
+  ]
+ },
+ "boxes": {
+  "skill": {
+   "name": "Animated Weapons",
+   "value": "{base.minion.limit} at one time, {base.minion.combinedDps} each",
+   "until": "Main skill"
+  },
+  "poison": {
+   "name": "Hits and poisons",
+   "value": "Hits {base.minion.hitDps}, poisons {base.minion.poisonDps}",
+   "until": "Two kinds of damage"
+  },
+  "chance": {
+   "name": "Chance to poison",
+   "value": "{base.minion.poisonChance}%, half of it from the belt",
+   "until": "Chance"
+  },
+  "gem": {
+   "name": "Darkness Enthroned",
+   "value": "Without it: −{noBelt.minion.all % base.minion.all|0} damage",
+   "until": "Biggest piece"
+  },
+  "guardian": {
+   "name": "The guardian",
+   "value": "Without it: −{noAG.minion.all % base.minion.all|0} damage",
+   "until": "Helper"
+  },
+  "shield": {
+   "name": "Aegis Aurora",
+   "value": "Without it: −{noAegis.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Shield"
+  },
+  "ascendancy": {
+   "name": "Mistress of Sacrifice",
+   "value": "Without it: −{noMis.raw.TotalEHP % base.raw.TotalEHP|0} hit pool",
+   "until": "Ascendancy"
+  },
+  "set": {
+   "name": "The wrong axe",
+   "value": "{own.minion.combinedDps} with her own item set",
+   "until": "A number to doubt"
+  },
+  "unique": {
+   "name": "The hardest unique item",
+   "value": "What only it gives, and its repair",
+   "until": "Reason"
+  },
+  "five": {
+   "name": "Five upgrades",
+   "value": "From level 95 to this character",
+   "until": "Reason"
+  }
+ },
+ "worth": [
+  {
+   "title": "Damage of all weapons that she loses without it",
+   "stat": "minion.all",
+   "rows": [
+    {
+     "label": "The Covenant",
+     "run": "noBody",
+     "main": true
+    },
+    {
+     "label": "Darkness Enthroned",
+     "run": "noBelt",
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "run": "noDespair"
+    },
+    {
+     "label": "Unbound Ailments",
+     "run": "noUA"
+    },
+    {
+     "label": "Minion Damage",
+     "run": "noMD"
+    },
+    {
+     "label": "Void Manipulation",
+     "run": "noVoid"
+    },
+    {
+     "label": "Vengeance Bane, the wand",
+     "run": "noWand"
+    },
+    {
+     "label": "Faster Attacks",
+     "run": "noFA"
+    },
+    {
+     "label": "Ashes of the Stars",
+     "run": "noAsh"
+    },
+    {
+     "label": "Animate Guardian",
+     "run": "noAG"
+    }
+   ]
+  },
+  {
+   "title": "Effective hit pool that she loses without it",
+   "stat": "raw.TotalEHP",
+   "rows": [
+    {
+     "label": "Aegis Aurora, the shield",
+     "run": "noAegis",
+     "main": true
+    },
+    {
+     "label": "Bone Offering",
+     "run": "noBone",
+     "main": true
+    },
+    {
+     "label": "Eternal Blessing",
+     "run": "noEB"
+    },
+    {
+     "label": "The tick for Endurance Charges",
+     "run": "noEnd"
+    },
+    {
+     "label": "Rage Grasp, the ring",
+     "run": "noRing"
+    },
+    {
+     "label": "Vortex Claw, the gloves",
+     "run": "noGloves"
+    },
+    {
+     "label": "Rumi’s Concoction, the flask",
+     "run": "noRumi"
+    },
+    {
+     "label": "The Covenant",
+     "run": "noBody"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "topic": "S5",
+   "box": "unique",
+   "ask": "Which of her unique items is the hardest to get? Say what only that item gives, and what she had to repair for it.",
+   "about": "Choose one of the six that she wears. Take it off in PoB for the number, and read the lines of a rare item for the same slot."
+  },
+  {
+   "topic": "S5",
+   "box": "five",
+   "ask": "Start from the level 95 build of the course. Write five upgrades that lead to this character, in your order, with a source for each.",
+   "about": "Copy items from this build to the level 95 build, one at a time. Order them by the gain for what they cost, and not by the gain alone."
+  }
+ ],
+ "marking": {
+  "build": "The build: level {base.level} Necromancer with Animate Weapon of Ranged Arms, patch 3.30, from the SSF Covens ladder, near the top twentieth for damage of the characters with this skill at level 95 or higher. She has never traded. PoB v2.69.1 shows {base.minion.limit} Animated Weapons, each with Hit DPS {base.minion.hitDps}, Poison DPS {base.minion.poisonDps} and Total DPS inc. Poison {base.minion.combinedDps}. Chance to poison {base.minion.poisonChance}%, life {base.life}, energy shield {base.energyShield}, effective hit pool {base.raw.TotalEHP}. Unique items: The Covenant, Darkness Enthroned, Aegis Aurora, Ashes of the Stars, Amanamu's Gaze and Rumi's Concoction. The guardian wears Kingmaker, Leer Cast, Zahndethus' Cassock, Asenath's Gentle Touch and Windscream. PoB is too high here: with her own item set one weapon deals {own.minion.combinedDps}.",
+  "rules": [
+   "Written 1 passes when it names one unique item with a reason why it is hard to get, says what only that item gives, and names one thing that the slot no longer gives and where she has it now. Ashes of the Stars and The Covenant are the two best answers. Darkness Enthroned passes too. An answer without the repair is half. An answer that calls an item hard only because it is strong is half.",
+   "Written 2 passes when it has five upgrades, each with a gain from PoB and a source without trade, in an order with a reason. The order must look at the cost: an upgrade that must drop by luck cannot be the plan for this week. Kingmaker and Leer Cast for the guardian early is a strong order, because Leer Cast is a unique item of low level and Kingmaker has a vendor recipe. An answer that gives gains without sources is half. An answer that orders only by gain is half. It has no price.",
+   "For a weak answer, give one hint, wait for one retry, then show a good answer.",
+   "Then name the one topic I should study next, and why. Use short, plain sentences."
+  ],
+  "facts": [
+   "Sources, from poedb. Ashes of the Stars drops only from Uber The Eater of Worlds. Darkness Enthroned and Amanamu's Gaze drop from the Abyss, from its Liches. The Covenant, Aegis Aurora and Rumi's Concoction have no named boss, so they need luck. Kingmaker: a vendor gives it for Soul Taker, Heartbreaker and an Orb of Fusing.",
+   "Ashes of the Stars: +1 to Level of all Skill Gems and +30% to Quality of all Skill Gems. Without it she has {noAsh.minion.limit} weapons in place of {base.minion.limit}, and she loses {noAsh.minion.all % base.minion.all|0} of the damage. It has no life and no resistance. With the rare amulet of the level 95 build, life is {amu95.life} in place of {base.life}, and all weapons deal {amu95.minion.all}.",
+   "The Covenant: a seventh support gem for the links. Without it she loses {noBody.minion.all % base.minion.all|0} of the damage. With the rare body armour of the level 95 build, all weapons deal {body95.minion.all} and the pool is {body95.raw.TotalEHP}, from {base.raw.TotalEHP}. The robe has no armour, no resistance and a life cost.",
+   "Her repairs: three resistances on the boots and two on the helmet, chaos resistance on the ring and the gloves, Purity of Elements for free with Eternal Blessing, block from the shield and Bone Offering, and Endurance Charges from the small cluster jewel.",
+   "The level 95 build: all weapons deal {s95.minion.all}, and the pool is {s95.raw.TotalEHP}. It wears Darkness Enthroned already. One upgrade at a time gives these numbers for all weapons and the pool.",
+   "The Covenant: {u1.minion.all}, pool {u1.raw.TotalEHP}, and fire resistance falls to {u1.resist.fire}%. Kingmaker and Leer Cast on the guardian: {u2.minion.all}, pool {u2.raw.TotalEHP}. The belt of this character with her two jewels: {u3.minion.all}, pool {u3.raw.TotalEHP}.",
+   "Ashes of the Stars: {u4.minion.all}, pool {u4.raw.TotalEHP}, and Dexterity falls to {u4.dex} with {u4.dexNeeded} needed. The wand: {u5.minion.all}, pool {u5.raw.TotalEHP}. Aegis Aurora: the same damage, pool {u6.raw.TotalEHP}, and Intelligence falls to {u6.int} with {u6.intNeeded} needed. The helmet: {u7.minion.all}, pool {u7.raw.TotalEHP}.",
+   "The first five together, without the shield and the helmet: {uall.minion.all}, pool {uall.raw.TotalEHP}. The rest of the way is in the links, the tree and the other jewels. The two builds do not have the same ticks, so do not compare this number with {base.minion.all}."
+  ]
+ },
+ "note": "Every number comes from Path of Building v2.69.1, patch 3.30. The character was copied from poe.ninja on 27/12/2026. The name is removed. The shares of the ascendancies are from the same day.",
+ "sources": [
+  {
+   "name": "Animate Weapon of Ranged Arms",
+   "url": "https://poedb.tw/us/Animate_Weapon_of_Ranged_Arms"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "url": "https://poedb.tw/us/Darkness_Enthroned"
+  },
+  {
+   "name": "The Covenant",
+   "url": "https://poedb.tw/us/The_Covenant"
+  },
+  {
+   "name": "Ashes of the Stars",
+   "url": "https://poedb.tw/us/Ashes_of_the_Stars"
+  },
+  {
+   "name": "Aegis Aurora",
+   "url": "https://poedb.tw/us/Aegis_Aurora"
+  },
+  {
+   "name": "Kingmaker",
+   "url": "https://poedb.tw/us/Kingmaker"
+  },
+  {
+   "name": "Mistress of Sacrifice",
+   "url": "https://poedb.tw/us/Mistress_of_Sacrifice"
+  },
+  {
+   "name": "poe.ninja, SSF Covens builds",
+   "url": "https://poe.ninja/builds"
+  }
+ ],
+ "facts": [
+  {
+   "number": "0",
+   "source": "Her own Hit DPS. PoB v2.69.1, builds/ssf-cases/03-strong.xml"
+  },
+  {
+   "number": "1",
+   "source": "The slot Weapon 1, and the text of Ashes of the Stars. PoB v2.69.1, builds/ssf-cases/03-strong.xml"
+  },
+  {
+   "number": "0.1",
+   "source": "builds/ssf-cases/ladder.md: the share of the Witch without an ascendancy"
+  },
+  {
+   "number": "0.2",
+   "source": "builds/ssf-cases/ladder.md: the shares of Guardian and Luminary"
+  },
+  {
+   "number": "0.8",
+   "source": "builds/ssf-cases/ladder.md: the share of Reliquarian"
+  },
+  {
+   "number": "2",
+   "source": "The text of Aegis Aurora, and the slots Weapon 2 and Ring 2. PoB v2.69.1, builds/ssf-cases/03-strong.xml"
+  },
+  {
+   "number": "15",
+   "source": "The text of the jewel Grim Prism. PoB v2.69.1, builds/ssf-cases/03-strong.xml"
+  },
+  {
+   "number": "50",
+   "source": "The texts of Leer Cast and Kingmaker. PoB v2.69.1, builds/ssf-cases/03-strong.xml"
+  },
+  {
+   "number": "94",
+   "source": "The text of the belt. PoB v2.69.1, builds/ssf-cases/03-strong.xml"
+  },
+  {
+   "number": "95",
+   "source": "The level of the stage build builds/ssf/ssf-95.xml"
+  },
+  {
+   "number": "99",
+   "source": "builds/ssf-cases/ladder.md: the share of the Necromancer"
+  },
+  {
+   "number": "1,261",
+   "source": "builds/ssf-cases/ladder.md: the number of characters with this skill"
+  }
+ ]
+}

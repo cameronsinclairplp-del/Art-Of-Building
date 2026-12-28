@@ -38,7 +38,7 @@
   "lead": {"$ref": "#/definitions/text"},
   "see": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["label", "value"], "properties": {"label": {"$ref": "#/definitions/text"}, "value": {"$ref": "#/definitions/text"}}}},
   "steps": {"$ref": "#/definitions/names"},
-  "runs": {"type": "object", "required": ["base"], "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"do": {"type": "array", "items": {"type": "array", "minItems": 1}}}}},
+  "runs": {"type": "object", "required": ["base"], "additionalProperties": {"type": "object", "additionalProperties": false, "properties": {"build": {"type": "string", "pattern": "^builds/.*\\.xml$"}, "do": {"type": "array", "items": {"type": "array", "minItems": 1}}}}},
   "questions": {"type": "array", "minItems": 8, "maxItems": 11, "items": {"type": "object", "additionalProperties": false, "required": ["topic", "box", "ask", "about", "steps", "answer", "hint", "why"], "properties": {
    "topic": {"$ref": "#/definitions/topic"}, "box": {"$ref": "#/definitions/text"}, "ask": {"$ref": "#/definitions/text"}, "sub": {"$ref": "#/definitions/text"}, "about": {"$ref": "#/definitions/text"},
    "steps": {"$ref": "#/definitions/names"}, "answer": {"$ref": "#/definitions/answer"}, "hint": {"$ref": "#/definitions/text"}, "why": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/block"}}}}},

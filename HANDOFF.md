@@ -39,7 +39,7 @@ Steps 21 to 29 run without a stop for the learner. See "The SSF section: steps 2
 Topics 1 to 14 are finished. To change something there, start a session on Opus 5.6 at Medium and say what is wrong.
 
 ## Where the step is
-Step 27: S5.1 to S5.6 and the check of topic S5 are done. Next: case study SC3.
+Step 27: S5.1 to S5.6, the check of topic S5 and case study SC3 are done. Next: the six decks.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.

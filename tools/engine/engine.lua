@@ -132,6 +132,17 @@ function M.guardian(...)
   assert(n > 0, "no gem: Animate Guardian"); refresh()
 end
 
+-- Chooses the item set whose weapon the Animated Weapons use: M.minionItems("Animate Weapon of Ranged Arms", "Default").
+-- In PoB: the list below the main skill, on the left side. It shows "Item Set: ..." for a minion that wears items.
+function M.minionItems(gemName, title)
+  local id
+  for _, n in ipairs(build.itemsTab.itemSetOrderList) do if (build.itemsTab.itemSets[n].title or "Default") == title then id = n end end
+  assert(id, "no item set called " .. tostring(title))
+  local n = 0
+  each(function(gem) if gem.nameSpec == gemName then gem.skillMinionItemSet = id; gem.skillMinionItemSetCalcs = id; n = n + 1 end end)
+  assert(n > 0, "no gem: " .. tostring(gemName)); refresh()
+end
+
 -- Switches off every block of the Custom Modifiers box.
 function M.customOff()
   for _, set in pairs(build.configTab.configSets) do

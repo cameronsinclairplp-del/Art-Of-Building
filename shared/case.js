@@ -3,7 +3,7 @@ import {fill, isOdds, look, show, WITHIN_ODDS} from './numbers.js';
 import {group, rightChoice} from './lesson.js';
 
 /** Every run of a case study: "case/base", "case/noShield". */
-export const runsOfCase = c => Object.fromEntries(Object.entries(c.runs).map(([name, r]) => [`case/${name}`, {build: c.file, do: r.do || []}]));
+export const runsOfCase = c => Object.fromEntries(Object.entries(c.runs).map(([name, r]) => [`case/${name}`, {build: r.build || c.file, do: r.do || []}]));
 
 // PoB leaves a DPS number out when the skill does not deal that damage. If the whole build has it, a run without it deals zero.
 function runsFor(numbers) {

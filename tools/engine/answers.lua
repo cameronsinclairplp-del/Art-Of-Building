@@ -13,6 +13,8 @@ local changes = {
   minionSkill = E.minionSkill,
   -- The items of the Animate Guardian: ["guardian", "Leer Cast, Festival Mask", "Dying Breath, Iron Staff"]. ["guardian"] gives it nothing.
   guardian = E.guardian,
+  -- The item set of a minion that wears items: ["minionItems", "Animate Weapon of Ranged Arms", "Default"].
+  minionItems = E.minionItems,
   -- One line of an item: ["setLine", "Ring 2", "a part of the old line", "the new line"]. See engine.lua for each of these.
   setLine = E.setLine, base = E.base, catalyst = E.catalyst, borrow = E.borrow, variant = E.variant, set = E.set, move = E.move, fullDps = E.fullDps, boss = E.boss,
   config = function(name, value) E.config({ [name] = value }) end,
