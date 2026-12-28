@@ -31,15 +31,6 @@
    "build": "builds/ssf/ssf-95.xml",
    "do": []
   },
-  "w95none": {
-   "build": "builds/ssf/ssf-95.xml",
-   "do": [
-    [
-     "takeOff",
-     "Weapon 1"
-    ]
-   ]
-  },
   "w95lvl": {
    "build": "builds/ssf/ssf-95.xml",
    "do": [
@@ -61,10 +52,39 @@
      ""
     ]
    ]
+  },
+  "w95plain": {
+   "build": "builds/ssf/ssf-95.xml",
+   "do": [
+    [
+     "setLine",
+     "Weapon 1",
+     "+1 to Level of all Minion Skill Gems",
+     ""
+    ],
+    [
+     "setLine",
+     "Weapon 1",
+     "Minions deal 60% increased Damage",
+     ""
+    ],
+    [
+     "setLine",
+     "Weapon 1",
+     "Trigger a Socketed Spell",
+     ""
+    ],
+    [
+     "setLine",
+     "Weapon 1",
+     "Spells Triggered this way",
+     ""
+    ]
+   ]
   }
  },
  "idea": {
-  "sentence": "The wand holds most of her damage. Orbs of Alteration give it one line, and the bench gives it one more.",
+  "sentence": "The wand gives about a fifth of her damage with two lines. Orbs of Alteration give one line, and the bench gives one more.",
   "more": [
    "“+1 to Level of all Minion Skill Gems” can come on a Convening Wand from item level 60.",
    "The bench cannot give that prefix, so the orbs must.",
@@ -178,11 +198,11 @@
   "title": "What the wand of level 95 holds",
   "lines": [
    "At level 95, her {w95.minion.limit} Animated Weapons deal {w95.minion.all} together.",
-   "Without the wand, they deal {w95none.minion.all}. That is {w95none.minion.all % w95.minion.all} less.",
+   "With a white Convening Wand, they deal {w95plain.minion.all}. That is {w95plain.minion.all % w95.minion.all} less.",
    "Without “+1 to Level of all Minion Skill Gems” alone, they deal {w95lvl.minion.all % w95.minion.all} less.",
    "Without “Minions deal 60% increased Damage” alone, they deal {w95dmg.minion.all % w95.minion.all} less."
   ],
-  "result": "One slot holds more than half of her damage. So the wand is her first large craft."
+  "result": "Compare with a white wand. An empty hand shows too much, because PoB gives her wand to the weapons too."
  },
  "build": {
   "file": "builds/ssf/ssf-80.xml",
