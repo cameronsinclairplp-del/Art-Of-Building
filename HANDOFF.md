@@ -175,14 +175,12 @@ No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things
 6. The SSF lessons S2.2 and S4.2, and the PoB steps of topics S2 and S3, such as "Compare:" in the Tree tab with its red points (S3.5): the item window of PoB with “Prefix:”, “Suffix:”, “Add modifier...” and “Remove”. The steps were read from the code of PoB v2.69.1, and the engine did the same changes by script.
 7. Craft of Exile in the SSF lessons: the tries in the keys are from 27/12/2026.
 8. poedb does not say in which Labyrinth the Divine Font can offer to change a gem into its other form. Lesson S1.4 of the plan names the font without a Labyrinth.
-9. The walk said once "exam dark: the first text leaves out the skill" for an exam, and the same walk passed two times after it. No file changed between the runs. When it comes again, look at the wait in tools/site/walk.mjs. In step 27 it came once for "exam light", and the next two walks passed.
-10. In step 26 the walk said once "S4.7 light: the text for Claude has no ...": the copied text was empty. The same walk passed three times after it, with the same lesson. The windows share one clipboard, so look there first. In step 26b it came once for lesson 0.0, and the next two walks passed.
-11. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and the box beside a flask (S4.8).
-12. The PoB window in SC1, SC2 and SC3: the test learners did all steps in the engine. SC3 asks for the list with the item set below the main skill, and S3.6 and S5.4 use the same list. It was read from the code of PoB v2.69.1.
-13. Topic S0: the item window with the slider “Roll:” and the pointer texts with “Level:” (S0.3) were read from the code of PoB v2.69.1. The test learner did the same changes in the engine.
-14. The guardian of lesson S5.4 and of SC3: PoB does not show a gain for Windscream, Asenath's Gentle Touch and Zahndethus' Cassock. The texts say that PoB leaves it out, and nobody tested it in the game.
-15. The Compare tab in S5.2 and S5.5: “Equip” in the view Items puts an item of the second build on her. The rows with “Belt Abyssal Socket” were read from the code of PoB v2.69.1.
-16. www.poewiki.net blocks a cloud session. So three game rules were checked on poedb and in the data of PoB only: a gem stops when its requirement breaks (S5.1), the life cost of The Covenant (S5.3), and how the trigger of a wand takes its spells in turn (S4.2).
+9. The PoB steps of topic S4 were read from the code, and the engine did the same changes: "Edit..." with a changed base type or implicit modifier (S4.1, S4.3, S4.5, S4.6), Ctrl+C and Ctrl+V of an item between two builds (S4.6), and the box beside a flask (S4.8).
+10. The PoB window in SC1, SC2 and SC3: the test learners did all steps in the engine. SC3 asks for the list with the item set below the main skill, and S3.6 and S5.4 use the same list. It was read from the code of PoB v2.69.1.
+11. Topic S0: the item window with the slider “Roll:” and the pointer texts with “Level:” (S0.3) were read from the code of PoB v2.69.1. The test learner did the same changes in the engine.
+12. The guardian of lesson S5.4 and of SC3: PoB does not show a gain for Windscream, Asenath's Gentle Touch and Zahndethus' Cassock. The texts say that PoB leaves it out, and nobody tested it in the game.
+13. The Compare tab in S5.2 and S5.5: “Equip” in the view Items puts an item of the second build on her. The rows with “Belt Abyssal Socket” were read from the code of PoB v2.69.1.
+14. www.poewiki.net blocks a cloud session. So three game rules were checked on poedb and in the data of PoB only: a gem stops when its requirement breaks (S5.1), the life cost of The Covenant (S5.3), and how the trigger of a wand takes its spells in turn (S4.2).
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
@@ -390,3 +388,4 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 28/12/2026, step 29: the wand of S2.6 and S4.2 is compared with a white Convening Wand, and not with an empty hand. PoB gives her wand to the Animated Weapons too.
 - 28/12/2026, step 29: Leer Cast on her counts one time. A guardian without its own item set wears her items in PoB, so its helmet counted again. S3.6 and S5.4 now use a guardian with an empty item set, and they say what PoB shows at first.
 - 28/12/2026, step 29: "red line" for a requirement is gone from the section, and from lessons 1.3, 2.1 and 9.1. PoB shows a row "Dexterity Required" and a warning, and the row is not red. Case study 9 takes its jewel off in the Items tab, because the Tree tab has no "None".
+- 28/12/2026, step 29: the walk sometimes said "the first text leaves out the skill" or found no text for Claude (steps 26 to 29). The windows share one clipboard, and the button "Copy for Quizlet" did not wait for its turn, so a deck could take the place of the other text. Now it waits, in tools/site/walk.mjs. The site had no fault.

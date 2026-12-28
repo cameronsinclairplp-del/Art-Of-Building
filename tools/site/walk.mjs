@@ -209,7 +209,7 @@ async function pages(scheme) {
       const n = await page.locator('.ssf .lessons li').count(), want = map.ssf.topics.flatMap(t => t.lessons).length; if (n !== want) problem(`${where} ${scheme} shows ${n} lessons of the SSF section, and the plan has ${want}`);
       for (const x of await page.evaluate(look)) problem(`${where} ${scheme}, SSF section open: ${x}`); if (shots) await page.screenshot({path: join(shots, `page-${scheme}-ssf-${where === 'Home' ? 'home' : 'open'}.png`), fullPage: true});
     }
-    await page.goto(`${SITE}#/decks`); await page.getByRole('button', {name: 'Copy for Quizlet'}).first().click(); await page.getByText(/^Copied \d+ cards/).waitFor({timeout: 8000});
+    await page.goto(`${SITE}#/decks`); await alone(async () => { await page.getByRole('button', {name: 'Copy for Quizlet'}).first().click(); await page.getByText(/^Copied \d+ cards/).waitFor({timeout: 8000}); });
     // An exam: he names a skill, hands in the build, and marks the exam as passed.
     await page.goto(`${SITE}#/exams`); await page.getByRole('link', {name: 'Open exam 2'}).click(); await page.getByRole('heading', {level: 1, name: 'Any skill that you choose today'}).waitFor();
     const copied = async name => { let text; await alone(async () => { await page.getByRole('button', {name, exact: true}).click(); await page.getByText(/^Copied/).last().waitFor(); text = await page.evaluate(() => navigator.clipboard.readText()); }); return text; };
