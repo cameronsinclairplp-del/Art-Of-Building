@@ -35,7 +35,7 @@
   "view": "tiles",
   "title": "Add up to 100%",
   "intro": "She is level 80, with one jewel on the tree and a plain belt. Add sources, and watch the chance.",
-  "alt": "Three numbers of one Animated Weapon of the level 80 build: its chance to poison, its poisons on the enemy and its Poison DPS. A choice sets the belt. Two switches change a support gem and a jewel.",
+  "alt": "Three numbers of one Animated Weapon at level 80: its chance to poison, its poisons, and the damage of all its poisons. A choice sets the belt. Two switches change a support gem and a jewel.",
   "controls": [
    {
     "kind": "choose",
@@ -146,7 +146,7 @@
     "digits": 1
    },
    {
-    "label": "Poison DPS of one weapon",
+    "label": "Damage of all poisons of one weapon",
     "stat": "minion.poisonDps"
    }
   ]
@@ -156,7 +156,7 @@
   "lines": [
    "With the belt, each hit of a weapon poisons: {o.minion.poisonChance}%.",
    "Without the belt, only the jewels on the tree are left: {b.minion.poisonChance}%.",
-   "The Poison DPS of one weapon falls from {o.minion.poisonDps} to {b.minion.poisonDps}."
+   "The damage of all poisons of one weapon falls from {o.minion.poisonDps} to {b.minion.poisonDps}."
   ],
   "result": "All weapons together lose {b.minion.all % o.minion.all}. So the belt is a damage item, and not only a life item."
  },
