@@ -222,14 +222,14 @@
      "steps": [
       "Click the Items tab. At “Ring 1”, choose “None”.",
       "On the left side of PoB, read Dexterity.",
-      "Look at the red line “Dexterity Required” below it."
+      "Look at the row “Dexterity Required” below it."
      ],
      "answer": {
       "number": "now.dex",
       "label": "Dexterity"
      },
-     "hint": "Read the line Dexterity, and not the red line below it. She had {base.dex} before.",
-     "why": "Her Dexterity falls from {base.dex} to {now.dex}, and she needs {now.dexNeeded}. So the red line comes. In the game, some of her gems and items stop working. The ring also gave life, so her pool falls by {now.effectiveHitPool % base.effectiveHitPool}. The next Ring 1 must bring at least 17 Dexterity, or another slot must."
+     "hint": "Read the line Dexterity, and not “Dexterity Required” below it. She had {base.dex} before.",
+     "why": "Her Dexterity falls from {base.dex} to {now.dex}, and she needs {now.dexNeeded}. So the row “Dexterity Required” comes, with a warning. In the game, some of her gems and items stop working. The ring also gave life, so her pool falls by {now.effectiveHitPool % base.effectiveHitPool}. The next Ring 1 must bring at least 17 Dexterity, or another slot must."
     },
     {
      "runs": {
@@ -252,14 +252,14 @@
      "steps": [
       "Click the Items tab. At “Gloves”, choose “None”.",
       "On the left side of PoB, read Dexterity.",
-      "Look at the red line “Dexterity Required” below it."
+      "Look at the row “Dexterity Required” below it."
      ],
      "answer": {
       "number": "now.dex",
       "label": "Dexterity"
      },
-     "hint": "Read the line Dexterity, and not the red line below it. She had {before.dex} before.",
-     "why": "Her Dexterity falls from {before.dex} to {now.dex}, and she needs {now.dexNeeded}. So the red line comes. In the game, some of her gems and items stop working. At first the margin of Dexterity looked safe. But one item held more than the whole margin. The next gloves must bring at least 7 Dexterity, or a ring must."
+     "hint": "Read the line Dexterity, and not “Dexterity Required” below it. She had {before.dex} before.",
+     "why": "Her Dexterity falls from {before.dex} to {now.dex}, and she needs {now.dexNeeded}. So the row “Dexterity Required” comes, with a warning. In the game, some of her gems and items stop working. At first the margin of Dexterity looked safe. But one item held more than the whole margin. The next gloves must bring at least 7 Dexterity, or a ring must."
     }
    ]
   },
