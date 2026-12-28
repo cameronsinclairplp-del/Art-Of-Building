@@ -354,9 +354,9 @@
      },
      "ask": "Leer Cast dropped. Does she wear it, does the Animate Guardian wear it, or does it wait in the stash?",
      "steps": [
-      "Items tab: find Leer Cast in the list of unique items. Put it on her, and read Effective Hit Pool.",
-      "Put her own helmet back. Click “Manage...”, and make an item set with only Leer Cast.",
-      "Skills tab: choose Animate Guardian, and set its item set to the new one.",
+      "Items tab: put Leer Cast on her, and read Effective Hit Pool. Then put her own helmet back.",
+      "Click “Manage...” and “New”. Choose the new item set, and put only Leer Cast in it. Then choose the Default set again.",
+      "Skills tab: in Animate Guardian, choose the new item set.",
       "Read Total DPS inc. Poison of one weapon, and the life of the guardian."
      ],
      "key": "The guardian wears it, when its gem has a high level. On the guardian, all weapons go from {o.minion.all} to {g.minion.all}: {g.minion.all % o.minion.all} more, and she loses nothing. On her, the damage is almost the same, {h.minion.all}, but her Effective Hit Pool falls from {o.effectiveHitPool} to {h.effectiveHitPool}, and her cold resistance to {h.resist.cold}%. So on her it costs too much. The stash is right while the gem is low: the guardian has {b.minion.life} life with a gem of level 15, and {a.minion.life} with level 20. The spell uses up the item, so she cannot take it back. Since version 3.26.0 a dead guardian keeps its items, but she cannot summon it again in that area. So a guardian that dies early gives nothing for the rest of the map. A full answer has the gain on the guardian, and it names the loss on her or the life of the guardian."
@@ -369,12 +369,13 @@
    "versions": [
     {
      "runs": {
-      "a": {
+      "c": {
        "build": "builds/ssf/ssf-92.xml",
        "do": [
         [
-         "guardian",
-         "Leer Cast, Festival Mask"
+         "gemLevel",
+         "Animate Guardian",
+         13
         ],
         [
          "main",
@@ -382,18 +383,9 @@
         ]
        ]
       },
-      "c": {
+      "a": {
        "build": "builds/ssf/ssf-92.xml",
        "do": [
-        [
-         "guardian",
-         "Leer Cast, Festival Mask"
-        ],
-        [
-         "gemLevel",
-         "Animate Guardian",
-         13
-        ],
         [
          "main",
          "Animate Guardian"
