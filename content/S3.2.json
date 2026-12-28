@@ -26,7 +26,7 @@
   "view": "tiles",
   "title": "Count the poisons",
   "intro": "One Animated Weapon of level 80 shoots a boss. Change one thing, and watch the count of poisons and the damage.",
-  "alt": "Three numbers of one Animated Weapon of the level 80 build: the poisons on the enemy, its Poison DPS and its Hit DPS. A choice sets Withered on the enemy. Three switches change a support gem, the chaos resistance of the enemy and the way that PoB counts poison.",
+  "alt": "Three numbers of one Animated Weapon at level 80: its poisons on the enemy, the damage of all its poisons, and its Hit DPS. A choice sets Withered on the enemy. Three switches change a support gem, the chaos resistance of the enemy and the way that PoB counts poison.",
   "controls": [
    {
     "kind": "choose",
@@ -141,7 +141,7 @@
     "digits": 1
    },
    {
-    "label": "Poison DPS of one weapon",
+    "label": "Damage of all poisons of one weapon",
     "stat": "minion.poisonDps"
    },
    {
@@ -157,7 +157,7 @@
    "Each poison lasts 2 seconds. So {o.minion.poisonStacks|2} poisons are on the enemy at one time.",
    "One poison deals {o.minion.poisonDps / o.minion.poisonStacks|0} damage each second."
   ],
-  "result": "All together: {o.minion.poisonDps} Poison DPS. The hits of the same weapon deal {o.minion.hitDps}."
+  "result": "All together: {o.minion.poisonDps} each second. The hits of the same weapon deal {o.minion.hitDps}. PoB’s row “Poison DPS” shows one poison only."
  },
  "build": {
   "file": "builds/ssf/ssf-95.xml",
@@ -179,7 +179,7 @@
  "questions": [
   {
    "kind": "find",
-   "about": "Type the damage of the poisons of one weapon. It is without the hits.",
+   "about": "Type the damage of all poisons of one weapon together. It is without the hits.",
    "versions": [
     {
      "runs": {
@@ -188,17 +188,18 @@
        "do": []
       }
      },
-     "ask": "What is the Poison DPS of one Animated Weapon in this build?",
+     "ask": "What do all the poisons of one Animated Weapon deal together, each second?",
      "steps": [
       "Find “Minion:” on the left side of PoB.",
-      "Read Poison DPS there."
+      "Read Total DPS inc. Poison. It has the hits and all poisons.",
+      "Take Hit DPS away from it."
      ],
      "answer": {
       "number": "now.minion.poisonDps",
-      "label": "Poison DPS"
+      "label": "Damage of all poisons"
      },
-     "hint": "Read under “Minion:”. “Total Damage per Poison” is one poison over its whole time. “Total DPS inc. Poison” has the hits too.",
-     "why": "One weapon deals {now.minion.poisonDps} Poison DPS. It hits {now.minion.hitsPerSecond|2} times each second, all hits poison, and each poison lasts 2 seconds. So {now.minion.poisonStacks|2} poisons of one weapon are there at one time. The Calcs tab shows that number as “Poison Stacks”."
+     "hint": "Total DPS inc. Poison less Hit DPS. The row “Poison DPS” is one poison, and it is too small.",
+     "why": "All poisons of one weapon deal {now.minion.poisonDps}. It hits {now.minion.hitsPerSecond|2} times each second, all hits poison, and each poison lasts 2 seconds. So {now.minion.poisonStacks|2} poisons are there at one time. PoB’s row “Poison DPS” is one of them: {now.minion.poisonDps / now.minion.poisonStacks|0}. The Calcs tab shows that number as “Poison Stacks”."
     },
     {
      "runs": {
@@ -207,17 +208,18 @@
        "do": []
       }
      },
-     "ask": "What is the Poison DPS of one Animated Weapon in this build?",
+     "ask": "What do all the poisons of one Animated Weapon deal together, each second?",
      "steps": [
       "Find “Minion:” on the left side of PoB.",
-      "Read Poison DPS there."
+      "Read Total DPS inc. Poison. It has the hits and all poisons.",
+      "Take Hit DPS away from it."
      ],
      "answer": {
       "number": "now.minion.poisonDps",
-      "label": "Poison DPS"
+      "label": "Damage of all poisons"
      },
-     "hint": "Read under “Minion:”. “Total Damage per Poison” is one poison over its whole time. “Total DPS inc. Poison” has the hits too.",
-     "why": "One weapon deals {now.minion.poisonDps} Poison DPS. It hits {now.minion.hitsPerSecond|2} times each second, but only {now.minion.poisonChance}% of the hits poison. So {now.minion.poisonStacks|2} poisons of one weapon are there at one time. With a chance of 100%, there would be more. Lesson S3.3 repairs that."
+     "hint": "Total DPS inc. Poison less Hit DPS. The row “Poison DPS” is one poison, and it is too small.",
+     "why": "All poisons of one weapon deal {now.minion.poisonDps}. It hits {now.minion.hitsPerSecond|2} times each second, but only {now.minion.poisonChance}% of the hits poison. So {now.minion.poisonStacks|2} poisons are there at one time. PoB’s row “Poison DPS” is one of them: {now.minion.poisonDps / now.minion.poisonStacks|0}. With a chance of 100%, there would be more. Lesson S3.3 repairs that."
     }
    ]
   },
@@ -319,11 +321,11 @@
      },
      "ask": "Two of her support gems feed the poison in different ways: Faster Attacks and Added Chaos Damage. Which one does she keep, if she can keep only one?",
      "steps": [
-      "Untick Faster Attacks. Read Poison DPS and Total DPS inc. Poison.",
+      "Untick Faster Attacks. Read Poison DPS, which is one poison, and Total DPS inc. Poison.",
       "Tick it again. Untick Added Chaos Damage, and read the two numbers again.",
       "Calcs tab: tick “Show Minion Stats”. Compare “Poison Stacks” in the two cases."
      ],
-     "key": "Added Chaos Damage. With both, one weapon has {o.minion.poisonDps} Poison DPS. Without Faster Attacks it is {f.minion.poisonDps}, and without Added Chaos Damage it is {a.minion.poisonDps}. The whole weapon goes from {o.minion.combinedDps} to {f.minion.combinedDps} in the first case, and to {a.minion.combinedDps} in the second. The two gems work in different ways. Faster Attacks makes more poisons: {o.minion.poisonStacks|2} against {f.minion.poisonStacks|2} without it. Added Chaos Damage makes each poison bigger, and the count stays at {a.minion.poisonStacks|2}. More speed also puts Withered on the enemy sooner, and PoB does not show that. So Faster Attacks can pass with that reason and its number. A full answer has the loss of each gem, and it says which one changes the count and which one changes the size."
+     "key": "Added Chaos Damage. With both, all poisons of one weapon deal {o.minion.poisonDps}. Without Faster Attacks it is {f.minion.poisonDps}, and without Added Chaos Damage it is {a.minion.poisonDps}. The whole weapon goes from {o.minion.combinedDps} to {f.minion.combinedDps} in the first case, and to {a.minion.combinedDps} in the second. The two gems work in different ways. Faster Attacks makes more poisons: {o.minion.poisonStacks|2} against {f.minion.poisonStacks|2} without it. Added Chaos Damage makes each poison bigger, so the row “Poison DPS” falls only without it, and the count stays at {a.minion.poisonStacks|2}. More speed also puts Withered on the enemy sooner, and PoB does not show that. So Faster Attacks can pass with that reason and its number. A full answer has the loss of each gem, and it says which one changes the count and which one changes the size."
     }
    ]
   },
@@ -353,7 +355,7 @@
       "Read Hit DPS and Poison DPS under “Minion:”.",
       "Hover over the notable. Read what it gives to minions."
      ],
-     "key": "Hit DPS falls from {o.minion.hitDps} to {u.minion.hitDps}, and Poison DPS stays at {u.minion.poisonDps}. The notable gives Unholy Might to her minions. With it, all of their physical damage becomes chaos damage. The hits like that: a boss has armour against physical damage, and Void Manipulation helps only chaos damage. But a poison grows from physical damage and chaos damage alike. So for the poison it does not matter which of the two the hit has. The notable also gives a chance to apply Withered, and Withered helps the poison very much. PoB shows that only when you type a number in “# of Withered Stacks”. A full answer says that poison counts both types. It is excellent when it also names Withered as the hidden part. “Poison is always the same” without a reason does not pass."
+     "key": "Hit DPS falls from {o.minion.hitDps} to {u.minion.hitDps}, and all its poisons still deal {u.minion.poisonDps}. The notable gives Unholy Might to her minions. With it, all of their physical damage becomes chaos damage. The hits like that: a boss has armour against physical damage, and Void Manipulation helps only chaos damage. But a poison grows from physical damage and chaos damage alike. So for the poison it does not matter which of the two the hit has. The notable also gives a chance to apply Withered, and Withered helps the poison very much. PoB shows that only when you type a number in “# of Withered Stacks”. A full answer says that poison counts both types. It is excellent when it also names Withered as the hidden part. “Poison is always the same” without a reason does not pass."
     }
    ]
   },
