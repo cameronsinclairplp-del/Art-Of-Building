@@ -184,10 +184,10 @@
      },
      "ask": "Give the guardian its four items. What is Total DPS inc. Poison of one Animated Weapon now?",
      "steps": [
-      "In the Items tab, click “Manage...” and then “New”. Name the item set Guardian, and choose it.",
+      "Items tab: click “Manage...” and “New”. Name the item set Guardian, and choose it.",
       "In the list of unique items, hold Ctrl and click Leer Cast, Dying Breath, Asenath's Gentle Touch and Windscream.",
-      "Choose her own item set again. In the Skills tab, click Animate Guardian, and set its item set to Guardian.",
-      "Read Total DPS inc. Poison under “Minion:”."
+      "Choose the first item set again. At Main Skill, choose Animate Guardian. In the list below, choose the item set Guardian.",
+      "Choose Animate Weapon of Ranged Arms again. Read Total DPS inc. Poison."
      ],
      "answer": {
       "number": "now.minion.combinedDps",
@@ -217,10 +217,10 @@
      },
      "ask": "Give the guardian its four items. What is Total DPS inc. Poison of one Animated Weapon now?",
      "steps": [
-      "In the Items tab, click “Manage...” and then “New”. Name the item set Guardian, and choose it.",
+      "Items tab: click “Manage...” and “New”. Name the item set Guardian, and choose it.",
       "In the list of unique items, hold Ctrl and click Leer Cast, Dying Breath, Asenath's Gentle Touch and Windscream.",
-      "Choose her own item set again. In the Skills tab, click Animate Guardian, and set its item set to Guardian.",
-      "Read Total DPS inc. Poison under “Minion:”."
+      "Choose the first item set again. At Main Skill, choose Animate Guardian. In the list below, choose the item set Guardian.",
+      "Choose Animate Weapon of Ranged Arms again. Read Total DPS inc. Poison."
      ],
      "answer": {
       "number": "now.minion.combinedDps",
@@ -431,6 +431,18 @@
          "unique",
          "Helmet",
          "Leer Cast, Festival Mask"
+        ],
+        [
+         "guardian"
+        ]
+       ]
+      },
+      "two": {
+       "do": [
+        [
+         "unique",
+         "Helmet",
+         "Leer Cast, Festival Mask"
         ]
        ]
       }
@@ -441,7 +453,7 @@
       "Put her own helmet back. Give Leer Cast to the guardian, in its own item set.",
       "Hold the pointer over Leer Cast. Which lines hurt the one who wears it?"
      ],
-     "key": "An item is good or bad only for its user. On her, Leer Cast takes the place of a rare helmet with life, resistances and energy shield. Her Effective Hit Pool falls from {base.effectiveHitPool} to {h.effectiveHitPool}, and lightning resistance from {base.resist.lightning}% to {h.resist.lightning}%. On the guardian, there was no helmet before, so nothing leaves. The line “25% reduced Damage” hurts only the one who wears it. The guardian is there for its gift, so its own damage does not matter. The good line works for all allies within 7.5 metres, and the user does not matter for that. All weapons go from {base.minion.all} to {g.minion.all} in this case. So the same item is a bad swap on her and a free gain on the guardian. The user changed, and not the item. A full answer names one loss on her, and says that the guardian gives up nothing."
+     "key": "An item is good or bad only for its user. On her, Leer Cast takes the place of a rare helmet with life, resistances and energy shield. Her Effective Hit Pool falls from {base.effectiveHitPool} to {h.effectiveHitPool}, and lightning resistance from {base.resist.lightning}% to {h.resist.lightning}%. On the guardian, there was no helmet before, so nothing leaves. The line “25% reduced Damage” hurts only the one who wears it. The guardian is there for its gift, so its own damage does not matter. The good line works for all allies within 7.5 metres, and the user does not matter for that. All weapons go from {base.minion.all} to {g.minion.all} in this case. On her they reach the same {h.minion.all}, so the damage does not decide. PoB can show {two.minion.all} on her: a guardian without its own item set wears her helmet too, and the line then counts two times. So the same item is a bad swap on her and a free gain on the guardian. The user changed, and not the item. A full answer names one loss on her, and says that the guardian gives up nothing."
     }
    ]
   },

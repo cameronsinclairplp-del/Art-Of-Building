@@ -25,7 +25,7 @@
   ],
   [
    {
-    "key": "An item is good or bad only for its user. On her, Leer Cast takes the place of a rare helmet with life, resistances and energy shield. Her Effective Hit Pool falls from 129,993 to 111,226, and lightning resistance from 79% to 67%. On the guardian, there was no helmet before, so nothing leaves. The line “25% reduced Damage” hurts only the one who wears it. The guardian is there for its gift, so its own damage does not matter. The good line works for all allies within 7.5 metres, and the user does not matter for that. All weapons go from 450,425 to 506,015 in this case. So the same item is a bad swap on her and a free gain on the guardian. The user changed, and not the item. A full answer names one loss on her, and says that the guardian gives up nothing."
+    "key": "An item is good or bad only for its user. On her, Leer Cast takes the place of a rare helmet with life, resistances and energy shield. Her Effective Hit Pool falls from 129,993 to 111,226, and lightning resistance from 79% to 67%. On the guardian, there was no helmet before, so nothing leaves. The line “25% reduced Damage” hurts only the one who wears it. The guardian is there for its gift, so its own damage does not matter. The good line works for all allies within 7.5 metres, and the user does not matter for that. All weapons go from 450,425 to 506,015 in this case. On her they reach the same 506,015, so the damage does not decide. PoB can show 561,664 on her: a guardian without its own item set wears her helmet too, and the line then counts two times. So the same item is a bad swap on her and a free gain on the guardian. The user changed, and not the item. A full answer names one loss on her, and says that the guardian gives up nothing."
    }
   ],
   [
@@ -2936,6 +2936,122 @@
    "strNeeded": 155
   },
   "q4v1/h": {
+   "attributes": {
+    "dex": [
+     164,
+     106
+    ],
+    "int": [
+     194,
+     183
+    ],
+    "str": [
+     293,
+     155
+    ]
+   },
+   "averageHit": 0,
+   "combinedDps": 0,
+   "config": {
+    "GamblesprintMovementSpeed": 30,
+    "bloodsoakedBannerStages": 1,
+    "conditionCorruptingCryStages": 1,
+    "maniaDebuffsCount": 15,
+    "resistancePenalty": -60,
+    "touchedDebuffsCount": 10
+   },
+   "critChance": 0,
+   "critMultiplier": 1.5,
+   "customModifiers": 0,
+   "dex": 164,
+   "dexNeeded": 106,
+   "effectiveHitPool": 111226,
+   "energyShield": 919,
+   "gem": {
+    "added": 214.5,
+    "castTime": 0.75,
+    "effectiveness": 100,
+    "level": 21,
+    "own": 0,
+    "set": 20
+   },
+   "hitDps": 0,
+   "hitsPerSecond": 1.4,
+   "increased": {
+    "all": 56,
+    "chaos": 71,
+    "cold": 56,
+    "fire": 56,
+    "lightning": 56,
+    "own": {
+     "chaos": 15,
+     "cold": 0,
+     "fire": 0,
+     "lightning": 0,
+     "physical": 0
+    },
+    "physical": 56
+   },
+   "int": 194,
+   "intNeeded": 183,
+   "itemLevelNeeded": 78,
+   "level": 95,
+   "life": 6652,
+   "lifeUnreserved": 6652,
+   "lowestElementalMaxHit": 28225,
+   "lowestMaxHit": 13459,
+   "mana": 0,
+   "manaCostPerSecond": 0,
+   "manaRegenPerSecond": 0,
+   "maxHit": {
+    "chaos": 36825,
+    "cold": 42338,
+    "fire": 44178,
+    "lightning": 28225,
+    "physical": 13459
+   },
+   "minion": {
+    "all": 506015,
+    "combinedDps": 28112,
+    "energyShield": 5745,
+    "gemLevel": 21,
+    "hitDps": 18072,
+    "hitsPerSecond": 3.84,
+    "life": 14362,
+    "lifeCostPerSecond": 63,
+    "lifeRegenPerSecond": 228.9,
+    "limit": 18,
+    "name": "Animated Weapon",
+    "poisonChance": 100,
+    "poisonDps": 10040,
+    "poisonDuration": 2,
+    "poisonStacks": 7.68,
+    "resist": {
+     "chaos": 35,
+     "cold": 75,
+     "fire": 75,
+     "lightning": 75
+    },
+    "skill": "Animate Weapon of Ranged Arms"
+   },
+   "points": 117,
+   "raw": [],
+   "resist": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 67
+   },
+   "resistCap": {
+    "chaos": 75,
+    "cold": 79,
+    "fire": 80,
+    "lightning": 78
+   },
+   "str": 293,
+   "strNeeded": 155
+  },
+  "q4v1/two": {
    "attributes": {
     "dex": [
      164,
