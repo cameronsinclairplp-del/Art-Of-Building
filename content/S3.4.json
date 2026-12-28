@@ -387,6 +387,19 @@
          20
         ]
        ]
+      },
+      "cr": {
+       "build": "builds/ssf/ssf-92.xml",
+       "do": [
+        [
+         "odds",
+         "Orb of Alteration",
+         "Ghastly Eye Jewel",
+         83,
+         "Suffix",
+         "Minions have (10-15)% chance to Poison Enemies on Hit"
+        ]
+       ]
       }
      },
      "ask": "She is level 92, and imagine that her body armour has only five links. Does she use Orbs of Fusing one by one, save for the recipe of the Crafting Bench, or do other needs first?",
@@ -395,7 +408,7 @@
       "Open the page “Crafting Bench” on poedb. Find the recipes for five links and for six links.",
       "Name one other need of the level 92 build, and what it gives. Think of the lesson before this one."
      ],
-     "key": "Other needs come first. The sixth link is {f.minion.combinedDps % o.minion.combinedDps} of the damage of one weapon. The recipe for six links costs 1,500 Orbs of Fusing, and the one for five links costs 150. So five links cost a tenth, and they hold most of the damage. Her chance to poison is at {o.minion.poisonChance}%. Two or three jewels repair it for a few hundred Orbs of Alteration, and that gives about as much as the link. Orb by orb is a gamble: six links can come after ten orbs, or never. The recipe has a known end. A good plan: use the 150 for five links, do the cheap needs, and save the orbs for the recipe. Use a few single orbs only when six links by luck would be nice and no need waits. A full answer has the cost of the recipe, the gain of the link and one other need with its gain. An answer that starts with single orbs passes, when it sets a stop, such as a number of orbs."
+     "key": "Other needs come first. The sixth link is {f.minion.combinedDps % o.minion.combinedDps} of the damage of one weapon. The recipe for six links costs 1,500 Orbs of Fusing, and the one for five links costs 150. So five links cost a tenth, and they hold most of the damage. Her chance to poison is at {o.minion.poisonChance}%. Two jewels repair most of it for about {cr.odds.tries|0} Orbs of Alteration each, and that gives about as much as the link. Orb by orb is a gamble: six links can come after ten orbs, or never. The recipe has a known end. A good plan: use the 150 for five links, do the cheap needs, and save the orbs for the recipe. Use a few single orbs only when six links by luck would be nice and no need waits. A full answer has the cost of the recipe, the gain of the link and one other need with its gain. An answer that starts with single orbs passes, when it sets a stop, such as a number of orbs."
     }
    ]
   },
