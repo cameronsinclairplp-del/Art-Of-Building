@@ -36,7 +36,11 @@
       "label": "Animate Weapon of Ranged Arms",
       "build": "builds/ssf/ssf-80.xml",
       "do": [],
-      "say": "Her main skill. The weapons shoot, and their hits also poison. So the damage of one weapon is its hits and its poison together."
+      "say": "Her main skill. The weapons shoot, and their hits also poison. So the damage of one weapon is its hits and its poison together.",
+      "cause": {
+       "kind": "gem",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateWeapon.webp"
+      }
      },
      {
       "label": "Raise Zombie",
@@ -47,7 +51,11 @@
         "Raise Zombie"
        ]
       ],
-      "say": "These zombies protect her and take hits. They have no good support gems, so their damage is low."
+      "say": "These zombies protect her and take hits. She can have fewer of them, and one zombie deals less. The four support gems of her weapons do not help them.",
+      "cause": {
+       "kind": "gem",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Gems/RaiseZombie.webp"
+      }
      }
     ]
    },
@@ -70,7 +78,7 @@
         4
        ]
       ],
-      "say": "The first levels. One minion is weak, and she has few of them."
+      "say": "Of all its lines, the limit costs her weapons the most. A zombie loses more with the level of the minion."
      },
      {
       "label": "8",
@@ -102,7 +110,7 @@
         12
        ]
       ],
-      "say": "The damage of all minions grows faster than the damage of one."
+      "say": "For her weapons, the limit still counts more than any other line of the gem. The added Physical Damage comes second."
      },
      {
       "label": "16",
@@ -134,9 +142,12 @@
         20
        ]
       ],
-      "say": "The last level that a gem reaches by itself."
+      "say": "The last level that a gem reaches by itself. The higher limit gives her weapons the most."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "gem"
+    }
    }
   ],
   "show": [
