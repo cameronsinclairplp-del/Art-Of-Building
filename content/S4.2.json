@@ -120,9 +120,14 @@
       "label": "On",
       "build": "builds/ssf/ssf-95.xml",
       "do": [],
-      "say": "The gem gains one level. Each weapon is stronger, and she has one weapon more."
+      "say": "This line moves all three numbers: one more level, one more weapon, and stronger weapons."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Weapon 1",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp"
+    }
    },
    {
     "kind": "switch",
@@ -144,9 +149,14 @@
      {
       "label": "On",
       "do": [],
-      "say": "Each weapon deals more. The bench can give a lower tier of this line."
+      "say": "This line gives the most damage of all the lines here. The bench can give a lower tier of it."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Weapon 1",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp"
+    }
    },
    {
     "kind": "switch",
@@ -176,7 +186,12 @@
       "do": [],
       "say": "The line casts two spells for her. Desecrate makes corpses. Bone Offering uses them, and gives her minions block."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Weapon 1",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp"
+    }
    }
   ],
   "show": [
