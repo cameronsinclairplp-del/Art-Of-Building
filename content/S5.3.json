@@ -52,7 +52,7 @@
  "diagram": {
   "view": "sheet",
   "title": "Three steps at level 80",
-  "intro": "This Necromancer has Hollow Mail, a rare body armour. Go through the steps from left to right. After each step, read the lists below the table.",
+  "intro": "This Necromancer has Hollow Mail, a rare body armour. Go through the steps in their order. After each step, read the lists below the table.",
   "alt": "A table with the numbers of the level 80 build before and after each step. Below it stand three lists: what she gains, what she loses and what she must repair.",
   "controls": [
    {
@@ -75,7 +75,13 @@
         "The Covenant, Spidersilk Robe"
        ]
       ],
-      "say": "The damage jumps. The pool falls, and cold resistance opens a hole."
+      "say": "The Level 29 support of the robe brings nearly all the new damage. The cold resistance of Hollow Mail leaves, and this hole costs the pool the most.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Body Armour",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/Embrace.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt2B.webp"
+      }
      },
      {
       "label": "2. Use the free link",
@@ -94,7 +100,20 @@
         0
        ]
       ],
-      "say": "The item brings Added Chaos Damage. So Faster Attacks can take the place of her own gem."
+      "say": "The robe brings the same support with a higher level. So her own Added Chaos Damage gives nothing now, and Faster Attacks can take its place.",
+      "cause": [
+       {
+        "kind": "group",
+        "gem": "Faster Attacks",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp"
+       },
+       {
+        "kind": "swap",
+        "slot": "Body Armour",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/Embrace.webp",
+        "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt2B.webp"
+       }
+      ]
      },
      {
       "label": "3. Repair",
@@ -119,12 +138,44 @@
         "+33% to Cold Resistance"
        ]
       ],
-      "say": "One line of cold resistance on a ring closes the hole. The pool comes back in part."
+      "say": "One line on a ring closes the hole in cold resistance. The pool comes back only in part, because the armour of Hollow Mail is still gone.",
+      "cause": [
+       {
+        "kind": "line",
+        "slot": "Ring 1",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/TopazSapphire.webp"
+       },
+       {
+        "kind": "group",
+        "gem": "Faster Attacks",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/FasterAttacks.webp"
+       },
+       {
+        "kind": "swap",
+        "slot": "Body Armour",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/Embrace.webp",
+        "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt2B.webp"
+       }
+      ]
      }
     ]
    }
   ],
-  "show": []
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Cold resistance",
+    "stat": "resist.cold",
+    "unit": "%"
+   }
+  ]
  },
  "example": {
   "title": "What the three steps did",
