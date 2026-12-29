@@ -27,6 +27,72 @@
      "+15 to Strength"
     ]
    ]
+  },
+  "p1": {
+   "do": [
+    [
+     "pool",
+     "Leather Belt",
+     1,
+     "Prefix",
+     "+(3-9) to maximum Life"
+    ]
+   ]
+  },
+  "p5": {
+   "do": [
+    [
+     "pool",
+     "Leather Belt",
+     5,
+     "Prefix",
+     "+(3-9) to maximum Life"
+    ]
+   ]
+  },
+  "p11": {
+   "do": [
+    [
+     "pool",
+     "Leather Belt",
+     11,
+     "Prefix",
+     "+(3-9) to maximum Life"
+    ]
+   ]
+  },
+  "p18": {
+   "do": [
+    [
+     "pool",
+     "Leather Belt",
+     18,
+     "Prefix",
+     "+(3-9) to maximum Life"
+    ]
+   ]
+  },
+  "p24": {
+   "do": [
+    [
+     "pool",
+     "Leather Belt",
+     24,
+     "Prefix",
+     "+(3-9) to maximum Life"
+    ]
+   ]
+  },
+  "p30": {
+   "do": [
+    [
+     "pool",
+     "Leather Belt",
+     30,
+     "Prefix",
+     "+(3-9) to maximum Life"
+    ]
+   ]
   }
  },
  "idea": {
@@ -41,7 +107,7 @@
  "diagram": {
   "view": "pool",
   "title": "The prefix list of a Leather Belt",
-  "intro": "Move the item level of a belt from the ground. Each block is one prefix that can come. The bright block is the weakest life tier, “+(3-9) to maximum Life”.",
+  "intro": "Each block is one prefix that can come on a belt from the ground. The bright block is the weakest life tier, “+(3-9) to maximum Life”. Each step of the slider is the item level that the next life tier needs.",
   "alt": "A row of blocks, one for each prefix that can come on a Leather Belt. A slider sets the item level. A higher item level adds stronger tiers, so the bright block becomes a smaller part of the list.",
   "controls": [
    {
@@ -59,7 +125,7 @@
         "+(3-9) to maximum Life"
        ]
       ],
-      "say": "Only the weakest tier of life can come. Its name is Hale."
+      "say": "Four prefixes can come: life, mana, armour and reflected damage. The life tier is called Hale. Its weight is {p1.pool.weight} of {p1.pool.total} in all."
      },
      {
       "label": "5",
@@ -72,7 +138,7 @@
         "+(3-9) to maximum Life"
        ]
       ],
-      "say": "A second life tier opens: Healthy, +(10-24). Other new prefixes open too."
+      "say": "A second life tier opens: Healthy, +(10-24). Energy shield, elemental damage and two flask lines are new too. The bright block keeps its weight of {p5.pool.weight}, but the whole list now has {p5.pool.total}."
      },
      {
       "label": "11",
@@ -85,7 +151,7 @@
         "+(3-9) to maximum Life"
        ]
       ],
-      "say": "The third life tier opens: Sanguine, +(25-39)."
+      "say": "The third life tier opens: Sanguine, +(25-39). Mana, energy shield and reflected damage get a stronger tier too. The bright block has {p11.pool.weight} of {p11.pool.total}."
      },
      {
       "label": "18",
@@ -98,7 +164,7 @@
         "+(3-9) to maximum Life"
        ]
       ],
-      "say": "The fourth life tier opens: Stalwart, +(40-54)."
+      "say": "The fourth life tier opens: Stalwart, +(40-54). Mana, energy shield, armour and elemental damage get a stronger tier too. The bright block has {p18.pool.weight} of {p18.pool.total}."
      },
      {
       "label": "24",
@@ -111,7 +177,7 @@
         "+(3-9) to maximum Life"
        ]
       ],
-      "say": "The fifth life tier opens: Stout, +(55-69)."
+      "say": "The fifth life tier opens: Stout, +(55-69). Mana, energy shield and the two flask lines get a stronger tier too. The bright block has {p24.pool.weight} of {p24.pool.total}."
      },
      {
       "label": "30",
@@ -124,7 +190,7 @@
         "+(3-9) to maximum Life"
        ]
       ],
-      "say": "The sixth life tier opens: Robust, +(70-84). The weak tiers can still come, so a high item level is no promise."
+      "say": "The sixth life tier opens: Robust, +(70-84). Mana, energy shield, armour and elemental damage get a stronger tier too. The weak tiers can still come, so a high item level is no promise."
      }
     ]
    }
