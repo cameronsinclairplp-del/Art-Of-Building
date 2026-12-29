@@ -86,7 +86,11 @@
         -30
        ]
       ],
-      "say": "Cold and lightning fall by less than 30%, because they were above 75% before."
+      "say": "The penalty takes 30% from each resistance, and Fire Max Hit falls with fire resistance. The part above 75% goes first, so cold and lightning fall by less than 30%.",
+      "cause": {
+       "kind": "setting",
+       "box": "resistancePenalty"
+      }
      },
      {
       "label": "After Act 10",
@@ -98,7 +102,11 @@
         -60
        ]
       ],
-      "say": "The second penalty is much too much for items of this level."
+      "say": "The two penalties together take 60%. Nothing is left above 75%, so all three resistances are below it. Fire Max Hit falls with fire resistance.",
+      "cause": {
+       "kind": "setting",
+       "box": "resistancePenalty"
+      }
      }
     ]
    },
@@ -110,7 +118,7 @@
      {
       "label": "Off",
       "do": [],
-      "say": "The gloves have two open suffixes."
+      "say": "The gloves have two open suffixes. This bench line can take one of them."
      },
      {
       "label": "On",
@@ -122,9 +130,14 @@
         "{crafted}+(16-20)% to Fire Resistance"
        ]
       ],
-      "say": "One bench line for 1 Orb of Transmutation. It repairs the fire resistance only."
+      "say": "One bench line for 1 Orb of Transmutation. It gives fire resistance, and Fire Max Hit rises with it. Cold and lightning stay."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Gloves",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesInt1.webp"
+    }
    },
    {
     "kind": "switch",
@@ -146,9 +159,14 @@
         "{crafted}+(16-20)% to Cold Resistance"
        ]
       ],
-      "say": "The second line, on another item. An item can have one bench line."
+      "say": "An item can have one bench line, so the second line needs another item. Without a penalty, all of it is above 75%, so no number moves."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Body Armour",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyInt1B.webp"
+    }
    }
   ],
   "show": [
