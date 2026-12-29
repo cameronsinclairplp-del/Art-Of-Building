@@ -20,6 +20,19 @@
      "Helmet"
     ]
    ]
+  },
+  "orbs": {
+   "build": "builds/ssf/ssf-48.xml",
+   "do": [
+    [
+     "odds",
+     "Orb of Alteration",
+     "Bone Circlet",
+     41,
+     "Prefix",
+     "+1 to Level of all Minion Skill Gems"
+    ]
+   ]
   }
  },
  "idea": {
@@ -33,8 +46,8 @@
  "diagram": {
   "view": "tiles",
   "title": "Ten items, and where they come from",
-  "intro": "She is level {s48.level} and never trades. Take one item off. Read its source, and see what it gave her.",
-  "alt": "Three numbers of the level 48 build: the damage of all minions, Total Life and Effective Hit Pool. Ten buttons take off one item each, and the text names the source of that item.",
+  "intro": "She is level {s48.level} and never trades. Take one item off, and see what each part of it moves.",
+  "alt": "Three numbers of the level 48 build: the damage of all minions, Total Life and Effective Hit Pool. Ten buttons take off one item each. A card then shows each part of that item, the numbers that the part moves, and the source of the item.",
   "controls": [
    {
     "kind": "choose",
@@ -55,7 +68,15 @@
         "Helmet"
        ]
       ],
-      "say": "A **craft**. She uses Orbs of Alteration until the helmet has “+1 to Level of all Minion Skill Gems”. Then she uses a Regal Orb."
+      "say": "A **craft**. She makes one line, and luck gives the other two.",
+      "item": {
+       "slot": "Helmet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetInt5.webp",
+       "key": "+1 to Level of all Minion Skill Gems",
+       "source": "Craft",
+       "base": "A normal Bone Circlet from the ground of The Slave Pens, in Act 5. Any helmet base can take her line.",
+       "lines": "She uses Orbs of Alteration until “+1 to Level of all Minion Skill Gems” comes: about {orbs.odds.tries|0} orbs on average. Then a Regal Orb adds one random line."
+      }
      },
      {
       "label": "Wand",
@@ -66,7 +87,15 @@
         "Weapon 1"
        ]
       ],
-      "say": "A **craft**. She uses Orbs of Alteration on a normal Calling Wand from the ground. Then she uses a Regal Orb."
+      "say": "A **craft**. She makes its strongest line herself.",
+      "item": {
+       "slot": "Weapon 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp",
+       "key": "Minions deal 47% increased Damage",
+       "source": "Craft",
+       "base": "A normal Calling Wand from the ground of The Mud Flats, in Act 6. This base type always has one line of minion damage.",
+       "lines": "She uses Orbs of Alteration until a second line of minion damage comes. Then a Regal Orb adds one random line."
+      }
      },
      {
       "label": "Shield",
@@ -77,7 +106,15 @@
         "Weapon 2"
        ]
       ],
-      "say": "A **drop**, and then the crafting bench. The bench adds one line of resistance."
+      "say": "A **drop**, and then the **crafting bench**. The bench adds one line that she chooses.",
+      "item": {
+       "slot": "Weapon 2",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt3.webp",
+       "key": "+25% to Lightning Resistance",
+       "source": "Crafting bench",
+       "base": "A rare Ivory Spirit Shield from the ground of The Mud Flats, in Act 6. Its life came with the drop.",
+       "lines": "The bench adds Lightning Resistance for one Orb of Alchemy. She chooses that line, so she can plan it."
+      }
      },
      {
       "label": "Body armour",
@@ -88,7 +125,14 @@
         "Body Armour"
        ]
       ],
-      "say": "A **drop**. She takes this robe for its four linked sockets."
+      "say": "A **drop**. She takes this robe for its four linked sockets.",
+      "item": {
+       "slot": "Body Armour",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyInt1C.webp",
+       "source": "Drop",
+       "base": "A rare Mage’s Vestment from the ground of The Twilight Strand, in Act 6.",
+       "lines": "Its lines came with the drop, so she cannot plan them. Its base type gives the most energy shield of her ten items."
+      }
      },
      {
       "label": "Gloves",
@@ -99,7 +143,14 @@
         "Gloves"
        ]
       ],
-      "say": "A **drop** from The Coast, an area of Act 6."
+      "say": "A **drop** from The Coast, an area of Act 6.",
+      "item": {
+       "slot": "Gloves",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesInt4.webp",
+       "source": "Drop",
+       "base": "A rare pair of Embroidered Gloves from the ground.",
+       "lines": "Its lines came with the drop, so she cannot plan them. Look at the Dexterity: without it, she has less than her gems and items need."
+      }
      },
      {
       "label": "Boots",
@@ -110,7 +161,14 @@
         "Boots"
        ]
       ],
-      "say": "A **drop**. She takes this pair for its movement speed."
+      "say": "A **drop**. She takes this pair for its movement speed.",
+      "item": {
+       "slot": "Boots",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Boots/BootsInt4.webp",
+       "source": "Drop",
+       "base": "A rare pair of Scholar Boots from the ground of The Coast, in Act 6.",
+       "lines": "Its lines came with the drop, so she cannot plan them. Movement speed moves none of the three numbers, but she walks faster."
+      }
      },
      {
       "label": "Amulet",
@@ -121,7 +179,14 @@
         "Amulet"
        ]
       ],
-      "say": "A **drop** from The Coast, an area of Act 6."
+      "say": "A **drop** from The Coast, an area of Act 6.",
+      "item": {
+       "slot": "Amulet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/CitrineAmulet.webp",
+       "source": "Drop",
+       "base": "A rare Citrine Amulet from the ground. This base type always gives Strength and Dexterity.",
+       "lines": "Its lines came with the drop, so she cannot plan them. Look at the Strength: without it, she has less than her gems and items need."
+      }
      },
      {
       "label": "Ring 1",
@@ -132,7 +197,14 @@
         "Ring 1"
        ]
       ],
-      "say": "A **drop** from The Coast, an area of Act 6."
+      "say": "A **drop** from The Coast, an area of Act 6.",
+      "item": {
+       "slot": "Ring 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/TopazSapphire.webp",
+       "source": "Drop",
+       "base": "A rare Two-Stone Ring from the ground. This base type always gives two resistances.",
+       "lines": "Its lines came with the drop, so she cannot plan them. Her resistances are above the cap, so its resistance moves none of the three numbers."
+      }
      },
      {
       "label": "Ring 2",
@@ -143,7 +215,15 @@
         "Ring 2"
        ]
       ],
-      "say": "A **vendor recipe**. Three different Two-Stone Rings give a Prismatic Ring at a vendor. Then she uses an Orb of Alchemy."
+      "say": "A **vendor recipe**. Three different Two-Stone Rings give one Prismatic Ring at a vendor.",
+      "item": {
+       "slot": "Ring 2",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring12.webp",
+       "key": "+18% to Cold Resistance",
+       "source": "Vendor recipe",
+       "base": "The recipe gives a normal Prismatic Ring. This base type always gives all three elemental resistances.",
+       "lines": "An Orb of Alchemy makes it rare with random lines. Then the bench adds Cold Resistance, a line that she chooses."
+      }
      },
      {
       "label": "Belt",
@@ -154,7 +234,14 @@
         "Belt"
        ]
       ],
-      "say": "A **drop** from The Coast, an area of Act 6."
+      "say": "A **drop** from The Coast, an area of Act 6.",
+      "item": {
+       "slot": "Belt",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Belts/Belt5.webp",
+       "source": "Drop",
+       "base": "A rare Heavy Belt from the ground. This base type always gives Strength.",
+       "lines": "Its lines came with the drop, so she cannot plan them. She keeps this belt for its life."
+      }
      }
     ]
    }
@@ -449,8 +536,12 @@
    "from": "The name of the slot"
   },
   {
+   "number": "5",
+   "from": "builds/README.md: The Slave Pens is an area of Act 5"
+  },
+  {
    "number": "6",
-   "from": "PoB and builds/README.md: The Coast is an area of Act 6"
+   "from": "builds/README.md: The Coast, The Mud Flats and The Twilight Strand are areas of Act 6"
   },
   {
    "number": "36",
