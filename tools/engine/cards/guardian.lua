@@ -20,8 +20,9 @@ return function(E)
   end
   local function own()
     local group = build.mainSocketGroup; E.main("Animate Guardian")
-    local m = E.minion(); build.mainSocketGroup = group; E.refresh()
-    return { life = m.life, energyShield = m.energyShield, hitDps = m.hitDps, hitsPerSecond = m.hitsPerSecond, resist = m.resist }
+    local m, o = E.minion(), build.calcsTab.mainOutput.Minion; build.mainSocketGroup = group; E.refresh()
+    return { life = m.life, energyShield = m.energyShield, hitDps = m.hitDps, hitsPerSecond = m.hitsPerSecond, resist = m.resist, armour = o.Armour or 0, movementSpeed = math.floor(((o.MovementSpeedMod or 1) - 1) * 100 + 0.5),
+      overCap = { fire = o.FireResistOverCap or 0, cold = o.ColdResistOverCap or 0, lightning = o.LightningResistOverCap or 0, chaos = o.ChaosResistOverCap or 0 } }
   end
   return function(names)
     local now = E.reading()

@@ -11,8 +11,9 @@ const worn = steps => (steps.find(s => s[0] === 'guardian') || []).slice(1);
 export const run = (_, {others, own, first, control}) => { const names = worn(own); return names.length ? [...others, ...(worn(first).length ? control.options[0].do || [] : first), ['card', 'guardian', names]] : undefined; };
 
 // PoB shows the numbers of the guardian itself when Animate Guardian is the main skill. They are no part of the damage of her other minions.
-const ROWS = [['Hit DPS of the guardian', 'hitDps'], ['Attacks of the guardian each second', 'hitsPerSecond', {digits: 2}], ['Life of the guardian', 'life'], ['Energy shield of the guardian', 'energyShield'],
-  ...[['fire', 'Fire'], ['cold', 'Cold'], ['lightning', 'Lightning'], ['chaos', 'Chaos']].map(([k, name]) => [`${name} Resistance of the guardian`, `resist.${k}`, {unit: '%'}])];
+const ROWS = [['Hit DPS of the guardian', 'hitDps'], ['Attacks of the guardian each second', 'hitsPerSecond', {digits: 2}], ['Life of the guardian', 'life'], ['Energy shield of the guardian', 'energyShield'], ['Armour of the guardian', 'armour'],
+  ...[['fire', 'Fire'], ['cold', 'Cold'], ['lightning', 'Lightning'], ['chaos', 'Chaos']].flatMap(([k, name]) => [[`${name} Resistance of the guardian`, `resist.${k}`, {unit: '%'}], [`${name} Resistance of the guardian above the cap`, `overCap.${k}`, {unit: '%'}]]),
+  ['Movement speed of the guardian', 'movementSpeed', {unit: '%', signed: true}]];
 const at = (r, path) => path.split('.').reduce((v, k) => v?.[k], r);
 const rows = (was, now) => ROWS.flatMap(([label, path, more = {}]) => { const [from, to] = [at(was, path), at(now, path)]; return from === to ? [] : [{label, from, to, ...more}]; });
 
