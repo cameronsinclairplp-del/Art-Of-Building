@@ -133,8 +133,8 @@ export function Diagram({d}: {d: D}) {
   const said = last >= 0 ? d.controls[last].options[at[last]].say : undefined;
   // The card of the control that he touched last is open, until he opens another one. Its sentence stands in the card.
   const cards = last >= 0 ? cardsNow(d, at) : [], open = cards.find(c => c.id === picked) ?? cards.find(c => c.n === last) ?? cards[0];
-  // “Why?” opens the card that answers it, with a bar that goes the same way as the number: the open one, or another. The control of that card is not at its start, because a control at its start moved nothing.
-  const why = (i: number) => { setFocus(i); if (i < 0 || !open) return; const up = d.states[key].v[i] > d.states[before].v[i], from = d.compare === 'last' ? prev : first, away = (c: typeof open) => at[c.n] !== from[c.n], says = (c: typeof open) => answers(c.card, i, up); if (!(away(open) && says(open))) setPicked((cards.find(c => away(c) && says(c)) ?? cards.find(says) ?? open).id); };
+  // “Why?” opens the card that answers it, with the largest bar that goes the same way as the number. The control of that card is not at its start, because a control at its start moved nothing.
+  const why = (i: number) => { setFocus(i); if (i < 0 || !open) return; const up = d.states[key].v[i] > d.states[before].v[i], from = d.compare === 'last' ? prev : first, away = (c: typeof open) => at[c.n] !== from[c.n], says = (c: typeof open) => answers(c.card, i, up); const best = (list: typeof cards) => list.reduce((a, c) => says(c) > says(a) ? c : a, list.includes(open) ? open : list[0]), moving = cards.filter(c => away(c) && says(c)); setPicked((moving.length ? best(moving) : best(cards)).id); };
   const link = d.cards ? {on: Boolean(open), focus: open ? focus : -1, pick: why} : undefined, take = d.cards && d.controls[0].kind === 'choose' && Object.values(d.cards).every(c => c.kind === 'item');
   return <Card><div className="dia">
     <Heading level={2}>{d.title}</Heading>
