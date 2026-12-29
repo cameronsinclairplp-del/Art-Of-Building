@@ -6,21 +6,54 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Switch} from '@astryxdesign/core/Switch';
 import {show} from '../shared/numbers.js';
-import type {Diagram as D, Minion, Sheet} from './types';
+import type {Diagram as D, Item, ItemPart, Minion, Sheet} from './types';
 import {Rich} from './ui';
 
 const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
 const signed = (p: number) => `${p > 0 ? '+' : '−'}${show(Math.abs(p), Math.abs(p) < 9.95 ? 1 : 0)}%`;
 const moved = (p: number) => Math.abs(p) >= 0.05;
 /** How far a number moved, with an arrow, so that colour is not the only sign. */
-const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); if (p >= 1000 && than === ' from the start') return <span className="delta">▲ {Math.round(now / was)} times the start</span>; return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}{than}</span> : <span className="delta still">no change{than}</span>; };
+const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); if (p >= 1000 && than === ' from the start') return <span className="delta">▲ {Math.round(now / was)} times the start</span>; return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}<span className="than">{than}</span></span> : <span className="delta still">no change<span className="than">{than}</span></span>; };
 
-function Tiles({d, at, before, from = 0}: {d: D; at: string; before: string; from?: number}) {
-  return <div className="tiles">{d.show.map((s, i) => {
+/** link: the diagram shows an item part by part. Each tile then has a colour of its own, and “Why?” marks the parts that move its number. */
+type Link = {on: boolean; focus: number; pick: (i: number) => void};
+function Tiles({d, at, before, from = 0, link}: {d: D; at: string; before: string; from?: number; link?: Link}) {
+  return <div className={`tiles${link ? ' link' : ''}`}>{d.show.map((s, i) => {
     if (i < from) return null;
-    const v = d.states[at].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
-    return <div className="tile" key={i}><span><Rich>{s.label}</Rich></span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={d.states[before].v[i]} than={d.compare === 'last' ? ' with your last move' : ' from the start'} /></div>;
+    const v = d.states[at].v[i], was = d.states[before].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
+    return <div className={`tile${link ? ` l${i}` : ''}${link?.focus === i ? ' lit' : ''}`} key={i}><span>{link ? <><i className="dot" /><span><Rich>{s.label}</Rich></span></> : <Rich>{s.label}</Rich>}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={was} than={d.compare === 'last' ? ' with your last move' : ' from the start'} />
+      {link?.on && moved(pct(v, was)) && <button type="button" className="cause" aria-pressed={link.focus === i} aria-label={`Why did ${s.label.replaceAll('**', '')} move?`} onClick={() => link.pick(link.focus === i ? -1 : i)}>Why?</button>}</div>;
   })}</div>;
+}
+
+const KIND: Record<ItemPart['kind'], string> = {base: 'Base type', implicit: 'Always on this base type', prefix: 'Prefix', suffix: 'Suffix', bench: 'Crafting bench', modifier: 'Modifier'};
+const also = (a: ItemPart['also'][number], v: number) => `${a.signed && v > 0 ? '+' : ''}${show(v, a.digits).replace('-', '−')}${a.unit ?? ''}`;
+/** One item, part by part: its modifiers and its base type. The engine took each part off alone, so every bar is a real PoB number.
+ * A bar has the colour of the tile that it moves. focus: the tile whose “Why?” he pressed. The parts that do not move that number go pale. */
+function ItemCard({d, item, say, focus}: {d: D; item: Item; say?: string; focus: number}) {
+  const most = Math.max(1, ...item.parts.flatMap(p => p.d.map(Math.abs)));
+  return <section className="item" aria-label={`${item.name}, ${item.base}`}>
+    <header className="ihead">
+      {item.picture && <img src={item.picture} alt="" width={56} height={56} />}
+      <div><b>{item.name}</b><span>{item.rarity[0].toUpperCase() + item.rarity.slice(1)} {item.base}, item level {item.itemLevel}</span>{item.needs && <span>Needs {item.needs}</span>}</div>
+      <span className="isource">{item.source}</span>
+    </header>
+    {say && <p className="told" aria-live="polite"><Rich>{say}</Rich></p>}
+    <div className="ititle"><h3>What each part gives her</h3><span>The part with the biggest change comes first. Press “Why?” on a number to see only its parts.</span></div>
+    <ol className="parts">{item.parts.map((p, i) => {
+      const moves = p.d.map((x, t) => [x, t] as const).filter(([x]) => moved(x));
+      return <li key={p.kind + p.text} className={`part${i === 0 ? ' biggest' : ''}${p.key ? ' chosen' : ''}${focus >= 0 && !moved(p.d[focus]) ? ' pale' : ''}`}>
+        <span className="rank">{i + 1}</span>
+        <div className="pwhat"><b>{p.text}</b><small>{KIND[p.kind]}{p.facts?.length ? `: ${p.facts.join(', ')}` : ''}</small>{p.key && <small className="chose">She chose this line</small>}</div>
+        <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
+          {!moves.length && <li className="nomove">It moves none of the numbers above.</li>}</ul>
+        {(p.also.length > 0 || p.sockets) && <ul className="also">{p.also.map(a => <li key={a.label}>{a.label}: {also(a, a.from)} to {also(a, a.to)}{a.need ? `. Her gems and items need ${a.need}.` : ''}</li>)}
+          {p.sockets && <li>A gem in a socket of its own colour has more quality. PoB keeps the gems of an empty slot, so they lose only that quality. In the game, these gems stop.</li>}</ul>}
+      </li>; })}</ol>
+    <p className="mut">The engine takes each part off alone. So the parts do not add up exactly to the whole item.</p>
+    <div className="iwhere"><h3>Where it comes from</h3>
+      <dl><div><dt>Its base type</dt><dd><Rich>{item.from}</Rich></dd></div><div><dt>Its lines</dt><dd><Rich>{item.how}</Rich></dd></div></dl></div>
+  </section>;
 }
 
 /** Every "increased" line goes into one sum. The bar shows the sum, and the part that he added. */
@@ -117,24 +150,28 @@ function Circle({d, at, before}: {d: D; at: string; before: string}) {
 }
 
 export function Diagram({d}: {d: D}) {
-  const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1);
+  const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1);
   const key = at.join('-'), before = d.compare === 'last' ? prev.join('-') : d.start;
   const move = (c: number, i: number) => { if (at[c] === i) return; setPrev(at); setAt(at.map((x, k) => (k === c ? i : x))); setLast(c); };
   const said = last >= 0 ? d.controls[last].options[at[last]].say : undefined;
+  // A diagram with items shows the item of the option that he chose, part by part. The sentence of that option then stands in the item card.
+  const items = d.controls.some(c => c.options.some(o => o.item)), chosen = d.controls.map((c, n) => c.options[at[n]]).find(o => o.item), item = chosen?.item;
   return <Card><div className="dia">
     <Heading level={2}>{d.title}</Heading>
     <p className="gap"><Rich>{d.intro}</Rich></p>
     <div className="diagrid">
       <div className="controls">{d.controls.map((c, n) => c.kind === 'choose'
-        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className="choices row" role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.label}</button>)}</div></div>
+        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className={c.options.some(o => o.item) ? 'choices slots' : 'choices row'} role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.item?.picture && <img src={x.item.picture} alt="" width={40} height={40} />}{x.label}</button>)}</div></div>
         : c.kind === 'switch' ? <div className="control" key={n}><Switch label={c.label} description={c.options[at[n]].label} value={at[n] === 1} onChange={v => move(n, v ? 1 : 0)} /></div>
         : <div className="control" key={n}><Slider label={c.label} value={at[n]} min={0} max={c.options.length - 1} step={1} formatValue={i => c.options[i]?.label ?? ''} valueDisplay="text" onChange={(i: number) => move(n, i)} /></div>)}
-        {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); }}>Back to the start</button>}
+        {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); setFocus(-1); }}>Back to the start</button>}
       </div>
       <div className="view" role="group" aria-label={d.alt}>
-        {d.view === 'sheet' ? <SwapSheet d={d} at={key} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : d.view === 'circle' ? <Circle d={d} at={key} before={before} /> : <Tiles d={d} at={key} before={before} />}
+        {d.view === 'sheet' ? <SwapSheet d={d} at={key} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : d.view === 'circle' ? <Circle d={d} at={key} before={before} />
+          : <Tiles d={d} at={key} before={before} link={items ? {on: Boolean(item), focus: item ? focus : -1, pick: setFocus} : undefined} />}
+        {item ? <ItemCard d={d} item={item} say={chosen.say} focus={focus} /> : items && <p className="item none">Take one item off. Its parts then show here, each with the numbers that it moves.</p>}
       </div>
     </div>
-    <p className="told" aria-live="polite">{said ? <Rich>{said}</Rich> : d.view === 'sheet' ? '' : 'Move a control, and watch the numbers.'}</p>
+    <p className="told" aria-live="polite">{item ? '' : said ? <Rich>{said}</Rich> : d.view === 'sheet' || items ? '' : 'Move a control, and watch the numbers.'}</p>
   </div></Card>;
 }

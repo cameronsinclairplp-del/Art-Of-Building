@@ -564,6 +564,55 @@
            "type": "string",
            "minLength": 1,
            "description": "One or two sentences that show when he chooses this option. They must be true in every position of the other controls."
+          },
+          "item": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "slot",
+            "source",
+            "base",
+            "lines"
+           ],
+           "description": "Shows the item of this option part by part: its text, and what each modifier moves. The engine takes one modifier off at a time. docs/PATTERNS.md, “An item, part by part”.",
+           "properties": {
+            "slot": {
+             "type": "string",
+             "minLength": 1,
+             "description": "The slot in PoB, such as Helmet or Weapon 1. The item is read in the build of this option, with no change."
+            },
+            "picture": {
+             "type": "string",
+             "pattern": "^https://(web\\.poecdn\\.com|cdn\\.poedb\\.tw|www\\.poewiki\\.net/images)/",
+             "description": "The picture of its base type."
+            },
+            "key": {
+             "type": "string",
+             "minLength": 1,
+             "description": "The text of the one modifier that her source is about, as PoB shows it. The page marks it."
+            },
+            "source": {
+             "enum": [
+              "Drop",
+              "Vendor",
+              "Vendor recipe",
+              "Quest",
+              "Crafting bench",
+              "Craft"
+             ],
+             "description": "Her item source, as builds/README.md names it."
+            },
+            "base": {
+             "type": "string",
+             "minLength": 1,
+             "description": "Where the base type comes from. One or two sentences."
+            },
+            "lines": {
+             "type": "string",
+             "minLength": 1,
+             "description": "Where its modifiers come from, and which of them she can plan. One to three sentences."
+            }
+           }
           }
          }
         }

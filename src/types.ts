@@ -7,9 +7,15 @@ export type Sheet = {hitDps: number; combinedDps: number; hitsPerSecond: number;
   level: number; itemLevelNeeded: number; manaUnreserved: number; lifeUnreserved: number; minion?: Minion};
 /** One minion of the main skill. Only a lesson of the SSF section has it. */
 export type Minion = {combinedDps: number; limit: number; all: number; poisonChance: number; life: number; resist: Record<string, number>; lifeCostPerSecond: number; lifeRegenPerSecond: number};
+/** One part of an item: a modifier, or the base type. d: how far each tile moves without it, in per cent. also: the other numbers that it moves. sockets: the base type holds gems. */
+export type ItemPart = {text: string; kind: 'base' | 'implicit' | 'prefix' | 'suffix' | 'bench' | 'modifier'; key?: boolean; facts?: string[]; sockets?: boolean; d: number[];
+  also: {label: string; from: number; to: number; unit?: string; digits?: number; signed?: boolean; need?: number}[]};
+/** The item of one option of a diagram, part by part. The part with the biggest move comes first. shared/lesson.js makes it from the reading "item". */
+export type Item = {slot: string; name: string; base: string; rarity: string; itemLevel: number; needs: string; picture?: string;
+  source: 'Drop' | 'Vendor' | 'Vendor recipe' | 'Quest' | 'Crafting bench' | 'Craft'; from: string; how: string; parts: ItemPart[]};
 export type Diagram = {
   view: 'tiles' | 'sum' | 'sheet' | 'pool' | 'circle'; compare: 'start' | 'last'; title: string; intro: string; alt: string; start: string;
-  controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string}[]}[];
+  controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string; item?: Item}[]}[];
   show: {label: string; unit?: string; digits?: number}[];
   states: Record<string, {v: number[]; sheet?: Sheet; pool?: {weights: number[]; at: number}}>;
 };

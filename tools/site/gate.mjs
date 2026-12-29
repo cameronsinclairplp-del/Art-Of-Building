@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Ajv from 'ajv';
-import {KINDS, answersOf, isSsf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
+import {KINDS, answersOf, isSsf, itemsOf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
 import {answersOfCase, packCase} from '../../shared/case.js';
 import {PLACE, near, show} from '../../shared/numbers.js';
 import {ROOT, json, optionNames, allTopics, allCases} from './files.mjs';
@@ -21,7 +21,7 @@ function texts(l) {
   const out = [], add = (at, t, max = 25) => t && out.push({at, t, max});
   add('title', l.title); add('idea', l.idea.sentence); l.idea.more.forEach(t => add('idea', t));
   for (const k of ['title', 'intro', 'alt']) add('diagram', l.diagram[k]);
-  l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.controls.forEach(c => { add('diagram', c.label); c.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); }); });
+  l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.controls.forEach(c => { add('diagram', c.label); c.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); add('diagram', o.item?.base); add('diagram', o.item?.lines); }); });
   add('example', l.example.title); l.example.lines.forEach(t => add('example', t)); add('example', l.example.result);
   add('build', l.build.name); l.build.steps.forEach(t => add('build step', t, 20)); l.build.see.forEach(s => add('build', s.label));
   l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); add(`question ${i + 1}, what this asks`, q.about); q.versions.forEach((v, j) => {
@@ -103,6 +103,12 @@ export function problems(l, marking, fresh) {
   d.controls.forEach(c => { if (c.kind === 'switch' && c.options.length !== 2) say(`the switch "${c.label}" must have two options: off, then on`); if ((c.start || 0) >= c.options.length) say(`the control "${c.label}" starts at an option that it does not have`); });
   if (d.view !== 'sheet' && !d.show.length) say('the diagram shows no number');
   if (d.view === 'pool' && statesOf(d).some(s => !s.do.some(x => x[0] === 'pool'))) say('each position of a "pool" diagram needs a "pool" reading');
+  // An item card joins each part of an item to a tile with a colour, and the page has three such colours.
+  if (itemsOf(d).length) {
+    if (d.view !== 'tiles') say('an option with an item needs the view "tiles"');
+    if (d.show.length > 3) say(`the diagram shows ${d.show.length} numbers beside an item, and three is the most`);
+    if (d.controls.filter(c => c.options.some(o => o.item)).length > 1) say('only one control of the diagram can show items');
+  }
 
   // Numbers: a fresh engine run against marking/.
   if (!marking) return [...bad, 'marking/ has no file for it. Run npm run answers'];
@@ -123,7 +129,7 @@ export function problems(l, marking, fresh) {
   bad.push(...wording(all, facts));
   if (isSsf(l.id)) bad.push(...shopping(all, JSON.stringify(l)));
   for (let n = 1; n <= 11; n++) {
-    if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => words(`${packed.diagram.intro} ${o.say || ''}`) > 80 && say('screen 2 has more than 80 words'))); continue; }
+    if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => { const w = words([packed.diagram.intro, o.say, o.item?.from, o.item?.how].filter(Boolean).join(' ')); if (w > 80) say(`screen 2 has ${w} words with “${o.label}”, and 80 is the most`); })); continue; }
     const most = n >= 5 && n <= 9 ? 110 : 80; // a question screen also holds "What this asks"
     if (words(screenText(packed, n)) > most) say(`screen ${n} has ${words(screenText(packed, n))} words, and ${most} is the most`);
   }
@@ -137,6 +143,8 @@ export function problems(l, marking, fresh) {
   // Screens 1 to 4 must not show the answer of question 1 or 2.
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
   const moved = Object.values(packed.diagram.states).flatMap(s => [...s.v, ...Object.values(s.sheet || {}).filter(x => typeof x === 'number')]);
+  // An item card shows more numbers: each one that a part of the item moves.
+  for (const c of packed.diagram.controls) for (const o of c.options) for (const part of o.item?.parts || []) for (const a of part.also) moved.push(a.from, a.to);
   packed.questions.slice(0, 2).forEach((q, i) => q.versions.forEach((v, n) => { const a = v.number;
     if (a >= 100 && n === 0 && before.includes(show(a))) say(`question ${i + 1}: an earlier screen shows its answer, ${show(a)}`);
     else if (a >= 100 && moved.some(x => show(x) === show(a))) say(`question ${i + 1} version ${n + 1}: a position of the diagram shows its answer, ${show(a)}`); }));

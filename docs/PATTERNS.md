@@ -66,6 +66,24 @@ The gate stops a lesson when a screen or a diagram position shows an answer of q
 - `pool`: one block for each modifier that can come. Each position needs a `pool` reading.
 - `circle`: the area of one pulse, drawn to scale over an example pack. The first entry of `show` is the radius in metres. All entries of `show` are tiles below it. Lesson 3.11 has it.
 
+### An item, part by part
+
+An option of a `choose` control can have an `item`. When he chooses that option, the page shows the item itself: its picture, its name, its base type, and each part with the numbers that the part moves. Lesson S1.1 is the gold lesson for it.
+
+- `slot` is the slot in PoB. The page needs one more engine run for each item, `item/<control>-<option>`. Its reading is `["item", "Helmet"]` in tools/engine/answers.lua. The engine takes each modifier off alone, then all modifiers, then the whole item.
+- A part is one modifier, or the base type. The base type is the item without modifiers against the empty slot: its defences and its sockets. A ring has neither, so it has no such part.
+- The parts stand in the order of their largest move, and the page gives each one a number. The first one has the topic colour. So the list is the order of worth for that slot.
+- `key` is the text of the one line that her source is about, as PoB shows it. The page marks it “She chose this line”. Leave it out for a drop.
+- `source` is the word of builds/README.md. `base` says where the base type comes from. `lines` says where the modifiers come from, and which of them she can plan. `say`, `base` and `lines` count together for the 80 words of screen 2.
+- `picture` is the picture of the base type on poedb. The button of the option shows it too.
+- Three link colours join a part to its number: a dot and a bar on the tile, and a dot and a bar on the part. Text keeps the colour of text. They are in src/site.css, and they passed the palette check of the dataviz rules on both tile backgrounds. So such a diagram has the view `tiles`, and `show` has three numbers at most. The gate stops a fourth.
+- This is the second exception to “the topic colour plus greys” in docs/SPEC.md. The learner asked to see which line moves which number.
+- “Why?” on a tile makes the other parts pale. Only the parts that move that number stay bright.
+- The engine takes each part off alone, so the parts do not add up exactly to the whole item. The card says so.
+- A part also moves numbers that are no tile. The card lists them in grey: a gem level, the life of one minion, a resistance with its maximum hit, the part of a resistance above the cap, an attribute with what her gems and items need. `alsoOf` in shared/lesson.js has the list.
+- A base type with sockets gets one fixed text: PoB keeps the gems of an empty slot, and the game does not.
+- No number of a card can be the answer of question 1 or 2. The gate checks each one.
+
 ## The word button
 
 On a lesson, a case study, a topic check and the starter lesson, a word of the Glossary has dots under it at its first use on a screen. It is a button. A click opens its meaning under the same text, and a second click closes it. The page makes the buttons, so a lesson file needs nothing for them. `shared/words.js` finds the words.
