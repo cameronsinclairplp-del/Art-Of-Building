@@ -22,7 +22,7 @@ Path of Building in a web page, with no program and no server. These files come 
 ## What the test showed
 - 3,537 runs of the course: 3,531 give the same numbers as marking/, and none stops with an error. The other six are in lessons 1.7, 6.1 and 6.2. Two routes to a tree point cost the same there, and this engine takes the other one. Step 33 repairs it.
 - 250 boxes of Calcs open on each of two builds, with no error.
-- The first version of the sample ran well on an iPhone. The Calcs tab and the full screen came after that, and were tested without a screen only.
+- The sample ran well on an iPhone, with an earlier Calcs tab. The learner asked for clearer Calcs, a back button and tidy tiles, and the sample has them now. ui.mjs opens all 254 numbers of Calcs. The new look was checked in still pictures, not in a browser.
 
 ## Licences
 Path of Building Community, pob-web, Lua and luautf8 are under the MIT licence. Their texts are in licences/. The site must carry them too when it serves this engine.

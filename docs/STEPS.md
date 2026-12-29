@@ -203,7 +203,9 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 - The engine is PoB v2.69.1, the version of tools/setup.sh. The page works out no number.
 - The panel loads only when the learner opens it. On a PC the card stays as it is, with a small link "Use the phone panel".
 - The panel is full screen. A bar at the bottom switches between Lesson, Half and half, and Path of Building. The learner wants half screen only to carry an answer across. In full screen, the current step stands at the top with back, next and Answer.
-- A number with a dotted line opens PoB's own breakdown: the sum, each modifier, its source, and the text of that item, gem or point. This holds in Calcs and in the side bar.
+- A number with an arrow or a dotted line opens PoB's own breakdown: the sum, each modifier, its source, and the text of that item, gem or point. This holds in Calcs and in the side bar.
+- Calcs has three levels, as in tools/phone/sample/: tiles for PoB's sections, one section as lines, one number. A back button at the top left names the page it goes to. A section with damage types has one chip for each type on a phone, and a table where 620 pixels are free. Sections at zero stand last.
+- A number page shows PoB's sum line by line, then the modifiers in one card for each source, with PoB's own total for that source. An item, a gem, a point and the help of a setting open as the same tile over the page.
 - "Use in answer" puts a number in the answer box.
 - src/phone/controls.json is the one list of what each tab shows and where "Show me" points. A repair of a wrong target changes this file only.
 
@@ -222,7 +224,7 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 3. src/phone/worker.js and src/phone/bridge.lua, from tools/phone/sample/. Read the numbers of one worked question before and after, so that the move changes nothing.
 4. The panel for lesson 1.5 inside src/Question.tsx, behind "Use the phone panel".
 5. `npm run walk` gets PHONE=1: 390 by 844 with touch. It does lesson 1.5 with the panel.
-Finish line: PHONE ENGINE READY, WALK READY with PHONE=1, LIVE, and lesson 1.5 can be done on the live site with no PoB. The page looks right at 390 by 844 in both themes: save pictures with SHOTS and look at them, because the Calcs tab and the full screen of the sample were never seen on a screen.
+Finish line: PHONE ENGINE READY, WALK READY with PHONE=1, LIVE, and lesson 1.5 can be done on the live site with no PoB. The page looks right at 390 by 844 in both themes: save pictures with SHOTS and look at them, because the new Calcs of the sample was checked in still pictures only.
 
 ### Step 31. Side bar, Calcs, Configuration, Skills, import (Opus 5.6, High)
 1. The side bar, with the strip of before, after and change for the numbers that the question asks.
