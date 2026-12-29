@@ -6,7 +6,10 @@ import {setPanel} from './panel';
 
 /** A number at the top: now, before the changes, and the change as PoB writes it. better: the change is good for her. */
 export type Strip = {label: string; name: string; text: string; now: number; was: number | null; wasText: string | null; diff?: string; better?: boolean};
-export type Side = {rows: [string?, string?, number?][]; strip: Strip[]; level: number; class: string; skill: string};
+/** One box of PoB, as H.box in bridge/side.lua gives it. on: PoB lets him use it. */
+export type Box = {name: string; label: string; on: boolean} & ({type: 'list'; at: number; list: string[]; keys: string[]} | {type: 'number'; value?: number} | {type: 'check'; value: boolean});
+/** The side bar. A row: its label, its value, the number of its page, and "minion" for a row of the minion. */
+export type Side = {rows: [string?, string?, (number | false | null)?, string?][]; strip: Strip[]; level: number; class: string; ascendancy: string; second?: string; points: string; skill: string; main: Box[]; warnings: string[]};
 export type Engine = {phase: 'off' | 'loading' | 'starting' | 'ready' | 'dead'; part: number; why: string; turn: number; busy: boolean; side: Side | null; build: string | null; crashed: number};
 type Args = unknown[];
 
@@ -62,7 +65,11 @@ const fresh = (side: Side) => { cache.clear(); put({side, turn: state.turn + 1, 
 /** Opens a build of the course. It starts the engine first when that is needed. */
 export const load = (name: string) => inLine(async () => {
   put({busy: true});
-  try { const side = await open(name); log = []; last.clear(); state = {...state, build: name}; fresh(side); } catch (e) { put({busy: false, ...(e instanceof Broken || state.phase !== 'ready' ? {phase: 'dead', why: String((e as Error).message)} : {})}); throw e; }
+  try { const side = await open(name); log = []; last.clear(); state = {...state, build: name}; fresh(side); } catch (e) {
+    // A bad code that stopped PoB halfway: the build that was open comes back, with its changes.
+    const why = String((e as Error).message), lost = state.phase !== 'ready' || /\^1Error|stack traceback/.test(why);
+    if (lost && state.build && !(e instanceof Broken)) await revive(); else put({busy: false, ...(lost || e instanceof Broken ? {phase: 'dead', why} : {})}); throw e;
+  }
 });
 /** Opens a code that he pasted. PoB's error comes back when it is not a build. */
 export const loadCode = (code: string) => { const name = `pasted ${own.size + 1}`; own.set(name, code.trim()); return load(name); };

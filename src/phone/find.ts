@@ -1,7 +1,7 @@
 // "Show me": the place that a step names. It compares the words of the step with the names that PoB shows now.
 // When it finds the wrong place, name the right one in src/phone/controls/: "steps": {"the step, word for word": "the name in PoB"}. tools/phone/places.mjs prints every place.
 import {engine} from './engine';
-import {buildOf, isImport, type Job} from './panel';
+import {buildOf, inPanel, isImport, type Job} from './panel';
 import type {Page, Place} from './parts';
 import {TABS, type TabId} from './tabs';
 import side from './controls/side.json';
@@ -18,7 +18,8 @@ type Spot = {tab?: TabId; page?: Page; at: string};
 export type Target = {import: string; rest: string} | Spot;
 const ids = Object.keys(TABS) as TabId[], norm = (s: string) => s.toLowerCase().replace(/[“”]/g, '').replace(/[:?.]+$/, '').replace(/\s+/g, ' ').trim();
 const safe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const sentences = (step: string) => step.split(/(?<=[^.\s][.?!]”?)\s+(?=[A-Z“])/);
+/** "Total DPS inc. Poison" and "Phys. Dmg. Reduction" are names, not the end of a sentence. */
+const sentences = (step: string) => step.split(/(?<=[^.\s][.?!]”?)(?<!\b(?:inc|Inc|Str|Dex|Int|Phys|Dmg|Res|Eff|Att)\.)\s+(?=[A-Z“])/);
 /** A step that changes something. With no name in it, it means the control of the step before. */
 const DOES = /^(?:(?:now|then|and) )?(tick|untick|remove|set|put|type|empty|choose|change|switch|keep|leave|swap|give|click)\b/i;
 
@@ -50,28 +51,31 @@ export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>
     }
     return known.get(t)!;
   };
-  const strip = () => engine().side!.strip.map(s => ({name: s.label, at: 'strip'}));
+  const strip = () => engine().side!.strip.map(s => ({name: s.name, at: 'strip'}));
   let tab: TabId | undefined, now: Target = {at: 'strip'}, control: Spot | undefined, setting: Spot | undefined;
-  for (const [n, step] of job.steps.slice(0, i + 1).entries()) {
+  for (const [n, step] of job.steps.slice(0, i + 1).map(inPanel).entries()) {
     let text = step, found = false;
     if (isImport(step)) {
-      const code = buildOf(step, job), cut = /^.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/.exec(step)!; text = step.slice(cut[0].length);
+      const named = CONTROLS.import.steps[step]?.toLowerCase(), code = job.opens?.find(b => b.label.toLowerCase() === named)?.code ?? buildOf(step, job), cut = /^.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/.exec(step)!; text = step.slice(cut[0].length);
       now = {import: code, rest: text}; if (n === i) return now; control = setting = undefined; if (!text) continue;
     }
-    const own = ids.find(t => CONTROLS[t].steps[step]);
-    if (own) { const p = (await places(own)).find(x => x.name === CONTROLS[own].steps[step]); if (p) { tab = own; now = {tab: own, ...p}; if (own !== 'side') control = now; if (own === 'config') setting = now; continue; } }
+    // Two tabs can name a place for one step: a box that PoB shows only after a change, and the control that makes the change.
+    let own: Spot | undefined; for (const t of ids) if (!own && CONTROLS[t].steps[step]) { const p = (await places(t)).find(x => x.name === CONTROLS[t].steps[step]); if (p) own = {tab: t, ...p}; }
+    if (own) { tab = own.tab; now = own; if (tab !== 'side') control = own; if (tab === 'config') setting = own; continue; }
     for (const part of sentences(text)) {
       const low = part.toLowerCase(), says = ids.find(t => CONTROLS[t].says.some(w => low.includes(w.toLowerCase()))); let hit: Spot | undefined;
       if (says && says !== 'side') tab = says;
       const look = async (t: TabId) => { const l = await places(t), p = quoted(l, part) ?? plain(l, part); return p && {tab: t, ...p}; };
       const top = plain(strip(), part);
       if (says) hit = (says === 'side' && top) || await look(says) || (says === 'side' ? undefined : {tab: says, at: `tab:${says}`});
-      else if (/^Type\b/.test(part) && control?.at.startsWith('gem:')) hit = control; // "Click the name Arc. Type Spark, and choose it."
+      else if (/^Type\b/.test(part) && !/\bthe box\b/i.test(part) && control?.at.startsWith('gem:')) hit = control; // "Click the name Arc. Type Spark, and choose it."
       else if (DOES.test(part)) {
         // The tab where he is comes first, and then the tabs that he can change.
         if (/\bthe box\b/i.test(part) && setting && !quoted(tab ? await places(tab) : [], part)) hit = setting;
         for (const t of [tab, 'skills', 'config', 'items', 'side'] as const) if (!hit && t) hit = await look(t);
         hit ??= control;
+        // "Click the group with Arc. Set its Level to 4." The level is in the row of the gem, on the page of the group.
+        const group = hit?.at.startsWith('grp:') && /\b(Level|Quality)\b/.test(part) ? hit.at.slice(4) : null, gems = group ? (await places('skills')).filter(p => p.at.startsWith(`gem:${group},`)) : [], gem = plain(gems, job.steps.slice(0, n + 1).join(' ')) ?? gems[0]; if (gem) hit = {tab: 'skills', ...gem};
       } else {
         const here = tab && quoted(await places(tab), part);
         hit = here ? {tab, ...here} : top ?? (tab && await look(tab)) ?? await look('side');

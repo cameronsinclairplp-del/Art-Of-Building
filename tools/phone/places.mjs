@@ -15,15 +15,15 @@ globalThis.Worker = class { terminate() {} postMessage({id, name, args}) { const
 const vite = await createServer({root: ROOT, configFile: false, base: '/', logLevel: 'error', server: {middlewareMode: true, hmr: false, watch: null}, appType: 'custom', optimizeDeps: {noDiscovery: true}});
 let none = 0, all = 0;
 try {
-  const {target} = await vite.ssrLoadModule('/src/phone/find.ts'), {load} = await vite.ssrLoadModule('/src/phone/engine.ts');
+  const {target} = await vite.ssrLoadModule('/src/phone/find.ts'), {load, watch, engine} = await vite.ssrLoadModule('/src/phone/engine.ts'), {startOf} = await vite.ssrLoadModule('/src/phone/panel.ts');
   for (const id of process.argv.slice(2)) {
     const l = json(join(ROOT, `src/made/lessons/${id}.json`));
     for (const [i, q] of l.questions.entries()) {
-      const v = q.versions[0], job = {steps: v.steps, code: v.code ?? l.build.code, home: l.build.code, opens: v.opens}; await load(job.code); console.log(`${id} question ${i + 1}: ${v.ask}`);
+      const v = q.versions[0], job = {steps: v.steps, code: v.code ?? l.build.code, home: l.build.code, opens: v.opens}; await watch([...v.steps, `${v.ask} ${v.label ?? ''}`]); await load(startOf(job)); console.log(`${id} question ${i + 1}: ${v.ask}`);
       for (let k = 0; k < v.steps.length; k++) {
         let t = await target(job, k), said = ''; all++;
         if ('import' in t) { said = `import ${t.import}, then `; await load(t.import); t = t.rest ? await target({...job, steps: [t.rest]}, 0) : {at: 'nothing'}; }
-        const lost = t.at === 'strip' && !/DPS|Life|Pool|numbers?|Mana|Hit/i.test(v.steps[k]); if (lost) none++;
+        const lost = t.at === 'strip' && !/numbers?|Pool/i.test(v.steps[k]) && !engine().side.strip.some(s => v.steps[k].includes(s.name)); if (lost) none++;
         console.log(`  ${lost ? '??' : '  '} ${said}${t.tab ? t.tab + ' ' : ''}${t.page ? `(${t.page.title}) ` : ''}${t.at}   <- ${v.steps[k]}`);
       }
     }

@@ -3,7 +3,7 @@ import {Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState} fro
 import './phone.css';
 import {isOwn, load, restart, useEngine, watch} from './engine';
 import {target, type Target} from './find';
-import {forPhone, goStep, panel, putAnswer, setPanel, showStep, stepOf, usePanel, type Mode} from './panel';
+import {forPhone, goStep, panel, putAnswer, setPanel, showStep, startOf, stepOf, usePanel, type Mode} from './panel';
 import {OverTile, type Go, type Over, type Page} from './parts';
 import {TABS, type TabId} from './tabs';
 
@@ -50,11 +50,11 @@ export default function Panel() {
   const doImport = useCallback((code: string) => { setPages([]); setOver(null); tops.current = {}; return load(code).then(() => true, x => { toast(String(x.message).slice(0, 140)); return false; }); }, [toast]);
 
   // The first build is the one of the question on the screen.
-  useEffect(() => { if (job && !e.build && e.phase === 'off') void doImport(job.code); }, [job, e.build, e.phase, doImport]);
+  useEffect(() => { if (job && !e.build && e.phase === 'off') void doImport(startOf(job)); }, [job, e.build, e.phase, doImport]);
   // The numbers that the question names stay in sight.
   useEffect(() => { if (job) void watch([...job.steps, job.asks ?? '']); }, [job]);
   const shown = useRef(0), turn = useRef(0);
-  useEffect(() => { if (p.ask.import !== asked && job) { asked = p.ask.import; if (e.build) void doImport(job.code); } }, [p.ask.import, job, doImport, e.build]);
+  useEffect(() => { if (p.ask.import !== asked && job) { asked = p.ask.import; if (e.build) void doImport(startOf(job)); } }, [p.ask.import, job, doImport, e.build]);
   // "Show me" goes to the tab and the page, and puts a yellow ring on the place. While PoB starts, it waits.
   useEffect(() => {
     if (!p.show.n || p.show.n === shown.current || e.phase !== 'ready' || !job || !e.side) return;
@@ -87,7 +87,7 @@ export default function Panel() {
       {p.mode === 'pob' && <Now />}
       <button type="button" className="p-shut" onClick={() => setPanel({mode: 'lesson'})}>Close the panel</button>
       {ready && <Strip use={go.use} />}
-      {other && <div className="p-other"><p>{isOwn(e.build) ? 'This is your own build. The question uses another one.' : 'This question uses another build.'}</p><button type="button" className="p-go" onClick={() => void doImport(job!.code)}>Import it</button></div>}
+      {other && <div className="p-other"><p>{isOwn(e.build) ? 'This is your own build. The question uses another one.' : 'This question uses another build.'}</p><button type="button" className="p-go" onClick={() => void doImport(startOf(job!))}>Import it</button></div>}
       <div className={page ? 'p-tabs in' : 'p-tabs'} role="tablist" aria-label="Path of Building">{(Object.keys(TABS) as TabId[]).map(t => <button type="button" role="tab" key={t} data-at={`tab:${t}`} aria-selected={t === tab} disabled={!ready} onClick={() => goTab(t)}>{TABS[t].name}</button>)}</div>
       {ready && page && <header className="p-head"><button type="button" className="p-back" onClick={go.back}>{up}</button><h2>{page.title}</h2></header>}
       <div className="p-view" ref={view} tabIndex={-1}><div>{!ready ? <Boot /> : <Fragment key={`${e.build} ${tab} ${page?.id ?? ''}`}>{page ? <T.Page go={go} page={page} /> : <T.Home go={go} />}</Fragment>}</div></div>

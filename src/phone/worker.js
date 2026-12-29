@@ -40,9 +40,10 @@ async function start(pack) {
   if (err !== 'fine') throw new Error(err);
   return {fetch: t1 - t0, start: performance.now() - t1};
 }
-/** A PoB build code: base64 in the letters of a web address, of a zlib stream. */
+/** A PoB build code: base64 in the letters of a web address, of a zlib stream. Another text must stop here, because PoB would damage the open build with it. */
 async function xml(code) {
-  try { return await unpack(Uint8Array.from(atob(code.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), 'deflate'); } catch { throw new Error('This is not a build code of PoB.'); }
+  try { const b = await unpack(Uint8Array.from(atob(code.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), 'deflate'); if (/^\s*(<\?xml[^>]*>\s*)?<PathOfBuilding[\s>]/.test(new TextDecoder().decode(b.subarray(0, 300)))) return b; } catch { /* no base64, or no zlib stream */ }
+  throw new Error('This is not a build code of PoB.');
 }
 // The arguments go in as JSON, inside a Lua string.
 const lua = a => '"' + JSON.stringify(a).replace(/[\\"\n\r\u0080-\uffff]/g, c => c === '\n' ? '\\n' : c === '\r' ? '\\r' : c.charCodeAt(0) > 127 ? '\\\\u' + c.charCodeAt(0).toString(16).padStart(4, '0') : '\\' + c) + '"';

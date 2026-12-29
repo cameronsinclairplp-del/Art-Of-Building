@@ -47,7 +47,13 @@ export function buildOf(step: string, job: Pick<Job, 'code' | 'home' | 'opens'>)
 /** The names of the tabs that the panel does not have yet, for a question that needs one. */
 const LATER: [RegExp, string][] = [[/\bItems tab\b/, 'Items'], [/\bTree tab\b/, 'Tree'], [/\bCompare\b.*\b(tab|Import)/, 'Compare']];
 export const laterTabs = (steps: string[]) => LATER.filter(([w]) => steps.some(t => w.test(t))).map(([, n]) => n);
-export const isImport = (step: string) => /^Import\b.*\bbuilds?\b/.test(step);
+/** The copy button is for PoB on a PC. The panel opens the same build itself. */
+export const inPanel = (step: string) => step.replace(/^Press “Copy build code” on this card, and import that build/, 'Import the build of this question');
+export const isImport = (step: string) => /^Import\b.*\bbuilds?\b/.test(inPanel(step));
+/** The build that a question starts with. It is the one of the lesson when the build of the question comes in a later step. */
+export function startOf(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>) {
+  const k = job.steps.findIndex(isImport); return k > 0 && !/\bagain\b/.test(job.steps[k]) && buildOf(job.steps[k], job) === job.code ? job.home ?? job.code : job.code;
+}
 export const importBuild = () => setPanel({open: true, mode: state.open && state.mode !== 'lesson' ? state.mode : 'pob', ask: {import: state.ask.import + 1}});
 
 /** The card of the question gives its steps to the panel while it is on the screen. */
@@ -56,7 +62,7 @@ export function useJob(job: Job | null) {
   useEffect(() => { if (!key) return; const j = JSON.parse(key) as Job; setPanel({job: j}); return () => { if (state.job === j) setPanel({job: null, mode: 'lesson'}); }; }, [key]);
 }
 /** A step for a finger: "Click" becomes "Tap", and the left side of PoB is the side bar. The lesson files stay as they are. */
-export const forPhone = (step: string) => (words as [string, string][]).reduce((t, [from, to]) => t.replace(new RegExp(from, 'g'), to), step);
+export const forPhone = (step: string) => (words as [string, string][]).reduce((t, [from, to]) => t.replace(new RegExp(from, 'g'), to), inPanel(step));
 
 /** The answer box of the question. "Use in answer" puts a number in it. It gives back what to say. */
 type Box = (label: string, value: string) => string;

@@ -113,7 +113,7 @@ export function OverTile({o, shut}: {o: Over; shut: () => void}) {
   const x = useRef<HTMLButtonElement>(null), from = useRef(document.activeElement as HTMLElement | null);
   useEffect(() => { x.current?.focus({preventScroll: true}); const f = from.current; return () => { if (f?.isConnected) f.focus({preventScroll: true}); }; }, []);
   // PoB's hints for a mouse and a keyboard say nothing on a phone.
-  const parts: string[][] = [[]], CHANGE = /^(\^\d)?(Equipping|Removing|Deactivating|Activating|Effective)/;
+  const parts: string[][] = [[]], CHANGE = /^(\^\d)?(Equipping|Removing|Deactivating|Activating|Effective|Toggling|Selecting)/;
   for (const l of o.lines) if (l === '-') parts.push([]); else if (!/^\^x80A080Tip:/.test(l)) { if (CHANGE.test(l) && parts.at(-1)!.length) parts.push([]); parts.at(-1)!.push(l); }
   let head: string[]; if (o.title) head = [o.title]; else head = parts[0].length <= 2 ? parts.shift()! : [parts[0].shift()!];
   const c = /^\^x([0-9A-Fa-f]{6})/.exec(head[0] ?? '');

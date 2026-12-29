@@ -40,7 +40,8 @@ Steps 1 to 30 are done and live. Step 31 is at work.
 - Done in step 31: the shared parts for the three workers: the builds of a question, the numbers that a question names, the new find.ts, and tools/phone/places.mjs.
 - Done in step 31: item 7, the small repairs. It is live.
 - Done in step 31: item 4, the Skills tab. `node tools/phone/tab.mjs skills` prints TAB READY, 1133 checks.
-- Next: the parts of worker A (side bar, Calcs) and B (Configuration, import), then the phone walk of the lessons.
+- Done in step 31: items 1, 2, 3, 5 and 6. `node tools/phone/tab.mjs` prints TAB READY for side (281 checks), calcs (1064), config (5813) and import (50).
+- Next: the phone walk of the lessons that these tabs can do, the reviewer, and the full `node tools/phone/check.mjs`.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
@@ -182,6 +183,9 @@ Nothing.
 
 ## Still open
 - Two lessons leave out a gem level, on a PC too. PoB gives a swapped gem level 20, and marking/ keeps the old level. Lesson S3.1, question 5, step 1 (Lightning Tendrils) and lesson 7.2, question 5, step 2 need the words "Set its Level to 6." Step 31 changes no lesson file, so this waits for a repair. When the step of S3.1 changes, change it in src/phone/controls/skills.json too.
+- Lesson 4.3, question 5 compares Arc with the level 92 build, but its card on a PC gives only the level 92 build. It needs a first run on builds/practice/arc.xml. The phone panel opens the Arc build already, through src/phone/controls/import.json.
+- The build ssf-95 opens the Calcs tab on the group with Raise Zombie, because `skill_number` is 1 in tools/ssf/level95/make.py and the main group is 2. Lesson S3.3, question 1 and lesson S3.2, question 3 then show Poison Stacks 2.26 of another minion, and marking/ has 7.68. A step must set Socket Group to the Animate Weapon group, or the build must open on group 2.
+- Lesson 7.2, question 3: PoB shows the box "# of nearby Enemies" only after a Major God is chosen, and step 1 asks for the box first.
 No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
