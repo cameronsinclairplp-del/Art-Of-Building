@@ -61,7 +61,7 @@ export function card(cause, {card: r}, ctx) {
   return {name: every ? `The support gems of ${helped[0]}` : names(wanted), picture: cause.picture ?? pictureOf(every ? helped[0] : wanted[0]),
     facts: one ? `${one.support ? '[[Support gem]]' : 'Skill gem'}, level ${one.level}${slot && `,${slot}`}${linked}` : `${changed.length} [[support gems]]${slot}${every ? '' : linked}`,
     ...(cause.source ? {tag: cause.source} : {}),
-    title: !supports.length ? 'What this gem gives her' : main ? 'What each support gem gives her' : apart ? 'The support gems of this group' : 'What each gem gives her',
+    title: parts.length === 1 ? 'What this gem gives her' : main ? 'What each support gem gives her' : apart ? 'The support gems of this group' : 'What each gem gives her',
     lead: apart ? `The numbers above are for ${r.main}. No gem of this group helps it.` : parts.length > 1 ? 'The gem with the biggest change comes first. Press “Why?” on a number to see only its gems.' : 'PoB took this gem out, and read the numbers again.',
     parts, note: apart && read.length ? `PoB took each gem out alone. It read the numbers of ${names(read)} with that skill as the main skill.` : parts.length > 1 ? 'PoB took each gem out alone, with the others in. So the parts do not add up exactly to all of them together.' : 'All the other gems stayed in.',
     ...(cause.source ? {where: [['Where she gets it', cause.from]]} : {})};

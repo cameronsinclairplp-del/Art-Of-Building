@@ -2,6 +2,7 @@
 -- now: the numbers with every gem in. Each entry of gems has one gem of the same group: its level, its lines as PoB writes them, and without: what is different with only that gem out.
 -- supports: the skills that PoB links a support gem with. A support gem that does not help the main skill has own: what it gives to the first skill that it helps, with that skill as the main skill.
 -- A support gem that only an item gives is no gem of the group, so the card leaves it out.
+-- With one gem of PoB in place of the names, the answer is only the lines of that gem. The card "gem" asks for them.
 -- swaps is a list of changes for one gem that goes in for another: { { "swapGem", "Vile Toxins", "Minion Damage", 20, 20 } }. Each one gives an entry of left: the gem that goes out, with now and without of its own.
 return function(E)
   -- The gems of the list, and every group that holds one of them.
@@ -51,6 +52,7 @@ return function(E)
   end
   local function has(list, name) for _, x in ipairs(list or {}) do if x == name then return true end end return false end
   return function(names, swaps)
+    if names.nameSpec then return lines(names) end
     -- came: the gem that a swap brings. Another gem with that name is not a part of the change.
     local left, came = {}, {}
     for _, step in ipairs(swaps or {}) do
