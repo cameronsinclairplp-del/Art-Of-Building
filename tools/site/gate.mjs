@@ -144,7 +144,7 @@ export function problems(l, marking, fresh) {
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
   const moved = Object.values(packed.diagram.states).flatMap(s => [...s.v, ...Object.values(s.sheet || {}).filter(x => typeof x === 'number')]);
   // An item card shows more numbers: each one that a part of the item moves.
-  for (const c of packed.diagram.controls) for (const o of c.options) for (const part of o.item?.parts || []) for (const a of part.also) moved.push(a.from, a.to);
+  for (const c of packed.diagram.controls) for (const o of c.options) for (const part of o.item?.parts || []) { for (const a of part.also) moved.push(a.from, a.to); for (const g of part.gives || []) moved.push(g.value); }
   packed.questions.slice(0, 2).forEach((q, i) => q.versions.forEach((v, n) => { const a = v.number;
     if (a >= 100 && n === 0 && before.includes(show(a))) say(`question ${i + 1}: an earlier screen shows its answer, ${show(a)}`);
     else if (a >= 100 && moved.some(x => show(x) === show(a))) say(`question ${i + 1} version ${n + 1}: a position of the diagram shows its answer, ${show(a)}`); }));

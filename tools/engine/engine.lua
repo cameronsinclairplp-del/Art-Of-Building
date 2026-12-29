@@ -564,7 +564,9 @@ local function moved()
   local skill = build.calcsTab.mainEnv.player.mainSkill
   return {
     -- The main skill gem: its name, and its quality. A socket of the colour of the gem gives it quality.
-    skill = skill.activeEffect.grantedEffect.name, gemQuality = skill.activeEffect.quality or 0,
+    skill = skill.activeEffect.grantedEffect.name, gemQuality = skill.activeEffect.quality or 0, gemLevel = skill.activeEffect.level,
+    -- The side bar of PoB shows these three as "Block Chance", "Spell Block Chance" and "Spell Suppression Chance". A shield gives most of the first one.
+    block = o.EffectiveBlockChance or 0, spellBlock = o.EffectiveSpellBlockChance or 0, spellSuppression = o.EffectiveSpellSuppressionChance or 0,
     hitDps = s.hitDps, combinedDps = s.combinedDps, life = s.life, energyShield = s.energyShield, effectiveHitPool = s.effectiveHitPool,
     lowestMaxHit = s.lowestMaxHit, maxHit = s.maxHit, resist = s.resist,
     -- The points of a resistance above its cap. They do nothing until something lowers the resistance.
@@ -580,13 +582,14 @@ end
 -- What one item gives, part by part: M.item("Helmet"). ["item", "Helmet"] in a run reads it, as the last thing of that run.
 -- now: the numbers with the item. Each entry of lines has the text of one modifier, its kind, and without: the numbers with only that modifier off.
 -- bare: the item with no modifier at all. off: the empty slot. So "off against bare" is what the base type gives: its defences and its sockets.
+-- defence: the defences in the text of the item, with its own modifiers. bareDefence: the same with no modifier, so they are the numbers of the base type.
 -- It changes the build and does not put it back, so read everything else of the run first.
 function M.item(slot)
   local item = worn(slot); local raw, list = item:BuildRaw(), {}
+  local function defences(it) local d = {}; for _, k in ipairs({ "Armour", "Evasion", "EnergyShield", "Ward", "BlockChance" }) do local v = it.armourData and it.armourData[k]; if v and v > 0 then d[k] = v end end; return d end
   local out = { name = item.title or item.name, base = item.baseName, rarity = item.rarity, type = item.type, itemLevel = item.itemLevel, quality = item.quality or 0,
     levelNeeded = item.requirements.level or 0, strNeeded = item.requirements.str or 0, dexNeeded = item.requirements.dex or 0, intNeeded = item.requirements.int or 0,
-    sockets = #item.sockets > 0 and M.socketText(slot) or nil, defence = {}, lines = {}, now = moved() }
-  for _, k in ipairs({ "Armour", "Evasion", "EnergyShield", "Ward", "BlockChance" }) do local v = item.armourData and item.armourData[k]; if v and v > 0 then out.defence[k] = v end end
+    sockets = #item.sockets > 0 and M.socketText(slot) or nil, defence = defences(item), lines = {}, now = moved() }
   for _, l in ipairs(item.implicitModLines) do list[#list + 1] = { l, "implicit" } end
   for _, l in ipairs(item.explicitModLines) do list[#list + 1] = { l, l.crafted and "bench" or l.prefix and "prefix" or l.suffix and "suffix" or "modifier" } end
   local function without(x) M.setLine(slot, x[1].line, "", x[2] == "implicit" and "implicit" or nil) end
@@ -597,7 +600,7 @@ function M.item(slot)
     M.equip(slot, raw)
   end
   for _, x in ipairs(list) do without(x) end
-  out.bare = moved()
+  out.bare = moved(); out.bareDefence = defences(worn(slot))
   M.takeOff(slot); out.off = moved()
   return out
 end

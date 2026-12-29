@@ -68,21 +68,28 @@ The gate stops a lesson when a screen or a diagram position shows an answer of q
 
 ### An item, part by part
 
-An option of a `choose` control can have an `item`. When he chooses that option, the page shows the item itself: its picture, its name, its base type, and each part with the numbers that the part moves. Lesson S1.1 is the gold lesson for it.
+An option of a `choose` control can have an `item`. When he chooses that option, the page shows the item itself: its picture, its name, its base type, and each part with the numbers that the part moves. Lesson S1.1 is the gold lesson for it, with the sources. Lesson S0.2 has the card without them.
 
 - `slot` is the slot in PoB. The page needs one more engine run for each item, `item/<control>-<option>`. Its reading is `["item", "Helmet"]` in tools/engine/answers.lua. The engine takes each modifier off alone, then all modifiers, then the whole item.
 - A part is one modifier, or the base type. The base type is the item without modifiers against the empty slot: its defences and its sockets. A ring has neither, so it has no such part.
+- The bar of a modifier is the fall of the number when only that line is off. The bar of the base type is what the item without modifiers holds, as a share of the number that she has now. So all the bars compare, and the parts add up nearly to the whole item.
+- The base type shows the defences of the item with no modifier. The text of the item in PoB shows more when a line adds armour or energy shield.
+- Under the base type, the card lists what it gives her as amounts, such as “Block Chance: 33%”. These are her numbers, with her passive tree. A shield can give resistance there, because some points work only with a shield. `givesOf` in shared/lesson.js has the list.
 - The parts stand in the order of their largest move, and the page gives each one a number. The first one has the topic colour. So the list is the order of worth for that slot.
 - `key` is the text of the one line that her source is about, as PoB shows it. The page marks it “She chose this line”. Leave it out for a drop.
 - `source` is the word of builds/README.md. `base` says where the base type comes from. `lines` says where the modifiers come from, and which of them she can plan. `say`, `base` and `lines` count together for the 80 words of screen 2.
+- `source`, `base` and `lines` come together, or not at all. A lesson about where items come from has them. A lesson before S1.1 leaves them out, and its card ends after the parts.
 - `picture` is the picture of the base type on poedb. The button of the option shows it too.
 - Three link colours join a part to its number: a dot and a bar on the tile, and a dot and a bar on the part. Text keeps the colour of text. They are in src/site.css, and they passed the palette check of the dataviz rules on both tile backgrounds. So such a diagram has the view `tiles`, and `show` has three numbers at most. The gate stops a fourth.
 - This is the second exception to “the topic colour plus greys” in docs/SPEC.md. The learner asked to see which line moves which number.
 - “Why?” on a tile makes the other parts pale. Only the parts that move that number stay bright.
 - The engine takes each part off alone, so the parts do not add up exactly to the whole item. The card says so.
-- A part also moves numbers that are no tile. The card lists them in grey: a gem level, the life of one minion, a resistance with its maximum hit, the part of a resistance above the cap, an attribute with what her gems and items need. `alsoOf` in shared/lesson.js has the list.
+- A modifier also moves numbers that are no tile. The card lists them in grey, each as “from … to …”: a gem level, the life of one minion, block chance, a resistance with its maximum hit, the part of a resistance above the cap, an attribute with what her gems and items need. `alsoOf` in shared/lesson.js has the list.
 - A base type with sockets gets one fixed text: PoB keeps the gems of an empty slot, and the game does not.
 - No number of a card can be the answer of question 1 or 2. The gate checks each one.
+- The fixed words of the card are word buttons where the lesson does not teach them: “Prefix”, “Suffix”, “item level”. So the card works in a lesson before S0.3.
+- Write each `say` from the card. Run `npm run answers` and `npm run build`, read the parts in src/made/lessons/, and name the part that gives the most.
+- The three tiles share their rows, so their numbers stand on one line. A label of four lines on a phone is too long: use a short one, such as “Hit DPS of one sentinel”.
 
 ## The word button
 
@@ -188,7 +195,7 @@ Topic S0 is for a learner who has not read a build in PoB. A later lesson of the
 | Form | Lesson | Diagram | The first two questions |
 |---|---|---|---|
 | PoB | S0.1, S0.4, S0.5 | `tiles`, one `choose` that names a build or takes one thing out | Read one row of the side bar or one group. Take one item off, or untick one gem. |
-| Trade-offs | S0.2 | `tiles`, one `choose` with the slots. A swap sheet has too many numbers here. | Read the item. Take it off. |
+| Trade-offs | S0.2 | `tiles`, one `choose` with the slots. A swap sheet has too many numbers here. Each slot shows its item part by part, without the sources. | Read the item. Take it off. |
 | Craft | S0.3 | `pool`, one `slide` for the item level | Read the prefix in the item window. Put a suffix on a free place. |
 | Damage | S0.6 | `sum`, one `switch` for the “increased” line and one for the “more” gem | Read the “more” line. Take the “increased” line off. |
 

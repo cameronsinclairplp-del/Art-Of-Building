@@ -79,16 +79,34 @@ const ELEMENTS = [['fire', 'Fire'], ['cold', 'Cold'], ['lightning', 'Lightning']
 function alsoOf(was, now, tiles, part) {
   const out = [], at = (r, path) => path.split('.').reduce((v, k) => v?.[k], r);
   const put = (label, path, more = {}) => { const [a, b] = [at(was, path), at(now, path)]; if (typeof a === 'number' && typeof b === 'number' && a !== b && !tiles.includes(path)) out.push({label, from: a, to: b, ...more}); return a !== b; };
-  if (was.minion) { put(`Gem level of ${was.minion.skill}`, 'minion.gemLevel'); put('Life of one minion', 'minion.life'); }
+  if (was.minion) { put(`Gem level of ${was.minion.skill}`, 'minion.gemLevel'); put('Life of one minion', 'minion.life'); } else put(`Gem level of ${was.skill}`, 'gemLevel');
   put(`Quality of ${was.skill}`, 'gemQuality', {unit: '%'});
+  // The names of the side bar of PoB, so that he finds the rows there. A shield gives block with its base type, and that can be the largest part of an Effective Hit Pool.
+  put('Block Chance', 'block', {unit: '%'}); put('Spell Block Chance', 'spellBlock', {unit: '%'}); put('Spell Suppression Chance', 'spellSuppression', {unit: '%'});
   put('Energy shield', 'energyShield');
   // Dexterity gives a little evasion. That row helps nobody, so armour and evasion show only for a part that names them.
-  for (const [k, name] of [['armour', 'Armour'], ['evasion', 'Evasion']]) if (part.kind === 'base' || part.text.includes(name)) put(name, k);
+  for (const [k, name] of [['armour', 'Armour'], ['evasion', 'Evasion']]) if (part.text.includes(name)) put(name, k);
   // A resistance that moves also moves the maximum hit of its damage type. Above the cap, only the part above the cap moves.
-  // The base type has no such row: its sockets move it only through the quality of a gem, and the page says that in words.
-  for (const [k, name] of ELEMENTS) { if (put(`${name} Resistance`, `resist.${k}`, {unit: '%'})) put(`${name} maximum hit`, `maxHit.${k}`); else if (part.kind !== 'base') put(`${name} Resistance above the cap`, `overCap.${k}`, {unit: '%'}); }
+  for (const [k, name] of ELEMENTS) { if (put(`${name} Resistance`, `resist.${k}`, {unit: '%'})) put(`${name} maximum hit`, `maxHit.${k}`); else put(`${name} Resistance above the cap`, `overCap.${k}`, {unit: '%'}); }
   for (const [k, name] of [['str', 'Strength'], ['dex', 'Dexterity'], ['int', 'Intelligence']]) put(name, k, now[k] < now[`${k}Needed`] ? {need: now[`${k}Needed`]} : {});
   put('Mana', 'mana'); put('Mana regeneration each second', 'manaRegenPerSecond', {digits: 1}); put('Movement speed', 'movementSpeed', {unit: '%', signed: true});
+  return out;
+}
+/** What the base type of an item gives her: a list of {label, value}. bare and off are two readings of the engine: the item with no modifier, and the empty slot.
+ * These are amounts, and not "from … to …": the item with no modifier is a state that he never sees in PoB, so its numbers would only confuse him.
+ * They are her numbers. Her passive tree can make them larger than the text of the item, and some points work only with a shield: then a shield gives resistance too. */
+function givesOf(bare, off) {
+  const out = [], at = (r, path) => path.split('.').reduce((v, k) => v?.[k], r);
+  const say = (label, value, more = {}) => { if (Number.isFinite(value) && Math.abs(value) >= (more.digits ? 0.05 : 0.5)) out.push({label, value, ...more}); };
+  const put = (label, path, more) => say(label, at(bare, path) - at(off, path), more);
+  put(`Quality of ${bare.skill}`, 'gemQuality', {unit: '%'});
+  put('Block Chance', 'block', {unit: '%'}); put('Spell Block Chance', 'spellBlock', {unit: '%'}); put('Spell Suppression Chance', 'spellSuppression', {unit: '%'});
+  put('Energy shield', 'energyShield'); put('Armour', 'armour'); put('Evasion', 'evasion');
+  // A resistance with its part above the cap, so the amount is the same whether she is at the cap or not. Three equal amounts are one row.
+  const res = ELEMENTS.map(([k, name]) => [name, bare.resist[k] + bare.overCap[k] - off.resist[k] - off.overCap[k]]), [fire, cold, lightning] = res;
+  if (fire[1] && fire[1] === cold[1] && cold[1] === lightning[1]) { say('Fire, Cold and Lightning Resistance', fire[1], {unit: '%'}); res.splice(0, 3); }
+  for (const [name, v] of res) say(`${name} Resistance`, v, {unit: '%'});
+  put('Mana regeneration each second', 'manaRegenPerSecond', {digits: 1}); put('Movement speed', 'movementSpeed', {unit: '%'});
   return out;
 }
 const DEFENCES = [['Armour', 'Armour'], ['Evasion', 'Evasion Rating'], ['EnergyShield', 'Energy Shield'], ['Ward', 'Ward'], ['BlockChance', 'Chance to Block', '%']];
@@ -99,14 +117,17 @@ export function itemCard(option, reading, shown) {
   const parts = it.lines.map(l => moves({text: l.text, kind: l.kind, ...(own.key === l.text ? {key: true} : {})}, it.now, l.without));
   if (own.key && !parts.some(p => p.key)) throw new Error(`the item in ${own.slot} has no line "${own.key}". Its lines are: ${it.lines.map(l => l.text).join(' / ')}`);
   // What the base type gives without any modifier: its defences and its sockets. A ring has neither, so it has no such part.
-  const base = moves({text: it.base, kind: 'base', facts: [...DEFENCES.filter(([k]) => it.defence?.[k]).map(([k, name, unit = '']) => `${name} ${show(it.defence[k])}${unit}`), ...(it.sockets ? [`Sockets ${it.sockets}`] : [])],
-    ...(it.sockets ? {sockets: true} : {})}, it.bare, it.off);
-  if (base.d.some(Boolean) || base.also.length) parts.push(base);
+  // Its facts are the numbers of the item with no modifier. The text of the item in PoB shows them with its own modifiers, so a body armour shows more there.
+  // Its move is a share of the number that she has now, as the move of a line is. So its bar compares with the bars of the lines, and the parts add up nearly to the whole item.
+  const def = it.bareDefence || it.defence || {}, share = t => { const n = look(t, it.now); return n ? Math.round((look(t, it.off) - look(t, it.bare)) / n * 1e4) / 100 : 0; };
+  const base = {text: it.base, kind: 'base', facts: [...DEFENCES.filter(([k]) => def[k]).map(([k, name, unit = '']) => `${name} ${show(def[k])}${unit}`), ...(it.sockets ? [`Sockets ${it.sockets}`] : [])],
+    ...(it.sockets ? {sockets: true} : {}), d: tiles.map(share), also: [], gives: givesOf(it.bare, it.off)};
+  if (base.d.some(Boolean) || base.gives.length) parts.push(base);
   const size = p => Math.max(0, ...p.d.map(Math.abs));
-  parts.sort((a, b) => size(b) - size(a) || Number(b.also.length > 0) - Number(a.also.length > 0));
+  parts.sort((a, b) => size(b) - size(a) || Number(b.also.length > 0 || b.gives?.length > 0) - Number(a.also.length > 0 || a.gives?.length > 0));
   const needs = [it.levelNeeded && `level ${it.levelNeeded}`, it.strNeeded && `${it.strNeeded} Strength`, it.dexNeeded && `${it.dexNeeded} Dexterity`, it.intNeeded && `${it.intNeeded} Intelligence`].filter(Boolean);
   return {slot: own.slot, name: it.name, base: it.base, rarity: it.rarity.toLowerCase(), itemLevel: it.itemLevel, needs: needs.join(', '), ...(own.picture ? {picture: own.picture} : {}),
-    source: own.source, from: own.base, how: own.lines, parts};
+    ...(own.source ? {source: own.source, from: own.base, how: own.lines} : {}), parts};
 }
 
 const deep = (x, f) => typeof x === 'string' ? f(x) : Array.isArray(x) ? x.map(y => deep(y, f)) : isRun(x) ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, deep(y, f)])) : x;
@@ -121,7 +142,7 @@ export function pack(lesson, marking) {
   const states = group(marking.runs, 'diagram'), items = group(marking.runs, 'item');
   out.diagram = {view: diagram.view, compare: diagram.compare || 'start', title: diagram.title, intro: fill(diagram.intro, base), alt: diagram.alt, start: startOf(diagram),
     controls: diagram.controls.map((c, n) => ({kind: c.kind, label: c.label, options: c.options.map((o, i) => ({label: o.label, ...(o.say ? {say: fill(o.say, base)} : {}),
-      ...(o.item ? {item: itemCard({...o, item: {...o.item, base: fill(o.item.base, base), lines: fill(o.item.lines, base)}}, items[`${n}-${i}`], diagram.show)} : {})}))})),
+      ...(o.item ? {item: itemCard({...o, item: {...o.item, ...(o.item.source ? {base: fill(o.item.base, base), lines: fill(o.item.lines, base)} : {})}}, items[`${n}-${i}`], diagram.show)} : {})}))})),
     show: diagram.show.map(s => ({label: s.label, ...(s.unit ? {unit: s.unit} : {}), ...(s.digits !== undefined ? {digits: s.digits} : {})})),
     states: Object.fromEntries(statesOf(diagram).map(st => { const r = states[st.key];
       return [st.key, {v: diagram.show.map(s => look(s.stat, r)),

@@ -569,12 +569,23 @@
            "type": "object",
            "additionalProperties": false,
            "required": [
-            "slot",
-            "source",
-            "base",
-            "lines"
+            "slot"
            ],
-           "description": "Shows the item of this option part by part: its text, and what each modifier moves. The engine takes one modifier off at a time. docs/PATTERNS.md, “An item, part by part”.",
+           "dependencies": {
+            "source": [
+             "base",
+             "lines"
+            ],
+            "base": [
+             "source",
+             "lines"
+            ],
+            "lines": [
+             "source",
+             "base"
+            ]
+           },
+           "description": "Shows the item of this option part by part: its text, and what each modifier moves. The engine takes one modifier off at a time. source, base and lines come together: a lesson about where items come from has all three, and another lesson has none. docs/PATTERNS.md, “An item, part by part”.",
            "properties": {
             "slot": {
              "type": "string",

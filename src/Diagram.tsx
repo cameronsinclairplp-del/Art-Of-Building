@@ -7,7 +7,7 @@ import {Slider} from '@astryxdesign/core/Slider';
 import {Switch} from '@astryxdesign/core/Switch';
 import {show} from '../shared/numbers.js';
 import type {Diagram as D, Item, ItemPart, Minion, Sheet} from './types';
-import {Rich} from './ui';
+import {Rich, useRich} from './ui';
 
 const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
 const signed = (p: number) => `${p > 0 ? '+' : '−'}${show(Math.abs(p), Math.abs(p) < 9.95 ? 1 : 0)}%`;
@@ -26,33 +26,38 @@ function Tiles({d, at, before, from = 0, link}: {d: D; at: string; before: strin
   })}</div>;
 }
 
-const KIND: Record<ItemPart['kind'], string> = {base: 'Base type', implicit: 'Always on this base type', prefix: 'Prefix', suffix: 'Suffix', bench: 'Crafting bench', modifier: 'Modifier'};
-const also = (a: ItemPart['also'][number], v: number) => `${a.signed && v > 0 ? '+' : ''}${show(v, a.digits).replace('-', '−')}${a.unit ?? ''}`;
+const KIND: Record<ItemPart['kind'], string> = {base: 'Base type', implicit: 'Implicit modifier: it comes with the base type', prefix: 'Prefix', suffix: 'Suffix', bench: 'Crafting bench', modifier: 'Modifier'};
+const also = (a: {unit?: string; digits?: number; signed?: boolean}, v: number) => `${a.signed && v > 0 ? '+' : ''}${show(v, a.digits).replace('-', '−')}${a.unit ?? ''}`;
 /** One item, part by part: its modifiers and its base type. The engine took each part off alone, so every bar is a real PoB number.
- * A bar has the colour of the tile that it moves. focus: the tile whose “Why?” he pressed. The parts that do not move that number go pale. */
+ * A bar has the colour of the tile that it moves. focus: the tile whose “Why?” he pressed. The parts that do not move that number go pale.
+ * Every fixed text is a Rich text: a lesson can come before the one that teaches “prefix” or “item level”, and such a word is then a word button.
+ * A lesson about where items come from gives a source and two texts for it. Another lesson gives none, and the card ends after the parts. */
 function ItemCard({d, item, say, focus}: {d: D; item: Item; say?: string; focus: number}) {
-  const most = Math.max(1, ...item.parts.flatMap(p => p.d.map(Math.abs)));
+  const most = Math.max(1, ...item.parts.flatMap(p => p.d.map(Math.abs))), level = useRich('item level');
   return <section className="item" aria-label={`${item.name}, ${item.base}`}>
     <header className="ihead">
       {item.picture && <img src={item.picture} alt="" width={56} height={56} />}
-      <div><b>{item.name}</b><span>{item.rarity[0].toUpperCase() + item.rarity.slice(1)} {item.base}, item level {item.itemLevel}</span>{item.needs && <span>Needs {item.needs}</span>}</div>
-      <span className="isource">{item.source}</span>
+      <div><b>{item.name}</b><span>{item.rarity[0].toUpperCase() + item.rarity.slice(1)} {item.base}, {level.body} {item.itemLevel}</span>{item.needs && <span>Needs {item.needs}</span>}</div>
+      {item.source && <span className="isource">{item.source}</span>}
     </header>
+    {level.note}
     {say && <p className="told" aria-live="polite"><Rich>{say}</Rich></p>}
     <div className="ititle"><h3>What each part gives her</h3><span>The part with the biggest change comes first. Press “Why?” on a number to see only its parts.</span></div>
     <ol className="parts">{item.parts.map((p, i) => {
       const moves = p.d.map((x, t) => [x, t] as const).filter(([x]) => moved(x));
       return <li key={p.kind + p.text} className={`part${i === 0 ? ' biggest' : ''}${p.key ? ' chosen' : ''}${focus >= 0 && !moved(p.d[focus]) ? ' pale' : ''}`}>
         <span className="rank">{i + 1}</span>
-        <div className="pwhat"><b>{p.text}</b><small>{KIND[p.kind]}{p.facts?.length ? `: ${p.facts.join(', ')}` : ''}</small>{p.key && <small className="chose">She chose this line</small>}</div>
+        <div className="pwhat"><b>{p.text}</b><small><Rich>{`${KIND[p.kind]}${p.facts?.length ? `: ${p.facts.join(', ')}` : ''}`}</Rich></small>{p.key && <small className="chose">She chose this line</small>}</div>
         <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
           {!moves.length && <li className="nomove">It moves none of the numbers above.</li>}</ul>
-        {(p.also.length > 0 || p.sockets) && <ul className="also">{p.also.map(a => <li key={a.label}>{a.label}: {also(a, a.from)} to {also(a, a.to)}{a.need ? `. Her gems and items need ${a.need}.` : ''}</li>)}
-          {p.sockets && <li>A gem in a socket of its own colour has more quality. PoB keeps the gems of an empty slot, so they lose only that quality. In the game, these gems stop.</li>}</ul>}
+        {(p.also.length > 0 || p.sockets || !!p.gives?.length) && <ul className="also">{p.also.map(a => <li key={a.label}><Rich>{`${a.label}: ${also(a, a.from)} to ${also(a, a.to)}${a.need ? `. Her gems and items need ${a.need}.` : ''}`}</Rich></li>)}
+          {!!p.gives?.length && <li className="gives"><span>For her, this base type gives:</span><ul>{p.gives.map(g => <li key={g.label}><Rich>{`${g.label}: ${also(g, g.value)}`}</Rich></li>)}</ul>
+            <span>These are her numbers, so they can differ from the text of the item.</span></li>}
+          {p.sockets && <li><Rich>A gem in a socket of its own colour has more quality. PoB keeps the gems of an empty slot, so they lose only that quality. In the game, these gems stop.</Rich></li>}</ul>}
       </li>; })}</ol>
-    <p className="mut">The engine takes each part off alone. So the parts do not add up exactly to the whole item.</p>
-    <div className="iwhere"><h3>Where it comes from</h3>
-      <dl><div><dt>Its base type</dt><dd><Rich>{item.from}</Rich></dd></div><div><dt>Its lines</dt><dd><Rich>{item.how}</Rich></dd></div></dl></div>
+    <p className="mut">PoB took each part off alone. So the parts do not add up exactly to the whole item.</p>
+    {item.from && item.how && <div className="iwhere"><h3>Where it comes from</h3>
+      <dl><div><dt>Its base type</dt><dd><Rich>{item.from}</Rich></dd></div><div><dt>Its lines</dt><dd><Rich>{item.how}</Rich></dd></div></dl></div>}
   </section>;
 }
 
