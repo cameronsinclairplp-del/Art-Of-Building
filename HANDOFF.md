@@ -28,15 +28,24 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
+Step W1: honest stage builds, the first step of "The causes of the SSF section" in docs/STEPS.md. The session goes on through steps W2 to W6 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
 
+After step W6, this block is step 32 again: "Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers." It has the same settings and the same line.
+
 ## Where the step is
-Steps 1 to 31 are done and live. Step 32 is next, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
+Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Nothing of W1 is started. Lessons S0.2 and S1.1 have the item card already, from two repairs.
+Step 32 comes after W6, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
+
+## The causes of the SSF section
+- The plan is docs/plan/ssf-causes.md, and the steps are W1 to W6 at the end of docs/STEPS.md. The agents are in .claude/agents/: cause-worker and cause-reviewer on Opus, cause-learner on Sonnet. No step uses Fable.
+- The learner wants every diagram of the section to show which line, gem, point or setting moves which number. He wants it finished with no question to him.
+- 2 of 39 lessons pass the cause test: S0.2 and S1.1. The plan has one row for each of the other 37, with its kind of card and its step.
+- The plan has ten decisions that are made, so that no step asks about them. Two were tested on 29/12/2026: five link colours pass the palette check, and "Quality: 20" on story items is a fault of tools/builds/lib.lua.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
@@ -184,9 +193,9 @@ Nothing.
 - Lesson 4.3, question 5 compares Arc with the level 92 build, but its card on a PC gives only the level 92 build. It needs a first run on builds/practice/arc.xml. The phone panel opens the Arc build already, through src/phone/controls/import.json.
 - The build ssf-95 opens the Calcs tab on the group with Raise Zombie, because `skill_number` is 1 in tools/ssf/level95/make.py and the main group is 2. Lesson S3.3, question 1 and lesson S3.2, question 3 then show Poison Stacks 2.26 of another minion, and marking/ has 7.68. A step must set Socket Group to the Animate Weapon group, or the build must open on group 2.
 - Lesson 7.2, question 3: PoB shows the box "# of nearby Enemies" only after a Major God is chosen, and step 1 asks for the box first.
-- The item card of lessons S0.2 and S1.1 fits one more diagram as it is: S5.6 (four slots, two numbers, on the Ethereal Knives build). S0.4 and S2.1 show five and four numbers, and a card takes three at most.
-- An item card does not read an enchantment, such as the anointment of an amulet. Of the stage builds, only builds/ssf/ssf-92.xml has one. Check the items of a build before it gets a card.
-- The magic and rare items of the stage builds have “Quality: 20” in their XML, and a comment in tools/ssf/defs.lua says that a story item has no quality. The card of S1.1 shows what PoB counts: Energy Shield 48 on the Bone Circlet. Nobody decided which of the two is right.
+- 37 of the 39 SSF lessons do not show the cause of their numbers yet. Steps W1 to W6 repair this, and docs/plan/ssf-causes.md has a row for each lesson. Topics 1 to 14 are not in that plan.
+- An item card does not read an enchantment, such as the anointment of an amulet. Of the stage builds, only builds/ssf/ssf-92.xml has one. Step W2 adds it.
+- The magic and rare items of the stage builds have “Quality: 20” in their XML, and tools/ssf/defs.lua says `quality = 0` for a story item. The cause is found: tools/builds/lib.lua calls `item:NormaliseQuality()` after PoB already did, and PoB then raises a quality of 0 to 20. Step W1 repairs it, and numbers of the stage builds change with it. Until then a card shows what PoB counts: Energy Shield 48 on the Bone Circlet of S1.1.
 No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
@@ -432,4 +441,8 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 29/12/2026, repair of S0.2: the base type showed the defences from the text of the item, with its own modifiers. It now shows them with no modifier: Armour 449 on the Loricated Ringmail, and not 857.
 - 29/12/2026, repair of S0.2: the first tile of S0.2 says “Hit DPS of one sentinel”. The long label took four lines on a phone. The three tiles of a card share their rows now, so the numbers stand on one line.
 - 29/12/2026, repair of S0.2: the gate counts the amounts of the base type among the numbers that may not be an answer of question 1 or 2. No check is weaker.
+- 29/12/2026: the learner asked for a plan that agents finish with no question to him, on Opus 5.6. So "Next session" is step W1 now, and step 32 waits until W6 is live. The repairs of S1.1 and S0.2 left that block as it was, and this change is his own word.
+- 29/12/2026, plan of the causes: the steps have the letter W, because they run between steps 31 and 32 and the numbers 32 to 36 are taken.
+- 29/12/2026, plan of the causes: a worker of these steps has its own worktree and runs every command there. A phone worker did not, because two builds in one folder write over each other.
+- 29/12/2026, plan of the causes: the palette check ran on five link colours against the tile backgrounds, light and dark. No check failed. Light gave the warning "below 3:1" for four colours, and the name and the number beside each bar answer it.
 

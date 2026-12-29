@@ -1,6 +1,7 @@
 # Steps
 
 Steps 1 to 20 made the course, steps 21 to 29 the SSF section. Steps 30 to 36, the phone version, are at the end of this file.
+Steps W1 to W6 give every diagram of the SSF section its cause. They stand after the phone version in this file, and they run before step 32.
 
 20 sessions. Each session does one step, then stops. Fable makes the decisions that every lesson copies. Opus builds. Sonnet does repeat work and testing.
 Effort stays at Medium or High. Extra and Max use far more and are not needed, because scripts check the numbers.
@@ -292,3 +293,88 @@ Finish line: LIVE, and "Next session" says that the phone version is finished.
 
 ### If a phone cannot run the engine
 Make saved numbers instead: each lesson's runs with their side bar, from the engine, in one small file. The panel then answers only the changes of the lesson, and says so for any other.
+
+## The causes of the SSF section: steps W1 to W6
+Planned on 29/12/2026, after the learner saw the item card on lessons S1.1 and S0.2. He wants the same answer on every diagram of the section: which line, gem, point or setting moves which number. He wants it finished, with no question to him. "In every step" above holds here too, except where this part says something else.
+Read docs/plan/ssf-causes.md first: the cause test, the kinds of card, one row for each lesson, and the decisions that are made. Read "An item, part by part" in docs/PATTERNS.md, and do screen 2 of lessons S0.2 and S1.1 in a browser.
+
+| Step | Work | Who |
+| - | - | - |
+| W1 | Honest stage builds, and the two open faults of the section | The lead alone |
+| W2 | One frame for every card, five tiles, the item card on four more lessons | The lead alone |
+| W3 | The new kinds, each with its gold lesson | Three workers |
+| W4 | Topics S0 to S3: the other 14 lessons | Three workers |
+| W5 | Topics S4 and S5: the other 9 lessons | Two workers |
+| W6 | Review, test learners, repair, close | One reviewer, three learners, three workers at most |
+
+**Settings.** The lead is a session on Opus 5.6 at High, with Ultracode off. Workers and the reviewer run on Opus 5.6, and the test learners on Sonnet 5.6. The files in .claude/agents/ set this: cause-worker, cause-reviewer and cause-learner. Give no model when you start one. Never use Fable here.
+
+**One session, many steps.** When a step is live, start the next one in the same session. Stop after a step when your conversation has been summarised twice, or when step W6 is live. The learner pastes the same line to go on. A session that stops early loses nothing, because each part is pushed when it is done. Step 32 comes after W6.
+
+**How the lead works**
+1. In W3 to W5, start a cause-worker for each part, three at a time at most. Start each one with `isolation: "worktree"`, so that it has its own copy of the repo and can run every command. Name its part, its lessons, its files and its finish line. Point to this file and to docs/plan/ssf-causes.md, and copy none of them.
+2. No two workers own the same lesson. A worker commits in its own worktree, one lesson for each commit, and never pushes.
+3. When a worker is done, take its commits into your branch with `git cherry-pick`, in their order. Run `npm run answers`, `npm run check`, `npm run build` and the walk of its lessons again yourself. Look at the pictures. Then run `node tools/phone/check.mjs`, `bash tools/ci/check.sh`, and push. Write the part under "Where the step is" in HANDOFF.md.
+4. When all parts of a step are in, start one cause-reviewer with the commit where the step began. Repair what it proves.
+5. If this session cannot start subagents, or a worktree does not work, do the parts yourself, one after the other. The plan stays the same.
+
+**Rules for these steps**
+- Every lesson passes the cause test of docs/plan/ssf-causes.md. The gate keeps a waiting list of the SSF lessons that have no card yet. A lesson leaves the list when it passes. The list never grows.
+- Names, lines and numbers on a card come from the engine. Only `say` and the source texts are written by hand, and `say` states only what the card shows or what a script proved.
+- Only screen 2 changes: the diagram and its `say` lines. Questions, keys and the other screens stay, except where step W1 changes a number.
+- One lesson is one commit, with its file in marking/. A change of the engine, the pack, the page, the gate or the walk is its own commit.
+- Change the engine as few times as you can. "What costs time" in the plan says why, and how to try a reading first.
+- Look at the pictures of every card, at 1280 and at 390 pixels, light and dark. `SHOTS=folder npm run walk -- S0.5` saves them.
+- A check that this plan adds makes the gate stronger. Say so in HANDOFF.md. Never weaken a check to pass a lesson.
+
+### Step W1. Honest stage builds
+1. Story items get quality 0, as tools/ssf/defs.lua says. tools/builds/lib.lua calls `item:NormaliseQuality()` after PoB already did, and PoB then raises a quality of 0 to 20. Repair it for an item with `quality = 0` only. Then `bash tools/ssf/make.sh` must print STAGES READY, `bash tools/builds/make.sh` must leave builds/practice/ with no change, and `bash tools/builds/check.sh` and `bash tools/ssf/prove.sh` must pass.
+2. Keep a copy of marking/ before item 1. After it, run `npm run answers`, and compare the two with a script of your own. List each lesson where two numbers changed their order, or a change got another sign. These are the lessons whose words can be wrong now.
+3. A number in a text comes from the engine through a name such as `{s60.level}`, so it follows by itself. Words that compare do not: "the largest", "more than", "falls below". Read them in the listed lessons, and repair them, one commit each.
+4. Lesson S3.1, question 5, step 1: add "Set its Level to 6." Change the same step in src/phone/controls/skills.json.
+5. Lessons S3.2, question 3, and S3.3, question 1: add a step that sets Socket Group to the group of Animate Weapon. The build ssf-95 opens on the group of Raise Zombie.
+6. Update the numbers in HANDOFF.md ("The SSF section") and in builds/README.md. Under "Still open", close what this step repairs: the quality of story items, the socket group of ssf-95, and lesson S3.1 in the item about a gem level. Lesson 7.2 stays there.
+Finish line: the walk of all 39 SSF lessons and SC1 to SC3 prints WALK READY, the full phone check prints PHONE ENGINE READY, and LIVE.
+
+### Step W2. One frame for every card
+1. The lesson file says `cause` with `kind`, on an option of a `choose` control, or on a `switch` or `slide` control. One option can have a list of causes. Change `item` to `cause` in S0.2 and S1.1. Their pictures must stay the same.
+2. The pack: one file for each kind in shared/cause/, and shared/lesson.js only calls them. Move the item card there first. The page: one card component for every kind, taken from the item card in src/Diagram.tsx.
+3. Five tiles with five link colours. The plan has the colours and the result of the palette check. A diagram with a card and a sixth number stops at the gate.
+4. More than one card on a screen: the card of the control that he touched last is open, and a row of small buttons opens the others.
+5. A card run for each combination of the controls, as the plan says.
+6. One change of the engine for all that W3 can need. `moved()` reads every row of PoB's side bar, for her and for the minion, so that a new grey row needs no engine change. The item reading takes the lines of an enchantment as parts. Make a marked place in tools/engine/engine.lua and tools/engine/answers.lua for each kind of W3, so that three workers do not change the same lines.
+7. The gate: the waiting list. It starts with every SSF lesson but S0.2 and S1.1, and each row of the plan with `list` needs a written reason to leave it. The walk: on a lesson that is not on the list, each option that moves a shown number must show a card with a bar for that number.
+8. Lessons S5.6, S0.4, S4.5 and S2.1 get the item card, in this order: as it is, five tiles, three switches, and two items in one option. Write each `say` from the card.
+9. docs/PATTERNS.md: "A cause card" takes the place of "An item, part by part". It has the contract of a kind: what the engine returns, what the pack makes, what the lesson file says.
+Finish line: six lessons pass the cause test, the pictures of S0.2 and S1.1 did not change, PHONE ENGINE READY, and LIVE.
+
+### Step W3. The new kinds
+Three workers. Each one builds its kinds from the engine to the page, and finishes its gold lessons.
+- Worker A, the item in other positions: `line` (S4.2), `swap` (S3.7), `flask` (S4.8), `guardian` (S5.4).
+- Worker B, gems: `group` (S0.5, S1.3) and `gem` (S1.2).
+- Worker C: `setting` (S3.2), `point` (S2.4) and `build` (S0.1).
+1. Each worker tries its readings in a script first, then changes the engine in its marked place, as few times as it can.
+2. The lead takes the three parts in, one after the other, and repairs what does not fit together. Then one `npm run answers` from nothing, and one full phone check.
+3. docs/PATTERNS.md gets one short part for each kind, with its gold lesson and one good and one bad `say`.
+Finish line: the ten gold lessons pass the cause test and are off the waiting list, the reviewer has no open fault, and LIVE.
+
+### Step W4. Topics S0 to S3
+Three workers. They change lesson files only. A worker that needs a change in a shared file writes it in its report with the exact lines, and the lead makes it for all workers at one time.
+- Worker A: S0.3, S0.6, S1.4, S1.5.
+- Worker B: S2.2, S2.3, S2.5, S2.6, S2.7.
+- Worker C: S3.1, S3.3, S3.4, S3.5, S3.6.
+Finish line: these 14 lessons are off the waiting list, or under "Needs Opus High" with the reason, and LIVE.
+
+### Step W5. Topics S4 and S5
+Two workers, with the rule of W4.
+- Worker A: S4.1, S4.3, S4.4, S4.6, S4.7.
+- Worker B: S5.1, S5.2, S5.3, S5.5.
+Finish line: these 9 lessons are off the waiting list, or under "Needs Opus High" with the reason, and LIVE.
+
+### Step W6. Review, test and close
+1. One cause-reviewer reads all the change since the commit before W1.
+2. Three cause-learner agents, 13 lessons each. Each one looks at screen 2 of its lessons at 1280 and at 390 pixels, presses every option and every "Why?", and says for each number why it moved, from the screen only. Each fault goes in docs/cause-test-report.md as wrong, unclear or missing, with the lesson and the option.
+3. Repair every line of the report, one commit for each lesson, with three workers at most. Close each line, or put it under "Still open".
+4. Try the lessons under "Needs Opus High" once more. A lesson that still fails stays there.
+5. HANDOFF.md: the waiting list is empty or names what is left, "Still open" says that topics 1 to 14 have no card yet, "Learn now" says that screen 2 of the section shows causes, and "Next session" is step 32 again, with the settings it had.
+Finish line: 39 lessons are in the report, the waiting list is empty or each lesson on it has its reason in HANDOFF.md, and LIVE.
