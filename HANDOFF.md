@@ -28,7 +28,7 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step W4: the cause cards of topics S0 to S3, the fourth step of "The causes of the SSF section" in docs/STEPS.md. The session goes on through steps W5 and W6 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
+Step W6: review, test learners, repair and close, the last step of "The causes of the SSF section" in docs/STEPS.md. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -38,13 +38,13 @@ Step W4: the cause cards of topics S0 to S3, the fourth step of "The causes of t
 After step W6, this block is step 32 again: "Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers." It has the same settings and the same line.
 
 ## Where the step is
-Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Steps W1 to W3 are done. The 14 lessons of W4 are in the repo, and its review is open. 30 lessons show the cause of their numbers. The two workers of W5 are at work.
+Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Steps W1 to W5 are done, and all 39 lessons show the cause of their numbers. Step W6 is next, and nothing of it is started.
 Step 32 comes after W6, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
 
 ## The causes of the SSF section
 - The plan is docs/plan/ssf-causes.md, and the steps are W1 to W6 at the end of docs/STEPS.md. The agents are in .claude/agents/: cause-worker and cause-reviewer on Opus, cause-learner on Sonnet. No step uses Fable.
 - The learner wants every diagram of the section to show which line, gem, point or setting moves which number. He wants it finished with no question to him.
-- 30 of 39 lessons pass the cause test: every lesson of S0 to S3, and S4.2, S4.5, S4.8, S5.4 and S5.6. S0.3, S2.2 and S2.7 have no card, because a list of modifiers is their cause. The plan has one row for each of the other 9, with its kind of card and its step. tools/site/causes.json is the waiting list, and `npm run check` prints it.
+- All 39 lessons pass the cause test. S0.3, S2.2, S2.7 and S4.7 have no card, because a list of modifiers is their cause. Their tiles and texts show the weights. tools/site/causes.json has the reason for each one, and its waiting list is empty. No lesson stands under "Needs Opus High".
 - A card is three small parts: `cause` in the lesson file, tools/engine/cards/<kind>.lua for the engine and shared/cause/<kind>.js for the page. src/Cause.tsx draws every kind. docs/PATTERNS.md, "A cause card", has the contract. Every kind of the plan works after step W3, and each one has a gold lesson in docs/PATTERNS.md.
 - The plan has ten decisions that are made, so that no step asks about them. Two were tested on 29/12/2026: five link colours pass the palette check, and "Quality: 20" on story items was a fault of tools/builds/lib.lua.
 - Step W1, on 29/12/2026: the story items of the nine stage builds have quality 0. The numbers of 21 lessons changed: S0.1 to S0.6, S1.1 to S1.5, S2.1 to S2.7, S3.1, S3.5 and S5.6. A script compared the order and the sign of every pair of numbers, before and after. No word that compares became wrong, and no right choice changed.
@@ -192,10 +192,11 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 Nothing.
 
 ## Still open
+- For step W6: the walk takes phone pictures only of a lesson with cards. So no picture at 390 pixels shows S0.3, S2.2, S2.7 and S4.7. The learners of step W6 look at them.
 - Lesson 7.2 leaves out a gem level, on a PC too. PoB gives a swapped gem level 20, and marking/ keeps the old level. Question 5, step 2 needs the words "Set its Level to 6."
 - Lesson 4.3, question 5 compares Arc with the level 92 build, but its card on a PC gives only the level 92 build. It needs a first run on builds/practice/arc.xml. The phone panel opens the Arc build already, through src/phone/controls/import.json.
 - Lesson 7.2, question 3: PoB shows the box "# of nearby Enemies" only after a Major God is chosen, and step 1 asks for the box first.
-- 9 of the 39 SSF lessons do not show the cause of their numbers yet. Steps W5 and W6 repair this, and docs/plan/ssf-causes.md has a row for each lesson. Topics 1 to 14 are not in that plan.
+- All 39 SSF lessons show the cause of their numbers, but no test learner has read the cards yet. Step W6 does that. Topics 1 to 14 have no cause card yet, and they are not in that plan.
 No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
@@ -464,4 +465,13 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 29/12/2026, step W4: a number that is zero at the start has no per cent. Its bar is a share of the new number, and the note says so. The tile says “from 0 at the start”, and has “Why?” too (S3.3, S3.5).
 - 29/12/2026, step W4: in the view `sheet`, the controls stand above the tiles and do not stay fixed, because the card slid over them (S1.5).
 - 29/12/2026, step W4: questions 3 and 4 of S1.5 said that an Amethyst Ring needs level 38. That was wrong. PoB shows a requirement of level 30, and poedb gives 38 as the level from which it drops. The answers stay, because the area of the level 36 build has level 36.
+- 29/12/2026, step W4, after the review: “Why?” could answer a fall with a gain, when the open card had a bar for that number in the other direction (S2.3, S3.3). It now opens the card whose bar goes the same way. The gate and the walk test this in every position, and the gate breaks a ninth copy of S1.1 to prove it. No check is weaker.
+- 29/12/2026, step W4, after the review: S2.7 says why the chance is lower than the share of the weights. An Orb of Alteration can also give only a suffix.
+- 29/12/2026, step W5: S4.1 starts on a white Magistrate Crown, and not on an empty slot. Its cards are the magic, the rare and the finished helmet.
+- 29/12/2026, step W5: S4.7 said that item level 1 has only small modifiers and that the first notables come at 50. That was wrong. PoB has the notable Second Skin from item level 1, and four more at 50.
+- 29/12/2026, step W5: in S5.3, her own Added Chaos Damage gives nothing with The Covenant on, because the robe gives the same support at level 29. PoB counts only the higher one. The card says so.
+- 29/12/2026, step W5: S5.1, S5.2 and S5.3 have three or four tiles above the swap sheet. The Dexterity of S5.1 is not one of them, because the lesson says that she has no use for it.
+- 29/12/2026, step W5, after the review: The Covenant has two life lines, and one of them is enough to stop her Life Mastery. A script proved it: 6,336 life with both lines off, and 6,225 with both on. S5.3 and S5.5 say it, because the bar of one line alone cannot show it.
+- 29/12/2026, step W5, after the review: “Why?” opens the card with the largest bar in the right direction. In S5.3 it opened Faster Attacks, and the robe gives more.
+- 29/12/2026, step W5, after the review: the sixth link of the level 95 build is Vile Toxins in S4.6 too, as in S3.4. Before, S4.6 took Pierce out, which is the sixth link of the level 92 build.
 - 29/12/2026, step W4: S3.4 starts on Vile Toxins, which is the build as he imports it. S2.7 has two more tiles, the weight of the prefix and the weight of all prefixes.
