@@ -94,7 +94,7 @@
   "controls": [
    {
     "kind": "switch",
-    "label": "The sixth link, with Pierce",
+    "label": "The sixth link, with Vile Toxins",
     "start": 1,
     "options": [
      {
@@ -103,21 +103,21 @@
       "do": [
        [
         "gemOff",
-        "Pierce"
+        "Vile Toxins"
        ]
       ],
-      "say": "She has five links now, so one support gem is out. Only the damage falls."
+      "say": "She has five links now. The gem that gives the least is out, so only the damage falls."
      },
      {
       "label": "On",
       "build": "builds/ssf/ssf-95.xml",
       "do": [],
-      "say": "The sixth link holds one more support gem: more damage, and no defence. Added Chaos Damage gives the most of the five."
+      "say": "The sixth link holds one more support gem: more damage, and no defence. Added Chaos Damage gives the most of the five, and Vile Toxins the least."
      }
     ],
     "cause": {
      "kind": "group",
-     "gem": "Pierce"
+     "gem": "Vile Toxins"
     }
    },
    {
@@ -574,6 +574,11 @@
    "name": "Pierce",
    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/Pierce.webp",
    "alt": "The support gem Pierce"
+  },
+  {
+   "name": "Vile Toxins",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/VileToxins.webp",
+   "alt": "The support gem Vile Toxins"
   },
   {
    "name": "Orbs of Fusing",
