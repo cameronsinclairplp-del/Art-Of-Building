@@ -6,7 +6,7 @@ Planned on 29/12/2026. The steps are W1 to W6 in docs/STEPS.md. This file has th
 
 He did screen 2 of lesson S1.1 and saw the numbers fall, but not why. His words: he needs a reference point in front of him, so that he can see which modifiers make the numbers move. "Number down because no item on" is not enough. He likes the tiles, the pictures from the game and the colours.
 
-Lessons S1.1 and S0.2 have the answer for an item: the item card. docs/PATTERNS.md, "An item, part by part", describes it. This plan gives every diagram of the section the same answer, for an item, a gem, a passive point and a setting.
+Lessons S1.1 and S0.2 have the answer for an item: the item card. docs/PATTERNS.md, "A cause card", describes it. This plan gives every diagram of the section the same answer, for an item, a gem, a passive point and a setting.
 
 ## The cause test
 

@@ -560,52 +560,70 @@ function M.setLine(slot, part, new, where)
   M.equip(slot, table.concat(out, "\n"), true)
 end
 
--- The numbers that one item can move. M.item reads them for each part of an item.
-local function moved()
-  local o, s, m = build.calcsTab.mainOutput, M.stats(), M.minion()
-  local skill = build.calcsTab.mainEnv.player.mainSkill
-  return {
-    -- The main skill gem: its name, and its quality. A socket of the colour of the gem gives it quality.
-    skill = skill.activeEffect.grantedEffect.name, gemQuality = skill.activeEffect.quality or 0, gemLevel = skill.activeEffect.level,
-    -- The side bar of PoB shows these three as "Block Chance", "Spell Block Chance" and "Spell Suppression Chance". A shield gives most of the first one.
-    block = o.EffectiveBlockChance or 0, spellBlock = o.EffectiveSpellBlockChance or 0, spellSuppression = o.EffectiveSpellSuppressionChance or 0,
-    hitDps = s.hitDps, combinedDps = s.combinedDps, life = s.life, energyShield = s.energyShield, effectiveHitPool = s.effectiveHitPool,
-    lowestMaxHit = s.lowestMaxHit, maxHit = s.maxHit, resist = s.resist,
-    -- The points of a resistance above its cap. They do nothing until something lowers the resistance.
-    overCap = { fire = o.FireResistOverCap or 0, cold = o.ColdResistOverCap or 0, lightning = o.LightningResistOverCap or 0, chaos = o.ChaosResistOverCap or 0 },
-    str = s.str, strNeeded = s.strNeeded, dex = s.dex, dexNeeded = s.dexNeeded, int = s.int, intNeeded = s.intNeeded,
-    mana = o.Mana, manaCostPerSecond = s.manaCostPerSecond, manaRegenPerSecond = s.manaRegenPerSecond, armour = o.Armour or 0, evasion = o.Evasion or 0,
-    -- PoB shows this as "Movement Speed Modifier": +20% is 20.
-    movementSpeed = ((o.EffectiveMovementSpeedMod or 1) - 1) * 100,
-    minion = m and { name = m.name, skill = m.skill, gemLevel = m.gemLevel, limit = m.limit, hitDps = m.hitDps, combinedDps = m.combinedDps, all = m.all, life = m.life } or nil,
-  }
-end
-
--- What one item gives, part by part: M.item("Helmet"). ["item", "Helmet"] in a run reads it, as the last thing of that run.
--- now: the numbers with the item. Each entry of lines has the text of one modifier, its kind, and without: the numbers with only that modifier off.
--- bare: the item with no modifier at all. off: the empty slot. So "off against bare" is what the base type gives: its defences and its sockets.
--- defence: the defences in the text of the item, with its own modifiers. bareDefence: the same with no modifier, so they are the numbers of the base type.
--- It changes the build and does not put it back, so read everything else of the run first.
-function M.item(slot)
-  local item = worn(slot); local raw, list = item:BuildRaw(), {}
-  local function defences(it) local d = {}; for _, k in ipairs({ "Armour", "Evasion", "EnergyShield", "Ward", "BlockChance" }) do local v = it.armourData and it.armourData[k]; if v and v > 0 then d[k] = v end end; return d end
-  local out = { name = item.title or item.name, base = item.baseName, rarity = item.rarity, type = item.type, itemLevel = item.itemLevel, quality = item.quality or 0,
-    levelNeeded = item.requirements.level or 0, strNeeded = item.requirements.str or 0, dexNeeded = item.requirements.dex or 0, intNeeded = item.requirements.int or 0,
-    sockets = #item.sockets > 0 and M.socketText(slot) or nil, defence = defences(item), lines = {}, now = moved() }
-  for _, l in ipairs(item.implicitModLines) do list[#list + 1] = { l, "implicit" } end
-  for _, l in ipairs(item.explicitModLines) do list[#list + 1] = { l, l.crafted and "bench" or l.prefix and "prefix" or l.suffix and "suffix" or "modifier" } end
-  local function without(x) M.setLine(slot, x[1].line, "", x[2] == "implicit" and "implicit" or nil) end
-  for _, x in ipairs(list) do
-    without(x)
-    -- The text as PoB shows it on the item: "+(21-28)%" in the middle of its range is "+25%".
-    out.lines[#out.lines + 1] = { text = itemLib.applyRange(x[1].line, x[1].range or 0.5, x[1].valueScalar), kind = x[2], without = moved() }
-    M.equip(slot, raw, true)
+-- What the side bar of PoB shows: every row, for her (side) and for the minion (minionSide), under the label that PoB writes. A percentage is a number of points: 75 is 75%.
+-- So a card can name each of these rows without a change of the engine.
+local function rows(list, actor)
+  local out = {}
+  if not actor or not actor.mainSkill then return out end
+  local flags, o = actor.mainSkill.skillFlags, actor.output
+  local function match(want, not_)
+    for _, f in ipairs(type(want) == "string" and { want } or want or {}) do if not flags[f] then return false end end
+    for _, f in ipairs(type(not_) == "string" and { not_ } or not_ or {}) do if flags[f] then return false end end
+    return true
   end
-  for _, x in ipairs(list) do without(x) end
-  out.bare = moved(); out.bareDefence = defences(worn(slot))
-  M.takeOff(slot); out.off = moved()
+  for _, d in ipairs(list) do
+    if d.stat and d.label and not d.hideStat and match(d.flag, d.notFlag) then
+      local v = o[d.stat]; if type(v) == "table" and d.childStat then v = v[d.childStat] end
+      if type(v) == "number" and (d.condFunc and d.condFunc(v, o) or not d.condFunc and v ~= 0) then out[d.label] = d.mod and v * 100 - 100 or d.pc and v * 100 or v end
+    end
+  end
   return out
 end
+
+-- Every number that a card can compare: all of M.stats and M.minion, and what a grey row of a card can name.
+-- M.want has the names of PoB's own output that the lesson asks for as raw.Name.
+function M.reading()
+  local o, s, m = build.calcsTab.mainOutput, M.stats(), M.minion()
+  local env = build.calcsTab.mainEnv
+  local skill = env.player.mainSkill
+  s.minion = m
+  -- The main skill gem: its name, and its quality. A socket of the colour of the gem gives it quality.
+  s.skill, s.gemQuality, s.gemLevel = skill.activeEffect.grantedEffect.name, skill.activeEffect.quality or 0, skill.activeEffect.level
+  -- The side bar of PoB shows these three as "Block Chance", "Spell Block Chance" and "Spell Suppression Chance". A shield gives most of the first one.
+  s.block, s.spellBlock, s.spellSuppression = o.EffectiveBlockChance or 0, o.EffectiveSpellBlockChance or 0, o.EffectiveSpellSuppressionChance or 0
+  -- The points of a resistance above its cap. They do nothing until something lowers the resistance.
+  s.overCap = { fire = o.FireResistOverCap or 0, cold = o.ColdResistOverCap or 0, lightning = o.LightningResistOverCap or 0, chaos = o.ChaosResistOverCap or 0 }
+  s.mana, s.averageHit, s.armour, s.evasion = o.Mana, o.AverageHit, o.Armour or 0, o.Evasion or 0
+  -- PoB shows this as "Movement Speed Modifier": +20% is 20.
+  s.movementSpeed = ((o.EffectiveMovementSpeedMod or 1) - 1) * 100
+  if m and env.minion then s.minionIncreased = M.minionIncreased() end
+  s.side, s.minionSide = rows(build.displayStats, env.player), rows(build.minionDisplayStats, env.minion)
+  s.raw = {}; for _, name in ipairs(M.want or {}) do s.raw[name] = o[name] end
+  return s
+end
+
+-- The numbers of b that are not the numbers of a, in the same shape, so that marking/ stays small. A number that b does not have is false.
+-- Two numbers are the same when they differ by less than one part in a million: that is a rounding of the computer.
+function M.differs(a, b)
+  local out
+  for k, v in pairs(b) do
+    local was = a[k]
+    if type(v) == "table" then
+      if type(was) ~= "table" then out = out or {}; out[k] = v
+      else local d = M.differs(was, v); if d then out = out or {}; out[k] = d end end
+    elseif v == math.huge then if was ~= v then out = out or {}; out[k] = false end -- PoB's "without end" is no number in marking/.
+    elseif type(v) == "number" and type(was) == "number" then
+      if v ~= was and not (math.abs(v - was) <= 1e-6 * math.max(math.abs(v), math.abs(was))) then out = out or {}; out[k] = v end
+    elseif v ~= was then out = out or {}; out[k] = v end
+  end
+  for k in pairs(a) do if b[k] == nil then out = out or {}; out[k] = false end end
+  return out
+end
+
+-- The cards of a diagram (docs/PATTERNS.md, "A cause card"). Each kind has a file of its own, tools/engine/cards/<kind>.lua, that gives one function.
+-- ["card", "item", "Helmet"] in a run calls it as the last thing of that run, because a card takes the build apart.
+M.worn = worn
+function M.card(kind, ...) return dofile(os.getenv("AOB") .. "/tools/engine/cards/" .. kind .. ".lua")(M)(...) end
 
 -- Puts the lines of an item on another base type. The new base type brings its own implicit modifiers and its own defences.
 -- The implicit modifiers that did not come from the old base type stay, such as those of the Searing Exarch.

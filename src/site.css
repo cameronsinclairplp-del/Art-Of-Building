@@ -93,28 +93,32 @@ body { margin: 0; }
 .track i { display: block; height: 100%; border-radius: 5px; background: var(--color-accent); transition: width .35s var(--spring); }
 .delta { font-size: 15px; font-weight: 700; color: var(--color-text-accent); white-space: nowrap; } .delta.still { color: var(--color-text-secondary); font-weight: 500; }
 
-/* An item, part by part (docs/PATTERNS.md). Three link colours join a part of the item to the number that it moves: a dot and a bar, never the text. */
-.dia { --l0: light-dark(#257DE0, #338CED); --l1: light-dark(#F47230, #E76624); --l2: light-dark(#00B894, #00A888); }
-.l0 { --link: var(--l0); } .l1 { --link: var(--l1); } .l2 { --link: var(--l2); }
+/* A cause card (docs/PATTERNS.md). Five link colours join a part of the cause to the number that it moves: a dot and a bar, never the text. */
+.dia { --l0: light-dark(#257DE0, #338CED); --l1: light-dark(#F47230, #E76624); --l2: light-dark(#00B894, #00A888); --l3: light-dark(#F2A600, #D28E05); --l4: light-dark(#EE7FAC, #E24D8B); }
+.l0 { --link: var(--l0); } .l1 { --link: var(--l1); } .l2 { --link: var(--l2); } .l3 { --link: var(--l3); } .l4 { --link: var(--l4); }
 .dot { flex: none; width: 10px; height: 10px; margin: .36em 7px 0 0; border-radius: 50%; background: var(--link); }
-.choices.slots { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.choices.slots { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 8px; }
 .choices.slots button { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 78px; padding: 8px 2px; font-size: 12.5px; line-height: 1.15; text-align: center; }
 .choices.slots button:not(:has(img)) { grid-column: 1 / -1; min-height: 44px; align-content: center; font-size: 15px; }
 .choices.slots img { width: 40px; height: 40px; object-fit: contain; }
-/* The three tiles share their rows, so the numbers stand on one line when one label is longer or one tile has no “Why?”. */
+/* The tiles of one line share their rows, so the numbers stand on one line when one label is longer or one tile has no “Why?”. */
 .tiles.link .tile { position: relative; transition: box-shadow .2s; grid-row: span 5; grid-template-rows: subgrid; } .tiles.link .tile > span:first-child { display: flex; align-items: start; } .tiles.link .tile.lit { box-shadow: inset 0 0 0 2px var(--link); }
 .tiles.link .track i { background: var(--link); } .tiles.link .word { position: relative; z-index: 1; }
 .cause { justify-self: start; min-height: 30px; padding: 3px 12px; border: 2px solid var(--color-border-control); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
 .cause::after { content: ''; position: absolute; inset: 0; border-radius: 18px; } .cause[aria-pressed=true] { border-color: var(--link); background: var(--color-background-card); }
+/* The row of small buttons that opens another card. */
+.picks { display: flex; flex-wrap: wrap; gap: 8px; } .picks button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 8px; border: 2px solid var(--color-border-control); border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; touch-action: manipulation; }
+.picks button[aria-pressed=true] { border-color: var(--color-accent); background: light-dark(#F5F5F8, #26262A); } .picks img { width: 32px; height: 32px; object-fit: contain; } .picks button:not(:has(img)) { padding-left: 14px; }
 .item { display: grid; gap: 14px; min-width: 0; padding: 18px; border-radius: 18px; border: 2px solid var(--track); }
 .item.none { border-style: dashed; color: var(--color-text-secondary); font-size: 15px; } .item .told { font-size: 17px; min-height: 0; } .item > .mut { font-size: 14px; }
 .ihead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; } .ihead img { width: 56px; height: 56px; object-fit: contain; }
 .ihead div { display: grid; gap: 2px; } .ihead b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; } .ihead div > span { font-size: 14px; color: var(--color-text-secondary); }
 .isource { align-self: start; padding: 4px 12px; border-radius: 999px; background: var(--color-accent); color: var(--color-on-accent); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.ihead .noimg { grid-column: 1 / 3; } .itags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-self: start; } .ioff { background: var(--track); color: inherit; } .pwhat img { width: 32px; height: 32px; object-fit: contain; align-self: center; }
 .item h3 { margin: 0; font-size: 17px; font-weight: 800; } .ititle { display: grid; gap: 2px; } .ititle span { font-size: 14px; color: var(--color-text-secondary); }
 .parts { display: grid; gap: 8px; }
 .part { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 12px; padding: 12px 14px; border-radius: 14px; background: light-dark(#F5F5F8, #26262A); transition: opacity .2s; }
-.part > :not(.rank) { grid-column: 2; } .part.pale { opacity: .35; } .part.chosen { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.part > :not(.rank) { grid-column: 2; } .part.pale { opacity: .35; } .part.absent { background: none; box-shadow: inset 0 0 0 2px var(--track); } .part.chosen { box-shadow: inset 0 0 0 2px var(--color-accent); }
 .rank { grid-row: 1 / span 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--track); font-size: 14px; font-weight: 800; } .biggest .rank { background: var(--color-accent); color: var(--color-on-accent); }
 .pwhat { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .pwhat b { font-size: 17px; font-weight: 700; line-height: 1.3; } .pwhat small { font-size: 13px; color: var(--color-text-secondary); }
 .pwhat .chose { padding: 1px 10px; border-radius: 999px; background: var(--color-accent); color: var(--color-on-accent); font-weight: 800; }
@@ -129,10 +133,13 @@ body { margin: 0; }
 @media (max-width: 700px) { .tiles.link { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; position: sticky; top: 0; z-index: 2; padding-block: 6px 8px; background: var(--color-background-card); box-shadow: 0 10px 8px -10px light-dark(#0003, #000C); }
   .tiles.link .tile { gap: 4px; padding: 10px; border-radius: 14px; } .tiles.link .tile > span:first-child { font-size: 12.5px; line-height: 1.2; } .tiles.link .tile b { font-size: 19px; }
   .tiles.link .delta { font-size: 12.5px; } .tiles.link .than { display: none; } .tiles.link .dot { width: 8px; height: 8px; margin: .28em 5px 0 0; } .cause { min-height: 28px; padding: 2px 10px; font-size: 12.5px; } .cause::after { border-radius: 14px; }
+  /* Four or five numbers: one short line for each, so that the pinned tiles leave room for the card. */
+  .tiles.link.many { grid-template-columns: minmax(0, 1fr); gap: 4px; } .tiles.link.many .tile { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 2px 8px; padding: 5px 10px; min-height: 36px; border-radius: 10px; }
+  .tiles.link.many .track { display: none; } .tiles.link.many .tile b { font-size: 16px; } .tiles.link.many .delta:not(.still) { min-width: 4.6em; text-align: right; } .tiles.link.many .cause { min-height: 24px; padding: 0 8px; } .many .cause::after { border-radius: 10px; }
   .item { padding: 14px 12px; } .ihead img { width: 48px; height: 48px; } .ihead b { font-size: 18px; } .part { padding: 12px 10px; gap: 8px 10px; } .part > :is(.moves, .also) { grid-column: 1 / -1; } .rank { grid-row: 1; } }
 
 .sum { display: grid; gap: 10px; padding: 16px 18px; border-radius: 18px; background: light-dark(#F5F5F8, #26262A); }
-.sumline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 600; color: var(--color-text-secondary); } .sumline b { font-size: 30px; letter-spacing: -.025em; font-weight: 800; color: var(--color-text-primary); }
+.sum.lit { position: relative; box-shadow: inset 0 0 0 2px var(--link); } .sum:has(.cause) { position: relative; } .sumline > span { display: flex; align-items: start; } .sumline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 600; color: var(--color-text-secondary); } .sumline b { font-size: 30px; letter-spacing: -.025em; font-weight: 800; color: var(--color-text-primary); }
 .sumbar { display: flex; height: 26px; border-radius: 13px; overflow: hidden; background: var(--track); gap: 2px; }
 .sumbar i { display: block; height: 100%; transition: width .35s var(--spring); }
 .one, .key.one { background: light-dark(#8A8A94, #8E8E99); } .kept, .key.kept { background: color-mix(in srgb, var(--color-accent) 45%, var(--track)); } .new, .key.new, .pool .mine { background: var(--color-accent); }

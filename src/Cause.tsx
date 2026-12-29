@@ -1,0 +1,59 @@
+// The cause of a number: one card for the thing that a control changes. docs/PATTERNS.md, "A cause card". shared/cause/ makes the cards, and every kind has this one form.
+import {show} from '../shared/numbers.js';
+import {causeKey} from '../shared/cause/key.js';
+import type {CauseCard as C, CauseRow, Diagram as D} from './types';
+import {Rich, useRich} from './ui';
+
+export const signed = (p: number) => `${p > 0 ? '+' : '−'}${show(Math.abs(p), Math.abs(p) < 9.95 ? 1 : 0)}%`;
+export const moved = (p: number) => Math.abs(p) >= 0.05;
+
+/** One card of the diagram as it stands now: the control that it belongs to, and the card. off: a switch that is off now. */
+export type Shown = {n: number; id: string; card: C; say?: string; off: boolean};
+/** Every card that belongs to the positions of the controls. */
+export function cardsNow(d: D, at: number[]): Shown[] {
+  if (!d.cards) return [];
+  return d.controls.flatMap((c, n) => { const o = c.options[at[n]];
+    return Array.from({length: o.causes ?? 0}, (_, k) => { const card = d.cards![causeKey(d.controls, n, at[n], k, at)] ?? d.cards![causeKey(d.controls, n, at[n], k, d.start.split('-').map(Number))]; return {n, id: `${n}-${k}`, card, say: o.say, off: c.kind === 'switch' && at[n] === 0}; }).filter(x => x.card); });
+}
+
+const amount = (a: CauseRow, v: number) => `${a.signed && v > 0 ? '+' : ''}${show(v, a.digits).replace('-', '−')}${a.unit ?? ''}`;
+/** The facts under the name. The word between [[ and ]] is a word button, and no other word of that line is. */
+function useFacts(text = '') { const [before, word = '', after = ''] = text.split(/\[\[|\]\]/), w = useRich(word); return {body: <>{before}{w.body}{after}</>, note: w.note}; }
+
+/** One card: the head, the parts, and the note. The engine took each part off alone, so every bar is a real PoB number.
+ * A bar has the colour of the tile that it moves. focus: the tile whose “Why?” he pressed. The parts that do not move that number go pale.
+ * Every fixed text is a Rich text: a lesson can come before the one that teaches “prefix” or “item level”, and such a word is then a word button. */
+export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: string; off?: boolean; focus: number}) {
+  const most = Math.max(1, ...card.parts.flatMap(p => p.d.map(Math.abs))), facts = useFacts(card.facts);
+  return <section className="item" aria-label={card.name}>
+    <header className="ihead">
+      {card.picture && <img src={card.picture} alt="" width={56} height={56} />}
+      <div className={card.picture ? undefined : 'noimg'}><b>{card.name}</b>{card.facts && <span>{facts.body}</span>}{card.needs && <span>{card.needs}</span>}</div>
+      {(card.tag || off) && <span className="itags">{off && <span className="isource ioff">Off now</span>}{card.tag && <span className="isource">{card.tag}</span>}</span>}
+    </header>
+    {facts.note}
+    {say && <p className="told" aria-live="polite"><Rich>{say}</Rich></p>}
+    <div className="ititle"><h3>{card.title}</h3><span><Rich>{card.lead}</Rich></span></div>
+    <ol className="parts">{card.parts.map((p, i) => {
+      const moves = p.d.map((x, t) => [x, t] as const).filter(([x]) => moved(x));
+      return <li key={i + p.text} className={`part${i === 0 ? ' biggest' : ''}${p.chosen ? ' chosen' : ''}${p.tone ? ` ${p.tone}` : ''}${focus >= 0 && !moved(p.d[focus]) ? ' pale' : ''}`}>
+        <span className="rank">{i + 1}</span>
+        <div className="pwhat">{p.picture && <img src={p.picture} alt="" width={32} height={32} />}<b>{p.text}</b>{p.sub && <small><Rich>{p.sub}</Rich></small>}{p.chosen && <small className="chose">{p.chosen}</small>}</div>
+        <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
+          {!moves.length && <li className="nomove">It moves none of the numbers above.</li>}</ul>
+        {(p.also.length > 0 || !!p.notes?.length || !!p.gives) && <ul className="also">{p.also.map(a => <li key={a.label}><Rich>{`${a.label}: ${amount(a, a.from)} to ${amount(a, a.to)}${a.need ? `. Her gems and items need ${a.need}.` : ''}`}</Rich></li>)}
+          {p.gives && <li className="gives"><span>{p.gives.title}</span><ul>{p.gives.rows.map(g => <li key={g.label}><Rich>{`${g.label}: ${amount(g, g.value)}`}</Rich></li>)}</ul>
+            {p.gives.foot && <span>{p.gives.foot}</span>}</li>}
+          {p.notes?.map(t => <li key={t}><Rich>{t}</Rich></li>)}</ul>}
+      </li>; })}</ol>
+    <p className="mut">{card.note}</p>
+    {card.where && <div className="iwhere"><h3>Where it comes from</h3>
+      <dl>{card.where.map(([name, text]) => <div key={name}><dt>{name}</dt><dd><Rich>{text}</Rich></dd></div>)}</dl></div>}
+  </section>;
+}
+
+/** The cards of the diagram: one is open, and a row of small buttons opens the others. */
+export function Causes({d, cards, open, pick, focus}: {d: D; cards: Shown[]; open: Shown; pick: (id: string) => void; focus: number}) {
+  return <>{cards.length > 1 && <div className="picks" role="group" aria-label="Which card is open?">{cards.map(c => <button type="button" key={c.id} aria-pressed={c.id === open.id} aria-label={`Show ${c.card.name}`} onClick={() => pick(c.id)}>{c.card.picture && <img src={c.card.picture} alt="" width={32} height={32} />}<span>{c.card.name}</span></button>)}</div>}
+    <CauseCard d={d} card={open.card} say={open.say} off={open.off} focus={focus} /></>;
+}

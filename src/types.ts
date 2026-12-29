@@ -7,17 +7,18 @@ export type Sheet = {hitDps: number; combinedDps: number; hitsPerSecond: number;
   level: number; itemLevelNeeded: number; manaUnreserved: number; lifeUnreserved: number; minion?: Minion};
 /** One minion of the main skill. Only a lesson of the SSF section has it. */
 export type Minion = {combinedDps: number; limit: number; all: number; poisonChance: number; life: number; resist: Record<string, number>; lifeCostPerSecond: number; lifeRegenPerSecond: number};
-/** One part of an item: a modifier, or the base type. d: how far each tile moves without it, in per cent. also: the other numbers that it moves. sockets: the base type holds gems. */
-export type ItemPart = {text: string; kind: 'base' | 'implicit' | 'prefix' | 'suffix' | 'bench' | 'modifier'; key?: boolean; facts?: string[]; sockets?: boolean; d: number[];
-  also: {label: string; from: number; to: number; unit?: string; digits?: number; signed?: boolean; need?: number}[];
-  /** Only the base type has this: what it gives her, as amounts. */
-  gives?: {label: string; value: number; unit?: string; digits?: number}[]};
-/** The item of one option of a diagram, part by part. The part with the biggest move comes first. shared/lesson.js makes it from the reading "item". */
-export type Item = {slot: string; name: string; base: string; rarity: string; itemLevel: number; needs: string; picture?: string;
-  source?: 'Drop' | 'Vendor' | 'Vendor recipe' | 'Quest' | 'Crafting bench' | 'Craft'; from?: string; how?: string; parts: ItemPart[]};
+/** A grey row of a card: "Life of one minion: 6,190 to 5,870", or one amount. need: what her gems and items need, when she has less. */
+export type CauseRow = {label: string; unit?: string; digits?: number; signed?: boolean};
+/** One part of a cause. text: the line as PoB writes it. d: how far each tile moves by it, in per cent. also: the other numbers that it moves. chosen: a mark in the topic colour. tone: a class for a part that is new, or that is not there now. */
+export type CausePart = {text: string; sub?: string; picture?: string; chosen?: string; tone?: 'new' | 'absent'; d: number[]; also: (CauseRow & {from: number; to: number; need?: number})[];
+  gives?: {title: string; rows: (CauseRow & {value: number})[]; foot?: string}; notes?: string[]};
+/** The card of one cause: the thing that a control changes, part by part. The part with the biggest move comes first. shared/cause/ makes it, with one file for each kind. facts can hold one word button: "Rare Bone Circlet, [[item level]] 45". */
+export type CauseCard = {kind: string; name: string; picture?: string; facts?: string; needs?: string; tag?: string; title: string; lead: string; parts: CausePart[]; note: string; where?: [string, string][]};
 export type Diagram = {
   view: 'tiles' | 'sum' | 'sheet' | 'pool' | 'circle'; compare: 'start' | 'last'; title: string; intro: string; alt: string; start: string;
-  controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string; item?: Item}[]}[];
+  controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string; picture?: string; /** How many cards this option has. */ causes?: number}[]}[];
+  /** Every cause card, by the name that shared/cause/key.js gives it. */
+  cards?: Record<string, CauseCard>;
   show: {label: string; unit?: string; digits?: number}[];
   states: Record<string, {v: number[]; sheet?: Sheet; pool?: {weights: number[]; at: number}}>;
 };

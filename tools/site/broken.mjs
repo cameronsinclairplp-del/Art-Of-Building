@@ -54,11 +54,22 @@ export const SSF_CASE_BREAKS = [
   ['a trade link', NONE, c => { c.sources.push({name: 'Trade', url: 'https://www.pathofexile.com/trade'}); }],
 ];
 
+// Lesson S1.1 has a cause card for each of its ten items. The gate must stop each fault that a script can see (docs/PATTERNS.md, "A cause card").
+export const CAUSE_BREAKS = [
+  ['an option that moves a number and has no card', 'it has no cause card', l => { delete l.diagram.controls[0].options[1].cause; }],
+  ['a card without a bar for a number that moves', 'no part of its card has a bar', (l, m, f) => { const c = f['cause/0-1-0'].card; c.lines.forEach(x => { x.without = {}; }); c.bare = c.off = {}; }],
+  ['a sixth number beside a card', 'five is the most', l => { l.diagram.show.push(...['str', 'dex', 'int'].map(stat => ({label: stat, stat}))); }],
+  ['a kind of card that nobody made', 'lesson.schema.json', l => { l.diagram.controls[0].options[1].cause.kind = 'spell'; }],
+  ['a card with a field that its kind does not have', 'shared/cause/item.js', l => { l.diagram.controls[0].options[1].cause.colour = 'red'; }],
+  ['a source without its two texts', 'shared/cause/item.js', l => { delete l.diagram.controls[0].options[1].cause.lines; }],
+  ['a card with a line that the item does not have', 'has no line', l => { l.diagram.controls[0].options[1].cause.key = '+2 to Level of all Minion Skill Gems'; }],
+];
+
 export function prove(lesson, marking, fresh, breaks = BREAKS, problemsOf = problems) {
   const missed = [];
   for (const [name, expect, change] of breaks) {
-    const l = copy(lesson), m = copy(marking); change(l, m);
-    const found = problemsOf(l, m, fresh).find(p => p.includes(expect));
+    const l = copy(lesson), m = copy(marking), f = copy(fresh); change(l, m, f);
+    const found = problemsOf(l, m, f).find(p => p.includes(expect));
     if (found) console.log(`  stopped: ${name} -> ${found}`); else missed.push(`the check did not stop ${name}`);
   }
   return missed;

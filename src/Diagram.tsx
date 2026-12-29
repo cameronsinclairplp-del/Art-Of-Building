@@ -1,76 +1,42 @@
 // The interactive diagram. Each position of the controls is a real engine run, so every number is a real PoB number.
 // docs/PATTERNS.md says which view each type of lesson uses.
-import {useState, type ReactNode} from 'react';
+import {useState, type CSSProperties, type ReactNode} from 'react';
 import {Card} from '@astryxdesign/core/Card';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Switch} from '@astryxdesign/core/Switch';
 import {show} from '../shared/numbers.js';
-import type {Diagram as D, Item, ItemPart, Minion, Sheet} from './types';
-import {Rich, useRich} from './ui';
+import {Causes, cardsNow, moved, signed} from './Cause';
+import type {Diagram as D, Minion, Sheet} from './types';
+import {Rich} from './ui';
 
 const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
-const signed = (p: number) => `${p > 0 ? '+' : '−'}${show(Math.abs(p), Math.abs(p) < 9.95 ? 1 : 0)}%`;
-const moved = (p: number) => Math.abs(p) >= 0.05;
 /** How far a number moved, with an arrow, so that colour is not the only sign. */
 const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); if (p >= 1000 && than === ' from the start') return <span className="delta">▲ {Math.round(now / was)} times the start</span>; return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}<span className="than">{than}</span></span> : <span className="delta still">no change<span className="than">{than}</span></span>; };
 
-/** link: the diagram shows an item part by part. Each tile then has a colour of its own, and “Why?” marks the parts that move its number. */
+/** link: the diagram shows the cause of its numbers on a card. Each tile then has a colour of its own, and “Why?” marks the parts that move its number. */
 type Link = {on: boolean; focus: number; pick: (i: number) => void};
+const Why = ({link, i, label}: {link: Link; i: number; label: string}) => <button type="button" className="cause" aria-pressed={link.focus === i} aria-label={`Why did ${label.replaceAll('**', '')} move?`} onClick={() => link.pick(link.focus === i ? -1 : i)}>Why?</button>;
 function Tiles({d, at, before, from = 0, link}: {d: D; at: string; before: string; from?: number; link?: Link}) {
-  return <div className={`tiles${link ? ' link' : ''}`}>{d.show.map((s, i) => {
+  return <div className={`tiles${link ? ' link' : ''}${link && d.show.length - from > 3 ? ' many' : ''}`}>{d.show.map((s, i) => {
     if (i < from) return null;
     const v = d.states[at].v[i], was = d.states[before].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
     return <div className={`tile${link ? ` l${i}` : ''}${link?.focus === i ? ' lit' : ''}`} key={i}><span>{link ? <><i className="dot" /><span><Rich>{s.label}</Rich></span></> : <Rich>{s.label}</Rich>}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={was} than={d.compare === 'last' ? ' with your last move' : ' from the start'} />
-      {link?.on && moved(pct(v, was)) && <button type="button" className="cause" aria-pressed={link.focus === i} aria-label={`Why did ${s.label.replaceAll('**', '')} move?`} onClick={() => link.pick(link.focus === i ? -1 : i)}>Why?</button>}</div>;
+      {link?.on && moved(pct(v, was)) && <Why link={link} i={i} label={s.label} />}</div>;
   })}</div>;
 }
 
-const KIND: Record<ItemPart['kind'], string> = {base: 'Base type', implicit: 'Implicit modifier: it comes with the base type', prefix: 'Prefix', suffix: 'Suffix', bench: 'Crafting bench', modifier: 'Modifier'};
-const also = (a: {unit?: string; digits?: number; signed?: boolean}, v: number) => `${a.signed && v > 0 ? '+' : ''}${show(v, a.digits).replace('-', '−')}${a.unit ?? ''}`;
-/** One item, part by part: its modifiers and its base type. The engine took each part off alone, so every bar is a real PoB number.
- * A bar has the colour of the tile that it moves. focus: the tile whose “Why?” he pressed. The parts that do not move that number go pale.
- * Every fixed text is a Rich text: a lesson can come before the one that teaches “prefix” or “item level”, and such a word is then a word button.
- * A lesson about where items come from gives a source and two texts for it. Another lesson gives none, and the card ends after the parts. */
-function ItemCard({d, item, say, focus}: {d: D; item: Item; say?: string; focus: number}) {
-  const most = Math.max(1, ...item.parts.flatMap(p => p.d.map(Math.abs))), level = useRich('item level');
-  return <section className="item" aria-label={`${item.name}, ${item.base}`}>
-    <header className="ihead">
-      {item.picture && <img src={item.picture} alt="" width={56} height={56} />}
-      <div><b>{item.name}</b><span>{item.rarity[0].toUpperCase() + item.rarity.slice(1)} {item.base}, {level.body} {item.itemLevel}</span>{item.needs && <span>Needs {item.needs}</span>}</div>
-      {item.source && <span className="isource">{item.source}</span>}
-    </header>
-    {level.note}
-    {say && <p className="told" aria-live="polite"><Rich>{say}</Rich></p>}
-    <div className="ititle"><h3>What each part gives her</h3><span>The part with the biggest change comes first. Press “Why?” on a number to see only its parts.</span></div>
-    <ol className="parts">{item.parts.map((p, i) => {
-      const moves = p.d.map((x, t) => [x, t] as const).filter(([x]) => moved(x));
-      return <li key={p.kind + p.text} className={`part${i === 0 ? ' biggest' : ''}${p.key ? ' chosen' : ''}${focus >= 0 && !moved(p.d[focus]) ? ' pale' : ''}`}>
-        <span className="rank">{i + 1}</span>
-        <div className="pwhat"><b>{p.text}</b><small><Rich>{`${KIND[p.kind]}${p.facts?.length ? `: ${p.facts.join(', ')}` : ''}`}</Rich></small>{p.key && <small className="chose">She chose this line</small>}</div>
-        <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
-          {!moves.length && <li className="nomove">It moves none of the numbers above.</li>}</ul>
-        {(p.also.length > 0 || p.sockets || !!p.gives?.length) && <ul className="also">{p.also.map(a => <li key={a.label}><Rich>{`${a.label}: ${also(a, a.from)} to ${also(a, a.to)}${a.need ? `. Her gems and items need ${a.need}.` : ''}`}</Rich></li>)}
-          {!!p.gives?.length && <li className="gives"><span>For her, this base type gives:</span><ul>{p.gives.map(g => <li key={g.label}><Rich>{`${g.label}: ${also(g, g.value)}`}</Rich></li>)}</ul>
-            <span>These are her numbers, so they can differ from the text of the item.</span></li>}
-          {p.sockets && <li><Rich>A gem in a socket of its own colour has more quality. PoB keeps the gems of an empty slot, so they lose only that quality. In the game, these gems stop.</Rich></li>}</ul>}
-      </li>; })}</ol>
-    <p className="mut">PoB took each part off alone. So the parts do not add up exactly to the whole item.</p>
-    {item.from && item.how && <div className="iwhere"><h3>Where it comes from</h3>
-      <dl><div><dt>Its base type</dt><dd><Rich>{item.from}</Rich></dd></div><div><dt>Its lines</dt><dd><Rich>{item.how}</Rich></dd></div></dl></div>}
-  </section>;
-}
-
 /** Every "increased" line goes into one sum. The bar shows the sum, and the part that he added. */
-function Sum({d, at, before}: {d: D; at: string; before: string}) {
+function Sum({d, at, before, link}: {d: D; at: string; before: string; link?: Link}) {
   const now = d.states[at].v[0], first = d.states[d.start].v[0], most = 100 + Math.max(...Object.values(d.states).map(x => x.v[0]));
   const kept = Math.min(now, first), added = Math.max(0, now - first), w = (n: number) => `${(n / most) * 100}%`;
-  return <><div className="sum">
-    <div className="sumline"><span><Rich>{d.show[0].label}</Rich></span><b>{show(now)}%</b></div>
+  return <><div className={`sum${link ? ' l0' : ''}${link?.focus === 0 ? ' lit' : ''}`}>
+    <div className="sumline"><span>{link && <i className="dot" />}<Rich>{d.show[0].label}</Rich></span><b>{show(now)}%</b></div>
     <div className="sumbar"><i className="one" style={{width: w(100)}} /><i className="kept" style={{width: w(kept)}} /><i className="new" style={{width: w(added)}} /></div>
     <p className="sumtext"><span><i className="key one" />100% that she always has</span> <span><i className="key kept" />the sum of “increased” at the start</span> <span><i className="key new" />what you added</span></p>
     <p className="times">100% + {show(now)}% = <b>{show((100 + now) / 100, 2)} times</b> the base damage</p>
-  </div><Tiles d={d} at={at} before={before} from={1} /></>;
+    {link?.on && moved(pct(now, d.states[before].v[0])) && <Why link={link} i={0} label={d.show[0].label} />}
+  </div><Tiles d={d} at={at} before={before} from={1} link={link} /></>;
 }
 
 const ROWS: [string, string, (s: Sheet) => number, number?][] = [
@@ -154,29 +120,36 @@ function Circle({d, at, before}: {d: D; at: string; before: string}) {
   </div><Tiles d={d} at={at} before={before} /></>;
 }
 
+/** The pictures of a control stand in one row on a phone, five at most. */
+const columns = (n: number) => ({'--n': Math.min(5, n)}) as CSSProperties;
+
 export function Diagram({d}: {d: D}) {
-  const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1);
+  const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1), [picked, setPicked] = useState('');
   const key = at.join('-'), before = d.compare === 'last' ? prev.join('-') : d.start;
-  const move = (c: number, i: number) => { if (at[c] === i) return; setPrev(at); setAt(at.map((x, k) => (k === c ? i : x))); setLast(c); };
+  const move = (c: number, i: number) => { if (at[c] === i) return; setPrev(at); setAt(at.map((x, k) => (k === c ? i : x))); setLast(c); setPicked(''); };
   const said = last >= 0 ? d.controls[last].options[at[last]].say : undefined;
-  // A diagram with items shows the item of the option that he chose, part by part. The sentence of that option then stands in the item card.
-  const items = d.controls.some(c => c.options.some(o => o.item)), chosen = d.controls.map((c, n) => c.options[at[n]]).find(o => o.item), item = chosen?.item;
+  // The card of the control that he touched last is open, until he opens another one. Its sentence stands in the card.
+  const cards = last >= 0 ? cardsNow(d, at) : [], open = cards.find(c => c.id === picked) ?? cards.find(c => c.n === last) ?? cards[0];
+  // “Why?” opens the card that has a bar for this number: the open one, or the card of a control that is not at its start, or any other.
+  const why = (i: number) => { setFocus(i); if (i < 0 || !open) return; const has = (c: typeof open) => c.card.parts.some(p => moved(p.d[i])); if (!has(open)) setPicked((cards.find(c => at[c.n] !== first[c.n] && has(c)) ?? cards.find(has) ?? open).id); };
+  const link = d.cards ? {on: Boolean(open), focus: open ? focus : -1, pick: why} : undefined, take = d.cards && d.controls[0].kind === 'choose' && Object.values(d.cards).every(c => c.kind === 'item');
   return <Card><div className="dia">
     <Heading level={2}>{d.title}</Heading>
     <p className="gap"><Rich>{d.intro}</Rich></p>
     <div className="diagrid">
       <div className="controls">{d.controls.map((c, n) => c.kind === 'choose'
-        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className={c.options.some(o => o.item) ? 'choices slots' : 'choices row'} role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.item?.picture && <img src={x.item.picture} alt="" width={40} height={40} />}{x.label}</button>)}</div></div>
+        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className={c.options.some(o => o.picture) ? 'choices slots' : 'choices row'} style={columns(c.options.filter(o => o.picture).length)} role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.picture && <img src={x.picture} alt="" width={40} height={40} />}{x.label}</button>)}</div></div>
         : c.kind === 'switch' ? <div className="control" key={n}><Switch label={c.label} description={c.options[at[n]].label} value={at[n] === 1} onChange={v => move(n, v ? 1 : 0)} /></div>
         : <div className="control" key={n}><Slider label={c.label} value={at[n]} min={0} max={c.options.length - 1} step={1} formatValue={i => c.options[i]?.label ?? ''} valueDisplay="text" onChange={(i: number) => move(n, i)} /></div>)}
-        {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); setFocus(-1); }}>Back to the start</button>}
+        {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); setFocus(-1); setPicked(''); }}>Back to the start</button>}
       </div>
       <div className="view" role="group" aria-label={d.alt}>
-        {d.view === 'sheet' ? <SwapSheet d={d} at={key} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : d.view === 'circle' ? <Circle d={d} at={key} before={before} />
-          : <Tiles d={d} at={key} before={before} link={items ? {on: Boolean(item), focus: item ? focus : -1, pick: setFocus} : undefined} />}
-        {item ? <ItemCard d={d} item={item} say={chosen.say} focus={focus} /> : items && <p className="item none">Take one item off. Its parts then show here, each with the numbers that it moves.</p>}
+        {d.view === 'sheet' ? link && d.show.length > 0 && <Tiles d={d} at={key} before={before} link={link} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} link={link} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : d.view === 'circle' ? <Circle d={d} at={key} before={before} />
+          : <Tiles d={d} at={key} before={before} link={link} />}
+        {open ? <Causes d={d} cards={cards} open={open} pick={setPicked} focus={focus} /> : link && <p className="item none">{take ? 'Take one item off. Its parts then show here, each with the numbers that it moves.' : 'Move a control. The thing that it changes then shows here, with the numbers that each part moves.'}</p>}
+        {d.view === 'sheet' && <SwapSheet d={d} at={key} />}
       </div>
     </div>
-    <p className="told" aria-live="polite">{item ? '' : said ? <Rich>{said}</Rich> : d.view === 'sheet' || items ? '' : 'Move a control, and watch the numbers.'}</p>
+    <p className="told" aria-live="polite">{open && open.say === said ? '' : said ? <Rich>{said}</Rich> : d.view === 'sheet' || link ? '' : 'Move a control, and watch the numbers.'}</p>
   </div></Card>;
 }

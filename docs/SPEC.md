@@ -201,7 +201,7 @@ Topic colours: fill, text on the fill, coloured text in light mode, coloured tex
 13 #FF6AC9 #2F0922 #BE298F #FF6AC9
 14 #E27BF0 #290D2D #A33EB1 #E27BF0
 Font: Inter, self-hosted, with tabular numbers.
-Diagrams: at most 9 parts, the topic colour plus greys. A build map is the exception: one box for each question, in the colours of its topics. An item card is the second one: three link colours join each part of an item to the number that it moves (docs/PATTERNS.md, “An item, part by part”). These tokens answer the style questions in /diagram and /astryx, so go ahead without asking. Build diagrams that move as React components with the same rules.
+Diagrams: at most 9 parts, the topic colour plus greys. A build map is the exception: one box for each question, in the colours of its topics. A cause card is the second one: five link colours join each part of a cause to the number that it moves (docs/PATTERNS.md, “A cause card”). These tokens answer the style questions in /diagram and /astryx, so go ahead without asking. Build diagrams that move as React components with the same rules.
 Motion: springs that respond on press, that he can interrupt, and that stop for reduced motion.
 Home page: one large "Continue" button with the next lesson, then the 14 topics with progress. Above the topics it lists the starter lesson, lesson 0.0 and case study 1. Each one has a "Mark as done" button, because he can do them before this page exists. "Continue" goes to part 1 first, in the order of its lesson numbers, then to the rest.
 Other pages, each added when it has content: Decks, Case studies, My build guide, Glossary, Sources, Topic checks, Exams.

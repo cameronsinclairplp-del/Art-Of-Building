@@ -4,8 +4,8 @@ import {readFileSync, readdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {inflateSync} from 'node:zlib';
 import {lessons, cases, markingOf, runAll, buildCode, coverage, course, allTopics, json, ROOT, CONTENT} from './files.mjs';
-import {problems, caseProblems, checkProblems, examProblems, shopping, together} from './gate.mjs';
-import {asSsf, asSsfCase, prove, CASE_BREAKS, SSF_BREAKS, SSF_CASE_BREAKS} from './broken.mjs';
+import {WAITING, problems, caseProblems, checkProblems, examProblems, shopping, together} from './gate.mjs';
+import {asSsf, asSsfCase, prove, CASE_BREAKS, CAUSE_BREAKS, SSF_BREAKS, SSF_CASE_BREAKS} from './broken.mjs';
 
 let bad = 0;
 const report = (who, list) => { for (const p of list) { bad++; console.log(`STOPPED ${who}: ${p}`); } };
@@ -51,8 +51,14 @@ if (CONTENT === join(ROOT, 'content')) {
   const zero = json(join(CONTENT, '0.0.json'));
   if (markingOf('0.0') && fresh['0.0']) { console.log('Broken copies of lesson 0.0:'); report('the gate', prove(zero, markingOf('0.0'), fresh['0.0']));
     { const l = {...structuredClone(zero), id: 'S0.9', terms: [], again: ['Golden helmet']}, p = together([...good, l]); if (!p.length) report('the gate', ['it does not stop a word under “again” that no lesson defines']); else console.log(`  stopped: a word under “again” that no lesson defines -> ${p[0]}`); }
-    const ssf = asSsf(zero); report('the gate stops a good SSF lesson', problems(ssf, markingOf('0.0'), fresh['0.0']));
-    console.log('Broken copies of lesson 0.0 as a lesson of the SSF section:'); report('the gate', prove(ssf, markingOf('0.0'), fresh['0.0'], SSF_BREAKS)); }
+    // This copy has no cause card, so here its number is on the waiting list.
+    const wait = {waiting: ['S1.1', 'S1.9'], list: {}}, waits = (...x) => problems(...x, wait), ssf = asSsf(zero); report('the gate stops a good SSF lesson', waits(ssf, markingOf('0.0'), fresh['0.0']));
+    console.log('Broken copies of lesson 0.0 as a lesson of the SSF section:'); report('the gate', prove(ssf, markingOf('0.0'), fresh['0.0'], SSF_BREAKS, waits)); }
+  const gold = good.find(l => l.id === 'S1.1');
+  if (gold && markingOf('S1.1')) { console.log('Broken copies of lesson S1.1 and its cause cards:'); report('the gate', prove(gold, markingOf('S1.1'), fresh['S1.1'], CAUSE_BREAKS));
+    const p = problems(gold, markingOf('S1.1'), fresh['S1.1'], {waiting: ['S1.1'], list: {}}); if (!p.length) report('the gate', ['it does not stop a finished lesson on the waiting list']); else console.log(`  stopped: a finished lesson on the waiting list -> ${p[0]}`); }
+  for (const id of [...WAITING.waiting, ...Object.keys(WAITING.list)]) if (!ids.includes(id)) report('tools/site/causes.json', [`it names ${id}, and no such lesson is live`]);
+  if (WAITING.waiting.length) console.log(`to do: ${WAITING.waiting.length} lessons of the SSF section have no cause card yet: ${WAITING.waiting.join(', ')}`);
   const one = studies.find(c => c.id === 'C1');
   if (one && markingOf('C1')) { console.log('Broken copies of case study 1:'); report('the gate', prove(one, markingOf('C1'), fresh.C1, CASE_BREAKS, caseProblems));
     const ssf = asSsfCase(one, course().ssf.cases[0].title); report('the gate stops a good SSF case study', caseProblems(ssf, markingOf('C1'), fresh.C1));

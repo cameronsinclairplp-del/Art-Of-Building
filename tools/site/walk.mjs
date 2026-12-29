@@ -34,6 +34,20 @@ async function tryWord(page, say, see) {
   }
 }
 
+/** The cause cards of one position, as the learner sees them: each tile that moved has “Why?”, and “Why?” leaves at least one part with a bar for that number. */
+async function causes(page, d, n, i, say, see) {
+  const view = page.locator('.view'), why = view.locator('.cause'), count = await why.count();
+  if (count && !await view.locator('.item .part').count()) { say('it moves a number, and no card shows'); return; }
+  for (let k = 0; k < count; k++) {
+    const name = (await why.nth(k).getAttribute('aria-label')).replace(/^Why did | move\?$/g, ''), t = d.show.findIndex(s => s.label.replaceAll('**', '') === name);
+    await why.nth(k).click(); if (!await view.locator(`.part:not(.pale) .moves .l${t}`).count()) say(`“Why?” on “${name}” finds no part with a bar`);
+    await why.nth(k).click();
+  }
+  // Each small button opens its card. The bright card and the last control go together again after that.
+  const picks = view.locator('.picks button'); for (let k = 0; k < await picks.count(); k++) { await picks.nth(k).click(); if (await picks.nth(k).getAttribute('aria-pressed') !== 'true') say(`the small button ${k + 1} does not open its card`); }
+  if (await view.locator('.item .part').count()) await see(`02-card-${n + 1}-${i + 1}`);
+}
+
 async function walk(id, scheme) {
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, colorScheme: scheme, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write']}), page = await ctx.newPage(), who = `${id} ${scheme}`;
   page.setDefaultTimeout(15000);
@@ -56,13 +70,21 @@ async function walk(id, scheme) {
         for (const x of [`lesson ${id}`, 'A test of the walker', `#/lesson/${id}/1`]) if (!t.includes(x)) say(`the text for Claude has no "${x}"`);
         await button('Save for the builder').click(); await has('Saved for the learner report.', 'stuck');
       }
-      if (n === 2) { // Every control of the diagram: move it, and its sentence must show.
-        for (const [k, c] of l.diagram.controls.entries()) {
-          const first = Number(l.diagram.start.split('-')[k]), want = c.options.map((o, i) => [o, i]).filter(([, i]) => i !== first);
-          if (c.kind === 'choose') for (const [o] of want) { await button(o.label).click(); if (o.say) await has(o.say.replace(/\*\*|\[|\]\([^)]*\)/g, '').slice(0, 30), 'diagram'); }
-          else if (c.kind === 'switch') { await page.getByRole('switch', {name: c.label}).click({force: true}); const o = c.options[1 - first]; if (o.say) await has(o.say.replace(/\*\*|\[|\]\([^)]*\)/g, '').slice(0, 30), 'diagram'); }
-          else { await page.getByRole('slider', {name: c.label}).focus(); for (let i = first; i < c.options.length - 1; i++) await page.keyboard.press('ArrowRight'); }
+      if (n === 2) { // Every control of the diagram: move it, and its sentence must show. Then its cause cards, on a wide page and on a phone.
+        const d = l.diagram, first = d.start.split('-').map(Number), told = o => o.say?.replace(/\*\*|\[|\]\([^)]*\)/g, '').slice(0, 30);
+        const to = async (k, i) => { const c = d.controls[k];
+          if (c.kind === 'choose') await page.getByRole('group', {name: c.label, exact: true}).getByRole('button', {name: c.options[i].label, exact: true}).click();
+          else if (c.kind === 'switch') await page.getByRole('switch', {name: c.label}).click({force: true});
+          else { await page.getByRole('slider', {name: c.label}).focus(); await page.keyboard.press('Home'); for (let j = 0; j < i; j++) await page.keyboard.press('ArrowRight'); } };
+        for (const [k, c] of d.controls.entries()) {
+          for (const i of c.options.keys()) if (i !== first[k]) { await to(k, i); if (c.options[i].say) await has(told(c.options[i]), 'diagram');
+            if (d.cards) await causes(page, d, k, i, t => say(`the diagram, “${c.options[i].label}” of “${c.label}”: ${t}`), see); }
           await see(`02-control-${k + 1}`);
+        }
+        if (d.cards) { // Each card alone, from the start of the diagram, at the width of a phone.
+          await page.setViewportSize({width: 390, height: 844});
+          for (const [k, c] of d.controls.entries()) for (const i of c.options.keys()) if (i !== first[k]) { const back = button('Back to the start'); if (await back.count()) await back.click(); await to(k, i); await page.evaluate(() => scrollTo(0, 0)); await see(`02-phone-${k + 1}-${i + 1}`); }
+          await page.setViewportSize({width: 1280, height: 900});
         }
       }
       if (n === 4) { const code = await alone(async () => { await button('Copy build code').click(); await has('Copied.', 'build'); return clip(); }); if (code.length < 1000) say('the build code is not in the clipboard'); }

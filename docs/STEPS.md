@@ -296,7 +296,7 @@ Make saved numbers instead: each lesson's runs with their side bar, from the eng
 
 ## The causes of the SSF section: steps W1 to W6
 Planned on 29/12/2026, after the learner saw the item card on lessons S1.1 and S0.2. He wants the same answer on every diagram of the section: which line, gem, point or setting moves which number. He wants it finished, with no question to him. "In every step" above holds here too, except where this part says something else.
-Read docs/plan/ssf-causes.md first: the cause test, the kinds of card, one row for each lesson, and the decisions that are made. Read "An item, part by part" in docs/PATTERNS.md, and do screen 2 of lessons S0.2 and S1.1 in a browser.
+Read docs/plan/ssf-causes.md first: the cause test, the kinds of card, one row for each lesson, and the decisions that are made. Read "A cause card" in docs/PATTERNS.md, and do screen 2 of lessons S0.2 and S1.1 in a browser.
 
 | Step | Work | Who |
 | - | - | - |

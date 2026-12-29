@@ -35,7 +35,7 @@ async function shard(tar, jobs, out) {
 }
 
 async function all(most) {
-  const {lessons, cases} = await import('../site/files.mjs'), {runsOf} = await import('../../shared/lesson.js'), {runsOfCase} = await import('../../shared/case.js');
+  const {lessons, cases, cardFiles} = await import('../site/files.mjs'), {runsOf} = await import('../../shared/lesson.js'), {runsOfCase} = await import('../../shared/case.js');
   const jobs = new Map(), wanted = [];
   for (const l of [...lessons().map(x => x.lesson), ...cases().map(x => x.study)]) {
     const raw = [...new Set([...JSON.stringify(l).matchAll(/\braw\.(\w+)/g)].map(m => m[1]))];
@@ -44,7 +44,7 @@ async function all(most) {
   const files = {}, read = p => files[p] ||= readFileSync(join(ROOT, p)), engine = ['tools/phone/engine/lean.wasm', 'tools/phone/engine/shim52.lua', 'tools/phone/engine/pack.py', 'tools/engine/answers.lua', 'tools/engine/engine.lua', 'tools/setup.sh'];
   const stamp = engine.reduce((h, p) => h.update(read(p)), createHash('sha256')).digest('hex');
   const memory = process.env.GITHUB_ACTIONS || process.env.AOB_FRESH ? null : join(POB, 'phone-memory'); if (memory) mkdirSync(memory, {recursive: true});
-  const place = j => join(memory, createHash('sha256').update(stamp + JSON.stringify([j.build, j.do, j.raw])).update(read(j.build)).digest('hex') + '.json');
+  const place = j => join(memory, createHash('sha256').update(stamp + JSON.stringify([j.build, j.do, j.raw]) + cardFiles(j.do).map(read).join('')).update(read(j.build)).digest('hex') + '.json');
   const list = [...jobs.values()], of = Math.ceil(list.length / SHARD), got = {}, dir = mkdtempSync(join(tmpdir(), 'aob-phone-')), tar = join(dir, 'pob.tar');
   execFileSync('python3', [join(ENGINE, 'pack.py'), 'check', tar], {stdio: 'inherit'});
   // Every 60th run goes in the same shard, so that two shards have runs of all topics.

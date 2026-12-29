@@ -36,6 +36,13 @@ const engine = (jobs, dir, i) => new Promise((done, fail) => {
     stdout.includes('RUNS READY') ? done(json(OUT)) : fail(new Error('The engine stopped: ' + (stdout.trim().slice(-600) || err))));
 });
 
+/** The files in tools/engine/cards/ that a run reads: the card that it asks for, and each card that this one calls with E.card. A new kind of card then leaves the old results as they are. */
+export function cardFiles(steps) {
+  const files = new Set(), add = kind => { const f = `tools/engine/cards/${kind}.lua`; if (files.has(f)) return; files.add(f); for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/E\.card\("(\w+)"/g)) add(m[1]); };
+  for (const s of steps) if (s[0] === 'card') add(s[1]);
+  return [...files].sort();
+}
+
 // In a session, a run that was worked out before comes from a memory outside the repo. Its name is made from everything that can change the result:
 // the run, the build file, the engine files and the PoB version. GitHub has no such memory, so it works out every run. AOB_FRESH=1 does the same here.
 const memory = () => {
@@ -43,7 +50,7 @@ const memory = () => {
   const dir = join(process.env.POB_ROOT || '/opt/aob', 'memory'), files = {};
   try { mkdirSync(dir, {recursive: true}); } catch { return null; }
   const read = f => files[f] ||= readFileSync(join(ROOT, f), 'utf8'), tools = ['tools/engine/answers.lua', 'tools/engine/engine.lua', 'tools/engine/run.sh', 'tools/setup.sh'].map(read).join('\n');
-  return job => join(dir, createHash('sha256').update(JSON.stringify([job.build, job.do, job.raw]) + tools + read(job.build)).digest('hex') + '.json');
+  return job => join(dir, createHash('sha256').update(JSON.stringify([job.build, job.do, job.raw]) + tools + cardFiles(job.do).map(read).join('') + read(job.build)).digest('hex') + '.json');
 };
 
 /** Runs every run of these lessons and case studies in the engine, four at a time. Equal runs are done once. Gives { "0.0": { "lesson/base": numbers } }. */
@@ -66,8 +73,8 @@ export async function runAll(list) {
   const dir = mkdtempSync(join(tmpdir(), 'aob-')), n = Math.min(4, availableParallelism()), size = Math.max(6, Math.min(120, Math.ceil(all.length / n)));
   const parts = Array.from({length: Math.ceil(all.length / size)}, (_, i) => all.slice(i * size, (i + 1) * size));
   let next = 0;
-  await Promise.all(Array.from({length: n}, async () => { while (next < parts.length) { const i = next++; Object.assign(got, await engine(parts[i], dir, i)); } }));
-  if (place) for (const job of all) if (!got[job.key].error) save(place(job), got[job.key]);
+  await Promise.all(Array.from({length: n}, async () => { while (next < parts.length) { const i = next++; Object.assign(got, await engine(parts[i], dir, i));
+    if (place) for (const job of parts[i]) if (!got[job.key].error) save(place(job), got[job.key]); } })); // A stopped run keeps what is done.
   const out = {};
   for (const [id, key, job] of wanted) {
     if (got[job].error) throw new Error(`Lesson ${id}, run ${key}: ${got[job].error}`);

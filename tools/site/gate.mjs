@@ -2,13 +2,19 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Ajv from 'ajv';
-import {KINDS, answersOf, isSsf, itemsOf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
+import {KINDS, answersOf, cardsAt, isSsf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
+import {KINDS as CAUSES, allCauses, cardsOf, hasCards, numbersOf, whereOf} from '../../shared/cause/index.js';
+import {EVERY, moved as moves, pct} from '../../shared/cause/common.js';
 import {answersOfCase, packCase} from '../../shared/case.js';
 import {PLACE, near, show} from '../../shared/numbers.js';
 import {ROOT, json, optionNames, allTopics, allCases} from './files.mjs';
 
 const form = name => new Ajv({allErrors: false, strict: false}).compile(json(join(ROOT, 'content', name)));
 const valid = form('lesson.schema.json'), validCase = form('case.schema.json');
+// Each kind of cause card has its own fields: the schema in shared/cause/<kind>.js.
+const validCause = Object.fromEntries(Object.entries(CAUSES).map(([k, x]) => [k, new Ajv({allErrors: false, strict: false}).compile({type: 'object', additionalProperties: false, ...x.schema, properties: {kind: {const: k}, ...EVERY, ...x.schema.properties}})]));
+/** waiting: the SSF lessons that have no cause card yet. It started with 37 lessons, and it only gets shorter. list: the lessons where a list of modifiers is the cause, each with its reason. */
+export const WAITING = json(join(ROOT, 'tools/site/causes.json'));
 const stopped = /These have no right use in a lesson, so the check stops them: ([^\n]+)\./.exec(readFileSync(join(ROOT, 'GLOSSARY.md'), 'utf8'))[1].split(', ');
 const stop = new RegExp(`\\b(${stopped.map(w => w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')).join('|')})(s|es)?\\b`, 'i');
 const known = optionNames(), topics = allTopics();
@@ -21,7 +27,8 @@ function texts(l) {
   const out = [], add = (at, t, max = 25) => t && out.push({at, t, max});
   add('title', l.title); add('idea', l.idea.sentence); l.idea.more.forEach(t => add('idea', t));
   for (const k of ['title', 'intro', 'alt']) add('diagram', l.diagram[k]);
-  l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.controls.forEach(c => { add('diagram', c.label); c.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); add('diagram', o.item?.base); add('diagram', o.item?.lines); }); });
+  l.diagram.show.forEach(s => add('diagram', s.label)); l.diagram.controls.forEach(c => { add('diagram', c.label); c.options.forEach(o => { add('diagram', o.label); add('diagram', o.say); }); });
+  for (const c of allCauses(l.diagram)) for (const k of CAUSES[c.kind]?.texts || []) add('diagram', c[k]);
   add('example', l.example.title); l.example.lines.forEach(t => add('example', t)); add('example', l.example.result);
   add('build', l.build.name); l.build.steps.forEach(t => add('build step', t, 20)); l.build.see.forEach(s => add('build', s.label));
   l.questions.forEach((q, i) => { add(`question ${i + 1}`, q.guide); add(`question ${i + 1}, what this asks`, q.about); q.versions.forEach((v, j) => {
@@ -85,8 +92,31 @@ export function shopping(all, whole = '') {
 // The site prints a place such as {base.hitDps} as it stands, when shared/ does not fill that text.
 const unfilled = packed => [...new Set([...JSON.stringify(packed).matchAll(/\{\w+\.[^{}"]+\}/g)].map(m => m[0]))].map(p => `the page shows the raw text ${p}, because this text is not filled`);
 
+/** The part of the cause test (docs/plan/ssf-causes.md) that a script can see: each option that moves a shown number has a card with a bar for that number.
+ * Options and combinations: for each control, each option against the start of that control, in every position of the other controls. */
+export function causeFaults(l, packed) {
+  const d = l.diagram, p = packed.diagram, start = p.start.split('-').map(Number), bad = new Set(), still = hasCards(d) && cardsOf(d).some(c => c.still);
+  for (const st of statesOf(d)) d.controls.forEach((c, n) => {
+    const i = st.at[n]; if (i === start[n] || (still && st.at.some((x, m) => m !== n && x !== start[m]))) return;
+    const from = p.states[st.at.map((x, m) => m === n ? start[n] : x).join('-')], now = p.states[st.key], cards = cardsAt(p, n, i, st.at);
+    d.show.forEach((s, t) => { const was = from.v[t], is = now.v[t]; if (was === is || (was && !moves(pct(is, was)))) return;
+      if (!cards.length) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}”, and it has no cause card`);
+      else if (!cards.some(x => x.parts.some(q => moves(q.d[t])))) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}”, and no part of its card has a bar for it`); });
+  });
+  for (const [k, c] of Object.entries(p.cards || {})) if (c.parts.some((q, i, a) => i && Math.max(...q.d.map(Math.abs)) > Math.max(...a[i - 1].d.map(Math.abs)) + 1e-9)) bad.add(`the parts of the card ${k} do not stand in the order of their largest move`);
+  return [...bad];
+}
+/** The faults of a lesson that must pass, and a lesson on the waiting list that passes already. */
+export function causeTest(l, packed, lists = WAITING) {
+  const wait = lists.waiting.includes(l.id), list = lists.list[l.id], bad = [];
+  if (list !== undefined) { if (wait) bad.push('it is on the waiting list and under "list" in tools/site/causes.json'); if (!/\w.{30}/.test(list)) bad.push('tools/site/causes.json needs a reason for a lesson under "list"'); if (l.diagram.view !== 'pool' && !statesOf(l.diagram).every(s => s.do.some(x => /^(pool|odds|weight)$/.test(x[0])))) bad.push('it is under "list" in tools/site/causes.json, and its diagram has no list of modifiers'); return bad; }
+  const faults = causeFaults(l, packed);
+  if (!wait) return faults;
+  return hasCards(l.diagram) && !faults.length ? ['its cause cards are complete, so it must leave the waiting list in tools/site/causes.json'] : [];
+}
+
 /** Everything that is wrong with one lesson. An empty list means that it can go live. */
-export function problems(l, marking, fresh) {
+export function problems(l, marking, fresh, lists = WAITING) {
   const bad = [], say = t => bad.push(t);
   if (!valid(l)) { const e = valid.errors[0]; return [`the file does not follow lesson.schema.json: ${e.instancePath || 'the lesson'} ${e.message}${e.params.additionalProperty ? ` (${e.params.additionalProperty})` : ''}`]; }
   const kinds = l.questions.map(q => q.kind);
@@ -103,11 +133,14 @@ export function problems(l, marking, fresh) {
   d.controls.forEach(c => { if (c.kind === 'switch' && c.options.length !== 2) say(`the switch "${c.label}" must have two options: off, then on`); if ((c.start || 0) >= c.options.length) say(`the control "${c.label}" starts at an option that it does not have`); });
   if (d.view !== 'sheet' && !d.show.length) say('the diagram shows no number');
   if (d.view === 'pool' && statesOf(d).some(s => !s.do.some(x => x[0] === 'pool'))) say('each position of a "pool" diagram needs a "pool" reading');
-  // An item card joins each part of an item to a tile with a colour, and the page has three such colours.
-  if (itemsOf(d).length) {
-    if (d.view !== 'tiles') say('an option with an item needs the view "tiles"');
-    if (d.show.length > 3) say(`the diagram shows ${d.show.length} numbers beside an item, and three is the most`);
-    if (d.controls.filter(c => c.options.some(o => o.item)).length > 1) say('only one control of the diagram can show items');
+  // The cause cards join each part to a tile with a colour, and the page has five such colours.
+  for (const c of allCauses(d)) if (!validCause[c.kind](c)) { const e = validCause[c.kind].errors[0]; return [...bad, `the cause "${c.kind}" does not follow the schema in shared/cause/${c.kind}.js: ${e.instancePath || 'the cause'} ${e.message}${e.params.additionalProperty ? ` (${e.params.additionalProperty})` : ''}`]; }
+  if (hasCards(d)) {
+    if (!['tiles', 'sum', 'sheet'].includes(d.view)) say(`a cause card needs the view "tiles", "sum" or "sheet", and not "${d.view}"`);
+    if (!d.show.length) say('a cause card needs a number in "show", so that a part has a tile');
+    if (d.show.length > 5) say(`the diagram shows ${d.show.length} numbers beside a cause card, and five is the most`);
+    d.controls.forEach(c => { if (c.cause && c.kind === 'choose') say(`the control "${c.label}" is a "choose" control, so each of its options needs its own cause`); if (c.kind === 'switch' && c.options.some(o => o.cause)) say(`the switch "${c.label}" needs one cause for the control, and none on its options`); });
+    if (bad.length) return bad;
   }
 
   // Numbers: a fresh engine run against marking/.
@@ -129,7 +162,7 @@ export function problems(l, marking, fresh) {
   bad.push(...wording(all, facts));
   if (isSsf(l.id)) bad.push(...shopping(all, JSON.stringify(l)));
   for (let n = 1; n <= 11; n++) {
-    if (n === 2) { packed.diagram.controls.forEach(c => c.options.forEach(o => { const w = words([packed.diagram.intro, o.say, o.item?.from, o.item?.how].filter(Boolean).join(' ')); if (w > 80) say(`screen 2 has ${w} words with “${o.label}”, and 80 is the most`); })); continue; }
+    if (n === 2) { packed.diagram.controls.forEach((c, k) => c.options.forEach((o, i) => { const w = Math.max(0, ...[[], ...cardsAt(packed.diagram, k, i).map(whereOf)].map(t => words([packed.diagram.intro, o.say, ...t].filter(Boolean).join(' ')))); if (w > 80) say(`screen 2 has ${w} words with “${o.label}”, and 80 is the most`); })); continue; }
     const most = n >= 5 && n <= 9 ? 110 : 80; // a question screen also holds "What this asks"
     if (words(screenText(packed, n)) > most) say(`screen ${n} has ${words(screenText(packed, n))} words, and ${most} is the most`);
   }
@@ -143,11 +176,13 @@ export function problems(l, marking, fresh) {
   // Screens 1 to 4 must not show the answer of question 1 or 2.
   const before = [1, 2, 3, 4].map(n => screenText(packed, n)).join('\n');
   const moved = Object.values(packed.diagram.states).flatMap(s => [...s.v, ...Object.values(s.sheet || {}).filter(x => typeof x === 'number')]);
-  // An item card shows more numbers: each one that a part of the item moves.
-  for (const c of packed.diagram.controls) for (const o of c.options) for (const part of o.item?.parts || []) { for (const a of part.also) moved.push(a.from, a.to); for (const g of part.gives || []) moved.push(g.value); }
+  // A cause card shows more numbers: each one that a part moves.
+  for (const c of Object.values(packed.diagram.cards || {})) moved.push(...numbersOf(c));
   packed.questions.slice(0, 2).forEach((q, i) => q.versions.forEach((v, n) => { const a = v.number;
     if (a >= 100 && n === 0 && before.includes(show(a))) say(`question ${i + 1}: an earlier screen shows its answer, ${show(a)}`);
     else if (a >= 100 && moved.some(x => show(x) === show(a))) say(`question ${i + 1} version ${n + 1}: a position of the diagram shows its answer, ${show(a)}`); }));
+
+  if (isSsf(l.id)) bad.push(...causeTest(l, packed, lists));
 
   // Lists.
   for (const o of l.options) if (!known.includes(o)) say(`content/options.json has no option "${o}"`);
