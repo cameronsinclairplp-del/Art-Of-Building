@@ -7,7 +7,7 @@ Read this file, then HANDOFF.md, then "In every step" and your own step in docs/
 1. Run `git fetch origin '+refs/heads/*:refs/remotes/origin/*'`, then `git branch -r --no-merged origin/main`. If a claude/ branch holds work that main does not have, merge it into your branch first.
 2. HANDOFF.md names the next step, and where that step is. docs/STEPS.md has its settings, its work and its finish line.
 3. Compare your model with the step. If it is a different model, stop and say which one to choose. Change nothing.
-4. Do that step only. Do the work in this session. Start no workflow and no subagent, except in steps 19, 28 and 35.
+4. Do that step only. Do the work in this session. Start no workflow and no subagent, except in steps 19, 28 and 30 to 36. Steps 30 to 36 can follow each other in one session: "The phone version" in docs/STEPS.md says how.
 5. Commit and push after each numbered item and each lesson, and write its number under "Where the step is". A stopped session then loses nothing.
 6. Push to main or to your own claude/ branch. GitHub brings the work into main, checks it and publishes it. Open no pull request.
 7. At the finish line, update HANDOFF.md, push, and run `bash tools/ci/live.sh`. End with the short message that "In every step" describes: what is done, then the "Next session" block. Do not wait for the learner's test or approval.

@@ -6,4 +6,4 @@ A test on that day ran all 3,537 runs of the course in WebAssembly. 3,531 gave t
 
 He wants the panel full screen, with half screen only to carry an answer across, and the Calcs tab with the source of each number.
 
-The cost: about 5 MB to load once, seven build sessions, and a second engine to check when the PoB version changes. The page does not look like the PoB window, so a step can show a button in a different place from the PC. The full passive tree stays on the PC. If a phone cannot run the engine, the fallback is a file of saved numbers for each lesson, which answers only the changes that the lesson asks for.
+The cost: about 5 MB to load once, seven build steps, and a second engine to check when the PoB version changes. The page does not look like the PoB window, so a step can show a button in a different place from the PC. The full passive tree stays on the PC. If a phone cannot run the engine, the fallback is a file of saved numbers for each lesson, which answers only the changes that the lesson asks for.

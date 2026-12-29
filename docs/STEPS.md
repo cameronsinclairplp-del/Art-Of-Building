@@ -184,18 +184,36 @@ As step 20, for docs/ssf-test-report.md.
 Finish line: all 39 lessons, six topic checks, six decks and the case studies are live, and every report line is closed or under "Still open". Then "Next session" in HANDOFF.md says that the SSF section is finished.
 
 ## The phone version: steps 30 to 36
-Seven sessions, planned on 29/12/2026. The learner wants to do every lesson on his phone with no PoB (docs/adr/0012). Steps 30 to 36 run one after the other, one session for each. Ask him nothing. "In every step" above holds here too.
+Planned on 29/12/2026. The learner wants to do every lesson on his phone with no PoB (docs/adr/0012). Ask him nothing. "In every step" above holds here too, except where this part says something else.
 The engine and a sample lesson already work. Read tools/phone/README.md before each step.
 
-| Step | Work | Model | Effort | Ultracode |
-| - | - | - | - | - |
-| 30 | The engine on the site, and lesson 1.5 | Opus 5.6 | High | off |
-| 31 | Side bar, Calcs, Configuration, Skills, import | Opus 5.6 | High | off |
-| 32 | Items | Opus 5.6 | High | off |
-| 33 | Tree, Compare, case studies, topic checks | Opus 5.6 | High | off |
-| 34 | Train mode: no signal needed | Opus 5.6 | Medium | off |
-| 35 | 7 test learners at phone size | Sonnet 5.6 | Medium | off |
-| 36 | Repair what they found | Opus 5.6 | Medium | off |
+| Step | Work | Who |
+| - | - | - |
+| 30 | The engine on the site, lesson 1.5, and the contract for the workers | The lead alone |
+| 31 | Side bar, Calcs, Configuration, Skills, import | Three workers |
+| 32 | Items | Two workers |
+| 33 | Tree, Compare, case studies, topic checks | Three workers |
+| 34 | Train mode: no signal needed | One worker |
+| 35 | Test at phone size | Seven learners, three at a time |
+| 36 | Repair what they found | Three workers at most |
+
+**Settings.** The lead is a session on Opus 5.6 at High, with Ultracode off. Workers and the reviewer run on Opus 5.6, and the test learners on Sonnet 5.6. The files in .claude/agents/ set this, so give no model when you start one. Never use Fable here, for the lead or for an agent.
+
+**One session, many steps.** When a step is live, start the next one in the same session. Stop after a step when your conversation has been summarised twice, or when step 36 is live. The learner pastes the same line to go on. A session that stops early loses nothing, because each part is pushed when it is done.
+
+**How the lead works**
+1. Start a phone-worker for each part of the step, three at a time at most, because each engine can need 1 GB. Name its part, its files, its tab for tools/phone/tab.mjs and its finish line. Point to this file and copy none of it.
+2. No two workers own the same file. The lead alone changes shared files, commits, pushes, and runs the build, the walk and tools/ci/check.sh.
+3. When a worker is done, run its test again yourself, make the shared changes that it asks for, commit and push that part. Write it under "Where the step is" in HANDOFF.md.
+4. When all parts are in, run the phone walk with SHOTS and look at the pictures. Then start one phone-reviewer with the commit where the step began. Repair what it proves.
+5. If this session cannot start subagents, do the parts yourself, one after the other. The plan stays the same.
+
+**The contract.** Step 30 makes it, and steps 31 to 33 fill it.
+- src/phone/bridge/: core.lua, and one Lua file for each tab: side, calcs, config, skills, items, craft, tree, compare. Each adds its own functions to B. The worker script loads them in that order.
+- src/phone/tabs/: one .tsx file for each tab. It gets the calls to the engine, the page stack (open, back) and "Use in answer", and nothing from another tab.
+- src/phone/parts.tsx: tile, line, page with its back button, source card, and the tile over the page. Every tab uses these. Only the lead changes them.
+- src/phone/controls/: one JSON file for each tab, with what it shows and where "Show me" points. A repair of a wrong target changes this file only.
+- tools/phone/tab.mjs TAB: starts the engine without a screen, calls every function of that tab on three builds of the course, and compares the numbers with marking/ where it has them. It prints TAB READY.
 
 **Rules for these steps**
 - The phone panel replaces only the `Task` card ("Do this in PoB") in src/Question.tsx. Lesson files and marking/ do not change.
@@ -208,7 +226,6 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 - A number page shows PoB's sum line by line, then the modifiers in one card for each source, with PoB's own total for that source. An item, a gem, a point and the help of a setting open as the same tile over the page.
 - Every tab has the look of Calcs, and so do the tabs of steps 31 to 33. The learner chose it on 29/12/2026. Config: a tile for each of PoB's sections, a search box, and a page of settings. Skills: a tile for each group, and a page of its gems. Items: a tile for each slot, and "Take off" at the foot of the item. Side bar: one card for each block of rows.
 - "Use in answer" puts a number in the answer box.
-- src/phone/controls.json is the one list of what each tab shows and where "Show me" points. A repair of a wrong target changes this file only.
 
 **Traps that cost time**
 - Start with `collectgarbage("setpause",110)`. Collect after every sixth loadfile and after each change. The heap never shrinks, so the peak counts: 229 MB at start, 355 MB after a second build, 1 GB after 40 different jobs.
@@ -220,15 +237,17 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 - PoB needs two changes for Lua 5.2. pack.py makes them: CompareBuySimilar.lua and dkjson.lua.
 - GitHub Pages cannot set the headers for shared memory. This engine needs none.
 
-### Step 30. The engine (Opus 5.6, High)
+### Step 30. The engine
 1. Do "Try it" in tools/phone/README.md first. Then the build writes the pack to dist/phone/ with gzip, with the licences beside it. Unpack with DecompressionStream.
 2. tools/phone/check.mjs runs every job of marking/ in WebAssembly, in shards of 40, and prints PHONE ENGINE READY. All shards run in the session, four at a time. tools/ci/check.sh runs two shards only, because the check on GitHub stops at 20 minutes.
 3. src/phone/worker.js and src/phone/bridge.lua, from tools/phone/sample/. Read the numbers of one worked question before and after, so that the move changes nothing.
 4. The panel for lesson 1.5 inside src/Question.tsx, behind "Use the phone panel".
-5. `npm run walk` gets PHONE=1: 390 by 844 with touch. It does lesson 1.5 with the panel.
+5. `npm run walk` gets PHONE=1: 390 by 844 with touch. It does lesson 1.5 with the panel, and it scrolls one long page of each tab to its end.
+6. The contract above, with the sample's tabs moved into it, and tools/phone/tab.mjs. Prove it: tab.mjs prints TAB READY for side, calcs, config, skills and items.
 Finish line: PHONE ENGINE READY, WALK READY with PHONE=1, LIVE, and lesson 1.5 can be done on the live site with no PoB. The page looks right at 390 by 844 in both themes: save pictures with SHOTS and look at them, because the new Calcs of the sample was checked in still pictures only.
 
-### Step 31. Side bar, Calcs, Configuration, Skills, import (Opus 5.6, High)
+### Step 31. Side bar, Calcs, Configuration, Skills, import
+Worker A: 1 and 2. Worker B: 3 and 5. Worker C: 4. Each one does 6 for its own tabs. The lead does 7.
 1. The side bar, with the strip of before, after and change for the numbers that the question asks.
 2. Calcs: every section that PoB shows, the search box, Socket Group, Active Skill, Skill Part and Calculation Mode, the minion switch, and the breakdown of each box. The sample has all but the minion switch.
 3. Configuration, with PoB's own help text: all options of content/options.json and content/ssf-options.json.
@@ -238,32 +257,34 @@ Finish line: PHONE ENGINE READY, WALK READY with PHONE=1, LIVE, and lesson 1.5 c
 7. Small repairs: the swap sheet cuts off its Change column at phone width (15 lessons), the menu takes three rows, the copy help says Ctrl+A, and the wiki licence line in the footer, README and SPEC (poedb says CC BY-NC-SA 3.0).
 Finish line: every lesson that needs only these tabs passes the phone walk. The estimate is 32 lessons and 437 of 705 questions. A lesson that needs a later tab says so on the card.
 
-### Step 32. Items (Opus 5.6, High)
+### Step 32. Items
+Worker A: 1, 2 and 4, in items.lua and tabs/Items.tsx. Worker B: 3, in bridge/craft.lua and tabs/Craft.tsx.
 1. Slots, item text, and PoB's own lines "Removing this item will give you".
 2. Wear, take off, undo, borrow from another build, PoB's list of uniques.
 3. The item window: base, prefix and suffix, tier and range, change one line, bench craft, quality.
 4. Two items side by side with their difference.
 Finish line: the estimate is 102 lessons and 634 questions, all passing the phone walk.
 
-### Step 33. Tree, Compare, case studies (Opus 5.6, High)
+### Step 33. Tree, Compare, case studies
+The lead does 0 first. Worker A: 1. Worker B: 2. Worker C: 3.
 0. When two routes to a tree point cost the same, the phone engine can take a different one from the PC (lessons 1.7, 6.1 and 6.2, six runs). The cause is likely the order of pairs() in Lua 5.2. Fix the order of node.linkedId in Classes/PassiveTree.lua, or name the route in the lesson's bridge call, until tools/phone/check.mjs has no difference.
 1. Tree: search, take and drop a point, cost in points, strongest nearby points, masteries. A list and a small map around the chosen point. The full tree stays on the PC.
 2. Compare: two builds, side bar numbers and items.
 3. The case studies and topic checks use the same card. Count their steps first, because the research did not.
 Finish line: all 141 lessons, the topic checks and the case studies pass the phone walk, or the card names what still needs the PC.
 
-### Step 34. Train mode (Opus 5.6, Medium)
+### Step 34. Train mode
 1. A web app manifest and a service worker that keep the site, all lessons and the engine. Show "Ready with no signal" only after every file is in the store.
 2. Ask for persistent storage.
 3. Answers for Claude wait in a list when there is no signal. One tap copies the oldest.
 4. Progress between phone and PC: one tap copies the backup code, one tap takes it in. The newer record wins for each lesson.
 Finish line: the phone walk does lesson 1.5 with the network off.
 
-### Step 35. Test learners (Sonnet 5.6, Medium)
-Seven test learners, 20 or 21 lessons each, in a browser at phone size with only the panel. They change nothing. Each fault goes in docs/phone-test-report.md as wrong, unclear or too hard, with the lesson and the step. This step may start subagents, like steps 19 and 28. CLAUDE.md names it.
+### Step 35. Test learners
+Seven phone-learner agents, 20 or 21 lessons each, three at a time at most. Each fault goes in docs/phone-test-report.md as wrong, unclear or too hard, with the lesson and the step. The lead joins the parts and pushes each one when its agent is done.
 Finish line: 141 lessons are in the report.
 
-### Step 36. Repair (Opus 5.6, Medium)
+### Step 36. Repair
 Every line of the report closed or under "Still open", one commit for each lesson or control.
 Finish line: LIVE, and "Next session" says that the phone version is finished.
 
