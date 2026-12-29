@@ -84,7 +84,13 @@
         "builds/ssf/ssf-92.xml"
        ]
       ],
-      "say": "These gloves have life, Dexterity and chaos resistance. They have nothing for minions."
+      "say": "Her old pair leaves with more life than this pair brings. All the lost damage is one implicit modifier. The chaos resistance is above the cap here.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Gloves",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt3.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt2.webp"
+      }
      },
      {
       "label": "None",
@@ -95,12 +101,30 @@
         "Gloves"
        ]
       ],
-      "say": "This is the whole worth of the slot. The minion rows fall only because of one line."
+      "say": "This is the whole worth of the slot. Its life line holds the most. The minion rows fall only because of one implicit modifier.",
+      "cause": {
+       "kind": "item",
+       "slot": "Gloves",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt2.webp"
+      }
      }
     ]
    }
   ],
-  "show": []
+  "show": [
+   {
+    "label": "Damage of all weapons",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   }
+  ]
  },
  "example": {
   "title": "Two pairs of gloves in level 95 numbers",
