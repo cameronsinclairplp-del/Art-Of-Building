@@ -106,6 +106,31 @@ A cause card answers “why did this number move?” on screen 2. It shows the t
 - The base type is the item without modifiers against the empty slot: its defences and its sockets. A ring has neither, so it has no such part. It shows the defences with no modifier. The text of the item in PoB shows more when a line adds armour or energy shield.
 - Under the base type, the card lists what it gives her as amounts, such as “Block Chance: 33%”. These are her numbers, with her passive tree. A shield can give resistance there, because some points work only with a shield.
 - A base type with sockets gets one fixed text: PoB keeps the gems of an empty slot, and the game does not.
+- When an item has the same line two times, such as “Has 1 Abyssal Socket”, the first of the two is read with the second one off. So the two bars add up.
+
+**A thing that comes on.** The rule of a bar has one more case. When the thing is on, or was there, at the start, a bar is a loss, as a share of that number. When it comes on, a bar is a gain with a plus, as a share of the number at the start. So a card always compares with the number that the tile compares with: “+71% from the start” on the tile of the Granite Flask, and “+71%” on its card. `comesOn` and `gainsOf` in shared/cause/item.js do this, and the kinds below use them.
+
+**The kind `line`** (gold lesson S4.2)
+- One item, when a control puts lines of it on or takes them off with `setLine`. The fields are those of `item`. The lesson file does not name the lines: the card finds them in the changes of the control, and marks them “This switch” or “New at this step”. The same card fits a craft with steps, on a `choose` or a `slide` control.
+- A bar is what that one line gives, on the item as it stands now. A line that is not on the item now is pale and has no bar.
+- The base type is a part only at the step where the item is new. Take a real base type at the start of a craft, not an empty slot.
+- Good `say`: “This line moves all three numbers: one more level, one more weapon, and stronger weapons.” It says what the bars show together. Bad: “This line is very strong.” It names no number, and the learner cannot check it.
+
+**The kind `swap`** (gold lesson S3.7)
+- A new item takes the place of an old one. `old` is the picture of the old item. The start option of the control must change nothing. An option that changes a belt and its jewels has a list of three causes: `Belt`, `Belt Abyssal Socket 1` and `Belt Abyssal Socket 2`.
+- The bar of a line that comes is a gain, read on the new item. The bar of a line that leaves is a loss, read on the old item before the swap. A line on both items has one bar: the new amount less the old one. Every bar is a share of the number before the swap.
+- Two lines of one resistance can pass the cap together. Each one alone then shows less than its worth, and `say` must tell it, as the ring of S3.7 does.
+- Good `say`: “The pool falls, because the chaos resistance of her old pair leaves.” The part with the largest bar says the same. Bad: “The new gloves are worse.” It gives no cause.
+
+**The kind `flask`** (gold lesson S4.8)
+- One flask, with a tick for “in use”. The card sets the tick itself. A normal flask has one part, its base type. A prefix or a suffix is a part of its own.
+- A bar is what the part adds while the flask is in use. Under it stands what she gets as an amount, such as “Armour: 2,535”. It can be more than the text of the flask, because her passive points work on it too.
+- Good `say`: “Her passive points and her golem make it larger than the text of the flask.” A script in the engine proved it. Bad: “Always use this flask.” That is advice, not a cause.
+
+**The kind `guardian`** (gold lesson S5.4)
+- The items of the change `guardian`, so the lesson file names none. With one item, each line is a part. With more, each item is a part, and the card quotes the lines of it that count. `pictures` has a picture for each item by its name, and “Animate Guardian” there is the picture of the card.
+- A bar is what the part gives to her numbers: the weapons, or her pool. What helps only the guardian stands in the grey rows, such as “Life of the guardian”.
+- Good `say`: “Two lines help the weapons. The stronger curse gives a little more than the 18% increased Damage.” Bad: “The staff makes the guardian strong.” The numbers on the tiles are not the guardian's.
 
 **The kind `group`** (gold lesson S0.5, and S1.3 for several gems on a slide)
 - `{"kind": "group"}` on a switch, a choice or a slide that takes gems out, puts them in, or swaps them. `gem` names the gem, or a list of gems. After a swap, it is the gem that comes in. `picture` is optional, because shared/cause/gems.js has the picture of every gem of the nine stages. A gem that is not in its table stops the build: read the address on poedb and add it there. `source` and `from` come together, and say where she gets the gem.
