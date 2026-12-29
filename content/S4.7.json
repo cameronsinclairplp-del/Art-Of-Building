@@ -20,6 +20,18 @@
     ]
    ]
   },
+  "a84": {
+   "do": [
+    [
+     "pool",
+     "Small Cluster Jewel",
+     84,
+     "Prefix",
+     "1 Added Passive Skill is Enduring Composure",
+     "affliction_armour"
+    ]
+   ]
+  },
   "b95": {
    "build": "builds/ssf/ssf-95.xml",
    "do": []
@@ -55,7 +67,7 @@
         "affliction_armour"
        ]
       ],
-      "say": "Only lines for the small passive skills can come. Enduring Composure cannot."
+      "say": "Only one notable can come, Second Skin. The other lines are for the small passive skills. Enduring Composure is not in the list."
      },
      {
       "label": "50",
@@ -69,7 +81,7 @@
         "affliction_armour"
        ]
       ],
-      "say": "The first notables can come now. Enduring Composure is still too high."
+      "say": "Four more notables open here. Enduring Composure is not one of them, because it needs a higher level."
      },
      {
       "label": "68",
@@ -83,7 +95,7 @@
         "affliction_armour"
        ]
       ],
-      "say": "Enduring Composure can come now on the type with armour. This is the cheapest level for it."
+      "say": "Enduring Composure opens here. Its weight is {a68.pool.weight}, and the whole list has {a68.pool.total}. This is the cheapest level for it."
      },
      {
       "label": "84",
@@ -97,7 +109,7 @@
         "affliction_armour"
        ]
       ],
-      "say": "More prefixes can come. So each one of them is a smaller part of the list."
+      "say": "Enduring Composure keeps its weight of {a84.pool.weight}, but the whole list now has {a84.pool.total}. So its chance is smaller. Most of the new prefixes are stronger tiers for the small passive skills."
      }
     ]
    }
@@ -474,7 +486,7 @@
   },
   {
    "number": "50",
-   "from": "PoB src/Data/ModJewelCluster.lua: the first notables come at item level 50"
+   "from": "PoB src/Data/ModJewelCluster.lua: four more notables come at item level 50"
   },
   {
    "number": "57",
