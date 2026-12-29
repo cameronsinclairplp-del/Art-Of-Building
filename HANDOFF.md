@@ -28,7 +28,7 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step W2: one frame for every card, the second step of "The causes of the SSF section" in docs/STEPS.md. The session goes on through steps W3 to W6 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
+Step W3: the new kinds of card, the third step of "The causes of the SSF section" in docs/STEPS.md. The session goes on through steps W4 to W6 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -38,13 +38,14 @@ Step W2: one frame for every card, the second step of "The causes of the SSF sec
 After step W6, this block is step 32 again: "Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers." It has the same settings and the same line.
 
 ## Where the step is
-Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Step W1 is done. Nothing of W2 is started. Lessons S0.2 and S1.1 have the item card already, from two repairs.
+Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Steps W1 and W2 are done. Six lessons show the cause of their numbers: S0.2, S0.4, S1.1, S2.1, S4.5 and S5.6.
 Step 32 comes after W6, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
 
 ## The causes of the SSF section
 - The plan is docs/plan/ssf-causes.md, and the steps are W1 to W6 at the end of docs/STEPS.md. The agents are in .claude/agents/: cause-worker and cause-reviewer on Opus, cause-learner on Sonnet. No step uses Fable.
 - The learner wants every diagram of the section to show which line, gem, point or setting moves which number. He wants it finished with no question to him.
-- 2 of 39 lessons pass the cause test: S0.2 and S1.1. The plan has one row for each of the other 37, with its kind of card and its step.
+- 6 of 39 lessons pass the cause test: S0.2, S0.4, S1.1, S2.1, S4.5 and S5.6. The plan has one row for each of the other 33, with its kind of card and its step. tools/site/causes.json is the waiting list, and `npm run check` prints it.
+- A card is three small parts: `cause` in the lesson file, tools/engine/cards/<kind>.lua for the engine and shared/cause/<kind>.js for the page. src/Cause.tsx draws every kind. docs/PATTERNS.md, "A cause card", has the contract. Only the kind `item` works after step W2.
 - The plan has ten decisions that are made, so that no step asks about them. Two were tested on 29/12/2026: five link colours pass the palette check, and "Quality: 20" on story items was a fault of tools/builds/lib.lua.
 - Step W1, on 29/12/2026: the story items of the nine stage builds have quality 0. The numbers of 21 lessons changed: S0.1 to S0.6, S1.1 to S1.5, S2.1 to S2.7, S3.1, S3.5 and S5.6. A script compared the order and the sign of every pair of numbers, before and after. No word that compares became wrong, and no right choice changed.
 
@@ -194,8 +195,7 @@ Nothing.
 - Lesson 7.2 leaves out a gem level, on a PC too. PoB gives a swapped gem level 20, and marking/ keeps the old level. Question 5, step 2 needs the words "Set its Level to 6."
 - Lesson 4.3, question 5 compares Arc with the level 92 build, but its card on a PC gives only the level 92 build. It needs a first run on builds/practice/arc.xml. The phone panel opens the Arc build already, through src/phone/controls/import.json.
 - Lesson 7.2, question 3: PoB shows the box "# of nearby Enemies" only after a Major God is chosen, and step 1 asks for the box first.
-- 37 of the 39 SSF lessons do not show the cause of their numbers yet. Steps W1 to W6 repair this, and docs/plan/ssf-causes.md has a row for each lesson. Topics 1 to 14 are not in that plan.
-- An item card does not read an enchantment, such as the anointment of an amulet. Of the stage builds, only builds/ssf/ssf-92.xml has one. Step W2 adds it.
+- 33 of the 39 SSF lessons do not show the cause of their numbers yet. Steps W3 to W6 repair this, and docs/plan/ssf-causes.md has a row for each lesson. Topics 1 to 14 are not in that plan.
 No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
@@ -448,3 +448,9 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 29/12/2026, step W1: tools/builds/lib.lua marks an item with `quality = 0`, and a second NormaliseQuality leaves it at 0. The normal items and flasks of a story stage get quality 0 too, because a white item from the ground has none. The 14 practice builds did not change.
 - 29/12/2026, step W1: "Edit..." in PoB keeps the quality of an item, and a paste raises it to 20. So a change of one line, a base type or a catalyst in tools/engine/engine.lua now keeps the quality, and `equip`, `unique` and `borrow` raise it as PoB does. No lesson about a practice build changed.
 - 29/12/2026, step W1: lessons S3.2 (question 3) and S3.3 (question 1) have a step that sets Socket Group to the group with Animate Weapon. The build ssf-95 still opens on the group with Raise Zombie, because it comes from its source like that.
+- 29/12/2026, step W2: each kind of card has its own engine file in tools/engine/cards/, in place of marked places in engine.lua and answers.lua. So a new kind leaves every earlier result as it is, and three workers never change the same lines. The reading is `["card", kind, ...]`, the last step of a run, and it takes the place of `["item", slot]`.
+- 29/12/2026, step W2: a card run holds its first reading in full and each other one as what differs. A card can name every row of PoB's side bar, for her and for one minion. An enchantment is a part of an item card now.
+- 29/12/2026, step W2: no card is open before he moves a control. After that, the card of the control that he touched last is open. “Why?” opens another card when the open one has no bar for that number.
+- 29/12/2026, step W2: a cause can have `leaveOut`, the numbers that its grey rows may not show. The Sapphire Ring of S2.1 uses it for Cold Max Hit, because that number is the answer of question 2.
+- 29/12/2026, step W2: the gate and the walk are stronger. The gate stops a lesson off the waiting list when an option moves a shown number and no part of a card has a bar for it, in every position of the diagram. It breaks eight copies of S1.1 to prove it. The walk presses every “Why?” and every small button, and looks at each card at 390 pixels too. No check is weaker.
+- 29/12/2026, step W2: the pictures of S0.2 and S1.1 before and after are the same to the eye. A script found only text that moved by less than one pixel, in the line under the name of the item.
