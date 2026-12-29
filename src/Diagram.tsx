@@ -18,7 +18,7 @@ const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string})
 type Link = {on: boolean; focus: number; pick: (i: number) => void};
 const Why = ({link, i, label}: {link: Link; i: number; label: string}) => <button type="button" className="cause" aria-pressed={link.focus === i} aria-label={`Why did ${label.replaceAll('**', '')} move?`} onClick={() => link.pick(link.focus === i ? -1 : i)}>Why?</button>;
 function Tiles({d, at, before, from = 0, link}: {d: D; at: string; before: string; from?: number; link?: Link}) {
-  return <div className={`tiles${link ? ' link' : ''}${link && d.show.length - from > 3 ? ' many' : ''}`}>{d.show.map((s, i) => {
+  return <div className={`tiles${link ? ' link' : ''}${link && d.show.length - from > 3 ? ' many' : ''}`} style={link ? {'--t': Math.min(3, d.show.length - from), '--w': d.show.length - from === 4 ? 2 : 3} as CSSProperties : undefined}>{d.show.map((s, i) => {
     if (i < from) return null;
     const v = d.states[at].v[i], was = d.states[before].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
     return <div className={`tile${link ? ` l${i}` : ''}${link?.focus === i ? ' lit' : ''}`} key={i}><span>{link ? <><i className="dot" /><span><Rich>{s.label}</Rich></span></> : <Rich>{s.label}</Rich>}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={was} than={d.compare === 'last' ? ' with your last move' : ' from the start'} />
