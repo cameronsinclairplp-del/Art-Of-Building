@@ -23,4 +23,4 @@ Nothing is lost, because each finished piece is already pushed. Start a new sess
 ## When something on the site is wrong
 Start a session on any model and say what is wrong. It repairs that one thing and changes nothing else.
 
-Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC 3.0. This project is not affiliated with Grinding Gear Games.
+Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC-SA 3.0. This project is not affiliated with Grinding Gear Games.

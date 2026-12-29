@@ -56,7 +56,7 @@ export function Copy({label, text, variant = 'secondary', done = 'Copied.', isDi
   const copy = async () => {
     let t = '';
     try { t = await text(); } catch { say('This did not load. Reload the page and try again.'); return; }
-    try { await navigator.clipboard.writeText(t); setManual(''); say(done); } catch { setManual(t); say('Click the text, press Ctrl+A, then Ctrl+C.'); }
+    try { await navigator.clipboard.writeText(t); setManual(''); say(done); } catch { setManual(t); say(matchMedia('(pointer: coarse)').matches ? 'Hold a finger on the text, tap “Select All”, then “Copy”.' : 'Click the text, press Ctrl+A, then Ctrl+C.'); }
   };
   return <div className="copy">
     <Button label={label} variant={variant} onClick={copy} isDisabled={isDisabled} />

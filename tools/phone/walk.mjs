@@ -1,5 +1,6 @@
 // PHONE=1 npm run walk: does lessons with the phone panel, as the learner does on his phone: 390 by 844, with touch and no PoB.
 // For each question it taps "Show me" at every step, makes the changes of the lesson's runs with the controls that "Show me" reached, and compares the numbers at the top with marking/.
+import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT, json} from '../site/files.mjs';
 import {look} from '../site/look.mjs';
@@ -20,7 +21,20 @@ export async function phone({browser, SITE, shots, problem, ids}) {
   for (const id of want) if (!ready.includes(id)) problem(`${id} is not in src/phone/ready.json`);
   const jobs = want.filter(id => ready.includes(id)).flatMap((id, i) => ['light', 'dark'].map(scheme => [id, scheme, i === 0 && !process.env.FAST]));
   await Promise.all([0, 1].map(async () => { while (jobs.length) await lesson(...jobs.shift()); }));
+  if (!ids.length) await sheets();
   return want.length;
+
+  /** The swap sheet of every lesson that has one shows its Change column, and the menu is one row. */
+  async function sheets() {
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}), page = await ctx.newPage(); let n = 0;
+    for (const f of readdirSync(join(ROOT, 'content')).filter(f => /^S?\d+\.\d+\.json$/.test(f)).filter(f => json(join(ROOT, 'content', f)).diagram.view === 'sheet')) {
+      const id = f.slice(0, -5); n++; await page.goto(`${SITE}#/lesson/${id}/2`); await page.locator('.sheet table').waitFor();
+      for (const p of await page.evaluate(look, '.page')) problem(`${id} swap sheet: ${p}`);
+      const [last, menu] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('.sheet td, .sheet thead th')].map(e => e.getBoundingClientRect().right)), document.querySelector('.head').offsetHeight]);
+      if (last > 390) problem(`${id}: the swap sheet runs out of the screen`); if (menu > 80) problem(`${id}: the menu has more than one row, ${menu} pixels`);
+    }
+    console.log(`swap sheets: ${n} lessons`); await ctx.close();
+  }
 
   async function lesson(id, scheme, first) {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1}), page = await ctx.newPage(), who = `${id} phone ${scheme}`, t0 = Date.now();

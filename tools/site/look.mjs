@@ -11,7 +11,7 @@ export const look = async (root = 'body') => {
   while (walker.nextNode()) {
     const n = walker.currentNode, e = n.parentElement; if (!n.data.trim() || !e.checkVisibility({opacityProperty: true, visibilityProperty: true}) || e.closest('[disabled],[aria-disabled=true],script,style')) continue;
     // A text that is scrolled out of the panel's page is not on the screen.
-    const view = e.closest('.p-view, .p-tabs, .p-over section'); if (view) { const v = view.getBoundingClientRect(), t = e.getBoundingClientRect(); if (t.bottom > v.bottom + 1 || t.top < v.top - 1 || t.right > v.right + 1 && view.matches('.p-tabs') || e.closest('.p-wide')) continue; }
+    const view = e.closest('.p-view, .p-tabs, .p-over section, .head nav'); if (view) { const v = view.getBoundingClientRect(), t = e.getBoundingClientRect(); if (t.bottom > v.bottom + 1 || t.top < v.top - 1 || (t.right > v.right + 1 || t.left < v.left - 1) && view.matches('.p-tabs, .head nav') || e.closest('.p-wide')) continue; }
     const range = document.createRange(); range.selectNodeContents(n); const r = range.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || e.getBoundingClientRect().width < 2) continue;
     const layers = []; for (let p = e; p; p = p.parentElement) { const b = rgb(getComputedStyle(p).backgroundColor); if (b[3] > 0) { layers.push(b); if (b[3] > .99) break; } }
     let bg = [255, 255, 255]; for (const l of layers.reverse()) bg = bg.map((v, i) => v * (1 - l[3]) + l[i] * l[3]);

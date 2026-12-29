@@ -179,7 +179,7 @@ Use /map-folder on src/Modules and src/Classes. Leave out src/Data and src/TreeD
 <sources_and_pictures>
 Use sources in this order: PoB's code, poedb.tw, then poe.ninja for what players use and pay. The builds pages of poe.ninja do not open in a cloud session, so use builds/cases/ladder.md for them. poewiki.net blocks automatic readers. Leave its check alone: link to the wiki page for him to read, and take the fact from PoB or poedb. List the sources in each lesson.
 Show the picture of every item, gem, keystone and currency that a lesson names. Link to pictures and keep them out of the repo. These hosts work from GitHub Pages: web.poecdn.com, cdn.poedb.tw, and direct www.poewiki.net/images/ paths. Give each picture alt text, and a box with the name if it does not load.
-Footer: "Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC 3.0. This site is not affiliated with Grinding Gear Games."
+Footer: "Game art belongs to Grinding Gear Games. Wiki content is CC BY-NC-SA 3.0. This site is not affiliated with Grinding Gear Games."
 </sources_and_pictures>
 
 <design>
