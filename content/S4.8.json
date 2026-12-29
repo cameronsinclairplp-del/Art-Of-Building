@@ -89,9 +89,14 @@
         "Flask 3"
        ]
       ],
-      "say": "She suppresses some spell damage. The pool rises a little."
+      "say": "She suppresses some spell damage, so the pool rises a little."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "flask",
+     "slot": "Flask 3",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/phaseflask01.webp"
+    }
    },
    {
     "kind": "switch",
@@ -110,9 +115,14 @@
         "Flask 4"
        ]
       ],
-      "say": "A white flask alone gives a large part of her Armour. The pool rises too."
+      "say": "A white flask gives a large part of her Armour. Her passive points and her golem make it larger than the text of the flask."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "flask",
+     "slot": "Flask 4",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/granite.webp"
+    }
    },
    {
     "kind": "switch",
@@ -133,7 +143,12 @@
       ],
       "say": "She moves faster. Speed is no part of the pool."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "flask",
+     "slot": "Flask 5",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/sprint.webp"
+    }
    }
   ],
   "show": [
