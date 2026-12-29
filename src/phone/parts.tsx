@@ -10,7 +10,7 @@ export type Over = {lines: string[]; title?: string; foot?: {label: string; out?
 export type Go = {open: (p: Page) => void; back: () => void; use: (label: string, value: string) => void; over: (o: Over) => void; toast: (t: string) => void};
 /** A name that a step can use, and where it stands. at is the data-at of its element. A place on a page has that page. */
 export type Place = {name: string; at: string; page?: Page};
-export type Tab = {name: string; Home: FC<{go: Go}>; Page: FC<{go: Go; page: Page}>; places: () => Promise<Place[]>};
+export type Tab = {name: string; Home: FC<{go: Go}>; Page: FC<{go: Go; page: Page}>; places: () => Promise<Place[]>; /** Takes an old search away, because it can hide the place of "Show me". */ clear?: () => boolean};
 
 const COLOURS: Record<string, string> = {0: '#a9a9b3', 1: '#ff6b6b', 2: '#33ff33', 3: '#8f8fff', 4: '#ffff00', 5: '#dd66ff', 6: '#00ffff', 7: '#e6e6e6', 8: '#a9a9b3', 9: '#a9a9b3'};
 /** Some of PoB's colours are too dark to read at this size, so they get white until their contrast on a card is 5.4. */
@@ -53,13 +53,16 @@ export const Tick = ({on, label, onClick}: {on: boolean; label: string; onClick:
 /** keys: PoB's own names for the choices, for the tests. */
 export const Choose = ({label, at, list, keys, onChange}: {label: string; at: number; list: string[]; keys?: string[]; onChange: (i: number) => void}) => <select aria-label={label} value={at} onChange={e => onChange(Number(e.target.value))}>{list.map((l, i) => <option key={i} value={i} data-key={keys?.[i]}>{l}</option>)}</select>;
 /** A number that he types. It goes to PoB when he leaves the box, presses Enter, or stops typing. */
-export function NumberBox({label, value, hold, onChange}: {label: string; value?: number; hold?: number; onChange: (n: number | null) => void}) {
-  const [typed, setTyped] = useState<string | null>(null), t = useRef(0), sent = useRef<string | null>(null), now = value === undefined || value === null ? '' : String(value);
-  const done = (s: string | null) => { clearTimeout(t.current); if (s === null || s === sent.current) return; sent.current = s; if (s !== now && (s.trim() === '' || !Number.isNaN(Number(s)))) onChange(s.trim() === '' ? null : Number(s)); };
+export function NumberBox({label, value, hold, onChange}: {label: string; value?: number; hold?: number; onChange: (n: number | null) => unknown}) {
+  const [typed, setTyped] = useState<string | null>(null), t = useRef(0), sent = useRef<string | null>(null), now = value === undefined || value === null ? '' : String(value), live = useRef(now), el = useRef<HTMLInputElement>(null); live.current = now;
+  // PoB can cut or refuse a number, and then the box must show the one that PoB uses.
+  const settle = (s: string) => setTimeout(() => { if (sent.current === s && (el.current !== document.activeElement || Number(s) !== Number(live.current))) { sent.current = null; setTyped(null); } }, 500);
+  const done = (s: string | null) => { clearTimeout(t.current); if (s === null || s === sent.current) return; sent.current = s; if (s !== now && (s.trim() === '' || !Number.isNaN(Number(s)))) void Promise.resolve(onChange(s.trim() === '' ? null : Number(s))).finally(() => settle(s)); };
   // A button takes no focus on an iPhone, so the box can go away while a number still waits.
   const last = useRef(() => {}); last.current = () => done(typed); useEffect(() => () => last.current(), []);
   useEffect(() => { setTyped(null); sent.current = null; }, [now]);
-  return <input type="number" step="any" aria-label={label} value={typed ?? now} placeholder={String(hold ?? '')} onChange={e => { const s = e.target.value; setTyped(s); sent.current = null; clearTimeout(t.current); if (!e.target.validity.badInput) t.current = window.setTimeout(() => done(s), 900); }} onBlur={() => done(typed)} onKeyDown={e => { if (e.key === 'Enter') { done(typed); e.currentTarget.blur(); } }} />;
+  // An empty box waits until he leaves it: he can still be typing.
+  return <input ref={el} type="number" step="any" aria-label={label} value={typed ?? now} placeholder={String(hold ?? '')} onChange={e => { const s = e.target.value; setTyped(s); sent.current = null; clearTimeout(t.current); if (s.trim() && !e.target.validity.badInput) t.current = window.setTimeout(() => done(s), 900); }} onBlur={() => done(typed)} onKeyDown={e => { if (e.key === 'Enter') { done(typed); e.currentTarget.blur(); } }} />;
 }
 /** What stands on the page while PoB answers, or when it cannot. */
 export const Wait = ({error}: {error?: string}) => error ? <p className="p-bad">PoB said: {error.slice(0, 300)}</p> : <p className="p-lead" role="status">Path of Building works…</p>;

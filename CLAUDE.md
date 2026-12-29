@@ -43,4 +43,5 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `PHONE=1 npm run walk -- 1.5`: does lessons with the phone panel, at 390 by 844 with touch (every lesson of src/phone/ready.json without a name). It must print WALK READY. `PLACES=1` prints where each "Show me" goes, `FAST=1` leaves out the scroll test
 - `node tools/phone/check.mjs`: every run of marking/ in the phone engine. It must print PHONE ENGINE READY. It keeps each result, so only the first time is long
 - `node tools/phone/tab.mjs calcs`: the test of one tab of the phone panel. It must print TAB READY
+- `node tools/phone/places.mjs 1.5 4.9`: prints where "Show me" goes at each step of these lessons, with no browser, about 20 seconds for each one
 - `npm run dev`, `npm run build`

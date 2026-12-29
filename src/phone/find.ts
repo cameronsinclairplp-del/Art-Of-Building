@@ -56,7 +56,7 @@ export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>
   for (const [n, step] of job.steps.slice(0, i + 1).map(inPanel).entries()) {
     let text = step, found = false;
     if (isImport(step)) {
-      const named = CONTROLS.import.steps[step]?.toLowerCase(), code = job.opens?.find(b => b.label.toLowerCase() === named)?.code ?? buildOf(step, job), cut = /^.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/.exec(step)!; text = step.slice(cut[0].length);
+      const code = buildOf(step, job), cut = /^.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/.exec(step)!; text = step.slice(cut[0].length);
       now = {import: code, rest: text}; if (n === i) return now; control = setting = undefined; if (!text) continue;
     }
     // Two tabs can name a place for one step: a box that PoB shows only after a change, and the control that makes the change.
@@ -69,6 +69,7 @@ export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>
       const top = plain(strip(), part);
       if (says) hit = (says === 'side' && top) || await look(says) || (says === 'side' ? undefined : {tab: says, at: `tab:${says}`});
       else if (/^Type\b/.test(part) && !/\bthe box\b/i.test(part) && control?.at.startsWith('gem:')) hit = control; // "Click the name Arc. Type Spark, and choose it."
+      else if (/\b(in its row|the gem again)\b/i.test(part) && control?.at.startsWith('gem:')) hit = control; // "Remove the tick in its row, under Enabled."
       else if (DOES.test(part)) {
         // The tab where he is comes first, and then the tabs that he can change.
         if (/\bthe box\b/i.test(part) && setting && !quoted(tab ? await places(tab) : [], part)) hit = setting;

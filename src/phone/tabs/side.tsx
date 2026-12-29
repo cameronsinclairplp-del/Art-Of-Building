@@ -4,7 +4,7 @@ import {Area, bare, change, Choose, Col, Lead, Line, NumberBox, NumberPage, Pane
 
 /** PoB's boxes for the skill. The side bar and Calcs both have them. call is the function of the bridge that changes a box. */
 export const Boxes = ({go, boxes, call, at}: {go: Go; boxes: Box[]; call: string; at: (b: Box) => string}) => <>{boxes.map(b => {
-  const set = (v: unknown) => void change(go, call, b.name, v);
+  const set = (v: unknown) => change(go, call, b.name, v);
   return <label key={b.name} data-at={at(b)}>{b.label}{b.type === 'list' ? b.on ? <Choose label={b.label} list={b.list} keys={b.keys} at={b.at - 1} onChange={i => set(i + 1)} /> : <strong>{b.list[b.at - 1]}</strong> : b.type === 'number' ? <NumberBox label={b.label} value={b.value} onChange={set} /> : <Tick label={b.label} on={b.value} onClick={() => set(!b.value)} />}</label>;
 })}</>;
 
@@ -33,7 +33,7 @@ export const side: Tab = {
   Home: ({go}) => {
     const s = useBar(); if (!s) return null;
     const rows = rowsOf(s);
-    return <><Pane><div className="p-opt" data-at="level"><span>Level</span><NumberBox label="Level" value={s.level} onChange={n => { if (n !== null) void change(go, 'level', n); }} /></div>
+    return <><Pane><div className="p-opt" data-at="level"><span>Level</span><NumberBox label="Level" value={s.level} onChange={n => n === null ? undefined : change(go, 'level', n)} /></div>
         <Line name="Class" value={s.class} at="class" /><Line name="Ascendancy class" value={[s.ascendancy, s.second].filter(Boolean).join(', ')} at="ascendancy" /><Line name="Points used" value={s.points.replace(/(\d)\s+(\d)/, '$1, $2')} at="points" /></Pane>
       <div className="p-picks"><div style={{paddingTop: 12}}><Boxes go={go} boxes={s.main} call="main" at={b => `main:${b.name}`} /></div></div>
       {blocksOf(s).map((b, i) => <div key={i}>{b.head && <div data-at={`side:${b.head}`}><Area>{b.head}</Area></div>}{b.rows.length > 0 && <Pane>{b.rows.map((r, j) => <Line key={j} name={<Col t={r.label} />} value={r.text} at={`side:${r.name}`} onClick={r.opens ? () => go.open(page(rows, r)) : undefined} />)}</Pane>}</div>)}

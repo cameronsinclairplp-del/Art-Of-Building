@@ -3,12 +3,12 @@ import {Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState} fro
 import './phone.css';
 import {isOwn, load, restart, useEngine, watch} from './engine';
 import {target, type Target} from './find';
-import {forPhone, goStep, panel, putAnswer, setPanel, showStep, startOf, stepOf, usePanel, type Mode} from './panel';
+import {due, forPhone, goStep, panel, putAnswer, setPanel, showStep, startOf, stepOf, usePanel, type Mode} from './panel';
 import {OverTile, type Go, type Over, type Page} from './parts';
 import {TABS, type TabId} from './tabs';
 
 type Open = Page & {top?: number};
-let asked = 0; // the last import that the panel did. It stays when the card and the panel go away.
+let asked = 0, shown = 0; // the last import and the last "Show me" that the panel did. They stay when the card and the panel go away.
 const MODES: [Mode, string][] = [['lesson', 'Lesson'], ['half', 'Half and half'], ['pob', 'Path of Building']];
 const showAnswer = () => { if (panel().mode === 'pob') setPanel({mode: 'half'}); requestAnimationFrame(() => document.querySelector('[data-answer]')?.scrollIntoView({block: 'start'})); };
 
@@ -20,7 +20,7 @@ function Now() {
   const p = usePanel(), job = p.job; if (!job?.steps.length) return null;
   const i = stepOf(p), last = i === job.steps.length - 1;
   return <div className="p-now"><button type="button" aria-label="Step before" disabled={!i} onClick={() => goStep(i - 1)}>‹</button>
-    <button type="button" className="p-say" onClick={() => showStep(i)}><small>{job.title}, step {i + 1} of {job.steps.length}</small>{forPhone(job.steps[i])}</button>
+    <button type="button" className="p-say" onClick={() => showStep(i)}><small>{job.title}, step {i + 1} of {job.steps.length}</small>{forPhone(job.steps[i]).replace(/\[([^\]]*)\]\(http[^)]*\)/g, '$1')}</button>
     {last ? <button type="button" className="p-ans" onClick={job.last ? () => setPanel({mode: 'lesson'}) : showAnswer}>{job.last ?? 'Answer'}</button> : <button type="button" aria-label="Next step" onClick={() => goStep(i + 1)}>›</button>}</div>;
 }
 /** The numbers that the question names, three or four. After a change, the number before it and the change stand below. */
@@ -30,14 +30,14 @@ function Strip({use}: {use: Go['use']}) {
 }
 function Boot() {
   const e = useEngine(), p = usePanel(), pct = Math.round(e.part * 100);
-  if (e.phase === 'dead') return <div className="p-boot"><p><strong>Path of Building stopped on this device.</strong></p><p>Close other tabs and apps first. Then start it again.</p><button type="button" className="p-go" onClick={() => void (e.build ? restart() : p.job && load(p.job.code).catch(() => {}))}>Start it again</button><p className="p-lead">What it said: {e.why.slice(0, 300)}</p></div>;
+  if (e.phase === 'dead') return <div className="p-boot"><p><strong>Path of Building stopped on this device.</strong></p><p>Close other tabs and apps first. Then start it again.</p><button type="button" className="p-go" onClick={() => void (e.build ? restart() : p.job && load(startOf(p.job)).catch(() => {}))}>Start it again</button><p className="p-lead">What it said: {e.why.slice(0, 300)}</p></div>;
   return <div className="p-boot" role="status"><p><strong>{e.phase === 'starting' ? 'Starting Path of Building' : e.phase === 'ready' ? 'Opening the build' : 'Fetching Path of Building'}</strong></p>
     <div className="p-bar"><i style={{width: `${pct}%`}} /></div><p className="p-lead">{e.phase === 'starting' ? 'This is the slow part. Keep this page in front.' : 'It is about 6 MB, and your phone keeps it. Keep this page in front.'}</p>
     {e.crashed > 1 && <p className="p-bad">Last time it did not finish. Close other tabs and apps first.</p>}</div>;
 }
 
 export default function Panel() {
-  const p = usePanel(), e = useEngine(), job = p.job, [tab, setTab] = useState<TabId>('side'), [pages, setPages] = useState<Open[]>([]), [over, setOver] = useState<Over | null>(null), [said, say] = useState('');
+  const p = usePanel(), e = useEngine(), job = p.job, [tab, setTab] = useState<TabId>('side'), [pages, setPages] = useState<Open[]>([]), [over, setOver] = useState<Over | null>(null), [said, say] = useState(''), [cleared, setCleared] = useState(0);
   const view = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), tops = useRef<Partial<Record<TabId, number>>>({}), timer = useRef(0);
   const page = pages.at(-1), up = pages.at(-2)?.title ?? TABS[tab].name, on = Boolean(job);
   const toast = useCallback((t: string) => { say(t); clearTimeout(timer.current); timer.current = window.setTimeout(() => say(''), 2600); }, []);
@@ -53,17 +53,17 @@ export default function Panel() {
   useEffect(() => { if (job && !e.build && e.phase === 'off') void doImport(startOf(job)); }, [job, e.build, e.phase, doImport]);
   // The numbers that the question names stay in sight.
   useEffect(() => { if (job) void watch([...job.steps, job.asks ?? '']); }, [job]);
-  const shown = useRef(0), turn = useRef(0), ring = useRef(0);
-  useEffect(() => { if (p.ask.import !== asked && job) { asked = p.ask.import; if (e.build) void doImport(startOf(job)); } }, [p.ask.import, job, doImport, e.build]);
+  const turn = useRef(0), ring = useRef(0);
+  useEffect(() => { if (p.ask.import !== asked && job) { asked = p.ask.import; if (e.build) void doImport(due(job, stepOf(panel()))[0]); } }, [p.ask.import, job, doImport, e.build]);
   // "Show me" goes to the tab and the page, and puts a yellow ring on the place. While PoB starts, it waits.
   useEffect(() => {
-    if (!p.show.n || p.show.n === shown.current || e.phase !== 'ready' || !job || !e.side) return;
-    shown.current = p.show.n; const mine = ++turn.current, late = () => turn.current !== mine; // a newer tap wins
+    if (!p.show.n || p.show.n === shown || e.phase !== 'ready' || !job || !e.side) return;
+    shown = p.show.n; const mine = ++turn.current, late = () => turn.current !== mine; // a newer tap wins
     const go = (t: Target) => {
       if (late()) return;
       setOver(null);
       if ('import' in t) { void doImport(t.import).then(ok => { if (!ok || late()) return; toast('The build is open.'); if (t.rest) void target({...job, steps: [t.rest]}, 0).then(go); }); return; }
-      if (t.tab) { setTab(t.tab); setPages(t.page ? [t.page] : []); }
+      if (t.tab) { if (TABS[t.tab].clear?.()) setCleared(n => n + 1); setTab(t.tab); setPages(t.page ? [t.page] : []); }
       const t0 = performance.now(), seek = () => {
         if (late()) return;
         const el = [...(box.current?.querySelectorAll<HTMLElement>('[data-at]') ?? [])].find(x => x.dataset.at === t.at && x.offsetParent);
@@ -81,16 +81,16 @@ export default function Panel() {
   useEffect(() => say(''), [p.mode, over, job]); // an old message must not lie over the next screen
   if (!on) return null;
 
-  const T = TABS[tab], ready = e.side && (e.phase === 'ready' || e.phase === 'off'), other = ready && e.build !== job!.code && !job!.opens?.some(b => b.code === e.build);
+  const T = TABS[tab], ready = e.side && (e.phase === 'ready' || e.phase === 'off'), other = ready && !due(job!, stepOf(p)).includes(e.build ?? '');
   return <>
     <section className="pob" ref={box} data-build={e.build ?? ''} aria-label="Path of Building" hidden={p.mode === 'lesson'} onKeyDown={x => { if (x.key === 'Escape') { if (over) setOver(null); else if (pages.length) go.back(); } }}>
       {p.mode === 'pob' && <Now />}
       <button type="button" className="p-shut" onClick={() => setPanel({mode: 'lesson'})}>Close the panel</button>
       {ready && <Strip use={go.use} />}
-      {other && <div className="p-other"><p>{isOwn(e.build) ? 'This is your own build. The question uses another one.' : 'This question uses another build.'}</p><button type="button" className="p-go" onClick={() => void doImport(startOf(job!))}>Import it</button></div>}
+      {other && <div className="p-other"><p>{isOwn(e.build) ? 'This is your own build. The question uses another one.' : 'This question uses another build.'}</p><button type="button" className="p-go" onClick={() => void doImport(due(job!, stepOf(p))[0])}>Import it</button></div>}
       <div className={page ? 'p-tabs in' : 'p-tabs'} role="tablist" aria-label="Path of Building">{(Object.keys(TABS) as TabId[]).map(t => <button type="button" role="tab" key={t} data-at={`tab:${t}`} aria-selected={t === tab} disabled={!ready} onClick={() => goTab(t)}>{TABS[t].name}</button>)}</div>
       {ready && page && <header className="p-head"><button type="button" className="p-back" onClick={go.back}>{up}</button><h2>{page.title}</h2></header>}
-      <div className="p-view" ref={view} tabIndex={-1}><div>{!ready ? <Boot /> : <Fragment key={`${e.build} ${tab} ${page?.id ?? ''}`}>{page ? <T.Page go={go} page={page} /> : <T.Home go={go} />}</Fragment>}</div></div>
+      <div className="p-view" ref={view} tabIndex={-1}><div>{!ready ? <Boot /> : <Fragment key={`${e.build} ${tab} ${page?.id ?? ''} ${cleared}`}>{page ? <T.Page go={go} page={page} /> : <T.Home go={go} />}</Fragment>}</div></div>
       {over && <OverTile o={over} shut={() => setOver(null)} />}
     </section>
     <div className="p-modes" role="group" aria-label="Screen">{MODES.map(([m, name]) => <button type="button" key={m} aria-pressed={p.mode === m} onClick={() => setMode(m)}>{name}</button>)}</div>

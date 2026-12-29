@@ -38,7 +38,7 @@ function Setting({o, go}: {o: Option | Mods; go: Go}) {
     return <div className="p-opt" data-at={place}><span>{name}</span><Tick on={Boolean(now)} label={name} onClick={() => put(go, place, !now, 'mods', o.at, !now)} />
       <TextBox label={`Lines of ${name}`} value={o.text} onChange={t => void change(go, 'type', o.at, t)} />
       {o.any && <p className={o.bad.length ? 'p-bad' : 'p-foot'} style={{...whole, margin: '0 0 8px'}}>{o.bad.length ? <>PoB cannot read {o.bad.length === 1 ? 'this line' : 'these lines'}: {o.bad.map((l, i) => <span key={i} style={{display: 'block'}}><Col t={l} /></span>)}</> : 'PoB can read every line.'}</p>}</div>; }
-  const set = (v: unknown) => void change(go, 'set', o.var, v), pick = (v: unknown) => put(go, place, v, 'set', o.var, v), at = o.list?.findIndex(l => l.v === now) ?? -1;
+  const set = (v: unknown) => change(go, 'set', o.var, v), pick = (v: unknown) => put(go, place, v, 'set', o.var, v), at = o.list?.findIndex(l => l.v === now) ?? -1;
   const help = () => o.each ? go.open({id: CHOICES + o.var, title: o.label}) : void read(go, 'help', [o.var], {title: o.label});
   return <div className="p-opt" data-at={place} style={edge(o)}>{o.tip ? <button type="button" className="p-help" onClick={help}>{o.label}<i aria-hidden="true">?</i></button> : <span>{o.label}</span>}
     {o.off ? <b>{o.list ? o.list[at]?.t : String(o.value ?? o.hold ?? '')}</b>
@@ -79,6 +79,7 @@ function Choices({name, go}: {name: string; go: Go}) {
 
 let words = '';
 export const config: Tab = {
+  clear: () => { const had = Boolean(words); words = ''; return had; },
   name: 'Config',
   Home: ({go}) => {
     const {data, error} = useAsk<Section[]>('config'), [q, setQ] = useState(words); if (!data) return <Wait error={error} />;

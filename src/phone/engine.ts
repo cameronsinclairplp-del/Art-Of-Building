@@ -47,7 +47,7 @@ function boot(): Promise<void> {
     else if (m.kind === 'note') console.warn('PoB: ' + m.s);
     else if (m.kind === 'answer') { const w = wait.get(m.id); if (!w) return; wait.delete(m.id); if (m.error) w[1](m.broken ? new Broken(m.error) : new Error(m.error)); else w[0](m.ok as never); }
   };
-  return send('start', [pack]).then(() => { count(0); put({crashed: 0}); }, e => { put({phase: 'dead', why: String(e.message)}); throw e; });
+  return send('start', [pack]).then(() => { count(0); put({crashed: 0}); }, e => { const why = String(e.message); end(why); put({phase: 'dead', why}); throw e; });
 }
 /** The codes that he pasted, by the name that the panel gives them. */
 const own = new Map<string, string>();

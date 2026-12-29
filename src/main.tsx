@@ -29,7 +29,7 @@ function App() {
   useEffect(() => { document.documentElement.style.colorScheme = s.mode === 'system' ? 'light dark' : s.mode; }, [s.mode]);
   useEffect(() => { if (!page) document.title = 'Art of Building'; }, [page]);
   // On a phone the menu is one row that he moves with a finger, and the page that he reads stands in it. The colours are at the foot.
-  const phone = usePhone(), menu = useRef<HTMLElement>(null), colours = <SegmentedControl size="sm" label="Colours" value={s.mode} onChange={m => set(() => ({mode: m as State['mode']}))}><SegmentedControlItem value="system" label="Auto" /><SegmentedControlItem value="light" label="Light" /><SegmentedControlItem value="dark" label="Dark" /></SegmentedControl>;
+  const phone = usePhone(), menu = useRef<HTMLElement>(null), colours = <SegmentedControl size={phone ? 'lg' : 'sm'} label="Colours" value={s.mode} onChange={m => set(() => ({mode: m as State['mode']}))}><SegmentedControlItem value="system" label="Auto" /><SegmentedControlItem value="light" label="Light" /><SegmentedControlItem value="dark" label="Dark" /></SegmentedControl>;
   useEffect(() => { const n = menu.current, a = n?.querySelector<HTMLElement>('[aria-current]'); if (n && a) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }, [page, phone]);
   return <Theme theme={themes[topic]} mode={s.mode}><div className="page">
     <header className="wrap head"><nav aria-label="Pages" ref={menu}>{PAGES.map(([p, name]) => <a key={p} href={`#/${p}`} aria-current={p === page || (p === 'cases' && page === 'case') || (p === 'checks' && page === 'check') || (p === 'exams' && page === 'exam') ? 'page' : undefined}>{name}</a>)}</nav>

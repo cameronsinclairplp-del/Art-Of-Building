@@ -2,6 +2,7 @@
 import {useEffect, useSyncExternalStore} from 'react';
 import ready from './ready.json';
 import words from './controls/words.json';
+import imports from './controls/import.json';
 
 export type Mode = 'lesson' | 'half' | 'pob';
 /** The steps of the question on the screen. code: the build of this question. last: what the button at the last step says when there is no answer to give. */
@@ -36,6 +37,7 @@ export const goStep = (i: number) => state.job && setPanel({at: {...state.at, [s
 export function showStep(i: number) { goStep(i); setPanel({open: true, mode: state.open && state.mode !== 'lesson' ? state.mode : 'pob', show: {i, n: state.show.n + 1}}); }
 /** Which build a step means: "Import the level 97 build", "Import the build of this lesson again". With no name it is the build of the question. */
 export function buildOf(step: string, job: Pick<Job, 'code' | 'home' | 'opens'>) {
+  const named = (imports.steps as Record<string, string>)[step]?.toLowerCase(), its = named && job.opens?.find(b => b.label.toLowerCase() === named)?.code; if (its) return its;
   const t = (/\bimport\b.*/i.exec(step)?.[0] ?? '').split(/\.\s/)[0].toLowerCase(), all = job.opens ?? [], level = /\blevel (\d+)\b/.exec(t)?.[1], study = /\bcase (?:build|study) (\d+)\b/.exec(t)?.[1];
   const pc = /elementalist|\bher level/.test(t), pick = (f: (code: string) => boolean) => all.find(b => f(b.code))?.code;
   if (level) return (pc ? undefined : pick(c => c === `ssf/ssf-${level}`)) ?? pick(c => c.endsWith(`level-${level}`)) ?? job.code;
@@ -53,6 +55,12 @@ export const isImport = (step: string) => /^Import\b.*\bbuilds?\b/.test(inPanel(
 /** The build that a question starts with. It is the one of the lesson when the build of the question comes in a later step. */
 export function startOf(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>) {
   const k = job.steps.findIndex(isImport); return k > 0 && !/\bagain\b/.test(job.steps[k]) && buildOf(job.steps[k], job) === job.code ? job.home ?? job.code : job.code;
+}
+/** The builds that can stand open at a step, the first one to import when none of them does. A step that imports a build has the one before it too. */
+export function due(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>, i: number) {
+  let l = [startOf(job)];
+  job.steps.slice(0, i + 1).forEach((t, k) => { const c = buildOf(t, job); if (isImport(t)) l = k < i ? [c] : [...new Set([...l, c])]; else l = [...new Set([...l, ...(/\bimport\b.*\bbuild\b/i.test(t) ? [c] : []), ...(job.opens ?? []).filter(b => /\b(both|each) builds?\b/i.test(t) || t.toLowerCase().includes(b.label.toLowerCase())).map(b => b.code)])]; });
+  return l;
 }
 export const importBuild = () => setPanel({open: true, mode: state.open && state.mode !== 'lesson' ? state.mode : 'pob', ask: {import: state.ask.import + 1}});
 

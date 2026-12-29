@@ -16,7 +16,7 @@ const COLS = {gridTemplateColumns: '44px minmax(0, 1fr) 54px 54px', gap: 6, padd
 const WIDE = {width: '100%', marginBottom: 12} as CSSProperties, SIDE = {display: 'grid', gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 7fr)'} as CSSProperties, HEAD = {...COLS, minHeight: 34, fontSize: 14, color: 'var(--p-mut)'} as CSSProperties;
 
 function GemRow({go, i, k, m, w}: {go: Go; i: number; k: number; m: Gem; w: Skills['words']}) {
-  const set = (field: string, v: unknown, n?: number) => void change(go, 'gem', i + 1, k + 1, field, v, ...(n ? [n] : []));
+  const set = (field: string, v: unknown, n?: number) => change(go, 'gem', i + 1, k + 1, field, v, ...(n ? [n] : []));
   const text = () => void read(go, 'gemText', [i + 1, k + 1], m.fixed ? {} : {foot: {label: 'Put another gem here', go: () => go.open(swap(i, k, `In place of ${m.name}`))}});
   const name = <button type="button" className={m.support ? 'p-name sup' : 'p-name'} style={{paddingRight: 2}} onClick={text}><span>{m.name}{(m.support || m.fixed) && <small>{m.fixed ? `${w.level} ${m.level}` : 'Support'}</small>}</span><i className="p-arrow" aria-hidden="true">›</i></button>;
   if (m.fixed) return <div className="p-gem" style={{gridTemplateColumns: 'minmax(0, 1fr)', padding: '0 12px'}} data-at={`gem:${i},${k}`}>{name}</div>;
@@ -32,7 +32,7 @@ function GemRow({go, i, k, m, w}: {go: Go; i: number; k: number; m: Gem; w: Skil
 
 function GroupPage({go, i}: {go: Go; i: number}) {
   const {data: all} = useAsk<Skills>('skills'), {data: g, error} = useAsk<Group>('group', i + 1), w = all?.words; if (!g || !w) return <Wait error={error} />;
-  const set = (field: string, v?: unknown) => void change(go, 'setGroup', i + 1, field, v ?? null);
+  const set = (field: string, v?: unknown) => change(go, 'setGroup', i + 1, field, v ?? null);
   return <>
     {g.note && <Pane><div style={{padding: '10px 14px'}}>{g.note.map((l, k) => l === '-' ? <br key={k} /> : <p key={k}><Col t={l} /></p>)}</div></Pane>}
     <Pane><div style={SIDE}><div className="p-opt" data-at={`on:${i}`}><span>{w.on}</span><Tick on={g.on} label={w.on} onClick={() => set('enabled', !g.on)} /></div><div className="p-opt" data-at={`full:${i}`}><span>{w.full}</span><Tick on={g.full} label={w.full} onClick={() => set('full', !g.full)} /></div></div></Pane>

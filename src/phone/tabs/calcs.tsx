@@ -65,6 +65,7 @@ function PicksPage({go}: {go: Go}) {
 const full = (t: string) => t.toLowerCase().replace(/\beff\./g, 'eff. efficiency').replace(/\bch\./g, 'ch. chance').replace(/\binc\./g, 'inc. increased').replace(/\bavoid\b/g, 'avoid avoidance ailment ailments').replace(/\bdmg\./g, 'dmg. damage');
 let words = ''; // the search stays when he comes back from a page
 export const calcs: Tab = {
+  clear: () => { const had = Boolean(words); words = ''; return had; },
   name: 'Calcs',
   Home: ({go}) => {
     const {data, error} = useAsk<Calcs>('calcs'), [q, setQ] = useState(words); if (!data) return <Wait error={error} />;

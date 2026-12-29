@@ -18,9 +18,11 @@ try {
   const {target} = await vite.ssrLoadModule('/src/phone/find.ts'), {load, watch, engine} = await vite.ssrLoadModule('/src/phone/engine.ts'), {startOf} = await vite.ssrLoadModule('/src/phone/panel.ts');
   for (const id of process.argv.slice(2)) {
     const l = json(join(ROOT, `src/made/lessons/${id}.json`));
-    for (const [i, q] of l.questions.entries()) {
-      const v = q.versions[0], job = {steps: v.steps, code: v.code ?? l.build.code, home: l.build.code, opens: v.opens}; await watch([...v.steps, `${v.ask} ${v.label ?? ''}`]); await load(startOf(job)); console.log(`${id} question ${i + 1}: ${v.ask}`);
+    // The warm-up of a later lesson uses version 2 of questions 1 and 2.
+    for (const [i, v, warm] of l.questions.flatMap((q, i) => q.versions.slice(0, i < 2 ? 2 : 1).map((v, k) => [i, v, k]))) {
+      const job = {steps: v.steps, code: v.code ?? l.build.code, home: l.build.code, opens: v.opens}; await watch([...v.steps, `${v.ask} ${v.label ?? ''}`]); await load(startOf(job)); console.log(`${id} question ${i + 1}${warm ? ', warm-up' : ''}: ${v.ask}`);
       for (let k = 0; k < v.steps.length; k++) {
+        if (v.steps[k].includes('](http')) continue; // a step on another site has no "Show me"
         let t = await target(job, k), said = ''; all++;
         if ('import' in t) { said = `import ${t.import}, then `; await load(t.import); t = t.rest ? await target({...job, steps: [t.rest]}, 0) : {at: 'nothing'}; }
         const lost = t.at === 'strip' && !/numbers?|Pool/i.test(v.steps[k]) && !engine().side.strip.some(s => v.steps[k].includes(s.name)); if (lost) none++;
