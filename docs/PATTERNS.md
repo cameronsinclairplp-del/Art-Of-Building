@@ -118,7 +118,7 @@ A cause card answers “why did this number move?” on screen 2. It shows the t
 
 **The kind `swap`** (gold lesson S3.7)
 - A new item takes the place of an old one. `old` is the picture of the old item. The start option of the control must change nothing. An option that changes a belt and its jewels has a list of three causes: `Belt`, `Belt Abyssal Socket 1` and `Belt Abyssal Socket 2`.
-- The bar of a line that comes is a gain, read on the new item. The bar of a line that leaves is a loss, read on the old item before the swap. A line on both items has one bar: the new amount less the old one. Every bar is a share of the number before the swap.
+- The bar of a line that comes is a gain, read on the new item. The bar of a line that leaves is a loss, read on the old item before the swap. A line on both items has no bar, because it did not change. A base type on both items has a bar only for its sockets and its quality: the engine reads the new item with those of the old one. Every bar is a share of the number before the swap.
 - Two lines of one resistance can pass the cap together. Each one alone then shows less than its worth, and `say` must tell it, as the ring of S3.7 does.
 - Good `say`: “The pool falls, because the chaos resistance of her old pair leaves.” The part with the largest bar says the same. Bad: “The new gloves are worse.” It gives no cause.
 
@@ -166,6 +166,7 @@ A cause card answers “why did this number move?” on screen 2. It shows the t
 - The parts are her level, her passive tree, her gems, each box and each slot that differ. The engine puts ONE of them back to the old build, and reads the numbers.
 - A bar is that change, as a share of the number that the later build shows. A minus: she has less without the new part. So this bar does not compare with the per cent on the tile. The other way does not work: one new part in the old build explains only little of a large step.
 - The parts that move no shown number are one last part together.
+- The small rows go from the number without the change to the number with it, as “becomes” does. When the box “Is the enemy a Boss?” moves the Effective Hit Pool, the card says that she is not tougher. The kind `setting` says it too.
 - In a diagram about `treeDiff.new` and `treeDiff.gone`, the same kind lists the notables, the masteries and the small points that come and leave. A bar is then a share of the points that come, or of the points that leave.
 - Good `say`: “Her passive tree gives the most new life, and her body armour the most energy shield.” Bad: “Her new gems give a little.” A different main skill changes many things at once, so read the bar before you write.
 
