@@ -323,7 +323,8 @@
      "steps": [
       "Untick Faster Attacks. Read Poison DPS, which is one poison, and Total DPS inc. Poison.",
       "Tick it again. Untick Added Chaos Damage, and read the two numbers again.",
-      "Calcs tab: tick “Show Minion Stats”. Compare “Poison Stacks” in the two cases."
+      "Click the Calcs tab. At the top left, set Socket Group to the group with Animate Weapon.",
+      "Tick “Show Minion Stats”. Compare “Poison Stacks” in the two cases."
      ],
      "key": "Added Chaos Damage. With both, all poisons of one weapon deal {o.minion.poisonDps}. Without Faster Attacks it is {f.minion.poisonDps}, and without Added Chaos Damage it is {a.minion.poisonDps}. The whole weapon goes from {o.minion.combinedDps} to {f.minion.combinedDps} in the first case, and to {a.minion.combinedDps} in the second. The two gems work in different ways. Faster Attacks makes more poisons: {o.minion.poisonStacks|2} against {f.minion.poisonStacks|2} without it. Added Chaos Damage makes each poison bigger, so the row “Poison DPS” falls only without it, and the count stays at {a.minion.poisonStacks|2}. More speed also puts Withered on the enemy sooner, and PoB does not show that. So Faster Attacks can pass with that reason and its number. A full answer has the loss of each gem, and it says which one changes the count and which one changes the size."
     }
