@@ -854,6 +854,956 @@
    "str": 79,
    "strNeeded": 83
   },
+  "cause/0-1-0": {
+   "card": {
+    "bare": {
+     "effectiveHitPool": 1840.22,
+     "life": 1466,
+     "lifeUnreserved": 1466,
+     "lowestElementalMaxHit": 4628,
+     "lowestMaxHit": 1666,
+     "manaRegenPerSecond": 30.2,
+     "maxHit": {
+      "chaos": 1593,
+      "cold": 4628,
+      "fire": 6664,
+      "lightning": 6664,
+      "physical": 1666
+     },
+     "minion": {
+      "lifeRegenPerSecond": 54.6
+     },
+     "overCap": {
+      "cold": 0,
+      "lightning": 7
+     },
+     "resist": {
+      "cold": 64
+     },
+     "side": {
+      "Chaos Max Hit": 1593,
+      "Cold Max Hit": 4628,
+      "Cold Resistance": 64,
+      "Effective Hit Pool": 1840.22,
+      "Elemental Max Hit": false,
+      "Fire Max Hit": 6664,
+      "Life Regen": 54.6,
+      "Lightning Max Hit": 6664,
+      "Mana Regen": 30.2,
+      "Phys Max Hit": 1666,
+      "Total Life": 1466
+     }
+    },
+    "bareDefence": [],
+    "base": "Two-Stone Ring (Cold/Lightning)",
+    "defence": [],
+    "dexNeeded": 0,
+    "intNeeded": 0,
+    "itemLevel": 30,
+    "levelNeeded": 20,
+    "lines": [
+     {
+      "kind": "implicit",
+      "text": "+14% to Cold and Lightning Resistances",
+      "without": {
+       "lowestElementalMaxHit": 4828,
+       "maxHit": {
+        "cold": 4828
+       },
+       "overCap": {
+        "cold": 0,
+        "lightning": 7
+       },
+       "resist": {
+        "cold": 64
+       },
+       "side": {
+        "Cold Max Hit": 4828,
+        "Cold Resistance": 64,
+        "Elemental Max Hit": false,
+        "Fire Max Hit": 6952,
+        "Lightning Max Hit": 6952
+       }
+      }
+     },
+     {
+      "kind": "prefix",
+      "text": "+47 to maximum Life",
+      "without": {
+       "effectiveHitPool": 1840.22,
+       "life": 1466,
+       "lifeUnreserved": 1466,
+       "lowestElementalMaxHit": 6664,
+       "lowestMaxHit": 1666,
+       "maxHit": {
+        "chaos": 1593,
+        "cold": 6664,
+        "fire": 6664,
+        "lightning": 6664,
+        "physical": 1666
+       },
+       "minion": {
+        "lifeRegenPerSecond": 54.6
+       },
+       "side": {
+        "Chaos Max Hit": 1593,
+        "Effective Hit Pool": 1840.22,
+        "Elemental Max Hit": 6664,
+        "Life Regen": 54.6,
+        "Phys Max Hit": 1666,
+        "Total Life": 1466
+       }
+      }
+     },
+     {
+      "kind": "suffix",
+      "text": "25% increased Mana Regeneration Rate",
+      "without": {
+       "manaRegenPerSecond": 30.2,
+       "side": {
+        "Mana Regen": 30.2
+       }
+      }
+     }
+    ],
+    "name": "Twin Loop",
+    "now": {
+     "armour": 0,
+     "attributes": {
+      "dex": [
+       64,
+       55
+      ],
+      "int": [
+       162,
+       83
+      ],
+      "str": [
+       109,
+       83
+      ]
+     },
+     "averageHit": 1441.97,
+     "block": 22,
+     "combinedDps": 2573.36,
+     "critChance": 6,
+     "critMultiplier": 1.5,
+     "customModifiers": 0,
+     "dex": 64,
+     "dexNeeded": 55,
+     "effectiveHitPool": 1919.19,
+     "energyShield": 200,
+     "evasion": 17,
+     "gemLevel": 8,
+     "gemQuality": 10,
+     "hitDps": 2573.36,
+     "hitsPerSecond": 1.78462,
+     "increased": {
+      "all": 329,
+      "chaos": 329,
+      "cold": 329,
+      "fire": 329,
+      "lightning": 334,
+      "own": {
+       "chaos": 0,
+       "cold": 0,
+       "fire": 0,
+       "lightning": 5,
+       "physical": 5
+      },
+      "physical": 334
+     },
+     "int": 162,
+     "intNeeded": 83,
+     "itemLevelNeeded": 30,
+     "level": 36,
+     "life": 1538,
+     "lifeUnreserved": 1538,
+     "lowestElementalMaxHit": 6952,
+     "lowestMaxHit": 1738,
+     "mana": 416,
+     "manaCostPerSecond": 60.6769,
+     "manaRegenPerSecond": 35.8,
+     "manaUnreserved": 55,
+     "maxHit": {
+      "chaos": 1672,
+      "cold": 6952,
+      "fire": 6952,
+      "lightning": 6952,
+      "physical": 1738
+     },
+     "minion": {
+      "all": 10851.4,
+      "combinedDps": 3617.12,
+      "energyShield": 195,
+      "gemLevel": 8,
+      "hitDps": 3617.12,
+      "hitsPerSecond": 2.33333,
+      "life": 1164,
+      "lifeCostPerSecond": 0,
+      "lifeRegenPerSecond": 55.3,
+      "limit": 3,
+      "name": "Sentinel of Absolution",
+      "poisonChance": 0,
+      "poisonDps": 0,
+      "poisonDuration": 0,
+      "poisonStacks": 0,
+      "resist": {
+       "chaos": 20,
+       "cold": 70,
+       "fire": 70,
+       "lightning": 70
+      },
+      "skill": "Absolution"
+     },
+     "minionIncreased": 278,
+     "minionSide": {
+      "Attack/Cast Rate": 2.33333,
+      "Average Damage": 1550.2,
+      "Energy Shield": 195,
+      "Hit DPS": 3617.12,
+      "Life Recovery": 51.5,
+      "Total Life": 1164
+     },
+     "movementSpeed": 9,
+     "overCap": {
+      "chaos": 0,
+      "cold": 3,
+      "fire": 29,
+      "lightning": 21
+     },
+     "raw": [],
+     "resist": {
+      "chaos": 8,
+      "cold": 75,
+      "fire": 75,
+      "lightning": 75
+     },
+     "resistCap": {
+      "chaos": 75,
+      "cold": 75,
+      "fire": 75,
+      "lightning": 75
+     },
+     "side": {
+      "%Inc ES from Tree": 20,
+      "%Inc Life from Tree": 53,
+      "%Inc Mana from Tree": 20,
+      "Active Minion Limit": 3,
+      "AoE Radius": 2.7,
+      "Average Hit": 1441.97,
+      "Block Chance": 22,
+      "Cast Rate": 1.78462,
+      "Chaos Max Hit": 1672,
+      "Chaos Resistance": 8,
+      "Cold Resistance": 75,
+      "Crit Chance": 6,
+      "Crit Multiplier": 150,
+      "Dexterity": 64,
+      "Effective Hit Pool": 1919.19,
+      "Elemental Max Hit": 6952,
+      "Energy Shield": 200,
+      "Evasion rating": 17,
+      "Fire Resistance": 75,
+      "Hit DPS": 2573.36,
+      "Intelligence": 162,
+      "Life Regen": 55.3,
+      "Lightning Resistance": 75,
+      "Mana Cost": 34,
+      "Mana Cost per second": 60.6769,
+      "Mana Regen": 35.8,
+      "Movement Speed Modifier": 9,
+      "Phys Max Hit": 1738,
+      "Phys. Damage Reduction": 0,
+      "Strength": 109,
+      "Total Life": 1538,
+      "Total Mana": 416,
+      "Unreserved Mana": 13.2212
+     },
+     "skill": "Absolution",
+     "spellBlock": 0,
+     "spellSuppression": 0,
+     "str": 109,
+     "strNeeded": 83
+    },
+    "off": {
+     "effectiveHitPool": 1840.22,
+     "life": 1466,
+     "lifeUnreserved": 1466,
+     "lowestElementalMaxHit": 4628,
+     "lowestMaxHit": 1666,
+     "manaRegenPerSecond": 30.2,
+     "maxHit": {
+      "chaos": 1593,
+      "cold": 4628,
+      "fire": 6664,
+      "lightning": 6664,
+      "physical": 1666
+     },
+     "minion": {
+      "lifeRegenPerSecond": 54.6
+     },
+     "overCap": {
+      "cold": 0,
+      "lightning": 7
+     },
+     "resist": {
+      "cold": 64
+     },
+     "side": {
+      "Chaos Max Hit": 1593,
+      "Cold Max Hit": 4628,
+      "Cold Resistance": 64,
+      "Effective Hit Pool": 1840.22,
+      "Elemental Max Hit": false,
+      "Fire Max Hit": 6664,
+      "Life Regen": 54.6,
+      "Lightning Max Hit": 6664,
+      "Mana Regen": 30.2,
+      "Phys Max Hit": 1666,
+      "Total Life": 1466
+     }
+    },
+    "quality": 0,
+    "rarity": "RARE",
+    "strNeeded": 0,
+    "type": "Ring"
+   }
+  },
+  "cause/0-2-0": {
+   "card": {
+    "bare": {
+     "effectiveHitPool": 1840.22,
+     "life": 1466,
+     "lifeUnreserved": 1466,
+     "lowestElementalMaxHit": 3874,
+     "lowestMaxHit": 1666,
+     "maxHit": {
+      "chaos": 1593,
+      "cold": 3874,
+      "fire": 6664,
+      "lightning": 6664,
+      "physical": 1666
+     },
+     "minion": {
+      "lifeRegenPerSecond": 54.6
+     },
+     "overCap": {
+      "cold": 0,
+      "fire": 4
+     },
+     "resist": {
+      "cold": 57
+     },
+     "side": {
+      "Chaos Max Hit": 1593,
+      "Cold Max Hit": 3874,
+      "Cold Resistance": 57,
+      "Effective Hit Pool": 1840.22,
+      "Elemental Max Hit": false,
+      "Fire Max Hit": 6664,
+      "Life Regen": 54.6,
+      "Lightning Max Hit": 6664,
+      "Phys Max Hit": 1666,
+      "Total Life": 1466
+     }
+    },
+    "bareDefence": [],
+    "base": "Ruby Ring",
+    "defence": [],
+    "dexNeeded": 0,
+    "intNeeded": 0,
+    "itemLevel": 30,
+    "levelNeeded": 20,
+    "lines": [
+     {
+      "kind": "implicit",
+      "text": "+25% to Fire Resistance",
+      "without": {
+       "overCap": {
+        "fire": 4
+       }
+      }
+     },
+     {
+      "kind": "prefix",
+      "text": "+47 to maximum Life",
+      "without": {
+       "effectiveHitPool": 1840.22,
+       "life": 1466,
+       "lifeUnreserved": 1466,
+       "lowestElementalMaxHit": 6664,
+       "lowestMaxHit": 1666,
+       "maxHit": {
+        "chaos": 1593,
+        "cold": 6664,
+        "fire": 6664,
+        "lightning": 6664,
+        "physical": 1666
+       },
+       "minion": {
+        "lifeRegenPerSecond": 54.6
+       },
+       "side": {
+        "Chaos Max Hit": 1593,
+        "Effective Hit Pool": 1840.22,
+        "Elemental Max Hit": 6664,
+        "Life Regen": 54.6,
+        "Phys Max Hit": 1666,
+        "Total Life": 1466
+       }
+      }
+     },
+     {
+      "kind": "suffix",
+      "text": "+21% to Cold Resistance",
+      "without": {
+       "lowestElementalMaxHit": 4042,
+       "maxHit": {
+        "cold": 4042
+       },
+       "overCap": {
+        "cold": 0
+       },
+       "resist": {
+        "cold": 57
+       },
+       "side": {
+        "Cold Max Hit": 4042,
+        "Cold Resistance": 57,
+        "Elemental Max Hit": false,
+        "Fire Max Hit": 6952,
+        "Lightning Max Hit": 6952
+       }
+      }
+     }
+    ],
+    "name": "Ember Coil",
+    "now": {
+     "armour": 0,
+     "attributes": {
+      "dex": [
+       64,
+       55
+      ],
+      "int": [
+       162,
+       83
+      ],
+      "str": [
+       109,
+       83
+      ]
+     },
+     "averageHit": 1441.97,
+     "block": 22,
+     "combinedDps": 2573.36,
+     "critChance": 6,
+     "critMultiplier": 1.5,
+     "customModifiers": 0,
+     "dex": 64,
+     "dexNeeded": 55,
+     "effectiveHitPool": 1919.19,
+     "energyShield": 200,
+     "evasion": 17,
+     "gemLevel": 8,
+     "gemQuality": 10,
+     "hitDps": 2573.36,
+     "hitsPerSecond": 1.78462,
+     "increased": {
+      "all": 329,
+      "chaos": 329,
+      "cold": 329,
+      "fire": 329,
+      "lightning": 334,
+      "own": {
+       "chaos": 0,
+       "cold": 0,
+       "fire": 0,
+       "lightning": 5,
+       "physical": 5
+      },
+      "physical": 334
+     },
+     "int": 162,
+     "intNeeded": 83,
+     "itemLevelNeeded": 30,
+     "level": 36,
+     "life": 1538,
+     "lifeUnreserved": 1538,
+     "lowestElementalMaxHit": 6952,
+     "lowestMaxHit": 1738,
+     "mana": 416,
+     "manaCostPerSecond": 60.6769,
+     "manaRegenPerSecond": 35.8,
+     "manaUnreserved": 55,
+     "maxHit": {
+      "chaos": 1672,
+      "cold": 6952,
+      "fire": 6952,
+      "lightning": 6952,
+      "physical": 1738
+     },
+     "minion": {
+      "all": 10851.4,
+      "combinedDps": 3617.12,
+      "energyShield": 195,
+      "gemLevel": 8,
+      "hitDps": 3617.12,
+      "hitsPerSecond": 2.33333,
+      "life": 1164,
+      "lifeCostPerSecond": 0,
+      "lifeRegenPerSecond": 55.3,
+      "limit": 3,
+      "name": "Sentinel of Absolution",
+      "poisonChance": 0,
+      "poisonDps": 0,
+      "poisonDuration": 0,
+      "poisonStacks": 0,
+      "resist": {
+       "chaos": 20,
+       "cold": 70,
+       "fire": 70,
+       "lightning": 70
+      },
+      "skill": "Absolution"
+     },
+     "minionIncreased": 278,
+     "minionSide": {
+      "Attack/Cast Rate": 2.33333,
+      "Average Damage": 1550.2,
+      "Energy Shield": 195,
+      "Hit DPS": 3617.12,
+      "Life Recovery": 51.5,
+      "Total Life": 1164
+     },
+     "movementSpeed": 9,
+     "overCap": {
+      "chaos": 0,
+      "cold": 3,
+      "fire": 29,
+      "lightning": 21
+     },
+     "raw": [],
+     "resist": {
+      "chaos": 8,
+      "cold": 75,
+      "fire": 75,
+      "lightning": 75
+     },
+     "resistCap": {
+      "chaos": 75,
+      "cold": 75,
+      "fire": 75,
+      "lightning": 75
+     },
+     "side": {
+      "%Inc ES from Tree": 20,
+      "%Inc Life from Tree": 53,
+      "%Inc Mana from Tree": 20,
+      "Active Minion Limit": 3,
+      "AoE Radius": 2.7,
+      "Average Hit": 1441.97,
+      "Block Chance": 22,
+      "Cast Rate": 1.78462,
+      "Chaos Max Hit": 1672,
+      "Chaos Resistance": 8,
+      "Cold Resistance": 75,
+      "Crit Chance": 6,
+      "Crit Multiplier": 150,
+      "Dexterity": 64,
+      "Effective Hit Pool": 1919.19,
+      "Elemental Max Hit": 6952,
+      "Energy Shield": 200,
+      "Evasion rating": 17,
+      "Fire Resistance": 75,
+      "Hit DPS": 2573.36,
+      "Intelligence": 162,
+      "Life Regen": 55.3,
+      "Lightning Resistance": 75,
+      "Mana Cost": 34,
+      "Mana Cost per second": 60.6769,
+      "Mana Regen": 35.8,
+      "Movement Speed Modifier": 9,
+      "Phys Max Hit": 1738,
+      "Phys. Damage Reduction": 0,
+      "Strength": 109,
+      "Total Life": 1538,
+      "Total Mana": 416,
+      "Unreserved Mana": 13.2212
+     },
+     "skill": "Absolution",
+     "spellBlock": 0,
+     "spellSuppression": 0,
+     "str": 109,
+     "strNeeded": 83
+    },
+    "off": {
+     "effectiveHitPool": 1840.22,
+     "life": 1466,
+     "lifeUnreserved": 1466,
+     "lowestElementalMaxHit": 3874,
+     "lowestMaxHit": 1666,
+     "maxHit": {
+      "chaos": 1593,
+      "cold": 3874,
+      "fire": 6664,
+      "lightning": 6664,
+      "physical": 1666
+     },
+     "minion": {
+      "lifeRegenPerSecond": 54.6
+     },
+     "overCap": {
+      "cold": 0,
+      "fire": 4
+     },
+     "resist": {
+      "cold": 57
+     },
+     "side": {
+      "Chaos Max Hit": 1593,
+      "Cold Max Hit": 3874,
+      "Cold Resistance": 57,
+      "Effective Hit Pool": 1840.22,
+      "Elemental Max Hit": false,
+      "Fire Max Hit": 6664,
+      "Life Regen": 54.6,
+      "Lightning Max Hit": 6664,
+      "Phys Max Hit": 1666,
+      "Total Life": 1466
+     }
+    },
+    "quality": 0,
+    "rarity": "RARE",
+    "strNeeded": 0,
+    "type": "Ring"
+   }
+  },
+  "cause/0-3-0": {
+   "card": {
+    "bare": {
+     "attributes": {
+      "str": [
+       79
+      ]
+     },
+     "effectiveHitPool": 1790.04,
+     "life": 1420,
+     "lifeUnreserved": 1420,
+     "lowestElementalMaxHit": 6480,
+     "lowestMaxHit": 1620,
+     "maxHit": {
+      "chaos": 1543,
+      "cold": 6480,
+      "fire": 6480,
+      "lightning": 6480,
+      "physical": 1620
+     },
+     "minion": {
+      "lifeRegenPerSecond": 54.1
+     },
+     "overCap": {
+      "lightning": 0
+     },
+     "side": {
+      "Chaos Max Hit": 1543,
+      "Effective Hit Pool": 1790.04,
+      "Elemental Max Hit": 6480,
+      "Life Regen": 54.1,
+      "Phys Max Hit": 1620,
+      "Strength": 79,
+      "Strength Required": 83,
+      "Total Life": 1420
+     },
+     "str": 79
+    },
+    "bareDefence": [],
+    "base": "Heavy Belt",
+    "defence": [],
+    "dexNeeded": 0,
+    "intNeeded": 0,
+    "itemLevel": 34,
+    "levelNeeded": 20,
+    "lines": [
+     {
+      "kind": "implicit",
+      "text": "+30 to Strength",
+      "without": {
+       "attributes": {
+        "str": [
+         79
+        ]
+       },
+       "effectiveHitPool": 1894.47,
+       "life": 1515,
+       "lifeUnreserved": 1515,
+       "lowestElementalMaxHit": 6860,
+       "lowestMaxHit": 1715,
+       "maxHit": {
+        "chaos": 1647,
+        "cold": 6860,
+        "fire": 6860,
+        "lightning": 6860,
+        "physical": 1715
+       },
+       "minion": {
+        "lifeRegenPerSecond": 55.1
+       },
+       "side": {
+        "Chaos Max Hit": 1647,
+        "Effective Hit Pool": 1894.47,
+        "Elemental Max Hit": 6860,
+        "Life Regen": 55.1,
+        "Phys Max Hit": 1715,
+        "Strength": 79,
+        "Strength Required": 83,
+        "Total Life": 1515
+       },
+       "str": 79
+      }
+     },
+     {
+      "kind": "prefix",
+      "text": "+62 to maximum Life",
+      "without": {
+       "effectiveHitPool": 1814.76,
+       "life": 1443,
+       "lifeUnreserved": 1443,
+       "lowestElementalMaxHit": 6572,
+       "lowestMaxHit": 1643,
+       "maxHit": {
+        "chaos": 1568,
+        "cold": 6572,
+        "fire": 6572,
+        "lightning": 6572,
+        "physical": 1643
+       },
+       "minion": {
+        "lifeRegenPerSecond": 54.3
+       },
+       "side": {
+        "Chaos Max Hit": 1568,
+        "Effective Hit Pool": 1814.76,
+        "Elemental Max Hit": 6572,
+        "Life Regen": 54.3,
+        "Phys Max Hit": 1643,
+        "Total Life": 1443
+       }
+      }
+     },
+     {
+      "kind": "suffix",
+      "text": "+21% to Lightning Resistance",
+      "without": {
+       "overCap": {
+        "lightning": 0
+       }
+      }
+     }
+    ],
+    "name": "Ox Strap",
+    "now": {
+     "armour": 0,
+     "attributes": {
+      "dex": [
+       64,
+       55
+      ],
+      "int": [
+       162,
+       83
+      ],
+      "str": [
+       109,
+       83
+      ]
+     },
+     "averageHit": 1441.97,
+     "block": 22,
+     "combinedDps": 2573.36,
+     "critChance": 6,
+     "critMultiplier": 1.5,
+     "customModifiers": 0,
+     "dex": 64,
+     "dexNeeded": 55,
+     "effectiveHitPool": 1919.19,
+     "energyShield": 200,
+     "evasion": 17,
+     "gemLevel": 8,
+     "gemQuality": 10,
+     "hitDps": 2573.36,
+     "hitsPerSecond": 1.78462,
+     "increased": {
+      "all": 329,
+      "chaos": 329,
+      "cold": 329,
+      "fire": 329,
+      "lightning": 334,
+      "own": {
+       "chaos": 0,
+       "cold": 0,
+       "fire": 0,
+       "lightning": 5,
+       "physical": 5
+      },
+      "physical": 334
+     },
+     "int": 162,
+     "intNeeded": 83,
+     "itemLevelNeeded": 30,
+     "level": 36,
+     "life": 1538,
+     "lifeUnreserved": 1538,
+     "lowestElementalMaxHit": 6952,
+     "lowestMaxHit": 1738,
+     "mana": 416,
+     "manaCostPerSecond": 60.6769,
+     "manaRegenPerSecond": 35.8,
+     "manaUnreserved": 55,
+     "maxHit": {
+      "chaos": 1672,
+      "cold": 6952,
+      "fire": 6952,
+      "lightning": 6952,
+      "physical": 1738
+     },
+     "minion": {
+      "all": 10851.4,
+      "combinedDps": 3617.12,
+      "energyShield": 195,
+      "gemLevel": 8,
+      "hitDps": 3617.12,
+      "hitsPerSecond": 2.33333,
+      "life": 1164,
+      "lifeCostPerSecond": 0,
+      "lifeRegenPerSecond": 55.3,
+      "limit": 3,
+      "name": "Sentinel of Absolution",
+      "poisonChance": 0,
+      "poisonDps": 0,
+      "poisonDuration": 0,
+      "poisonStacks": 0,
+      "resist": {
+       "chaos": 20,
+       "cold": 70,
+       "fire": 70,
+       "lightning": 70
+      },
+      "skill": "Absolution"
+     },
+     "minionIncreased": 278,
+     "minionSide": {
+      "Attack/Cast Rate": 2.33333,
+      "Average Damage": 1550.2,
+      "Energy Shield": 195,
+      "Hit DPS": 3617.12,
+      "Life Recovery": 51.5,
+      "Total Life": 1164
+     },
+     "movementSpeed": 9,
+     "overCap": {
+      "chaos": 0,
+      "cold": 3,
+      "fire": 29,
+      "lightning": 21
+     },
+     "raw": [],
+     "resist": {
+      "chaos": 8,
+      "cold": 75,
+      "fire": 75,
+      "lightning": 75
+     },
+     "resistCap": {
+      "chaos": 75,
+      "cold": 75,
+      "fire": 75,
+      "lightning": 75
+     },
+     "side": {
+      "%Inc ES from Tree": 20,
+      "%Inc Life from Tree": 53,
+      "%Inc Mana from Tree": 20,
+      "Active Minion Limit": 3,
+      "AoE Radius": 2.7,
+      "Average Hit": 1441.97,
+      "Block Chance": 22,
+      "Cast Rate": 1.78462,
+      "Chaos Max Hit": 1672,
+      "Chaos Resistance": 8,
+      "Cold Resistance": 75,
+      "Crit Chance": 6,
+      "Crit Multiplier": 150,
+      "Dexterity": 64,
+      "Effective Hit Pool": 1919.19,
+      "Elemental Max Hit": 6952,
+      "Energy Shield": 200,
+      "Evasion rating": 17,
+      "Fire Resistance": 75,
+      "Hit DPS": 2573.36,
+      "Intelligence": 162,
+      "Life Regen": 55.3,
+      "Lightning Resistance": 75,
+      "Mana Cost": 34,
+      "Mana Cost per second": 60.6769,
+      "Mana Regen": 35.8,
+      "Movement Speed Modifier": 9,
+      "Phys Max Hit": 1738,
+      "Phys. Damage Reduction": 0,
+      "Strength": 109,
+      "Total Life": 1538,
+      "Total Mana": 416,
+      "Unreserved Mana": 13.2212
+     },
+     "skill": "Absolution",
+     "spellBlock": 0,
+     "spellSuppression": 0,
+     "str": 109,
+     "strNeeded": 83
+    },
+    "off": {
+     "attributes": {
+      "str": [
+       79
+      ]
+     },
+     "effectiveHitPool": 1790.04,
+     "life": 1420,
+     "lifeUnreserved": 1420,
+     "lowestElementalMaxHit": 6480,
+     "lowestMaxHit": 1620,
+     "maxHit": {
+      "chaos": 1543,
+      "cold": 6480,
+      "fire": 6480,
+      "lightning": 6480,
+      "physical": 1620
+     },
+     "minion": {
+      "lifeRegenPerSecond": 54.1
+     },
+     "overCap": {
+      "lightning": 0
+     },
+     "side": {
+      "Chaos Max Hit": 1543,
+      "Effective Hit Pool": 1790.04,
+      "Elemental Max Hit": 6480,
+      "Life Regen": 54.1,
+      "Phys Max Hit": 1620,
+      "Strength": 79,
+      "Strength Required": 83,
+      "Total Life": 1420
+     },
+     "str": 79
+    },
+    "quality": 0,
+    "rarity": "RARE",
+    "strNeeded": 0,
+    "type": "Belt"
+   }
+  },
   "q1v1/now": {
    "attributes": {
     "dex": [
