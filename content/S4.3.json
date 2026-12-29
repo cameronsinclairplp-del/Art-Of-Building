@@ -73,9 +73,18 @@
       "label": "On",
       "build": "builds/ssf/ssf-80.xml",
       "do": [],
-      "say": "The line multiplies the block of the base type. It is one prefix."
+      "say": "This prefix raises the block of the base type, and it moves all three numbers. Of the other lines, only life moves the pool."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Weapon 2",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldStrInt3.webp",
+     "leaveOut": [
+      "block",
+      "spellBlock"
+     ]
+    }
    },
    {
     "kind": "switch",
@@ -90,14 +99,22 @@
         "Bone Offering"
        ]
       ],
-      "say": "The block falls for attacks and for spells. This happens when the offering ends."
+      "say": "The block falls for attacks and for spells, and the pool falls with it. This happens when the offering ends."
      },
      {
       "label": "On",
       "do": [],
-      "say": "The offering gives her block for some seconds. A new one needs a corpse."
+      "say": "Her notable Mistress of Sacrifice lets the offering help her too. It gives her block for some seconds, and a new one needs a corpse."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Bone Offering",
+     "leaveOut": [
+      "block",
+      "spellBlock"
+     ]
+    }
    }
   ],
   "show": [

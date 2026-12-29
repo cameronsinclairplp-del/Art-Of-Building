@@ -1115,6 +1115,1112 @@
    "str": 264,
    "strNeeded": 155
   },
+  "cause/0-x-0@x-0": {
+   "card": {
+    "absent": [],
+    "item": {
+     "bare": {
+      "block": 35,
+      "effectiveHitPool": 34582.7,
+      "life": 5999,
+      "lifeUnreserved": 5999,
+      "lowestElementalMaxHit": 35980,
+      "lowestMaxHit": 10741,
+      "maxHit": {
+       "chaos": 8462,
+       "cold": 37479,
+       "fire": 37479,
+       "lightning": 35980,
+       "physical": 10741
+      },
+      "minion": {
+       "lifeRegenPerSecond": 349
+      },
+      "overCap": {
+       "cold": 2,
+       "fire": 54,
+       "lightning": 21
+      },
+      "raw": {
+       "EffectiveBlockChance": 35,
+       "EffectiveSpellBlockChance": 38
+      },
+      "side": {
+       "Block Chance": 35,
+       "Chaos Max Hit": 8462,
+       "Cold Max Hit": 37479,
+       "Effective Hit Pool": 34582.7,
+       "Fire Max Hit": 37479,
+       "Life Regen": 349,
+       "Lightning Max Hit": 35980,
+       "Phys Max Hit": 10741,
+       "Spell Block Chance": 38,
+       "Total Life": 5999
+      },
+      "spellBlock": 38
+     },
+     "bareDefence": {
+      "Armour": 203,
+      "BlockChance": 24,
+      "EnergyShield": 41
+     },
+     "base": "Mosaic Kite Shield",
+     "defence": {
+      "Armour": 203,
+      "BlockChance": 38,
+      "EnergyShield": 41
+     },
+     "dexNeeded": 0,
+     "intNeeded": 85,
+     "itemLevel": 77,
+     "levelNeeded": 65,
+     "lines": [
+      {
+       "kind": "implicit",
+       "text": "+8% to all Elemental Resistances",
+       "without": {
+        "overCap": {
+         "cold": 2,
+         "fire": 54,
+         "lightning": 53
+        }
+       }
+      },
+      {
+       "kind": "prefix",
+       "mine": true,
+       "text": "61% increased Chance to Block",
+       "without": {
+        "block": 35,
+        "effectiveHitPool": 35876.7,
+        "raw": {
+         "EffectiveBlockChance": 35,
+         "EffectiveSpellBlockChance": 38
+        },
+        "side": {
+         "Block Chance": 35,
+         "Effective Hit Pool": 35876.7,
+         "Spell Block Chance": 38
+        },
+        "spellBlock": 38
+       }
+      },
+      {
+       "kind": "prefix",
+       "text": "+107 to maximum Life",
+       "without": {
+        "effectiveHitPool": 41137.5,
+        "life": 5999,
+        "lifeUnreserved": 5999,
+        "lowestElementalMaxHit": 35980,
+        "lowestMaxHit": 10741,
+        "maxHit": {
+         "chaos": 8462,
+         "cold": 37479,
+         "fire": 37479,
+         "lightning": 35980,
+         "physical": 10741
+        },
+        "minion": {
+         "lifeRegenPerSecond": 349
+        },
+        "side": {
+         "Chaos Max Hit": 8462,
+         "Cold Max Hit": 37479,
+         "Effective Hit Pool": 41137.5,
+         "Fire Max Hit": 37479,
+         "Life Regen": 349,
+         "Lightning Max Hit": 35980,
+         "Phys Max Hit": 10741,
+         "Total Life": 5999
+        }
+       }
+      },
+      {
+       "kind": "bench",
+       "text": "+32% to Lightning Resistance",
+       "without": {
+        "overCap": {
+         "lightning": 29
+        }
+       }
+      }
+     ],
+     "name": "Old Tide",
+     "now": {
+      "armour": 3584,
+      "attributes": {
+       "dex": [
+        144,
+        111
+       ],
+       "int": [
+        195,
+        183
+       ],
+       "str": [
+        264,
+        155
+       ]
+      },
+      "averageHit": 0,
+      "block": 52,
+      "combinedDps": 0,
+      "critChance": 0,
+      "critMultiplier": 1.5,
+      "customModifiers": 0,
+      "dex": 144,
+      "dexNeeded": 111,
+      "effectiveHitPool": 42673.4,
+      "energyShield": 787,
+      "evasion": 22,
+      "gemLevel": 17,
+      "gemQuality": 10,
+      "hitDps": 0,
+      "hitsPerSecond": 1.46667,
+      "increased": {
+       "all": 51,
+       "chaos": 61,
+       "cold": 51,
+       "fire": 51,
+       "lightning": 51,
+       "own": {
+        "chaos": 10,
+        "cold": 0,
+        "fire": 0,
+        "lightning": 0,
+        "physical": 0
+       },
+       "physical": 51
+      },
+      "int": 195,
+      "intNeeded": 183,
+      "itemLevelNeeded": 65,
+      "level": 80,
+      "life": 6336,
+      "lifeUnreserved": 6336,
+      "lowestElementalMaxHit": 37328,
+      "lowestMaxHit": 11117,
+      "mana": 0,
+      "manaCostPerSecond": 0,
+      "manaRegenPerSecond": 0,
+      "maxHit": {
+       "chaos": 8809,
+       "cold": 38883,
+       "fire": 38883,
+       "lightning": 37328,
+       "physical": 11117
+      },
+      "minion": {
+       "all": 244196,
+       "combinedDps": 17442.6,
+       "energyShield": 2739,
+       "gemLevel": 17,
+       "hitDps": 14244.9,
+       "hitsPerSecond": 2.91,
+       "life": 6847,
+       "lifeCostPerSecond": 55.7333,
+       "lifeRegenPerSecond": 361.8,
+       "limit": 14,
+       "name": "Animated Weapon",
+       "poisonChance": 40,
+       "poisonDps": 3197.68,
+       "poisonDuration": 2,
+       "poisonStacks": 2.328,
+       "resist": {
+        "chaos": 20,
+        "cold": 75,
+        "fire": 75,
+        "lightning": 75
+       },
+       "skill": "Animate Weapon of Ranged Arms"
+      },
+      "minionIncreased": 381,
+      "minionSide": {
+       "Attack/Cast Rate": 2.91,
+       "Average Damage": 4895.16,
+       "Energy Shield": 2739,
+       "Hit DPS": 14244.9,
+       "Life Recovery": 136.9,
+       "Poison DPS": 1373.57,
+       "Total DPS inc. Poison": 17442.6,
+       "Total Damage per Poison": 2747.15,
+       "Total Life": 6847
+      },
+      "movementSpeed": 22,
+      "overCap": {
+       "chaos": 0,
+       "cold": 10,
+       "fire": 62,
+       "lightning": 61
+      },
+      "raw": {
+       "BlockChanceMax": 75,
+       "EffectiveBlockChance": 52,
+       "EffectiveSpellBlockChance": 41
+      },
+      "resist": {
+       "chaos": 3,
+       "cold": 79,
+       "fire": 79,
+       "lightning": 78
+      },
+      "resistCap": {
+       "chaos": 75,
+       "cold": 79,
+       "fire": 79,
+       "lightning": 78
+      },
+      "side": {
+       "%Inc Armour from Tree": 52,
+       "%Inc ES from Tree": 30,
+       "%Inc Life from Tree": 186,
+       "%Inc Mana from Tree": 33,
+       "Active Minion Limit": 14,
+       "Armour": 3584,
+       "Block Chance": 52,
+       "Cast Rate": 1.46667,
+       "Chaos Max Hit": 8809,
+       "Chaos Resistance": 3,
+       "Cold Max Hit": 38883,
+       "Cold Resistance": 79,
+       "Dexterity": 144,
+       "Effective Hit Pool": 42673.4,
+       "Energy Shield": 787,
+       "Evasion rating": 22,
+       "Fire Max Hit": 38883,
+       "Fire Resistance": 79,
+       "Intelligence": 195,
+       "Life Cost": 38,
+       "Life Cost per second": 55.7333,
+       "Life Regen": 361.8,
+       "Lightning Max Hit": 37328,
+       "Lightning Resistance": 78,
+       "Movement Speed Modifier": 22,
+       "Phys Max Hit": 11117,
+       "Phys. Damage Reduction": 34,
+       "Spell Block Chance": 41,
+       "Strength": 264,
+       "Total Life": 6336
+      },
+      "skill": "Animate Weapon of Ranged Arms",
+      "spellBlock": 41,
+      "spellSuppression": 0,
+      "str": 264,
+      "strNeeded": 155
+     },
+     "off": {
+      "armour": 3241,
+      "block": 0,
+      "effectiveHitPool": 21340,
+      "energyShield": 719,
+      "itemLevelNeeded": 61,
+      "life": 5999,
+      "lifeUnreserved": 5999,
+      "lowestElementalMaxHit": 27052,
+      "lowestMaxHit": 10597,
+      "maxHit": {
+       "chaos": 8462,
+       "cold": 27052,
+       "fire": 37196,
+       "lightning": 35708,
+       "physical": 10597
+      },
+      "minion": {
+       "lifeRegenPerSecond": 349
+      },
+      "movementSpeed": 25,
+      "overCap": {
+       "cold": 0,
+       "fire": 43,
+       "lightning": 10
+      },
+      "raw": {
+       "EffectiveBlockChance": 0,
+       "EffectiveSpellBlockChance": 8
+      },
+      "resist": {
+       "cold": 70
+      },
+      "side": {
+       "Armour": 3241,
+       "Block Chance": false,
+       "Chaos Max Hit": 8462,
+       "Cold Max Hit": 27052,
+       "Cold Resistance": 70,
+       "Effective Hit Pool": 21340,
+       "Energy Shield": 719,
+       "Fire Max Hit": 37196,
+       "Life Regen": 349,
+       "Lightning Max Hit": 35708,
+       "Movement Speed Modifier": 25,
+       "Phys Max Hit": 10597,
+       "Phys. Damage Reduction": 32,
+       "Spell Block Chance": 8,
+       "Total Life": 5999
+      },
+      "spellBlock": 8
+     },
+     "quality": 20,
+     "rarity": "RARE",
+     "sockets": "B-R",
+     "strNeeded": 85,
+     "type": "Shield"
+    }
+   }
+  },
+  "cause/0-x-0@x-1": {
+   "card": {
+    "absent": [],
+    "item": {
+     "bare": {
+      "block": 61,
+      "effectiveHitPool": 63175.1,
+      "life": 5999,
+      "lifeUnreserved": 5999,
+      "lowestElementalMaxHit": 35980,
+      "lowestMaxHit": 10741,
+      "maxHit": {
+       "chaos": 8462,
+       "cold": 37479,
+       "fire": 37479,
+       "lightning": 35980,
+       "physical": 10741
+      },
+      "minion": {
+       "lifeRegenPerSecond": 349
+      },
+      "overCap": {
+       "cold": 2,
+       "fire": 54,
+       "lightning": 21
+      },
+      "raw": {
+       "EffectiveBlockChance": 61,
+       "EffectiveSpellBlockChance": 69
+      },
+      "side": {
+       "Block Chance": 61,
+       "Chaos Max Hit": 8462,
+       "Cold Max Hit": 37479,
+       "Effective Hit Pool": 63175.1,
+       "Fire Max Hit": 37479,
+       "Life Regen": 349,
+       "Lightning Max Hit": 35980,
+       "Phys Max Hit": 10741,
+       "Spell Block Chance": 69,
+       "Total Life": 5999
+      },
+      "spellBlock": 69
+     },
+     "bareDefence": {
+      "Armour": 203,
+      "BlockChance": 24,
+      "EnergyShield": 41
+     },
+     "base": "Mosaic Kite Shield",
+     "defence": {
+      "Armour": 203,
+      "BlockChance": 38,
+      "EnergyShield": 41
+     },
+     "dexNeeded": 0,
+     "intNeeded": 85,
+     "itemLevel": 77,
+     "levelNeeded": 65,
+     "lines": [
+      {
+       "kind": "implicit",
+       "text": "+8% to all Elemental Resistances",
+       "without": {
+        "overCap": {
+         "cold": 2,
+         "fire": 54,
+         "lightning": 53
+        }
+       }
+      },
+      {
+       "kind": "prefix",
+       "mine": true,
+       "text": "61% increased Chance to Block",
+       "without": {
+        "block": 61,
+        "effectiveHitPool": 65522.8,
+        "raw": {
+         "EffectiveBlockChance": 61,
+         "EffectiveSpellBlockChance": 69
+        },
+        "side": {
+         "Block Chance": 61,
+         "Effective Hit Pool": 65522.8,
+         "Spell Block Chance": 69
+        },
+        "spellBlock": 69
+       }
+      },
+      {
+       "kind": "prefix",
+       "text": "+107 to maximum Life",
+       "without": {
+        "effectiveHitPool": 84038.3,
+        "life": 5999,
+        "lifeUnreserved": 5999,
+        "lowestElementalMaxHit": 35980,
+        "lowestMaxHit": 10741,
+        "maxHit": {
+         "chaos": 8462,
+         "cold": 37479,
+         "fire": 37479,
+         "lightning": 35980,
+         "physical": 10741
+        },
+        "minion": {
+         "lifeRegenPerSecond": 349
+        },
+        "side": {
+         "Chaos Max Hit": 8462,
+         "Cold Max Hit": 37479,
+         "Effective Hit Pool": 84038.3,
+         "Fire Max Hit": 37479,
+         "Life Regen": 349,
+         "Lightning Max Hit": 35980,
+         "Phys Max Hit": 10741,
+         "Total Life": 5999
+        }
+       }
+      },
+      {
+       "kind": "bench",
+       "text": "+32% to Lightning Resistance",
+       "without": {
+        "overCap": {
+         "lightning": 29
+        }
+       }
+      }
+     ],
+     "name": "Old Tide",
+     "now": {
+      "armour": 3584,
+      "attributes": {
+       "dex": [
+        144,
+        111
+       ],
+       "int": [
+        195,
+        183
+       ],
+       "str": [
+        264,
+        155
+       ]
+      },
+      "averageHit": 0,
+      "block": 75,
+      "combinedDps": 0,
+      "critChance": 0,
+      "critMultiplier": 1.5,
+      "customModifiers": 0,
+      "dex": 144,
+      "dexNeeded": 111,
+      "effectiveHitPool": 87139,
+      "energyShield": 787,
+      "evasion": 22,
+      "gemLevel": 17,
+      "gemQuality": 10,
+      "hitDps": 0,
+      "hitsPerSecond": 1.46667,
+      "increased": {
+       "all": 51,
+       "chaos": 61,
+       "cold": 51,
+       "fire": 51,
+       "lightning": 51,
+       "own": {
+        "chaos": 10,
+        "cold": 0,
+        "fire": 0,
+        "lightning": 0,
+        "physical": 0
+       },
+       "physical": 51
+      },
+      "int": 195,
+      "intNeeded": 183,
+      "itemLevelNeeded": 65,
+      "level": 80,
+      "life": 6336,
+      "lifeUnreserved": 6336,
+      "lowestElementalMaxHit": 37328,
+      "lowestMaxHit": 11117,
+      "mana": 0,
+      "manaCostPerSecond": 0,
+      "manaRegenPerSecond": 0,
+      "maxHit": {
+       "chaos": 8809,
+       "cold": 38883,
+       "fire": 38883,
+       "lightning": 37328,
+       "physical": 11117
+      },
+      "minion": {
+       "all": 244196,
+       "combinedDps": 17442.6,
+       "energyShield": 2739,
+       "gemLevel": 17,
+       "hitDps": 14244.9,
+       "hitsPerSecond": 2.91,
+       "life": 6847,
+       "lifeCostPerSecond": 55.7333,
+       "lifeRegenPerSecond": 361.8,
+       "limit": 14,
+       "name": "Animated Weapon",
+       "poisonChance": 40,
+       "poisonDps": 3197.68,
+       "poisonDuration": 2,
+       "poisonStacks": 2.328,
+       "resist": {
+        "chaos": 20,
+        "cold": 75,
+        "fire": 75,
+        "lightning": 75
+       },
+       "skill": "Animate Weapon of Ranged Arms"
+      },
+      "minionIncreased": 381,
+      "minionSide": {
+       "Attack/Cast Rate": 2.91,
+       "Average Damage": 4895.16,
+       "Energy Shield": 2739,
+       "Hit DPS": 14244.9,
+       "Life Recovery": 136.9,
+       "Poison DPS": 1373.57,
+       "Total DPS inc. Poison": 17442.6,
+       "Total Damage per Poison": 2747.15,
+       "Total Life": 6847
+      },
+      "movementSpeed": 22,
+      "overCap": {
+       "chaos": 0,
+       "cold": 10,
+       "fire": 62,
+       "lightning": 61
+      },
+      "raw": {
+       "BlockChanceMax": 75,
+       "EffectiveBlockChance": 75,
+       "EffectiveSpellBlockChance": 72
+      },
+      "resist": {
+       "chaos": 3,
+       "cold": 79,
+       "fire": 79,
+       "lightning": 78
+      },
+      "resistCap": {
+       "chaos": 75,
+       "cold": 79,
+       "fire": 79,
+       "lightning": 78
+      },
+      "side": {
+       "%Inc Armour from Tree": 52,
+       "%Inc ES from Tree": 30,
+       "%Inc Life from Tree": 186,
+       "%Inc Mana from Tree": 33,
+       "Active Minion Limit": 14,
+       "Armour": 3584,
+       "Block Chance": 75,
+       "Cast Rate": 1.46667,
+       "Chaos Max Hit": 8809,
+       "Chaos Resistance": 3,
+       "Cold Max Hit": 38883,
+       "Cold Resistance": 79,
+       "Dexterity": 144,
+       "Effective Hit Pool": 87139,
+       "Energy Shield": 787,
+       "Evasion rating": 22,
+       "Fire Max Hit": 38883,
+       "Fire Resistance": 79,
+       "Intelligence": 195,
+       "Life Cost": 38,
+       "Life Cost per second": 55.7333,
+       "Life Regen": 361.8,
+       "Lightning Max Hit": 37328,
+       "Lightning Resistance": 78,
+       "Movement Speed Modifier": 22,
+       "Phys Max Hit": 11117,
+       "Phys. Damage Reduction": 34,
+       "Spell Block Chance": 72,
+       "Strength": 264,
+       "Total Life": 6336
+      },
+      "skill": "Animate Weapon of Ranged Arms",
+      "spellBlock": 72,
+      "spellSuppression": 0,
+      "str": 264,
+      "strNeeded": 155
+     },
+     "off": {
+      "armour": 3241,
+      "block": 26,
+      "effectiveHitPool": 30404.9,
+      "energyShield": 719,
+      "itemLevelNeeded": 61,
+      "life": 5999,
+      "lifeUnreserved": 5999,
+      "lowestElementalMaxHit": 27052,
+      "lowestMaxHit": 10597,
+      "maxHit": {
+       "chaos": 8462,
+       "cold": 27052,
+       "fire": 37196,
+       "lightning": 35708,
+       "physical": 10597
+      },
+      "minion": {
+       "lifeRegenPerSecond": 349
+      },
+      "movementSpeed": 25,
+      "overCap": {
+       "cold": 0,
+       "fire": 43,
+       "lightning": 10
+      },
+      "raw": {
+       "EffectiveBlockChance": 26,
+       "EffectiveSpellBlockChance": 39
+      },
+      "resist": {
+       "cold": 70
+      },
+      "side": {
+       "Armour": 3241,
+       "Block Chance": 26,
+       "Chaos Max Hit": 8462,
+       "Cold Max Hit": 27052,
+       "Cold Resistance": 70,
+       "Effective Hit Pool": 30404.9,
+       "Energy Shield": 719,
+       "Fire Max Hit": 37196,
+       "Life Regen": 349,
+       "Lightning Max Hit": 35708,
+       "Movement Speed Modifier": 25,
+       "Phys Max Hit": 10597,
+       "Phys. Damage Reduction": 32,
+       "Spell Block Chance": 39,
+       "Total Life": 5999
+      },
+      "spellBlock": 39
+     },
+     "quality": 20,
+     "rarity": "RARE",
+     "sockets": "B-R",
+     "strNeeded": 85,
+     "type": "Shield"
+    }
+   }
+  },
+  "cause/1-x-0@0-x": {
+   "card": {
+    "gems": [
+     {
+      "changed": true,
+      "level": 20,
+      "lines": [
+       "Base duration is 5 seconds",
+       "Additional 1 seconds Base Duration per extra corpse Consumed",
+       "Grants Minions +35% Chance to Block Attack Damage",
+       "Grants Minions +35% Chance to Block Spell Damage",
+       "Grants Minions 4% of Life Regenerated per Second if they have Blocked recently (Not supported in PoB yet)",
+       "5% increased Effect of Offering"
+      ],
+      "name": "Bone Offering",
+      "quality": 0,
+      "slot": "Weapon 1",
+      "support": false,
+      "without": {
+       "block": 35,
+       "effectiveHitPool": 35876.7,
+       "raw": {
+        "EffectiveBlockChance": 35,
+        "EffectiveSpellBlockChance": 38
+       },
+       "side": {
+        "Block Chance": 35,
+        "Effective Hit Pool": 35876.7,
+        "Spell Block Chance": 38
+       },
+       "spellBlock": 38
+      }
+     }
+    ],
+    "main": "Animate Weapon of Ranged Arms",
+    "now": {
+     "armour": 3584,
+     "attributes": {
+      "dex": [
+       144,
+       111
+      ],
+      "int": [
+       195,
+       183
+      ],
+      "str": [
+       264,
+       155
+      ]
+     },
+     "averageHit": 0,
+     "block": 61,
+     "combinedDps": 0,
+     "critChance": 0,
+     "critMultiplier": 1.5,
+     "customModifiers": 0,
+     "dex": 144,
+     "dexNeeded": 111,
+     "effectiveHitPool": 65522.8,
+     "energyShield": 787,
+     "evasion": 22,
+     "gemLevel": 17,
+     "gemQuality": 10,
+     "hitDps": 0,
+     "hitsPerSecond": 1.46667,
+     "increased": {
+      "all": 51,
+      "chaos": 61,
+      "cold": 51,
+      "fire": 51,
+      "lightning": 51,
+      "own": {
+       "chaos": 10,
+       "cold": 0,
+       "fire": 0,
+       "lightning": 0,
+       "physical": 0
+      },
+      "physical": 51
+     },
+     "int": 195,
+     "intNeeded": 183,
+     "itemLevelNeeded": 65,
+     "level": 80,
+     "life": 6336,
+     "lifeUnreserved": 6336,
+     "lowestElementalMaxHit": 37328,
+     "lowestMaxHit": 11117,
+     "mana": 0,
+     "manaCostPerSecond": 0,
+     "manaRegenPerSecond": 0,
+     "maxHit": {
+      "chaos": 8809,
+      "cold": 38883,
+      "fire": 38883,
+      "lightning": 37328,
+      "physical": 11117
+     },
+     "minion": {
+      "all": 244196,
+      "combinedDps": 17442.6,
+      "energyShield": 2739,
+      "gemLevel": 17,
+      "hitDps": 14244.9,
+      "hitsPerSecond": 2.91,
+      "life": 6847,
+      "lifeCostPerSecond": 55.7333,
+      "lifeRegenPerSecond": 361.8,
+      "limit": 14,
+      "name": "Animated Weapon",
+      "poisonChance": 40,
+      "poisonDps": 3197.68,
+      "poisonDuration": 2,
+      "poisonStacks": 2.328,
+      "resist": {
+       "chaos": 20,
+       "cold": 75,
+       "fire": 75,
+       "lightning": 75
+      },
+      "skill": "Animate Weapon of Ranged Arms"
+     },
+     "minionIncreased": 381,
+     "minionSide": {
+      "Attack/Cast Rate": 2.91,
+      "Average Damage": 4895.16,
+      "Energy Shield": 2739,
+      "Hit DPS": 14244.9,
+      "Life Recovery": 136.9,
+      "Poison DPS": 1373.57,
+      "Total DPS inc. Poison": 17442.6,
+      "Total Damage per Poison": 2747.15,
+      "Total Life": 6847
+     },
+     "movementSpeed": 22,
+     "overCap": {
+      "chaos": 0,
+      "cold": 10,
+      "fire": 62,
+      "lightning": 61
+     },
+     "raw": {
+      "BlockChanceMax": 75,
+      "EffectiveBlockChance": 61,
+      "EffectiveSpellBlockChance": 69
+     },
+     "resist": {
+      "chaos": 3,
+      "cold": 79,
+      "fire": 79,
+      "lightning": 78
+     },
+     "resistCap": {
+      "chaos": 75,
+      "cold": 79,
+      "fire": 79,
+      "lightning": 78
+     },
+     "side": {
+      "%Inc Armour from Tree": 52,
+      "%Inc ES from Tree": 30,
+      "%Inc Life from Tree": 186,
+      "%Inc Mana from Tree": 33,
+      "Active Minion Limit": 14,
+      "Armour": 3584,
+      "Block Chance": 61,
+      "Cast Rate": 1.46667,
+      "Chaos Max Hit": 8809,
+      "Chaos Resistance": 3,
+      "Cold Max Hit": 38883,
+      "Cold Resistance": 79,
+      "Dexterity": 144,
+      "Effective Hit Pool": 65522.8,
+      "Energy Shield": 787,
+      "Evasion rating": 22,
+      "Fire Max Hit": 38883,
+      "Fire Resistance": 79,
+      "Intelligence": 195,
+      "Life Cost": 38,
+      "Life Cost per second": 55.7333,
+      "Life Regen": 361.8,
+      "Lightning Max Hit": 37328,
+      "Lightning Resistance": 78,
+      "Movement Speed Modifier": 22,
+      "Phys Max Hit": 11117,
+      "Phys. Damage Reduction": 34,
+      "Spell Block Chance": 69,
+      "Strength": 264,
+      "Total Life": 6336
+     },
+     "skill": "Animate Weapon of Ranged Arms",
+     "spellBlock": 69,
+     "spellSuppression": 0,
+     "str": 264,
+     "strNeeded": 155
+    }
+   }
+  },
+  "cause/1-x-0@1-x": {
+   "card": {
+    "gems": [
+     {
+      "changed": true,
+      "level": 20,
+      "lines": [
+       "Base duration is 5 seconds",
+       "Additional 1 seconds Base Duration per extra corpse Consumed",
+       "Grants Minions +35% Chance to Block Attack Damage",
+       "Grants Minions +35% Chance to Block Spell Damage",
+       "Grants Minions 4% of Life Regenerated per Second if they have Blocked recently (Not supported in PoB yet)",
+       "5% increased Effect of Offering"
+      ],
+      "name": "Bone Offering",
+      "quality": 0,
+      "slot": "Weapon 1",
+      "support": false,
+      "without": {
+       "block": 52,
+       "effectiveHitPool": 42673.4,
+       "raw": {
+        "EffectiveBlockChance": 52,
+        "EffectiveSpellBlockChance": 41
+       },
+       "side": {
+        "Block Chance": 52,
+        "Effective Hit Pool": 42673.4,
+        "Spell Block Chance": 41
+       },
+       "spellBlock": 41
+      }
+     }
+    ],
+    "main": "Animate Weapon of Ranged Arms",
+    "now": {
+     "armour": 3584,
+     "attributes": {
+      "dex": [
+       144,
+       111
+      ],
+      "int": [
+       195,
+       183
+      ],
+      "str": [
+       264,
+       155
+      ]
+     },
+     "averageHit": 0,
+     "block": 75,
+     "combinedDps": 0,
+     "critChance": 0,
+     "critMultiplier": 1.5,
+     "customModifiers": 0,
+     "dex": 144,
+     "dexNeeded": 111,
+     "effectiveHitPool": 87139,
+     "energyShield": 787,
+     "evasion": 22,
+     "gemLevel": 17,
+     "gemQuality": 10,
+     "hitDps": 0,
+     "hitsPerSecond": 1.46667,
+     "increased": {
+      "all": 51,
+      "chaos": 61,
+      "cold": 51,
+      "fire": 51,
+      "lightning": 51,
+      "own": {
+       "chaos": 10,
+       "cold": 0,
+       "fire": 0,
+       "lightning": 0,
+       "physical": 0
+      },
+      "physical": 51
+     },
+     "int": 195,
+     "intNeeded": 183,
+     "itemLevelNeeded": 65,
+     "level": 80,
+     "life": 6336,
+     "lifeUnreserved": 6336,
+     "lowestElementalMaxHit": 37328,
+     "lowestMaxHit": 11117,
+     "mana": 0,
+     "manaCostPerSecond": 0,
+     "manaRegenPerSecond": 0,
+     "maxHit": {
+      "chaos": 8809,
+      "cold": 38883,
+      "fire": 38883,
+      "lightning": 37328,
+      "physical": 11117
+     },
+     "minion": {
+      "all": 244196,
+      "combinedDps": 17442.6,
+      "energyShield": 2739,
+      "gemLevel": 17,
+      "hitDps": 14244.9,
+      "hitsPerSecond": 2.91,
+      "life": 6847,
+      "lifeCostPerSecond": 55.7333,
+      "lifeRegenPerSecond": 361.8,
+      "limit": 14,
+      "name": "Animated Weapon",
+      "poisonChance": 40,
+      "poisonDps": 3197.68,
+      "poisonDuration": 2,
+      "poisonStacks": 2.328,
+      "resist": {
+       "chaos": 20,
+       "cold": 75,
+       "fire": 75,
+       "lightning": 75
+      },
+      "skill": "Animate Weapon of Ranged Arms"
+     },
+     "minionIncreased": 381,
+     "minionSide": {
+      "Attack/Cast Rate": 2.91,
+      "Average Damage": 4895.16,
+      "Energy Shield": 2739,
+      "Hit DPS": 14244.9,
+      "Life Recovery": 136.9,
+      "Poison DPS": 1373.57,
+      "Total DPS inc. Poison": 17442.6,
+      "Total Damage per Poison": 2747.15,
+      "Total Life": 6847
+     },
+     "movementSpeed": 22,
+     "overCap": {
+      "chaos": 0,
+      "cold": 10,
+      "fire": 62,
+      "lightning": 61
+     },
+     "raw": {
+      "BlockChanceMax": 75,
+      "EffectiveBlockChance": 75,
+      "EffectiveSpellBlockChance": 72
+     },
+     "resist": {
+      "chaos": 3,
+      "cold": 79,
+      "fire": 79,
+      "lightning": 78
+     },
+     "resistCap": {
+      "chaos": 75,
+      "cold": 79,
+      "fire": 79,
+      "lightning": 78
+     },
+     "side": {
+      "%Inc Armour from Tree": 52,
+      "%Inc ES from Tree": 30,
+      "%Inc Life from Tree": 186,
+      "%Inc Mana from Tree": 33,
+      "Active Minion Limit": 14,
+      "Armour": 3584,
+      "Block Chance": 75,
+      "Cast Rate": 1.46667,
+      "Chaos Max Hit": 8809,
+      "Chaos Resistance": 3,
+      "Cold Max Hit": 38883,
+      "Cold Resistance": 79,
+      "Dexterity": 144,
+      "Effective Hit Pool": 87139,
+      "Energy Shield": 787,
+      "Evasion rating": 22,
+      "Fire Max Hit": 38883,
+      "Fire Resistance": 79,
+      "Intelligence": 195,
+      "Life Cost": 38,
+      "Life Cost per second": 55.7333,
+      "Life Regen": 361.8,
+      "Lightning Max Hit": 37328,
+      "Lightning Resistance": 78,
+      "Movement Speed Modifier": 22,
+      "Phys Max Hit": 11117,
+      "Phys. Damage Reduction": 34,
+      "Spell Block Chance": 72,
+      "Strength": 264,
+      "Total Life": 6336
+     },
+     "skill": "Animate Weapon of Ranged Arms",
+     "spellBlock": 72,
+     "spellSuppression": 0,
+     "str": 264,
+     "strNeeded": 155
+    }
+   }
+  },
   "q1v1/now": {
    "attributes": {
     "dex": [
