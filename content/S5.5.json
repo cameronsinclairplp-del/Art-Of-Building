@@ -81,7 +81,7 @@
  "diagram": {
   "view": "tiles",
   "title": "Five upgrades of the level 92 build",
-  "intro": "Try each upgrade alone. Read the gain in the tiles, and the cost in the line below them. Then put the five in order.",
+  "intro": "Try each upgrade alone. Read the gain in the tiles, and the cost below them. Then put the five in order.",
   "alt": "Five upgrades for the level 92 build and the build without them. Two tiles show the damage of all Animated Weapons and the Effective Hit Pool. A line below gives the cost of each upgrade.",
   "controls": [
    {
@@ -111,7 +111,19 @@
         "Minions have 13% chance to Poison Enemies on Hit"
        ]
       ],
-      "say": "Cost: two jewels from an Abyss, and Orbs of Alteration. She can start now."
+      "say": "Cost: two jewels from an Abyss, and Orbs of Alteration. She can start now. On each jewel, the poison line gives all of the new damage.",
+      "cause": [
+       {
+        "kind": "line",
+        "slot": "Jewel 36634",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp"
+       },
+       {
+        "kind": "line",
+        "slot": "Jewel 61419",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp"
+       }
+      ]
      },
      {
       "label": "Two items for the guardian",
@@ -123,7 +135,15 @@
         "Dying Breath, Iron Staff"
        ]
       ],
-      "say": "Cost: one Leer Cast and one Dying Breath. Both are uniques of low level, so look in the stash first."
+      "say": "Cost: one Leer Cast and one Dying Breath. Both are uniques of low level, so look in the stash first. Leer Cast gives a little more damage than Dying Breath.",
+      "cause": {
+       "kind": "guardian",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateArmour.webp",
+       "pictures": {
+        "Leer Cast": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp",
+        "Dying Breath": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/DyingBreath.webp"
+       }
+      }
      },
      {
       "label": "Gloves with a minion line",
@@ -135,7 +155,13 @@
         "builds/ssf/ssf-95.xml"
        ]
       ],
-      "say": "Cost: rare gloves, one Lesser Eldritch Ember or a better one, and a repair for Dexterity."
+      "say": "Cost: rare gloves, one Lesser Eldritch Ember or a better one, and a repair for Dexterity. One implicit modifier gives the damage. The pool falls, because the chaos resistance of her old pair leaves.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Gloves",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt2.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt3.webp"
+      }
      },
      {
       "label": "Darkness Enthroned, two jewels",
@@ -157,7 +183,26 @@
         "builds/ssf/ssf-95.xml"
        ]
       ],
-      "say": "Cost: nobody knows. The belt drops only from the Abyssal Liches."
+      "say": "Cost: nobody knows. The belt drops only from the Abyssal Liches. It makes its two jewels stronger, and both have chance to poison.",
+      "cause": [
+       {
+        "kind": "swap",
+        "slot": "Belt",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+        "old": "https://cdn.poedb.tw/image/Art/2DItems/Belts/AbyssBelt.webp"
+       },
+       {
+        "kind": "swap",
+        "slot": "Belt Abyssal Socket 1",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+        "old": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp"
+       },
+       {
+        "kind": "swap",
+        "slot": "Belt Abyssal Socket 2",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp"
+       }
+      ]
      },
      {
       "label": "The Covenant",
@@ -169,7 +214,13 @@
         "The Covenant, Spidersilk Robe"
        ]
       ],
-      "say": "Cost: nobody knows, and then six links again. The largest gain is also the hardest to plan."
+      "say": "Cost: nobody knows, and then six links again. The support on the robe gives the largest gain of the five. The pool falls, because armour and lightning resistance leave.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Body Armour",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/Embrace.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt3C.webp"
+      }
      }
     ]
    }
