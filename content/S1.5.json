@@ -285,9 +285,9 @@
       "Read Mana Cost per second and Mana Regen.",
       "Read Chaos Resistance on the left side.",
       "Look for a source of each repair. The bench has no line of chaos resistance alone.",
-      "An Amethyst Ring has chaos resistance. It needs level 38, and she is level 36."
+      "An Amethyst Ring has chaos resistance. It drops from item level 38, and her area is level 36."
      ],
-     "key": "Mana: the cost is {base.manaCostPerSecond|1} each second, and Mana Regen is {base.manaRegenPerSecond|1}. One bench line makes it {m.manaRegenPerSecond|1}, for 6 Orbs of Alteration. Chaos resistance is {base.resist.chaos}%. The bench has no line for it alone, and she cannot wear an Amethyst Ring before level 38. So mana comes first: it is weak in every fight, and its repair is in reach today. Chaos resistance can go second, with a ring from the ground as its source. An answer that puts chaos first passes only with a source that she can reach now. A rare drop with that line is one. A strong answer also says that the bench line does not close the mana gap alone. A sentinel stays for some seconds, so she does not cast without a stop."
+     "key": "Mana: the cost is {base.manaCostPerSecond|1} each second, and Mana Regen is {base.manaRegenPerSecond|1}. One bench line makes it {m.manaRegenPerSecond|1}, for 6 Orbs of Alteration. Chaos resistance is {base.resist.chaos}%. The bench has no line for it alone, and an Amethyst Ring drops from item level 38. Her area is level 36, so almost no monster there drops one. So mana comes first: it is weak in every fight, and its repair is in reach today. Chaos resistance can go second, with a ring from the ground as its source. An answer that puts chaos first passes only with a source that she can reach now. A rare drop with that line is one. A strong answer also says that the bench line does not close the mana gap alone. A sentinel stays for some seconds, so she does not cast without a stop."
     }
    ]
   },
@@ -306,7 +306,7 @@
       "Think of the Amethyst Ring at level 36.",
       "Ask what she can do today about each line of her list."
      ],
-     "key": "The list exists to tell her what to do next. A line without a source gives her nothing to do, so it only takes a place. The list has three places, and each one must be something that she can work on now. With the line on the list, she also waits for luck, and she leaves cheap repairs undone. The need is not gone. It comes back when a source opens: a new area, a bench unlock or a character level. At level 36, the Amethyst Ring is the example: from level 38, it can go on the list. A full answer says that the list is for action now, and that the line can come back later. One of the two with an example passes."
+     "key": "The list exists to tell her what to do next. A line without a source gives her nothing to do, so it only takes a place. The list has three places, and each one must be something that she can work on now. With the line on the list, she also waits for luck, and she leaves cheap repairs undone. The need is not gone. It comes back when a source opens: a new area, a bench unlock or a character level. At level 36, the Amethyst Ring is the example. It drops from item level 38, so it can go on the list when she reaches the next areas. A full answer says that the list is for action now, and that the line can come back later. One of the two with an example passes."
     }
    ]
   },
@@ -414,7 +414,7 @@
   },
   {
    "number": "38",
-   "from": "PoB src/Data/Bases/ring.lua and poedb, Amethyst Ring: it needs level 38"
+   "from": "poedb, Amethyst Ring: DropLevel 38. PoB src/Data/WorldAreas.lua: The Crystal Veins, the area of the level 36 build, has level 36"
   },
   {
    "number": "75",
