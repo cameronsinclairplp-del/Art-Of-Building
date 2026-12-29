@@ -23,10 +23,10 @@ function Now() {
     <button type="button" className="p-say" onClick={() => showStep(i)}><small>{job.title}, step {i + 1} of {job.steps.length}</small>{forPhone(job.steps[i])}</button>
     {last ? <button type="button" className="p-ans" onClick={job.last ? () => setPanel({mode: 'lesson'}) : showAnswer}>{job.last ?? 'Answer'}</button> : <button type="button" aria-label="Next step" onClick={() => goStep(i + 1)}>›</button>}</div>;
 }
-/** The three numbers that stay in sight. After a change, the number before it stands below. */
+/** The numbers that the question names, three or four. After a change, the number before it and the change stand below. */
 function Strip({use}: {use: Go['use']}) {
   const {side, busy} = useEngine(); if (!side) return null;
-  return <div className={busy ? 'p-strip busy' : 'p-strip'} data-at="strip" aria-label="The main numbers" role="group">{side.strip.map(s => <button type="button" key={s.label} disabled={busy} onClick={() => use(s.label, s.text)}><span>{s.label}</span><b>{s.text}</b><i className={s.now > s.was ? 'up' : 'down'}>{s.now !== s.was && `was ${s.wasText}`}</i></button>)}</div>;
+  return <div className={`p-strip n${side.strip.length}${busy ? ' busy' : ''}`} data-at="strip" aria-label="The main numbers" role="group">{side.strip.map(s => <button type="button" key={s.label} disabled={busy} onClick={() => use(s.label, s.text)}><span>{s.label}</span><b>{s.text}</b><i>{s.diff && <><small>was {s.wasText}</small> <em className={s.better ? 'up' : 'down'}>{s.diff}</em></>}</i></button>)}</div>;
 }
 function Boot() {
   const e = useEngine(), p = usePanel(), pct = Math.round(e.part * 100);
@@ -83,7 +83,7 @@ export default function Panel() {
 
   const T = TABS[tab], ready = e.side && (e.phase === 'ready' || e.phase === 'off'), other = ready && e.build !== job!.code && !job!.opens?.some(b => b.code === e.build);
   return <>
-    <section className="pob" ref={box} aria-label="Path of Building" hidden={p.mode === 'lesson'} onKeyDown={x => { if (x.key === 'Escape') { if (over) setOver(null); else if (pages.length) go.back(); } }}>
+    <section className="pob" ref={box} data-build={e.build ?? ''} aria-label="Path of Building" hidden={p.mode === 'lesson'} onKeyDown={x => { if (x.key === 'Escape') { if (over) setOver(null); else if (pages.length) go.back(); } }}>
       {p.mode === 'pob' && <Now />}
       <button type="button" className="p-shut" onClick={() => setPanel({mode: 'lesson'})}>Close the panel</button>
       {ready && <Strip use={go.use} />}

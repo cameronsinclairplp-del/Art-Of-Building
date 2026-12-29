@@ -4,7 +4,8 @@ import pack from '../made/phone.json';
 import {loadBuild} from '../course';
 import {setPanel} from './panel';
 
-export type Strip = {label: string; text: string; now: number; was: number; wasText: string};
+/** A number at the top: now, before the changes, and the change as PoB writes it. better: the change is good for her. */
+export type Strip = {label: string; name: string; text: string; now: number; was: number | null; wasText: string | null; diff?: string; better?: boolean};
 export type Side = {rows: [string?, string?, number?][]; strip: Strip[]; level: number; class: string; skill: string};
 export type Engine = {phase: 'off' | 'loading' | 'starting' | 'ready' | 'dead'; part: number; why: string; turn: number; busy: boolean; side: Side | null; build: string | null; crashed: number};
 type Args = unknown[];
