@@ -38,7 +38,7 @@ Step W3: the new kinds of card, the third step of "The causes of the SSF section
 After step W6, this block is step 32 again: "Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers." It has the same settings and the same line.
 
 ## Where the step is
-Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Steps W1 and W2 are done. Six lessons show the cause of their numbers: S0.2, S0.4, S1.1, S2.1, S4.5 and S5.6.
+Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Steps W1 and W2 are done. Six lessons show the cause of their numbers: S0.2, S0.4, S1.1, S2.1, S4.5 and S5.6. Nothing of W3 is in the repo.
 Step 32 comes after W6, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
 
 ## The causes of the SSF section
