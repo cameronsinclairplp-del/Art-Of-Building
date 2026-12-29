@@ -91,46 +91,42 @@
  "diagram": {
   "view": "tiles",
   "title": "Her helmet, one step at a time",
-  "intro": "Go through the craft, and read what each step gives. The base type is the one of her own helmet.",
-  "alt": "One control with the four steps of the craft. Four tiles show the damage of all Animated Weapons, life, Intelligence and the Intelligence that she needs.",
+  "intro": "Go through the craft, and read what each step gives. The start is a white helmet: her own base type, with no line.",
+  "alt": "One control with a white helmet and the three steps of the craft. Four tiles show the damage of all Animated Weapons, life, Intelligence and the Intelligence that she needs.",
   "controls": [
    {
     "kind": "choose",
     "label": "The craft so far",
     "options": [
      {
-      "label": "No helmet",
+      "label": "White helmet",
       "do": [
        [
-        "takeOff",
-        "Helmet"
+        "equip",
+        "Helmet",
+        "Rarity: NORMAL\nMagistrate Crown\nArmourBasePercentile: 1\nEnergyShieldBasePercentile: 1\nItem Level: 77\nQuality: 20\nSockets: B-B-B-B\nImplicits: 0"
        ]
       ],
-      "say": "The gem is one level lower, and she has one Animated Weapon less."
+      "say": "The helmet has no line yet. Her own helmet gives one gem level and one Animated Weapon more."
      },
      {
       "label": "Orbs of Alteration",
       "do": [
        [
-        "setLine",
+        "equip",
         "Helmet",
-        "+107 to maximum Life",
-        ""
-       ],
-       [
-        "setLine",
-        "Helmet",
-        "+33% to Fire Resistance",
-        ""
-       ],
-       [
-        "setLine",
-        "Helmet",
-        "to Intelligence",
-        ""
+        "Rarity: MAGIC\nTaskmaster's Magistrate Crown of the Furnace\nArmourBasePercentile: 1\nEnergyShieldBasePercentile: 1\nItem Level: 77\nQuality: 20\nSockets: B-B-B-B\nImplicits: 0\n{prefix}+1 to Level of all Minion Skill Gems\n{suffix}+33% to Fire Resistance"
        ]
       ],
-      "say": "The prefix is there. All of the damage comes from this step."
+      "say": "The prefix is there, and all of the damage comes from it. The fire resistance beside it is luck, and it moves none of these four numbers.",
+      "cause": {
+       "kind": "line",
+       "slot": "Helmet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetStrInt8.webp",
+       "source": "Craft",
+       "base": "A white Magistrate Crown from the ground of a map.",
+       "lines": "Orbs of Alteration bring the gem level. She uses them until it comes."
+      }
      },
      {
       "label": "Regal Orb",
@@ -138,36 +134,41 @@
        [
         "setLine",
         "Helmet",
-        "+33% to Fire Resistance",
-        ""
-       ],
-       [
-        "setLine",
-        "Helmet",
         "to Intelligence",
         ""
        ]
       ],
-      "say": "The helmet is rare now, with one more line. Here it is life. In the game, chance chooses the line."
+      "say": "The helmet is rare now, with one more line. Here it is life. In the game, chance chooses the line.",
+      "cause": {
+       "kind": "line",
+       "slot": "Helmet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetStrInt8.webp",
+       "source": "Craft",
+       "base": "A white Magistrate Crown from the ground of a map.",
+       "lines": "A Regal Orb adds one line, and it keeps the others.",
+       "key": "+1 to Level of all Minion Skill Gems"
+      }
      },
      {
       "label": "Crafting bench",
-      "do": [
-       [
-        "setLine",
-        "Helmet",
-        "+33% to Fire Resistance",
-        ""
-       ]
-      ],
-      "say": "The bench adds Intelligence. Now she has as much as her gems and items need."
+      "do": [],
+      "say": "The bench adds Intelligence. Now she has as much as her gems and items need.",
+      "cause": {
+       "kind": "line",
+       "slot": "Helmet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetStrInt8.webp",
+       "source": "Crafting bench",
+       "base": "A white Magistrate Crown from the ground of a map.",
+       "lines": "The bench line costs 2 Orbs of Alchemy. She chooses it, so she can plan it.",
+       "key": "+1 to Level of all Minion Skill Gems"
+      }
      }
     ]
    }
   ],
   "show": [
    {
-    "label": "Damage of all Animated Weapons",
+    "label": "Damage of all weapons",
     "stat": "minion.all"
    },
    {
