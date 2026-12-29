@@ -24,6 +24,7 @@ const ask = async (name, ...args) => { called.add(name); try { return await raw(
 const lessons = readdirSync(join(ROOT, 'content')).filter(f => /^S?\d+\.\d+\.json$/.test(f)).map(f => json(join(ROOT, 'content', f)));
 const marked = (build, change = []) => { for (const l of lessons) for (const [k, r] of Object.entries(runsOf(l))) if (r.build === build && JSON.stringify(r.do) === JSON.stringify(change)) return json(join(MARKING, l.id + '.json')).runs[k]; return null; };
 const {default: run} = await import(test);
+await raw('watch', []); called.add('watch'); // the page sends the texts of the question after each import
 for (const build of BUILDS) {
   const t = performance.now();
   // A fresh import for each test. again() opens the build once more.

@@ -3,6 +3,8 @@ local first
 H.onLoad[#H.onLoad + 1] = function() first = nil end
 -- The numbers that stay at the top of the panel, by PoB's own names for them.
 local STRIP = { "TotalDPS", "TotalEHP", "Life" }
+-- The texts of the question. The numbers that they name stand at the top.
+local asks = {}
 local function strip()
   local o, out = build.calcsTab.mainOutput, {}
   for i, stat in ipairs(STRIP) do
@@ -32,3 +34,5 @@ function H.open.side(i)
   bd:SetBreakdownData(); bd:SetBreakdownData(build:GetSidebarBreakdown(l.breakdown, l.modNames, l.ignoredSections, l.actorName), true, l.actorName)
   return bd
 end
+-- Gives the texts of the question. It changes nothing in the build.
+function B.watch(texts) asks = texts or {}; return B.side() end

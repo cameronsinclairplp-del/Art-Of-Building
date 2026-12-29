@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import vm from 'node:vm';
 import {ROOT, json} from '../site/files.mjs';
 
-const LIST = join(ROOT, 'src/made/phone.json'), PACK = join(ROOT, 'public/phone'), BRIDGE = ['core', 'side', 'calcs', 'config', 'skills', 'items', 'craft', 'tree', 'compare'];
+const LIST = join(ROOT, 'src/made/phone.json'), PACK = join(ROOT, 'public/phone'), BRIDGE = ['core', 'side', 'calcs', 'config', 'skills', 'items', 'craft', 'tree', 'compare', 'import'];
 export const bridgeFile = t => join(ROOT, `src/phone/bridge/${t}.lua`);
 export async function engine() {
   // The lead makes the pack before the workers start. Two at a time would write over each other.

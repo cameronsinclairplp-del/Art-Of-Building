@@ -7,7 +7,7 @@ POB = os.environ.get('POB_ROOT', '/opt/aob') + '/pob'
 if not os.path.isdir(POB): sys.exit('STOPPED: PoB is not here. Run bash tools/setup.sh first.')
 TREES = ('3_19', '3_29', '3_30', 'legion')  # the trees that the builds of the course need
 # The tabs of the panel, in the order that the worker loads them. A file that is not there yet is left out.
-BRIDGE = ('core', 'side', 'calcs', 'config', 'skills', 'items', 'craft', 'tree', 'compare')
+BRIDGE = ('core', 'side', 'calcs', 'config', 'skills', 'items', 'craft', 'tree', 'compare', 'import')
 SHIM = open(HERE + '/shim52.lua', 'rb').read()
 
 def read(p):

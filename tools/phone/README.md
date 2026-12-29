@@ -13,6 +13,7 @@ Path of Building in a web page, with no program and no server. `npm run build` p
 | check.mjs, known.json | Every run of marking/ in this engine, and the runs with a known difference |
 | pack.mjs | Opens the 33 builds of the course in the pack that the site serves. It finds a file that pack.py left out |
 | tab.mjs, tabs/ | The test of one tab: its bridge file on three builds |
+| places.mjs | Where "Show me" goes at each step of a lesson, with no browser: `node tools/phone/places.mjs 1.5 4.9` |
 | walk.mjs | Lessons with the panel in a browser, at 390 by 844 with touch. `PHONE=1 npm run walk` starts it |
 | sample/index.html | The first test page. It is the approved look, and it does not run any more |
 

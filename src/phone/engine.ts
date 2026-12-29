@@ -45,9 +45,12 @@ function boot(): Promise<void> {
   };
   return send('start', [pack]).then(() => { count(0); put({crashed: 0}); }, e => { put({phase: 'dead', why: String(e.message)}); throw e; });
 }
+/** The codes that he pasted, by the name that the panel gives them. */
+const own = new Map<string, string>();
+let asks: string[] = []; // the texts of the question. PoB finds the numbers that they name.
 async function open(name: string) {
-  const code = await loadBuild(name);
-  const once = async () => { if (!worker || ++builds > BUILDS) { await boot(); builds = 1; } return send<Side>('load', [code]); };
+  const code = own.get(name) ?? await loadBuild(name);
+  const once = async () => { if (!worker || ++builds > BUILDS) { await boot(); builds = 1; } await send('load', [code]); return send<Side>('watch', [asks]); };
   return once().catch(e => { if (e instanceof Gone) return once(); throw e; });
 }
 /** One job after the other: a start, an import or a change. */
@@ -60,6 +63,11 @@ export const load = (name: string) => inLine(async () => {
   put({busy: true});
   try { const side = await open(name); log = []; last.clear(); state = {...state, build: name}; fresh(side); } catch (e) { put({busy: false, ...(e instanceof Broken || state.phase !== 'ready' ? {phase: 'dead', why: String((e as Error).message)} : {})}); throw e; }
 });
+/** Opens a code that he pasted. PoB's error comes back when it is not a build. */
+export const loadCode = (code: string) => { const name = `pasted ${own.size + 1}`; own.set(name, code.trim()); return load(name); };
+export const isOwn = (name: string | null) => Boolean(name && own.has(name));
+/** The numbers of the question stay at the top of the panel. It changes nothing in the build. */
+export const watch = (texts: string[]) => inLine(async () => { if (JSON.stringify(texts) === JSON.stringify(asks)) return; asks = texts; if (worker && state.phase === 'ready' && state.side) put({side: await send<Side>('watch', [texts])}); });
 /** The worker is gone or out of memory: start a new one, open the build and make the changes again. */
 const revive = () => going ??= (async () => { try { const b = state.build; if (!b) return; end('The engine starts again.'); let side = await open(b); for (const [n, a] of log) side = await send<Side>(n, a); fresh(side); } catch (e) { put({phase: 'dead', why: String((e as Error).message)}); } finally { going = null; } })();
 
@@ -92,14 +100,14 @@ export function useAsk<T>(name: string, ...args: Args): {data?: T; error?: strin
 
 // A phone can stop the worker while the page is in the background, and it says nothing about it. So the page listens when it returns.
 // An idle worker answers at once. One that is at work can need longer, but it is gone when it says nothing for half a minute.
-let watch = 0;
+let guard = 0;
 addEventListener('visibilitychange', () => {
-  clearInterval(watch); if (document.visibilityState !== 'visible' || !worker || state.phase === 'dead') return;
+  clearInterval(guard); if (document.visibilityState !== 'visible' || !worker || state.phase === 'dead') return;
   const w = worker, from = performance.now(); let alive = false; send('ping', []).then(() => { alive = true; }, () => {});
-  watch = window.setInterval(() => {
-    if (alive || worker !== w) return clearInterval(watch);
+  guard = window.setInterval(() => {
+    if (alive || worker !== w) return clearInterval(guard);
     const idle = state.phase === 'ready' && !state.busy;
     if (performance.now() - Math.max(from, sign) < (idle ? 6000 : 30000)) return;
-    clearInterval(watch); end('The phone stopped it.', Gone); if (idle) void inLine(revive);
+    clearInterval(guard); end('The phone stopped it.', Gone); if (idle) void inLine(revive);
   }, 1000);
 });

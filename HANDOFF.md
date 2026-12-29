@@ -35,8 +35,10 @@ Step 31: the phone version. The session goes on through steps 32 to 36 while it 
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 30 are done and live. Step 31 is not started.
-- Do this first in step 31: the check on GitHub took 17 of its 20 minutes on 29/12/2026, and most of it is `npm run check`. Make tools/ci/check.sh faster, with no test less, before a step adds one. The session check can also run longer than 15 minutes, so start it in the background.
+Steps 1 to 30 are done and live. Step 31 is at work.
+- Done in step 31: the check is faster with no test less. An engine opens each build once, and a copy of the engine (a fork) does each run. `npm run check` with no memory takes 6 minutes, and it took 15 on GitHub.
+- Done in step 31: the shared parts for the three workers: the builds of a question, the numbers that a question names, the new find.ts, and tools/phone/places.mjs.
+- Next: the parts of worker A (side bar, Calcs), B (Configuration, import) and C (Skills), then the small repairs of item 7.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.

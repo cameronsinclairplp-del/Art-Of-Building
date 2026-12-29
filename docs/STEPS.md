@@ -213,6 +213,8 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 - src/phone/tabs/: one .tsx file for each tab. It gets the calls to the engine, the page stack (open, back) and "Use in answer", and nothing from another tab.
 - src/phone/parts.tsx: tile, line, page with its back button, source card, and the tile over the page. Every tab uses these. Only the lead changes them.
 - src/phone/controls/: one JSON file for each tab, with what it shows and where "Show me" points. A repair of a wrong target changes this file only.
+- Names that the walk uses, in data-at: `side:Hit DPS`, `level`, `main:mainSkillPart` (PoB's own name of the box), `sec:`, `row:`, `pick:`, `cfg:`, `set:`, `mods:1`, `grp:0`, `gem:0,2` (counted from 0), `full:0` (Include in Full DPS), `on:0`, `imbued:0`, `slot:`, `build:practice/level-92`.
+- tools/phone/places.mjs LESSON: where "Show me" goes at each step of a lesson, with no browser.
 - tools/phone/tab.mjs TAB: starts the engine without a screen, calls every function of that tab on three builds of the course, and compares the numbers with marking/ where it has them. It prints TAB READY.
 
 **Rules for these steps**

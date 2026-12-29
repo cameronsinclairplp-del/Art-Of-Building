@@ -42,9 +42,9 @@ local function inIgnite(o)
 end
 local f = assert(io.open(os.getenv("JOBS"), "r")); local jobs = json.decode(f:read("*a")); f:close()
 local out = {}
-for _, job in ipairs(jobs) do
+-- One run. The build of the job is open, and nothing changed it yet.
+local function work(job)
   local ok, err = pcall(function()
-    E.load(aob .. "/" .. job.build)
     local pool, line, ignite, chain, gemLine, weight, filled, gemData, odds, treeDiff, baseType, minionIncreased
     -- A diagram can have one control for the base type and one for the item level. Then the first one says ["baseType", "Iron Hat"],
     -- and the "pool" or "odds" that follows writes "" where the base type stands.
@@ -95,6 +95,34 @@ for _, job in ipairs(jobs) do
     out[job.key] = tidy(s)
   end)
   if not ok then out[job.key] = { error = tostring(err) } end
+end
+-- To open a build costs more time than the run after it. So LuaJIT opens each build once, and a copy of the whole program (a fork) does each run.
+-- Each run then starts from the build as PoB opened it, and no run can change the start of the next one. The phone engine has no fork, and opens the build for each run.
+local has, ffi = pcall(require, "ffi")
+if has then ffi.cdef("int fork(void); int waitpid(int pid, int *status, int options); void _exit(int status);") end
+local function alone(job)
+  local path = os.getenv("OUT") .. "." .. job.key
+  io.stdout:flush()
+  local pid = ffi.C.fork(); assert(pid >= 0, "the system gives no copy of the engine")
+  if pid == 0 then
+    local ok = pcall(function() work(job); local g = assert(io.open(path, "w")); g:write(json.encode(out[job.key])); g:close() end)
+    io.stdout:flush(); ffi.C._exit(ok and 0 or 1)
+  end
+  local status = ffi.new("int[1]"); ffi.C.waitpid(pid, status, 0)
+  local g = status[0] == 0 and io.open(path, "r")
+  if not g then out[job.key] = { error = "the copy of the engine stopped, with status " .. status[0] }; return end
+  out[job.key] = json.decode(g:read("*a")); g:close(); os.remove(path)
+end
+local open
+for _, job in ipairs(jobs) do
+  if not has or open ~= job.build then
+    local ok, err = pcall(E.load, aob .. "/" .. job.build)
+    open = ok and job.build or nil
+    -- Four more frames make LuaJIT compile what every run needs, and each copy then has it. A copy shares the memory until one of them writes to it, so tidy up here, and let a copy end before it has to.
+    if has and ok then for _ = 1, 4 do E.refresh() end; collectgarbage(); collectgarbage("setpause", 400) end
+    if not ok then out[job.key] = { error = tostring(err) } end
+  end
+  if open then if has then alone(job) else work(job) end end
 end
 f = assert(io.open(os.getenv("OUT"), "w")); f:write(json.encode(out)); f:close()
 print("RUNS READY")

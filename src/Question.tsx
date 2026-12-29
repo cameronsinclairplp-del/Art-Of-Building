@@ -10,7 +10,7 @@ import type {Version} from './types';
 import type {Answer} from './store';
 import {Copy, Rich, Steps, useRich} from './ui';
 import {loadBuild} from './course';
-import {choose, forPhone, importBuild, isReady, openPanel, showStep, stepOf, useAnswerBox, useJob, useOnPhone, usePanel, type Job} from './phone/panel';
+import {choose, forPhone, importBuild, isImport, isReady, laterTabs, openPanel, showStep, stepOf, useAnswerBox, useJob, useOnPhone, usePanel, type Job} from './phone/panel';
 
 // A step with a link sends the learner to another tool, such as Craft of Exile.
 // An answer below 1, such as a chance of 0.536%, needs three decimals.
@@ -29,23 +29,25 @@ export const Again = ({ask}: {ask: string}) => <p className="qagain"><Rich>{ask}
 
 /** The steps for the phone panel. Each step has "Show me", which opens the panel at the right place. */
 export function PanelCard({job, children}: {job: Job; children?: ReactNode}) {
-  const p = usePanel(), here = p.ready && p.build === job.code; useJob(job);
+  const p = usePanel(), here = p.ready && (p.build === job.code || Boolean(job.opens?.some(b => b.code === p.build))); useJob(job);
   return <Card><div className="panelcard">
     <Heading level={2}>Do this in Path of Building</Heading>
     {children}
     <div className="again">{p.ready && !here ? <Button label="Import the build of this question" variant="primary" onClick={importBuild} /> : <Button label="Open the panel" variant="primary" onClick={openPanel} />}
       {here && p.changed && <Button label="Import the build again" onClick={importBuild} />}</div>
-    <ol className="steps show">{job.steps.map((t, i) => <li key={i} aria-current={p.open && i === stepOf(p) ? 'step' : undefined}><span><Rich>{forPhone(t)}</Rich></span><Button size="sm" label={/^Import\b.*\bbuild\b/.test(t) ? 'Import' : 'Show me'} onClick={() => showStep(i)} /></li>)}</ol>
+    <ol className="steps show">{job.steps.map((t, i) => <li key={i} aria-current={p.open && i === stepOf(p) ? 'step' : undefined}><span><Rich>{forPhone(t)}</Rich></span><Button size="sm" label={isImport(t) ? 'Import' : 'Show me'} onClick={() => showStep(i)} /></li>)}</ol>
     <button type="button" className="swap" onClick={() => choose(false)}>Use PoB on a PC</button>
   </div></Card>;
 }
 /** The steps of a question. lesson: its own lesson, so that the page knows if the panel can do it. */
-export function Task({v, code, lesson, title = 'This question'}: {v: Version; code: string; lesson?: string; title?: string}) {
+export function Task({v, code, home = code, lesson, title = 'This question'}: {v: Version; code: string; home?: string; lesson?: string; title?: string}) {
   const phone = useOnPhone(), can = inPob(v) && isReady(lesson);
   if (!v.steps.length) return null;
-  if (can && phone) return <PanelCard job={{key: `${lesson} ${v.ask}`, title, steps: v.steps, code: v.code ?? code}} />;
+  if (can && phone) return <PanelCard job={{key: `${lesson} ${v.ask}`, title, steps: v.steps, code: v.code ?? code, home, opens: v.opens, asks: `${v.ask} ${v.label ?? ''}`}} />;
+  const later = laterTabs(v.steps);
   return <Card>
     <Heading level={2}>{inPob(v) ? 'Do this in PoB' : 'Do this'}</Heading>
+    {phone && inPob(v) && lesson && <p className="qabout">The phone panel cannot do this lesson yet{later.length > 0 && `: it needs the ${later.join(' tab and the ')} tab`}. Use PoB on a PC for it.</p>}
     <Steps steps={v.steps} />
     {v.copy && <div className="again"><Text type="supporting" color="secondary">This text is for the tool in the steps.</Text><Copy label={v.copy.label} text={() => v.copy!.text} /></div>}
     {inPob(v) && <div className="again"><Text type="supporting" color="secondary">{v.code ? (v.steps.some(t => /“Import\.\.\.”|Compare tab/.test(t)) ? 'This code is for the Compare tab.' : 'This question uses its own build. Import it first.') : 'Did an earlier question change this build? Import it again before step 1.'}</Text><Copy label="Copy build code" text={() => loadBuild(v.code ?? code)} />{v.builds?.map(b => <Copy key={b.code} label={b.label} text={() => loadBuild(b.code)} />)}</div>}

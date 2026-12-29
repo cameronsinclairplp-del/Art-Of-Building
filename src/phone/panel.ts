@@ -5,7 +5,8 @@ import words from './controls/words.json';
 
 export type Mode = 'lesson' | 'half' | 'pob';
 /** The steps of the question on the screen. code: the build of this question. last: what the button at the last step says when there is no answer to give. */
-export type Job = {key: string; title: string; steps: string[]; code: string; last?: string};
+/** home: the build of the lesson. opens: every build that the question names. asks: the question and the name of its answer, so that the panel knows which numbers to keep in sight. */
+export type Job = {key: string; title: string; steps: string[]; code: string; last?: string; home?: string; opens?: {label: string; code: string}[]; asks?: string};
 type Panel = {
   open: boolean; mode: Mode; job: Job | null; at: Record<string, number>;
   /** "Show me": the step that he asked for. n grows with each tap, so that a second tap works too. */
@@ -33,6 +34,20 @@ export const openPanel = () => setPanel({open: true, mode: 'pob'});
 export const stepOf = (p: Panel) => (p.job ? Math.min(p.at[p.job.key] ?? 0, p.job.steps.length - 1) : 0);
 export const goStep = (i: number) => state.job && setPanel({at: {...state.at, [state.job.key]: i}});
 export function showStep(i: number) { goStep(i); setPanel({open: true, mode: state.open && state.mode !== 'lesson' ? state.mode : 'pob', show: {i, n: state.show.n + 1}}); }
+/** Which build a step means: "Import the level 97 build", "Import the build of this lesson again". With no name it is the build of the question. */
+export function buildOf(step: string, job: Pick<Job, 'code' | 'home' | 'opens'>) {
+  const t = (/\bimport\b.*/i.exec(step)?.[0] ?? '').split(/\.\s/)[0].toLowerCase(), all = job.opens ?? [], level = /\blevel (\d+)\b/.exec(t)?.[1], study = /\bcase (?:build|study) (\d+)\b/.exec(t)?.[1];
+  const pc = /elementalist|\bher level/.test(t), pick = (f: (code: string) => boolean) => all.find(b => f(b.code))?.code;
+  if (level) return (pc ? undefined : pick(c => c === `ssf/ssf-${level}`)) ?? pick(c => c.endsWith(`level-${level}`)) ?? job.code;
+  if (study) return pick(c => new RegExp(`cases/0*${study}-`).test(c)) ?? job.code;
+  if (/this lesson/.test(t)) return job.home ?? job.code;
+  if (/other build/.test(t)) return pick(c => c !== (job.home ?? job.code)) ?? job.code;
+  return all.find(b => t.includes(b.label.toLowerCase()))?.code ?? job.code;
+}
+/** The names of the tabs that the panel does not have yet, for a question that needs one. */
+const LATER: [RegExp, string][] = [[/\bItems tab\b/, 'Items'], [/\bTree tab\b/, 'Tree'], [/\bCompare\b.*\b(tab|Import)/, 'Compare']];
+export const laterTabs = (steps: string[]) => LATER.filter(([w]) => steps.some(t => w.test(t))).map(([, n]) => n);
+export const isImport = (step: string) => /^Import\b.*\bbuilds?\b/.test(step);
 export const importBuild = () => setPanel({open: true, mode: state.open && state.mode !== 'lesson' ? state.mode : 'pob', ask: {import: state.ask.import + 1}});
 
 /** The card of the question gives its steps to the panel while it is on the screen. */

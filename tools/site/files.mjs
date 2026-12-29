@@ -60,6 +60,8 @@ export async function runAll(list) {
   }
   const place = memory(), got = {}, all = [];
   for (const job of jobs.values()) { const p = place?.(job); if (p && existsSync(p)) got[job.key] = json(p); else all.push(job); }
+  // An engine opens a build once and then does all its runs, so the runs of one build stand together.
+  all.sort((a, b) => (a.build < b.build ? -1 : a.build > b.build ? 1 : 0));
   // Each engine gets at most 120 runs, because run.sh stops an engine after five minutes.
   const dir = mkdtempSync(join(tmpdir(), 'aob-')), n = Math.min(4, availableParallelism()), size = Math.max(6, Math.min(120, Math.ceil(all.length / n)));
   const parts = Array.from({length: Math.ceil(all.length / size)}, (_, i) => all.slice(i * size, (i + 1) * size));

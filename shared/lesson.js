@@ -96,6 +96,9 @@ export function pack(lesson, marking) {
     if (answer?.number && isOdds(answer.number)) o.within = WITHIN_ODDS;
     if (copy) o.copy = copy;
     if (builds) o.builds = builds.map(f => ({label: `Copy ${buildName(f)}`, code: f.replace(/^builds\//, '').replace(/\.xml$/, '')}));
+    // Every build that the question names, for the phone panel: "Import the level 97 build" opens it with one tap.
+    const named = new Set([...JSON.stringify(v).matchAll(/(?:\{|"number":\s*")(\w+)\./g)].map(m => m[1])), more = new Set([...Object.values(v.runs || {}), ...Object.entries(lesson.runs || {}).filter(([k]) => named.has(k)).map(([, r]) => r)].filter(isRun).map(r => r.build || build.file).concat(builds || []));
+    if ([...more].some(f => f !== build.file)) o.opens = [...more].map(f => ({label: buildName(f), code: f.replace(/^builds\//, '').replace(/\.xml$/, '')}));
     if (first?.build && first.build !== build.file) o.code = first.build.replace(/^builds\//, '').replace(/\.xml$/, '');
     return o;
   })}));

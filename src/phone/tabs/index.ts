@@ -4,5 +4,6 @@ import {calcs} from './calcs';
 import {config} from './config';
 import {skills} from './skills';
 import {items} from './items';
-export const TABS = {side, calcs, config, skills, items};
+import {imports} from './import';
+export const TABS = {side, calcs, config, skills, items, import: imports};
 export type TabId = keyof typeof TABS;
