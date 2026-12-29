@@ -35,7 +35,8 @@ Step 31: the phone version. The session goes on through steps 32 to 36 while it 
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 29 are done. Step 30: items 1 to 6 and the review are done. Only LIVE is open.
+Steps 1 to 30 are done and live. Step 31 is not started.
+- Do this first in step 31: the check on GitHub took 17 of its 20 minutes on 29/12/2026, and most of it is `npm run check`. Make tools/ci/check.sh faster, with no test less, before a step adds one. The session check can also run longer than 15 minutes, so start it in the background.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
@@ -190,7 +191,8 @@ No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things
 11. Topic S0: the item window with the slider “Roll:” and the pointer texts with “Level:” (S0.3) were read from the code of PoB v2.69.1. The test learner did the same changes in the engine.
 12. The guardian of lesson S5.4 and of SC3: PoB does not show a gain for Windscream, Asenath's Gentle Touch and Zahndethus' Cassock. The texts say that PoB leaves it out, and nobody tested it in the game.
 13. The Compare tab in S5.2 and S5.5: “Equip” in the view Items puts an item of the second build on her. The rows with “Belt Abyssal Socket” were read from the code of PoB v2.69.1.
-14. www.poewiki.net blocks a cloud session. So three game rules were checked on poedb and in the data of PoB only: a gem stops when its requirement breaks (S5.1), the life cost of The Covenant (S5.3), and how the trigger of a wand takes its spells in turn (S4.2).
+14. The phone panel on a real iPhone: the walk uses Chromium at the size of a phone. Safari itself was not tested: its memory with the engine, and its return from the background.
+15. www.poewiki.net blocks a cloud session. So three game rules were checked on poedb and in the data of PoB only: a gem stops when its requirement breaks (S5.1), the life cost of The Covenant (S5.3), and how the trigger of a wand takes its spells in turn (S4.2).
 
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
