@@ -120,8 +120,8 @@ function Circle({d, at, before}: {d: D; at: string; before: string}) {
   </div><Tiles d={d} at={at} before={before} /></>;
 }
 
-/** The pictures of a control stand in one row on a phone, five at most. */
-const columns = (n: number) => ({'--n': Math.min(5, n)}) as CSSProperties;
+/** The pictures of a control stand in one row on a phone, five at most. A word such as “Lightning” does not fit in a fifth of the row, so then it is three at most. */
+const columns = (labels: string[]) => ({'--n': Math.min(labels.some(t => /\S{9}/.test(t)) ? 3 : 5, labels.length)}) as CSSProperties;
 
 export function Diagram({d}: {d: D}) {
   const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1), [picked, setPicked] = useState('');
@@ -138,7 +138,7 @@ export function Diagram({d}: {d: D}) {
     <p className="gap"><Rich>{d.intro}</Rich></p>
     <div className="diagrid">
       <div className="controls">{d.controls.map((c, n) => c.kind === 'choose'
-        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className={c.options.some(o => o.picture) ? 'choices slots' : 'choices row'} style={columns(c.options.filter(o => o.picture).length)} role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.picture && <img src={x.picture} alt="" width={40} height={40} />}{x.label}</button>)}</div></div>
+        ? <div className="control" key={n}><span className="clabel" id={`c${n}`}>{c.label}</span><div className={c.options.some(o => o.picture) ? 'choices slots' : 'choices row'} style={columns(c.options.filter(o => o.picture).map(o => o.label))} role="group" aria-labelledby={`c${n}`}>{c.options.map((x, i) => <button type="button" key={i} aria-pressed={i === at[n]} className={i === at[n] ? 'on' : ''} onClick={() => move(n, i)}>{x.picture && <img src={x.picture} alt="" width={40} height={40} />}{x.label}</button>)}</div></div>
         : c.kind === 'switch' ? <div className="control" key={n}><Switch label={c.label} description={c.options[at[n]].label} value={at[n] === 1} onChange={v => move(n, v ? 1 : 0)} /></div>
         : <div className="control" key={n}><Slider label={c.label} value={at[n]} min={0} max={c.options.length - 1} step={1} formatValue={i => c.options[i]?.label ?? ''} valueDisplay="text" onChange={(i: number) => move(n, i)} /></div>)}
         {key !== d.start && <button type="button" className="reset" onClick={() => { setPrev(at); setAt(first); setLast(-1); setFocus(-1); setPicked(''); }}>Back to the start</button>}
