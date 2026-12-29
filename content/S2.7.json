@@ -41,8 +41,8 @@
  "diagram": {
   "view": "tiles",
   "title": "What each craft needs",
-  "intro": "Every craft here is “+1 to Level of all Minion Skill Gems” with Orbs of Alteration. Choose the item, and read how many orbs she must collect.",
-  "alt": "Three numbers of a craft: the average count of Orbs of Alteration, the chance of one orb, and the number of prefixes that can come. A choice sets the item and its item level.",
+  "intro": "Every craft here is “+1 to Level of all Minion Skill Gems” with Orbs of Alteration. The chance comes from the modifier weight of this prefix, against the weight of all prefixes.",
+  "alt": "Five numbers of a craft. They are the count of Orbs of Alteration, the chance of one orb, two weights, and the count of prefixes. A choice sets the item and its item level.",
   "controls": [
    {
     "kind": "choose",
@@ -67,7 +67,7 @@
         "+1 to Level of all Minion Skill Gems"
        ]
       ],
-      "say": "The cheapest one. She can collect these orbs in the story, with one recipe."
+      "say": "The cheapest one, because all prefixes together have the least weight here. She can collect these orbs in the story, with one recipe."
      },
      {
       "label": "Iron Circlet, item level 24",
@@ -88,7 +88,7 @@
         "+1 to Level of all Minion Skill Gems"
        ]
       ],
-      "say": "A little later in the story, the same line costs more orbs."
+      "say": "The prefix keeps its weight, and all prefixes together have more than two times the weight. So the chance is about half."
      },
      {
       "label": "Bone Helmet, item level 68",
@@ -109,7 +109,7 @@
         "+1 to Level of all Minion Skill Gems"
        ]
       ],
-      "say": "Now the list of prefixes is long. She needs a recipe for orbs on most days."
+      "say": "The prefix keeps its weight, and the other prefixes have much more. She needs a recipe for orbs on most days."
      },
      {
       "label": "Convening Wand, item level 77",
@@ -130,7 +130,7 @@
         "+1 to Level of all Minion Skill Gems"
        ]
       ],
-      "say": "A craft for maps. Drops alone do not pay for it, so she starts to collect in the story."
+      "say": "The prefix has more weight on a wand, but the other prefixes grow more. Drops alone do not pay for it, so she starts to collect in the story."
      }
     ]
    }
@@ -146,6 +146,14 @@
     "stat": "odds.chance",
     "unit": "%",
     "digits": 2
+   },
+   {
+    "label": "Weight of this prefix",
+    "stat": "pool.weight"
+   },
+   {
+    "label": "Weight of all prefixes",
+    "stat": "pool.total"
    },
    {
     "label": "Prefixes that can come",
