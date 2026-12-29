@@ -76,7 +76,35 @@
         "builds/ssf/ssf-95.xml"
        ]
       ],
-      "say": "Far more damage from one slot. The belt has one source, and the jewels come from the same content."
+      "say": "Far more damage from one slot. The belt makes both of its jewels stronger, and each jewel has chance to poison.",
+      "cause": [
+       {
+        "kind": "swap",
+        "slot": "Belt",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Belts/DarknessEnthroned.webp",
+        "old": "https://cdn.poedb.tw/image/Art/2DItems/Belts/AbyssBelt.webp",
+        "source": "Drop",
+        "base": "A unique item comes whole. It drops from an Abyss, as the jewels do.",
+        "lines": "A unique item always has these lines. No craft adds them."
+       },
+       {
+        "kind": "swap",
+        "slot": "Belt Abyssal Socket 1",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+        "old": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+        "source": "Drop",
+        "base": "Any Abyss can drop this kind of jewel.",
+        "lines": "The jewel dropped as a rare item, so its lines are luck. Look for chance to poison."
+       },
+       {
+        "kind": "swap",
+        "slot": "Belt Abyssal Socket 2",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp",
+        "source": "Drop",
+        "base": "Any Abyss can drop this kind of jewel.",
+        "lines": "The jewel dropped as a rare item, so its lines are luck. Look for chance to poison."
+       }
+      ]
      },
      {
       "label": "Wand",
@@ -87,7 +115,16 @@
         "builds/ssf/ssf-95.xml"
        ]
       ],
-      "say": "A little more damage. It is a craft, so it needs orbs, and no special content."
+      "say": "More damage, most of all from its line with minion damage. Her pool falls, because white sockets give no quality to Bone Offering.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Weapon 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp",
+       "source": "Craft",
+       "base": "A normal wand from any map.",
+       "lines": "Orbs of Alteration give the gem level. A Regal Orb and more tries give the minion damage. The bench adds the trigger."
+      }
      },
      {
       "label": "Gloves",
@@ -98,7 +135,16 @@
         "builds/ssf/ssf-95.xml"
        ]
       ],
-      "say": "A little more damage, but less defence. A rare pair can drop in any map."
+      "say": "A little more damage from one implicit modifier. The pool falls, because the chaos resistance of her old pair leaves.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Gloves",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt2.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/GlovesStrInt3.webp",
+       "source": "Craft",
+       "base": "A rare pair can drop in any map.",
+       "lines": "Life and three resistances are luck. Eldritch currency adds the two implicit modifiers."
+      }
      },
      {
       "label": "Ring",
@@ -109,7 +155,16 @@
         "builds/ssf/ssf-95.xml"
        ]
       ],
-      "say": "More defence from chaos resistance. The base type drops in any map."
+      "say": "A larger pool. The two chaos lines together pass the cap, so each one alone shows less than its worth.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Ring 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/AmethystRing.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Rings/unused4.webp",
+       "source": "Drop",
+       "base": "An Amethyst Ring drops in any map.",
+       "lines": "It dropped as a rare ring, so its lines are luck. She plans only the base type."
+      }
      }
     ]
    }
