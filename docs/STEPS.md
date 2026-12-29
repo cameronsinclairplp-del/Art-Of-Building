@@ -217,12 +217,12 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 
 **Rules for these steps**
 - The phone panel replaces only the `Task` card ("Do this in PoB") in src/Question.tsx. Lesson files and marking/ do not change.
-- Every label, option, visibility rule, side bar row and tooltip comes from PoB's own controls through bridge.lua. Never type one by hand.
+- Every label, option, visibility rule, side bar row and tooltip comes from PoB's own controls through src/phone/bridge/. Never type one by hand.
 - The engine is PoB v2.69.1, the version of tools/setup.sh. The page works out no number.
 - The panel loads only when the learner opens it. On a PC the card stays as it is, with a small link "Use the phone panel".
 - The panel is full screen. A bar at the bottom switches between Lesson, Half and half, and Path of Building. The learner wants half screen only to carry an answer across. In full screen, the current step stands at the top with back, next and Answer.
 - A number with an arrow or a dotted line opens PoB's own breakdown: the sum, each modifier, its source, and the text of that item, gem or point. This holds in Calcs and in the side bar.
-- Calcs has three levels, as in tools/phone/sample/: tiles for PoB's sections, one section as lines, one number. A back button at the top left names the page it goes to. A section with damage types has one chip for each type on a phone, and a table where 620 pixels are free. Sections at zero stand last.
+- Calcs has three levels, as in src/phone/tabs/calcs.tsx: tiles for PoB's sections, one section as lines, one number. A back button at the top left names the page it goes to. A section with damage types has one chip for each type on a phone, and a table where 620 pixels are free. Sections at zero stand last.
 - A number page shows PoB's sum line by line, then the modifiers in one card for each source, with PoB's own total for that source. An item, a gem, a point and the help of a setting open as the same tile over the page.
 - Every tab has the look of Calcs, and so do the tabs of steps 31 to 33. The learner chose it on 29/12/2026. Config: a tile for each of PoB's sections, a search box, and a page of settings. Skills: a tile for each group, and a page of its gems. Items: a tile for each slot, and "Take off" at the foot of the item. Side bar: one card for each block of rows.
 - "Use in answer" puts a number in the answer box.
@@ -240,7 +240,7 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 ### Step 30. The engine
 1. Do "Try it" in tools/phone/README.md first. Then the build writes the pack to dist/phone/ with gzip, with the licences beside it. Unpack with DecompressionStream.
 2. tools/phone/check.mjs runs every job of marking/ in WebAssembly, in shards of 40, and prints PHONE ENGINE READY. All shards run in the session, four at a time. tools/ci/check.sh runs two shards only, because the check on GitHub stops at 20 minutes.
-3. src/phone/worker.js and src/phone/bridge.lua, from tools/phone/sample/. Read the numbers of one worked question before and after, so that the move changes nothing.
+3. src/phone/worker.js and src/phone/bridge/, from the sample of 29/12/2026. Read the numbers of one worked question before and after, so that the move changes nothing.
 4. The panel for lesson 1.5 inside src/Question.tsx, behind "Use the phone panel".
 5. `npm run walk` gets PHONE=1: 390 by 844 with touch. It does lesson 1.5 with the panel, and it scrolls one long page of each tab to its end.
 6. The contract above, with the sample's tabs moved into it, and tools/phone/tab.mjs. Prove it: tab.mjs prints TAB READY for side, calcs, config, skills and items.

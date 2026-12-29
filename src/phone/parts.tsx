@@ -1,7 +1,7 @@
 // The parts that every tab of the panel uses. Only the lead changes this file.
 // Texts and numbers come from PoB with its colour codes (^1, ^xRRGGBB). Nothing here works out a number.
 import {Fragment, useEffect, useRef, useState, type FC, type ReactNode} from 'react';
-import {act, ask, useAsk} from './engine';
+import {act, ask, useAsk, useEngine} from './engine';
 
 /** A page of a tab. id names it inside its tab. A page of one number has where, the place of the number in PoB. */
 export type Page = {id: string; title: string; value?: string; where?: unknown[]};
@@ -54,11 +54,12 @@ export const Tick = ({on, label, onClick}: {on: boolean; label: string; onClick:
 export const Choose = ({label, at, list, keys, onChange}: {label: string; at: number; list: string[]; keys?: string[]; onChange: (i: number) => void}) => <select aria-label={label} value={at} onChange={e => onChange(Number(e.target.value))}>{list.map((l, i) => <option key={i} value={i} data-key={keys?.[i]}>{l}</option>)}</select>;
 /** A number that he types. It goes to PoB when he leaves the box, presses Enter, or stops typing. */
 export function NumberBox({label, value, hold, onChange}: {label: string; value?: number; hold?: number; onChange: (n: number | null) => void}) {
-  const [typed, setTyped] = useState<string | null>(null), t = useRef(0), now = value === undefined || value === null ? '' : String(value);
-  const done = (s: string | null) => { clearTimeout(t.current); if (s === null) return; if (s !== now && (s.trim() === '' || !Number.isNaN(Number(s)))) onChange(s.trim() === '' ? null : Number(s)); };
-  useEffect(() => () => clearTimeout(t.current), []);
-  useEffect(() => setTyped(null), [now]);
-  return <input type="number" step="any" aria-label={label} value={typed ?? now} placeholder={String(hold ?? '')} onChange={e => { const s = e.target.value; setTyped(s); clearTimeout(t.current); if (!e.target.validity.badInput) t.current = window.setTimeout(() => done(s), 900); }} onBlur={() => done(typed)} onKeyDown={e => { if (e.key === 'Enter') { done(typed); e.currentTarget.blur(); } }} />;
+  const [typed, setTyped] = useState<string | null>(null), t = useRef(0), sent = useRef<string | null>(null), now = value === undefined || value === null ? '' : String(value);
+  const done = (s: string | null) => { clearTimeout(t.current); if (s === null || s === sent.current) return; sent.current = s; if (s !== now && (s.trim() === '' || !Number.isNaN(Number(s)))) onChange(s.trim() === '' ? null : Number(s)); };
+  // A button takes no focus on an iPhone, so the box can go away while a number still waits.
+  const last = useRef(() => {}); last.current = () => done(typed); useEffect(() => () => last.current(), []);
+  useEffect(() => { setTyped(null); sent.current = null; }, [now]);
+  return <input type="number" step="any" aria-label={label} value={typed ?? now} placeholder={String(hold ?? '')} onChange={e => { const s = e.target.value; setTyped(s); sent.current = null; clearTimeout(t.current); if (!e.target.validity.badInput) t.current = window.setTimeout(() => done(s), 900); }} onBlur={() => done(typed)} onKeyDown={e => { if (e.key === 'Enter') { done(typed); e.currentTarget.blur(); } }} />;
 }
 /** What stands on the page while PoB answers, or when it cannot. */
 export const Wait = ({error}: {error?: string}) => error ? <p className="p-bad">PoB said: {error.slice(0, 300)}</p> : <p className="p-lead" role="status">Path of Building works…</p>;
@@ -98,10 +99,10 @@ function Sources({p, first, open}: {p: Extract<Part, {type: 'table'}>; first: bo
       return who?.[1] ? <button type="button" className="p-src" data-at={`src:${bare(who[0])}`} key={i} onClick={() => open(who[1]!, bare(who[0]))}>{inner}<Arrow /></button> : <div className="p-src" key={i}>{inner}</div>;
     })}</Pane>)}{foot}</>;
 }
-/** The page of one number. Side bar and Calcs both use it. */
-export function NumberPage({go, page}: {go: Go; page: Page}) {
-  const {data, error} = useAsk<Part[]>('why', page.where), v = bare(page.value);
-  return <><div className="p-hero"><b className={v.length > 11 ? 'long' : ''}><Val t={v} /></b><button type="button" className="p-go" onClick={() => go.use(page.title, v)}>Use in answer</button></div>
+/** The page of one number. Side bar and Calcs both use it. The tab looks up the value again after each change, because the page can stay open. */
+export function NumberPage({go, page, old}: {go: Go; page: Page; old?: boolean}) {
+  const {data, error} = useAsk<Part[]>('why', page.where), {busy} = useEngine(), v = bare(page.value);
+  return <><div className="p-hero"><b className={v.length > 11 ? 'long' : ''}><Val t={v} /></b><button type="button" className="p-go" disabled={busy || old} onClick={() => go.use(page.title, v)}>Use in answer</button></div>
     {!data ? <Wait error={error} /> : !data.length ? <Lead>Nothing in this build changes this number yet, so PoB has no list for it.</Lead>
       : data.map((p, i) => p.type === 'text' ? <Fragment key={i}>{i === 0 && <Area>How it adds up</Area>}<Pane><div className="p-sum">{p.lines.map((l, j) => <SumLine key={j} l={l} />)}</div></Pane></Fragment>
         : <Sources key={i} p={p} first={i === 0} open={at => void read(go, 'source', [page.where, ...at])} />)}</>;

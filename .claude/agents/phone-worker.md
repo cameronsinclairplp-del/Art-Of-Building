@@ -7,7 +7,7 @@ disallowedTools: Agent
 ---
 You build one part of the phone version of the course. The lead session gives you the part, the files that are yours and the finish line.
 
-1. Read "The phone version" in docs/STEPS.md: the rules, the contract and the traps. Then read tools/phone/sample/ for the part that you build. It has the look that the learner chose. Copy it.
+1. Read "The phone version" in docs/STEPS.md: the rules, the contract and the traps. Then read src/phone/parts.tsx and src/phone/tabs/. They have the look that the learner chose. Copy it, and use the shared parts.
 2. Change only the files that are yours. When you need a change in a shared file, write it in your report with the exact lines. The lead makes it.
 3. Every label, option and number comes from PoB through the bridge. Never type one by hand.
 4. Run `node tools/phone/tab.mjs YOUR-TAB` until it prints TAB READY. Do not run the full check, the build or the walk. The lead does that, because two at a time write over each other.

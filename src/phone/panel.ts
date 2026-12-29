@@ -15,7 +15,7 @@ type Panel = {
   /** true: the card uses the panel. false: PoB on a PC. null: he did not choose, so a phone gets the panel. */
   want: boolean | null;
 };
-const KEY = 'aob-panel', phone = matchMedia('(max-width: 700px) and (pointer: coarse)');
+const KEY = 'aob-panel', phone = matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 500px)'); // upright, and on its side
 const kept = () => { try { const x = localStorage.getItem(KEY); return x === null ? null : x === '1'; } catch { return null; } };
 let state: Panel = {open: false, mode: 'lesson', job: null, at: {}, show: {i: 0, n: 0}, ask: {import: 0}, build: null, changed: false, ready: false, want: kept()};
 const heard = new Set<() => void>();

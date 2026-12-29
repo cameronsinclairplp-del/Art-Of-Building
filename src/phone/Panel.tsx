@@ -8,6 +8,7 @@ import {OverTile, type Go, type Over, type Page} from './parts';
 import {TABS, type TabId} from './tabs';
 
 type Open = Page & {top?: number};
+let asked = 0; // the last import that the panel did. It stays when the card and the panel go away.
 const MODES: [Mode, string][] = [['lesson', 'Lesson'], ['half', 'Half and half'], ['pob', 'Path of Building']];
 const showAnswer = () => { if (panel().mode === 'pob') setPanel({mode: 'half'}); requestAnimationFrame(() => document.querySelector('[data-answer]')?.scrollIntoView({block: 'start'})); };
 
@@ -25,7 +26,7 @@ function Now() {
 /** The three numbers that stay in sight. After a change, the number before it stands below. */
 function Strip({use}: {use: Go['use']}) {
   const {side, busy} = useEngine(); if (!side) return null;
-  return <div className={busy ? 'p-strip busy' : 'p-strip'} data-at="strip" aria-label="The main numbers" role="group">{side.strip.map(s => <button type="button" key={s.label} onClick={() => use(s.label, s.text)}><span>{s.label}</span><b>{s.text}</b><i className={s.now > s.was ? 'up' : 'down'}>{s.now !== s.was && `was ${s.wasText}`}</i></button>)}</div>;
+  return <div className={busy ? 'p-strip busy' : 'p-strip'} data-at="strip" aria-label="The main numbers" role="group">{side.strip.map(s => <button type="button" key={s.label} disabled={busy} onClick={() => use(s.label, s.text)}><span>{s.label}</span><b>{s.text}</b><i className={s.now > s.was ? 'up' : 'down'}>{s.now !== s.was && `was ${s.wasText}`}</i></button>)}</div>;
 }
 function Boot() {
   const e = useEngine(), p = usePanel(), pct = Math.round(e.part * 100);
@@ -50,8 +51,8 @@ export default function Panel() {
 
   // The first build is the one of the question on the screen.
   useEffect(() => { if (job && !e.build && e.phase === 'off') void doImport(job.code); }, [job, e.build, e.phase, doImport]);
-  const asked = useRef(p.ask.import), shown = useRef(0), turn = useRef(0);
-  useEffect(() => { if (p.ask.import !== asked.current && job) { asked.current = p.ask.import; void doImport(job.code); } }, [p.ask.import, job, doImport]);
+  const shown = useRef(0), turn = useRef(0);
+  useEffect(() => { if (p.ask.import !== asked && job) { asked = p.ask.import; if (e.build) void doImport(job.code); } }, [p.ask.import, job, doImport, e.build]);
   // "Show me" goes to the tab and the page, and puts a yellow ring on the place. While PoB starts, it waits.
   useEffect(() => {
     if (!p.show.n || p.show.n === shown.current || e.phase !== 'ready' || !job || !e.side) return;

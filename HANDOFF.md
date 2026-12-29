@@ -27,7 +27,7 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 30: the phone version. The session goes on through steps 31 to 36 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
+Step 31: the phone version. The session goes on through steps 32 to 36 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -35,11 +35,14 @@ Step 30: the phone version. The session goes on through steps 31 to 36 while it 
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 29 are done. Step 30: items 1 to 5 are done. Next is item 6 (tab.mjs for all five tabs), then the check, the review and LIVE.
+Steps 1 to 29 are done. Step 30: items 1 to 6 and the review are done. Only LIVE is open.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
-- tools/phone/ holds the engine and its tests. Its README has the commands. tools/ci/check.sh runs two shards of check.mjs.
+- The engine and its tests are in tools/phone/, and its README has the commands. The panel is in src/phone/.
+- The lessons that the panel can do are in src/phone/ready.json. A lesson joins the list when `PHONE=1 npm run walk -- 1.5` with its own number prints WALK READY. Every other lesson keeps the old card, on a phone too.
+- "Show me" reads the words of the step and looks for the name in PoB: src/phone/find.ts. `PLACES=1` with the phone walk prints where each step goes. A wrong place is repaired in src/phone/controls/, with the step word for word.
+- The phone walk makes the changes of the lesson's runs with the control that "Show me" reached, and compares the three numbers at the top with marking/. The list DO in tools/phone/walk.mjs says how a finger makes each change. It knows `config` and `custom`. A new tab adds its own changes there.
 - The move changed no number. Lesson 1.5 before and after: Hit DPS 330,365, with no boss 660,730, with a shock of 50 442,453. Effective Hit Pool 38,743, and 34,634 when she never stands still.
 
 ## The SSF section
@@ -121,6 +124,8 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 28: six test learners did the 39 SSF lessons and SC1, SC2 and SC3. docs/ssf-test-report.md has 25 wrong, 26 unclear and 1 too hard. The learners changed no lesson.
 - Step 29: every fault of docs/ssf-test-report.md is repaired, one commit for each lesson or case study. 39 lessons, six topic checks, six decks and three case studies are live. Nothing is held, and no check of a lesson is weaker.
 
+- Step 30: the engine is on the site (5.6 MB, only when the panel opens), and all 3,537 runs were compared: 3,531 are the same, and the six known runs of 1.7, 6.1 and 6.2 wait for step 33. The panel has the side bar, Calcs, Configuration, Skills and Items, and lesson 1.5 works with it. New checks: check.mjs (two shards on GitHub), pack.mjs (the 33 builds in the pack of the site, nine of them on GitHub), tab.mjs, and the phone walk. A reviewer proved six faults, and all six are repaired. No lesson and no old check changed.
+
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
 - The numbers in the plan come from the engine on 23/12/2026. They show that an input works. Work out every number again when you build the lesson.
@@ -190,6 +195,11 @@ No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
 ## Choices made inside a step
+- Step 30: a phone on its side keeps the panel, with the numbers on the left and the page on the right.
+- Step 30: a phone shows the panel card without asking, and a PC shows the old card with the link. Each card has a link to the other one, and the browser keeps the choice under its own key, outside the backup.
+- Step 30: under each number at the top stands PoB's own number from before the change ("was 330,365"). The sample had a percentage, but the page works out no number.
+- Step 30: the words of a step change a little on a phone ("Tap" for "Click", "side bar" for "the left side of PoB"). The list is src/phone/controls/words.json, and the lesson files stay as they are.
+- Step 30: a build opens by itself only when the panel starts. After that he taps Import, as in PoB.
 - 23/12/2026, plan review: the page checks numbers and choices, and Claude marks reasons (ADR 0001). A warm-up opens each lesson. The next lesson is always open. The learner report carries his notes into the next session. The check stops only the words listed at the end of GLOSSARY.md, because "tick" and "cast" have a second use.
 - 23/12/2026, step 1: lesson 0.0 has topic 0, "Start here", with the colour of topic 1, so it is not in the deck text of topic 1. "Continue" goes: the starter lesson, lesson 0.0, part 1, case study 1, then the rest.
 - 23/12/2026, step 1: the Sources page is live too, because lesson 0.0 has sources. Topic checks and Exams come with their content.

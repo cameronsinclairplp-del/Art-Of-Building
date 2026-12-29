@@ -24,7 +24,7 @@
 .pob .p-now .p-say { background: none; text-align: left; padding: 0; font-weight: 500; } .pob .p-now .p-ans { background: #fff; color: #00142b; }
 .p-strip { display: grid; grid-template-columns: 1.1fr 1.2fr .8fr; gap: 8px; align-items: start; padding: 4px 14px; background: var(--p-card); }
 .p-strip button { display: grid; line-height: 1.15; border: 0; background: none; text-align: left; padding: 5px 0; min-height: 58px; } .p-strip span { font-size: 13px; color: var(--p-mut); } .p-strip b { font-size: 18px; color: #fff; letter-spacing: -.01em; } .p-strip i { font-style: normal; font-size: 13px; font-weight: 650; min-height: 15px; } .p-strip .up { color: #33ff77; } .p-strip .down { color: #ff6b80; }
-.p-strip.busy b { color: var(--p-mut); }
+.p-strip.busy b { color: var(--p-mut); } .pob .p-go:disabled { opacity: .5; }
 .p-other { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; background: #3a2f10; color: #ffe9a8; font-weight: 600; font-size: 15px; }
 .p-tabs { display: flex; gap: 2px; padding: 6px 8px; background: #101013; border-bottom: 1px solid #2c2c32; overflow-x: auto; flex: none; }
 .p-tabs button { flex: 1 0 auto; min-height: 44px; padding: 0 9px; border: 0; border-radius: 10px; background: none; color: var(--p-mut); font-weight: 650; font-size: 14px; white-space: nowrap; } .p-tabs button[aria-selected="true"] { background: #33333b; color: #fff; }
@@ -73,9 +73,15 @@
 .p-boot { display: grid; gap: 12px; padding: 16px 6px; max-width: 480px; margin: auto; justify-items: start; } .p-bar { width: 100%; height: 10px; border-radius: 5px; background: #2a2a31; overflow: hidden; } .p-bar i { display: block; height: 100%; background: var(--p-acc); }
 
 /* Half of a phone has little room: the numbers take one row less, and the name of a page stands beside its back button. */
-@media (max-width: 899px) { [data-pob="half"] .p-strip button { min-height: 46px; padding: 3px 0; align-content: center; } [data-pob="half"] .p-strip i:empty { display: none; } [data-pob="half"] .p-head { display: flex; align-items: center; padding: 0 14px 0 6px; } [data-pob="half"] .p-head h2 { font-size: 17px; } [data-pob="half"] .p-back { flex: none; max-width: 45%; overflow: hidden; } }
+@media (max-width: 899px), (max-height: 500px) { [data-pob="half"] .p-strip button { min-height: 46px; padding: 3px 0; align-content: center; } [data-pob="half"] .p-strip i:empty { display: none; } [data-pob="half"] .p-head { display: flex; align-items: center; padding: 0 14px 0 6px; } [data-pob="half"] .p-head h2 { font-size: 17px; } [data-pob="half"] .p-back { flex: none; max-width: 45%; overflow: hidden; } }
+/* A phone on its side is low and wide, so the parts stand beside each other. */
+@media (max-height: 500px) and (min-width: 560px) {
+  [data-pob="pob"] .pob { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: repeat(5, auto) 1fr; } [data-pob="pob"] .pob > * { grid-column: 1; } [data-pob="pob"] .pob > .p-view { grid-column: 2; grid-row: 1 / -1; }
+  [data-pob="half"] .pob { top: 0; left: 50vw; } [data-pob="half"] .page { width: 50vw; padding-bottom: var(--p-foot); } [data-pob="half"] .ask.two { grid-template-columns: minmax(0, 1fr); }
+  .pob { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); } .p-modes { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); } .p-over { padding: 6px; }
+}
 /* On a wide screen the panel stands beside the lesson. */
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .pob { inset: 0 0 0 50vw; border-top: 0; border-left: 1px solid #3a3a40; } [data-pob="half"] .pob { top: 0; } .p-modes, .p-now { display: none; }
   [data-pob]:not([data-pob="lesson"]) { overflow: auto; } [data-pob]:not([data-pob="lesson"]) .page { width: 50vw; padding-bottom: 0; } [data-pob="lesson"] .page { padding-bottom: 0; } [data-pob]:not([data-pob="lesson"]) .ask.two { grid-template-columns: minmax(0, 1fr); }
   .p-tabs.in { display: flex; }

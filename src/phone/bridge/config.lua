@@ -24,6 +24,7 @@ function B.config()
   end
   return out
 end
-function B.set(var, value) build.configTab.input[var] = value; build.configTab:BuildModList(); H.frame(); return B.side() end
+-- PoB reads some drop-downs themselves and not the saved value (the kind of boss, the tier of a map), so they must show the new choice first.
+function B.set(var, value) local t = build.configTab; t.input[var] = value; t:UpdateControls(); t:BuildModList(); H.frame(); return B.side() end
 -- The tick of one block of Custom Modifiers.
 function B.mods(i, on) local t = build.configTab; t.configSets[t.activeConfigSetId].customModsList[i].enabled = on; t:BuildModList(); H.frame(); return B.side() end

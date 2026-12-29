@@ -44,7 +44,7 @@ body { margin: 0; }
 .steps { counter-reset: s; display: grid; gap: 12px; margin-block: 16px !important; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; max-width: 46em; }
 .steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; font-size: 15px; display: grid; place-items: center; }
-.steps.show li { grid-template-columns: 30px minmax(0, 1fr) max-content; overflow-wrap: anywhere; } .steps.show li > :last-child { margin-top: -4px; } .panelcard { display: grid; gap: 14px; justify-items: start; } .panelcard > .steps { margin-block: 0 !important; width: 100%; }
+.steps.show li { grid-template-columns: 30px minmax(0, 1fr) max-content; overflow-wrap: anywhere; } .steps.show li > :last-child { margin-top: -6px; min-height: 44px; } .panelcard { display: grid; gap: 14px; justify-items: start; } .panelcard > .steps { margin-block: 0 !important; width: 100%; }
 .page .swap { all: unset; cursor: pointer; padding-block: 12px; color: var(--color-text-secondary); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; } .page .swap:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 .told { font-size: 19px; font-weight: 600; max-width: 38em; min-height: 1.55em; }
 .told.box { background: var(--soft); border-radius: 16px; padding: 16px 20px; margin-top: 4px; }

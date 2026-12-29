@@ -24,17 +24,21 @@ let worker: Worker | null = null, nth = 0, builds = 0, going: Promise<void> | nu
 let log: [string, Args][] = [];
 const wait = new Map<number, [(x: never) => void, (e: Error) => void]>();
 class Broken extends Error {}
+/** The phone stopped the worker, and nothing was wrong with the job. So the job can run again. */
+class Gone extends Broken {}
+let sign = 0; // when the worker last said something
 
 function send<T>(name: string, args: Args): Promise<T> {
   return new Promise((ok, no) => { if (!worker) return no(new Error('The engine is not running.')); wait.set(++nth, [ok, no]); worker.postMessage({id: nth, name, args}); });
 }
-function end(why: string) { worker?.terminate(); worker = null; const left = [...wait.values()]; wait.clear(); left.forEach(([, no]) => no(new Broken(why))); }
+function end(why: string, How: typeof Broken = Broken) { worker?.terminate(); worker = null; const left = [...wait.values()]; wait.clear(); left.forEach(([, no]) => no(new How(why))); }
 
 function boot(): Promise<void> {
   end('The engine starts again.'); builds = 0; put({phase: 'loading', part: 0, why: ''}); count(unfinished() + 1);
   worker = new Worker(at + pack.worker.file);
   worker.onerror = e => { const why = e.message || 'the worker stopped'; end(why); put({phase: 'dead', why}); };
   worker.onmessage = ({data: m}) => {
+    sign = performance.now();
     if (m.kind === 'progress') put({part: m.part, phase: m.part < 1 ? 'loading' : 'starting'});
     else if (m.kind === 'note') console.warn('PoB: ' + m.s);
     else if (m.kind === 'answer') { const w = wait.get(m.id); if (!w) return; wait.delete(m.id); if (m.error) w[1](m.broken ? new Broken(m.error) : new Error(m.error)); else w[0](m.ok as never); }
@@ -43,8 +47,8 @@ function boot(): Promise<void> {
 }
 async function open(name: string) {
   const code = await loadBuild(name);
-  if (!worker || ++builds > BUILDS) { await boot(); builds = 1; }
-  return send<Side>('load', [code]);
+  const once = async () => { if (!worker || ++builds > BUILDS) { await boot(); builds = 1; } return send<Side>('load', [code]); };
+  return once().catch(e => { if (e instanceof Gone) return once(); throw e; });
 }
 /** One job after the other: a start, an import or a change. */
 let line: Promise<unknown> = Promise.resolve();
@@ -68,22 +72,34 @@ export async function ask<T>(name: string, ...args: Args): Promise<T> {
 /** Changes the build. Every change gives the new side bar back. */
 export const act = (name: string, ...args: Args) => inLine(async () => {
   put({busy: true});
-  try { const side = await send<Side>(name, args); log.push([name, args]); fresh(side); } catch (e) { put({busy: false}); if (e instanceof Broken) await revive(); throw e; }
+  const make = async () => { const side = await send<Side>(name, args); log.push([name, args]); fresh(side); };
+  try { await make(); } catch (e) {
+    if (e instanceof Broken) await revive();
+    if (e instanceof Gone && worker) { put({busy: true}); try { await make(); return; } catch (x) { put({busy: false}); throw x; } }
+    put({busy: false}); throw e;
+  }
 });
 export const restart = () => state.build ? inLine(revive) : Promise.resolve();
 
 const cache = new Map<string, Promise<unknown>>(), last = new Map<string, unknown>();
 /** What PoB answers, and again after each change. The old answer stays until the new one is there, so that no page jumps. */
-export function useAsk<T>(name: string, ...args: Args): {data?: T; error?: string} {
+export function useAsk<T>(name: string, ...args: Args): {data?: T; error?: string; old?: boolean} {
   const {turn, phase} = useEngine(), key = JSON.stringify([name, args]), [got, set] = useState<{key: string; turn: number; data?: T; error?: string}>();
   useEffect(() => { if (phase !== 'ready') return; let on = true; ask<T>(name, ...args).then(data => on && set({key, turn, data}), e => on && set({key, turn, error: String(e.message)})); return () => { on = false; }; }, [key, turn, phase]);
   if (got?.key === key && (got.turn === turn || !last.has(key))) return got;
-  return {data: last.get(key) as T | undefined};
+  return {data: last.get(key) as T | undefined, old: true};
 }
 
-// A phone can stop the worker while the page is in the background. Ask it for a sign of life when the page returns.
+// A phone can stop the worker while the page is in the background, and it says nothing about it. So the page listens when it returns.
+// An idle worker answers at once. One that is at work can need longer, but it is gone when it says nothing for half a minute.
+let watch = 0;
 addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible' || state.phase !== 'ready' || state.busy) return;
-  const no = setTimeout(() => { if (state.phase === 'ready' && !state.busy) void inLine(revive); }, 6000);
-  send('ping', []).then(() => clearTimeout(no), () => {});
+  clearInterval(watch); if (document.visibilityState !== 'visible' || !worker || state.phase === 'dead') return;
+  const w = worker, from = performance.now(); let alive = false; send('ping', []).then(() => { alive = true; }, () => {});
+  watch = window.setInterval(() => {
+    if (alive || worker !== w) return clearInterval(watch);
+    const idle = state.phase === 'ready' && !state.busy;
+    if (performance.now() - Math.max(from, sign) < (idle ? 6000 : 30000)) return;
+    clearInterval(watch); end('The phone stopped it.', Gone); if (idle) void inLine(revive);
+  }, 1000);
 });

@@ -26,5 +26,7 @@ npm run check || stop "npm run check failed."
 npm run build || stop "npm run build failed."
 [ -f dist/index.html ] || stop "dist/index.html is missing."
 wait $phone; grep "PHONE ENGINE READY" /tmp/aob-phone.txt || { cat /tmp/aob-phone.txt; stop "tools/phone/check.mjs did not print PHONE ENGINE READY."; }
+# Nine of the 33 builds in the pack that the build made. A session runs them all: node tools/phone/pack.mjs
+node tools/phone/pack.mjs few | grep "PACK READY" || stop "tools/phone/pack.mjs did not print PACK READY."
 git rev-parse HEAD > dist/version.txt
 echo "READY TO PUBLISH $(cat dist/version.txt)"

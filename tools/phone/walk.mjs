@@ -26,6 +26,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1}), page = await ctx.newPage(), who = `${id} phone ${scheme}`, t0 = Date.now();
     page.setDefaultTimeout(15000); page.on('console', m => ['error', 'warning'].includes(m.type()) && problem(`${who}: console: ${m.text()}`)); page.on('pageerror', e => problem(`${who}: ${e.message}`));
     await page.addInitScript(() => { const W = Worker; window.Worker = class extends W { constructor(u) { super(u); window.lastWorker = this; } }; });
+    let read = []; // the numbers at the places that "Show me" reached
     const say = t => problem(`${who}: ${t}`), button = name => page.getByRole('button', {name, exact: true}), tab = name => page.getByRole('tab', {name, exact: true}), view = page.locator('.p-view'), at = a => page.locator(`.pob [data-at="${a.replace(/["\\]/g, '\\$&')}"]`);
     const see = async (name, root = '.pob') => { for (const p of await page.evaluate(look, root)) say(`${name}: ${p}`); if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-${name}.png`)}); };
     const quiet = () => page.waitForFunction(() => document.querySelector('.p-strip') && !document.querySelector('.p-strip.busy'), null, {timeout: 60000});
@@ -37,7 +38,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       const see4 = l.build.see.find(s => s.label === 'Hit DPS'), dps = (await strip())[0][1]; if (see4 && Math.abs(dps - Number(see4.value.replace(/,/g, ''))) > 1) say(`the panel shows ${dps}, and the lesson shows ${see4.value}`);
       if (first && scheme === 'light') await tabs({page, say, see, tab, view, at, ctx, back: page.locator('.p-back')});
       for (const [i, q] of l.questions.entries()) await question(i, q.versions[0], source.questions[i].versions[0]);
-      if (first && scheme === 'light') await gone();
+      if (first) await gone(scheme === 'dark');
       console.log(`${who}: walked in ${Math.round((Date.now() - t0) / 1000)} s`);
     } catch (e) { say(`stopped: ${e.message.split('\n').slice(0, 4).join(' ')}`); if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-stopped.png`)}); }
     await ctx.close();
@@ -49,7 +50,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       const own = runs.filter(([, r]) => r.do?.length); if (!own.length) own.push(runs[0] ?? ['', {do: []}]);
       for (const [n, [key, run]] of own.entries()) {
         const again = button('Import the build again'), other = button('Import the build of this question'); for (const b of [other, again]) if (await b.count() && !v.steps.some(t => /^Import\b/.test(t))) { await b.tap(); await quiet(); await other.or(again).waitFor({state: 'detached'}); break; }
-        let half = (i + n) % 2, told = false; const left = [...run.do ?? []]; if (half) await button('Half and half').tap(); else await button('Lesson').tap();
+        let half = (i + n) % 2, told = false; read = []; const left = [...run.do ?? []]; if (half) await button('Half and half').tap(); else await button('Lesson').tap();
         for (let k = 0; k < v.steps.length; k++) {
           // Half of the questions use the card, and the others the bar at the top of the panel.
           await page.evaluate(() => document.querySelectorAll('[data-ring]').forEach(x => x.removeAttribute('data-ring')));
@@ -57,6 +58,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
           if (/^Import\b/.test(v.steps[k])) { await page.waitForFunction(b => !document.querySelector('.p-other') && document.querySelector('.p-strip:not(.busy)'), null, {timeout: 60000}); await quiet(); continue; }
           const ring = page.locator('.pob [data-ring]'); await ring.waitFor({timeout: 6000}).catch(() => say(`${name}, step ${k + 1}: "Show me" finds nothing for "${v.steps[k]}"`)); if (!await ring.count()) { if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-q${i + 1}-step${k + 1}-nothing.png`)}); continue; }
           const place = await ring.getAttribute('data-at'), seen = await ring.evaluate(e => { const r = e.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20)); return Boolean(x && (e.contains(x) || x.contains(e))); }); if (!seen) say(`${name}, step ${k + 1}: ${place} is not in sight`);
+          read.push(...await ring.evaluate(e => [e.textContent, ...[...e.querySelectorAll('input')].map(x => x.value)].join(' ').replace(/,(?=\d{3})/g, '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? []));
           if (process.env.PLACES) console.log(`  ${id} q${i + 1} step ${k + 1}: ${place}   ${v.steps[k]}`);
           if (n === 0) await see(`q${i + 1}-step${k + 1}`);
           while (left.length) {
@@ -80,11 +82,19 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       const use = async j => { await button('Path of Building').tap(); if (await page.locator('.p-back').count()) while (await page.locator('.p-back').count()) await page.locator('.p-back').tap(); await page.locator('.p-strip button').nth(j).tap(); await page.locator('.p-toast', {hasText: 'In your answer'}).waitFor(); if (i === 1) await see('toast', '.p-toast'); await button('Lesson').tap(); };
       if (v.number === undefined && !v.choices) { await use(0); const t = await card.getByRole('textbox', {name: 'Your answer'}).inputValue(); if (!t.includes(`${now[0][0]}: `)) say(`${name}: "Use in answer" wrote "${t}"`); return; }
       if (v.choices) { await button('Lesson').tap(); await card.getByRole('button', {name: v.choices[v.choice], exact: true}).tap(); }
-      else { if (hit >= 0) await use(hit); else { await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
+      else { if (hit >= 0) await use(hit); else { if (!read.some(x => Math.abs(x - v.number) <= Math.max(.05, Math.abs(v.number) * 2e-3))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
       await card.getByText('Right', {exact: false}).first().waitFor({timeout: 5000}).catch(() => say(`${name}: the answer does not pass`)); await see(`q${i + 1}-right`, '.page');
     }
     /** The phone stopped the worker in the background. The panel must come back with the build and its changes. */
-    async function gone() {
+    async function gone(busy) {
+      if (busy) { // it stops in the middle of a change, so the panel must make the change again. And an old number must not go in the answer.
+        const bare = async () => { const again = button('Import the build again'); await button('Lesson').tap(); if (await again.count()) { await again.tap(); await quiet(); await again.waitFor({state: 'detached'}); } await button('Path of Building').tap(); await tab('Items').tap(); await at('slot:Helmet').tap(); await page.locator('.p-over').waitFor(); await button('Take off').tap(); };
+        await bare(); await quiet(); const now = JSON.stringify(await strip()); await bare();
+        const off = await page.evaluate(() => { const n = document.querySelectorAll('.p-strip button:disabled').length; window.lastWorker.terminate(); document.dispatchEvent(new Event('visibilitychange', {bubbles: true})); return n; }); if (off !== 3) say(`the numbers at the top can go in the answer while PoB works: ${off} of 3 are off`);
+        await page.locator('.p-boot').waitFor({timeout: 40000}); await page.locator('.p-strip').waitFor({timeout: 60000}); await quiet(); if (JSON.stringify(await strip()) !== now) say(`a worker that stopped in a change: the panel shows ${JSON.stringify(await strip())}, and it must be ${now}`);
+        // The phone on its side: the panel stays, and it has room.
+        await page.setViewportSize({width: 844, height: 390}); await page.waitForTimeout(150); await see('flat'); if (await view.evaluate(e => e.clientHeight) < 200) say('on its side the panel has no room'); await button('Half and half').tap(); await page.waitForTimeout(150); await see('flat-half'); return;
+      }
       await button('Path of Building').tap(); await tab('Items').tap(); await at('slot:Helmet').tap(); await page.locator('.p-over').waitFor(); await see('item', '.p-over'); await button('Take off').tap(); await quiet(); const was = JSON.stringify(await strip());
       await page.evaluate(() => { window.lastWorker.terminate(); document.dispatchEvent(new Event('visibilitychange', {bubbles: true})); });
       await page.locator('.p-boot').waitFor({timeout: 9000}); await see('boot'); await page.locator('.p-strip').waitFor({timeout: 60000}); await quiet();

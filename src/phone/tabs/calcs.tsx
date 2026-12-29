@@ -44,6 +44,11 @@ function SectionPage({go, page}: {go: Go; page: Page}) {
   return <>{bare(u.extra) && <div className="p-hero sec"><b><Val t={u.extra} /></b></div>}{blocks(u).map((b, n) => b.heads ? <Kinds key={n} id={`${page.id}#${n}`} heads={b.heads} rows={b.rows} go={go} /> : <Lines key={n} rows={b.rows} go={go} />)}</>;
 }
 
+function CellPage({go, page}: {go: Go; page: Page}) {
+  const {data, old} = useAsk<Calcs>('calcs'), id = JSON.stringify(page.where), c = data?.sections.flatMap(s => s.subs.flatMap(u => u.rows.flatMap(r => r.cells))).find(x => x.why && JSON.stringify(x.why) === id);
+  return data && !c ? <p className="p-lead">PoB does not show this number for the build as it is now.</p> : <NumberPage go={go} page={c ? {...page, value: bare(c.t)} : page} old={old} />;
+}
+
 /* PoB shortens some words, so that the search must know both forms. */
 const full = (t: string) => t.toLowerCase().replace(/\beff\./g, 'eff. efficiency').replace(/\bch\./g, 'ch. chance').replace(/\binc\./g, 'inc. increased').replace(/\bavoid\b/g, 'avoid avoidance ailment ailments').replace(/\bdmg\./g, 'dmg. damage');
 let words = ''; // the search stays when he comes back from a page
@@ -60,7 +65,7 @@ export const calcs: Tab = {
       {ws.length ? found.length ? found : <p className="p-lead">Nothing in Calcs has that name for this skill.</p>
         : <>{AREAS.map(a => { const l = all.filter(([s, u]) => !atZero(u) && area(s) === a); return l.length > 0 && <div key={a}><Area>{a}</Area><Tiles>{l.map(tile)}</Tiles></div>; })}{off.length > 0 && <><Area>At zero in this build</Area><Tiles>{off.map(tile)}</Tiles></>}</>}</>;
   },
-  Page: p => p.page.where ? <NumberPage {...p} /> : <SectionPage {...p} />,
+  Page: p => p.page.where ? <CellPage {...p} /> : <SectionPage {...p} />,
   places: async () => {
     const d = await ask<Calcs>('calcs'), all = d.sections.flatMap(s => s.subs.map(u => [s, u] as const));
     return [...all.map(([s, u]) => ({name: u.label, at: `sec:${key(s, u)}`})), ...d.pick.map(p => ({name: p.label, at: `pick:${p.label}`})), ...all.flatMap(([s, u]) => filled(u).map(r => ({name: r.label, at: `row:${r.label}`, page: secPage(s, u)})))];
