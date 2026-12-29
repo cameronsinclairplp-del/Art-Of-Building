@@ -43,8 +43,8 @@
  "diagram": {
   "view": "tiles",
   "title": "Take one item off",
-  "intro": "She is level {s60.level} here. Her skill Absolution calls three Sentinels of Absolution. They are minions, and they fight for her. Press a slot to take its item off.",
-  "alt": "Three numbers of the level 60 build: the Hit DPS of one Sentinel of Absolution, Total Life and Effective Hit Pool. Buttons take off one item each.",
+  "intro": "She is level {s60.level} here. Her skill Absolution calls three Sentinels of Absolution. They are minions, and they fight for her. Press a slot. Its item comes off, and each part shows what it gave.",
+  "alt": "Three numbers of the level 60 build: the Hit DPS of one Sentinel of Absolution, Total Life and Effective Hit Pool. Buttons take off one item each. The item then shows each of its lines and its base type, with the numbers that each part moves.",
   "controls": [
    {
     "kind": "choose",
@@ -65,7 +65,11 @@
         "Weapon 1"
        ]
       ],
-      "say": "Her wand. All its lines speak about minions, so only the damage of the sentinel falls."
+      "say": "Her wand. Every line speaks about minions, so only the damage of the sentinel falls. The implicit modifier gives the least of the three.",
+      "item": {
+       "slot": "Weapon 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp"
+      }
      },
      {
       "label": "Weapon 2",
@@ -76,7 +80,11 @@
         "Weapon 2"
        ]
       ],
-      "say": "Her shield. It holds a little minion damage, and life, energy shield and resistance."
+      "say": "Her shield. Its base type gives her a chance to block. That holds more of her Effective Hit Pool than all its lines together.",
+      "item": {
+       "slot": "Weapon 2",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt3.webp"
+      }
      },
      {
       "label": "Helmet",
@@ -87,7 +95,11 @@
         "Helmet"
        ]
       ],
-      "say": "Her helmet. One line gives a level to each minion gem. Another line gives life."
+      "say": "Her helmet. One line gives a level to each minion gem, and the damage falls. Another line gives life.",
+      "item": {
+       "slot": "Helmet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetInt8.webp"
+      }
      },
      {
       "label": "Body Armour",
@@ -98,7 +110,11 @@
         "Body Armour"
        ]
       ],
-      "say": "Her body armour. No line gives life. It gives armour, energy shield and resistance, so Effective Hit Pool falls."
+      "say": "Her body armour. No line gives life, so Total Life stays. Its armour and its energy shield hold a large part of her Effective Hit Pool.",
+      "item": {
+       "slot": "Body Armour",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt1B.webp"
+      }
      },
      {
       "label": "Amulet",
@@ -109,7 +125,11 @@
         "Amulet"
        ]
       ],
-      "say": "Her amulet. It gives life and mana regeneration. The three numbers show only the life."
+      "say": "Her amulet. Its life line moves two numbers. Its mana regeneration moves none of the three.",
+      "item": {
+       "slot": "Amulet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/CitrineAmulet.webp"
+      }
      },
      {
       "label": "Ring 1",
@@ -120,7 +140,11 @@
         "Ring 1"
        ]
       ],
-      "say": "The first ring. Its life moves two numbers here."
+      "say": "The first ring. Its life line moves two numbers. Its two resistances move none of the three here.",
+      "item": {
+       "slot": "Ring 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/TopazSapphire.webp"
+      }
      },
      {
       "label": "Belt",
@@ -131,14 +155,18 @@
         "Belt"
        ]
       ],
-      "say": "Her belt. It holds more life than any other item that she wears."
+      "say": "Her belt. Its life line and its Strength both give life. So it holds more life than any other item that she wears.",
+      "item": {
+       "slot": "Belt",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Belts/Belt5.webp"
+      }
      }
     ]
    }
   ],
   "show": [
    {
-    "label": "Hit DPS of one Sentinel of Absolution",
+    "label": "Hit DPS of one sentinel",
     "stat": "minion.hitDps"
    },
    {
