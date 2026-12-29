@@ -106,15 +106,19 @@
         "Pierce"
        ]
       ],
-      "say": "She has five links now. Only the damage falls."
+      "say": "She has five links now, so one support gem is out. Only the damage falls."
      },
      {
       "label": "On",
       "build": "builds/ssf/ssf-95.xml",
       "do": [],
-      "say": "The sixth link is damage. It gives no defence."
+      "say": "The sixth link holds one more support gem: more damage, and no defence. Added Chaos Damage gives the most of the five."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Pierce"
+    }
    },
    {
     "kind": "switch",
@@ -167,14 +171,19 @@
         ""
        ]
       ],
-      "say": "Only the base type is left. Her defence falls, and fire resistance falls below its cap."
+      "say": "Her pool falls, and fire resistance falls below its cap. The line with fire resistance costs her the most."
      },
      {
       "label": "On",
       "do": [],
-      "say": "The lines give armour, energy shield, life and fire resistance."
+      "say": "The line with fire resistance gives the most, to the resistance and to the pool. Armour, energy shield and life help the pool too."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Body Armour",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt1C.webp"
+    }
    },
    {
     "kind": "switch",
@@ -199,19 +208,24 @@
         "implicit"
        ]
       ],
-      "say": "The pool falls a little. This is the smallest layer."
+      "say": "The pool falls a little, most of all without the line that takes physical damage as fire. This is the smallest layer."
      },
      {
       "label": "On",
       "do": [],
-      "say": "One line helps against physical hits. The other one lifts the cap of fire resistance."
+      "say": "One line turns a part of each physical hit into fire. The other one lifts the cap of fire resistance, so it helps only at the cap."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Body Armour",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/BodyArmours/BodyStrInt1C.webp"
+    }
    }
   ],
   "show": [
    {
-    "label": "Damage of all Animated Weapons",
+    "label": "Damage of all weapons",
     "stat": "minion.all"
    },
    {
