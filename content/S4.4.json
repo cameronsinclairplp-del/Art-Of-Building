@@ -97,13 +97,23 @@
         ""
        ]
       ],
-      "say": "One line fills the need. The damage is back at the number of her own jewel."
+      "say": "One line fills the need. More than 100% does not count, so a part of the line is lost. The damage is back at the number of her own jewel.",
+      "cause": {
+       "kind": "line",
+       "slot": "Jewel 26196",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp"
+      }
      },
      {
       "label": "All four lines",
       "build": "builds/ssf/ssf-95.xml",
       "do": [],
-      "say": "The other lines add life and other small things. PoB shows no more damage."
+      "say": "Of the three new lines, only life moves a number here. The resistances of her weapons are at the cap already. The cold damage adds nothing, because Void Manipulation stops Elemental damage.",
+      "cause": {
+       "kind": "line",
+       "slot": "Jewel 26196",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Jewels/GhastlyEye.webp"
+      }
      }
     ]
    }
@@ -115,7 +125,7 @@
     "unit": "%"
    },
    {
-    "label": "Damage of all Animated Weapons",
+    "label": "Damage of all weapons",
     "stat": "minion.all"
    },
    {
