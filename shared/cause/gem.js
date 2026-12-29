@@ -38,7 +38,7 @@ function levelsCard(r, ctx, on) {
   const parts = r.parts.map(p => { const now = full(r.now, p.with), [a, b] = on ? [p.from, p.to] : [p.to, p.from], lines = on ? p.lines : p.linesTo;
     return {text: p.name, picture: pictureOf(p.name), sub: `${p.support ? 'Support gem' : 'Skill gem'}, level ${a}. ${on ? `The switch sets it to level ${b}` : `At the start: level ${b}`}.`, lines, d: movesOf(ctx.tiles, r.now, now), also: hers(alsoOf(r.now, now, ctx, lines.join(' ')), r.now.minion)}; });
   const slots = [...new Set(r.parts.map(p => p.slot))];
-  return {name: names(r.parts.map(p => p.name)), facts: `${r.parts.length} [[${r.parts.every(p => p.support) ? 'support gems' : 'gems'}]]${slots.length === 1 ? inSlot(slots[0]) : ''}`, parts,
+  return {name: names(r.parts.map(p => p.name)), ...(on ? {pick: ctx.control.label} : {}), facts: `${r.parts.length} [[${r.parts.every(p => p.support) ? 'support gems' : 'gems'}]]${slots.length === 1 ? inSlot(slots[0]) : ''}`, parts,
     title: on ? 'What the levels of each gem give her' : 'What the new level of each gem changes', lead: 'The gem with the biggest change comes first. Press “Why?” on a number to see only its gems.',
     note: 'PoB changed the level of each gem alone. So the parts do not add up exactly to all of them together.'};
 }
