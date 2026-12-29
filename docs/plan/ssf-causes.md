@@ -30,7 +30,7 @@ A card has one form: a head (picture, name, facts), parts with bars and grey row
 | Kind | The thing | Its parts | The engine does | Gold lesson |
 | - | - | - | - | - |
 | `item` | One item comes off (`takeOff`) | Each line, and the base type | Each line off alone, all lines off, the slot empty. This exists. | S1.1 with sources, S0.2 without |
-| `line` | Lines of one item go off or come on (`setLine`) | The same item. The lines of this control have a mark, the others are grey. A line that comes on is "new", and its bar is the gain. | The reading of `item`, on the item with the line on | S4.2 |
+| `line` | Lines of one item go off or come on (`setLine`) | The same item. The lines of this control have a mark, and the others keep their bars. A line that is off now is pale, with no bar. A line that comes on is "new", and its bar is the gain. | The reading of `item`, on the item with the line on | S4.2 |
 | `swap` | Another item goes on (`borrow`, `unique`, `equip`) | Two items side by side: lines that leave, lines that come, lines in both | The reading of `item` for the old item, and for the new one after the swap | S3.7 |
 | `flask` | A flask is in use (`flaskOn`) | Each line of the flask and its base type, as a gain | The reading of `item` with the flask on | S4.8 |
 | `guardian` | Items of the Animate Guardian (`guardian`) | Each item, then its lines. A line that PoB does not count says so. | Each item on the guardian alone | S5.4 |
@@ -42,7 +42,7 @@ A card has one form: a head (picture, name, facts), parts with bars and grey row
 | `list` | A list of modifiers (`pool`, `odds`) | No card. The list is the cause. | Nothing new | S2.2 |
 
 Rules for all kinds:
-- A bar is what the thing gives, as a share of the number with the thing on. It is the same number when the switch is off, and the card then says "Off now".
+- A bar is a share of the number that its tile starts from. A thing that is on at the start and comes off (an item, a line, a support gem) shows its fall. A thing that comes on (a flask, a new item, an item of the guardian, a point, a box, a gem level) shows its gain. So the card and the tile say the same number. The kind `build` is the exception: it puts one old thing back into the later build, and its lead says so. The bar is the same when the switch is off, and the card then says "Off now".
 - A card is read in the state that the tiles show. So a diagram has one card run for each combination of its controls. A diagram with more than 64 combinations reads the card at the start position of the other controls, and the card says so.
 - A `choose` option has its own `cause`. A `switch` or a `slide` has one `cause` for the control. With more than one card on the screen, the card of the control that he touched last is open, and a row of small buttons with the pictures opens the others. An option that changes two things has a list of two causes.
 - A card takes five tiles at most. The gate stops a sixth.
