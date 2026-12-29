@@ -15,7 +15,7 @@ export const items: Tab = {
       const it = s.list.find(x => x.id === s.id), was = off.was[s.slot], old = s.list.find(x => x.id === was);
       if (!s.id || !it) return old ? <Tile key={s.slot} name={s.slot} at={`slot:${s.slot}`} value="Empty" quiet dashed note={`Tap to put ${old.name.split(', ')[0]} back`} onClick={() => wear(s.slot, old.id, 0)} /> : <Tile key={s.slot} name={s.slot} at={`slot:${s.slot}`} value="Empty" quiet />;
       const [n, ...base] = it.name.split(', ');
-      return <Tile key={s.slot} name={s.slot} at={`slot:${s.slot}`} tone={`item ${it.rarity ?? ''}`} value={n} note={base.join(', ')} onClick={() => void read(go, 'itemText', [s.slot, s.id], {foot: {label: 'Take off', go: () => wear(s.slot, 0, s.id)}})} />;
+      return <Tile key={s.slot} name={s.slot} at={`slot:${s.slot}`} tone={`item ${it.rarity ?? ''}`} value={n} note={base.join(', ')} onClick={() => void read(go, 'itemText', [s.slot, s.id], {foot: {label: 'Take off', out: true, go: () => wear(s.slot, 0, s.id)}})} />;
     };
     const flask = (s: Slot) => s.slot.startsWith('Flask');
     return <><Lead>Tap an item to read it, and to see what you lose without it.</Lead><Tiles>{data.filter(s => !flask(s)).map(tile)}</Tiles><Area>Flasks</Area><Tiles>{data.filter(flask).map(tile)}</Tiles></>;

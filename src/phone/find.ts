@@ -66,6 +66,7 @@ export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>
       const look = async (t: TabId) => { const l = await places(t), p = quoted(l, part) ?? plain(l, part); return p && {tab: t, ...p}; };
       const top = plain(strip(), part);
       if (says) hit = (says === 'side' && top) || await look(says) || (says === 'side' ? undefined : {tab: says, at: `tab:${says}`});
+      else if (/^Type\b/.test(part) && control?.at.startsWith('gem:')) hit = control; // "Click the name Arc. Type Spark, and choose it."
       else if (DOES.test(part)) {
         // The tab where he is comes first, and then the tabs that he can change.
         if (/\bthe box\b/i.test(part) && setting && !quoted(tab ? await places(tab) : [], part)) hit = setting;

@@ -38,7 +38,9 @@ Step 31: the phone version. The session goes on through steps 32 to 36 while it 
 Steps 1 to 30 are done and live. Step 31 is at work.
 - Done in step 31: the check is faster with no test less. An engine opens each build once, and a copy of the engine (a fork) does each run. `npm run check` with no memory takes 6 minutes, and it took 15 on GitHub.
 - Done in step 31: the shared parts for the three workers: the builds of a question, the numbers that a question names, the new find.ts, and tools/phone/places.mjs.
-- Next: the parts of worker A (side bar, Calcs), B (Configuration, import) and C (Skills), then the small repairs of item 7.
+- Done in step 31: item 7, the small repairs. It is live.
+- Done in step 31: item 4, the Skills tab. `node tools/phone/tab.mjs skills` prints TAB READY, 1133 checks.
+- Next: the parts of worker A (side bar, Calcs) and B (Configuration, import), then the phone walk of the lessons.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
@@ -179,6 +181,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 Nothing.
 
 ## Still open
+- Two lessons leave out a gem level, on a PC too. PoB gives a swapped gem level 20, and marking/ keeps the old level. Lesson S3.1, question 5, step 1 (Lightning Tendrils) and lesson 7.2, question 5, step 2 need the words "Set its Level to 6." Step 31 changes no lesson file, so this waits for a repair. When the step of S3.1 changes, change it in src/phone/controls/skills.json too.
 No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
