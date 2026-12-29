@@ -69,6 +69,7 @@
    {
     "kind": "choose",
     "label": "The sixth link",
+    "start": 1,
     "options": [
      {
       "label": "Nothing",
@@ -78,12 +79,20 @@
         "Vile Toxins"
        ]
       ],
-      "say": "Five links. The body armour is much easier to make."
+      "say": "Five links. The body armour is much easier to make. With no poison on the enemy, only the poison damage falls.",
+      "cause": {
+       "kind": "group",
+       "gem": "Vile Toxins"
+      }
      },
      {
       "label": "Vile Toxins",
       "do": [],
-      "say": "More poison damage. Its second line needs poisons on the enemy, so look at the other control."
+      "say": "More poison damage. Its first line needs poisons on the enemy, so look at the other control.",
+      "cause": {
+       "kind": "group",
+       "gem": "Vile Toxins"
+      }
      },
      {
       "label": "Minion Damage",
@@ -96,7 +105,11 @@
         20
        ]
       ],
-      "say": "More damage for hits and poison, but less minion life. The other control does nothing for it."
+      "say": "More damage than Vile Toxins, for hits and for poison. But each weapon has less life. The other control does nothing for it.",
+      "cause": {
+       "kind": "group",
+       "gem": "Minion Damage"
+      }
      }
     ]
    },
@@ -118,9 +131,13 @@
         8
        ]
       ],
-      "say": "The true number is far higher: all of her weapons poison."
+      "say": "Only Vile Toxins reads this number here. With another choice, nothing moves. The true number is far higher: all of her weapons poison."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "setting",
+     "box": "multiplierPoisonOnEnemy"
+    }
    }
   ],
   "show": [
