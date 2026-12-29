@@ -123,6 +123,27 @@ A cause card answers “why did this number move?” on screen 2. It shows the t
 - A good `say`: “Of all its lines, the limit costs her weapons the most. A zombie loses more with the level of the minion.”
 - A bad `say`: “They have no good support gems, so their damage is low.” The card shows that they also have a lower limit, and that one of them deals less with no gem at all.
 
+**The kind `point`** (gold lesson S2.4)
+- `{"kind": "point", "point": "Commander of Darkness", "picture": "https://…"}`. `point` is the name in PoB, or the number of the point. The clicks come from the options of the control. The start option has no card.
+- The parts are the lines of the point, and the lines of the small points on the way to it. The engine takes each line off alone.
+- A bar is a share of the number that the tile starts from, so it compares with the per cent on the tile.
+- A line that waits for a box of the Configuration tab says so, with the name of the box. A line that PoB cannot read says that too.
+- Good `say`: “The damage comes from the small point before it. The notable itself needs corpses, and PoB counts none here.” Bad: “This notable gives damage.” The bars show that the notable gives none.
+
+**The kind `setting`** (gold lesson S3.2)
+- `{"kind": "setting", "box": "multiplierWitheredStackCount"}`. `box` is the name that a run uses in `["config", box, value]`. An option can change other things too: the card then shows only the box.
+- There is one part, “From … to …”, because a box is one thing. The help text of the box in PoB stands with it.
+- The bar is the whole change, as a share of the number that the tile starts from.
+- Good `say`: “15 is the maximum. Hits and poison rise together, because both are chaos damage here.” Bad: “This gives a lot of damage.” It gives no reason.
+
+**The kind `build`** (gold lesson S0.1)
+- `{"kind": "build", "from": "builds/ssf/ssf-60.xml", "pictures": {"Body Armour": "https://…"}}` on an option with a `build`. `from` is the build that it stands against. An option with that same build has no card. A key of `pictures` is a slot in PoB, and it must be different in the two builds.
+- The parts are her level, her passive tree, her gems, each box and each slot that differ. The engine puts ONE of them back to the old build, and reads the numbers.
+- A bar is that change, as a share of the number that the later build shows. A minus: she has less without the new part. So this bar does not compare with the per cent on the tile. The other way does not work: one new part in the old build explains only little of a large step.
+- The parts that move no shown number are one last part together.
+- In a diagram about `treeDiff.new` and `treeDiff.gone`, the same kind lists the notables, the masteries and the small points that come and leave. A bar is then a share of the points that come, or of the points that leave.
+- Good `say`: “Her passive tree gives the most new life, and her body armour the most energy shield.” Bad: “Her new gems give a little.” A different main skill changes many things at once, so read the bar before you write.
+
 ## The word button
 
 On a lesson, a case study, a topic check and the starter lesson, a word of the Glossary has dots under it at its first use on a screen. It is a button. A click opens its meaning under the same text, and a second click closes it. The page makes the buttons, so a lesson file needs nothing for them. `shared/words.js` finds the words.
