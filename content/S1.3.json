@@ -73,7 +73,7 @@
         "Added Lightning Damage"
        ]
       ],
-      "say": "Absolution is alone. No support gem helps it."
+      "say": "Absolution is alone, and no support gem helps it. The card shows what each one gives in the full helmet."
      },
      {
       "label": "2",
@@ -88,7 +88,7 @@
         "Minion Damage"
        ]
       ],
-      "say": "Now Added Lightning Damage helps it."
+      "say": "Now Added Lightning Damage helps it. It gives the most of the three while the gem level is low."
      },
      {
       "label": "3",
@@ -99,15 +99,23 @@
         "Physical to Lightning"
        ]
       ],
-      "say": "Minion Damage joins them. The sentinels deal more, and each one has less life."
+      "say": "Minion Damage joins them. The sentinels deal more, and each one has less life. No other gem raises the mana cost so much."
      },
      {
       "label": "4",
       "build": "builds/ssf/ssf-36.xml",
       "do": [],
-      "say": "Physical to Lightning joins them. This is her helmet: four linked sockets. Each support gem also raises the mana cost."
+      "say": "Physical to Lightning joins them. This is her helmet: four linked sockets. At the level of her gem, this gem gives the most damage."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": [
+      "Added Lightning Damage",
+      "Minion Damage",
+      "Physical to Lightning"
+     ]
+    }
    },
    {
     "kind": "slide",
@@ -123,7 +131,7 @@
         1
        ]
       ],
-      "say": "The gem is new. Her helmet adds one level to it."
+      "say": "The gem is new. Her helmet adds one level to it. The low level of its sentinels is the whole loss of their damage."
      },
      {
       "label": "3",
@@ -158,7 +166,11 @@
       ],
       "say": "This is the level of her gem. A strong gem alone still loses to a strong gem with links."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "gem",
+     "gem": "Absolution"
+    }
    }
   ],
   "show": [
