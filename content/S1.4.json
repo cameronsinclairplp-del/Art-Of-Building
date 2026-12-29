@@ -42,15 +42,21 @@
         "Minion Damage"
        ]
       ],
-      "say": "The quest “The Caged Brute” offers this gem to a Witch. Without it, each sentinel deals less."
+      "say": "Without it, each sentinel deals less. But the skill costs much less mana, and each sentinel has more life."
      },
      {
       "label": "She has it",
       "build": "builds/ssf/ssf-36.xml",
       "do": [],
-      "say": "“The Caged Brute” is a quest of Act 1. A Witch can choose this gem as the reward, or get it from Nessa, the vendor of Act 1."
+      "say": "It makes the sentinels stronger. Of her three support gems, it raises the mana cost the most."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Minion Damage",
+     "source": "Quest",
+     "from": "“The Caged Brute”, a quest of Act 1, offers it to a Witch. After that quest, Nessa has it too. She is the vendor of Act 1."
+    }
    },
    {
     "kind": "switch",
@@ -65,14 +71,20 @@
         "Added Lightning Damage"
        ]
       ],
-      "say": "This is a second gem of “The Caged Brute”. A quest gives one reward, so the other gem comes from the vendor."
+      "say": "Without it, the sentinels lose their added Lightning Damage, and the skill costs less mana."
      },
      {
       "label": "She has it",
       "do": [],
-      "say": "A second gem of “The Caged Brute”. She takes one as the reward, and the other from Nessa."
+      "say": "With all three support gems in, this one gives the least damage."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Added Lightning Damage",
+     "source": "Quest",
+     "from": "This is a second gem of “The Caged Brute”. That quest gives one reward. So she gets one of the two gems there, and the other from the vendor Nessa."
+    }
    },
    {
     "kind": "switch",
@@ -87,14 +99,20 @@
         "Conductivity"
        ]
       ],
-      "say": "The quest “Lost in Love” offers this curse to a Witch."
+      "say": "This curse is no support gem, so the mana cost of Absolution stays. The enemy has its full Lightning Resistance again."
      },
      {
       "label": "She has it",
       "do": [],
-      "say": "“Lost in Love” is a quest of Act 3. A Witch can choose this curse as the reward, or get it from Clarissa, a vendor of Act 3."
+      "say": "The curse lowers the Lightning Resistance of the enemy. It gives more while Physical to Lightning is in."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Conductivity",
+     "source": "Quest",
+     "from": "“Lost in Love”, a quest of Act 3, offers it to a Witch. After that quest, Clarissa has it too. She is a vendor of Act 3."
+    }
    },
    {
     "kind": "switch",
@@ -109,14 +127,20 @@
         "Physical to Lightning"
        ]
       ],
-      "say": "In Act 2, the vendor Yeena has this gem for six classes, but not for a Witch."
+      "say": "Without it, less of the damage is lightning. So Conductivity is worth less too."
      },
      {
       "label": "She has it",
       "do": [],
-      "say": "Siosa has it for her. After his quest “A Fixture of Fate” in Act 3, he has the gems of every class."
+      "say": "It turns half of the Physical Damage into lightning, and adds more. So it gives more while Conductivity is in."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Physical to Lightning",
+     "source": "Vendor",
+     "from": "Siosa has it after his quest “A Fixture of Fate” in Act 3. In Act 2, the vendor Yeena has it for six classes, but not for a Witch."
+    }
    }
   ],
   "show": [
