@@ -51,15 +51,20 @@
         "Ring 1"
        ]
       ],
-      "say": "Chaos resistance falls. The pool falls with it, and with the life of the ring."
+      "say": "Two lines hold chaos resistance, and it falls. The pool falls with it, and with the life of the ring."
      },
      {
       "label": "On",
       "build": "builds/ssf/ssf-95.xml",
       "do": [],
-      "say": "This Amethyst Ring holds life and two lines with chaos resistance."
+      "say": "Two lines of this Amethyst Ring hold chaos resistance. Its life holds a part of the pool."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "item",
+     "slot": "Ring 1",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/AmethystRing.webp"
+    }
    },
    {
     "kind": "switch",
@@ -74,14 +79,19 @@
         "Ring 2"
        ]
       ],
-      "say": "Chaos resistance falls again. Attributes do not change."
+      "say": "Two lines hold chaos resistance, a little more than on Ring 1. Dexterity and Intelligence stay."
      },
      {
       "label": "On",
       "do": [],
-      "say": "This Amethyst Ring holds life and chaos resistance."
+      "say": "Two lines of this Amethyst Ring hold chaos resistance, and one line holds life."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "item",
+     "slot": "Ring 2",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/AmethystRing.webp"
+    }
    },
    {
     "kind": "switch",
@@ -96,14 +106,19 @@
         "Amulet"
        ]
       ],
-      "say": "Dexterity falls below the need. Some of her gems and items do not work now."
+      "say": "Two lines hold Dexterity: the one of the base type, and the one from the bench. It falls below the need, so some gems and items stop."
      },
      {
       "label": "On",
       "do": [],
-      "say": "The amulet holds Dexterity and Intelligence."
+      "say": "The amulet holds Dexterity and Intelligence. Its life gives the most to the pool."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "item",
+     "slot": "Amulet",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/Amulet4.webp"
+    }
    }
   ],
   "show": [
