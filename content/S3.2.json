@@ -49,7 +49,11 @@
         5
        ]
       ],
-      "say": "Each one adds 6% to the chaos damage that the enemy takes. The count of poisons stays."
+      "say": "Each one adds 6% to the chaos damage that the enemy takes. The count of poisons stays.",
+      "cause": {
+       "kind": "setting",
+       "box": "multiplierWitheredStackCount"
+      }
      },
      {
       "label": "15",
@@ -61,7 +65,11 @@
         15
        ]
       ],
-      "say": "15 is the maximum. Hits and poison rise together, because both are chaos damage here."
+      "say": "15 is the maximum. Hits and poison rise together, because both are chaos damage here.",
+      "cause": {
+       "kind": "setting",
+       "box": "multiplierWitheredStackCount"
+      }
      }
     ]
    },
@@ -85,7 +93,11 @@
       "do": [],
       "say": "The support gem adds chaos damage to each hit, and a poison grows from it."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Added Chaos Damage"
+    }
    },
    {
     "kind": "switch",
@@ -106,9 +118,13 @@
         0
        ]
       ],
-      "say": "An enemy without chaos resistance takes more. Few bosses are like that."
+      "say": "An enemy without chaos resistance takes more from each hit and from each poison. The count of poisons stays."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "setting",
+     "box": "enemyChaosResist"
+    }
    },
    {
     "kind": "switch",
@@ -118,7 +134,7 @@
      {
       "label": "Average",
       "do": [],
-      "say": "PoB counts all poisons, from every hit. This is the honest choice."
+      "say": "PoB counts the poisons from every hit, critical strike or not."
      },
      {
       "label": "Crits Only",
@@ -131,7 +147,11 @@
       ],
       "say": "PoB counts only the poisons from critical strikes. Her weapons have few, so almost nothing is left."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "setting",
+     "box": "ailmentMode"
+    }
    }
   ],
   "show": [
@@ -141,7 +161,7 @@
     "digits": 1
    },
    {
-    "label": "Damage of all poisons of one weapon",
+    "label": "Damage of these poisons",
     "stat": "minion.poisonDps"
    },
    {
