@@ -80,15 +80,20 @@
         ""
        ]
       ],
-      "say": "The sum loses 62 points. Hit DPS falls, but by much less than 62%."
+      "say": "The sum loses 62 points. Hit DPS falls by a smaller part, because the 100% that she always has stays."
      },
      {
       "label": "On",
       "build": "builds/ssf/ssf-60.xml",
       "do": [],
-      "say": "The line is one part of a large sum."
+      "say": "This line gives the most of the three lines, but it is one part of a large sum. The speed line is not in this sum, so it moves Hit DPS alone."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Weapon 1",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp"
+    }
    },
    {
     "kind": "switch",
@@ -106,7 +111,7 @@
         "minionIncreased"
        ]
       ],
-      "say": "The sum loses almost nothing. Hit DPS falls far, because the “more” line is gone."
+      "say": "The sum loses only the 5% increased Damage of this gem. Hit DPS falls far, because the “more” line is gone."
      },
      {
       "label": "On",
@@ -115,14 +120,18 @@
         "minionIncreased"
        ]
       ],
-      "say": "Its “more” line multiplies everything that the sum made."
+      "say": "Its “more” line multiplies everything that the sum made. So its bar for Hit DPS is long, and its bar for the sum is short."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Minion Damage"
+    }
    }
   ],
   "show": [
    {
-    "label": "Sum of “increased” for the damage of one sentinel",
+    "label": "Sum of “increased” damage",
     "stat": "minionIncreased",
     "unit": "%"
    },
@@ -440,6 +449,10 @@
   {
    "number": "300",
    "from": "An example of a sum"
+  },
+  {
+   "number": "5",
+   "from": "PoB, the text of Minion Damage: “Minions from Supported Skills deal 5% increased Damage”"
   }
  ],
  "terms": [],
