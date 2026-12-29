@@ -64,10 +64,12 @@ function M.swapGem(old, new, level, quality)
 end
 
 -- Wears an item from its text, the same text that you copy in the game.
-function M.equip(slot, text)
+-- PoB raises a quality below 20 to 20 on an item that comes in, but not on an item that you change with "Edit...". edited says that it is a change.
+function M.equip(slot, text, edited)
   local item = new("Item"):Item(text)
   assert(item.base, "PoB cannot read this item")
-  item:NormaliseQuality(); item:BuildModList()
+  if not edited then item:NormaliseQuality() end
+  item:BuildModList()
   build.itemsTab:AddItem(item, true)
   build.itemsTab.slots[slot]:SetSelItemId(item.id)
   build.itemsTab:PopulateSlots(); refresh()
@@ -555,7 +557,7 @@ function M.setLine(slot, part, new, where)
   end
   if part == "" and where ~= "implicit" then out[#out + 1] = new; n = 1 end
   assert(n > 0, "no line on " .. slot .. " with: " .. part)
-  M.equip(slot, table.concat(out, "\n"))
+  M.equip(slot, table.concat(out, "\n"), true)
 end
 
 -- The numbers that one item can move. M.item reads them for each part of an item.
@@ -597,7 +599,7 @@ function M.item(slot)
     without(x)
     -- The text as PoB shows it on the item: "+(21-28)%" in the middle of its range is "+25%".
     out.lines[#out.lines + 1] = { text = itemLib.applyRange(x[1].line, x[1].range or 0.5, x[1].valueScalar), kind = x[2], without = moved() }
-    M.equip(slot, raw)
+    M.equip(slot, raw, true)
   end
   for _, x in ipairs(list) do without(x) end
   out.bare = moved(); out.bareDefence = defences(worn(slot))
@@ -620,13 +622,13 @@ function M.base(slot, name)
     elseif not line:match("^Armour") and not line:match("^Evasion") and not line:match("^Energy ?Shield") and not line:match("^Ward") then out[#out + 1] = line end
   end
   if at then out[at] = "Implicits: " .. #implicits; for i, l in ipairs(implicits) do table.insert(out, at + i, l) end end
-  M.equip(slot, table.concat(out, "\n"))
+  M.equip(slot, table.concat(out, "\n"), true)
 end
 
 -- A catalyst: M.catalyst("Ring 2", "Prismatic", 20).
 function M.catalyst(slot, kind, quality)
   local raw = worn(slot):BuildRaw():gsub("\nCatalyst: [^\n]*", ""):gsub("\nCatalystQuality: [^\n]*", "")
-  M.equip(slot, (raw:gsub("\nImplicits: ", "\nCatalyst: " .. kind .. "\nCatalystQuality: " .. (quality or 20) .. "\nImplicits: ", 1)))
+  M.equip(slot, (raw:gsub("\nImplicits: ", "\nCatalyst: " .. kind .. "\nCatalystQuality: " .. (quality or 20) .. "\nImplicits: ", 1)), true)
 end
 
 -- Wears an item of another build file: M.borrow("Ring 2", "builds/practice/level-97.xml", "Ring 1").

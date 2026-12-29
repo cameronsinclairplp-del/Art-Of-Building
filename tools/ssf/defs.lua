@@ -15,6 +15,7 @@ return function(L)
     local made = R(t); made.benchLine = bench
     return made
   end
+  local function normal(base, t) t.quality = 0; return L.normal(base, t) end
   local function magic(...) return item(true, ...) end
   local function rare(...) return item(false, ...) end
 
@@ -74,13 +75,13 @@ return function(L)
       Gloves = S(magic("Wool Gloves", 9, { "IncreasedLife1", "LightningResist1" }), "drop", "1_1_7_2", "A magic pair from the ground."),
       Boots = S(magic("Wool Shoes", 8, { "MovementVelocity1" }), "drop", "1_1_7_1", "A magic pair with movement speed. Look at the vendor's list after each level too."),
       Amulet = S(magic("Jade Amulet", 9, { "IncreasedLife1" }), "drop", "1_1_7_2", "A magic amulet. Its Dexterity lets her use Chance to Poison."),
-      ["Ring 1"] = S(L.normal("Sapphire Ring", { ilvl = 11 }), "recipe", "1_1_9", "One Iron Ring and one blue skill gem to a vendor. The ring needs level 8. It is for Merveil, who deals cold damage."),
+      ["Ring 1"] = S(normal("Sapphire Ring", { ilvl = 11 }), "recipe", "1_1_9", "One Iron Ring and one blue skill gem to a vendor. The ring needs level 8. It is for Merveil, who deals cold damage."),
       ["Ring 2"] = S(magic("Coral Ring", 9, { "IncreasedLife1", "Strength1" }), "drop", "1_1_7_2", "A magic ring from the ground. Its Strength lets her use Shield Charge."),
       Belt = S(magic("Leather Belt", 9, { "IncreasedLife1" }), "drop", "1_1_7_2", "A magic belt from the ground."),
-      ["Flask 1"] = S(L.normal("Large Life Flask", { ilvl = 7 }), "vendor", "1_1_6", "The vendor's list in Lioneye's Watch."),
-      ["Flask 2"] = S(L.normal("Large Life Flask", { ilvl = 7 }), "vendor", "1_1_6", "The vendor's list in Lioneye's Watch."),
-      ["Flask 3"] = S(L.normal("Large Mana Flask", { ilvl = 7 }), "vendor", "1_1_6", "The vendor's list in Lioneye's Watch."),
-      ["Flask 4"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission."),
+      ["Flask 1"] = S(normal("Large Life Flask", { ilvl = 7 }), "vendor", "1_1_6", "The vendor's list in Lioneye's Watch."),
+      ["Flask 2"] = S(normal("Large Life Flask", { ilvl = 7 }), "vendor", "1_1_6", "The vendor's list in Lioneye's Watch."),
+      ["Flask 3"] = S(normal("Large Mana Flask", { ilvl = 7 }), "vendor", "1_1_6", "The vendor's list in Lioneye's Watch."),
+      ["Flask 4"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission."),
     } end }
 
   -- Level 24, The City of Sarn: before the first Labyrinth -----------------------------------------------------------
@@ -104,10 +105,10 @@ return function(L)
       ["Ring 1"] = S(rare("Two-Stone Ring (Cold/Lightning)", 24, { "IncreasedLife3", "LightningResist2" }, nil, { name = "Twin Loop" }), "drop", "1_2_14_3", "A rare ring from the ground."),
       ["Ring 2"] = S(magic("Sapphire Ring", 24, { "IncreasedLife2", "Strength2" }), "recipe", "1_2_14_2", "One Iron Ring and one blue skill gem to a vendor, then an Orb of Transmutation and Orbs of Alteration."),
       Belt = S(rare("Leather Belt", 24, { "IncreasedLife3", "FireResist2", "LightningResist2" }, nil, { name = "Plain Cord" }), "drop", "1_2_14_3", "A rare belt from the ground."),
-      ["Flask 1"] = S(L.normal("Grand Life Flask", { ilvl = 20 }), "vendor", "1_2_11", "The vendor's list in The Forest Encampment."),
-      ["Flask 2"] = S(L.normal("Grand Life Flask", { ilvl = 20 }), "vendor", "1_2_11", "The vendor's list in The Forest Encampment."),
-      ["Flask 3"] = S(L.normal("Grand Mana Flask", { ilvl = 20 }), "vendor", "1_2_11", "The vendor's list in The Forest Encampment."),
-      ["Flask 4"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 1"] = S(normal("Grand Life Flask", { ilvl = 20 }), "vendor", "1_2_11", "The vendor's list in The Forest Encampment."),
+      ["Flask 2"] = S(normal("Grand Life Flask", { ilvl = 20 }), "vendor", "1_2_11", "The vendor's list in The Forest Encampment."),
+      ["Flask 3"] = S(normal("Grand Mana Flask", { ilvl = 20 }), "vendor", "1_2_11", "The vendor's list in The Forest Encampment."),
+      ["Flask 4"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end }
 
   -- Level 36, The Crystal Veins: after the first Labyrinth -----------------------------------------------------------
@@ -133,10 +134,10 @@ return function(L)
       ["Ring 2"] = S(rare("Ruby Ring", 30, { "IncreasedLife3", "ColdResist3" }, nil, { name = "Ember Coil" }), "recipe", "1_3_14_2", "One Iron Ring and one red skill gem to a vendor, then an Orb of Alchemy."),
       Belt = S(rare("Heavy Belt", 34, { "IncreasedLife4", "LightningResist3" }, nil, { name = "Ox Strap" }), "drop", "1_4_2", "A rare belt from the ground. Heavy Belt gives Strength."),
       ["Flask 1"] = S(flask("Giant Life Flask", "FlaskPartialInstantRecovery1", "FlaskCurseImmunity1", 30), "craft", "1_3_14_2", "Orbs of Alteration on a normal flask."),
-      ["Flask 2"] = S(L.normal("Colossal Life Flask", { ilvl = 33 }), "vendor", "1_4_1", "The vendor's list in Highgate."),
-      ["Flask 3"] = S(L.normal("Colossal Mana Flask", { ilvl = 33 }), "vendor", "1_4_1", "The vendor's list in Highgate."),
-      ["Flask 4"] = S(L.normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
-      ["Flask 5"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 2"] = S(normal("Colossal Life Flask", { ilvl = 33 }), "vendor", "1_4_1", "The vendor's list in Highgate."),
+      ["Flask 3"] = S(normal("Colossal Mana Flask", { ilvl = 33 }), "vendor", "1_4_1", "The vendor's list in Highgate."),
+      ["Flask 4"] = S(normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
+      ["Flask 5"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end }
 
   -- Level 48, The Riverways of Act 6: after Kitava's first penalty ---------------------------------------------------
@@ -162,10 +163,10 @@ return function(L)
       ["Ring 2"] = S(rare("Prismatic Ring", 45, { "IncreasedLife5" }, "+(16-20)% to Cold Resistance", { name = "Clear Facet" }), "recipe", "2_6_2", "Three different Two-Stone Rings to a vendor, then an Orb of Alchemy, then the bench."),
       Belt = S(rare("Heavy Belt", 45, { "IncreasedLife6", "LightningResist3" }, nil, { name = "Ox Strap" }), "drop", "2_6_2", "A rare belt from the ground."),
       ["Flask 1"] = S(flask("Hallowed Life Flask", "FlaskPartialInstantRecovery1", "FlaskCurseImmunity1", 45), "craft", "2_6_2", "Orbs of Alteration on a normal flask."),
-      ["Flask 2"] = S(L.normal("Hallowed Life Flask", { ilvl = 45 }), "vendor", "2_6_2", "The vendor's list in Lioneye's Watch, Act 6."),
-      ["Flask 3"] = S(L.normal("Hallowed Mana Flask", { ilvl = 45 }), "vendor", "2_6_2", "The vendor's list in Lioneye's Watch, Act 6."),
-      ["Flask 4"] = S(L.normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
-      ["Flask 5"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 2"] = S(normal("Hallowed Life Flask", { ilvl = 45 }), "vendor", "2_6_2", "The vendor's list in Lioneye's Watch, Act 6."),
+      ["Flask 3"] = S(normal("Hallowed Mana Flask", { ilvl = 45 }), "vendor", "2_6_2", "The vendor's list in Lioneye's Watch, Act 6."),
+      ["Flask 4"] = S(normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
+      ["Flask 5"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end }
 
   -- Level 60, The Vastiri Desert: after the second Labyrinth ---------------------------------------------------------
@@ -191,10 +192,10 @@ return function(L)
       ["Ring 2"] = S(rare("Bone Ring", 56, { "IncreasedLife6" }, nil, { name = "Knuckle Band" }), "drop", "2_8_2_2", "A rare Bone Ring: its own line gives resistance to minions."),
       Belt = S(rare("Heavy Belt", 58, { "IncreasedLife7", "FireResist4" }, nil, { name = "Ox Strap" }), "drop", "2_8_9", "A rare belt from the ground."),
       ["Flask 1"] = S(flask("Sanctified Life Flask", "FlaskPartialInstantRecovery2", "FlaskCurseImmunity1", 58), "craft", "2_8_9", "Orbs of Alteration on a normal flask."),
-      ["Flask 2"] = S(L.normal("Sanctified Life Flask", { ilvl = 55 }), "vendor", "2_8_1", "The vendor's list in The Sarn Encampment, Act 8."),
-      ["Flask 3"] = S(L.normal("Sanctified Mana Flask", { ilvl = 55 }), "vendor", "2_8_1", "The vendor's list in The Sarn Encampment, Act 8."),
-      ["Flask 4"] = S(L.normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
-      ["Flask 5"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 2"] = S(normal("Sanctified Life Flask", { ilvl = 55 }), "vendor", "2_8_1", "The vendor's list in The Sarn Encampment, Act 8."),
+      ["Flask 3"] = S(normal("Sanctified Mana Flask", { ilvl = 55 }), "vendor", "2_8_1", "The vendor's list in The Sarn Encampment, Act 8."),
+      ["Flask 4"] = S(normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
+      ["Flask 5"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end }
 
   -- Level 70, the first maps: after the third Labyrinth --------------------------------------------------------------
@@ -220,10 +221,10 @@ return function(L)
       ["Ring 2"] = S(rare("Bone Ring", 66, { "IncreasedLife6", "ChaosResist4" }, nil, { name = "Knuckle Band" }), "drop", "2_10_4", "A rare Bone Ring: its own line gives resistance to minions."),
       Belt = S(rare("Heavy Belt", 68, { "IncreasedLife7", "FireResist4" }, nil, { name = "Ox Strap" }), "drop", "2_10_6", "A rare belt from the ground."),
       ["Flask 1"] = S(flask("Divine Life Flask", "FlaskPartialInstantRecovery3", "FlaskCurseImmunity1", 68), "craft", "2_10_6", "Orbs of Alteration on a normal flask."),
-      ["Flask 2"] = S(L.normal("Divine Life Flask", { ilvl = 64 }), "vendor", "2_10_1", "The vendor's list in Oriath, Act 10."),
-      ["Flask 3"] = S(L.normal("Divine Mana Flask", { ilvl = 64 }), "vendor", "2_10_1", "The vendor's list in Oriath, Act 10."),
-      ["Flask 4"] = S(L.normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
-      ["Flask 5"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 2"] = S(normal("Divine Life Flask", { ilvl = 64 }), "vendor", "2_10_1", "The vendor's list in Oriath, Act 10."),
+      ["Flask 3"] = S(normal("Divine Mana Flask", { ilvl = 64 }), "vendor", "2_10_1", "The vendor's list in Oriath, Act 10."),
+      ["Flask 4"] = S(normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
+      ["Flask 5"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end }
 
   -- Level 80, rare maps: the swap to Animate Weapon of Ranged Arms --------------------------------------------------
@@ -249,10 +250,10 @@ return function(L)
       ["Ring 2"] = S(rare("Amethyst Ring", 77, { "IncreasedLife6", "ChaosResist4" }, nil, { name = "Violet Band" }), "drop", "map", "A rare ring from the ground."),
       Belt = S(rare("Heavy Belt", 77, { "IncreasedLife7", "FireResist5" }, nil, { name = "Ox Strap" }), "drop", "map", "A rare belt from the ground."),
       ["Flask 1"] = S(flask("Divine Life Flask", "FlaskPartialInstantRecovery3", "FlaskCurseImmunity1", 68), "craft", "2_10_6", "Orbs of Alteration on a normal flask."),
-      ["Flask 2"] = S(L.normal("Divine Life Flask", { ilvl = 64 }), "vendor", "2_10_1", "The vendor's list in Oriath, Act 10."),
-      ["Flask 3"] = S(L.normal("Quartz Flask", { ilvl = 70 }), "drop", "MapWorldsArcade", "A normal flask from the ground."),
-      ["Flask 4"] = S(L.normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
-      ["Flask 5"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 2"] = S(normal("Divine Life Flask", { ilvl = 64 }), "vendor", "2_10_1", "The vendor's list in Oriath, Act 10."),
+      ["Flask 3"] = S(normal("Quartz Flask", { ilvl = 70 }), "drop", "MapWorldsArcade", "A normal flask from the ground."),
+      ["Flask 4"] = S(normal("Granite Flask", { ilvl = 30 }), "drop", "1_3_14_2", "A normal flask from the ground."),
+      ["Flask 5"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end,
     jewels = function() return {
       [26196] = S(rare("Ghastly Eye Jewel", 70, { "AbyssJewelAddedLife2", "AbyssMinionAddedChaosDamageJewel4" }, nil, { name = "Dull Gaze" }), "drop", "MapWorldsArcade", "A rare jewel from an Abyss."),
@@ -286,8 +287,8 @@ return function(L)
       ["Flask 1"] = S(flask("Divine Life Flask", "FlaskPartialInstantRecovery3", "FlaskCurseImmunity1", 80), "craft", "map", "Orbs of Alteration on a normal flask."),
       ["Flask 2"] = S(flask("Quartz Flask", "FlaskFullRechargeOnHit4_", "FlaskBuffMovementSpeedWhileHealing2", 80), "craft", "map", "Orbs of Alteration on a normal flask."),
       ["Flask 3"] = S(flask("Granite Flask", "FlaskFullRechargeOnHit4_", "FlaskBuffArmourWhileHealing3", 80), "craft", "map", "Orbs of Alteration on a normal flask."),
-      ["Flask 4"] = S(L.normal("Jade Flask", { ilvl = 80 }), "drop", "map", "A normal flask from the ground."),
-      ["Flask 5"] = S(L.normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
+      ["Flask 4"] = S(normal("Jade Flask", { ilvl = 80 }), "drop", "map", "A normal flask from the ground."),
+      ["Flask 5"] = S(normal("Quicksilver Flask", { ilvl = 4 }), "quest", "1_1_3", "A reward of the quest Mercy Mission, still in use."),
     } end,
     jewels = function() return {
       [26196] = S(rare("Ghastly Eye Jewel", 83, { "AbyssJewelAddedLife2", "AbyssMinionAddedChaosDamageJewel4" }, nil, { name = "Dull Gaze" }), "drop", "map", "A rare jewel from an Abyss."),

@@ -219,12 +219,12 @@ The lowest maximum hit leaves out chaos. The last column is the cost of the main
 
 | Build | Main skill, gem level | Combined DPS of one | Minion limit | Damage of all minions | Chance to poison | Life | Effective hit pool | Lowest maximum hit | Fire, cold, lightning, chaos | Cost and regeneration, each second |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ssf-12 | Summon Raging Spirit, 4 | 85 | 20 | 1,696 | 40% | 426 | 540 | 493 | 0, 25, 9, 0 | 14.7 and 7.9 mana |
-| ssf-24 | Absolution, 5 | 607 | 3 | 1,822 | 0% | 922 | 1,174 | 1,050 | 73, 75, 75, 0 | 38.9 and 13.7 mana |
-| ssf-36 | Absolution, 8 | 3,617 | 3 | 10,851 | 0% | 1,538 | 1,965 | 1,779 | 75, 75, 75, 8 | 60.7 and 35.8 mana |
-| ssf-48 | Absolution, 12 | 11,053 | 3 | 33,159 | 0% | 2,438 | 3,284 | 2,834 | 75, 75, 75, -22 | 51.0 and 62.6 mana |
-| ssf-60 | Absolution, 16 | 32,236 | 3 | 96,707 | 0% | 3,556 | 12,000 | 4,431 | 76, 76, 76, -22 | 51.4 and 88.7 mana |
-| ssf-70 | Absolution, 21 | 50,450 | 3 | 151,350 | 0% | 4,553 | 17,464 | 5,717 | 78, 79, 78, -13 | 59.1 and 96.9 mana |
+| ssf-12 | Summon Raging Spirit, 4 | 85 | 20 | 1,696 | 40% | 426 | 529 | 482 | 0, 25, 9, 0 | 14.7 and 7.9 mana |
+| ssf-24 | Absolution, 5 | 607 | 3 | 1,822 | 0% | 922 | 1,150 | 1,029 | 73, 75, 75, 0 | 38.9 and 13.7 mana |
+| ssf-36 | Absolution, 8 | 3,617 | 3 | 10,851 | 0% | 1,538 | 1,919 | 1,738 | 75, 75, 75, 8 | 60.7 and 35.8 mana |
+| ssf-48 | Absolution, 12 | 11,053 | 3 | 33,159 | 0% | 2,438 | 3,206 | 2,767 | 75, 75, 75, -22 | 51.0 and 62.6 mana |
+| ssf-60 | Absolution, 16 | 32,236 | 3 | 96,707 | 0% | 3,556 | 10,675 | 4,286 | 76, 76, 76, -22 | 51.4 and 88.7 mana |
+| ssf-70 | Absolution, 21 | 50,450 | 3 | 151,350 | 0% | 4,553 | 16,811 | 5,527 | 78, 79, 78, -13 | 59.1 and 96.9 mana |
 | ssf-80 | Animate Weapon of Ranged Arms, 17 | 17,443 | 14 | 244,196 | 40% | 6,336 | 87,139 | 11,117 | 79, 79, 78, 3 | 55.7 and 361.8 life |
 | ssf-92 | Animate Weapon of Ranged Arms, 21 | 26,213 | 16 | 419,416 | 66% | 6,770 | 95,162 | 12,123 | 79, 79, 78, 52 | 60.1 and 189.6 life |
 | ssf-95 | Animate Weapon of Ranged Arms, 21 | 25,024 | 18 | 450,425 | 100% | 6,830 | 129,993 | 14,612 | 80, 79, 79, 75 | 63.0 and 234.2 life |

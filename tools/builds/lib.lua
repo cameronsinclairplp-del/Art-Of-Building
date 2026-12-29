@@ -10,6 +10,13 @@ L.sorted = sorted
 
 -- Items ----------------------------------------------------------------------------------------------------------
 
+-- PoB writes a quality of 0 when it reads an item without one, and it raises a quality below 20 to 20 when it is asked again.
+-- So an item with `quality = 0` keeps its 0 here: a story item has no quality.
+local function settle(item)
+  if item.noQuality then item.quality = 0 else item:NormaliseQuality() end
+  item:BuildModList()
+end
+
 -- Only modifiers from normal drops and crafting: none from delve, mercenaries or older leagues.
 local function normal(item, id)
   local from = build.data.itemMods
@@ -101,7 +108,8 @@ function L.rare(t)
     for _, l in ipairs(mod) do raw = raw .. "\n{crafted}{range:0.5}" .. l end
     item = new("Item"):Item(raw)
   end
-  item:NormaliseQuality(); item:BuildModList()
+  item.noQuality = t.quality == 0
+  settle(item)
   return item
 end
 
@@ -152,7 +160,8 @@ function L.normal(base, t)
   local n, lines = 0, ""
   for l in (db.implicit or ""):gmatch("[^\n]+") do n = n + 1; lines = lines .. "\n{range:0.5}" .. l end
   local item = new("Item"):Item(raw .. "\nImplicits: " .. n .. lines)
-  item:NormaliseQuality(); item:BuildModList()
+  item.noQuality = t.quality == 0
+  settle(item)
   return item
 end
 
@@ -387,7 +396,7 @@ function L.sockets()
     local limit = item.base.socketLimit or item.baseName == "Unset Ring" and 1 or 0
     assert(#sockets <= limit, slot .. " has " .. #sockets .. " gems, and room for " .. limit)
     item.sockets = sockets
-    item:BuildAndParseRaw(); item:NormaliseQuality(); item:BuildModList()
+    item:BuildAndParseRaw(); settle(item)
   end
 end
 

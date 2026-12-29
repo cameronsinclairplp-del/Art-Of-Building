@@ -39,11 +39,11 @@
 		<PlayerStat stat="Int" value="162"/>
 		<PlayerStat stat="ReqInt" value="109"/>
 		<PlayerStat stat="Devotion" value="0"/>
-		<PlayerStat stat="TotalEHP" value="3284.0912778905"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="2834"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="11336"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="11336"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="11336"/>
+		<PlayerStat stat="TotalEHP" value="3206.4326282237"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="2767"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="11068"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="11068"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="11068"/>
 		<PlayerStat stat="ChaosMaximumHitTaken" value="1998"/>
 		<PlayerStat stat="Life" value="2438"/>
 		<PlayerStat stat="Spec:LifeInc" value="73"/>
@@ -58,8 +58,8 @@
 		<PlayerStat stat="ManaUnreservedPercent" value="7.824427480916"/>
 		<PlayerStat stat="ManaRegenRecovery" value="62.6"/>
 		<PlayerStat stat="ManaLeechGainRate" value="0"/>
-		<PlayerStat stat="EnergyShield" value="396"/>
-		<PlayerStat stat="EnergyShieldRecoveryCap" value="396"/>
+		<PlayerStat stat="EnergyShield" value="329"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="329"/>
 		<PlayerStat stat="Spec:EnergyShieldInc" value="30"/>
 		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechGainRate" value="0"/>
@@ -212,6 +212,7 @@ Suffix: {range:0.5}ManaRegeneration4
 Suffix: None
 Suffix: None
 Item Level: 45
+Quality: 0
 LevelReq: 33
 Implicits: 1
 {range:0.5}+(16-24) to Strength and Dexterity
@@ -233,6 +234,7 @@ Suffix: {range:0.5}LightningResist3
 Suffix: None
 Suffix: None
 Item Level: 45
+Quality: 0
 LevelReq: 28
 Implicits: 1
 {range:0.5}+(25-35) to Strength
@@ -246,7 +248,7 @@ Implicits: 1
 			Rarity: RARE
 Pale Shroud
 Mage&apos;s Vestment
-Energy Shield: 83
+Energy Shield: 69
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}IncreasedLife6
@@ -256,7 +258,7 @@ Suffix: {range:0.5}FireResist3
 Suffix: None
 Suffix: None
 Item Level: 45
-Quality: 20
+Quality: 0
 Sockets: B-B-B-B
 LevelReq: 28
 Implicits: 0
@@ -269,7 +271,7 @@ Implicits: 0
 			Rarity: RARE
 Soft Tread
 Scholar Boots
-Energy Shield: 30
+Energy Shield: 25
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}MovementVelocity3
@@ -279,7 +281,7 @@ Suffix: {range:0.5}ColdResist4
 Suffix: None
 Suffix: None
 Item Level: 45
-Quality: 20
+Quality: 0
 Sockets: R-B-B-B
 LevelReq: 32
 Implicits: 0
@@ -297,7 +299,7 @@ Crafted: true
 Prefix: {range:0.5}FlaskPartialInstantRecovery1
 Suffix: {range:0.5}FlaskCurseImmunity1
 Item Level: 45
-Quality: 20
+Quality: 0
 LevelReq: 42
 Implicits: 0
 {tags:flask}{prefix}54% reduced Amount Recovered
@@ -313,7 +315,7 @@ Implicits: 0
 			Rarity: NORMAL
 Hallowed Life Flask
 Item Level: 45
-Quality: 20
+Quality: 0
 LevelReq: 42
 Implicits: 0
 		</Item>
@@ -321,7 +323,7 @@ Implicits: 0
 			Rarity: NORMAL
 Hallowed Mana Flask
 Item Level: 45
-Quality: 20
+Quality: 0
 LevelReq: 42
 Implicits: 0
 		</Item>
@@ -329,7 +331,7 @@ Implicits: 0
 			Rarity: NORMAL
 Granite Flask
 Item Level: 30
-Quality: 20
+Quality: 0
 LevelReq: 27
 Implicits: 0
 		</Item>
@@ -337,7 +339,7 @@ Implicits: 0
 			Rarity: NORMAL
 Quicksilver Flask
 Item Level: 4
-Quality: 20
+Quality: 0
 LevelReq: 4
 Implicits: 0
 		</Item>
@@ -345,7 +347,7 @@ Implicits: 0
 			Rarity: RARE
 Thread Hold
 Embroidered Gloves
-Energy Shield: 34
+Energy Shield: 28
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}IncreasedLife5
@@ -355,7 +357,7 @@ Suffix: {range:0.5}Dexterity4
 Suffix: None
 Suffix: None
 Item Level: 45
-Quality: 20
+Quality: 0
 Sockets: R-B-R-B
 LevelReq: 36
 Implicits: 0
@@ -368,7 +370,7 @@ Implicits: 0
 			Rarity: RARE
 Still Brow
 Bone Circlet
-Energy Shield: 48
+Energy Shield: 40
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}GlobalIncreaseMinionSpellSkillGemLevel1
@@ -378,7 +380,7 @@ Suffix: {range:0.5}FireResist4
 Suffix: None
 Suffix: None
 Item Level: 41
-Quality: 20
+Quality: 0
 Sockets: R-B-B-B
 LevelReq: 34
 Implicits: 0
@@ -401,6 +403,7 @@ Suffix: {range:0.5}ManaRegeneration3
 Suffix: None
 Suffix: None
 Item Level: 45
+Quality: 0
 LevelReq: 24
 Implicits: 1
 {range:0.5}+(12-16)% to Cold and Lightning Resistances
@@ -422,6 +425,7 @@ Suffix: None
 Suffix: None
 Suffix: None
 Item Level: 45
+Quality: 0
 LevelReq: 30
 Implicits: 1
 {range:0.5}+(8-10)% to all Elemental Resistances
@@ -443,7 +447,7 @@ Suffix: {range:0.5}MinionAttackAndCastSpeed4
 Suffix: None
 Suffix: None
 Item Level: 46
-Quality: 20
+Quality: 0
 Sockets: B-W
 LevelReq: 32
 Implicits: 1
@@ -458,7 +462,7 @@ Implicits: 1
 			Rarity: RARE
 Tusk Wall
 Ivory Spirit Shield
-Energy Shield: 48
+Energy Shield: 40
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}IncreasedLife5
@@ -468,7 +472,7 @@ Suffix: None
 Suffix: None
 Suffix: None
 Item Level: 46
-Quality: 20
+Quality: 0
 Sockets: R-G-B
 LevelReq: 41
 Implicits: 1

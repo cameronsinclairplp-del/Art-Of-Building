@@ -39,11 +39,11 @@
 		<PlayerStat stat="Int" value="195"/>
 		<PlayerStat stat="ReqInt" value="183"/>
 		<PlayerStat stat="Devotion" value="0"/>
-		<PlayerStat stat="TotalEHP" value="17463.819022387"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="5717"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="21160"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="21160"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="22042"/>
+		<PlayerStat stat="TotalEHP" value="16810.997943528"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="5527"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="20668"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="20668"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="21529"/>
 		<PlayerStat stat="ChaosMaximumHitTaken" value="4029"/>
 		<PlayerStat stat="Life" value="4553"/>
 		<PlayerStat stat="Spec:LifeInc" value="150"/>
@@ -58,8 +58,8 @@
 		<PlayerStat stat="ManaUnreservedPercent" value="11.803713527851"/>
 		<PlayerStat stat="ManaRegenRecovery" value="96.9"/>
 		<PlayerStat stat="ManaLeechGainRate" value="0"/>
-		<PlayerStat stat="EnergyShield" value="737"/>
-		<PlayerStat stat="EnergyShieldRecoveryCap" value="737"/>
+		<PlayerStat stat="EnergyShield" value="614"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="614"/>
 		<PlayerStat stat="Spec:EnergyShieldInc" value="30"/>
 		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechGainRate" value="0"/>
@@ -69,9 +69,9 @@
 		<PlayerStat stat="Spec:EvasionInc" value="0"/>
 		<PlayerStat stat="MeleeEvadeChance" value="0"/>
 		<PlayerStat stat="ProjectileEvadeChance" value="0"/>
-		<PlayerStat stat="Armour" value="2311"/>
+		<PlayerStat stat="Armour" value="1926"/>
 		<PlayerStat stat="Spec:ArmourInc" value="20"/>
-		<PlayerStat stat="PhysicalDamageReduction" value="17"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="14"/>
 		<PlayerStat stat="EffectiveBlockChance" value="33"/>
 		<PlayerStat stat="EffectiveSpellBlockChance" value="37"/>
 		<PlayerStat stat="AttackDodgeChance" value="0"/>
@@ -222,6 +222,7 @@ Suffix: {range:0.5}ManaRegeneration5
 Suffix: None
 Suffix: None
 Item Level: 66
+Quality: 0
 LevelReq: 44
 Implicits: 1
 {range:0.5}+(16-24) to Strength and Dexterity
@@ -243,6 +244,7 @@ Suffix: {range:0.5}FireResist4
 Suffix: None
 Suffix: None
 Item Level: 68
+Quality: 0
 LevelReq: 35
 Implicits: 1
 {range:0.5}+(25-35) to Strength
@@ -256,9 +258,9 @@ Implicits: 1
 			Rarity: RARE
 Hollow Mail
 Conquest Chainmail
-Armour: 1171
+Armour: 976
 ArmourBasePercentile: 1
-Energy Shield: 271
+Energy Shield: 226
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}LocalIncreasedArmourAndEnergyShield5
@@ -268,7 +270,7 @@ Suffix: {range:0.5}ColdResist5
 Suffix: None
 Suffix: None
 Item Level: 70
-Quality: 20
+Quality: 0
 Sockets: B-B-B-B
 LevelReq: 61
 Implicits: 0
@@ -287,9 +289,9 @@ Implicits: 0
 			Rarity: RARE
 Long Tread
 Legion Boots
-Armour: 144
+Armour: 120
 ArmourBasePercentile: 1
-Energy Shield: 30
+Energy Shield: 25
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}MovementVelocity4
@@ -299,7 +301,7 @@ Suffix: {range:0.5}FireResist5
 Suffix: None
 Suffix: None
 Item Level: 66
-Quality: 20
+Quality: 0
 Sockets: R-B-B-B
 LevelReq: 58
 Implicits: 0
@@ -317,7 +319,7 @@ Crafted: true
 Prefix: {range:0.5}FlaskPartialInstantRecovery3
 Suffix: {range:0.5}FlaskCurseImmunity1
 Item Level: 68
-Quality: 20
+Quality: 0
 LevelReq: 60
 Implicits: 0
 {tags:flask}{prefix}46% reduced Amount Recovered
@@ -333,7 +335,7 @@ Implicits: 0
 			Rarity: NORMAL
 Divine Life Flask
 Item Level: 64
-Quality: 20
+Quality: 0
 LevelReq: 60
 Implicits: 0
 		</Item>
@@ -341,7 +343,7 @@ Implicits: 0
 			Rarity: NORMAL
 Divine Mana Flask
 Item Level: 64
-Quality: 20
+Quality: 0
 LevelReq: 60
 Implicits: 0
 		</Item>
@@ -349,7 +351,7 @@ Implicits: 0
 			Rarity: NORMAL
 Granite Flask
 Item Level: 30
-Quality: 20
+Quality: 0
 LevelReq: 27
 Implicits: 0
 		</Item>
@@ -357,7 +359,7 @@ Implicits: 0
 			Rarity: NORMAL
 Quicksilver Flask
 Item Level: 4
-Quality: 20
+Quality: 0
 LevelReq: 4
 Implicits: 0
 		</Item>
@@ -365,9 +367,9 @@ Implicits: 0
 			Rarity: RARE
 Iron Hold
 Legion Gloves
-Armour: 145
+Armour: 121
 ArmourBasePercentile: 1
-Energy Shield: 30
+Energy Shield: 25
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}IncreasedLife7
@@ -377,7 +379,7 @@ Suffix: {range:0.5}Dexterity7
 Suffix: None
 Suffix: None
 Item Level: 66
-Quality: 20
+Quality: 0
 Sockets: R-B-R-B
 LevelReq: 57
 Implicits: 0
@@ -390,9 +392,9 @@ Implicits: 0
 			Rarity: RARE
 Still Brow
 Magistrate Crown
-Armour: 227
+Armour: 189
 ArmourBasePercentile: 1
-Energy Shield: 47
+Energy Shield: 39
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}GlobalIncreaseMinionSpellSkillGemLevel1
@@ -402,7 +404,7 @@ Suffix: {range:0.5}FireResist5
 Suffix: None
 Suffix: None
 Item Level: 68
-Quality: 20
+Quality: 0
 Sockets: R-B-B-B
 LevelReq: 58
 Implicits: 0
@@ -427,6 +429,7 @@ Suffix: {range:0.5}ManaRegeneration4
 Suffix: None
 Suffix: None
 Item Level: 66
+Quality: 0
 LevelReq: 33
 Implicits: 1
 {range:0.5}+(12-16)% to Cold and Lightning Resistances
@@ -448,6 +451,7 @@ Suffix: {range:0.5}ChaosResist4
 Suffix: None
 Suffix: None
 Item Level: 66
+Quality: 0
 LevelReq: 44
 Implicits: 1
 {range:0.5}Minions have +(10-15)% to all Elemental Resistances
@@ -469,7 +473,7 @@ Suffix: {range:0.5}MinionAttackAndCastSpeed4
 Suffix: None
 Suffix: None
 Item Level: 68
-Quality: 20
+Quality: 0
 Sockets: B-W
 LevelReq: 50
 Implicits: 1
@@ -484,7 +488,7 @@ Implicits: 1
 			Rarity: RARE
 Old Tide
 Fossilised Spirit Shield
-Energy Shield: 66
+Energy Shield: 55
 EnergyShieldBasePercentile: 1
 Crafted: true
 Prefix: {range:0.5}IncreasedLife7
@@ -494,7 +498,7 @@ Suffix: None
 Suffix: None
 Suffix: None
 Item Level: 68
-Quality: 20
+Quality: 0
 Sockets: R-G-B
 LevelReq: 59
 Implicits: 1
