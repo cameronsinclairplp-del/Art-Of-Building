@@ -107,6 +107,22 @@ A cause card answers “why did this number move?” on screen 2. It shows the t
 - Under the base type, the card lists what it gives her as amounts, such as “Block Chance: 33%”. These are her numbers, with her passive tree. A shield can give resistance there, because some points work only with a shield.
 - A base type with sockets gets one fixed text: PoB keeps the gems of an empty slot, and the game does not.
 
+**The kind `group`** (gold lesson S0.5, and S1.3 for several gems on a slide)
+- `{"kind": "group"}` on a switch, a choice or a slide that takes gems out, puts them in, or swaps them. `gem` names the gem, or a list of gems. After a swap, it is the gem that comes in. `picture` is optional, because shared/cause/gems.js has the picture of every gem of the nine stages. A gem that is not in its table stops the build: read the address on poedb and add it there. `source` and `from` come together, and say where she gets the gem.
+- Each support gem of the socket group is a part, with its lines. The engine takes each gem off alone, with the others on. The bar of a gem is the fall of the number then, as a share of the number with all of them. So a card is the same at each position, and only the marks change: “This gem is out”, “This gem comes in”, “This gem leaves”.
+- PoB says which skill a support gem helps. When the group does not hold the main skill, the card says so, and the grey rows give a number of the skill that the gem helps, such as “Life of one Raised Zombie”.
+- A good `say`: “This gem is linked with Absolution too. It gives almost as much as Physical to Lightning, and it takes life from the sentinel.” It compares the gems, and the card shows each half.
+- A bad `say`: “The sentinel loses damage.” The tile says that already.
+
+**The kind `gem`** (gold lesson S1.2)
+- `{"kind": "gem"}` on a control with `gemLevel` or `main`. `gem` names one gem when the main skill is another one, or a list of gems when one control sets the level of several. `picture`, `source` and `from` work as in `group`.
+- *A level.* Each line that differs between the two levels is a part, and the level of the minion is one too. The engine gives the gem one line of the other level at a time. When all the lines together do not give the number of the tile, the build stops.
+- *A main skill.* The parts are the minion limit, one minion against one minion with no support gem, each support gem that stops to help, and each one that starts.
+- The bar is what this part moves from the start of the control to this position. So it has the sign of the tile, and a higher level is a gain. This differs from `group`, where a bar is always a fall. The start position has no card, so its `say` stands alone.
+- A `say` of the slide stands under each main skill. So it names the skill, or it is true for all of them.
+- A good `say`: “Of all its lines, the limit costs her weapons the most. A zombie loses more with the level of the minion.”
+- A bad `say`: “They have no good support gems, so their damage is low.” The card shows that they also have a lower limit, and that one of them deals less with no gem at all.
+
 ## The word button
 
 On a lesson, a case study, a topic check and the starter lesson, a word of the Glossary has dots under it at its first use on a screen. It is a button. A click opens its meaning under the same text, and a second click closes it. The page makes the buttons, so a lesson file needs nothing for them. `shared/words.js` finds the words.
