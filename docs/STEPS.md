@@ -206,6 +206,7 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 - A number with an arrow or a dotted line opens PoB's own breakdown: the sum, each modifier, its source, and the text of that item, gem or point. This holds in Calcs and in the side bar.
 - Calcs has three levels, as in tools/phone/sample/: tiles for PoB's sections, one section as lines, one number. A back button at the top left names the page it goes to. A section with damage types has one chip for each type on a phone, and a table where 620 pixels are free. Sections at zero stand last.
 - A number page shows PoB's sum line by line, then the modifiers in one card for each source, with PoB's own total for that source. An item, a gem, a point and the help of a setting open as the same tile over the page.
+- Every tab has the look of Calcs, and so do the tabs of steps 31 to 33. The learner chose it on 29/12/2026. Config: a tile for each of PoB's sections, a search box, and a page of settings. Skills: a tile for each group, and a page of its gems. Items: a tile for each slot, and "Take off" at the foot of the item. Side bar: one card for each block of rows.
 - "Use in answer" puts a number in the answer box.
 - src/phone/controls.json is the one list of what each tab shows and where "Show me" points. A repair of a wrong target changes this file only.
 
@@ -215,6 +216,7 @@ The engine and a sample lesson already work. Read tools/phone/README.md before e
 - Custom Modifiers is a list: configSets[active].customModsList[i].enabled.
 - The timeless jewel .zip files must exist. A dummy is enough, because no lesson uses one.
 - After reading a breakdown, call SetBreakdownData() with nothing. PoB draws an open box at the next frame and stops with an error, because the box has no place on a screen.
+- A flex column inside the panel needs min-height: 0, or its pages do not scroll. The sample had this fault once, and its test without a screen could not see it. The phone walk must scroll a long page of each tab to its end.
 - PoB needs two changes for Lua 5.2. pack.py makes them: CompareBuySimilar.lua and dkjson.lua.
 - GitHub Pages cannot set the headers for shared memory. This engine needs none.
 

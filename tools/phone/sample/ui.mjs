@@ -1,4 +1,4 @@
-// PAGE=FOLDER/page node ui.mjs: does the sample as a learner would, and opens every number of Calcs. It needs the package jsdom.
+// PAGE=FOLDER/page node ui.mjs: does the sample as a learner would, in every tab, and opens every number of Calcs. It needs the package jsdom.
 import {JSDOM,VirtualConsole} from 'jsdom';import fs from 'fs';import {makeWorker} from './harness.mjs';
 const vc=new VirtualConsole();vc.on('jsdomError',e=>console.log('JSERR',e.message.slice(0,300)));
 const html=fs.readFileSync(process.env.PAGE+'/index.html','utf8');
@@ -8,23 +8,25 @@ const w=dom.window,d=w.document,$=s=>d.querySelector(s),sleep=t=>new Promise(r=>
 const click=e=>{if(!e)throw new Error('missing');e.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
 const until=async(f,n)=>{for(let i=0;i<240;i++){if(f())return;await sleep(50)}throw new Error('timeout '+n)};
 const stat=()=>['sDps','dDps','sEhp','dEhp','sLife'].map(i=>d.getElementById(i).textContent).join(' ');
-click($('[data-start]'));await until(()=>/30 s|Ready after/.test($('#rep').textContent)&&d.querySelectorAll('#view .stat').length,'start');
+click($('[data-start]'));await until(()=>/30 s|Ready after/.test($('#rep').textContent)&&d.querySelectorAll('#view .line').length,'start');
 console.log('started',stat(),'|',$('#rep p').textContent);
 const steps=()=>[...d.querySelectorAll('[data-s]')];
-for(let i=0;i<4;i++){click(steps()[i]);await sleep(500);console.log('Q1 step',i+1,'ring:',$('.ring')?.textContent.slice(0,60).trim(), $('.ring input')?.value||'')}
+for(let i=0;i<4;i++){click(steps()[i]);await sleep(500);console.log('Q1 step',i+1,'ring:',$('.ring')?.textContent.slice(0,60).trim(), $('.ring input')?.value||'','<'+($('#sheet').hidden?'home':$('#sheet h2').textContent)+'>')}
 $('#ans').value='12';click($('[data-check]'));console.log('Q1',$('.say')?.textContent);
 click($('nav [data-q="1"]'));click($('[data-p=Higher]'));
-const sel=async(v,x)=>{const e=d.getElementById('o-'+v);if(e.tagName==='SELECT')e.selectedIndex=x;else e.value=x;const b=stat();e.dispatchEvent(new w.Event('change',{bubbles:true}));await until(()=>stat()!==b,'change '+v);await sleep(300);console.log(v,x,stat())};
+const grp={conditionShockEffect:'For Effective DPS',enemyIsBoss:'Enemy Stats',conditionStationary:'General'};const cfgOpen=async n=>{if(!$('#sheet').hidden&&$('#sheet h2').textContent===n)return;click($('#t-config'));await sleep(500);click([...d.querySelectorAll('[data-cfg]')].find(x=>x.dataset.cfg===n))};
+const sel=async(v,x)=>{await cfgOpen(grp[v]);const e=d.getElementById('o-'+v);if(e.tagName==='SELECT')e.selectedIndex=x;else e.value=x;const b=stat();e.dispatchEvent(new w.Event('change',{bubbles:true}));await until(()=>stat()!==b,'change '+v);await sleep(300);console.log(v,x,stat())};
 await sel('enemyIsBoss',0);$('#ans').value='660,730';click($('[data-check]'));console.log('Q2',$('.say')?.textContent);
-const o=d.getElementById('o-enemyIsBoss');await sel('enemyIsBoss',[...o.options].findIndex(x=>/Pinnacle/.test(x.textContent)&&!/Uber/.test(x.textContent)));
+await cfgOpen('Enemy Stats');const o=d.getElementById('o-enemyIsBoss');await sel('enemyIsBoss',[...o.options].findIndex(x=>/Pinnacle/.test(x.textContent)&&!/Uber/.test(x.textContent)));
 await sel('conditionShockEffect','50');await sel('conditionShockEffect','12');await sel('conditionStationary','0');await sel('conditionStationary','1');
 
 const M=()=>d.body.dataset.mode,T=()=>$('#sheet').hidden?'(home)':$('#sheet h2').textContent+' <'+$('.back').textContent+'>',tl=()=>$('#tile').hidden?'(no tile)':$('#tile').textContent.slice(0,260);
 const eq=(a,b,n)=>console.log(a===b?'ok  ':'BAD ',n,a===b?'':JSON.stringify(a)+' wanted '+JSON.stringify(b));
 click($('nav [data-q="3"]'));click(steps()[3]);await sleep(600);click($('[data-gem="Arctic Armour"] .name'));await sleep(500);console.log('gem tile:',tl());click($('#tile [data-shut]'));eq($('#tile').hidden,true,'tile closes');
-click($('#t-items'));await sleep(400);click([...d.querySelectorAll('[data-item]')].find(x=>x.dataset.item.startsWith('Helmet')));await sleep(500);console.log('item tile:',tl());$('#tile').click();eq($('#tile').hidden,true,'tile closes on the ground');
-let b=stat();click([...d.querySelectorAll('[data-wear]')].find(x=>x.dataset.wear.startsWith('Helmet')));await until(()=>stat()!==b);await sleep(300);b=stat();click([...d.querySelectorAll('[data-wear]')].find(x=>x.dataset.wear.startsWith('Helmet')&&/Put/.test(x.textContent)));await until(()=>stat()!==b);console.log('on',stat());
-click($('nav [data-q="4"]'));await sleep(200);click(steps()[0]);await until(()=>/5,254/.test(stat()),'import');await sleep(900);click(steps()[2]);await sleep(700);b=stat();click($('[data-mods]'));await until(()=>stat()!==b);await sleep(400);console.log('mods off',stat());
+const gm=()=>[...d.querySelectorAll('[data-gem]')].find(x=>x.dataset.gem==='Arctic Armour');let b=stat();click(gm().querySelector('.tick'));await until(()=>stat()!==b,'gem off');await sleep(300);eq(T(),'Gloves <Skills>','the gem page stays after a tick');eq(gm().className.includes('off'),true,'the gem reads as off');b=stat();click(gm().querySelector('.tick'));await until(()=>stat()!==b,'gem on');await sleep(300);click($('[data-back]'));console.log([...d.querySelectorAll('[data-grp]')].map(x=>x.textContent).join(' | '));
+click($('#t-items'));await sleep(400);const it=()=>[...d.querySelectorAll('.t')].find(x=>x.textContent.startsWith('Helmet'));click(it());await sleep(500);console.log('item tile:',tl());$('#tile').click();eq($('#tile').hidden,true,'tile closes on the ground');
+click(it());await sleep(400);b=stat();click($('#tile footer button'));await until(()=>stat()!==b,'take off');await sleep(300);eq($('#tile').hidden,true,'tile closes on Take off');console.log(it().textContent,'|',$('#toast').textContent);b=stat();click(it());await until(()=>stat()!==b,'put back');await sleep(300);console.log('on',stat(),it().textContent);
+click($('nav [data-q="4"]'));await sleep(200);click(steps()[0]);await until(()=>/5,254/.test(stat()),'import');await sleep(900);click(steps()[2]);await sleep(900);console.log('mods page',T(),$('#body').textContent.trim());b=stat();click($('[data-mods]'));await until(()=>stat()!==b);await sleep(400);console.log('mods off',stat());
 click($('nav [data-q="0"]'));click($('#bar [data-mode=lesson]'));click($('[data-imp]'));await until(()=>/330,365/.test(stat()),'imp');await sleep(700);
 click($('nav [data-q="5"]'));const st=async i=>{click(steps()[i]);await sleep(700);console.log('Q6 step',i+1,M(),T(),'ring:',$('.ring')?.textContent)};
 await st(0);await st(1);await st(2);await st(3);console.log([...d.querySelectorAll('.from')].map(x=>x.textContent).join(' | '));
@@ -39,8 +41,8 @@ const open=async x=>{click([...d.querySelectorAll('[data-sec]')].find(y=>y.query
 await open('Skill Hit Damage');console.log([...d.querySelectorAll('.slim [data-kind]')].map(x=>x.textContent+x.getAttribute('aria-pressed')).join(' '));click([...d.querySelectorAll('.slim [data-kind]')].find(x=>x.textContent==='Lightning'));console.log([...d.querySelectorAll('.slim .line')].map(x=>x.textContent).join(' | '));
 click([...d.querySelectorAll('.slim .line')].find(x=>/^Skill Hit Damage/.test(x.textContent)));await sleep(400);console.log(T(),$('#body').textContent.slice(0,500));click($('[data-back]'));eq(!!$('.slim [aria-pressed=true]')&&$('.slim [aria-pressed=true]').textContent,'Lightning','the type stays after back');click($('[data-back]'));
 await open('Mana');click([...d.querySelectorAll('#body .line')].find(x=>/^Reservation Eff/.test(x.textContent)));await sleep(500);click($('[data-back]'));click($('[data-back]'));
-click($('#t-side'));await sleep(300);click([...d.querySelectorAll('button.stat')].find(x=>/^Crit Chance/.test(x.textContent)));await sleep(500);eq($('.back').textContent,'Side bar','back says Side bar');click($('[data-back]'));
-click($('#t-config'));await sleep(400);const hp=$('.help');click(hp);console.log('help:',tl());click($('#tile [data-shut]'));
+click($('#t-side'));await sleep(300);click([...d.querySelectorAll('#view .line')].find(x=>/^Crit Chance/.test(x.textContent)));await sleep(500);eq($('.back').textContent,'Side bar','back says Side bar');click($('[data-back]'));
+;click($('#t-config'));await sleep(500);const fq=$('#fq'),ff=x=>{fq.value=x;fq.dispatchEvent(new w.Event('input',{bubbles:true}));return $('#flist').textContent.slice(0,200)};console.log('shock =>',ff('shock'));console.log('zzz =>',ff('zzz'));ff('');console.log([...d.querySelectorAll('[data-cfg]')].map(x=>x.textContent).join(' | '));click([...d.querySelectorAll('[data-cfg]')].find(x=>x.dataset.cfg==='For Effective DPS'));eq(T(),'For Effective DPS <Config>','config page');click($('[data-back]'));click([...d.querySelectorAll('[data-cfg]')][0]);const hp=$('.help');click(hp);console.log('help:',tl());click($('#tile [data-shut]'));
 // every section and every number on both pages, looking for an error or an empty page
 click($('#t-calcs'));await sleep(500);let n=0,bad=[],odd=new Set;for(const k of [...d.querySelectorAll('[data-sec]')].map(x=>x.dataset.sec)){click([...d.querySelectorAll('#clist [data-sec]')].find(x=>x.dataset.sec===k));const c=$('#body').querySelectorAll('[data-why]').length;if(!$('#body .line'))bad.push(k+' is empty');for(let i=0;i<c;i++){const y=$('#body').querySelectorAll('[data-why]')[i],name=y.dataset.l;click(y);for(let z=0;z<60&&P0()===k;z++)await sleep(2);n++;const tx=$('#body').textContent;if(/undefined|NaN|\[object/.test(tx))bad.push(name+': '+tx.slice(0,200));$('#body').querySelectorAll('.say3').forEach(x=>odd.add(x.textContent));click($('[data-back]'))}click($('[data-back]'))}
 function P0(){return $('#body .hero .go')?'':k0()}function k0(){return [...d.querySelectorAll('#clist [data-sec]')].find(x=>x.querySelector('span').textContent===$('#sheet h2').textContent)?.dataset.sec}
