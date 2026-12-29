@@ -51,7 +51,15 @@
         "Weapon 2"
        ]
       ],
-      "say": "A magic shield from the vendor’s list. It has life and energy shield."
+      "say": "A magic shield. Its base type gives a chance to block. That holds more of her Effective Hit Pool than its line of life.",
+      "cause": {
+       "kind": "item",
+       "slot": "Weapon 2",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Shields/ShieldInt1.webp",
+       "source": "Vendor",
+       "base": "The vendor’s list in Lioneye’s Watch, after a new level. The ground drops such a shield too.",
+       "lines": "Its life came with the shield. She looks in the list for one line that she needs."
+      }
      },
      {
       "label": "Ground: belt and Ring 2",
@@ -66,7 +74,25 @@
         "Ring 2"
        ]
       ],
-      "say": "Two magic items with life. Ring 2 also has the Strength that Shield Charge needs."
+      "say": "Two magic items with life. Ring 2 also has the Strength that Shield Charge needs.",
+      "cause": [
+       {
+        "kind": "item",
+        "slot": "Belt",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Belts/Belt3.webp",
+        "source": "Drop",
+        "base": "A magic Leather Belt from the ground of The Upper Prison, in Act 1. Every Leather Belt gives life.",
+        "lines": "Its second line of life came with the drop, so she cannot plan it."
+       },
+       {
+        "kind": "item",
+        "slot": "Ring 2",
+        "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring2.webp",
+        "source": "Drop",
+        "base": "A magic Coral Ring from the ground of The Upper Prison, in Act 1. Every Coral Ring gives life.",
+        "lines": "Its Strength and its second line of life came with the drop."
+       }
+      ]
      },
      {
       "label": "Ground: the amulet",
@@ -77,7 +103,15 @@
         "Amulet"
        ]
       ],
-      "say": "Its base type gives Dexterity. A support gem of hers needs that."
+      "say": "Its base type gives Dexterity, and a support gem of hers needs that. Its life line gives the rest.",
+      "cause": {
+       "kind": "item",
+       "slot": "Amulet",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Amulets/Amulet4.webp",
+       "source": "Drop",
+       "base": "A magic Jade Amulet from the ground of The Upper Prison, in Act 1. Every Jade Amulet gives Dexterity.",
+       "lines": "Its life came with the drop. She takes it for the Dexterity, so any Jade Amulet works."
+      }
      },
      {
       "label": "Recipe: the Sapphire Ring",
@@ -88,7 +122,19 @@
         "Ring 1"
        ]
       ],
-      "say": "None of these four numbers moves. This ring has another task: the boss at the end of Act 1."
+      "say": "None of these four numbers moves. This ring has another task: the boss at the end of Act 1.",
+      "cause": {
+       "kind": "item",
+       "slot": "Ring 1",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring6.webp",
+       "key": "+25% to Cold Resistance",
+       "leaveOut": [
+        "maxHit.cold"
+       ],
+       "source": "Vendor recipe",
+       "base": "One Iron Ring and one blue skill gem to a vendor give this ring.",
+       "lines": "A normal item has only the line of its base type. So she can plan this line."
+      }
      }
     ]
    }
