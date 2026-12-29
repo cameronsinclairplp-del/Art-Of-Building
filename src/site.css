@@ -122,6 +122,8 @@ body { margin: 0; }
 .rank { grid-row: 1 / span 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--track); font-size: 14px; font-weight: 800; } .biggest .rank { background: var(--color-accent); color: var(--color-on-accent); }
 .pwhat { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .pwhat b { font-size: 17px; font-weight: 700; line-height: 1.3; } .pwhat small { font-size: 13px; color: var(--color-text-secondary); }
 .pwhat .chose { padding: 1px 10px; border-radius: 999px; background: var(--color-accent); color: var(--color-on-accent); font-weight: 800; }
+/* The own lines of a gem or an item that is one part of a card. */
+.plines { display: grid; gap: 3px; font-size: 14px; line-height: 1.35; }
 .moves { display: grid; gap: 8px; } .moves li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 0; align-items: start; font-size: 15px; line-height: 1.3; } .moves b { font-weight: 800; font-variant-numeric: tabular-nums; }
 .moves .track { grid-column: 1 / -1; height: 6px; } .moves .track i { background: var(--link); } .moves .nomove { display: block; color: var(--color-text-secondary); }
 .also { display: grid; gap: 3px; font-size: 14px; color: var(--color-text-secondary); }
@@ -137,7 +139,7 @@ body { margin: 0; }
   /* Four or five numbers: one short line for each, so that the pinned tiles leave room for the card. */
   .tiles.link.many { grid-template-columns: minmax(0, 1fr); gap: 4px; } .tiles.link.many .tile { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 2px 8px; padding: 5px 10px; min-height: 36px; border-radius: 10px; }
   .tiles.link.many .track { display: none; } .tiles.link.many .tile b { font-size: 16px; } .tiles.link.many .delta:not(.still) { min-width: 4.6em; text-align: right; } .tiles.link.many .cause { min-height: 24px; padding: 0 8px; } .many .cause::after { border-radius: 10px; }
-  .item { padding: 14px 12px; } .ihead img { width: 48px; height: 48px; } .ihead b { font-size: 18px; } .part { padding: 12px 10px; gap: 8px 10px; } .part > :is(.moves, .also) { grid-column: 1 / -1; } .rank { grid-row: 1; } }
+  .item { padding: 14px 12px; } .ihead img { width: 48px; height: 48px; } .ihead b { font-size: 18px; } .part { padding: 12px 10px; gap: 8px 10px; } .part > :is(.moves, .also, .plines) { grid-column: 1 / -1; } .plines { gap: 5px; } .rank { grid-row: 1; } }
 
 .sum { display: grid; gap: 10px; padding: 16px 18px; border-radius: 18px; background: light-dark(#F5F5F8, #26262A); }
 .sum.lit { position: relative; box-shadow: inset 0 0 0 2px var(--link); } .sum:has(.cause) { position: relative; } .sumline > span { display: flex; align-items: start; } .sumline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 600; color: var(--color-text-secondary); } .sumline b { font-size: 30px; letter-spacing: -.025em; font-weight: 800; color: var(--color-text-primary); }
