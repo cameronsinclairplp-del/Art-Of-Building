@@ -2,7 +2,7 @@
 // {"kind": "swap", "slot": "Belt", "picture": "https://…", "old": "https://…"}. picture is the new item, and old the item that leaves. "source", "base" and "lines" are about the new item, as in the kind "item".
 // An option that changes a belt and its jewels has one cause for each of them. Gold lesson: S3.7.
 import {PICTURE, alsoOf, full, inOrder} from './common.js';
-import {KIND, UNREAD, changes, gainsOf, headOf, partsOf, schema as item, texts} from './item.js';
+import {KIND, UNREAD, changes, fromZero, gainsOf, headOf, partsOf, schema as item, texts} from './item.js';
 
 export const schema = {...item, properties: {...item.properties, old: PICTURE}};
 export {texts};
@@ -30,6 +30,6 @@ export function card(cause, reading, ctx) {
   const parts = inOrder([...comes, ...leaves, ...both]).map(({kind: _, ...p}) => p);
   return {...headOf(it, cause), ...(cause.source ? {tag: cause.source} : {}), from: old ? headOf(old, {picture: cause.old}) : {name: 'An empty slot'},
     title: 'What comes, and what leaves', lead: 'The part with the biggest change comes first. Press “Why?” on a number to see only its parts.', parts,
-    note: 'PoB took each part off alone: the old item before the swap, and the new one after it. A bar is a share of the number before the swap. So the parts do not add up exactly to the whole change.',
+    note: `PoB took each part off alone: the old item before the swap, and the new one after it. A bar is a share of the number before the swap.${fromZero(ctx.tiles, now, full(now, it.now))} So the parts do not add up exactly to the whole change.`,
     ...(cause.source ? {where: [['Its base type', cause.base], ['Its lines', cause.lines]]} : {})};
 }

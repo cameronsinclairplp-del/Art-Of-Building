@@ -10,9 +10,10 @@ import {Causes, cardsNow, moved, signed} from './Cause';
 import type {Diagram as D, Minion, Sheet} from './types';
 import {Rich} from './ui';
 
-const pct = (now: number, was: number) => (was ? (now / was - 1) * 100 : 0);
+/** In per cent, with two digits, as shared/cause/common.js has it. So a tile and its card round to the same number. */
+const pct = (now: number, was: number) => (was ? Math.round((now / was - 1) * 1e4) / 100 : 0);
 /** How far a number moved, with an arrow, so that colour is not the only sign. */
-const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); if (p >= 1000 && than === ' from the start') return <span className="delta">▲ {Math.round(now / was)} times the start</span>; return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}<span className="than">{than}</span></span> : <span className="delta still">no change<span className="than">{than}</span></span>; };
+const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string}) => { const p = pct(now, was); if (p >= 1000 && than === ' from the start') return <span className="delta">▲ {Math.round(now / was)} times<span className="than"> the start</span></span>; if (!was && now) return <span className="delta">{now > 0 ? '▲' : '▼'} from 0<span className="than">{than === ' from the start' ? ' at the start' : than}</span></span>; return moved(p) ? <span className="delta">{p > 0 ? '▲' : '▼'} {signed(p)}<span className="than">{than}</span></span> : <span className="delta still">no change<span className="than">{than}</span></span>; };
 
 /** link: the diagram shows the cause of its numbers on a card. Each tile then has a colour of its own, and “Why?” marks the parts that move its number. */
 type Link = {on: boolean; focus: number; pick: (i: number) => void};
@@ -22,7 +23,7 @@ function Tiles({d, at, before, from = 0, link}: {d: D; at: string; before: strin
     if (i < from) return null;
     const v = d.states[at].v[i], was = d.states[before].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
     return <div className={`tile${link ? ` l${i}` : ''}${link?.focus === i ? ' lit' : ''}`} key={i}><span>{link ? <><i className="dot" /><span><Rich>{s.label}</Rich></span></> : <Rich>{s.label}</Rich>}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={was} than={d.compare === 'last' ? ' with your last move' : ' from the start'} />
-      {link?.on && moved(pct(v, was)) && <Why link={link} i={i} label={s.label} />}</div>;
+      {link?.on && (was ? moved(pct(v, was)) : v !== was) && <Why link={link} i={i} label={s.label} />}</div>;
   })}</div>;
 }
 

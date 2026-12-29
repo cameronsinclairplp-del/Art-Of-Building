@@ -47,7 +47,7 @@ export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: stri
         <span className="rank">{i + 1}</span>
         <div className="pwhat">{p.picture && <img src={p.picture} alt="" width={32} height={32} />}<b>{p.text}</b>{p.sub && <small><Rich>{p.sub}</Rich></small>}{p.chosen && <small className="chose">{p.chosen}</small>}</div>
         {!!p.lines?.length && <ul className="plines">{p.lines.map(t => <li key={t}><Rich>{t}</Rich></li>)}</ul>}
-        <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
+        <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{card.plain ? signed(x).slice(1) : signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
           {!moves.length && p.tone !== 'absent' && <li className="nomove">It moves none of the numbers above.</li>}</ul>
         {(p.also.length > 0 || !!p.notes?.length || !!p.gives) && <ul className="also">{p.also.map(a => <li key={a.label}><Rich>{`${a.label}: ${amount(a, a.from)} to ${amount(a, a.to)}${a.need ? `. Her gems and items need ${a.need}.` : ''}`}</Rich></li>)}
           {p.gives && <li className="gives"><span>{p.gives.title}</span><ul>{p.gives.rows.map(g => <li key={g.label}><Rich>{`${g.label}: ${amount(g, g.value)}`}</Rich></li>)}</ul>

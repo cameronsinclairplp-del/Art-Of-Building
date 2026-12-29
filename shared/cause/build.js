@@ -56,7 +56,7 @@ function pointParts(tree, tiles) {
 export function card(cause, reading, ctx) {
   const r = reading.card, {tiles} = ctx, picture = cause.picture ? {picture: cause.picture} : {};
   if (aboutTree(tiles)) return {name: `Level ${r.oldLevel} to level ${r.level}`, ...picture, facts: `Her passive tree: ${many(r.tree.came.count, 'new point')}, ${r.tree.left.count ? `and ${many(r.tree.left.count, 'point')} gone` : 'and no point leaves'}`,
-    title: 'Which points come, and which leave', lead: 'A bar is the share of all points that come, or of all points that leave.', parts: inOrder(pointParts(r.tree, tiles)), note: 'The names are the ones of PoB. A number behind a name counts the points with that name.'};
+    title: 'Which points come, and which leave', plain: true, lead: 'A bar is the share of all points that come, or of all points that leave.', parts: inOrder(pointParts(r.tree, tiles)), note: 'The names are the ones of PoB. A number behind a name counts the points with that name.'};
   known(tiles, r.now);
   const same = [], parts = [], pictures = cause.pictures || {}, seen = new Set();
   for (const p of r.parts) {

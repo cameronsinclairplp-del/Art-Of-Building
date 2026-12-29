@@ -15,8 +15,10 @@ export const run = (cause, {others, on}) => [...others, ...on, ['card', 'item', 
 export const KIND = {base: 'Base type', enchant: 'Enchantment', implicit: 'Implicit modifier: it comes with the base type', added: 'Implicit modifier: not from its base type', prefix: 'Prefix', suffix: 'Suffix', bench: 'Crafting bench', modifier: 'Modifier'};
 const DEFENCES = [['Armour', 'Armour'], ['Evasion', 'Evasion Rating'], ['EnergyShield', 'Energy Shield'], ['Ward', 'Ward'], ['BlockChance', 'Chance to Block', '%']];
 /** A thing that comes on: what a part of it gives, as a share of the number before the thing came. That is the number of the start, so the bar compares with the change on the tile.
- * was: that number. A number that starts at zero has no share, so its share is of the number with the thing. */
-export const gainsOf = (tiles, was, now, without) => tiles.map(t => { const of = Math.abs(tile(t, was) || tile(t, now)); return of ? Math.round((tile(t, now) - tile(t, without)) / of * 1e4) / 100 : 0; });
+ * was: that number. A number that starts at zero has no share, so its share is of the number with the whole thing: all, or now when all is not there. */
+export const gainsOf = (tiles, was, now, without, all = now) => tiles.map(t => { const of = Math.abs(tile(t, was) || tile(t, all)); return of ? Math.round((tile(t, now) - tile(t, without)) / of * 1e4) / 100 : 0; });
+/** What a note adds when a tile was at zero before the thing came. */
+export const fromZero = (tiles, was, now) => tiles.some(t => !tile(t, was) && tile(t, now)) ? ' A number that was zero before has no share, so its bar is a share of the new number.' : '';
 /** Is the thing of a control on at this position, and off at the start? Then its card shows a gain. A switch has one card for both positions, and it shows the thing with the switch on. */
 export const comesOn = ({control, option}) => (control.kind === 'switch' ? 1 : option) !== (control.start || 0);
 /** The changes among the steps of a lesson. The other steps only read a number, and a card that makes the changes itself has no use for them. */
@@ -28,7 +30,7 @@ export const UNREAD = 'PoB cannot read this line, so it is in none of its number
 export function partsOf(it, ctx, key) {
   const {tiles, was, more = () => ({})} = ctx;
   known(tiles, it.now);
-  const parts = it.lines.map(l => { const without = full(it.now, l.without), now = full(it.now, l.with), p = {text: l.text, sub: KIND[l.kind === 'added' && !ctx.unread ? 'implicit' : l.kind], ...(key === l.text ? {chosen: 'She chose this line'} : {}), d: was ? gainsOf(tiles, was, now, without) : movesOf(tiles, now, without),
+  const parts = it.lines.map(l => { const without = full(it.now, l.without), now = full(it.now, l.with), p = {text: l.text, sub: KIND[l.kind === 'added' && !ctx.unread ? 'implicit' : l.kind], ...(key === l.text ? {chosen: 'She chose this line'} : {}), d: was ? gainsOf(tiles, was, now, without, it.now) : movesOf(tiles, now, without),
       also: was ? alsoOf(without, now, ctx, l.text) : alsoOf(now, without, ctx, l.text), ...(ctx.unread && l.unread ? {notes: [UNREAD]} : {})}; return {...p, ...more(l, p)}; });
   if (key && !parts.some(p => p.chosen)) throw new Error(`the item in this slot has no line "${key}". Its lines are: ${it.lines.map(l => l.text).join(' / ')}`);
   // What the base type gives without any modifier: its defences and its sockets. A ring has neither, so it has no such part.
@@ -37,7 +39,7 @@ export function partsOf(it, ctx, key) {
   // An Abyssal Socket is a line of its item, so it is not a socket of the base type.
   const sockets = /[^A ]/.test(it.sockets || '') ? it.sockets : '';
   const bare = full(it.now, it.bare), off = full(it.now, it.off), def = it.bareDefence || {}, share = t => { const n = tile(t, it.now); return n ? Math.round((tile(t, off) - tile(t, bare)) / n * 1e4) / 100 : 0; },
-    d = was ? gainsOf(tiles, was, bare, off) : tiles.map(share);
+    d = was ? gainsOf(tiles, was, bare, off, it.now) : tiles.map(share);
   const facts = [...DEFENCES.filter(([k]) => def[k]).map(([k, name, unit = '']) => `${name} ${show(def[k])}${unit}`), ...(sockets ? [`Sockets ${sockets}`] : [])], gives = givesOf(bare, off);
   const base = {text: it.base, sub: `${KIND.base}${facts.length ? `: ${facts.join(', ')}` : ''}`, d, also: [],
     ...(gives.length ? {gives: {title: 'For her, this base type gives:', rows: gives, foot: 'These are her numbers, so they can differ from the text of the item.'}} : {}),

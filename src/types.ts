@@ -13,7 +13,7 @@ export type CauseRow = {label: string; unit?: string; digits?: number; signed?: 
 export type CausePart = {text: string; sub?: string; lines?: string[]; picture?: string; chosen?: string; tone?: 'new' | 'gone' | 'absent'; d: number[]; also: (CauseRow & {from: number; to: number; need?: number})[];
   gives?: {title: string; rows: (CauseRow & {value: number})[]; foot?: string}; notes?: string[]};
 /** The card of one cause: the thing that a control changes, part by part. The part with the biggest move comes first. shared/cause/ makes it, with one file for each kind. facts can hold one word button: "Rare Bone Circlet, [[item level]] 45". from: the thing that this one takes the place of. pick: the text of its small button, when more than one card has the same name. */
-export type CauseCard = {kind: string; name: string; picture?: string; facts?: string; needs?: string; from?: {name: string; picture?: string; facts?: string}; pick?: string; tag?: string; title: string; lead: string; parts: CausePart[]; note: string; where?: [string, string][]};
+export type CauseCard = {kind: string; name: string; picture?: string; facts?: string; needs?: string; from?: {name: string; picture?: string; facts?: string}; pick?: string; tag?: string; title: string; lead: string; parts: CausePart[]; note: string; /** The bars are shares, so they have no plus. */ plain?: boolean; where?: [string, string][]};
 export type Diagram = {
   view: 'tiles' | 'sum' | 'sheet' | 'pool' | 'circle'; compare: 'start' | 'last'; title: string; intro: string; alt: string; start: string;
   controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string; picture?: string; /** How many cards this option has. */ causes?: number}[]}[];
