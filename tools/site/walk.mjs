@@ -43,6 +43,8 @@ async function causes(page, d, n, i, say, see) {
     await why.nth(k).click(); if (!await view.locator(`.part:not(.pale) .moves .l${t}`).count()) say(`“Why?” on “${name}” finds no part with a bar`);
     await why.nth(k).click();
   }
+  // A long card shows its six largest parts first. The button shows the others.
+  const more = view.locator('.more'); if (await more.count()) { const few = await view.locator('.item .part').count(); await see(`02-short-${n + 1}-${i + 1}`); await more.click(); const each = await view.locator('.item .part').count(), said = Number(/\d+/.exec(await more.textContent())[0]); if (each !== few + said) say(`the button for the smaller parts says ${said}, and ${each - few} more show`); }
   // Each small button opens its card. The bright card and the last control go together again after that.
   const picks = view.locator('.picks button'); for (let k = 0; k < await picks.count(); k++) { await picks.nth(k).click(); if (await picks.nth(k).getAttribute('aria-pressed') !== 'true') say(`the small button ${k + 1} does not open its card`); }
   if (await view.locator('.item .part').count()) await see(`02-card-${n + 1}-${i + 1}`);
