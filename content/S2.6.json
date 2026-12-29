@@ -47,15 +47,19 @@
         1
        ]
       ],
-      "say": "She got the gem today. One weapon is weak, and the limit is low too."
+      "say": "She got the gem today. The lower limit costs all weapons the most. For one weapon, the lost Physical Damage counts most."
      },
      {
       "label": "Yes: gem level 16",
       "build": "builds/ssf/ssf-80.xml",
       "do": [],
-      "say": "The gem got its levels while she played with Absolution."
+      "say": "The gem got its levels while she played with Absolution. The higher limit gives all weapons the most."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "gem",
+     "gem": "Animate Weapon of Ranged Arms"
+    }
    },
    {
     "kind": "switch",
@@ -86,14 +90,23 @@
         1
        ]
       ],
-      "say": "Four support gems at gem level 1. They change the damage of one weapon. The limit stays."
+      "say": "Four support gems at gem level 1. Added Chaos Damage costs one weapon the most. The limit stays."
      },
      {
       "label": "Yes: all have their levels",
       "do": [],
-      "say": "The support gems got their levels at the same time."
+      "say": "The support gems got their levels at the same time. Added Chaos Damage gives the most of the four."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "gem",
+     "gem": [
+      "Chance to Poison",
+      "Added Chaos Damage",
+      "Minion Damage",
+      "Void Manipulation"
+     ]
+    }
    },
    {
     "kind": "switch",
@@ -116,14 +129,19 @@
         ""
        ]
       ],
-      "say": "A white Convening Wand is easy to find. Its lines need many orbs, so she saves her orbs in the story."
+      "say": "Both lines are gone, and each weapon deals less. A white Convening Wand is easy to find. Its lines need many orbs, so she saves her orbs in the story."
      },
      {
       "label": "Yes: two lines",
       "do": [],
-      "say": "More minion damage, and more attack speed. Orbs of Alteration and a Regal Orb gave them."
+      "say": "The minion damage gives a little more than the attack speed. Orbs of Alteration and a Regal Orb gave her both lines."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "line",
+     "slot": "Weapon 1",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/ConvokingWand.webp"
+    }
    }
   ],
   "show": [
@@ -592,6 +610,11 @@
    "name": "Frostbite",
    "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/FrostBite.webp",
    "alt": "The curse Frostbite"
+  },
+  {
+   "name": "Added Chaos Damage",
+   "src": "https://cdn.poedb.tw/image/Art/2DItems/Gems/Support/AddedChaosDamage.webp",
+   "alt": "The support gem Added Chaos Damage"
   }
  ]
 }
