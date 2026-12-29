@@ -40,4 +40,7 @@ When the user asks for a repair instead of the next step, any model may do it. M
 - `npm run answers`: works out every answer in the engine, and writes marking/ and docs/config-coverage.md
 - `npm run check`: the gate for every lesson. It must print LESSONS READY
 - `npm run build`, then `npm run walk -- 0.0 C1`: does lessons and case studies in a browser as the learner, and `T1` does the check of topic 1. It must print WALK READY. `SHOTS=folder` saves pictures
+- `PHONE=1 npm run walk -- 1.5`: does lessons with the phone panel, at 390 by 844 with touch (every lesson of src/phone/ready.json without a name). It must print WALK READY. `PLACES=1` prints where each "Show me" goes, `FAST=1` leaves out the scroll test
+- `node tools/phone/check.mjs`: every run of marking/ in the phone engine. It must print PHONE ENGINE READY. It keeps each result, so only the first time is long
+- `node tools/phone/tab.mjs calcs`: the test of one tab of the phone panel. It must print TAB READY
 - `npm run dev`, `npm run build`

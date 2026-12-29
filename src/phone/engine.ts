@@ -1,0 +1,89 @@
+// The page's side of the engine. It starts the worker, sends the calls, and keeps what PoB answered until the build changes.
+import {useEffect, useState, useSyncExternalStore} from 'react';
+import pack from '../made/phone.json';
+import {loadBuild} from '../course';
+import {setPanel} from './panel';
+
+export type Strip = {label: string; text: string; now: number; was: number; wasText: string};
+export type Side = {rows: [string?, string?, number?][]; strip: Strip[]; level: number; class: string; skill: string};
+export type Engine = {phase: 'off' | 'loading' | 'starting' | 'ready' | 'dead'; part: number; why: string; turn: number; busy: boolean; side: Side | null; build: string | null; crashed: number};
+type Args = unknown[];
+
+const CRASH = 'aob-panel-start', BUILDS = 4, at = `${import.meta.env.BASE_URL}phone/`;
+const unfinished = () => { try { return Number(localStorage.getItem(CRASH)) || 0; } catch { return 0; } };
+const count = (n: number) => { try { if (n) localStorage.setItem(CRASH, String(n)); else localStorage.removeItem(CRASH); } catch { /* A private window can refuse. */ } };
+
+let state: Engine = {phase: 'off', part: 0, why: '', turn: 0, busy: false, side: null, build: null, crashed: unfinished()};
+const heard = new Set<() => void>();
+export const engine = () => state;
+function put(x: Partial<Engine>) { state = {...state, ...x}; heard.forEach(f => f()); }
+export const useEngine = () => useSyncExternalStore(f => { heard.add(f); return () => heard.delete(f); }, engine);
+
+let worker: Worker | null = null, nth = 0, builds = 0, going: Promise<void> | null = null;
+/** The changes since the last import, so that a new worker can make them again. */
+let log: [string, Args][] = [];
+const wait = new Map<number, [(x: never) => void, (e: Error) => void]>();
+class Broken extends Error {}
+
+function send<T>(name: string, args: Args): Promise<T> {
+  return new Promise((ok, no) => { if (!worker) return no(new Error('The engine is not running.')); wait.set(++nth, [ok, no]); worker.postMessage({id: nth, name, args}); });
+}
+function end(why: string) { worker?.terminate(); worker = null; const left = [...wait.values()]; wait.clear(); left.forEach(([, no]) => no(new Broken(why))); }
+
+function boot(): Promise<void> {
+  end('The engine starts again.'); builds = 0; put({phase: 'loading', part: 0, why: ''}); count(unfinished() + 1);
+  worker = new Worker(at + pack.worker.file);
+  worker.onerror = e => { const why = e.message || 'the worker stopped'; end(why); put({phase: 'dead', why}); };
+  worker.onmessage = ({data: m}) => {
+    if (m.kind === 'progress') put({part: m.part, phase: m.part < 1 ? 'loading' : 'starting'});
+    else if (m.kind === 'note') console.warn('PoB: ' + m.s);
+    else if (m.kind === 'answer') { const w = wait.get(m.id); if (!w) return; wait.delete(m.id); if (m.error) w[1](m.broken ? new Broken(m.error) : new Error(m.error)); else w[0](m.ok as never); }
+  };
+  return send('start', [pack]).then(() => { count(0); put({crashed: 0}); }, e => { put({phase: 'dead', why: String(e.message)}); throw e; });
+}
+async function open(name: string) {
+  const code = await loadBuild(name);
+  if (!worker || ++builds > BUILDS) { await boot(); builds = 1; }
+  return send<Side>('load', [code]);
+}
+/** One job after the other: a start, an import or a change. */
+let line: Promise<unknown> = Promise.resolve();
+const inLine = <T,>(f: () => Promise<T>) => { const r = line.then(f); line = r.catch(() => {}); return r; };
+const fresh = (side: Side) => { cache.clear(); put({side, turn: state.turn + 1, phase: 'ready', busy: false}); setPanel({ready: true, build: state.build, changed: log.some(([n]) => n !== 'pick')}); };
+
+/** Opens a build of the course. It starts the engine first when that is needed. */
+export const load = (name: string) => inLine(async () => {
+  put({busy: true});
+  try { const side = await open(name); log = []; last.clear(); state = {...state, build: name}; fresh(side); } catch (e) { put({busy: false, ...(e instanceof Broken || state.phase !== 'ready' ? {phase: 'dead', why: String((e as Error).message)} : {})}); throw e; }
+});
+/** The worker is gone or out of memory: start a new one, open the build and make the changes again. */
+const revive = () => going ??= (async () => { try { const b = state.build; if (!b) return; end('The engine starts again.'); let side = await open(b); for (const [n, a] of log) side = await send<Side>(n, a); fresh(side); } catch (e) { put({phase: 'dead', why: String((e as Error).message)}); } finally { going = null; } })();
+
+/** Reads something from PoB. It changes nothing in the build. */
+export async function ask<T>(name: string, ...args: Args): Promise<T> {
+  const key = JSON.stringify([name, args]), had = cache.get(key); if (had) return had as Promise<T>;
+  const p = send<T>(name, args); cache.set(key, p);
+  try { const x = await p; last.set(key, x); return x; } catch (e) { cache.delete(key); if (e instanceof Broken && worker && state.phase === 'ready') void inLine(revive); throw e; }
+}
+/** Changes the build. Every change gives the new side bar back. */
+export const act = (name: string, ...args: Args) => inLine(async () => {
+  put({busy: true});
+  try { const side = await send<Side>(name, args); log.push([name, args]); fresh(side); } catch (e) { put({busy: false}); if (e instanceof Broken) await revive(); throw e; }
+});
+export const restart = () => state.build ? inLine(revive) : Promise.resolve();
+
+const cache = new Map<string, Promise<unknown>>(), last = new Map<string, unknown>();
+/** What PoB answers, and again after each change. The old answer stays until the new one is there, so that no page jumps. */
+export function useAsk<T>(name: string, ...args: Args): {data?: T; error?: string} {
+  const {turn, phase} = useEngine(), key = JSON.stringify([name, args]), [got, set] = useState<{key: string; turn: number; data?: T; error?: string}>();
+  useEffect(() => { if (phase !== 'ready') return; let on = true; ask<T>(name, ...args).then(data => on && set({key, turn, data}), e => on && set({key, turn, error: String(e.message)})); return () => { on = false; }; }, [key, turn, phase]);
+  if (got?.key === key && (got.turn === turn || !last.has(key))) return got;
+  return {data: last.get(key) as T | undefined};
+}
+
+// A phone can stop the worker while the page is in the background. Ask it for a sign of life when the page returns.
+addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || state.phase !== 'ready' || state.busy) return;
+  const no = setTimeout(() => { if (state.phase === 'ready' && !state.busy) void inLine(revive); }, 6000);
+  send('ping', []).then(() => clearTimeout(no), () => {});
+});

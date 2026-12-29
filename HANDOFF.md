@@ -35,7 +35,7 @@ Step 30: the phone version. The session goes on through steps 31 to 36 while it 
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 29 are done. Step 30: items 1 to 3 are done (the pack in dist/phone/, tools/phone/check.mjs, and the worker with its bridge in src/phone/). Next is item 4, the panel. The full run of check.mjs is not finished: it must run once more in the session and fill tools/phone/known.json with the six known runs.
+Steps 1 to 29 are done. Step 30: items 1 to 5 are done. Next is item 6 (tab.mjs for all five tabs), then the check, the review and LIVE.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.

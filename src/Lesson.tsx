@@ -12,7 +12,8 @@ import {answerOf, get, saveCodes, set, setAnswer, useStore, type Answer} from '.
 import {allCases, course, homeOf, isDone, loadBuild, loadLesson, topicName} from './course';
 import {markBlock, stuckBlock} from './copy';
 import {Band, Copy, Pictures, Rich, Steps, Words} from './ui';
-import {Again, Ask, Checked, Task} from './Question';
+import {Again, Ask, Checked, PanelCard, Task} from './Question';
+import {isReady, useAnswerBox, useOnPhone} from './phone/panel';
 import {Stuck} from './Stuck';
 import {Diagram} from './Diagram';
 
@@ -37,12 +38,13 @@ function WarmUp({w}: {w: Warm}) {
     const next = {...a, ...x}; setA(next);
     if (next.mark && !a.mark) set(s => ({warm: {...s.warm, [w.key]: {when: Date.now(), mark: next.mark!}}}));
   };
-  return <><Pictures all={w.pictures} text={versionText(w.v)} /><div className="ask two"><Ask ask={w.v.ask} about={w.v.about} /><Task v={{...w.v, code: w.code}} code={w.code} /><Checked v={w.v} a={a} save={save} /></div></>;
+  return <><Pictures all={w.pictures} text={versionText(w.v)} /><div className="ask two"><Ask ask={w.v.ask} about={w.v.about} /><Task v={{...w.v, code: w.code}} code={w.code} lesson={w.from} title="Warm-up" /><Checked v={w.v} a={a} save={save} /></div></>;
 }
 
 function Written({l, i}: {l: L; i: number}) {
   const q = l.questions[i], v = q.versions[0], a = answerOf(l.id, i), s = useStore();
-  return <div className={v.steps.length ? 'ask two' : 'ask'}><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} /><Card>
+  useAnswerBox((label, value) => { const t = a.text?.trimEnd(); setAnswer(l.id, i, {text: `${t ? t + '\n' : ''}${label}: ${value}`}); return `In your answer: ${label} ${value}`; });
+  return <div className={v.steps.length ? 'ask two' : 'ask'}><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} lesson={l.id} title={`Question ${i + 1}`} /><Card data-answer="">
     <Again ask={v.ask} />
     <TextArea label="Your answer" description="Claude marks this answer at the end of the lesson. Give your reason." value={a.text ?? ''} onChange={text => setAnswer(l.id, i, {text})} rows={5} width="100%" />
     {q.guide && <div className="guide"><TextInput label={`One line for ${isSsf(l.id) ? 'My SSF plan' : 'My build guide'}`} description={q.guide} isOptional value={s.guide[l.id] ?? ''} onChange={t => set(x => ({guide: {...x.guide, [l.id]: t}}))} width="100%" /></div>}
@@ -72,14 +74,20 @@ function Marking({l}: {l: L}) {
   </Card>;
 }
 
+/** The practice build. The panel opens it with one tap, so it needs only the steps after the import. */
+function OpenBuild({l}: {l: L}) {
+  const phone = useOnPhone(), see = <dl className="see">{l.build.see.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>, after = l.build.steps.findIndex(t => /click Import\.$/.test(t)) + 1;
+  if (phone && isReady(l.id) && after) return <PanelCard job={{key: `${l.id} build`, title: 'The practice build', steps: l.build.steps.slice(after), code: l.build.code, last: 'Done'}}>{see}</PanelCard>;
+  return <Card><Copy label="Copy build code" variant="primary" text={() => loadBuild(l.build.code)} /><Steps steps={l.build.steps} />{see}</Card>;
+}
+
 function Screen({l, n, warm}: {l: L; n: number; warm: Warm | null}) {
   if (n === 0) return warm ? <WarmUp w={warm} /> : null;
   if (n === 1) return <Card><div className="idea">{l.idea.more.map((t, i) => <p key={i}><Rich>{t}</Rich></p>)}</div></Card>;
   if (n === 2) return <Diagram d={l.diagram} />;
   if (n === 3) return <Card><Steps steps={l.example.lines} /><p className="told box"><Rich>{l.example.result}</Rich></p></Card>;
-  if (n === 4) return <Card><Copy label="Copy build code" variant="primary" text={() => loadBuild(l.build.code)} /><Steps steps={l.build.steps} />
-    <dl className="see">{l.build.see.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></Card>;
-  if (n === 5 || n === 6) { const v = l.questions[n - 5].versions[0]; return <div className="ask two"><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} /><Checked v={v} a={answerOf(l.id, n - 5)} save={a => setAnswer(l.id, n - 5, a)} /></div>; }
+  if (n === 4) return <OpenBuild l={l} />;
+  if (n === 5 || n === 6) { const v = l.questions[n - 5].versions[0]; return <div className="ask two"><Ask ask={v.ask} about={v.about} /><Task v={v} code={l.build.code} lesson={l.id} title={`Question ${n - 4}`} /><Checked v={v} a={answerOf(l.id, n - 5)} save={a => setAnswer(l.id, n - 5, a)} /></div>; }
   if (n <= 9) return <Written l={l} i={n - 5} />;
   if (n === 10) return <Marking l={l} />;
   return <Card><Heading level={2}>Your task</Heading><p className="gap"><Rich>{l.game.task}</Rich></p><Heading level={2}>The rule</Heading><p className="told box"><Rich>{l.game.rule}</Rich></p><p className="mut">This task has no score. You can skip it.</p></Card>;

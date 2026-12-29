@@ -1,6 +1,7 @@
 // npm run walk: opens the built site in a browser and does lessons as the learner, in light and in dark at 1280 pixels.
 // npm run walk -- 0.0 3.2 C1 T1  only these lessons, case studies and topic checks (all live ones without it). The SSF section has S1.1, SC1 and TS1.
 // SITE=https://cameronsinclairplp-del.github.io/Art-Of-Building/ npm run walk     the live site
+// PHONE=1 npm run walk -- 1.5  the phone panel at 390 by 844 with touch, in every lesson of src/phone/ready.json: tools/phone/walk.mjs
 // SHOTS=folder saves a screenshot of every screen. It needs the browser of a cloud session, so GitHub does not run it.
 import {createRequire} from 'node:module';
 import {execSync} from 'node:child_process';
@@ -8,6 +9,7 @@ import {mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {isSsf} from '../../shared/lesson.js';
 import {ROOT, json, allTopics, allCases} from './files.mjs';
+import {look} from './look.mjs';
 
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire(join(execSync('npm root -g').toString().trim(), 'x.js'))('playwright'); }
 let server, SITE = process.env.SITE;
@@ -19,34 +21,6 @@ const browser = await pw.chromium.launch({proxy});
 // Every window shares one clipboard, so only one window at a time may copy and read.
 let turn = Promise.resolve(); const alone = f => { const r = turn.then(f); turn = r.catch(() => {}); return r; };
 let bad = 0; const problem = t => { bad++; console.log('PROBLEM ' + t); };
-
-// Runs in the page: text contrast, text outside its box, things on top of each other, and pictures that did not load.
-const look = async () => {
-  await document.fonts.ready;
-  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 8000); })));
-  const out = [], cv = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
-  const rgb = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
-  const lum = c => c.slice(0, 3).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), boxes = [];
-  while (walker.nextNode()) {
-    const n = walker.currentNode, e = n.parentElement; if (!n.data.trim() || !e.checkVisibility({opacityProperty: true, visibilityProperty: true}) || e.closest('[disabled],[aria-disabled=true],script,style')) continue;
-    const range = document.createRange(); range.selectNodeContents(n); const r = range.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || e.getBoundingClientRect().width < 2) continue;
-    const layers = []; for (let p = e; p; p = p.parentElement) { const b = rgb(getComputedStyle(p).backgroundColor); if (b[3] > 0) { layers.push(b); if (b[3] > .99) break; } }
-    let bg = [255, 255, 255]; for (const l of layers.reverse()) bg = bg.map((v, i) => v * (1 - l[3]) + l[i] * l[3]);
-    const f = rgb(getComputedStyle(e).color), fg = bg.map((v, i) => v * (1 - f[3]) + f[i] * f[3]), [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x), ratio = (a + .05) / (b + .05);
-    if (ratio < 4.5) out.push(`contrast ${ratio.toFixed(1)} on "${n.data.trim().slice(0, 40)}"`);
-    if (r.right > innerWidth + 1 || r.left < -1) out.push(`text outside the page: "${n.data.trim().slice(0, 40)}"`);
-    boxes.push([r, n.data.trim().slice(0, 30), e]);
-  }
-  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-    const [a, s, x] = boxes[i], [b, t, y] = boxes[j]; if (x.contains(y) || y.contains(x) || x.parentElement === y.parentElement && getComputedStyle(x).display === 'inline') continue;
-    if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 5) out.push(`"${s}" lies on "${t}"`);
-  }
-  for (const b of document.querySelectorAll('button, input, textarea')) { const c = b.closest('.astryx-card'); if (c && b.checkVisibility() && b.getBoundingClientRect().right > c.getBoundingClientRect().right - 8) out.push(`a control runs out of its card: "${b.textContent.slice(0, 40)}"`); }
-  for (const i of document.images) if (!i.naturalWidth) out.push('a picture did not load: ' + i.src);
-  document.querySelectorAll('.nopic').forEach(i => out.push('a picture did not load: ' + i.getAttribute('aria-label')));
-  return [...new Set(out)];
-};
 
 // The first word button of a page: a click opens the meaning of the Glossary, and a second click closes it. Then the same with the keyboard.
 async function tryWord(page, say, see) {
@@ -257,6 +231,10 @@ async function check(t, scheme) {
   await ctx.close();
 }
 
+if (process.env.PHONE) {
+  const {phone} = await import('../phone/walk.mjs'), n = await phone({browser, SITE, shots, problem, ids});
+  await browser.close(); await server?.close(); console.log(bad ? `${bad} PROBLEMS` : `WALK READY: ${n} lesson${n === 1 ? '' : 's'} with the phone panel at ${SITE}`); process.exit(bad ? 1 : 0);
+}
 const checks = allTopics(map).filter(t => t.check && (!ids.length || ids.includes(`T${t.id}`)));
 const jobs = [() => pages('light'), () => pages('dark'), () => starter('light'), () => starter('dark'), ...studies.flatMap(id => ['light', 'dark'].map(s => () => study(id, s))), ...checks.flatMap(t => ['light', 'dark'].map(s => () => check(t, s))), ...live.flatMap(id => ['light', 'dark'].map(s => () => walk(id, s)))];
 await Promise.all(Array.from({length: 4}, async () => { while (jobs.length) await jobs.shift()(); }));
