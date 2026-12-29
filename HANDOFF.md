@@ -35,11 +35,12 @@ Step 30: the phone version. The session goes on through steps 31 to 36 while it 
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 29 are done. Step 30 is not started.
+Steps 1 to 29 are done. Step 30: items 1 to 3 are done (the pack in dist/phone/, tools/phone/check.mjs, and the worker with its bridge in src/phone/). Next is item 4, the panel. The full run of check.mjs is not finished: it must run once more in the session and fill tools/phone/known.json with the six known runs.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
-- tools/phone/ holds the engine, the sample of lesson 1.5 and their tests, from 29/12/2026. Its README says how to try them. The site does not use them yet, and tools/ci/check.sh does not run them.
+- tools/phone/ holds the engine and its tests. Its README has the commands. tools/ci/check.sh runs two shards of check.mjs.
+- The move changed no number. Lesson 1.5 before and after: Hit DPS 330,365, with no boss 660,730, with a shock of 50 442,453. Effective Hit Pool 38,743, and 34,634 when she never stands still.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.

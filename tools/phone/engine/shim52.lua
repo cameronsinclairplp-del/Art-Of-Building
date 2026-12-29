@@ -11,3 +11,4 @@ do local o=string.format
   local a={...} local n=select("#",...) for i=1,n do if type(a[i])=="number" then a[i]=(a[i]~=a[i] or a[i]==math.huge or a[i]==-math.huge) and a[i] or (a[i]>=0 and math.floor(a[i]) or math.ceil(a[i])) end end
   return o((f:gsub("%%([%-+ 0]*%d*)d","%%%1.0f")),unpack(a,1,n)) end end
 do local o=io.open io.open=function(f,m) if m=="wb+" then m="w+b" elseif m=="rb+" then m="r+b" end return o(f,m) end end
+jit={opt={start=function() end,stop=function() end},version="none"}

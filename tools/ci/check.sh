@@ -19,9 +19,12 @@ wait $ssf; grep "SSF PROOF READY" /tmp/aob-ssf.txt || { cat /tmp/aob-ssf.txt; st
 
 bash tools/engine/run.sh tools/builds/exam.lua 2>&1 | tee /tmp/aob-exam.txt | grep "EXAM READY" || { cat /tmp/aob-exam.txt; stop "tools/builds/exam.lua did not print EXAM READY."; }
 
+# Two of the 60 shards of the phone engine. A session runs them all before a step ends: node tools/phone/check.mjs
+node tools/phone/check.mjs 2 > /tmp/aob-phone.txt 2>&1 & phone=$!
 rm -rf dist
 npm run check || stop "npm run check failed."
 npm run build || stop "npm run build failed."
 [ -f dist/index.html ] || stop "dist/index.html is missing."
+wait $phone; grep "PHONE ENGINE READY" /tmp/aob-phone.txt || { cat /tmp/aob-phone.txt; stop "tools/phone/check.mjs did not print PHONE ENGINE READY."; }
 git rev-parse HEAD > dist/version.txt
 echo "READY TO PUBLISH $(cat dist/version.txt)"
