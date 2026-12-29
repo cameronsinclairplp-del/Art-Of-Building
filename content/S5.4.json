@@ -74,7 +74,11 @@
         "Leer Cast, Festival Mask"
        ]
       ],
-      "say": "You and allies near it deal 50% increased Damage."
+      "say": "One line does it: her weapons near the guardian deal 50% increased Damage. Its other lines work only on the guardian.",
+      "cause": {
+       "kind": "guardian",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp"
+      }
      },
      {
       "label": "Dying Breath",
@@ -85,7 +89,11 @@
         "Dying Breath, Iron Staff"
        ]
       ],
-      "say": "Allies near it deal 18% increased Damage. Curses on enemies near it are stronger."
+      "say": "Two lines help the weapons. The stronger curse gives a little more than the 18% increased Damage.",
+      "cause": {
+       "kind": "guardian",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/DyingBreath.webp"
+      }
      },
      {
       "label": "Asenath's Gentle Touch",
@@ -96,7 +104,11 @@
         "Asenath's Gentle Touch, Silk Gloves"
        ]
       ],
-      "say": "It curses with Temporal Chains, and that slows enemies. PoB shows no change here."
+      "say": "It curses with Temporal Chains, and that slows enemies. PoB shows no change here.",
+      "cause": {
+       "kind": "guardian",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/AsenathsGentleTouch.webp"
+      }
      },
      {
       "label": "Windscream",
@@ -107,7 +119,11 @@
         "Windscream, Reinforced Greaves"
        ]
       ],
-      "say": "It allows one more curse. PoB shows no change here."
+      "say": "It allows one more curse. PoB shows no change here.",
+      "cause": {
+       "kind": "guardian",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Boots/Windscream.webp"
+      }
      },
      {
       "label": "All four",
@@ -121,7 +137,17 @@
         "Windscream, Reinforced Greaves"
        ]
       ],
-      "say": "The damage rises, and her own number stays the same."
+      "say": "Leer Cast gives the most, and Dying Breath is second. Her own number stays the same.",
+      "cause": {
+       "kind": "guardian",
+       "pictures": {
+        "Animate Guardian": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AnimateArmour.webp",
+        "Leer Cast": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp",
+        "Dying Breath": "https://cdn.poedb.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/DyingBreath.webp",
+        "Asenath's Gentle Touch": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Gloves/AsenathsGentleTouch.webp",
+        "Windscream": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Boots/Windscream.webp"
+       }
+      }
      }
     ]
    }
