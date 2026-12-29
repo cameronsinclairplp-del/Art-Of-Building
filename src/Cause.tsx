@@ -54,7 +54,7 @@ export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: stri
             {p.gives.foot && <span>{p.gives.foot}</span>}</li>}
           {p.notes?.map(t => <li key={t}><Rich>{t}</Rich></li>)}</ul>}
       </li>; })}</ol>
-    {small > 0 && focus < 0 && <button type="button" className="more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? `Hide the ${small} smaller parts` : `Show ${small} smaller parts`}</button>}
+    {small > 0 && focus < 0 && <button type="button" className="more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? `Hide the ${small} smaller part${small === 1 ? '' : 's'}` : `Show ${small} smaller part${small === 1 ? '' : 's'}`}</button>}
     <p className="mut">{card.note}</p>
     {card.where && <div className="iwhere"><h3>Where it comes from</h3>
       <dl>{card.where.map(([name, text]) => <div key={name}><dt>{name}</dt><dd><Rich>{text}</Rich></dd></div>)}</dl></div>}
