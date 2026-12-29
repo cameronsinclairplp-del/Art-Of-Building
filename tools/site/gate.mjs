@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import Ajv from 'ajv';
 import {KINDS, answersOf, cardsAt, isSsf, pack, screenText, statesOf, versionText} from '../../shared/lesson.js';
+import {answers} from '../../shared/cause/key.js';
 import {KINDS as CAUSES, allCauses, cardsOf, hasCards, numbersOf, whereOf} from '../../shared/cause/index.js';
 import {EVERY, moved as moves, pct} from '../../shared/cause/common.js';
 import {answersOfCase, packCase} from '../../shared/case.js';
@@ -101,8 +102,13 @@ export function causeFaults(l, packed) {
     const from = p.states[st.at.map((x, m) => m === n ? start[n] : x).join('-')], now = p.states[st.key], cards = cardsAt(p, n, i, st.at);
     d.show.forEach((s, t) => { const was = from.v[t], is = now.v[t]; if (was === is || (was && !moves(pct(is, was)))) return;
       if (!cards.length) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}”, and it has no cause card`);
-      else if (!cards.some(x => x.parts.some(q => moves(q.d[t])))) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}”, and no part of its card has a bar for it`); });
+      else if (!cards.some(x => x.parts.some(q => moves(q.d[t])))) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}”, and no part of its card has a bar for it`);
+      else if (!cards.some(x => answers(x, t, is > was))) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}” ${is > was ? 'up' : 'down'}, and each bar for it on its card goes the other way`); });
   });
+  // “Why?” compares with the start of the whole diagram. So in every position, the card of a control that moved must answer it.
+  if (!still) for (const st of statesOf(d)) d.show.forEach((s, t) => { const was = p.states[p.start].v[t], is = p.states[st.key].v[t]; if (was === is || (was && !moves(pct(is, was)))) return;
+    const cards = d.controls.flatMap((c, n) => st.at[n] === start[n] ? [] : cardsAt(p, n, st.at[n], st.at));
+    if (cards.length && !cards.some(x => answers(x, t, is > was))) bad.add(`in the position ${st.key}, “${s.label}” goes ${is > was ? 'up' : 'down'}, and no card of a control that moved has a bar that goes the same way`); });
   for (const [k, c] of Object.entries(p.cards || {})) if (c.parts.some((q, i, a) => i && Math.max(...q.d.map(Math.abs)) > Math.max(...a[i - 1].d.map(Math.abs)) + 1e-9)) bad.add(`the parts of the card ${k} do not stand in the order of their largest move`);
   // The page draws no bar for a part that is not there now, so such a part may not have one.
   for (const [k, c] of Object.entries(p.cards || {})) for (const q of c.parts) if (q.tone === 'absent' && q.d.some(moves)) bad.add(`the part “${q.text}” of the card ${k} is "absent", and it has a bar that the page does not show`);

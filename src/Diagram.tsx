@@ -6,6 +6,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Switch} from '@astryxdesign/core/Switch';
 import {show} from '../shared/numbers.js';
+import {answers} from '../shared/cause/key.js';
 import {Causes, cardsNow, moved, signed} from './Cause';
 import type {Diagram as D, Minion, Sheet} from './types';
 import {Rich} from './ui';
@@ -17,13 +18,13 @@ const Delta = ({now, was, than = ''}: {now: number; was: number; than?: string})
 
 /** link: the diagram shows the cause of its numbers on a card. Each tile then has a colour of its own, and “Why?” marks the parts that move its number. */
 type Link = {on: boolean; focus: number; pick: (i: number) => void};
-const Why = ({link, i, label}: {link: Link; i: number; label: string}) => <button type="button" className="cause" aria-pressed={link.focus === i} aria-label={`Why did ${label.replaceAll('**', '')} move?`} onClick={() => link.pick(link.focus === i ? -1 : i)}>Why?</button>;
+const Why = ({link, i, label, up}: {link: Link; i: number; label: string; up: boolean}) => <button type="button" className="cause" data-way={up ? 'up' : 'down'} aria-pressed={link.focus === i} aria-label={`Why did ${label.replaceAll('**', '')} move?`} onClick={() => link.pick(link.focus === i ? -1 : i)}>Why?</button>;
 function Tiles({d, at, before, from = 0, link}: {d: D; at: string; before: string; from?: number; link?: Link}) {
   return <div className={`tiles${link ? ' link' : ''}${link && d.show.length - from > 3 ? ' many' : ''}`} style={link ? {'--t': Math.min(3, d.show.length - from), '--w': d.show.length - from === 4 ? 2 : 3} as CSSProperties : undefined}>{d.show.map((s, i) => {
     if (i < from) return null;
     const v = d.states[at].v[i], was = d.states[before].v[i], most = Math.max(...Object.values(d.states).map(x => x.v[i])) || 1;
     return <div className={`tile${link ? ` l${i}` : ''}${link?.focus === i ? ' lit' : ''}`} key={i}><span>{link ? <><i className="dot" /><span><Rich>{s.label}</Rich></span></> : <Rich>{s.label}</Rich>}</span><b>{show(v, s.digits)}{s.unit}</b><div className="track"><i style={{width: `${Math.max(0, v / most) * 100}%`}} /></div><Delta now={v} was={was} than={d.compare === 'last' ? ' with your last move' : ' from the start'} />
-      {link?.on && (was ? moved(pct(v, was)) : v !== was) && <Why link={link} i={i} label={s.label} />}</div>;
+      {link?.on && (was ? moved(pct(v, was)) : v !== was) && <Why link={link} i={i} label={s.label} up={v > was} />}</div>;
   })}</div>;
 }
 
@@ -36,7 +37,7 @@ function Sum({d, at, before, link}: {d: D; at: string; before: string; link?: Li
     <div className="sumbar"><i className="one" style={{width: w(100)}} /><i className="kept" style={{width: w(kept)}} /><i className="new" style={{width: w(added)}} /></div>
     <p className="sumtext"><span><i className="key one" />100% that she always has</span> <span><i className="key kept" />the sum of “increased” at the start</span> <span><i className="key new" />what you added</span></p>
     <p className="times">100% + {show(now)}% = <b>{show((100 + now) / 100, 2)} times</b> the base damage</p>
-    {link?.on && moved(pct(now, d.states[before].v[0])) && <Why link={link} i={0} label={d.show[0].label} />}
+    {link?.on && moved(pct(now, d.states[before].v[0])) && <Why link={link} i={0} label={d.show[0].label} up={now > d.states[before].v[0]} />}
   </div><Tiles d={d} at={at} before={before} from={1} link={link} /></>;
 }
 
@@ -128,12 +129,12 @@ const columns = (labels: string[]) => { const n = labels.length, long = labels.s
 export function Diagram({d}: {d: D}) {
   const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1), [picked, setPicked] = useState('');
   const key = at.join('-'), before = d.compare === 'last' ? prev.join('-') : d.start;
-  const move = (c: number, i: number) => { if (at[c] === i) return; setPrev(at); setAt(at.map((x, k) => (k === c ? i : x))); setLast(c); setPicked(''); };
+  const move = (c: number, i: number) => { if (at[c] === i) return; setPrev(at); setAt(at.map((x, k) => (k === c ? i : x))); setLast(c); setFocus(-1); setPicked(''); };
   const said = last >= 0 ? d.controls[last].options[at[last]].say : undefined;
   // The card of the control that he touched last is open, until he opens another one. Its sentence stands in the card.
   const cards = last >= 0 ? cardsNow(d, at) : [], open = cards.find(c => c.id === picked) ?? cards.find(c => c.n === last) ?? cards[0];
-  // “Why?” opens the card that has a bar for this number: the open one, or the card of a control that is not at its start, or any other.
-  const why = (i: number) => { setFocus(i); if (i < 0 || !open) return; const has = (c: typeof open) => c.card.parts.some(p => moved(p.d[i])); if (!has(open)) setPicked((cards.find(c => at[c.n] !== first[c.n] && has(c)) ?? cards.find(has) ?? open).id); };
+  // “Why?” opens the card that answers it, with a bar that goes the same way as the number: the open one, or another. The control of that card is not at its start, because a control at its start moved nothing.
+  const why = (i: number) => { setFocus(i); if (i < 0 || !open) return; const up = d.states[key].v[i] > d.states[before].v[i], from = d.compare === 'last' ? prev : first, away = (c: typeof open) => at[c.n] !== from[c.n], says = (c: typeof open) => answers(c.card, i, up); if (!(away(open) && says(open))) setPicked((cards.find(c => away(c) && says(c)) ?? cards.find(says) ?? open).id); };
   const link = d.cards ? {on: Boolean(open), focus: open ? focus : -1, pick: why} : undefined, take = d.cards && d.controls[0].kind === 'choose' && Object.values(d.cards).every(c => c.kind === 'item');
   return <Card><div className="dia">
     <Heading level={2}>{d.title}</Heading>

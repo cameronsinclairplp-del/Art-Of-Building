@@ -29,7 +29,7 @@ const MOST = 8, FIRST = 6;
 export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: string; off?: boolean; focus: number}) {
   const most = Math.max(1, ...card.parts.flatMap(p => p.d.map(Math.abs))), facts = useFacts(card.facts), was = useFacts(card.from?.facts), [all, setAll] = useState(false);
   const small = card.parts.length > MOST ? card.parts.filter((p, i) => i >= FIRST && !p.chosen).length : 0, short = small > 0 && !all && focus < 0;
-  return <section className="item" aria-label={card.name}>
+  return <section className="item" aria-label={card.name} data-kind={card.plain ? 'plain' : card.kind}>
     <header className="ihead">
       {card.picture && <img src={card.picture} alt="" width={56} height={56} />}
       <div className={card.picture ? undefined : 'noimg'}><b>{card.name}</b>{card.facts && <span>{facts.body}</span>}{card.needs && <span>{card.needs}</span>}</div>

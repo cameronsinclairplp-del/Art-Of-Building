@@ -41,6 +41,9 @@ async function causes(page, d, n, i, say, see) {
   for (let k = 0; k < count; k++) {
     const name = (await why.nth(k).getAttribute('aria-label')).replace(/^Why did | move\?$/g, ''), t = d.show.findIndex(s => s.label.replaceAll('**', '') === name);
     await why.nth(k).click(); if (!await view.locator(`.part:not(.pale) .moves .l${t}`).count()) say(`“Why?” on “${name}” finds no part with a bar`);
+    // A number that went up needs a part that raises it. The card of two builds puts the old thing back, so its bars go the other way.
+    const kind = await view.locator('.item').getAttribute('data-kind'), up = await why.nth(k).getAttribute('data-way') === 'up', bars = await view.locator(`.part:not(.pale) .moves .l${t} b`).allTextContents();
+    if (kind !== 'plain' && !bars.some(b => b.startsWith('+') === (kind === 'build' ? !up : up))) say(`“Why?” on “${name}” says ${bars.join(', ')}, and the number went ${up ? 'up' : 'down'}`);
     await why.nth(k).click();
   }
   // A long card shows its six largest parts first. The button shows the others.

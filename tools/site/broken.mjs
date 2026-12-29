@@ -58,6 +58,8 @@ export const SSF_CASE_BREAKS = [
 export const CAUSE_BREAKS = [
   ['an option that moves a number and has no card', 'it has no cause card', l => { delete l.diagram.controls[0].options[1].cause; }],
   ['a card without a bar for a number that moves', 'no part of its card has a bar', (l, m, f) => { const c = f['cause/0-1-0'].card; c.lines.forEach(x => { x.without = {}; }); c.bare = c.off = {}; }],
+  ['a card whose bars all go the wrong way', 'goes the other way', (l, m, f) => { const c = f['cause/0-1-0'].card, turn = (now, diff) => { for (const k of Object.keys(diff || {})) if (typeof diff[k] === 'number' && typeof now?.[k] === 'number') diff[k] = 2 * now[k] - diff[k]; else if (diff[k] && typeof diff[k] === 'object') turn(now?.[k], diff[k]); };
+    [...c.lines.map(x => x.without), c.bare, c.off].forEach(d => turn(c.now, d)); }],
   ['a sixth number beside a card', 'five is the most', l => { l.diagram.show.push(...['str', 'dex', 'int'].map(stat => ({label: stat, stat}))); }],
   ['a kind of card that nobody made', 'lesson.schema.json', l => { l.diagram.controls[0].options[1].cause.kind = 'spell'; }],
   ['a card with a field that its kind does not have', 'shared/cause/item.js', l => { l.diagram.controls[0].options[1].cause.colour = 'red'; }],
