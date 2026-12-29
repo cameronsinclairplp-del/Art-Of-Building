@@ -48,9 +48,9 @@ export function card(cause, {card: r}, ctx) {
   known(tiles, r.now);
   const out = i => new Set(steps[i].filter(s => s[0] === 'gemOff').map(s => s[1])), off = out(option), before = out(control.start || 0), swapped = new Set(steps[option].filter(s => s[0] === 'swapGem').map(s => s[2]));
   const mark = name => control.kind === 'switch' ? {chosen: swapped.has(name) ? 'The switch puts this gem in' : 'The switch takes this gem out'}
-    : off.has(name) ? {chosen: 'This gem is out', tone: 'absent'} : swapped.has(name) || before.has(name) ? {chosen: 'This gem comes in', tone: 'new'} : {};
+    : off.has(name) ? {chosen: 'This gem is out', tone: 'gone'} : swapped.has(name) || before.has(name) ? {chosen: 'This gem comes in', tone: 'new'} : {};
   const parts = r.gems.map(g => partOf(g, r.now, full(r.now, g.without), ctx, r.main, g.changed ? mark(g.name) : {}));
-  for (const g of r.left || []) parts.push(partOf(g, full(r.now, g.now), full(r.now, g.without), ctx, r.main, {chosen: 'This gem leaves', tone: 'absent'}));
+  for (const g of r.left || []) parts.push(partOf(g, full(r.now, g.now), full(r.now, g.without), ctx, r.main, {chosen: 'This gem leaves', tone: 'gone'}));
   inOrder(parts);
   const one = wanted.length === 1 && changed[0], supports = r.gems.filter(g => g.support), helped = [...new Set(supports.flatMap(g => g.supports))], main = helped.includes(r.main);
   // The skills that are not the main skill, and that the engine read for this card.

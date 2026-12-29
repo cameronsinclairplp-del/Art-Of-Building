@@ -27,7 +27,7 @@ function useFacts(text = '') { const [before, word = '', after = ''] = text.spli
  * A card with more than eight parts shows the six largest first, and a button shows the others. A part that the control changes always shows, and “Why?” shows every part. */
 const MOST = 8, FIRST = 6;
 export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: string; off?: boolean; focus: number}) {
-  const most = Math.max(1, ...card.parts.flatMap(p => p.d.map(Math.abs))), facts = useFacts(card.facts), [all, setAll] = useState(false);
+  const most = Math.max(1, ...card.parts.flatMap(p => p.d.map(Math.abs))), facts = useFacts(card.facts), was = useFacts(card.from?.facts), [all, setAll] = useState(false);
   const small = card.parts.length > MOST ? card.parts.filter((p, i) => i >= FIRST && !p.chosen).length : 0, short = small > 0 && !all && focus < 0;
   return <section className="item" aria-label={card.name}>
     <header className="ihead">
@@ -36,6 +36,8 @@ export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: stri
       {(card.tag || off) && <span className="itags">{off && <span className="isource ioff">Off now</span>}{card.tag && <span className="isource">{card.tag}</span>}</span>}
     </header>
     {facts.note}
+    {card.from && <p className="ifrom">{card.from.picture && <img src={card.from.picture} alt="" width={32} height={32} />}<span>In place of: <b>{card.from.name}</b>{card.from.facts && <small>{was.body}</small>}</span></p>}
+    {was.note}
     {say && <p className="told" aria-live="polite"><Rich>{say}</Rich></p>}
     <div className="ititle"><h3>{card.title}</h3><span><Rich>{card.lead}</Rich></span></div>
     <ol className="parts">{card.parts.map((p, i) => {
@@ -46,7 +48,7 @@ export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: stri
         <div className="pwhat">{p.picture && <img src={p.picture} alt="" width={32} height={32} />}<b>{p.text}</b>{p.sub && <small><Rich>{p.sub}</Rich></small>}{p.chosen && <small className="chose">{p.chosen}</small>}</div>
         {!!p.lines?.length && <ul className="plines">{p.lines.map(t => <li key={t}>{t}</li>)}</ul>}
         <ul className="moves">{moves.map(([x, t]) => <li key={t} className={`l${t}`}><i className="dot" /><span>{d.show[t].label.replaceAll('**', '')}</span><b>{signed(x)}</b><div className="track"><i style={{width: `${Math.abs(x) / most * 100}%`}} /></div></li>)}
-          {!moves.length && <li className="nomove">It moves none of the numbers above.</li>}</ul>
+          {!moves.length && p.tone !== 'absent' && <li className="nomove">It moves none of the numbers above.</li>}</ul>
         {(p.also.length > 0 || !!p.notes?.length || !!p.gives) && <ul className="also">{p.also.map(a => <li key={a.label}><Rich>{`${a.label}: ${amount(a, a.from)} to ${amount(a, a.to)}${a.need ? `. Her gems and items need ${a.need}.` : ''}`}</Rich></li>)}
           {p.gives && <li className="gives"><span>{p.gives.title}</span><ul>{p.gives.rows.map(g => <li key={g.label}><Rich>{`${g.label}: ${amount(g, g.value)}`}</Rich></li>)}</ul>
             {p.gives.foot && <span>{p.gives.foot}</span>}</li>}
@@ -61,6 +63,6 @@ export function CauseCard({d, card, say, off, focus}: {d: D; card: C; say?: stri
 
 /** The cards of the diagram: one is open, and a row of small buttons opens the others. */
 export function Causes({d, cards, open, pick, focus}: {d: D; cards: Shown[]; open: Shown; pick: (id: string) => void; focus: number}) {
-  return <>{cards.length > 1 && <div className="picks" role="group" aria-label="Which card is open?">{cards.map(c => <button type="button" key={c.id} aria-pressed={c.id === open.id} aria-label={`Show ${c.card.name}`} onClick={() => pick(c.id)}>{c.card.picture && <img src={c.card.picture} alt="" width={32} height={32} />}<span>{c.card.name}</span></button>)}</div>}
+  return <>{cards.length > 1 && <div className="picks" role="group" aria-label="Which card is open?">{cards.map(c => <button type="button" key={c.id} aria-pressed={c.id === open.id} aria-label={`Show ${c.card.pick ?? c.card.name}`} onClick={() => pick(c.id)}>{c.card.picture && <img src={c.card.picture} alt="" width={32} height={32} />}<span>{c.card.pick ?? c.card.name}</span></button>)}</div>}
     <CauseCard key={open.id + open.card.name} d={d} card={open.card} say={open.say} off={open.off} focus={focus} /></>;
 }

@@ -47,7 +47,7 @@ function pointParts(tree, tiles) {
   return ['left', 'came'].flatMap(side => Object.entries(POINT).flatMap(([type, [one, more]]) => {
     const its = tree[side].list.filter(p => p.type === type), n = its.reduce((a, p) => a + p.count, 0); if (!n) return [];
     return [{text: `${n} ${n === 1 ? one : more} ${side === 'left' ? (n === 1 ? 'leaves' : 'leave') : (n === 1 ? 'comes' : 'come')}`, ...(type === 'Socket' ? {} : {lines: [`${its.map(p => p.count > 1 ? `${p.name} (${p.count})` : p.name).join(', ')}.`]}),
-      ...(side === 'left' ? {tone: 'absent'} : {}), d: tiles.map(t => POINTS[t] === side ? Math.round(n / tree[side].count * 1e4) / 100 : 0), also: []}];
+      ...(side === 'left' ? {tone: 'gone'} : {}), d: tiles.map(t => POINTS[t] === side ? Math.round(n / tree[side].count * 1e4) / 100 : 0), also: []}];
   }));
 }
 

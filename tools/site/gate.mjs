@@ -104,6 +104,8 @@ export function causeFaults(l, packed) {
       else if (!cards.some(x => x.parts.some(q => moves(q.d[t])))) bad.add(`“${c.options[i].label}” of “${c.label}” moves “${s.label}”, and no part of its card has a bar for it`); });
   });
   for (const [k, c] of Object.entries(p.cards || {})) if (c.parts.some((q, i, a) => i && Math.max(...q.d.map(Math.abs)) > Math.max(...a[i - 1].d.map(Math.abs)) + 1e-9)) bad.add(`the parts of the card ${k} do not stand in the order of their largest move`);
+  // The page draws no bar for a part that is not there now, so such a part may not have one.
+  for (const [k, c] of Object.entries(p.cards || {})) for (const q of c.parts) if (q.tone === 'absent' && q.d.some(moves)) bad.add(`the part “${q.text}” of the card ${k} is "absent", and it has a bar that the page does not show`);
   return [...bad];
 }
 /** The faults of a lesson that must pass, and a lesson on the waiting list that passes already. */

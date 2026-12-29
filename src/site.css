@@ -115,18 +115,21 @@ body { margin: 0; }
 .ihead div { display: grid; gap: 2px; } .ihead b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; } .ihead div > span { font-size: 14px; color: var(--color-text-secondary); }
 .isource { align-self: start; padding: 4px 12px; border-radius: 999px; background: var(--color-accent); color: var(--color-on-accent); font-size: 13px; font-weight: 800; white-space: nowrap; }
 .ihead .noimg { grid-column: 1 / 3; } .itags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-self: start; } .ioff { background: var(--track); color: inherit; } .pwhat img { width: 32px; height: 32px; object-fit: contain; align-self: center; }
+/* The item that leaves, under the item that comes. */
+.page .ifrom { display: flex; gap: 10px; align-items: center; margin: 0; padding: 8px 12px; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--track); font-size: 15px; } .ifrom img { width: 32px; height: 32px; object-fit: contain; } .ifrom small { display: block; font-size: 13px; color: var(--color-text-secondary); }
 .item h3 { margin: 0; font-size: 17px; font-weight: 800; } .ititle { display: grid; gap: 2px; } .ititle span { font-size: 14px; color: var(--color-text-secondary); }
 .parts { display: grid; gap: 8px; }
 .part { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 12px; padding: 12px 14px; border-radius: 14px; background: light-dark(#F5F5F8, #26262A); transition: opacity .2s; }
-.part > :not(.rank) { grid-column: 2; } .part.pale { opacity: .35; } .part.absent { background: none; box-shadow: inset 0 0 0 2px var(--track); } .part.chosen { box-shadow: inset 0 0 0 2px var(--color-accent); } .part.new { background: light-dark(#F5F5F8, #26262A); }
+.part > :not(.rank) { grid-column: 2; } .part.pale { opacity: .35; } .part:is(.absent, .gone) { background: none; box-shadow: inset 0 0 0 2px var(--track); } .part.absent b { font-weight: 600; color: var(--color-text-secondary); } .part.absent .moves { display: none; } .part.chosen { box-shadow: inset 0 0 0 2px var(--color-accent); }
 .rank { grid-row: 1 / span 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--track); font-size: 14px; font-weight: 800; } .biggest .rank { background: var(--color-accent); color: var(--color-on-accent); }
 .pwhat { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .pwhat b { font-size: 17px; font-weight: 700; line-height: 1.3; } .pwhat small { font-size: 13px; color: var(--color-text-secondary); }
+.pwhat:has(img) { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 10px; justify-items: start; } .pwhat img { grid-row: 1 / span 3; } .pwhat:has(img) > :not(img) { grid-column: 2; }
 .pwhat .chose { padding: 1px 10px; border-radius: 999px; background: var(--color-accent); color: var(--color-on-accent); font-weight: 800; }
 /* A long card shows its six largest parts first. */
 .more { justify-self: start; min-height: 44px; padding: 4px 18px; border: 2px solid var(--color-border-control); border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 /* The own lines of a gem or an item that is one part of a card. */
 .plines { display: grid; gap: 3px; font-size: 14px; line-height: 1.35; }
-.moves { display: grid; gap: 8px; } .moves li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 0; align-items: start; font-size: 15px; line-height: 1.3; } .moves b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.moves { display: grid; gap: 8px; } .moves li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 0; align-items: start; font-size: 15px; line-height: 1.3; } .moves b { padding-left: 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .moves .track { grid-column: 1 / -1; height: 6px; } .moves .track i { background: var(--link); } .moves .nomove { display: block; color: var(--color-text-secondary); }
 .also { display: grid; gap: 3px; font-size: 14px; color: var(--color-text-secondary); }
 /* What the base type gives her: amounts in two columns, so that a shield with eight of them stays short. */
@@ -147,7 +150,7 @@ body { margin: 0; }
 .sum.lit { position: relative; box-shadow: inset 0 0 0 2px var(--link); } .sum:has(.cause) { position: relative; } .sumline > span { display: flex; align-items: start; } .sumline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 600; color: var(--color-text-secondary); } .sumline b { font-size: 30px; letter-spacing: -.025em; font-weight: 800; color: var(--color-text-primary); }
 .sumbar { display: flex; height: 26px; border-radius: 13px; overflow: hidden; background: var(--track); gap: 2px; }
 .sumbar i { display: block; height: 100%; transition: width .35s var(--spring); }
-.one, .key.one { background: light-dark(#8A8A94, #8E8E99); } .kept, .key.kept { background: color-mix(in srgb, var(--color-accent) 45%, var(--track)); } .new, .key.new, .pool .mine { background: var(--color-accent); }
+.one, .key.one { background: light-dark(#8A8A94, #8E8E99); } .kept, .key.kept { background: color-mix(in srgb, var(--color-accent) 45%, var(--track)); } .sumbar .new, .key.new, .pool .mine { background: var(--color-accent); }
 .sumtext { font-size: 15px; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; gap: 4px 16px; } .sumtext > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .key { width: 12px; height: 12px; border-radius: 4px; display: inline-block; flex: none; }
 .times { font-size: 17px; } .times b { font-weight: 800; }
 .pool { display: flex; gap: 1px; height: 44px; border-radius: 12px; overflow: hidden; }
