@@ -22,8 +22,10 @@ export function card(cause, reading, ctx) {
   const {now, old, new: it} = reading.card, picture = p => cause.old && cause.picture && cause.old !== cause.picture ? {picture: p} : {};
   const read = (x, at, word, tone, p) => partsOf({...x, now: at}, {...ctx, was: now, unread: true, more: (l, part) => ({kind: l.kind, sub: `${word}: ${l.kind === 'base' ? part.sub.replace('Base', 'base') : KIND[l.kind].replace(/:.*/, '').toLowerCase()}`, tone, ...picture(p), ...(l.kind === 'base' ? {notes: part.notes && [SOCKETS]} : {})})}, tone === 'new' ? cause.key : undefined);
   const comes = read(it, full(now, it.now), 'Comes', 'new', cause.picture);
+  // An attribute that falls below what she needs says how much she needs.
+  const after = full(now, it.now), needs = label => { const k = {Strength: 'str', Dexterity: 'dex', Intelligence: 'int'}[label]; return k && after[k] < after[`${k}Needed`] ? {need: after[`${k}Needed`]} : {}; };
   // A line of the old item goes away, so its gain turns into a loss: the same amount with a minus, and "from … to …" the other way.
-  const leaves = old ? read(old, now, 'Leaves', 'gone', cause.old).map(p => ({...p, d: p.d.map(x => x ? -x : 0), also: p.also.map(({from, to, need: _, ...a}) => ({...a, from: to, to: from}))})) : [];
+  const leaves = old ? read(old, now, 'Leaves', 'gone', cause.old).map(p => ({...p, d: p.d.map(x => x ? -x : 0), also: p.also.map(({from, to, need: _, ...a}) => ({...a, from: to, to: from, ...needs(a.label)}))})) : [];
   const both = [], same = (p, q, exact) => q.text === p.text && (exact ? q.kind === p.kind : q.kind !== 'base' && p.kind !== 'base');
   for (const exact of [true, false]) for (const p of [...leaves]) { const q = comes.find(c => same(p, c, exact)); if (!q) continue;
     comes.splice(comes.indexOf(q), 1); leaves.splice(leaves.indexOf(p), 1); both.push(onBoth(p, q, ctx, now, full(now, it.now), full(full(now, it.now), reading.card.same))); }

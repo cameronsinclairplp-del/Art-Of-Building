@@ -26,11 +26,11 @@ const READS = ['ignite', 'chain', 'baseType', 'pool', 'odds', 'line', 'gemLine',
 export const changes = (steps = []) => steps.filter(s => !READS.includes(s[0]));
 export const UNREAD = 'PoB cannot read this line, so it is in none of its numbers.';
 /** The parts of an item from its reading: each line, then the base type. Three fields of ctx are for the other kinds that show an item.
- * was: a whole reading of the numbers before the item came. The parts are then gains, with a plus. more: more fields for one part, from its line and from the part as it is. unread: say it when PoB cannot read a line, and when an implicit modifier is not from the base type. The kind "item" says neither. */
+ * was: a whole reading of the numbers before the item came. The parts are then gains, with a plus. more: more fields for one part, from its line and from the part as it is. unread: say it when PoB cannot read a line. The kind "item" does not say it. */
 export function partsOf(it, ctx, key) {
   const {tiles, was, more = () => ({})} = ctx;
   known(tiles, it.now);
-  const parts = it.lines.map(l => { const without = full(it.now, l.without), now = full(it.now, l.with), p = {text: l.text, sub: KIND[l.kind === 'added' && !ctx.unread ? 'implicit' : l.kind], ...(key === l.text ? {chosen: 'She chose this line'} : {}), d: was ? gainsOf(tiles, was, now, without, it.now) : movesOf(tiles, now, without),
+  const parts = it.lines.map(l => { const without = full(it.now, l.without), now = full(it.now, l.with), p = {text: l.text, sub: KIND[l.kind], ...(key === l.text ? {chosen: 'She chose this line'} : {}), d: was ? gainsOf(tiles, was, now, without, it.now) : movesOf(tiles, now, without),
       also: was ? alsoOf(without, now, ctx, l.text) : alsoOf(now, without, ctx, l.text), ...(ctx.unread && l.unread ? {notes: [UNREAD]} : {})}; return {...p, ...more(l, p)}; });
   if (key && !parts.some(p => p.chosen)) throw new Error(`the item in this slot has no line "${key}". Its lines are: ${it.lines.map(l => l.text).join(' / ')}`);
   // What the base type gives without any modifier: its defences and its sockets. A ring has neither, so it has no such part.
