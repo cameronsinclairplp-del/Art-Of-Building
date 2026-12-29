@@ -80,7 +80,12 @@
         "Commander of Darkness"
        ]
       ],
-      "say": "30% elemental resistance for her and for her minions. More damage too."
+      "say": "The line for Elemental Resistances gives her cold resistance. The line with 30% increased Damage gives the most Hit DPS.",
+      "cause": {
+       "kind": "point",
+       "point": "Commander of Darkness",
+       "picture": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/CommandingTheDarkness.webp"
+      }
      },
      {
       "label": "Mindless Aggression",
@@ -99,7 +104,12 @@
         "Mindless Aggression"
        ]
       ],
-      "say": "Damage and life for the minions. Nothing for her own resistance."
+      "say": "The line with more Maximum Life gives the most. The line with more Damage comes next. Nothing for her own resistance.",
+      "cause": {
+       "kind": "point",
+       "point": "Mindless Aggression",
+       "picture": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/GenericMinionNotable.webp"
+      }
      },
      {
       "label": "Essence Glutton",
@@ -118,7 +128,12 @@
         "Essence Glutton"
        ]
       ],
-      "say": "Mana and energy shield from corpses. PoB shows only the small point here."
+      "say": "The damage comes from the small point before it. The notable itself needs corpses, and PoB counts none here.",
+      "cause": {
+       "kind": "point",
+       "point": "Essence Glutton",
+       "picture": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/EssenceGlutton.webp"
+      }
      },
      {
       "label": "Plaguebringer",
@@ -137,7 +152,15 @@
         "Plaguebringer"
        ]
       ],
-      "say": "It works only near corpses. PoB does not count that part here."
+      "say": "The damage comes from the small point here too. The notable itself needs corpses, and PoB counts none here.",
+      "cause": {
+       "kind": "point",
+       "point": "Plaguebringer",
+       "picture": "https://cdn.poedb.tw/image/Art/2DArt/SkillIcons/passives/Necromancer/PlagueBringer.webp",
+       "leaveOut": [
+        "Hit DPS"
+       ]
+      }
      }
     ]
    }
