@@ -1,5 +1,7 @@
 # Steps
 
+Steps 1 to 20 made the course, steps 21 to 29 the SSF section. Steps 30 to 36, the phone version, are at the end of this file.
+
 20 sessions. Each session does one step, then stops. Fable makes the decisions that every lesson copies. Opus builds. Sonnet does repeat work and testing.
 Effort stays at Medium or High. Extra and Max use far more and are not needed, because scripts check the numbers.
 Ultracode stays off in every step.
@@ -180,3 +182,86 @@ Finish line: the report covers 39 lessons and the case studies that exist.
 ### Step 29. Repair
 As step 20, for docs/ssf-test-report.md.
 Finish line: all 39 lessons, six topic checks, six decks and the case studies are live, and every report line is closed or under "Still open". Then "Next session" in HANDOFF.md says that the SSF section is finished.
+
+## The phone version: steps 30 to 36
+Seven sessions, planned on 29/12/2026. The learner wants to do every lesson on his phone with no PoB (docs/adr/0012). Steps 30 to 36 run one after the other, one session for each. Ask him nothing. "In every step" above holds here too.
+The engine and a sample lesson already work. Read tools/phone/README.md before each step.
+
+| Step | Work | Model | Effort | Ultracode |
+| - | - | - | - | - |
+| 30 | The engine on the site, and lesson 1.5 | Opus 5.6 | High | off |
+| 31 | Side bar, Calcs, Configuration, Skills, import | Opus 5.6 | High | off |
+| 32 | Items | Opus 5.6 | High | off |
+| 33 | Tree, Compare, case studies, topic checks | Opus 5.6 | High | off |
+| 34 | Train mode: no signal needed | Opus 5.6 | Medium | off |
+| 35 | 7 test learners at phone size | Sonnet 5.6 | Medium | off |
+| 36 | Repair what they found | Opus 5.6 | Medium | off |
+
+**Rules for these steps**
+- The phone panel replaces only the `Task` card ("Do this in PoB") in src/Question.tsx. Lesson files and marking/ do not change.
+- Every label, option, visibility rule, side bar row and tooltip comes from PoB's own controls through bridge.lua. Never type one by hand.
+- The engine is PoB v2.69.1, the version of tools/setup.sh. The page works out no number.
+- The panel loads only when the learner opens it. On a PC the card stays as it is, with a small link "Use the phone panel".
+- The panel is full screen. A bar at the bottom switches between Lesson, Half and half, and Path of Building. The learner wants half screen only to carry an answer across. In full screen, the current step stands at the top with back, next and Answer.
+- A number with a dotted line opens PoB's own breakdown: the sum, each modifier, its source, and the text of that item, gem or point. This holds in Calcs and in the side bar.
+- "Use in answer" puts a number in the answer box.
+- src/phone/controls.json is the one list of what each tab shows and where "Show me" points. A repair of a wrong target changes this file only.
+
+**Traps that cost time**
+- Start with `collectgarbage("setpause",110)`. Collect after every sixth loadfile and after each change. The heap never shrinks, so the peak counts: 229 MB at start, 355 MB after a second build, 1 GB after 40 different jobs.
+- End the worker and start a new one after four builds, and when the page returns from the background with a dead worker.
+- Custom Modifiers is a list: configSets[active].customModsList[i].enabled.
+- The timeless jewel .zip files must exist. A dummy is enough, because no lesson uses one.
+- After reading a breakdown, call SetBreakdownData() with nothing. PoB draws an open box at the next frame and stops with an error, because the box has no place on a screen.
+- PoB needs two changes for Lua 5.2. pack.py makes them: CompareBuySimilar.lua and dkjson.lua.
+- GitHub Pages cannot set the headers for shared memory. This engine needs none.
+
+### Step 30. The engine (Opus 5.6, High)
+1. Do "Try it" in tools/phone/README.md first. Then the build writes the pack to dist/phone/ with gzip, with the licences beside it. Unpack with DecompressionStream.
+2. tools/phone/check.mjs runs every job of marking/ in WebAssembly, in shards of 40, and prints PHONE ENGINE READY. All shards run in the session, four at a time. tools/ci/check.sh runs two shards only, because the check on GitHub stops at 20 minutes.
+3. src/phone/worker.js and src/phone/bridge.lua, from tools/phone/sample/. Read the numbers of one worked question before and after, so that the move changes nothing.
+4. The panel for lesson 1.5 inside src/Question.tsx, behind "Use the phone panel".
+5. `npm run walk` gets PHONE=1: 390 by 844 with touch. It does lesson 1.5 with the panel.
+Finish line: PHONE ENGINE READY, WALK READY with PHONE=1, LIVE, and lesson 1.5 can be done on the live site with no PoB. The page looks right at 390 by 844 in both themes: save pictures with SHOTS and look at them, because the Calcs tab and the full screen of the sample were never seen on a screen.
+
+### Step 31. Side bar, Calcs, Configuration, Skills, import (Opus 5.6, High)
+1. The side bar, with the strip of before, after and change for the numbers that the question asks.
+2. Calcs: every section that PoB shows, the search box, Socket Group, Active Skill, Skill Part and Calculation Mode, the minion switch, and the breakdown of each box. The sample has all but the minion switch.
+3. Configuration, with PoB's own help text: all options of content/options.json and content/ssf-options.json.
+4. Skills: groups, tick, level, quality, add and swap a gem, main skill, minion skill and item set.
+5. Import: the build of the question in one tap, and a code pasted by the learner.
+6. "Show me" for each step of these tabs.
+7. Small repairs: the swap sheet cuts off its Change column at phone width (15 lessons), the menu takes three rows, the copy help says Ctrl+A, and the wiki licence line in the footer, README and SPEC (poedb says CC BY-NC-SA 3.0).
+Finish line: every lesson that needs only these tabs passes the phone walk. The estimate is 32 lessons and 437 of 705 questions. A lesson that needs a later tab says so on the card.
+
+### Step 32. Items (Opus 5.6, High)
+1. Slots, item text, and PoB's own lines "Removing this item will give you".
+2. Wear, take off, undo, borrow from another build, PoB's list of uniques.
+3. The item window: base, prefix and suffix, tier and range, change one line, bench craft, quality.
+4. Two items side by side with their difference.
+Finish line: the estimate is 102 lessons and 634 questions, all passing the phone walk.
+
+### Step 33. Tree, Compare, case studies (Opus 5.6, High)
+0. When two routes to a tree point cost the same, the phone engine can take a different one from the PC (lessons 1.7, 6.1 and 6.2, six runs). The cause is likely the order of pairs() in Lua 5.2. Fix the order of node.linkedId in Classes/PassiveTree.lua, or name the route in the lesson's bridge call, until tools/phone/check.mjs has no difference.
+1. Tree: search, take and drop a point, cost in points, strongest nearby points, masteries. A list and a small map around the chosen point. The full tree stays on the PC.
+2. Compare: two builds, side bar numbers and items.
+3. The case studies and topic checks use the same card. Count their steps first, because the research did not.
+Finish line: all 141 lessons, the topic checks and the case studies pass the phone walk, or the card names what still needs the PC.
+
+### Step 34. Train mode (Opus 5.6, Medium)
+1. A web app manifest and a service worker that keep the site, all lessons and the engine. Show "Ready with no signal" only after every file is in the store.
+2. Ask for persistent storage.
+3. Answers for Claude wait in a list when there is no signal. One tap copies the oldest.
+4. Progress between phone and PC: one tap copies the backup code, one tap takes it in. The newer record wins for each lesson.
+Finish line: the phone walk does lesson 1.5 with the network off.
+
+### Step 35. Test learners (Sonnet 5.6, Medium)
+Seven test learners, 20 or 21 lessons each, in a browser at phone size with only the panel. They change nothing. Each fault goes in docs/phone-test-report.md as wrong, unclear or too hard, with the lesson and the step. This step may start subagents, like steps 19 and 28. CLAUDE.md names it.
+Finish line: 141 lessons are in the report.
+
+### Step 36. Repair (Opus 5.6, Medium)
+Every line of the report closed or under "Still open", one commit for each lesson or control.
+Finish line: LIVE, and "Next session" says that the phone version is finished.
+
+### If a phone cannot run the engine
+Make saved numbers instead: each lesson's runs with their side bar, from the engine, in one small file. The panel then answers only the changes of the lesson, and says so for any other.

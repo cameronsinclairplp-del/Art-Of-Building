@@ -1,0 +1,46 @@
+// PAGE=FOLDER/page node ui.mjs: does the sample lesson as a learner would. It needs the package jsdom.
+import {JSDOM,VirtualConsole} from 'jsdom';import fs from 'fs';import {makeWorker} from './harness.mjs';
+const vc=new VirtualConsole();vc.on('jsdomError',e=>console.log('JSERR',e.message.slice(0,300)));
+const html=fs.readFileSync(process.env.PAGE+'/index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.org/',virtualConsole:vc,beforeParse(w){w.matchMedia=()=>({matches:false});w.structuredClone=structuredClone;
+ w.Worker=class{constructor(){this.s=makeWorker(m=>setTimeout(()=>this.onmessage({data:m}),0))}postMessage(m){this.s(JSON.parse(JSON.stringify(m)))}}}});
+const w=dom.window,d=w.document,$=s=>d.querySelector(s),sleep=t=>new Promise(r=>setTimeout(r,t));
+const click=e=>{if(!e)throw new Error('missing');e.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
+const until=async(f,n)=>{for(let i=0;i<240;i++){if(f())return;await sleep(50)}throw new Error('timeout '+n)};
+const stat=()=>['sDps','dDps','sEhp','dEhp','sLife'].map(i=>d.getElementById(i).textContent).join(' ');
+click($('[data-start]'));await until(()=>/30 s|Ready after/.test($('#rep').textContent)&&d.querySelectorAll('#view .stat').length,'start');
+console.log('started',stat(),'|',$('#rep p').textContent);
+const steps=()=>[...d.querySelectorAll('[data-s]')];
+for(let i=0;i<4;i++){click(steps()[i]);await sleep(500);console.log('Q1 step',i+1,'ring:',$('.ring')?.textContent.slice(0,60).trim(), $('.ring input')?.value||'')}
+$('#ans').value='12';click($('[data-check]'));console.log('Q1',$('.say')?.textContent);
+click($('nav [data-q="1"]'));click($('[data-p=Higher]'));
+const sel=async(v,x)=>{const e=d.getElementById('o-'+v);if(e.tagName==='SELECT')e.selectedIndex=x;else e.value=x;const b=stat();e.dispatchEvent(new w.Event('change',{bubbles:true}));await until(()=>stat()!==b,'change '+v);await sleep(300);console.log(v,x,stat())};
+await sel('enemyIsBoss',0);$('#ans').value='660,730';click($('[data-check]'));console.log('Q2',$('.say')?.textContent);
+const o=d.getElementById('o-enemyIsBoss');await sel('enemyIsBoss',[...o.options].findIndex(x=>/Pinnacle/.test(x.textContent)&&!/Uber/.test(x.textContent)));
+await sel('conditionShockEffect','50');await sel('conditionShockEffect','12');await sel('conditionStationary','0');await sel('conditionStationary','1');
+click($('nav [data-q="3"]'));click(steps()[3]);await sleep(600);console.log('gem ring',$('.ring')?.textContent);click($('[data-gem="Arctic Armour"] .name'));await sleep(800);console.log($('.tip')?.textContent.slice(0,400));
+click($('#t-items'));await sleep(400);click([...d.querySelectorAll('[data-item]')].find(x=>x.dataset.item.startsWith('Helmet')));await sleep(500);console.log($('.tip')?.textContent.slice(-420));
+let b=stat();click([...d.querySelectorAll('[data-wear]')].find(x=>x.dataset.wear.startsWith('Helmet')));await until(()=>stat()!==b);await sleep(300);console.log('off',stat());b=stat();click([...d.querySelectorAll('[data-wear]')].find(x=>x.dataset.wear.startsWith('Helmet')&&/Put/.test(x.textContent)));await until(()=>stat()!==b);console.log('on',stat());
+click($('nav [data-q="4"]'));await sleep(200);console.log('needs import',!!$('[data-imp]'));click(steps()[0]);await until(()=>/5,254/.test(stat()),'import');await sleep(900);click(steps()[1]);await sleep(500);const mh=()=>[...d.querySelectorAll('.stat')].filter(x=>/(Fire|Cold|Lightning) (Max Hit|Resist)/.test(x.textContent)).map(x=>x.textContent).join(' ; ');console.log(mh());
+click(steps()[2]);await sleep(700);b=stat();click($('[data-mods]'));await until(()=>stat()!==b);await sleep(400);click($('#t-side'));await sleep(300);console.log(mh());
+click($('[data-copy]'));await sleep(100);console.log($('#rep').textContent.slice(0,200));console.log($('#cp').textContent);
+click($('nav [data-q="0"]'));console.log('back needs import',!!$('[data-imp]'));
+console.log('--- new');
+const M=()=>d.body.dataset.mode;click($('#bar [data-mode=lesson]'));console.log(M());
+click($('[data-imp]'));await until(()=>/330,365/.test(stat()),'imp');await sleep(700);console.log('after import',M());
+click($('nav [data-q="5"]'));console.log('Q6',$('.q h2').textContent,'| now:',$('#now').textContent.trim());
+click($('#bar [data-mode=pob]'));console.log(M());click($('#now [data-ring]'));await sleep(500);console.log('tab',$('#tabs [aria-selected=true]').textContent,d.querySelectorAll('#clist details').length,'sections');
+click($('#now [data-go="1"]'));click($('#now [data-ring]'));await sleep(500);console.log('ring:',$('.ring')?.textContent);
+const cq=$('#cq');for(const x of ['mana reservation efficiency','block chance','avoid ailments','crit chance','max hit']){cq.value=x;cq.dispatchEvent(new w.Event('input',{bubbles:true}));console.log(x,'=>',[...d.querySelectorAll('.crow,.wide tr')].map(y=>y.textContent).join(' | ').slice(0,300))}cq.value='reserv';cq.dispatchEvent(new w.Event('input',{bubbles:true}));console.log('search:',[...d.querySelectorAll('.crow')].map(x=>x.textContent).join(' | '));
+click([...d.querySelectorAll('.crow')].find(x=>/^Reservation Eff.*48/.test(x.textContent)).querySelector('.box'));await sleep(300);console.log('sheet:',$('#sheet header').textContent,'|',$('#why').textContent.slice(0,500));
+click($('#why [data-src$=sourceName]'));await sleep(300);console.log('source:',$('#sheet').textContent.slice(0,300));click($('[data-back]'));click($('[data-shut]'));console.log('closed',$('#sheet').hidden);
+cq.value='';cq.dispatchEvent(new w.Event('input',{bubbles:true}));click($('#now [data-go="2"]'));click($('#now [data-ring]'));await sleep(700);console.log('why:',$('#sheet header').textContent,[...d.querySelectorAll('.mod')].map(x=>x.textContent.replace(/\s+/g,' ')).join(' || '));
+click($('[data-shut]'));click($('#now [data-go="3"]'));click($('#now [data-answer]'));console.log('answer ->',M());$('#ans').value='25';click($('[data-check]'));console.log($('.say').textContent);
+click($('nav [data-q="2"]'));click($('#strip [data-put="Hit DPS"]'));console.log('put:',$('#txt').value,'|',$('#toast').textContent);
+click($('#t-side'));await sleep(300);click([...d.querySelectorAll('button.stat')].find(x=>/^Crit Chance/.test(x.textContent)));await sleep(300);console.log('side:',$('#sheet header').textContent,$('.sum').textContent);click($('[data-use]'));console.log(JSON.stringify($('#txt').value));click($('[data-shut]'));
+click($('#t-config'));await sleep(400);const hp=$('.help');click(hp);console.log('help:',hp.textContent,'=>',$('#view .tip')?.textContent.slice(0,200),d.querySelectorAll('.help').length);
+click($('#t-calcs'));await until(()=>$('#p-mode'),'calcs');const pk=$('#p-mode');console.log('was',[...d.querySelectorAll('summary')].slice(1,4).map(x=>x.textContent).join(' ; '));const T0=performance.now();pk.selectedIndex=0;pk.dispatchEvent(new w.Event('change',{bubbles:true}));await until(()=>/6.4.s/.test($('#clist')?.textContent),'mode');console.log('mode',performance.now()-T0|0,$('#p-mode').selectedOptions[0].textContent,[...d.querySelectorAll('summary')].slice(0,4).map(x=>x.textContent).join(' ; '));
+$('#p-mode').selectedIndex=3;$('#p-mode').dispatchEvent(new w.Event('change',{bubbles:true}));await until(()=>/8.15.s/.test($('#clist')?.textContent),'mode2');
+const wide=d.querySelector('.wide table');console.log('wide rows',wide.rows.length,wide.rows[0].textContent,'|',wide.rows[3].textContent);
+click($('#t-skills'));await until(()=>$('[data-gem="Tempest Shield"]'),'skills');b=stat();click($('[data-gem="Tempest Shield"] .tick'));await until(()=>stat()!==b,'ts');console.log('TS off',stat());
+process.exit(0)

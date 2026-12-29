@@ -27,15 +27,19 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-The SSF section is finished, and so is the course. To change something, start a session on Opus 5.6 at Medium and say what is wrong.
+Step 30: the phone version, first session. It puts PoB's own engine on the site, and lesson 1.5 works on a phone with no PoB. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
-- Effort: Medium
+- Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
 
 ## Where the step is
-Every step is done. Step 29 was the last one.
+Steps 1 to 29 are done. Step 30 is not started.
+
+## The phone version
+- The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012.
+- tools/phone/ holds the engine, the sample of lesson 1.5 and their tests, from 29/12/2026. Its README says how to try them. The site does not use them yet, and tools/ci/check.sh does not run them.
 
 ## The SSF section
 A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 22 made the nine stage builds. Step 23 tested the plan and made the two gold lessons, S2.2 and S4.2.
