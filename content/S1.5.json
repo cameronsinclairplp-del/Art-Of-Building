@@ -52,7 +52,16 @@
         "Rarity: NORMAL\nAmethyst Ring\nItem Level: 45\nImplicits: 1\n{range:0.5}+(13-19)% to Chaos Resistance"
        ]
       ],
-      "say": "Source: a white ring from the ground, from level 38. It replaces a good ring, so she loses life."
+      "say": "The new line raises Chaos Max Hit. Her old ring leaves with its life, so Total Life, the pool and Phys Max Hit fall.",
+      "cause": {
+       "kind": "swap",
+       "slot": "Ring 2",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Rings/AmethystRing.webp",
+       "old": "https://cdn.poedb.tw/image/Art/2DItems/Rings/Ring12.webp",
+       "source": "Drop",
+       "base": "A white ring from the ground. Her level is high enough for it.",
+       "lines": "It has no prefix or suffix. Its one line comes with the base type."
+      }
      },
      {
       "label": "Hits: use the Granite Flask",
@@ -63,7 +72,15 @@
         "Flask 4"
        ]
       ],
-      "say": "It adds armour, and armour makes physical hits smaller. She wears it already. The number is true only while the flask works."
+      "say": "Armour takes a large part of a small hit, and a small part of a large one. So the pool grows far more than Phys Max Hit.",
+      "cause": {
+       "kind": "flask",
+       "slot": "Flask 4",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Flasks/granite.webp",
+       "source": "Drop",
+       "base": "A normal flask from The Lunaris Temple Level 2, in Act 3. She wears it already.",
+       "lines": "It has no prefix and no suffix."
+      }
      },
      {
       "label": "Damage: one more gem level",
@@ -75,12 +92,38 @@
         12
        ]
       ],
-      "say": "Source: the gem itself. It needs no material, only time, and it costs a little more mana."
+      "say": "Source: the gem itself, as she plays. It can reach this level when she is level 50. The higher level of the sentinels gives all of this damage. Each use costs a little more mana.",
+      "cause": {
+       "kind": "gem",
+       "gem": "Absolution",
+       "picture": "https://cdn.poedb.tw/image/Art/2DItems/Gems/AbsolutionBlastGem.webp"
+      }
      }
     ]
    }
   ],
-  "show": []
+  "show": [
+   {
+    "label": "Damage of minions",
+    "stat": "minion.all"
+   },
+   {
+    "label": "Total Life",
+    "stat": "life"
+   },
+   {
+    "label": "Effective Hit Pool",
+    "stat": "effectiveHitPool"
+   },
+   {
+    "label": "Phys Max Hit",
+    "stat": "maxHit.physical"
+   },
+   {
+    "label": "Chaos Max Hit",
+    "stat": "maxHit.chaos"
+   }
+  ]
  },
  "example": {
   "title": "The need list of a lower level",
@@ -376,6 +419,14 @@
   {
    "number": "75",
    "from": "builds/ssf/ssf-48.xml: her fire, cold and lightning resistance"
+  },
+  {
+   "number": "50",
+   "from": "PoB, Absolution at gem level 12: Requires Level 50"
+  },
+  {
+   "number": "3",
+   "from": "builds/README.md: the Granite Flask comes from The Lunaris Temple Level 2, in Act 3"
   }
  ],
  "terms": [
