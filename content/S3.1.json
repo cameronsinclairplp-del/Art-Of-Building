@@ -79,7 +79,10 @@
         4
        ]
       ],
-      "say": "A few days of play are missing. The weapons are few and weak."
+      "say": "The weapons are few and weak. The lower limit costs the most of all the lines.",
+      "cause": {
+       "kind": "gem"
+      }
      },
      {
       "label": "8",
@@ -91,7 +94,10 @@
         8
        ]
       ],
-      "say": "Half of the way. The three sentinels are still much better."
+      "say": "Half of the way. The lower limit still costs the most, and the three sentinels are still better.",
+      "cause": {
+       "kind": "gem"
+      }
      },
      {
       "label": "16",
@@ -114,14 +120,18 @@
         "Chance to Poison"
        ]
       ],
-      "say": "Without this link, no weapon poisons, because nothing else gives the chance."
+      "say": "Without this link, no weapon poisons, because nothing else gives the chance. Its added Chaos Damage goes too."
      },
      {
       "label": "On",
       "do": [],
-      "say": "This link gives all of her chance to poison at this stage."
+      "say": "This link gives all of her chance to poison at this stage. It also adds Chaos Damage to each hit."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Chance to Poison"
+    }
    },
    {
     "kind": "switch",
@@ -140,14 +150,21 @@
         "Minion Damage"
        ]
       ],
-      "say": "Void Manipulation and Minion Damage are gone: a body armour with three links."
+      "say": "Void Manipulation and Minion Damage are gone: a body armour with three links. Minion Damage costs more than Void Manipulation."
      },
      {
       "label": "On",
       "do": [],
-      "say": "Void Manipulation and Minion Damage: a body armour with five links."
+      "say": "Void Manipulation and Minion Damage: a body armour with five links. Minion Damage gives more than Void Manipulation, and it takes life from each weapon."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": [
+      "Void Manipulation",
+      "Minion Damage"
+     ]
+    }
    },
    {
     "kind": "switch",
@@ -170,7 +187,11 @@
       ],
       "say": "This tick adds the damage of the blades. It needs a skill that leaves them, and she has none."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "setting",
+     "box": "animateWeaponLingeringBlade"
+    }
    }
   ],
   "show": [
