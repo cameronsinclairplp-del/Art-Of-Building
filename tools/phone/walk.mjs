@@ -12,7 +12,7 @@ const choose = async (s, key) => s.selectOption(await s.locator(`option[data-key
 const row = (pob, name) => pob.locator('[data-at^="gem:"]').filter({has: pob.page().getByRole('checkbox', {name: `Use ${name}`, exact: true})}).first();
 const box = (pob, at) => pob.locator(`[data-at="${at}"]`);
 /** The page of the group that holds this gem. The learner taps the tiles until he sees it. */
-const group = async (pob, name) => { if (await row(pob, name).count()) return; const tiles = pob.locator('[data-at^="grp:"]'), n = await tiles.count(), main = (await tiles.allTextContents()).findIndex(t => /main skill/i.test(t)); for (const i of [...new Set([Math.max(0, main), ...Array(n).keys()])]) { await tiles.nth(i).tap(); await pob.locator('.p-pane').first().waitFor(); if (await row(pob, name).count()) return; await pob.locator('.p-back').tap(); await tiles.first().waitFor(); } throw new Error(`no group holds ${name}`); };
+const group = async (pob, name) => { await row(pob, name).waitFor({timeout: await pob.locator('.p-back').count() ? 2500 : 1}).catch(() => {}); if (await row(pob, name).count()) return; while (await pob.locator('.p-back').count()) await pob.locator('.p-back').tap(); const tiles = pob.locator('[data-at^="grp:"]'), n = (await tiles.first().waitFor(), await tiles.count()), main = (await tiles.allTextContents()).findIndex(t => /main skill/i.test(t)); for (const i of [...new Set([Math.max(0, main), ...Array(n).keys()])]) { await tiles.nth(i).tap(); await pob.locator('.p-pane').first().waitFor(); if (await row(pob, name).count()) return; await pob.locator('.p-back').tap(); await tiles.first().waitFor(); } throw new Error(`no group holds ${name}`); };
 const gem = f => ({tab: 'Skills', at: (_, place) => /^(gem|grp):/.test(place), make: async (pob, c) => { await group(pob, c[1]); await f(row(pob, c[1]), c, pob); }});
 const DO = {
   config: {tab: 'Config', at: ([, v], place) => place === `set:${v}`, make: async (pob, [, v, x]) => {
@@ -35,23 +35,30 @@ const DO = {
     await line.tap(); await pob.getByLabel('Search the gems').fill(name); await pob.locator(`[data-gem="${name}"]`).first().tap();
   }},
   level: {tab: 'Side bar', at: (_, place) => place === 'level', make: (pob, [, n]) => type(box(pob, 'level').locator('input'), n)},
-  main: {tab: 'Side bar', at: (_, place) => /^(main:|grp:|gem:)/.test(place), make: async (pob, [, name, part]) => {
-    if (!await box(pob, 'main:mainSocketGroup').count()) await home(pob, 'Side bar'); const has = async at => await box(pob, at).count() && await box(pob, at).locator(`option[data-key="${name}"]`).count();
-    // One group can hold more than one skill, so the second box chooses among them.
-    const groups = box(pob, 'main:mainSocketGroup').locator('select'), all = await groups.locator('option').evaluateAll(l => l.map(o => [o.value, o.textContent]));
-    if (!await has('main:mainSkill')) for (const [v] of all.sort((a, b) => Number(b[1].includes(name)) - Number(a[1].includes(name)))) { await groups.selectOption(v); await quietIn(pob); if (await has('main:mainSkill') || !await box(pob, 'main:mainSkill').count() && all.find(x => x[0] === v)[1].includes(name)) break; }
-    if (await has('main:mainSkill')) { await choose(box(pob, 'main:mainSkill').locator('select'), name); await quietIn(pob); }
+  // calcs: the steps of the question use the boxes of Calcs. They change only the numbers of Calcs.
+  main: {tab: 'Side bar', at: ([, , part], place, calcs) => part && calcs ? place === 'pick:Skill Part' : /^(main:|grp:|gem:)/.test(place), make: async (pob, [, name, part]) => {
+    if (part && await box(pob, 'pick:Skill Part').count()) { await box(pob, 'pick:Skill Part').locator('select').selectOption(String(part - 1)); return 'calcs'; }
+    if (!await box(pob, 'main:mainSocketGroup').count()) await home(pob, 'Side bar');
+    // One group can hold more than one skill, so the second box chooses among them. PoB shows a single skill as text.
+    const groups = box(pob, 'main:mainSocketGroup').locator('select'), has = groups.locator(`option[data-key*="|${name}|"]`), all = await has.evaluateAll(l => l.map(o => o.value)), now = await groups.inputValue(); if (!all.length) throw new Error(`no group of the side bar has ${name}`);
+    if (!all.includes(now)) { await groups.selectOption(all[0]); await quietIn(pob); }
+    const skills = box(pob, 'main:mainSkill').locator('select'); if (await skills.count()) { await choose(skills, name); await quietIn(pob); }
     if (await box(pob, 'main:mainSkillPart').count()) await box(pob, 'main:mainSkillPart').locator('select').selectOption(String((part ?? 1) - 1));
   }},
   part: {tab: 'Side bar', at: (_, place) => place === 'main:mainSkillPart', make: (pob, [, n]) => box(pob, 'main:mainSkillPart').locator('select').selectOption(String(n - 1))},
   minionSkill: {tab: 'Side bar', at: (_, place) => /^(main:mainSkillMinionSkill|side:|strip)/.test(place), make: async (pob, [, name]) => { if (!await box(pob, 'main:mainSkillMinionSkill').count()) await home(pob, 'Side bar'); await choose(box(pob, 'main:mainSkillMinionSkill').locator('select'), name); }},
 };
+// A boss is two boxes: "Is the enemy a Boss?" and "Boss Skill Preset". A box that has its value already needs no tap.
+DO.boss = {tab: 'Config', at: ([, , preset], place) => place === 'set:enemyIsBoss' || preset && place === 'set:presetBossSkills', make: async (pob, [, boss, preset]) => {
+  await DO.config.make(pob, ['config', 'enemyIsBoss', boss]); await quietIn(pob); if (preset) await DO.config.make(pob, ['config', 'presetBossSkills', preset]);
+}};
 const quietIn = async pob => { await pob.page().waitForTimeout(80); await pob.page().waitForFunction(() => document.querySelector('.p-strip') && !document.querySelector('.p-strip.busy'), null, {timeout: 60000}); };
+const near = (x, want) => Math.abs(x - want) <= Math.max(.05, Math.abs(want) * 2e-3);
 /** The first page of a tab. */
 const home = async (pob, name) => { while (await pob.locator('.p-back').count()) await pob.locator('.p-back').tap(); await pob.getByRole('tab', {name, exact: true}).tap(); };
 /** A reading of a run is no change. */
 const READS = new Set(['chain', 'line', 'gemLine', 'weight', 'filled', 'gemData', 'ignite', 'minionIncreased', 'pool', 'odds', 'baseType', 'treeDiff']);
-const changesOf = run => (run.do ?? []).filter(d => !READS.has(d[0])).flatMap(d => d[0] === 'boss' ? [['config', 'enemyIsBoss', d[1]], ...(d[2] ? [['config', 'presetBossSkills', d[2]]] : [])] : [d]);
+const changesOf = run => (run.do ?? []).filter(d => !READS.has(d[0]));
 
 // FAST=1 leaves out the scroll test and the dead worker.
 export async function phone({browser, SITE, shots, problem, ids}) {
@@ -87,7 +94,8 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     try {
       await page.goto(`${SITE}#/lesson/${id}/4`); await page.getByRole('heading', {name: 'Do this in Path of Building'}).waitFor(); await see('build-card', '.page');
       await button('Open the panel').tap(); await page.locator('.p-strip').waitFor({timeout: 60000}); await see('side');
-      const see4 = l.build.see.find(s => s.label === 'Hit DPS'), dps = (await strip())[0][1]; if (see4 && Math.abs(dps - Number(see4.value.replace(/,/g, ''))) > 1) say(`the panel shows ${dps}, and the lesson shows ${see4.value}`);
+      const top = await strip(), shows = l.build.see.flatMap(s => top.filter(x => s.label.startsWith(x[0].replace(/^Minion: /, ''))).slice(0, 1).map(x => [s, x[1]])); if (!shows.length) say(`no number at the top is on the card of the build: ${top.map(x => x[0])}`);
+      for (const [s, x] of shows) if (Math.abs(x - Number(s.value.replace(/[^\d.]/g, ''))) > (s.value.startsWith('about') ? 10 : 1)) say(`the panel shows ${s.label} ${x}, and the lesson shows ${s.value}`);
       if (first && scheme === 'light') await tabs({page, say, see, tab, view, at, ctx, back: page.locator('.p-back')});
       for (const [i, q] of l.questions.entries()) await question(i, q.versions[0], source.questions[i].versions[0]);
       if (first) await gone(scheme === 'dark');
@@ -106,29 +114,33 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       if (!v.steps.length || v.steps.some(t => t.includes('](http'))) { await answer(i, v); return; } // a step on another site has the card of the PC
       const text = JSON.stringify(raw), named = new Set([...text.matchAll(/(?:\{|"number":\s*")(\w+)\./g)].map(m => m[1])), code = f => f.replace(/^builds\//, '').replace(/\.xml$/, '');
       const runs = [...Object.entries(raw.runs ?? {}).map(([k, r]) => [`q${i + 1}v1/${k}`, r]), ...Object.entries(source.runs ?? {}).filter(([k]) => named.has(k) && !raw.runs?.[k]).map(([k, r]) => [`lesson/${k}`, r])].map(([key, r]) => ({key, build: code(r.build ?? source.build.file), left: changesOf(r)}));
-      const pob = page.locator('.pob'), open = () => pob.getAttribute('data-build'), ring = page.locator('.pob [data-ring]');
+      const pob = page.locator('.pob'), open = () => pob.getAttribute('data-build'), ring = page.locator('.pob [data-held]');
       const clean = async build => { const b = `build:${build}`; await button('Path of Building').tap(); await home(pob, 'Import'); await at(b).tap(); await page.waitForFunction(x => document.querySelector('.pob')?.dataset.build === x, build, {timeout: 60000}); await quiet(); };
-      const own = runs.filter(r => r.left.length), first = own[0]; let half = i % 2, told = false; read = [];
+      const own = runs.filter(r => r.left.length), first = own[0]; const calcs = v.steps.some(t => /Calcs tab/.test(t)); let half = i % 2, told = false; read = [];
       await clean(v.code ?? l.build.code); if (half) await button('Half and half').tap(); else await button('Lesson').tap();
       for (let k = 0; k < v.steps.length; k++) {
         // Half of the questions use the card, and the others the bar at the top of the panel.
-        await page.evaluate(() => document.querySelectorAll('[data-ring]').forEach(x => x.removeAttribute('data-ring')));
+        await page.evaluate(() => document.querySelectorAll('[data-ring], [data-held]').forEach(x => { x.removeAttribute('data-ring'); x.removeAttribute('data-held'); }));
         if (half || !k) await page.locator('.steps.show li').nth(k).getByRole('button', {name: /^(Show me|Import)$/}).tap(); else { await button('Next step').tap(); await page.locator('.p-now .p-say').tap(); }
-        if (/^Import\b.*\bbuilds?\b/.test(v.steps[k])) { await page.waitForTimeout(150); await quiet(); if (!/^Import\b.*?\bbuilds?\b[^.,]*?[.,]?\s*\S.*\w+ .*[.,]/.test(v.steps[k])) continue; }
-        await ring.waitFor({timeout: 8000}).catch(() => say(`${name}, step ${k + 1}: "Show me" finds nothing for "${v.steps[k]}"`)); if (!await ring.count()) { if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-q${i + 1}-step${k + 1}-nothing.png`)}); continue; }
+        if (/^(Import\b.*\bbuilds?\b|Press “Copy build code” on this card)/.test(v.steps[k])) { await page.waitForTimeout(150); await quiet(); if (!v.steps[k].replace(/^.*\bimport\b.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/i, '')) continue; } // the step ends with its import
+        // The ring goes away after a moment, so the walk holds its place.
+        await page.waitForFunction(() => { const e = document.querySelector('.pob [data-ring]'); if (e) e.dataset.held = ''; return Boolean(e); }, null, {timeout: 8000}).catch(() => say(`${name}, step ${k + 1}: "Show me" finds nothing for "${v.steps[k]}"`)); if (!await ring.count()) { if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-q${i + 1}-step${k + 1}-nothing.png`)}); continue; }
         const place = await ring.getAttribute('data-at'), seen = await ring.evaluate(e => { const r = e.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20)); return Boolean(x && (e.contains(x) || x.contains(e))); }); if (!seen) say(`${name}, step ${k + 1}: ${place} is not in sight`);
         read.push(...await numbers(ring));
+        if (/\bhold the pointer|\bhover\b|\bread (the|its|both|“)/i.test(v.steps[k]) && place.startsWith('gem:')) { await ring.locator('.p-name').tap(); const over = page.locator('.p-over'); await over.waitFor(); read.push(...await numbers(over)); await see(`q${i + 1}-step${k + 1}-text`, '.p-over'); await page.keyboard.press('Escape'); await over.waitFor({state: 'detached'}); }
         if (process.env.PLACES) console.log(`  ${id} q${i + 1} step ${k + 1}: ${place}   ${v.steps[k]}`);
         await see(`q${i + 1}-step${k + 1}`);
         while (first?.left.length && first.build === await open()) {
           const how = DO[first.left[0][0]]; if (!how?.make) { say(`${name}: this walk cannot do ${JSON.stringify(first.left[0])}`); first.left.length = 0; break; }
-          if (!how.at(first.left[0], place)) break;
-          await how.make(pob, first.left.shift()); await quietIn(pob); if (!first.left.length) { read.push(...await numbers(pob)); await compare(name, first.key); await see(`q${i + 1}-changed`); }
+          if (!how.at(first.left[0], place, calcs)) break;
+          const where = await how.make(pob, first.left.shift()); await quietIn(pob); if (!first.left.length) { read.push(...await numbers(pob)); if (where !== 'calcs') await compare(name, first.key); await see(`q${i + 1}-changed`); }
         }
         // The number of the answer stands at the top now. The steps after it can change the build back.
-        if (first && !first.left.length && !told) { told = true; first.done = true; if (v.number !== undefined && k < v.steps.length - 1) { await answer(i, v); half = 1; await button('Half and half').tap(); } }
+        if (first && !first.left.length && !told && (v.number === undefined || [...read, ...(await strip()).map(x => x[1])].some(x => near(x, v.number)))) { told = true; first.done = true; if (v.number !== undefined && k < v.steps.length - 1) { await answer(i, v); half = 1; await button('Half and half').tap(); } }
       }
       if (first?.left.length && i < 2) say(`${name}, ${first.key}: no step shows the control of ${JSON.stringify(first.left[0])}`);
+      // A last step can change a box of Calcs and read a row of another page. He looks for the row.
+      if (v.label && calcs && !read.some(x => near(x, v.number))) { await button('Path of Building').tap(); await home(pob, 'Calcs'); await page.getByLabel('Search the calculations').fill(v.label); await view.locator('.p-line').first().waitFor(); read.push(...await numbers(view)); await page.getByLabel('Search the calculations').fill(''); }
       // The other runs of the question, with the same controls but without "Show me". The dark walk looks at the pages only.
       if (scheme === 'light') for (const run of own) if (!run.done) { await clean(run.build); for (const c of changesOf(runOf(run.key, raw))) { const how = DO[c[0]]; if (!how?.make) { say(`${name}: this walk cannot do ${JSON.stringify(c)}`); break; } await home(pob, how.tab); await view.locator('.p-pane, .p-tile').first().waitFor(); await how.make(pob, c); await quietIn(pob); } await home(pob, 'Side bar'); if (run === first) read.push(...await numbers(pob)); await compare(name, run.key); }
       await answer(i, v);
@@ -143,7 +155,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       const use = async j => { await button('Path of Building').tap(); if (await page.locator('.p-back').count()) while (await page.locator('.p-back').count()) await page.locator('.p-back').tap(); await page.locator('.p-strip button').nth(j).tap(); await page.locator('.p-toast', {hasText: 'In your answer'}).waitFor(); if (i === 1) await see('toast', '.p-toast'); await button('Lesson').tap(); };
       if (v.number === undefined && !v.choices) { if (!now.length) return; await use(0); const t = await card.getByRole('textbox', {name: 'Your answer'}).inputValue(); if (!t.includes(`${now[0][0]}: `)) say(`${name}: "Use in answer" wrote "${t}"`); return; }
       if (v.choices) { await button('Lesson').tap(); await card.getByRole('button', {name: v.choices[v.choice].replaceAll('**', ''), exact: true}).tap(); }
-      else { if (hit >= 0) await use(hit); else { if (!read.some(x => Math.abs(x - v.number) <= Math.max(.05, Math.abs(v.number) * 2e-3))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
+      else { if (hit >= 0) await use(hit); else { if (!read.some(x => near(x, v.number))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
       await card.getByText('Right', {exact: false}).first().waitFor({timeout: 5000}).catch(() => say(`${name}: the answer does not pass`)); await see(`q${i + 1}-right`, '.page');
     }
     /** The phone stopped the worker in the background. The panel must come back with the build and its changes. */

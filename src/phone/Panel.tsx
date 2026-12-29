@@ -53,7 +53,7 @@ export default function Panel() {
   useEffect(() => { if (job && !e.build && e.phase === 'off') void doImport(startOf(job)); }, [job, e.build, e.phase, doImport]);
   // The numbers that the question names stay in sight.
   useEffect(() => { if (job) void watch([...job.steps, job.asks ?? '']); }, [job]);
-  const shown = useRef(0), turn = useRef(0);
+  const shown = useRef(0), turn = useRef(0), ring = useRef(0);
   useEffect(() => { if (p.ask.import !== asked && job) { asked = p.ask.import; if (e.build) void doImport(startOf(job)); } }, [p.ask.import, job, doImport, e.build]);
   // "Show me" goes to the tab and the page, and puts a yellow ring on the place. While PoB starts, it waits.
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function Panel() {
         const el = [...(box.current?.querySelectorAll<HTMLElement>('[data-at]') ?? [])].find(x => x.dataset.at === t.at && x.offsetParent);
         if (!el) { if (performance.now() - t0 < 4000) setTimeout(seek, 60); return; }
         const v = view.current; if (v?.contains(el)) v.scrollTop += el.getBoundingClientRect().top - v.getBoundingClientRect().top - Math.max(12, (v.clientHeight - el.offsetHeight) / 3);
-        box.current!.querySelectorAll('[data-ring]').forEach(x => x.removeAttribute('data-ring')); el.dataset.ring = ''; setTimeout(() => el.removeAttribute('data-ring'), 2800);
+        box.current!.querySelectorAll('[data-ring]').forEach(x => x.removeAttribute('data-ring')); el.dataset.ring = ''; clearTimeout(ring.current); ring.current = window.setTimeout(() => el.removeAttribute('data-ring'), 2800);
       };
       setTimeout(seek, 60);
     };

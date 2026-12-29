@@ -76,7 +76,7 @@ function Marking({l}: {l: L}) {
 
 /** The practice build. The panel opens it with one tap, so it needs only the steps after the import. */
 function OpenBuild({l}: {l: L}) {
-  const phone = useOnPhone(), see = <dl className="see">{l.build.see.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>, after = l.build.steps.findIndex(t => /click Import\.$/.test(t)) + 1;
+  const phone = useOnPhone(), see = <dl className="see">{l.build.see.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>, after = l.build.steps.findIndex(t => /click Import\.$|import it to a new build\.$/.test(t)) + 1;
   if (phone && isReady(l.id) && after) return <PanelCard job={{key: `${l.id} build`, title: 'The practice build', steps: l.build.steps.slice(after), code: l.build.code, last: 'Done'}}>{see}</PanelCard>;
   return <Card><Copy label="Copy build code" variant="primary" text={() => loadBuild(l.build.code)} /><Steps steps={l.build.steps} />{see}</Card>;
 }
