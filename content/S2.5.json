@@ -61,7 +61,10 @@
       "label": "Sentinel of Absolution",
       "build": "builds/ssf/ssf-70.xml",
       "do": [],
-      "say": "It deals the damage of this build. It leaves after a few seconds, so its life matters less."
+      "say": "One sentinel hits much harder than one zombie, even with no support gem. It has less life, but it leaves after a few seconds.",
+      "cause": {
+       "kind": "gem"
+      }
      }
     ]
    },
@@ -78,14 +81,18 @@
         "Minion Life"
        ]
       ],
-      "say": "This support gem is linked to Raise Zombie. It does nothing for a sentinel."
+      "say": "This support gem is linked with Raise Zombie. Without it, each zombie has less life. A sentinel loses nothing."
      },
      {
       "label": "On",
       "do": [],
-      "say": "One link of the zombies gives them much more life."
+      "say": "This one link gives the zombies much more life. It does nothing for a sentinel."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Minion Life"
+    }
    },
    {
     "kind": "switch",
@@ -100,14 +107,18 @@
         "Purity of Elements"
        ]
       ],
-      "say": "She loses resistance. Her minions of this level hold their maximum without the aura."
+      "say": "She loses cold resistance, and the minion keeps its maximum. Its Hit DPS falls a little, because each aura makes her minions faster with Commander of Darkness."
      },
      {
       "label": "On",
       "do": [],
-      "say": "The aura gives resistance to her and to all of her minions."
+      "say": "The aura gives resistance to her and her minions. With Commander of Darkness, it also makes the minions a little faster."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Purity of Elements"
+    }
    },
    {
     "kind": "switch",
@@ -128,9 +139,13 @@
         true
        ]
       ],
-      "say": "A minion with this support gem hits, and then all minions have the buff. They deal more damage. Their life stays."
+      "say": "A minion with this support gem hits, and then all minions have the buff. More damage and more speed raise Hit DPS. Life stays."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "setting",
+     "box": "feedingFrenzyFeedingFrenzyActive"
+    }
    }
   ],
   "show": [
@@ -144,7 +159,7 @@
     "unit": "%"
    },
    {
-    "label": "Hit DPS of one minion",
+    "label": "Its Hit DPS",
     "stat": "minion.hitDps"
    },
    {
