@@ -61,11 +61,11 @@ const home = async (pob, name) => { while (await pob.locator('.p-back').count())
 const READS = new Set(['chain', 'line', 'gemLine', 'weight', 'filled', 'gemData', 'ignite', 'minionIncreased', 'pool', 'odds', 'baseType', 'treeDiff']);
 const changesOf = run => (run.do ?? []).filter(d => !READS.has(d[0]));
 
-// FAST=1 leaves out the scroll test and the dead worker. LANES=4 walks four lessons at the same time, and needs four cores.
+// Lesson 1.5 also does the scroll test and the dead worker, and FAST=1 leaves them out. LANES=4 walks four lessons at the same time, and needs four cores.
 export async function phone({browser, SITE, shots, problem, ids}) {
   const ready = json(join(ROOT, 'src/phone/ready.json')), want = ids.length ? ids : ready;
   for (const id of want) if (!ready.includes(id)) problem(`${id} is not in src/phone/ready.json`);
-  const jobs = want.filter(id => ready.includes(id)).flatMap((id, i) => ['light', 'dark'].map(scheme => [id, scheme, i === 0 && !process.env.FAST]));
+  const jobs = want.filter(id => ready.includes(id)).flatMap(id => ['light', 'dark'].map(scheme => [id, scheme, id === '1.5' && !process.env.FAST]));
   await Promise.all(Array.from({length: Number(process.env.LANES) || 2}, async () => { while (jobs.length) await lesson(...jobs.shift()); }));
   if (!ids.length) await sheets();
   return want.length;
@@ -120,9 +120,9 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       const own = runs.filter(r => r.left.length), first = own[0]; const calcs = v.steps.some(t => /Calcs tab/.test(t)); let half = some || i % 2, told = false; read = [];
       // The build of the question before is still open, with its changes. The card must offer the right one.
       {
-        const imports = v.steps.some((t, k) => k && /^Import\b/.test(t)), want = v.code ?? l.build.code; await button('Lesson').tap();
+        const imports = v.steps.some((t, k) => k && /^(Import\b|Press “Copy build code”)/.test(t)), want = v.code ?? l.build.code; await button('Lesson').tap();
         const first = card.getByRole('button', {name: 'Import the build of this question', exact: true}), again = card.getByRole('button', {name: 'Import the build again', exact: true}), b = await first.count() ? first : await again.count() ? again : null;
-        if (b) { await b.tap(); await quietIn(pob); }
+        if (b) { const was = await open(); await b.tap(); if (b === first) await page.waitForFunction(x => document.querySelector('.pob')?.dataset.build !== x, was, {timeout: 60000}); await quietIn(pob); }
         const got = await pob.getAttribute('data-build'); if (got !== want && !(imports && [l.build.code, ...(v.opens ?? []).map(o => o.code)].includes(got))) say(`question ${i + 1} starts with ${got} open, it needs ${want}, and the card says nothing`);
       }
       // "Keep Eater Beam, and set Lightning Pen to 25." The change of the question before it stands.

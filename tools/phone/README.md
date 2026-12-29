@@ -24,7 +24,7 @@ The code of the panel is in src/phone/: worker.js, bridge/ (Lua, one file for ea
 - `node tools/phone/check.mjs`: all runs. It must print PHONE ENGINE READY. The first time takes about an hour with PARTS=3, and it keeps each result. `node tools/phone/check.mjs 2` runs two shards of 60, as tools/ci/check.sh does.
 - `node tools/phone/pack.mjs`: about a minute. It must print PACK READY. `few` takes every fourth build, as tools/ci/check.sh does.
 - `node tools/phone/tab.mjs calcs`: the test of one tab, about 40 seconds. It must print TAB READY.
-- `npm run build`, then `PHONE=1 npm run walk -- 1.5`: the lesson with the panel, in both themes, about two minutes. It must print WALK READY. `FAST=1` leaves out the scroll test, `PLACES=1` prints where each "Show me" goes, and `SHOTS=folder` saves pictures.
+- `npm run build`, then `PHONE=1 npm run walk -- 1.5`: the lesson with the panel, in both themes, about two minutes. It must print WALK READY. `FAST=1` leaves out the scroll test, `PLACES=1` prints where each "Show me" goes, `LANES=4` walks four lessons at the same time, and `SHOTS=folder` saves pictures.
 
 ## What the check showed
 - 3,537 runs of the course: 3,531 give the same numbers as marking/, and none stops with an error. The other six are in lessons 1.7, 6.1 and 6.2. Two routes to a tree point cost the same there, and this engine takes the other one. Step 33 repairs it.

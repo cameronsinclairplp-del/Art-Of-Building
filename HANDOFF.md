@@ -23,11 +23,12 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
 7. The SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/S0.1 (15 minutes). A learner who did part 1 takes the check of topic S0 first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S0 (about 20 minutes). Then one topic at a time, the check and the lessons that it names: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S5.
 8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2. After topic S5, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC3.
+9. On a phone, with no Path of Building: 30 lessons work now, with a panel in the page. They are 0.0, 1.1, 1.2, 1.4, 1.5, 2.3, 2.4, 2.6, 4.2, 4.3, 4.7, 4.8, 4.9, 4.11, 4.12, 5.2, 5.7, 7.2, 7.3, 9.2, 12.2, 12.3, 12.4, 14.1, 14.2, S0.5, S1.2, S1.4, S3.1 and S3.4. Start with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5. The other lessons still need Path of Building on a PC, and their card says so.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 31: the phone version. The session goes on through steps 32 to 36 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
+Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers. When it stops, start a new one with the same settings and the same line. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -35,20 +36,14 @@ Step 31: the phone version. The session goes on through steps 32 to 36 while it 
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 30 are done and live. Step 31 is at work.
-- Done in step 31: the check is faster with no test less. An engine opens each build once, and a copy of the engine (a fork) does each run. `npm run check` with no memory takes 6 minutes, and it took 15 on GitHub.
-- Done in step 31: the shared parts for the three workers: the builds of a question, the numbers that a question names, the new find.ts, and tools/phone/places.mjs.
-- Done in step 31: item 7, the small repairs. It is live.
-- Done in step 31: item 4, the Skills tab. `node tools/phone/tab.mjs skills` prints TAB READY, 1133 checks.
-- Done in step 31: items 1, 2, 3, 5 and 6. `node tools/phone/tab.mjs` prints TAB READY for side (281 checks), calcs (1064), config (5813) and import (50).
-- Next: the phone walk of the lessons that these tabs can do, the reviewer, and the full `node tools/phone/check.mjs`.
+Steps 1 to 31 are done and live. Step 32 is next, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
 
 ## The phone version
 - The plan is "The phone version: steps 30 to 36" at the end of docs/STEPS.md. The decision is docs/adr/0012. The agents are in .claude/agents/: phone-worker and phone-reviewer on Opus, phone-learner on Sonnet. No step uses Fable.
 - The engine and its tests are in tools/phone/, and its README has the commands. The panel is in src/phone/.
 - The lessons that the panel can do are in src/phone/ready.json. A lesson joins the list when `PHONE=1 npm run walk -- 1.5` with its own number prints WALK READY. Every other lesson keeps the old card, on a phone too.
-- "Show me" reads the words of the step and looks for the name in PoB: src/phone/find.ts. `PLACES=1` with the phone walk prints where each step goes. A wrong place is repaired in src/phone/controls/, with the step word for word.
-- The phone walk makes the changes of the lesson's runs with the control that "Show me" reached, and compares the three numbers at the top with marking/. The list DO in tools/phone/walk.mjs says how a finger makes each change. It knows `config` and `custom`. A new tab adds its own changes there.
+- "Show me" reads the words of the step and looks for the name in PoB: src/phone/find.ts. `node tools/phone/places.mjs 1.5` prints where each step goes, for the questions and for the warm-ups, with no browser. A wrong place is repaired in src/phone/controls/, with the step word for word.
+- The phone walk makes the changes of the lesson's runs with the control that "Show me" reached, and compares the three numbers at the top with marking/. The list DO in tools/phone/walk.mjs says how a finger makes each change. It knows every change of the side bar, Calcs, Configuration and Skills. A new tab adds its own changes there. `LANES=4` walks four lessons at the same time.
 - The move changed no number. Lesson 1.5 before and after: Hit DPS 330,365, with no boss 660,730, with a shock of 50 442,453. Effective Hit Pool 38,743, and 34,634 when she never stands still.
 
 ## The SSF section
@@ -131,6 +126,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 29: every fault of docs/ssf-test-report.md is repaired, one commit for each lesson or case study. 39 lessons, six topic checks, six decks and three case studies are live. Nothing is held, and no check of a lesson is weaker.
 
 - Step 30: the engine is on the site (5.6 MB, only when the panel opens), and all 3,537 runs were compared: 3,531 are the same, and the six known runs of 1.7, 6.1 and 6.2 wait for step 33. The panel has the side bar, Calcs, Configuration, Skills and Items, and lesson 1.5 works with it. New checks: check.mjs (two shards on GitHub), pack.mjs (the 33 builds in the pack of the site, nine of them on GitHub), tab.mjs, and the phone walk. A reviewer proved six faults, and all six are repaired. No lesson and no old check changed.
+- Step 31: the side bar, Calcs, Configuration, Skills and Import are complete, with "Show me" for their steps. 30 lessons do the phone walk in both themes. The estimate was 32: the other lessons all have a step in the Items, Tree or Compare tab. TAB READY for side (281 checks), calcs (1064), config (5813), skills (1133) and import (50), and PHONE ENGINE READY for 3,537 runs with the same six known ones. The small repairs of item 7 are done, and `npm run check` is faster with no test less. A reviewer proved eight faults, and all eight are repaired. No lesson file and nothing in marking/ changed.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -206,6 +202,11 @@ No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
 ## Choices made inside a step
+- Step 31: the strip at the top shows the numbers that the question names, three or four. After a change it shows the number before and the change, as PoB's own comparison writes it. The page still works out no number.
+- Step 31: "Press Copy build code" is an import with one tap on the phone. When a question reads the build of the lesson first, it starts with that build.
+- Step 31: the card and the panel say so when the open build does not fit the step. He imports the right one with one tap, and the page never changes his build by itself.
+- Step 31: a step on another site keeps its link and has no "Show me". A question with such a step and with steps in PoB has the panel (4.11 and 14.2).
+- Step 31: an empty number box goes to PoB only when he leaves the box, because PoB puts its own number in an empty box.
 - Step 30: a phone on its side keeps the panel, with the numbers on the left and the page on the right.
 - Step 30: a phone shows the panel card without asking, and a PC shows the old card with the link. Each card has a link to the other one, and the browser keeps the choice under its own key, outside the backup.
 - Step 30: under each number at the top stands PoB's own number from before the change ("was 330,365"). The sample had a percentage, but the page works out no number.

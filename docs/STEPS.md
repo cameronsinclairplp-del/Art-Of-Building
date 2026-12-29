@@ -260,7 +260,7 @@ Worker A: 1 and 2. Worker B: 3 and 5. Worker C: 4. Each one does 6 for its own t
 Finish line: every lesson that needs only these tabs passes the phone walk. The estimate is 32 lessons and 437 of 705 questions. A lesson that needs a later tab says so on the card.
 
 ### Step 32. Items
-Worker A: 1, 2 and 4, in items.lua and tabs/Items.tsx. Worker B: 3, in bridge/craft.lua and tabs/Craft.tsx.
+Worker A: 1, 2 and 4, in items.lua and tabs/items.tsx. Worker B: 3, in bridge/craft.lua and tabs/Craft.tsx.
 1. Slots, item text, and PoB's own lines "Removing this item will give you".
 2. Wear, take off, undo, borrow from another build, PoB's list of uniques.
 3. The item window: base, prefix and suffix, tier and range, change one line, bench craft, quality.
