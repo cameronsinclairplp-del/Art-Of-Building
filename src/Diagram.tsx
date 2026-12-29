@@ -120,8 +120,9 @@ function Circle({d, at, before}: {d: D; at: string; before: string}) {
   </div><Tiles d={d} at={at} before={before} /></>;
 }
 
-/** The pictures of a control stand in one row on a phone, five at most. A word such as “Lightning” does not fit in a fifth of the row, so then it is three at most. */
-const columns = (labels: string[]) => ({'--n': Math.min(labels.some(t => /\S{9}/.test(t)) ? 3 : 5, labels.length)}) as CSSProperties;
+/** The pictures of a control stand in one row on a phone, five at most. A word such as “Lightning” does not fit in a fifth of the row, so then it is three at most, and four stand as two and two.
+ * On a wide page two stand in a row, and one when a word is longer still, such as “Plaguebringer”. */
+const columns = (labels: string[]) => { const n = labels.length, long = labels.some(t => /\S{9}/.test(t)); return {'--n': long && n === 4 ? 2 : Math.min(long ? 3 : 5, n), '--w': labels.some(t => /\S{12}/.test(t)) ? 1 : 2} as CSSProperties; };
 
 export function Diagram({d}: {d: D}) {
   const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1), [picked, setPicked] = useState('');
