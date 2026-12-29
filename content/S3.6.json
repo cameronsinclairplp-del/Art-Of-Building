@@ -65,9 +65,13 @@
         true
        ]
       ],
-      "say": "More speed and more damage for every weapon. The spectres must live, and stand near."
+      "say": "Each weapon gets three charges. They give more damage to each hit, and a little more speed. The spectres must live, and stand near."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "setting",
+     "box": "minionsUseFrenzyCharges"
+    }
    },
    {
     "kind": "switch",
@@ -86,9 +90,13 @@
         "Leer Cast, Festival Mask"
        ]
       ],
-      "say": "The helmet gives damage to all friends near it. The guardian now needs a safe place."
+      "say": "One line of the helmet gives damage to all friends near it, and so to her weapons. The guardian now needs a safe place."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "guardian",
+     "picture": "https://cdn.poedb.tw/image/Art/2DItems/Armours/Helmets/HelmetDexInt9x.webp"
+    }
    },
    {
     "kind": "switch",
@@ -103,14 +111,18 @@
         "Summon Stone Golem of Safeguarding"
        ]
       ],
-      "say": "Her weapons lose nothing. She does."
+      "say": "Her weapons lose nothing. Her own Effective Hit Pool falls a little."
      },
      {
       "label": "On",
       "do": [],
-      "say": "This golem helps her defence, and not the damage."
+      "say": "This golem takes a part of the melee damage for her. It does nothing for her weapons."
      }
-    ]
+    ],
+    "cause": {
+     "kind": "group",
+     "gem": "Summon Stone Golem of Safeguarding"
+    }
    }
   ],
   "show": [
