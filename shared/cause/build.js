@@ -3,7 +3,7 @@
 // The option of the control names the later build, and from is the build that it stands against. Gold lesson: S0.1.
 // In a diagram about the points of two trees (treeDiff.new and treeDiff.gone), the parts are the points that come and the points that leave.
 import {show} from '../numbers.js';
-import {PICTURE, alsoOf, full, inOrder, known, moved, movesOf, pct} from './common.js';
+import {PICTURE, alsoOf, boxNotes, full, inOrder, known, moved, movesOf, pct} from './common.js';
 
 export const schema = {required: ['from'], properties: {from: {type: 'string', pattern: '^builds/.+\\.xml$'}, picture: PICTURE, pictures: {type: 'object', additionalProperties: PICTURE}}};
 export const texts = [];
@@ -26,9 +26,11 @@ function words(p) {
   const base = !p.base ? `${p.oldBase} is gone` : !p.oldBase ? `New: ${p.base}` : p.base === p.oldBase ? p.base : `${p.oldBase} becomes ${p.base}`;
   return {text: p.name.replace(/^Jewel \d+$/, 'Jewel in the tree'), sub: p.came.length ? `${base}. New lines:` : base, lines: withBefore(p.came, p.left)};
 }
-/** The grey rows of a part. A part with a bar keeps only the rows that can explain it: a tree or an item moves many more, and nobody reads twelve rows.
+/** The grey rows of a part, from the number without this change to the number with it: “becomes” in the part goes from old to new too. */
+const rows = (...a) => readRows(...a).map(({from, to, need: _, ...r}) => ({...r, from: to, to: from}));
+/** The rows as the engine read them, with the change and without it. A part with a bar keeps only the rows that can explain it: a tree or an item moves many more, and nobody reads twelve rows.
  * With another main skill, the gem level and the minion belong to another gem, so a row "from … to …" would compare two things. */
-function rows(now, without, ctx, text, bar) {
+function readRows(now, without, ctx, text, bar) {
   const minions = ctx.tiles.some(t => t.startsWith('minion.')), out = alsoOf(now, without, ctx, text).filter(a => now.skill === without.skill || !/^(Gem level|Quality|Life of one)/.test(a.label));
   if (!bar) {
     // In a build of minions her own hits are no news, so the damage of one minion comes before them.
@@ -60,7 +62,7 @@ export function card(cause, reading, ctx) {
   for (const p of r.parts) {
     const without = full(r.now, p.without), d = movesOf(tiles, r.now, without), w = words(p), bar = d.some(moved), also = rows(r.now, without, ctx, (w.lines || []).join(' '), bar);
     if (pictures[p.name]) seen.add(p.name);
-    if (bar) parts.push({...w, ...(pictures[p.name] ? {picture: pictures[p.name]} : {}), d, also});
+    if (bar) parts.push({...w, ...(pictures[p.name] ? {picture: pictures[p.name]} : {}), d, also, ...(p.kind === 'box' ? boxNotes(p.name, tiles, d) : {})});
     else same.push([w.text, also[0]]);
   }
   for (const k of Object.keys(pictures)) if (!seen.has(k)) throw new Error(`“pictures” names ${k}, and that slot is the same in both builds`);
@@ -70,6 +72,6 @@ export function card(cause, reading, ctx) {
   const amount = (a, v) => `${show(v, a.digits)}${a.unit || ''}`, told = same.filter(([, a]) => a).map(([t, a]) => `${t}: ${a.label}, ${amount(a, a.from)} to ${amount(a, a.to)}`);
   if (same.length) parts.push({text: `${same.length} more changes`, sub: same.map(([t]) => t).join(', '), d: tiles.map(() => 0), also: [], ...(told.length ? {notes: told} : {})});
   return {name: `Level ${r.oldLevel} to level ${r.level}`, ...picture, facts: `The two builds differ in ${r.parts.length} things`,
-    title: 'What each change gives her', lead: `PoB put one thing of the level ${r.oldLevel} build back, alone. A minus: she has less without this change. A plus: she has more without it.`,
+    title: 'What each change gives her', lead: `PoB put one thing of the level ${r.oldLevel} build back, alone. A minus: she has less without this change. A plus: she has more without it. The small rows go from the number without the change to the number with it.`,
     parts, note: `Each part went back alone, so the parts do not add up to the whole change.${rest.some(moved) ? '' : ` With all of them back, PoB shows the level ${r.oldLevel} numbers again.`}`};
 }

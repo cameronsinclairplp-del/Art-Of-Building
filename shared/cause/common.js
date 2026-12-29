@@ -44,6 +44,9 @@ export function alsoOf(was, now, {tiles, leaveOut = []}, text = '') {
   return out;
 }
 
+/** PoB works out the Effective Hit Pool with the hits of the enemy that the Configuration tab names. A boss hits harder, and more damage of one hit does not make her stronger. So a box that names another enemy says it. */
+export const boxNotes = (box, tiles, d) => box === 'Is the enemy a Boss?' && moved(d[tiles.indexOf('effectiveHitPool')] || 0) ? {notes: ['PoB measures this pool with the hits of the chosen enemy. So this box does not make her tougher.']} : {};
+
 /** The largest move of a part. */
 const size = p => Math.max(0, ...p.d.map(Math.abs));
 const says = p => Number(p.also.length > 0 || p.gives?.rows.length > 0);

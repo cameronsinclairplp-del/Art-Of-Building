@@ -1,7 +1,7 @@
 // The kind "setting": one box of the Configuration tab, at two values. The engine side is tools/engine/cards/setting.lua.
 // {"kind": "setting", "box": "multiplierWitheredStackCount", "picture": "https://…"}
 // box is the name that a run uses in ["config", box, value]. The two values come from the options of the control. Gold lesson: S3.2.
-import {PICTURE, TEXT, alsoOf, known} from './common.js';
+import {PICTURE, TEXT, alsoOf, boxNotes, known} from './common.js';
 import {full, onAtStart, ordered, pairOf, shares} from './share.js';
 
 export const schema = {required: ['box'], properties: {box: TEXT, picture: PICTURE}};
@@ -19,8 +19,8 @@ export function card(cause, reading, ctx) {
   const p = reading.card, {tiles, control} = ctx, on = onAtStart(control), off = full(p.now, p.off), start = on ? p.now : off;
   known(tiles, p.now); known(tiles, off);
   const say = w => w === 'empty' && p.empty !== undefined ? `empty (${p.empty})` : w, [a, b] = on ? [p.to, p.from] : [p.from, p.to];
-  const notes = p.empty !== undefined ? [`PoB counts an empty box as ${p.empty} here.`] : [], more = (p.help || []).slice(1);
-  const part = {text: `From ${say(a)} to ${say(b)}`, ...(p.help ? {sub: p.help[0]} : {}), ...(more.length ? {lines: more} : {}), d: shares(tiles, p.now, off, start, on), also: alsoOf(...ordered(p.now, off, on), ctx), ...(notes.length ? {notes} : {})};
+  const d = shares(tiles, p.now, off, start, on), notes = [...(p.empty !== undefined ? [`PoB counts an empty box as ${p.empty} here.`] : []), ...(boxNotes(p.label, tiles, d).notes || [])], more = (p.help || []).slice(1);
+  const part = {text: `From ${say(a)} to ${say(b)}`, ...(p.help ? {sub: p.help[0]} : {}), ...(more.length ? {lines: more} : {}), d, also: alsoOf(...ordered(p.now, off, on), ctx), ...(notes.length ? {notes} : {})};
   return {name: p.label, ...(cause.picture ? {picture: cause.picture} : {}), facts: `Configuration tab, under “${p.section}”`,
     title: 'What this box moves', lead: 'A box is one part, so the bars show its whole change.',
     parts: [part], note: 'PoB changed only this box. A bar is a share of the number before this change.'};

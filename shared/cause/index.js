@@ -49,6 +49,8 @@ export function packCards(diagram, readings, base) {
   return out;
 }
 /** Every number that a card shows. No such number can be the answer of question 1 or 2. */
-export const numbersOf = card => card.parts.flatMap(p => [...p.also.flatMap(a => [a.from, a.to]), ...(p.gives?.rows || []).map(g => g.value)]);
+export const numbersOf = card => card.parts.flatMap(p => [...p.also.flatMap(a => [a.from, a.to]), ...(p.gives?.rows || []).map(g => g.value), ...inTexts([p.text, p.sub, ...(p.lines || []), ...(p.notes || [])])]);
+/** The numbers in the texts of a part: a kind can write one there, such as “Hit DPS of one minion, 50,450 to 49,673”. */
+const inTexts = texts => texts.filter(Boolean).flatMap(t => t.match(/\d[\d,]*(\.\d+)?/g) || []).map(n => Number(n.replaceAll(',', '')));
 /** The texts of a card that the learner reads as sentences: the source. */
 export const whereOf = card => (card.where || []).map(([, t]) => t);
