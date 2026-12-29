@@ -17,3 +17,7 @@ export const names = list => list.length < 2 ? list.join('') : `${list.slice(0, 
 export const inSlot = slot => !slot ? '' : /\d$/.test(slot) ? ` in ${slot}` : ` in her ${slot}`;
 /** One name or a list of names, as a list. */
 export const listOf = x => Array.isArray(x) ? x : x ? [x] : [];
+/** In a minion build, a tile such as “Hit DPS of one sentinel” is not her own hit. So a grey row with her own hit says whose it is. */
+export const hers = (rows, minion) => !minion ? rows : rows.map(a => /^(Hit DPS|Average (Hit|Damage|Burst Damage))$/.test(a.label) ? {...a, label: `Her own ${a.label}`} : a);
+/** PoB writes this after a line that it has no rule for. It still counts a few of them, such as “Maximum 5 Raised Zombies”. A line that moves a number must not say it. */
+export const counted = line => line.replace(/ \(Not supported in PoB yet\)$/, '');

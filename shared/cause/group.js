@@ -3,7 +3,7 @@
 // With "source" and "from", the card says where she gets the gem: {"source": "Quest", "from": "…"}.
 // Gold lessons: S0.5 with one gem for each option, S1.3 with several gems on a slide.
 import {PICTURE, SOURCE, TEXT, alsoOf, full, inOrder, known, moved, movesOf} from './common.js';
-import {inSlot, listOf, names, pictureOf} from './gems.js';
+import {hers, inSlot, listOf, names, pictureOf} from './gems.js';
 
 export const schema = {required: ['gem'], properties: {gem: {anyOf: [TEXT, {type: 'array', minItems: 1, uniqueItems: true, items: TEXT}]}, picture: PICTURE, source: SOURCE, from: TEXT}, dependencies: {source: ['from'], from: ['source']}};
 export const texts = ['from'];
@@ -35,7 +35,7 @@ function ownRows({own}, leaveOut = []) {
 /** One gem as a part. now: the numbers with it, off: the numbers with only this gem out. */
 function partOf(g, now, off, ctx, main, mark) {
   const {tiles} = ctx, helps = g.supports || [], d = movesOf(tiles, now, off);
-  let also = alsoOf(now, off, ctx, g.lines.join(' '));
+  let also = hers(alsoOf(now, off, ctx, g.lines.join(' ')), now.minion);
   if (!d.some(moved)) { const its = ownRows(g, ctx.leaveOut); also = [...its, ...also.filter(a => !its.some(r => r.label === a.label))]; }
   const kind = `${g.support ? 'Support gem' : 'Skill gem'}, level ${g.level}${g.quality ? `, quality ${g.quality}` : ''}`, other = names(helps);
   return {text: g.name, picture: pictureOf(g.name), sub: !g.support || helps.includes(main) ? kind : other ? `${kind}. It helps ${other}, and not ${main}.` : `${kind}. It helps no skill here.`,
