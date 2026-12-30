@@ -222,7 +222,7 @@ function B.sortDb(q)
   local ok, e; repeat ok, e = coroutine.resume(c.run, c) until not ok or coroutine.status(c.run) == "dead" or os.clock() - t > .5
   GetTime = still; collectgarbage(); if not ok then c.trying = nil; error(e) end -- each half second leaves some 50 MB behind
   if coroutine.status(c.run) == "dead" then c.sorted, c.trying, c.run = key, nil, nil; return 100 end
-  return tonumber(c.defaultText:match("%((%d+)%%%)")) or 0
+  return math.min(99, tonumber(c.defaultText:match("%((%d+)%%%)")) or 0) -- PoB says 100% a moment before the list is ready
 end
 -- The name of every unique item, so that a step can name one.
 function B.uniqueNames() local o = {}; for _, it in pairs(main.uniqueDB.list) do o[#o + 1] = it.title end; table.sort(o); return o end
