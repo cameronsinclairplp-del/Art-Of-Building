@@ -21,8 +21,10 @@ export const look = async (root = 'body') => {
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`text outside the page: "${n.data.trim().slice(0, 40)}"`);
     boxes.push([r, n.data.trim().slice(0, 30), e]);
   }
+  // A word button with its full stop stands in a .nobreak of its own. The sentence is one step up.
+  const sentence = e => e.parentElement?.closest(':not(.nobreak)');
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-    const [a, s, x] = boxes[i], [b, t, y] = boxes[j]; if (x.contains(y) || y.contains(x) || x.parentElement === y.parentElement && getComputedStyle(x).display === 'inline') continue;
+    const [a, s, x] = boxes[i], [b, t, y] = boxes[j]; if (x.contains(y) || y.contains(x) || sentence(x) === sentence(y) && getComputedStyle(x).display === 'inline') continue;
     if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 5) out.push(`"${s}" lies on "${t}"`);
   }
   for (const b of document.querySelectorAll('button, input, textarea')) { const c = b.closest('.astryx-card'); if (c && b.checkVisibility() && b.getBoundingClientRect().right > c.getBoundingClientRect().right - 8) out.push(`a control runs out of its card: "${b.textContent.slice(0, 40)}"`); }

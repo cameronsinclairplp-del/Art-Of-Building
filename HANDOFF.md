@@ -477,3 +477,4 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 30/12/2026, step W6: one line can show two per cents on two cards, because a card counts the other controls as they stand now. The card says which changes it counts. The numbers did not change.
 - 30/12/2026, step W6: S2.7 and S4.7 have the view `pool` now, and `bright` names the bright block of S0.3. The five questions, the keys and the runs of every lesson are as they were.
 - 30/12/2026, step W6: the walk also takes phone pictures of the four lessons that show a list. No check became weaker.
+- 30/12/2026, step W6: a word button and its full stop stand in one `.nobreak`, so that no line starts with a full stop. The check for texts that lie on each other (tools/site/look.mjs) looks past it. It is as strict as before.
