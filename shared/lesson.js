@@ -102,7 +102,7 @@ export function pack(lesson, marking) {
     if (copy) o.copy = copy;
     if (builds) o.builds = builds.map(f => ({label: `Copy ${buildName(f)}`, code: f.replace(/^builds\//, '').replace(/\.xml$/, '')}));
     // Every build that the question names, for the phone panel: "Import the level 97 build" opens it with one tap.
-    const named = new Set([...JSON.stringify(v).matchAll(/(?:\{|"number":\s*")(\w+)\./g)].map(m => m[1])), more = new Set([...Object.values(v.runs || {}), ...Object.entries(lesson.runs || {}).filter(([k]) => named.has(k)).map(([, r]) => r)].filter(isRun).map(r => r.build || build.file).concat(builds || []));
+    const named = new Set([...JSON.stringify(v).matchAll(/(?:\{|"number":\s*")(\w+)\./g)].map(m => m[1])), more = new Set([...Object.values(v.runs || {}), ...Object.entries(lesson.runs || {}).filter(([k]) => named.has(k)).map(([, r]) => r)].filter(isRun).flatMap(r => [r.build || build.file, ...(r.do || []).filter(c => c[0] === 'borrow').map(c => c[2])]).concat(builds || []));
     if ([...more].some(f => f !== build.file)) o.opens = [...more].map(f => ({label: buildName(f), code: f.replace(/^builds\//, '').replace(/\.xml$/, '')}));
     if (first?.build && first.build !== build.file) o.code = first.build.replace(/^builds\//, '').replace(/\.xml$/, '');
     return o;

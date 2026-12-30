@@ -1,4 +1,9 @@
 [
+  ["\\b[Dd]ouble-click it\\b", "Tap it, then “Open it”"], ["\\bDouble-click (Marylene’s Fallacy)", "Tap $1, then “Open it”"], ["with a double-click", "with “Edit”"],
+  ["\\bDouble-click (.+?)(?=, and click |\\.(?: |$)|$)", "Tap $1, then “Edit”"], ["\\bdouble-click (.+?)(?=, and (?:click|add) |\\.(?: |$)|$)", "tap $1, then “Edit”"],
+  ["\\bpress (?=Ctrl ?\\+ ?[CVZ])", "tap "], ["\\bCtrl ?\\+ ?C\\b", "“Copy”"], ["\\bCtrl ?\\+ ?V\\b", "“Paste”"], ["\\bCtrl ?\\+ ?Z\\b", "“Undo”"],
+  ["\\bHold Ctrl and click (it|[^.]+)", "Tap $1, then “Put it on”"], ["\\bhold Ctrl and click (it|[^.]+)", "tap $1, then “Put it on”"],
+  ["\\bPress Ctrl ?\\+ ?F\\b", "Use “Find on page” of your browser"],
   ["\\bClick\\b", "Tap"], ["\\bclick\\b", "tap"], ["\\bPress\\b", "Tap"],
   ["\\b[Hh]old the pointer over\\b", "tap"], ["^tap\\b", "Tap"], ["([.:] )tap\\b", "$1Tap"],
   ["on the left side of PoB", "in the side bar"], ["on the left side", "in the side bar"], ["on this screen", "in the lesson"]

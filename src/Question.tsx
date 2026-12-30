@@ -17,7 +17,7 @@ import {choose, due, forPhone, importBuild, isImport, isReady, laterTabs, openPa
 const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : Math.abs(n) < 10 && !Number.isInteger(n) ? show(n, 2) : show(n));
 const isLink = (t: string) => t.includes('](http'), inPob = (v: Version) => !v.steps.some(isLink);
 /** Some steps are on another site, and the others are in PoB. The panel does those. */
-const partPob = (v: Version) => inPob(v) || v.steps.some(t => !isLink(t) && /\bPoB\b|\btab\b|\bRead (Hit|Total|Full|Combined) |^Import\b/.test(t));
+const partPob = (v: Version) => inPob(v) || v.steps.some(t => !isLink(t) && /\bPoB\b|\btab\b|\bRead (Hit|Total|Full|Combined|Effective) |^Import\b|^Hold the pointer over\b/.test(t));
 
 /** The question in full, and what kind of answer fits. It stands above the steps, so that he knows the goal first. */
 export function Ask({ask, sub, about}: {ask: string; sub?: string; about?: string}) { const {body, note} = useRich(ask); return <section className="q" aria-label="The question">

@@ -4,6 +4,7 @@ import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT, json} from '../site/files.mjs';
 import {look} from '../site/look.mjs';
+import {ITEMS, guardianSet} from './walk-items.mjs';
 
 /* How a finger makes each change of a run. tab: where the control stands. at: is this place the one? find: the control, from the page of that place. A new tab of the panel adds its changes here. */
 const tick = async (t, on) => { if ((await t.getAttribute('aria-checked') === 'true') !== on) await t.tap(); };
@@ -13,7 +14,7 @@ const row = (pob, name) => pob.locator('[data-at^="gem:"]').filter({has: pob.pag
 const box = (pob, at) => pob.locator(`[data-at="${at}"]`);
 /** The page of the group that holds this gem. The learner taps the tiles until he sees it. */
 const group = async (pob, name) => { await row(pob, name).waitFor({timeout: await pob.locator('.p-back').count() ? 2500 : 1}).catch(() => {}); if (await row(pob, name).count()) return; while (await pob.locator('.p-back').count()) await pob.locator('.p-back').tap(); const tiles = pob.locator('[data-at^="grp:"]'), n = (await tiles.first().waitFor(), await tiles.count()), main = (await tiles.allTextContents()).findIndex(t => /main skill/i.test(t)); for (const i of [...new Set([Math.max(0, main), ...Array(n).keys()])]) { await tiles.nth(i).tap(); await pob.locator('.p-pane').first().waitFor(); if (await row(pob, name).count()) return; await pob.locator('.p-back').tap(); await tiles.first().waitFor(); } throw new Error(`no group holds ${name}`); };
-const gem = f => ({tab: 'Skills', at: (_, place) => /^(gem|grp):/.test(place), make: async (pob, c) => { await group(pob, c[1]); await f(row(pob, c[1]), c, pob); }});
+const gem = f => ({tab: 'Skills', at: (_, place) => /^(gem|grp|socketed):/.test(place), make: async (pob, c) => { await group(pob, c[1]); await f(row(pob, c[1]), c, pob); }});
 const DO = {
   config: {tab: 'Config', at: ([, v], place) => place === `set:${v}`, make: async (pob, [, v, x]) => {
     await pob.locator('.p-pane, [data-at^="cfg:"]').first().waitFor();
@@ -53,6 +54,14 @@ const DO = {
 DO.boss = {tab: 'Config', at: ([, , preset], place) => place === 'set:enemyIsBoss' || preset && place === 'set:presetBossSkills', make: async (pob, [, boss, preset]) => {
   await DO.config.make(pob, ['config', 'enemyIsBoss', boss]); await quietIn(pob); if (preset) await DO.config.make(pob, ['config', 'presetBossSkills', preset]);
 }};
+Object.assign(DO, ITEMS);
+// The gem of the guardian has a box for its item set, below the main skill.
+DO.guardian = {tab: 'Items', at: ITEMS.unique.at, make: async (pob, [, ...names]) => {
+  await guardianSet(pob, names); await home(pob, 'Side bar'); const ids = ['mainSocketGroup', 'mainSkill'], was = []; for (const k of ids) { const s = box(pob, `main:${k}`).locator('select'); was.push(await s.count() ? await s.inputValue() : null); }
+  await DO.main.make(pob, ['main', 'Animate Guardian']); const set = box(pob, 'main:mainSkillMinion').locator('select'); await set.selectOption(await set.locator('option', {hasText: 'Guardian'}).last().getAttribute('value')); await quietIn(pob);
+  for (const [i, k] of ids.entries()) if (was[i] !== null) { const s = box(pob, `main:${k}`).locator('select'); if (await s.count() && await s.inputValue() !== was[i]) { await s.selectOption(was[i]); await quietIn(pob); } }
+}};
+DO.move = {tab: 'Skills', at: (_, place) => /^(gem|grp|socketed):/.test(place), make: async (pob, [, slot]) => { if (!await pob.locator('[data-at^="socketed:"]').count()) { await home(pob, 'Skills'); await pob.locator('[data-at^="grp:"]', {hasText: /main skill/i}).first().tap(); } await pob.locator('[data-at^="socketed:"] select').first().selectOption({label: slot}); }};
 const quietIn = async pob => { await pob.page().waitForTimeout(80); await pob.page().waitForFunction(() => document.querySelector('.p-strip') && !document.querySelector('.p-strip.busy'), null, {timeout: 60000}); };
 const near = (x, want) => Math.abs(x - want) <= Math.max(.05, Math.abs(want) * 2e-3);
 /** The first page of a tab. */
@@ -65,7 +74,7 @@ const changesOf = run => (run.do ?? []).filter(d => !READS.has(d[0]));
 export async function phone({browser, SITE, shots, problem, ids}) {
   const ready = json(join(ROOT, 'src/phone/ready.json')), want = ids.length ? ids : ready;
   for (const id of want) if (!ready.includes(id)) problem(`${id} is not in src/phone/ready.json`);
-  const jobs = want.filter(id => ready.includes(id)).flatMap(id => ['light', 'dark'].map(scheme => [id, scheme, id === '1.5' && !process.env.FAST]));
+  const jobs = want.filter(id => ready.includes(id)).flatMap(id => (process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']).map(scheme => [id, scheme, id === '1.5' && !process.env.FAST]));
   await Promise.all(Array.from({length: Number(process.env.LANES) || 2}, async () => { while (jobs.length) await lesson(...jobs.shift()); }));
   if (!ids.length) await sheets();
   return want.length;
@@ -112,7 +121,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     }
     async function question(i, v, raw) {
       const name = `question ${i + 1}`; await page.goto(`${SITE}#/lesson/${id}/${i + 5}`); await page.getByRole('heading', {level: 2, name: v.ask.replaceAll('**', '')}).waitFor(); if (v.predict) await page.getByLabel('What do you expect?').fill('higher'); await see(`q${i + 1}-card`, '.page');
-      const away = t => t.includes('](http'), some = v.steps.some(away), card = page.locator('.panelcard'); if (!await card.count()) { if (v.steps.some(t => /\bin PoB\b|\b(Skills|Configuration|Calcs) tab\b/.test(t))) say(`${name}: the card has no panel`); await answer(i, v); return; } // steps on another site only
+      const away = t => t.includes('](http'), some = v.steps.some(away), card = page.locator('.panelcard'); if (!await card.count()) { if (v.steps.some(t => /\bin PoB\b|\b(Skills|Configuration|Calcs) tab\b/.test(t))) say(`${name}: the card has no panel`); await answer(i, v, true); return; } // steps on another site only
       const text = JSON.stringify(raw), named = new Set([...text.matchAll(/(?:\{|"number":\s*")(\w+)\./g)].map(m => m[1])), code = f => f.replace(/^builds\//, '').replace(/\.xml$/, '');
       const runs = [...Object.entries(raw.runs ?? {}).map(([k, r]) => [`q${i + 1}v1/${k}`, r]), ...Object.entries(source.runs ?? {}).filter(([k]) => named.has(k) && !raw.runs?.[k]).map(([k, r]) => [`lesson/${k}`, r])].map(([key, r]) => ({key, build: code(r.build ?? source.build.file), left: changesOf(r)}));
       const pob = page.locator('.pob'), open = () => pob.getAttribute('data-build'), ring = page.locator('.pob [data-held]');
@@ -139,6 +148,8 @@ export async function phone({browser, SITE, shots, problem, ids}) {
         const place = await ring.getAttribute('data-at'), seen = await ring.evaluate(e => { const r = e.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20)); return Boolean(x && (e.contains(x) || x.contains(e))); }); if (!seen) say(`${name}, step ${k + 1}: ${place} is not in sight`);
         read.push(...await numbers(ring));
         if (/\bhold the pointer|\bhover\b|\bread (the|its|both|“)/i.test(v.steps[k]) && place.startsWith('gem:')) { await ring.locator('.p-name').tap(); const over = page.locator('.p-over'); await over.waitFor(); read.push(...await numbers(over)); await see(`q${i + 1}-step${k + 1}-text`, '.p-over'); await page.keyboard.press('Escape'); await over.waitFor({state: 'detached'}); }
+        // A tap on an item shows its text, and the numbers of the build without it.
+        if (/\bhold the pointer|\bhover\b|\b(read|look at|count|name|find|compare) /i.test(v.steps[k]) && /^(slot|item|uniq):/.test(place)) { await ring.tap(); const over = page.locator('.p-over'); if (await over.waitFor({timeout: 3000}).then(() => true, () => false)) { await quietIn(pob); read.push(...await numbers(over)); await see(`q${i + 1}-step${k + 1}-text`, '.p-over'); await page.keyboard.press('Escape'); await over.waitFor({state: 'detached'}); } }
         // A tile of Calcs opens its section. One with damage types has a page for each type.
         if (place.startsWith('sec:') && /\b[Rr]ead\b/.test(v.steps[k])) { await see(`q${i + 1}-step${k + 1}-tile`); await ring.tap(); await view.locator('.p-pane').first().waitFor(); read.push(...await numbers(view)); const types = view.locator('.p-kinds button'); for (let t = 0; t < await types.count(); t++) { await types.nth(t).tap(); read.push(...await numbers(view)); } }
         if (process.env.PLACES) console.log(`  ${id} q${i + 1} step ${k + 1}: ${place}   ${v.steps[k]}`);
@@ -168,13 +179,13 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     /** Every number that a place shows. */
     async function numbers(place) { return place.evaluate(e => [e.innerText, ...[...e.querySelectorAll('input')].map(x => x.value)].join(' ').replace(/,(?=\d{3})/g, '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? []); }
     /** "Use in answer" from the numbers at the top. When the answer is another number, he types it. */
-    async function answer(i, v) {
+    async function answer(i, v, site) {
       const name = `question ${i + 1}`, card = page.locator('[data-answer]'); if (await card.getByText(/^(Right|Here is)/).count()) return;
       const now = await page.locator('.p-strip').count() ? await strip() : [], hit = now.findIndex(([label, x]) => v.number !== undefined && Math.abs(x / v.number - 1) < .02);
       const use = async j => { await button('Path of Building').tap(); if (await page.locator('.p-back').count()) while (await page.locator('.p-back').count()) await page.locator('.p-back').tap(); await page.locator('.p-strip button').nth(j).tap(); await page.locator('.p-toast', {hasText: 'In your answer'}).waitFor(); if (i === 1) await see('toast', '.p-toast'); await button('Lesson').tap(); };
       if (v.number === undefined && !v.choices) { if (!now.length) return; await use(0); const t = await card.getByRole('textbox', {name: 'Your answer'}).inputValue(); if (!t.includes(`${now[0][0]}: `)) say(`${name}: "Use in answer" wrote "${t}"`); return; }
       if (v.choices) { if (now.length) await button('Lesson').tap(); await card.getByRole('button', {name: v.choices[v.choice].replaceAll('**', ''), exact: true}).tap(); }
-      else { if (hit >= 0) await use(hit); else { if (!read.some(x => near(x, v.number))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); if (now.length) await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
+      else { if (hit >= 0) await use(hit); else { if (!site && !read.some(x => near(x, v.number))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); if (now.length) await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
       await card.getByText('Right', {exact: false}).first().waitFor({timeout: 5000}).catch(() => say(`${name}: the answer does not pass`)); await see(`q${i + 1}-right`, '.page');
     }
     /** The phone stopped the worker in the background. The panel must come back with the build and its changes. */

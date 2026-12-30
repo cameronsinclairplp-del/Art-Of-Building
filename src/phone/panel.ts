@@ -47,7 +47,7 @@ export function buildOf(step: string, job: Pick<Job, 'code' | 'home' | 'opens'>)
   return all.find(b => t.includes(b.label.toLowerCase()))?.code ?? job.code;
 }
 /** The names of the tabs that the panel does not have yet, for a question that needs one. */
-const LATER: [RegExp, string][] = [[/\bItems tab\b/, 'Items'], [/\bTree tab\b/, 'Tree'], [/\bCompare\b.*\b(tab|Import)/, 'Compare']];
+const LATER: [RegExp, string][] = [[/\bTree tab\b/, 'Tree'], [/\bCompare\b.*\b(tab|Import)/, 'Compare']];
 export const laterTabs = (steps: string[]) => LATER.filter(([w]) => steps.some(t => w.test(t))).map(([, n]) => n);
 /** The copy button is for PoB on a PC. The panel opens the same build itself. */
 export const inPanel = (step: string) => step.replace(/^Press “Copy build code” on this card, and import that build/, 'Import the build of this question');
