@@ -23,12 +23,12 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
 7. The SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/S0.1 (15 minutes). Screen 2 of every lesson there shows the cause: move a control, and press “Why?” on a number to see which line, gem, point or setting moved it. A learner who did part 1 takes the check of topic S0 first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S0 (about 20 minutes). Then one topic at a time, the check and the lessons that it names: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S5.
 8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2. After topic S5, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC3.
-9. On a phone, with no Path of Building: 30 lessons work now, with a panel in the page. They are 0.0, 1.1, 1.2, 1.4, 1.5, 2.3, 2.4, 2.6, 4.2, 4.3, 4.7, 4.8, 4.9, 4.11, 4.12, 5.2, 5.7, 7.2, 7.3, 9.2, 12.2, 12.3, 12.4, 14.1, 14.2, S0.5, S1.2, S1.4, S3.1 and S3.4. Start with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5. The other lessons still need Path of Building on a PC, and their card says so.
+9. On a phone, with no Path of Building: 100 lessons work now, with a panel in the page. They are 0.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.5, 3.8, 4.2, 4.3, 4.4, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 5.1, 5.2, 5.3, 5.4, 5.7, 5.8, 6.7, 7.2, 7.3, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.8, 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8, 11.1, 11.2, 11.4, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3, 12.4, 13.4, 14.1, 14.2, S0.1, S0.2, S0.3, S0.4, S0.5, S0.6, S1.1, S1.2, S1.3, S1.4, S1.5, S2.1, S2.2, S2.3, S2.6, S2.7, S3.1, S3.3, S3.4, S3.6, S3.7, S4.1, S4.2, S4.3, S4.4, S4.5, S4.6, S4.7, S4.8, S5.1, S5.2, S5.4, S5.5 and S5.6. Start with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/8.1, which changes an item. The other lessons still need Path of Building on a PC, and their card says so.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers. The step is in "The phone version: steps 30 to 36" in docs/STEPS.md. Paste: `Do the next step in HANDOFF.md.`
+Step 33: the Tree and Compare tabs of the phone version, the case studies and the topic checks. Item 0 is done, items 1 to 3 are open. The session goes on through steps 34 to 36 while it can, with Opus workers. The step is in "The phone version: steps 30 to 36" in docs/STEPS.md. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
@@ -36,8 +36,8 @@ Step 32: the Items tab of the phone version. The session goes on through steps 3
 - Permission mode: Auto
 
 ## Where the step is
-Steps 1 to 31 and steps W1 to W6 are done and live. The cause cards of the SSF section are finished: 39 lessons are tested, and every line of docs/cause-test-report.md is repaired.
-Step 32 is in work: items 1 to 4 are built (the Items tab and the item window), and both tab tests pass. The walk of the new lessons is open, and so is the review.
+Steps 1 to 32 and steps W1 to W6 are done and live. The cause cards of the SSF section are finished: 39 lessons are tested, and every line of docs/cause-test-report.md is repaired.
+The phone version has six tabs now, and 100 lessons work with it. The Tree and Compare tabs are missing.
 Step 33, item 0 is done already: the phone engine takes the same tree routes as the PC, and all 3,978 runs of marking/ are the same in it.
 
 ## The causes of the SSF section
@@ -53,7 +53,7 @@ Step 33, item 0 is done already: the phone engine takes the same tree routes as 
 - The engine and its tests are in tools/phone/, and its README has the commands. The panel is in src/phone/.
 - The lessons that the panel can do are in src/phone/ready.json. A lesson joins the list when `PHONE=1 npm run walk -- 1.5` with its own number prints WALK READY. Every other lesson keeps the old card, on a phone too.
 - "Show me" reads the words of the step and looks for the name in PoB: src/phone/find.ts. `node tools/phone/places.mjs 1.5` prints where each step goes, for the questions and for the warm-ups, with no browser. A wrong place is repaired in src/phone/controls/, with the step word for word.
-- The phone walk makes the changes of the lesson's runs with the control that "Show me" reached, and compares the three numbers at the top with marking/. The list DO in tools/phone/walk.mjs says how a finger makes each change. It knows every change of the side bar, Calcs, Configuration and Skills. A new tab adds its own changes there. `LANES=4` walks four lessons at the same time.
+- The phone walk makes the changes of the lesson's runs with the control that "Show me" reached, and compares the three numbers at the top with marking/. The list DO in tools/phone/walk.mjs says how a finger makes each change. It knows every change of the side bar, Calcs, Configuration and Skills, and tools/phone/walk-items.mjs has the changes of Items. A new tab adds its own changes there. `LANES=4` walks four lessons at the same time, and `SCHEME=dark` or `SCHEME=light` walks one theme only.
 - The move changed no number. Lesson 1.5 before and after: Hit DPS 330,365, with no boss 660,730, with a shock of 50 442,453. Effective Hit Pool 38,743, and 34,634 when she never stands still.
 
 ## The SSF section
@@ -138,6 +138,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 
 - Step 30: the engine is on the site (5.6 MB, only when the panel opens), and all 3,537 runs were compared: 3,531 are the same, and the six known runs of 1.7, 6.1 and 6.2 wait for step 33. The panel has the side bar, Calcs, Configuration, Skills and Items, and lesson 1.5 works with it. New checks: check.mjs (two shards on GitHub), pack.mjs (the 33 builds in the pack of the site, nine of them on GitHub), tab.mjs, and the phone walk. A reviewer proved six faults, and all six are repaired. No lesson and no old check changed.
 - Step 31: the side bar, Calcs, Configuration, Skills and Import are complete, with "Show me" for their steps. 30 lessons do the phone walk in both themes. The estimate was 32: the other lessons all have a step in the Items, Tree or Compare tab. TAB READY for side (281 checks), calcs (1064), config (5813), skills (1133) and import (50), and PHONE ENGINE READY for 3,537 runs with the same six known ones. The small repairs of item 7 are done, and `npm run check` is faster with no test less. A reviewer proved eight faults, and all eight are repaired. No lesson file and nothing in marking/ changed.
+- Step 32, 30/12/2026: the Items tab is complete, with the item window. It reads, wears, takes off, copies, makes and changes items as PoB does, and it sets two items side by side. 100 lessons with 500 questions do the phone walk in both themes. The estimate was 102: lessons 14.3 and 14.4 wait. TAB READY for items (752 checks) and craft (938), and PHONE ENGINE READY for all 3,978 runs with no difference left. A reviewer proved five faults, and all five are repaired. The walk proved two more, in fast taps after a change: a tile opened the item from before the change, and the box of "Edit..." could close too early. Both are repaired. No lesson file and nothing in marking/ changed.
 - Repair, 29/12/2026: screen 2 of lesson S1.1 shows the item that he takes off, part by part. The learner asked for it: he saw the numbers fall, but not which line made them fall. Each of the ten items has a card with its picture, its name, its base type, its source, and every modifier with the numbers that it moves. Three link colours join a part to its tile, and “Why?” on a tile leaves only its parts bright. The engine has a new reading, `["item", "Helmet"]`, and S1.1 has eleven new runs. docs/PATTERNS.md, “An item, part by part”, says how a lesson gets such a card. All 3,548 runs were compared in the phone engine after the engine change: PHONE ENGINE READY, with the six known runs. No other lesson changed, and the “Next session” block is as it was.
 - Repair, 29/12/2026: screen 2 of lesson S0.2 has the item card too, without the sources. The learner asked for it. Seven items of the level 60 build show each line and the base type with the numbers that it moves, and each `say` names the part that gives the most. The card changed for both lessons. Under the base type it lists what the base type gives her, as amounts and with block chance, and the bar of the base type is a share of the number that she has now. Its fixed words are word buttons, because S0.2 comes before S0.3. The engine reading of an item has block chance and the defences of the item with no modifier. In S1.1 only the card changed, and the “Next session” block is as it was. All 3,555 runs were compared in the phone engine after the last engine change: PHONE ENGINE READY, with the six known runs.
 - Steps W1 to W6, 30/12/2026: every diagram of the SSF section shows what moved its numbers. One reviewer and three test learners read all 39 lessons. docs/cause-test-report.md has 69 faults, and every one is repaired. Nothing is held.
@@ -189,7 +190,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 27: topic S5 (S5.1 to S5.6) with its check, case study SC3, and the six decks S0 to S5. All 39 lessons of the section are live. Nothing is held, and no check of a lesson changed.
 
 ## Needs Opus High
-Nothing.
+- Lesson 14.4, question 2: the number of marking/ is not the one that PoB shows, on a PC too. When a unique amulet is opened in the item window, PoB copies the anointment of the amulet that she wears. So PoB shows 5,695,131 Hit DPS, and marking/ has 5,451,750. The `variant` change of tools/engine must do the same as PoB, or the steps must take the amulet off first. Look at every other lesson that opens a unique amulet too. The lesson stays on the PC card until then.
 
 ## Still open
 - Lesson 7.2 leaves out a gem level, on a PC too. PoB gives a swapped gem level 20, and marking/ keeps the old level. Question 5, step 2 needs the words "Set its Level to 6."
@@ -216,6 +217,11 @@ No fault of docs/test-report.md, docs/ssf-test-report.md or docs/cause-test-repo
 When one of these is wrong, save a note with "I'm stuck", then "Save for the builder".
 
 ## Choices made inside a step
+- Step 32: a change to an item goes to the build only with "Save" or "Add to build", as in PoB. When he leaves the window with the back button, the item stays open, and "Show me" goes to the item that the step names.
+- Step 32: "Go back to this build" is an import with one tap on the phone, and what he copied stays in "Paste". PoB on a PC opens the saved build again, so the result is the same.
+- Step 32: when the same cluster jewel comes back into its socket, the panel gives her tree points back. PoB on a PC does not do that.
+- Step 32: a question that has only steps on another site has no panel. Trade and Crucible are left out, because no lesson uses them.
+- Step 32: lesson 14.3 waits for the Tree tab, because its last question can change the tree.
 - Step 31: the strip at the top shows the numbers that the question names, three or four. After a change it shows the number before and the change, as PoB's own comparison writes it. The page still works out no number.
 - Step 31: "Press Copy build code" is an import with one tap on the phone. When a question reads the build of the lesson first, it starts with that build.
 - Step 31: the card and the panel say so when the open build does not fit the step. He imports the right one with one tap, and the page never changes his build by itself.
