@@ -84,7 +84,7 @@ export function pack(lesson, marking) {
   const states = group(marking.runs, 'diagram'), cards = packCards(diagram, group(marking.runs, 'cause'), base);
   // causes: how many cards an option has. The button of the option shows the picture of the first one.
   const option = (c, o, i) => { const own = causesOf(c, i); return {label: o.label, ...(o.say ? {say: fill(o.say, base)} : {}), ...(own.length ? {causes: own.length} : {}), ...(c.kind === 'choose' && own[0]?.picture ? {picture: own[0].picture} : {})}; };
-  out.diagram = {view: diagram.view, compare: diagram.compare || 'start', title: diagram.title, intro: fill(diagram.intro, base), alt: diagram.alt, start: startOf(diagram),
+  out.diagram = {view: diagram.view, compare: diagram.compare || 'start', ...(diagram.bright ? {bright: diagram.bright} : {}), title: diagram.title, intro: fill(diagram.intro, base), alt: diagram.alt, start: startOf(diagram),
     controls: diagram.controls.map(c => ({kind: c.kind, label: c.label, options: c.options.map((o, i) => option(c, o, i))})), ...(hasCards(diagram) ? {cards} : {}),
     show: diagram.show.map(s => ({label: s.label, ...(s.unit ? {unit: s.unit} : {}), ...(s.digits !== undefined ? {digits: s.digits} : {})})),
     states: Object.fromEntries(statesOf(diagram).map(st => { const r = states[st.key];

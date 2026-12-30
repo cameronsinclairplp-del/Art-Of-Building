@@ -20,7 +20,7 @@ function onBoth(p, q, ctx, was, now, without) {
 }
 export function card(cause, reading, ctx) {
   const {now, old, new: it} = reading.card, picture = p => cause.old && cause.picture && cause.old !== cause.picture ? {picture: p} : {};
-  const read = (x, at, word, tone, p) => partsOf({...x, now: at}, {...ctx, was: now, unread: true, more: (l, part) => ({kind: l.kind, sub: `${word}: ${l.kind === 'base' ? part.sub.replace('Base', 'base') : KIND[l.kind].replace(/:.*/, '').toLowerCase()}`, tone, ...picture(p), ...(l.kind === 'base' ? {notes: part.notes && [SOCKETS]} : {})})}, tone === 'new' ? cause.key : undefined);
+  const read = (x, at, word, tone, p) => partsOf({...x, now: at}, {...ctx, was: now, unread: true, more: (l, part) => ({kind: l.kind, sub: `${word}: ${l.kind === 'base' ? part.sub.replace('Base', 'base') : l.kind === 'added' ? 'implicit modifier, not from its base type' : KIND[l.kind].replace(/:.*/, '').toLowerCase()}`, tone, ...picture(p), ...(l.kind === 'base' ? {notes: part.notes && [SOCKETS]} : {})})}, tone === 'new' ? cause.key : undefined);
   const comes = read(it, full(now, it.now), 'Comes', 'new', cause.picture);
   // An attribute that falls below what she needs says how much she needs.
   const after = full(now, it.now), needs = label => { const k = {Strength: 'str', Dexterity: 'dex', Intelligence: 'int'}[label]; return k && after[k] < after[`${k}Needed`] ? {need: after[`${k}Needed`]} : {}; };
@@ -32,6 +32,6 @@ export function card(cause, reading, ctx) {
   const parts = inOrder([...comes, ...leaves, ...both]).map(({kind: _, ...p}) => p);
   return {...headOf(it, cause), ...(cause.source ? {tag: cause.source} : {}), from: old ? headOf(old, {picture: cause.old}) : {name: 'An empty slot'},
     title: 'What comes, and what leaves', lead: 'The part with the biggest change comes first. Press “Why?” on a number to see only its parts.', parts,
-    note: `PoB took each part off alone: the old item before the swap, and the new one after it. A bar is a share of the number before the swap.${fromZero(ctx.tiles, now, full(now, it.now))} So the parts do not add up exactly to the whole change.`,
+    note: `PoB took each part off alone: the old item before the swap, and the new one after it. Each per cent is a share of the number before the swap.${fromZero(ctx.tiles, now, full(now, it.now))} So the parts do not add up exactly to the whole change.`,
     ...(cause.source ? {where: [['Its base type', cause.base], ['Its lines', cause.lines]]} : {})};
 }

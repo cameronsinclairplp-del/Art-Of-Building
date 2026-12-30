@@ -35,7 +35,7 @@ function Sum({d, at, before, link}: {d: D; at: string; before: string; link?: Li
   return <><div className={`sum${link ? ' l0' : ''}${link?.focus === 0 ? ' lit' : ''}`}>
     <div className="sumline"><span>{link && <i className="dot" />}<Rich>{d.show[0].label}</Rich></span><b>{show(now)}%</b></div>
     <div className="sumbar"><i className="one" style={{width: w(100)}} /><i className="kept" style={{width: w(kept)}} /><i className="new" style={{width: w(added)}} /></div>
-    <p className="sumtext"><span><i className="key one" />100% that she always has</span> <span><i className="key kept" />the sum of “increased” at the start</span> <span><i className="key new" />what you added</span></p>
+    <p className="sumtext"><span><i className="key one" />100% that she always has</span> <span><i className="key kept" />the sum of “increased” at the start</span>{d.view === 'sum' && Object.values(d.states).some(x => x.v[0] > first) && <> <span><i className="key new" />what you added</span></>}</p>
     <p className="times">100% + {show(now)}% = <b>{show((100 + now) / 100, 2)} times</b> the base damage</p>
     {link?.on && moved(pct(now, d.states[before].v[0])) && <Why link={link} i={0} label={d.show[0].label} up={now > d.states[before].v[0]} />}
   </div><Tiles d={d} at={at} before={before} from={1} link={link} /></>;
@@ -84,13 +84,14 @@ function SwapSheet({d, at}: {d: D; at: string}) {
   if (b.itemLevelNeeded > b.level) repair.push(`One item needs level ${b.itemLevelNeeded}, and she is level ${b.level}. PoB still counts it. She must wait.`);
   const res = (s: Sheet) => ELEMENTS.map(([k]) => s.resist[k]).join(' / '), life = minions && (ma.lifeCostPerSecond > 0 || mb.lifeCostPerSecond > 0),
     mana = (s: Sheet) => life ? `${show(minion(s).lifeCostPerSecond, 1)} / ${show(minion(s).lifeRegenPerSecond, 1)}` : `${show(s.manaCostPerSecond, 1)} / ${show(s.manaRegenPerSecond, 1)}`;
-  const row = (name: string, sub: string, x: ReactNode, y: ReactNode, z: ReactNode) => <tr key={name}><th scope="row">{name}{sub && <small>{sub}</small>}</th><td>{x}</td><td>{y}</td><td>{z}</td></tr>;
+  // long: four numbers in one cell. On a phone, Before and After then stand on two lines.
+  const row = (name: string, sub: string, x: ReactNode, y: ReactNode, z: ReactNode, long = false) => <tr key={name} className={long ? 'long' : undefined}><th scope="row">{name}{sub && <small>{sub}</small>}</th><td data-when="Before">{x}</td><td data-when="After">{y}</td><td>{z}</td></tr>;
   const list = (title: string, items: string[], none: string, cls: string) => <div className={`side ${cls}`}><h3>{title}</h3>{items.length ? <ul>{items.map(t => <li key={t}>{t}</li>)}</ul> : <p>{none}</p>}</div>;
   return <div className="sheet">
     <table><thead><tr><th scope="col">{minions ? 'A minion build' : 'The eight numbers'}</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead><tbody>
       {rows.map(([name, sub, get, digits]) => row(name, sub, show(get(a), digits), show(get(b), digits), <Delta now={get(b)} was={get(a)} />))}
-      {row('Resistances', 'fire / cold / lightning / chaos', res(a), res(b), <span className={`delta${res(a) === res(b) ? ' still' : ''}`}>{res(a) === res(b) ? 'no change' : 'changed'}</span>)}
-      {row(`${life ? 'Life' : 'Mana'} cost and regeneration`, 'each second', mana(a), mana(b), <span className={`delta${mana(a) === mana(b) ? ' still' : ''}`}>{mana(a) === mana(b) ? 'no change' : 'changed'}</span>)}
+      {row('Resistances', 'fire / cold / lightning / chaos', res(a), res(b), <span className={`delta${res(a) === res(b) ? ' still' : ''}`}>{res(a) === res(b) ? 'no change' : 'changed'}</span>, true)}
+      {row(`${life ? 'Life' : 'Mana'} cost and regeneration`, 'each second', mana(a), mana(b), <span className={`delta${mana(a) === mana(b) ? ' still' : ''}`}>{mana(a) === mana(b) ? 'no change' : 'changed'}</span>, true)}
       {last.map(([name, sub, get]) => row(name, sub, show(get(a)), show(get(b)), <Delta now={get(b)} was={get(a)} />))}
       {minions && row('Lowest resistance of a minion', '', `${low(ma)}%`, `${low(mb)}%`, <span className={`delta${low(ma) === low(mb) ? ' still' : ''}`}>{low(ma) === low(mb) ? 'no change' : 'changed'}</span>)}
     </tbody></table>
@@ -102,8 +103,10 @@ function SwapSheet({d, at}: {d: D; at: string}) {
 /** The modifiers that can come, one block for each, as wide as its weight. The modifier that he wants has the topic colour. */
 function Pool({d, at, before}: {d: D; at: string; before: string}) {
   const p = d.states[at].pool!, total = p.weights.reduce((x, y) => x + y, 0);
-  return <><div className="pool" role="img" aria-label={`${p.weights.length} modifiers. The modifier that you want is number ${p.at} by weight.`}>{p.weights.map((w, i) => <i key={i} className={i + 1 === p.at ? 'mine' : ''} style={{flexGrow: w / total * 1000}} />)}</div>
-    <p className="sumtext"><span><i className="key new" />the modifier that you want</span> <span><i className="key kept" />every other modifier that can come</span> <span>A wider block has more weight.</span></p>
+  // The tile with the share or the weight of one modifier names the bright block, because a lesson can follow a modifier that nobody wants, such as the weakest life tier.
+  const mine = d.bright ?? 'the modifier that you want';
+  return <><div className="pool" role="img" aria-label={p.at ? `${p.weights.length} modifiers. The bright block, ${mine}, is number ${p.at} by weight.` : `${p.weights.length} modifiers. ${d.bright ? `None of them is ${mine}.` : 'Each one is a block, as wide as its weight.'}`}>{p.weights.map((w, i) => <i key={i} className={i + 1 === p.at ? 'mine' : ''} style={{flexGrow: w / total * 1000}} />)}</div>
+    <p className="sumtext">{(p.at > 0 || d.bright) && <><span><i className="key new" />{mine}{!p.at && ' (not in this list)'}</span> </>}<span><i className="key kept" />{p.at > 0 ? 'every other modifier that can come' : 'every modifier that can come'}</span> <span>A wider block has more weight.</span></p>
     <Tiles d={d} at={at} before={before} /></>;
 }
 
@@ -122,9 +125,9 @@ function Circle({d, at, before}: {d: D; at: string; before: string}) {
   </div><Tiles d={d} at={at} before={before} /></>;
 }
 
-/** The pictures of a control stand in one row on a phone, five at most. A word such as “Lightning” does not fit in a fifth of the row, so then it is three at most, and four stand as two and two.
+/** The pictures of a control stand in one row on a phone, five at most. A word such as “Lightning” does not fit in a fifth of the row, so then it is three at most, and four stand as two and two. “Weapon” is wide too, so then it is four.
  * On a wide page two stand in a row, and one when a word is longer still, such as “Windscream”. */
-const columns = (labels: string[]) => { const n = labels.length, long = labels.some(t => /\S{9}/.test(t)); return {'--n': long && n === 4 ? 2 : Math.min(long ? 3 : 5, n), '--w': labels.some(t => /\S{10}/.test(t)) ? 1 : 2} as CSSProperties; };
+const columns = (labels: string[]) => { const n = labels.length, long = labels.some(t => /\S{9}/.test(t)); return {'--n': long && n === 4 ? 2 : Math.min(long ? 3 : labels.some(t => /Weapon/.test(t)) ? 4 : 5, n), '--w': labels.some(t => /\S{10}/.test(t)) ? 1 : 2} as CSSProperties; };
 
 export function Diagram({d}: {d: D}) {
   const first = d.start.split('-').map(Number), [at, setAt] = useState(first), [prev, setPrev] = useState(first), [last, setLast] = useState(-1), [focus, setFocus] = useState(-1), [picked, setPicked] = useState('');
@@ -149,7 +152,7 @@ export function Diagram({d}: {d: D}) {
       <div className="view" role="group" aria-label={d.alt}>
         {d.view === 'sheet' ? link && d.show.length > 0 && <Tiles d={d} at={key} before={before} link={link} /> : d.view === 'sum' ? <Sum d={d} at={key} before={before} link={link} /> : d.view === 'pool' ? <Pool d={d} at={key} before={before} /> : d.view === 'circle' ? <Circle d={d} at={key} before={before} />
           : <Tiles d={d} at={key} before={before} link={link} />}
-        {open ? <Causes d={d} cards={cards} open={open} pick={setPicked} focus={focus} /> : link && <p className="item none">{take ? 'Take one item off. Its parts then show here, each with the numbers that it moves.' : 'Move a control. The thing that it changes then shows here, with the numbers that each part moves.'}</p>}
+        {open ? <Causes d={d} at={at} why={d.show.some((_, i) => { const [v, was] = [d.states[key].v[i], d.states[before].v[i]]; return was ? moved(pct(v, was)) : v !== was; })} cards={cards} open={open} pick={setPicked} focus={focus} /> : link && <p className="item none">{take ? 'Take one item off. Its parts then show here, each with the numbers that it moves.' : 'Move a control. The thing that it changes then shows here, with the numbers that each part moves.'}</p>}
         {d.view === 'sheet' && <SwapSheet d={d} at={key} />}
       </div>
     </div>

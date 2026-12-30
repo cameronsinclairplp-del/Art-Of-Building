@@ -35,8 +35,10 @@ export function useRich(text: string): {body: ReactNode; note: ReactNode} {
   const plain = (s: string, from: number): ReactNode => {
     const out: ReactNode[] = []; let at = 0;
     for (const w of found) if (w.at >= from + at && w.end <= from + s.length) {
-      out.push(s.slice(at, w.at - from), <button type="button" className="word" key={w.at} aria-expanded={open === w.name} aria-controls={open === w.name ? `${id}-note` : undefined} onClick={() => setOpened({text, name: open === w.name ? '' : w.name})}>{s.slice(w.at - from, w.end - from)}</button>);
-      at = w.end - from;
+      // A comma or a full stop stays on the line of its word.
+      const mark = /^[,.;:!?)”]+/.exec(s.slice(w.end - from))?.[0] ?? '', button = <button type="button" className="word" key={w.at} aria-expanded={open === w.name} aria-controls={open === w.name ? `${id}-note` : undefined} onClick={() => setOpened({text, name: open === w.name ? '' : w.name})}>{s.slice(w.at - from, w.end - from)}</button>;
+      out.push(s.slice(at, w.at - from), mark ? <span className="nobreak" key={w.at}>{button}{mark}</span> : button);
+      at = w.end - from + mark.length;
     }
     return out.length ? [...out, s.slice(at)] : s;
   };

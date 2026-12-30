@@ -43,7 +43,7 @@ export function packCards(diagram, readings, base) {
   const tiles = diagram.show.map(s => s.stat), out = {};
   for (const c of cardsOf(diagram)) {
     const cause = {...c.cause}; for (const t of c.kind.texts) if (cause[t]) cause[t] = fill(cause[t], base);
-    try { const made = c.kind.card(cause, readings[c.key], {tiles, leaveOut: cause.leaveOut, option: c.i, control: diagram.controls[c.n]}); out[c.key] = {kind: cause.kind, ...made, ...(c.still && diagram.controls.length > 1 ? {note: `${made.note} ${STILL}`} : {})}; }
+    try { const made = c.kind.card(cause, readings[c.key], {tiles, leaveOut: cause.leaveOut, sheet: diagram.view === 'sheet', option: c.i, control: diagram.controls[c.n]}); out[c.key] = {kind: cause.kind, ...made, ...(c.still && diagram.controls.length > 1 ? {note: `${made.note} ${STILL}`} : {})}; }
     catch (e) { throw new Error(`the card of “${diagram.controls[c.n].options[c.i].label}”: ${e.message}`); }
   }
   return out;

@@ -24,6 +24,7 @@ body { margin: 0; }
 .page .word { all: unset; cursor: pointer; border-radius: 4px; text-decoration: underline dotted; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 4px; touch-action: manipulation; }
 .page .word:hover, .page .word[aria-expanded="true"] { text-decoration-style: solid; text-decoration-color: currentColor; } .page .word:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .page .word:active { transform: none; }
+.nobreak { white-space: nowrap; } .page .nobreak .word { white-space: normal; }
 .meaning { display: block; margin-block: 8px 4px; padding: 10px 14px; border-radius: 12px; background: light-dark(#F5F5F8, #26262A); box-shadow: inset 3px 0 0 var(--color-accent); color: var(--color-text-primary); font-size: 16px; font-weight: 400; line-height: 1.45; letter-spacing: 0; max-width: 40em; }
 
 .band { background: var(--color-accent); color: var(--color-on-accent); }
@@ -106,11 +107,13 @@ body { margin: 0; }
 .tiles.link .track i { background: var(--link); } .tiles.link .word { position: relative; z-index: 1; }
 .cause { justify-self: start; min-height: 30px; padding: 3px 12px; border: 2px solid var(--color-border-control); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
 .cause::after { content: ''; position: absolute; inset: 0; border-radius: 18px; } .cause[aria-pressed=true] { border-color: var(--link); background: var(--color-background-card); }
+/* What else is in the numbers of the card. */
+.page .counts { font-size: 15px; max-width: 40em; padding-left: 12px; border-left: 4px solid var(--track); }
 /* The row of small buttons that opens another card. */
 .picks { display: flex; flex-wrap: wrap; gap: 8px; } .picks button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 8px; border: 2px solid var(--color-border-control); border-radius: 14px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; touch-action: manipulation; }
 .picks button[aria-pressed=true] { border-color: var(--color-accent); background: light-dark(#F5F5F8, #26262A); } .picks img { width: 32px; height: 32px; object-fit: contain; } .picks button:not(:has(img)) { padding-left: 14px; }
 .item { display: grid; gap: 14px; min-width: 0; padding: 18px; border-radius: 18px; border: 2px solid var(--track); }
-.item.none { border-style: dashed; color: var(--color-text-secondary); font-size: 15px; } .item .told { font-size: 17px; min-height: 0; } .item > .mut { font-size: 14px; }
+.page .item.none { padding: 18px; border-style: dashed; color: var(--color-text-secondary); font-size: 15px; } .item .told { font-size: 17px; min-height: 0; } .item > .mut { font-size: 14px; }
 .ihead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; } .ihead img { width: 56px; height: 56px; object-fit: contain; }
 .ihead div { display: grid; gap: 2px; } .ihead b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; } .ihead div > span { font-size: 14px; color: var(--color-text-secondary); }
 .isource { align-self: start; padding: 4px 12px; border-radius: 999px; background: var(--color-accent); color: var(--color-on-accent); font-size: 13px; font-weight: 800; white-space: nowrap; }
@@ -153,8 +156,9 @@ body { margin: 0; }
 .one, .key.one { background: light-dark(#8A8A94, #8E8E99); } .kept, .key.kept { background: color-mix(in srgb, var(--color-accent) 45%, var(--track)); } .sumbar .new, .key.new, .pool .mine { background: var(--color-accent); }
 .sumtext { font-size: 15px; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; gap: 4px 16px; } .sumtext > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .key { width: 12px; height: 12px; border-radius: 4px; display: inline-block; flex: none; }
 .times { font-size: 17px; } .times b { font-weight: 800; }
-.pool { display: flex; gap: 1px; height: 44px; border-radius: 12px; overflow: hidden; }
-.pool i { display: block; height: 100%; min-width: 1px; background: color-mix(in srgb, var(--color-accent) 30%, var(--track)); }
+/* The bright block is a few pixels wide in a long list, so it is taller than the others. */
+.pool { display: flex; gap: 1px; height: 56px; padding-block: 6px; } .pool i:first-child { border-radius: 12px 0 0 12px; } .pool i:last-child:not(.mine) { border-radius: 0 12px 12px 0; }
+.pool i { display: block; height: 100%; min-width: 1px; background: color-mix(in srgb, var(--color-accent) 30%, var(--track)); } .pool .mine { height: calc(100% + 12px); min-width: 5px; margin-top: -6px; }
 
 .area { display: grid; gap: 12px; padding: 16px 18px; border-radius: 18px; background: light-dark(#F5F5F8, #26262A); }
 .area svg { width: 100%; max-width: 340px; margin-inline: auto; display: block; }
@@ -167,7 +171,8 @@ body { margin: 0; }
 .sheet small { display: block; font-size: 13px; font-weight: 400; color: var(--color-text-secondary); }
 .sheet td:nth-child(3) { font-weight: 800; }
 /* A phone has no room for four columns, so the name stands above its three numbers. */
-@media (max-width: 700px) { .sheet :is(table, thead, tbody) { display: block; } .sheet tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--color-border); padding: 8px 0; } .sheet :is(th, td) { border: 0; padding: 2px 0; text-align: left; white-space: normal; } .sheet th:first-child { grid-column: 1 / -1; } .sheet th small { display: inline; margin-left: 8px; } }
+@media (max-width: 700px) { .sheet :is(table, thead, tbody) { display: block; } .sheet tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--color-border); padding: 8px 0; } .sheet :is(th, td) { border: 0; padding: 2px 0; text-align: left; white-space: normal; } .sheet th:first-child { grid-column: 1 / -1; } .sheet th small { display: inline; margin-left: 8px; }
+  .sheet tr.long { grid-template-columns: minmax(0, 1fr); } .sheet tr.long td::before { content: attr(data-when); display: inline-block; width: 4.2em; font-weight: 400; color: var(--color-text-secondary); } .sheet tr.long td:last-child::before { content: none; } }
 .sides { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); } @media (min-width: 980px) { .sides { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .side { padding: 16px 18px; border-radius: 18px; background: light-dark(#F5F5F8, #26262A); font-size: 15px; } .side h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
 .side ul { display: grid; gap: 6px; } .side.repair { background: var(--soft); box-shadow: inset 0 0 0 2px var(--color-accent); }

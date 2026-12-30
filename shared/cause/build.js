@@ -28,6 +28,8 @@ function words(p) {
 }
 /** The grey rows of a part, from the number without this change to the number with it: “becomes” in the part goes from old to new too. */
 const rows = (...a) => readRows(...a).map(({from, to, need: _, ...r}) => ({...r, from: to, to: from}));
+/** The energy shield of an item can move with no line about it. Then its base type is the cause, because nothing else of the item gives energy shield. */
+const ofBase = (p, tiles, d) => p.kind === 'slot' && p.base !== p.oldBase && moved(d[tiles.indexOf('energyShield')] || 0) && ![...p.came, ...p.left].some(t => /Energy Shield/.test(t)) ? {notes: ['No line of this item gives energy shield. The new base type has another amount of it than the old one.']} : {};
 /** The rows as the engine read them, with the change and without it. A part with a bar keeps only the rows that can explain it: a tree or an item moves many more, and nobody reads twelve rows.
  * With another main skill, the gem level and the minion belong to another gem, so a row "from … to …" would compare two things. */
 function readRows(now, without, ctx, text, bar) {
@@ -41,7 +43,7 @@ function readRows(now, without, ctx, text, bar) {
   const [a, b] = [now.lifeUnreserved, without.lifeUnreserved], held = r => r.life - r.lifeUnreserved;
   // Auras take life and not mana with Blood Magic. Then a hit has less life to take before it kills her.
   if (Math.abs(held(without) - held(now)) > 1) out.unshift({label: 'Life that no aura reserves', from: a, to: b});
-  return out.filter(r => !/ above the cap$| maximum hit$|^(Strength|Dexterity|Intelligence|Mana|Movement|Energy shield)/.test(r.label) && (minions || !/^(Gem level|Quality|Life of one)/.test(r.label)));
+  return out.filter(r => !/ above the cap$| Max Hit$|^(Strength|Dexterity|Intelligence|Mana|Movement|Energy shield)/.test(r.label) && (minions || !/^(Gem level|Quality|Life of one)/.test(r.label)));
 }
 /** The parts of a card about two passive trees: the notables, the masteries and the small points that leave, and the same for the points that come. Each part names its points. */
 const POINT = {Notable: ['notable', 'notables'], Keystone: ['keystone', 'keystones'], Mastery: ['mastery', 'masteries'], Socket: ['jewel socket', 'jewel sockets'], Normal: ['small point', 'small points']};
@@ -56,13 +58,13 @@ function pointParts(tree, tiles) {
 export function card(cause, reading, ctx) {
   const r = reading.card, {tiles} = ctx, picture = cause.picture ? {picture: cause.picture} : {};
   if (aboutTree(tiles)) return {name: `Level ${r.oldLevel} to level ${r.level}`, ...picture, facts: `Her passive tree: ${many(r.tree.came.count, 'new point')}, ${r.tree.left.count ? `and ${many(r.tree.left.count, 'point')} gone` : 'and no point leaves'}`,
-    title: 'Which points come, and which leave', plain: true, lead: 'A bar is the share of all points that come, or of all points that leave.', parts: inOrder(pointParts(r.tree, tiles)), note: 'The names are the ones of PoB. A number behind a name counts the points with that name.'};
+    title: 'Which points come, and which leave', plain: true, lead: 'Each per cent is a share of all points that come, or of all points that leave.', parts: inOrder(pointParts(r.tree, tiles)), note: 'The names are the ones of PoB. A number behind a name counts the points with that name.'};
   known(tiles, r.now);
   const same = [], parts = [], pictures = cause.pictures || {}, seen = new Set();
   for (const p of r.parts) {
     const without = full(r.now, p.without), d = movesOf(tiles, r.now, without), w = words(p), bar = d.some(moved), also = rows(r.now, without, ctx, (w.lines || []).join(' '), bar);
     if (pictures[p.name]) seen.add(p.name);
-    if (bar) parts.push({...w, ...(pictures[p.name] ? {picture: pictures[p.name]} : {}), d, also, ...(p.kind === 'box' ? boxNotes(p.name, tiles, d) : {})});
+    if (bar) parts.push({...w, ...(pictures[p.name] ? {picture: pictures[p.name]} : {}), d, also, ...(p.kind === 'box' ? boxNotes(p.name, tiles, d) : ofBase(p, tiles, d))});
     else same.push([w.text, also[0]]);
   }
   for (const k of Object.keys(pictures)) if (!seen.has(k)) throw new Error(`“pictures” names ${k}, and that slot is the same in both builds`);

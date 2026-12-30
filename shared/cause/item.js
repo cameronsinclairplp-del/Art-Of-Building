@@ -2,7 +2,7 @@
 // {"kind": "item", "slot": "Helmet", "picture": "https://…", "key": "+1 to Level of all Minion Skill Gems", "source": "Craft", "base": "…", "lines": "…"}
 // Gold lessons: S1.1 with the sources, S0.2 without them.
 import {show} from '../numbers.js';
-import {PICTURE, SOURCE, TEXT, alsoOf, full, givesOf, inOrder, known, movesOf, tile} from './common.js';
+import {PICTURE, SOURCE, TEXT, alsoOf, full, givesOf, inOrder, known, moved, movesOf, tile} from './common.js';
 
 /** source, base and lines come together: a lesson about where items come from has all three, and another lesson has none. */
 export const schema = {required: ['slot'], properties: {slot: TEXT, picture: PICTURE, key: TEXT, source: SOURCE, base: TEXT, lines: TEXT},
@@ -18,7 +18,7 @@ const DEFENCES = [['Armour', 'Armour'], ['Evasion', 'Evasion Rating'], ['EnergyS
  * was: that number. A number that starts at zero has no share, so its share is of the number with the whole thing: all, or now when all is not there. */
 export const gainsOf = (tiles, was, now, without, all = now) => tiles.map(t => { const of = Math.abs(tile(t, was) || tile(t, all)); return of ? Math.round((tile(t, now) - tile(t, without)) / of * 1e4) / 100 : 0; });
 /** What a note adds when a tile was at zero before the thing came. */
-export const fromZero = (tiles, was, now) => tiles.some(t => !tile(t, was) && tile(t, now)) ? ' A number that was zero before has no share, so its bar is a share of the new number.' : '';
+export const fromZero = (tiles, was, now) => tiles.some(t => !tile(t, was) && tile(t, now)) ? ' A number that was zero before has no share, so its per cent is a share of the new number.' : '';
 /** Is the thing of a control on at this position, and off at the start? Then its card shows a gain. A switch has one card for both positions, and it shows the thing with the switch on. */
 export const comesOn = ({control, option}) => (control.kind === 'switch' ? 1 : option) !== (control.start || 0);
 /** The changes among the steps of a lesson. The other steps only read a number, and a card that makes the changes itself has no use for them. */
@@ -43,7 +43,7 @@ export function partsOf(it, ctx, key) {
   const facts = [...DEFENCES.filter(([k]) => def[k]).map(([k, name, unit = '']) => `${name} ${show(def[k])}${unit}`), ...(sockets ? [`Sockets ${sockets}`] : [])], gives = givesOf(bare, off);
   const base = {text: it.base, sub: `${KIND.base}${facts.length ? `: ${facts.join(', ')}` : ''}`, d, also: [],
     ...(gives.length ? {gives: {title: 'For her, this base type gives:', rows: gives, foot: 'These are her numbers, so they can differ from the text of the item.'}} : {}),
-    ...(sockets ? {notes: ['A gem in a socket of its own colour has more quality. PoB keeps the gems of an empty slot, so they lose only that quality. In the game, these gems stop.']} : {})};
+    ...(sockets ? {notes: ['A gem in a socket of its own colour has more quality. PoB keeps the gems of an empty slot, so they lose only that quality. In the game, these gems stop.', ...(d.some((x, i) => moved(x) && /^minion\.|dps/i.test(tiles[i])) && !gives.some(g => /^Quality of/.test(g.label)) ? ['The damage moves here because one of these gems helps her minions, and it loses that quality.'] : [])]} : {})};
   if (base.d.some(Boolean) || gives.length) parts.push({...base, ...more({text: it.base, kind: 'base'}, base)});
   return inOrder(parts);
 }

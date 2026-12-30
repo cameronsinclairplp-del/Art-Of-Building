@@ -23,5 +23,5 @@ export function card(cause, reading, ctx) {
   const part = {text: `From ${say(a)} to ${say(b)}`, ...(p.help ? {sub: p.help[0]} : {}), ...(more.length ? {lines: more} : {}), d, also: alsoOf(...ordered(p.now, off, on), ctx), ...(notes.length ? {notes} : {})};
   return {name: p.label, ...(cause.picture ? {picture: cause.picture} : {}), facts: `Configuration tab, under “${p.section}”`,
     title: 'What this box moves', lead: 'A box is one part, so the bars show its whole change.',
-    parts: [part], note: 'PoB changed only this box. A bar is a share of the number before this change.'};
+    parts: [part], note: 'PoB changed only this box. Each per cent is a share of the number before this change.'};
 }

@@ -23,7 +23,7 @@ export function card(cause, reading, {tiles}) {
     const parts = i.lines.map(l => ({text: l.text, sub: KIND[l.kind], d: gainsOf(tiles, was, all, full(all, l.without)), also: rows(full(mine, l.own), mine), ...(l.unread ? {notes: [UNREAD]} : {})}));
     const base = {text: i.base, sub: KIND.base, d: gainsOf(tiles, was, bare, empty), also: rows(own, bareOwn)};
     return inOrder(base.d.some(moved) || base.also.length ? [...parts, base] : parts); };
-  const lead = 'The part with the biggest change comes first. Press “Why?” on a number to see only its parts.', share = 'A bar is a share of the number at the start.';
+  const lead = 'The part with the biggest change comes first. Press “Why?” on a number to see only its parts.', share = 'Each per cent is a share of the number at the start.';
   if (items.length === 1) { const [i] = items; return {name: i.name, ...picture(i.name, cause.picture || cause.pictures?.[i.name]), facts: `Unique ${i.base}, on the Animate Guardian`, title: 'What each part gives', lead, parts: lines(i),
     note: `PoB took each part off alone. ${share} So the parts do not add up exactly to the whole item.`}; }
   return {name: `${items.length} items on the Animate Guardian`, ...picture('Animate Guardian', cause.picture || cause.pictures?.['Animate Guardian']), title: 'What each item gives', lead,

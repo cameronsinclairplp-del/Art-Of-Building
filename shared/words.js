@@ -20,6 +20,7 @@ const EVERYDAY = {
   swap: (before, word) => word !== 'Swap' && !/\b(?:weapon|you|to) $/i.test(before),
   trigger: (before, word, after) => !/^(?:, damage|: (?:pass|fail)|\*\*)/.test(after) && !/\b(?:checks?[^.]*|chance to )$/i.test(before), // not the first of the four checks
   'build code': before => !/Copy $/.test(before), // the button “Copy build code”
+  'max hit': (before, word, after) => /^: \d/.test(after), // a row of a cause card: “Cold Max Hit: 3,118 to 4,116”
   armour: before => !/\b(?:body|arctic|puts) $/i.test(before),
   flask: (before, word, after) => !/^ \d/.test(after), // the slot Flask 2
 };
@@ -34,6 +35,7 @@ const isProper = name => PROPER.has(name.toLowerCase()) || / \p{Lu}/u.test(name)
 export function finder(terms, names = []) {
   const all = new Map(terms.map(t => [t.name.toLowerCase(), t.name]));
   for (const t of terms) if (t.name.startsWith('Orb of ')) all.set(t.name.replace('Orb', 'Orbs').toLowerCase(), t.name); // “54 Orbs of Alteration”
+  if (all.has('maximum hit')) all.set('max hit', all.get('maximum hit')); // the side bar of PoB says “Cold Max Hit”
   if (!all.size) return () => [];
   // The longest name first: “critical strike chance” is one word, and not “critical strike”.
   const by = list => [...list].sort((a, b) => b.length - a.length).map(safe).join('|');
@@ -48,7 +50,7 @@ export function finder(terms, names = []) {
       const rule = EVERYDAY[key];
       if (rule && !rule(before, m[0], text.slice(end))) continue;
       // “Minion Damage” and “Stone Golem” are names. The first word of a sentence has a capital letter too, and that says nothing.
-      if (CAPITAL.test(m[0]) && !isProper(all.get(key)) && !(key === 'block' && /^ Chance/.test(after))) {
+      if (CAPITAL.test(m[0]) && !isProper(all.get(key)) && !(key === 'block' && /^ Chance/.test(after)) && key !== 'max hit') {
         const last = /(\S+) $/.exec(before)?.[1] ?? '', start = !before.slice(0, -last.length - 1).trim() || /[.!?:“]\s*$/.test(before.slice(0, -last.length - 1));
         if (/^ \p{Lu}/u.test(after) || CAPITAL.test(last) && !start && !/[.!?:,]$/.test(last)) continue;
       }

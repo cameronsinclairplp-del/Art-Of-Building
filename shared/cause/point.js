@@ -23,5 +23,5 @@ export function card(cause, reading, ctx) {
   return {name: p.name, ...(cause.picture ? {picture: cause.picture} : {}), facts: `${p.type}${p.ascendancy ? ` of the ${p.ascendancy}` : ''}`,
     needs: `Costs ${p.ascendancy ? `${p.points} ascendancy ${p.points === 1 ? 'point' : 'points'}` : count(p.points)}${small ? `: ${count(small)} on the way, and this one` : ''}`,
     title: 'What each line gives', lead: 'The line with the biggest change comes first. Press “Why?” on a number to see only its lines.',
-    parts: inOrder(parts), note: `PoB took each line off alone. A bar is a share of the number ${on ? 'with this point' : 'without this point'}. The lines do not add up exactly to the whole point.`};
+    parts: inOrder(parts), note: `PoB took each line off alone. Each per cent is a share of the number ${on ? 'with this point' : 'without this point'}. The lines do not add up exactly to the whole point.`};
 }

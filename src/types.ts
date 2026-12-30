@@ -15,7 +15,7 @@ export type CausePart = {text: string; sub?: string; lines?: string[]; picture?:
 /** The card of one cause: the thing that a control changes, part by part. The part with the biggest move comes first. shared/cause/ makes it, with one file for each kind. facts can hold one word button: "Rare Bone Circlet, [[item level]] 45". from: the thing that this one takes the place of. pick: the text of its small button, when more than one card has the same name. */
 export type CauseCard = {kind: string; name: string; picture?: string; facts?: string; needs?: string; from?: {name: string; picture?: string; facts?: string}; pick?: string; tag?: string; title: string; lead: string; parts: CausePart[]; note: string; /** The bars are shares, so they have no plus. */ plain?: boolean; where?: [string, string][]};
 export type Diagram = {
-  view: 'tiles' | 'sum' | 'sheet' | 'pool' | 'circle'; compare: 'start' | 'last'; title: string; intro: string; alt: string; start: string;
+  view: 'tiles' | 'sum' | 'sheet' | 'pool' | 'circle'; compare: 'start' | 'last'; /** The name of the bright block of a pool, when it is not the modifier that he wants. */ bright?: string; title: string; intro: string; alt: string; start: string;
   controls: {kind: 'choose' | 'switch' | 'slide'; label: string; options: {label: string; say?: string; picture?: string; /** How many cards this option has. */ causes?: number}[]}[];
   /** Every cause card, by the name that shared/cause/key.js gives it. */
   cards?: Record<string, CauseCard>;
