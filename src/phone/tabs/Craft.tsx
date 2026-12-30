@@ -112,14 +112,16 @@ function Sockets({go, boxes}: {go: Go; boxes: Box[]}) {
 }
 
 const many = (l: Box[], b: Box) => (l.filter(x => x.label === b.label).length > 1 ? `${b.label} ${b.n}` : b.label);
+/** The slot under “Put it in”. A box or a list over the window is a page of its own, so the choice stays here until the item closes. */
+let chosen = {of: '', slot: ''};
 function Window({go}: {go: Go}) {
-  const {data: s, error} = useAsk<Craft>('craft'), {busy} = useEngine(), [slot, setSlot] = useState(0), stale = Boolean(s?.box);
+  const {data: s, error} = useAsk<Craft>('craft'), {busy} = useEngine(), [, again] = useState(0), own = s?.name?.split(',')[0] ?? '', slot = chosen.of === own ? (s?.slots ?? []).findIndex(x => x.slot === chosen.slot) + 1 : 0, setSlot = (i: number) => { chosen = {of: own, slot: s?.slots?.[i - 1]?.slot ?? ''}; again(n => n + 1); }, stale = Boolean(s?.box);
   // He left a box of PoB with the back button, so it closes, as with its Cancel.
   useEffect(() => { if (stale && !opens) void act('editItem', 'shut').catch(() => {}); }, [stale]);
   if (!s) return <Wait error={error} />;
   if (!s.open) return <Lead>No item is open here. Go back, and tap an item.</Lead>;
   const is = (...n: string[]) => s.boxes.filter(b => n.some(x => b.at === `craft:${x}` || b.at.startsWith(`craft:${x}:`))), rows = (l: Box[]) => l.length > 0 && <Pane>{l.map(b => <BoxRow key={b.at} go={go} b={b} />)}</Pane>, sockets = is('socket', 'link');
-  const save = async () => { const to = s.slots?.[slot - 1]; if (await send(go, 'saveItem', ...(to ? [to.slot] : []))) { go.back(); go.toast(to ? `${s.name} is in ${to.label}.` : !s.slots ? `${s.name} is saved.` : s.free ? `${s.name} is in ${s.free}.` : `${s.name} is in the build. Choose it in its slot now.`); } };
+  const save = async () => { const to = s.slots?.[slot - 1]; if (await send(go, 'saveItem', ...(to ? [to.slot] : []))) { chosen = {of: '', slot: ''}; go.back(); go.toast(to ? `${s.name} is in ${to.label}.` : !s.slots ? `${s.name} is saved.` : s.free ? `${s.name} is in ${s.free}.` : `${s.name} is in the build. Choose it in its slot now.`); } };
   return <><ItemText lines={s.text} />
     {rows(is('version', 'variant'))}
     {sockets.length > 0 && <Sockets go={go} boxes={sockets} />}
@@ -132,7 +134,7 @@ function Window({go}: {go: Go}) {
     {rows(is('quality', 'catalyst'))}{rows(is('influence'))}{rows(is('enchant', 'anoint', 'corrupt', 'implicit'))}{s.sort && rows([s.sort])}
     <Foot>{s.slots && s.slots.length > 0 && <div className="p-opt" data-at="craft:slot" style={{padding: '0 0 8px 2px'}}><span>Put it in</span><select aria-label="Put it in" value={slot} onChange={e => setSlot(Number(e.target.value))} style={{width: 'min(250px, 62vw)'}}>
       <option value={0} data-key="">{s.free ? `${s.free}, which is empty` : 'No slot yet'}</option>{s.slots.map((x, i) => <option key={x.slot} value={i + 1} data-key={x.slot}>{x.label}{x.has ? `, in place of ${x.has}` : ''}</option>)}</select></div>}
-      <Row><Press main at="craft:save" label={s.save} off={busy} onClick={() => void save()} /><Press at="craft:edit" label={s.edit} off={busy} onClick={() => void press(go, 'editDisplayItem')} /><Press at="craft:cancel" label={s.cancel} off={busy} onClick={() => void send(go, 'shutItem').then(ok => ok && go.back())} /></Row></Foot>
+      <Row><Press main at="craft:save" label={s.save} off={busy} onClick={() => void save()} /><Press at="craft:edit" label={s.edit} off={busy} onClick={() => void press(go, 'editDisplayItem')} /><Press at="craft:cancel" label={s.cancel} off={busy} onClick={() => void send(go, 'shutItem').then(ok => { if (ok) { chosen = {of: '', slot: ''}; go.back(); } })} /></Row></Foot>
   </>;
 }
 

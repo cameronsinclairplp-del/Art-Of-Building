@@ -3,6 +3,7 @@ import {useEffect, useSyncExternalStore} from 'react';
 import ready from './ready.json';
 import words from './controls/words.json';
 import imports from './controls/import.json';
+import {inPanel} from '../../shared/lesson.js';
 
 export type Mode = 'lesson' | 'half' | 'pob';
 /** The steps of the question on the screen. code: the build of this question. last: what the button at the last step says when there is no answer to give. */
@@ -38,7 +39,7 @@ export function showStep(i: number) { goStep(i); setPanel({open: true, mode: sta
 /** Which build a step means: "Import the level 97 build", "Import the build of this lesson again". With no name it is the build of the question. */
 export function buildOf(step: string, job: Pick<Job, 'code' | 'home' | 'opens'>) {
   const named = (imports.steps as Record<string, string>)[step]?.toLowerCase(), its = named && job.opens?.find(b => b.label.toLowerCase() === named)?.code; if (its) return its;
-  const t = (/\bimport\b.*/i.exec(step)?.[0] ?? '').split(/\.\s/)[0].toLowerCase(), all = job.opens ?? [], level = /\blevel (\d+)\b/.exec(t)?.[1], study = /\bcase (?:build|study) (\d+)\b/.exec(t)?.[1];
+  const t = (/\bimport\b.*/i.exec(inPanel(step))?.[0] ?? '').split(/\.\s/)[0].toLowerCase(), all = job.opens ?? [], level = /\blevel (\d+)\b/.exec(t)?.[1], study = /\bcase (?:build|study) (\d+)\b/.exec(t)?.[1];
   const pc = /elementalist|\bher level/.test(t), pick = (f: (code: string) => boolean) => all.find(b => f(b.code))?.code;
   if (level) return (pc ? undefined : pick(c => c === `ssf/ssf-${level}`)) ?? pick(c => c.endsWith(`level-${level}`)) ?? job.code;
   if (study) return pick(c => new RegExp(`cases/0*${study}-`).test(c)) ?? job.code;
@@ -49,8 +50,6 @@ export function buildOf(step: string, job: Pick<Job, 'code' | 'home' | 'opens'>)
 /** The names of the tabs that the panel does not have yet, for a question that needs one. */
 const LATER: [RegExp, string][] = [[/\bTree tab\b/, 'Tree'], [/\bCompare\b.*\b(tab|Import)/, 'Compare']];
 export const laterTabs = (steps: string[]) => LATER.filter(([w]) => steps.some(t => w.test(t))).map(([, n]) => n);
-/** The copy button is for PoB on a PC. The panel opens the same build itself. */
-export const inPanel = (step: string) => step.replace(/^Press “Copy build code” on this card, and import that build/, 'Import the build of this question');
 export const isImport = (step: string) => /^Import\b.*\bbuilds?\b/.test(inPanel(step));
 /** The build that a question starts with. It is the one of the lesson when the build of the question comes in a later step. */
 export function startOf(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>) {

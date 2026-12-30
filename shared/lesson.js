@@ -111,6 +111,10 @@ export function pack(lesson, marking) {
 }
 
 /** The name of a build on its copy button: "level-92" is "the level 92 build". */
+/** A step on another site, with a link or with the name of the site. It has no "Show me". */
+export const onSite = step => step.includes('](http') || /^On the same page\b|\bon poedb\b|\bCraft of Exile\b|\bpage of the wiki\b/.test(step);
+/** The copy button is for PoB on a PC. The panel opens the same build itself, and a build that he left needs a new import. */
+export const inPanel = step => step.replace(/^Press “Copy build code” on this card, and import that build/, 'Import the build of this question').replace(/^Go back to this build\b/, 'Import the build of this question').replace(/^Go back to (the level \d+ build)\b/, 'Import $1');
 export const buildName = file => { const n = file.replace(/^.*\//, '').replace(/\.xml$/, ''), c = /cases\/0*(\d+)-/.exec(file);
   const stage = /^ssf-(\d+)$/.exec(n);
   return stage ? `the SSF level ${stage[1]} build` : c ? `case build ${c[1]}` : file.includes('/source/') ? n : `the ${n === 'arc' ? 'Arc' : n.startsWith('level') ? n.replace('-', ' ') : n.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')} build`; };

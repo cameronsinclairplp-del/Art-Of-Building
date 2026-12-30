@@ -10,6 +10,7 @@ import type {Version} from './types';
 import type {Answer} from './store';
 import {Copy, Rich, Steps, useRich} from './ui';
 import {loadBuild} from './course';
+import {onSite} from '../shared/lesson.js';
 import {choose, due, forPhone, importBuild, isImport, isReady, laterTabs, openPanel, showStep, stepOf, useAnswerBox, useJob, useOnPhone, usePanel, type Job} from './phone/panel';
 
 // A step with a link sends the learner to another tool, such as Craft of Exile.
@@ -17,7 +18,7 @@ import {choose, due, forPhone, importBuild, isImport, isReady, laterTabs, openPa
 const plain = (n: number) => (Math.abs(n) < 1 ? show(n, 3) : Math.abs(n) < 10 && !Number.isInteger(n) ? show(n, 2) : show(n));
 const isLink = (t: string) => t.includes('](http'), inPob = (v: Version) => !v.steps.some(isLink);
 /** Some steps are on another site, and the others are in PoB. The panel does those. */
-const partPob = (v: Version) => inPob(v) || v.steps.some(t => !isLink(t) && /\bPoB\b|\btab\b|\bRead (Hit|Total|Full|Combined|Effective) |^Import\b|^Hold the pointer over\b/.test(t));
+const partPob = (v: Version) => (inPob(v) && !onSite(v.steps[0] ?? '')) || v.steps.some(t => !onSite(t) && /\bPoB\b|\btab\b|\bRead (Hit|Total|Full|Combined|Effective) |^Import\b|^Hold the pointer over\b/.test(t));
 
 /** The question in full, and what kind of answer fits. It stands above the steps, so that he knows the goal first. */
 export function Ask({ask, sub, about}: {ask: string; sub?: string; about?: string}) { const {body, note} = useRich(ask); return <section className="q" aria-label="The question">
@@ -37,7 +38,7 @@ export function PanelCard({job, children}: {job: Job; children?: ReactNode}) {
     {children}
     <div className="again">{p.ready && !here ? <Button label="Import the build of this question" variant="primary" onClick={importBuild} /> : <Button label="Open the panel" variant="primary" onClick={openPanel} />}
       {here && p.changed && <Button label="Import the build again" onClick={importBuild} />}</div>
-    <ol className="steps show">{job.steps.map((t, i) => <li key={i} aria-current={p.open && i === stepOf(p) ? 'step' : undefined}><span><Rich>{forPhone(t)}</Rich></span>{!isLink(t) && <Button size="sm" label={isImport(t) ? 'Import' : 'Show me'} onClick={() => showStep(i)} />}</li>)}</ol>
+    <ol className="steps show">{job.steps.map((t, i) => <li key={i} aria-current={p.open && i === stepOf(p) ? 'step' : undefined}><span><Rich>{forPhone(t)}</Rich></span>{!onSite(t) && <Button size="sm" label={isImport(t) ? 'Import' : 'Show me'} onClick={() => showStep(i)} />}</li>)}</ol>
     <button type="button" className="swap" onClick={() => choose(false)}>Use PoB on a PC</button>
   </div></Card>;
 }

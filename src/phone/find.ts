@@ -1,7 +1,8 @@
 // "Show me": the place that a step names. It compares the words of the step with the names that PoB shows now.
 // When it finds the wrong place, name the right one in src/phone/controls/: "steps": {"the step, word for word": "the name in PoB"}. tools/phone/places.mjs prints every place.
 import {engine} from './engine';
-import {buildOf, inPanel, isImport, type Job} from './panel';
+import {buildOf, isImport, type Job} from './panel';
+import {inPanel} from '../../shared/lesson.js';
 import type {Page, Place} from './parts';
 import {TABS, type TabId} from './tabs';
 import side from './controls/side.json';
@@ -40,11 +41,20 @@ function plain(places: Place[], text: string) {
   return best;
 }
 
+/** The item that the steps talk about, and the item that stands open in the window of PoB. He can leave the window with the back button, and the item stays open there. */
+const ITEM = /^(slot|item|uniq):/, isCraft = (p: {at: string}) => p.at.startsWith('craft:');
+const itemIn = (l: Place[], t: string) => { for (const k of ['slot', 'item', 'uniq']) { const own = l.filter(p => p.at.startsWith(`${k}:`)), p = quoted(own, t) ?? plain(own, t); if (p) return p; } };
+/** Without the places of the item window when another item than the one of the steps is open in it. */
+function fitting(l: Place[], held?: Place) {
+  const open = l.find(p => p.at === 'craft:save')?.page?.title; if (!open || !held) return l;
+  const own = norm(open.split(',')[0]), of = l.filter(p => ITEM.test(p.at) && norm(p.name).split(',')[0] === own);
+  return !of.length || of.some(p => p.at === held.at) ? l : l.filter(p => !isCraft(p));
+}
 /** Names that stood in a tab since the import. A gem that he swapped still says where its socket is. */
 let old: {build: string | null; seen: Map<TabId, Map<string, Place>>} = {build: null, seen: new Map()};
 export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>, i: number): Promise<Target> {
   if (old.build !== engine().build) old = {build: engine().build, seen: new Map()};
-  const known = new Map<TabId, Place[]>(), places = async (t: TabId) => {
+  const known = new Map<TabId, Place[]>(); let places = async (t: TabId) => {
     if (!known.has(t)) {
       const now = await TABS[t].places(), seen = old.seen.get(t) ?? new Map<string, Place>(), names = new Set(now.map(p => p.name)), at = new Set(now.map(p => p.at));
       known.set(t, [...now, ...[...seen.values()].filter(p => !names.has(p.name) && at.has(p.at))]);
@@ -52,6 +62,7 @@ export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>
     }
     return known.get(t)!;
   };
+  let held: Place | undefined; const all = places; places = async t => (t === 'items' ? fitting(await all(t), held) : all(t));
   const strip = () => engine().side!.strip.map(s => ({name: s.name, at: 'strip'}));
   let tab: TabId | undefined, now: Target = {at: 'strip'}, control: Spot | undefined, setting: Spot | undefined;
   for (const [n, step] of job.steps.slice(0, i + 1).map(inPanel).entries()) {
@@ -60,8 +71,10 @@ export async function target(job: Pick<Job, 'steps' | 'code' | 'home' | 'opens'>
       const code = buildOf(step, job), cut = /^.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/.exec(step)!; text = step.slice(cut[0].length);
       now = {import: code, rest: text}; if (n === i) return now; control = setting = undefined; if (!text) continue;
     }
+    held = itemIn(await all('items'), step) ?? held;
     // Two tabs can name a place for one step: a box that PoB shows only after a change, and the control that makes the change.
     let own: Spot | undefined; for (const t of ids) if (!own && CONTROLS[t].steps[step]) { const p = (await places(t)).find(x => x.name === CONTROLS[t].steps[step]); if (p) own = {tab: t, ...p}; }
+    if (!own && held && craft.steps[step as keyof typeof craft.steps]) own = {tab: 'items', ...held}; // the item is not open yet, so he opens it first
     if (own) { tab = own.tab; now = own; if (tab !== 'side') control = own; if (tab === 'config') setting = own; continue; }
     for (const part of sentences(text)) {
       const low = part.toLowerCase(), says = ids.find(t => CONTROLS[t].says.some(w => low.includes(w.toLowerCase()))); let hit: Spot | undefined;

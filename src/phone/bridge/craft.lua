@@ -45,13 +45,20 @@ end
 local function level(l) for _, s in ipairs(l) do if s:match("^Level: ") then return s end end end
 
 -- A slider has a place from 0 to 1. Its stops are the places where PoB shows another text, so that a finger can take each number.
-local function steps(line)
+local function steps(line, text, most)
   local n = 0
+  text = text or function(r) return itemLib.applyRange(line, r) end
   for a, b in line:gmatch("%((%-?[%d%.]+)%-(%-?[%d%.]+)%)") do
     local d = math.max(#(a:match("%.(%d+)") or ""), #(b:match("%.(%d+)") or ""))
     n = math.max(n, math.floor(math.abs(tonumber(b) - tonumber(a)) * 10 ^ d + .5))
   end
-  return math.min(n, 200)
+  -- PoB writes some lines finer than their range: "(2-3)% of Damage Leeched" also has 2.5%.
+  for _ = 1, 4 do
+    local more = false
+    for j = 0, math.min(n, 12) - 1 do local t = text((j + .5) / n); if t ~= text(j / n) and t ~= text((j + 1) / n) then more = true; break end end
+    if not more then break end; n = n * 2
+  end
+  return math.min(n, most or 400)
 end
 local function join(l) local o = {}; for _, s in ipairs(l) do if s == "-" then break end; o[#o + 1] = H.plain(s) end; return table.concat(o, " / ") end
 local known = {}
@@ -77,11 +84,12 @@ local function rangeText(m, r)
   return H.plain(itemLib.applyRange(t.line, r, t.valueScalar, t.corruptedRange))
 end
 function B.craftRoll(k)
+  if not build.itemsTab.displayItem then return {} end -- a second tap came after "Save"
   local o, item, i = {}, build.itemsTab.displayItem, k:match("^displayItemAffixRange(%d+)$")
   if i then return affixStops(k, i) end
   local n = k:match("^line:(%d+)$")
   if n then
-    local m = assert(item.rangeLineList[tonumber(n)], "PoB has no such line"); local all = math.max(1, steps(m.line))
+    local m = assert(item.rangeLineList[tonumber(n)], "PoB has no such line"); local all = math.max(1, steps(m.line, function(r) return rangeText(m, r) end, 2000))
     for j = 0, all do add(o, j / all, rangeText(m, j / all)) end
     return o
   end

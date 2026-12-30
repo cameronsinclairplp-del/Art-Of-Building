@@ -4,6 +4,7 @@ import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT, json} from '../site/files.mjs';
 import {look} from '../site/look.mjs';
+import {inPanel, onSite} from '../../shared/lesson.js';
 import {ITEMS, guardianSet} from './walk-items.mjs';
 
 /* How a finger makes each change of a run. tab: where the control stands. at: is this place the one? find: the control, from the page of that place. A new tab of the panel adds its changes here. */
@@ -38,7 +39,8 @@ const DO = {
   }},
   level: {tab: 'Side bar', at: (_, place) => place === 'level', make: (pob, [, n]) => type(box(pob, 'level').locator('input'), n)},
   // calcs: the steps of the question use the boxes of Calcs. They change only the numbers of Calcs.
-  main: {tab: 'Side bar', at: ([, , part], place, calcs) => part && calcs ? place === 'pick:Skill Part' : /^(main:|grp:|gem:)/.test(place), make: async (pob, [, name, part]) => {
+  main: {tab: 'Side bar', at: ([, , part], place, calcs) => part && calcs ? /^pick:(Socket Group|Skill Part)$/.test(place) : /^(main:|grp:|gem:)/.test(place), make: async (pob, [, name, part]) => {
+    const pick = box(pob, 'pick:Socket Group').locator('select'); if (part && await pick.count() && !await box(pob, 'pick:Skill Part').count()) { await pick.selectOption(await pick.locator('option').evaluateAll((l, n) => l.find(o => o.textContent.includes(n)).value, name)); await quietIn(pob); }
     if (part && await box(pob, 'pick:Skill Part').count()) { await box(pob, 'pick:Skill Part').locator('select').selectOption(String(part - 1)); return 'calcs'; }
     if (!await box(pob, 'main:mainSocketGroup').count()) await home(pob, 'Side bar');
     // One group can hold more than one skill, so the second box chooses among them. PoB shows a single skill as text.
@@ -95,7 +97,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, colorScheme: scheme, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1}), page = await ctx.newPage(), who = `${id} phone ${scheme}`, t0 = Date.now();
     page.setDefaultTimeout(15000); page.on('console', m => ['error', 'warning'].includes(m.type()) && problem(`${who}: console: ${m.text()}`)); page.on('pageerror', e => problem(`${who}: ${e.message}`));
     await page.addInitScript(() => { const W = Worker; window.Worker = class extends W { constructor(u) { super(u); window.lastWorker = this; } }; });
-    let read = []; // the numbers at the places that "Show me" reached
+    let read = [], terms = []; // the numbers at the places that "Show me" reached
     const say = t => problem(`${who}: ${t}`), button = name => page.getByRole('button', {name, exact: true}), tab = name => page.getByRole('tab', {name, exact: true}), view = page.locator('.p-view'), at = a => page.locator(`.pob [data-at="${a.replace(/["\\]/g, '\\$&')}"]`);
     const see = async (name, root = '.pob') => { for (const p of await page.evaluate(look, root)) say(`${name}: ${p}`); if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-${name}.png`)}); };
     const quiet = () => page.waitForFunction(() => document.querySelector('.p-strip') && !document.querySelector('.p-strip.busy'), null, {timeout: 60000});
@@ -104,8 +106,8 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     try {
       await page.goto(`${SITE}#/lesson/${id}/4`); await page.getByRole('heading', {name: 'Do this in Path of Building'}).waitFor(); await see('build-card', '.page');
       await button('Open the panel').tap(); await page.locator('.p-strip').waitFor({timeout: 60000}); await see('side');
-      const top = await strip(), shows = l.build.see.flatMap(s => top.filter(x => s.label.startsWith(x[0].replace(/^Minion: /, ''))).slice(0, 1).map(x => [s, x[1]])); if (!shows.length) say(`no number at the top is on the card of the build: ${top.map(x => x[0])}`);
-      for (const [s, x] of shows) if (Math.abs(x - Number(s.value.replace(/[^\d.]/g, ''))) > (s.value.startsWith('about') ? 10 : 1)) say(`the panel shows ${s.label} ${x}, and the lesson shows ${s.value}`);
+      const top = await strip(), own = [['Level', Number(await at('level').locator('input').inputValue())]], shows = l.build.see.flatMap(s => [...top, ...own].filter(x => s.label.startsWith(x[0].replace(/^(Minion: |Total (?=Life))/, ''))).slice(0, 1).map(x => [s, x[1]])); if (!shows.length) say(`no number at the top is on the card of the build: ${top.map(x => x[0])}`);
+      for (const [s, x] of shows) if (Math.abs(x - Number(s.value.replace(/[^\d.]/g, ''))) > (s.value.startsWith('about') ? Math.max(10, x * 3e-6) : 1)) say(`the panel shows ${s.label} ${x}, and the lesson shows ${s.value}`);
       if (first && scheme === 'light') await tabs({page, say, see, tab, view, at, ctx, back: page.locator('.p-back')});
       for (const [i, q] of l.questions.entries()) await question(i, q.versions[0], source.questions[i].versions[0]);
       if (first) await gone(scheme === 'dark');
@@ -121,15 +123,17 @@ export async function phone({browser, SITE, shots, problem, ids}) {
     }
     async function question(i, v, raw) {
       const name = `question ${i + 1}`; await page.goto(`${SITE}#/lesson/${id}/${i + 5}`); await page.getByRole('heading', {level: 2, name: v.ask.replaceAll('**', '')}).waitFor(); if (v.predict) await page.getByLabel('What do you expect?').fill('higher'); await see(`q${i + 1}-card`, '.page');
-      const away = t => t.includes('](http'), some = v.steps.some(away), card = page.locator('.panelcard'); if (!await card.count()) { if (v.steps.some(t => /\bin PoB\b|\b(Skills|Configuration|Calcs) tab\b/.test(t))) say(`${name}: the card has no panel`); await answer(i, v, true); return; } // steps on another site only
+      const away = onSite, some = v.steps.some(away), card = page.locator('.panelcard'); if (!await card.count()) { if (v.steps.some(t => /\bin PoB\b|\b(Skills|Configuration|Calcs) tab\b/.test(t))) say(`${name}: the card has no panel`); await answer(i, v, true); return; } // steps on another site only
       const text = JSON.stringify(raw), named = new Set([...text.matchAll(/(?:\{|"number":\s*")(\w+)\./g)].map(m => m[1])), code = f => f.replace(/^builds\//, '').replace(/\.xml$/, '');
       const runs = [...Object.entries(raw.runs ?? {}).map(([k, r]) => [`q${i + 1}v1/${k}`, r]), ...Object.entries(source.runs ?? {}).filter(([k]) => named.has(k) && !raw.runs?.[k]).map(([k, r]) => [`lesson/${k}`, r])].map(([key, r]) => ({key, build: code(r.build ?? source.build.file), left: changesOf(r)}));
       const pob = page.locator('.pob'), open = () => pob.getAttribute('data-build'), ring = page.locator('.pob [data-held]');
       const clean = async build => { const b = `build:${build}`; await button('Path of Building').tap(); await home(pob, 'Import'); await at(b).tap(); await page.waitForFunction(x => document.querySelector('.pob')?.dataset.build === x, build, {timeout: 60000}); await quiet(); };
-      const own = runs.filter(r => r.left.length), first = own[0]; const calcs = v.steps.some(t => /Calcs tab/.test(t)); let half = some || i % 2, told = false; read = [];
+      const own = runs.filter(r => r.left.length), still = raw.answer?.number && Object.values(raw.runs ?? {}).length && Object.values(raw.runs).every(r => !changesOf(r).length), first = still ? undefined : own[0]; const calcs = v.steps.some(t => /Calcs tab/.test(t)); let half = some || i % 2, told = false; read = [];
+      // “1,300,000 − Combined DPS”: he reads each number, and no page shows the difference.
+      const sum = raw.answer?.number; terms = / [-+*/] /.test(sum ?? '') ? [...sum.matchAll(/\b([a-z]\w*)((?:\.\w+)+)/g)].map(([, k, path]) => path.slice(1).split('.').reduce((o, p) => o?.[p], marks[raw.runs?.[k] ? `q${i + 1}v1/${k}` : `lesson/${k}`])) : [];
       // The build of the question before is still open, with its changes. The card must offer the right one.
       {
-        const imports = v.steps.some((t, k) => k && /^(Import\b|Press “Copy build code”)/.test(t)), want = v.code ?? l.build.code; await button('Lesson').tap();
+        const imports = v.steps.some(t => /^Import\b/.test(inPanel(t))), want = v.code ?? l.build.code; await button('Lesson').tap();
         const first = card.getByRole('button', {name: 'Import the build of this question', exact: true}), again = card.getByRole('button', {name: 'Import the build again', exact: true}), b = await first.count() ? first : await again.count() ? again : null;
         if (b) { const was = await open(); await b.tap(); if (b === first) await page.waitForFunction(x => document.querySelector('.pob')?.dataset.build !== x, was, {timeout: 60000}); await quietIn(pob); }
         const got = await pob.getAttribute('data-build'); if (got !== want && !(imports && [l.build.code, ...(v.opens ?? []).map(o => o.code)].includes(got))) say(`question ${i + 1} starts with ${got} open, it needs ${want}, and the card says nothing`);
@@ -142,7 +146,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
         // Half of the questions use the card, and the others the bar at the top of the panel.
         await page.evaluate(() => document.querySelectorAll('[data-ring], [data-held]').forEach(x => { x.removeAttribute('data-ring'); x.removeAttribute('data-held'); }));
         if (half || !k) await page.locator('.steps.show li').nth(k).getByRole('button', {name: /^(Show me|Import)$/}).tap(); else { await button('Next step').tap(); await page.locator('.p-now .p-say').tap(); }
-        if (/^(Import\b.*\bbuilds?\b|Press “Copy build code” on this card)/.test(v.steps[k])) { await page.waitForTimeout(150); await quiet(); if (!v.steps[k].replace(/^.*\bimport\b.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/i, '')) continue; } // the step ends with its import
+        if (/^Import\b.*\bbuilds?\b/.test(inPanel(v.steps[k]))) { await page.waitForTimeout(150); await quiet(); if (!inPanel(v.steps[k]).replace(/^.*\bimport\b.*?\bbuilds?\b[^.,]*?(?:[.,]\s*(?:and\s+)?|\s+and\s+|$)/i, '')) continue; } // the step ends with its import
         // The ring goes away after a moment, so the walk holds its place.
         await page.waitForFunction(() => { const e = document.querySelector('.pob [data-ring]'); if (e) e.dataset.held = ''; return Boolean(e); }, null, {timeout: 8000}).catch(() => say(`${name}, step ${k + 1}: "Show me" finds nothing for "${v.steps[k]}"`)); if (!await ring.count()) { if (shots) await page.screenshot({path: join(shots, `phone-${id}-${scheme}-q${i + 1}-step${k + 1}-nothing.png`)}); continue; }
         const place = await ring.getAttribute('data-at'), seen = await ring.evaluate(e => { const r = e.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20)); return Boolean(x && (e.contains(x) || x.contains(e))); }); if (!seen) say(`${name}, step ${k + 1}: ${place} is not in sight`);
@@ -185,7 +189,7 @@ export async function phone({browser, SITE, shots, problem, ids}) {
       const use = async j => { await button('Path of Building').tap(); if (await page.locator('.p-back').count()) while (await page.locator('.p-back').count()) await page.locator('.p-back').tap(); await page.locator('.p-strip button').nth(j).tap(); await page.locator('.p-toast', {hasText: 'In your answer'}).waitFor(); if (i === 1) await see('toast', '.p-toast'); await button('Lesson').tap(); };
       if (v.number === undefined && !v.choices) { if (!now.length) return; await use(0); const t = await card.getByRole('textbox', {name: 'Your answer'}).inputValue(); if (!t.includes(`${now[0][0]}: `)) say(`${name}: "Use in answer" wrote "${t}"`); return; }
       if (v.choices) { if (now.length) await button('Lesson').tap(); await card.getByRole('button', {name: v.choices[v.choice].replaceAll('**', ''), exact: true}).tap(); }
-      else { if (hit >= 0) await use(hit); else { if (!site && !read.some(x => near(x, v.number))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); if (now.length) await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
+      else { if (hit >= 0) await use(hit); else { if (!site && !(terms.length ? terms.every(t => [...read, ...now.map(x => x[1])].some(x => near(x, t))) : read.some(x => near(x, v.number)))) say(`${name}: the answer is ${v.number}, and no place that "Show me" reached has it`); if (now.length) await button('Lesson').tap(); await card.locator('.num input').fill(String(v.number)); } await button('Check').tap(); }
       await card.getByText('Right', {exact: false}).first().waitFor({timeout: 5000}).catch(() => say(`${name}: the answer does not pass`)); await see(`q${i + 1}-right`, '.page');
     }
     /** The phone stopped the worker in the background. The panel must come back with the build and its changes. */

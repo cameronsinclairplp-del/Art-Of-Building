@@ -15,7 +15,7 @@ async function edit(pob, change) {
   await box(pob, 'craft:edit').tap(); const t = box(pob, 'craft:text').locator('textarea'); await t.waitFor(); await t.fill(change(await t.inputValue()));
   await box(pob, 'craft:text').locator('.p-go').tap(); await quietIn(pob); await save(pob);
 }
-async function save(pob) { await box(pob, 'craft:save').tap(); await quietIn(pob); }
+async function save(pob) { const b = box(pob, 'craft:save'); await b.tap(); await b.waitFor({state: 'detached'}); await quietIn(pob); }
 
 /** E.setLine of tools/engine/engine.lua: one line of the text of an item. */
 export function withLine(raw, part, line, where) {
@@ -50,7 +50,7 @@ const shape = l => l.replace(/\{.*?\}/g, '').replace(/\([^()]*\)/g, '#').replace
 /** E.base of tools/engine/engine.lua: another base type with its own implicit lines, and no line for the old defences. */
 export function withBase(raw, old, name) {
   const own = new Set(implicits(old).map(shape)), all = implicits(name), out = []; let left = 0, at = -1;
-  for (const l of raw.replace(/\n+$/, '').split('\n')) {
+  for (const l of raw.trimEnd().split('\n').map(x => x.trimEnd())) {
     if (left) { left--; if (!own.has(shape(l))) all.push(l); } else if (l === old) out.push(name);
     else if (/^Implicits: /.test(l)) { left = Number(l.match(/\d+/)[0]); at = out.push(l) - 1; } else if (!/^(Armour|Evasion|Energy ?Shield|Ward)/.test(l)) out.push(l);
   }
@@ -77,7 +77,9 @@ export const ITEMS = {
   flaskOn: {make: async (pob, [, slot]) => { await top(pob); const t = box(pob, `flask:${slot}`); if (await t.getAttribute('aria-checked') !== 'true') await t.tap(); }},
   flaskOff: {make: async (pob, [, slot]) => { await top(pob); const t = box(pob, `flask:${slot}`); if (await t.getAttribute('aria-checked') !== 'false') await t.tap(); }},
 };
-for (const x of Object.values(ITEMS)) { x.tab = 'Items'; x.at = any; }
+/** A change of an item needs the item window, or the tile of that same item, or a list that has it. */
+const own = ([, slot], place) => /^(craft|item|uniq|items|other|build):/.test(place) || place === `slot:${slot}`;
+for (const [k, x] of Object.entries(ITEMS)) { x.tab = 'Items'; x.at = /^(setLine|base|catalyst|sockets)$/.test(k) ? own : any; }
 
 /** A new item set with the uniques of the guardian, and then her own set again. */
 export async function guardianSet(pob, names) {

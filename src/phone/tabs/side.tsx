@@ -34,7 +34,7 @@ export const side: Tab = {
     const s = useBar(); if (!s) return null;
     const rows = rowsOf(s);
     return <><Pane><div className="p-opt" data-at="level"><span>Level</span><NumberBox label="Level" value={s.level} onChange={n => n === null ? undefined : change(go, 'level', n)} /></div>
-        <Line name="Class" value={s.class} at="class" /><Line name="Ascendancy class" value={[s.ascendancy, s.second].filter(Boolean).join(', ')} at="ascendancy" /><Line name="Points used" value={s.points.replace(/(\d)\s+(\d)/, '$1, $2')} at="points" /></Pane>
+        <Line name="Class" value={s.class} at="class" /><Line name={s.second ? 'Ascendancy' : 'Ascendancy class'} value={[s.ascendancy, s.second].filter(Boolean).join(', ')} at="ascendancy" /><Line name="Points used" value={s.points.replace(/(\d)\s+(\d)/, '$1, $2')} at="points" /></Pane>
       <div className="p-picks"><div style={{paddingTop: 12}}><Boxes go={go} boxes={s.main} call="main" at={b => `main:${b.name}`} /></div></div>
       {blocksOf(s).map((b, i) => <div key={i}>{b.head && <div data-at={`side:${b.head}`}><Area>{b.head}</Area></div>}{b.rows.length > 0 && <Pane>{b.rows.map((r, j) => <Line key={j} name={<Col t={r.label} />} value={r.text} at={`side:${r.name}`} onClick={r.opens ? () => go.open(page(rows, r)) : undefined} />)}</Pane>}</div>)}
       {s.warnings.length > 0 && <div data-at="warnings"><Area>{s.warnings.length} Warnings</Area><Pane>{s.warnings.map(w => <Line key={w} name={<Col t={w} />} />)}</Pane></div>}</>;
