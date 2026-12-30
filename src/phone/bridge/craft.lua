@@ -1,0 +1,1 @@
+-- The item window of PoB (the "display item"): base type, prefix and suffix, range, bench, quality, text.

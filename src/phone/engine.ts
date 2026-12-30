@@ -24,6 +24,8 @@ function put(x: Partial<Engine>) { state = {...state, ...x}; heard.forEach(f => 
 export const useEngine = () => useSyncExternalStore(f => { heard.add(f); return () => heard.delete(f); }, engine);
 
 let worker: Worker | null = null, nth = 0, builds = 0, going: Promise<void> | null = null;
+/** These calls go to PoB as a change does, but the build stays as it is: a choice in Calcs, and the item window before he saves. */
+const NO_CHANGE = new Set(['pick', 'openItem', 'openUnique', 'openText', 'newItem', 'editItem', 'shutItem']);
 /** The changes since the last import, so that a new worker can make them again. */
 let log: [string, Args][] = [];
 const wait = new Map<number, [(x: never) => void, (e: Error) => void]>();
@@ -60,7 +62,7 @@ async function open(name: string) {
 /** One job after the other: a start, an import or a change. */
 let line: Promise<unknown> = Promise.resolve();
 const inLine = <T,>(f: () => Promise<T>) => { const r = line.then(f); line = r.catch(() => {}); return r; };
-const fresh = (side: Side) => { cache.clear(); put({side, turn: state.turn + 1, phase: 'ready', busy: false}); setPanel({ready: true, build: state.build, changed: log.some(([n]) => n !== 'pick')}); };
+const fresh = (side: Side) => { cache.clear(); put({side, turn: state.turn + 1, phase: 'ready', busy: false}); setPanel({ready: true, build: state.build, changed: log.some(([n]) => !NO_CHANGE.has(n))}); };
 
 /** Opens a build of the course. It starts the engine first when that is needed. */
 export const load = (name: string) => inLine(async () => {

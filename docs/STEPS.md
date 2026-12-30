@@ -267,6 +267,12 @@ Worker A: 1, 2 and 4, in items.lua and tabs/items.tsx. Worker B: 3, in bridge/cr
 3. The item window: base, prefix and suffix, tier and range, change one line, bench craft, quality.
 4. Two items side by side with their difference.
 Finish line: the estimate is 102 lessons and 634 questions, all passing the phone walk.
+The contract between the two workers, made by the lead:
+- The item window is a page of the Items tab. tabs/Craft.tsx exports `openItem`, `openUnique`, `openText`, `newItem`, `isCraft`, `CraftPage` and `craftPlaces`. tabs/items.tsx uses these seven names and nothing else of it.
+- PoB keeps the open item in `itemsTab.displayItem`. Nothing reaches the build before Save (`B.saveItem`, "Save" or "Add to build"). `B.shutItem` is Cancel. Calls that change only this open item have a name in NO_CHANGE of src/phone/engine.ts.
+- An item from another build goes to the build as its text, so that a new worker can make the change again. `ask('other', code)` reads the items of another build, and src/phone/worker.js writes the file for it.
+- Names in data-at, tab: `slot:Helmet` and `slot:` with PoB's own name of every socket, `flask:Flask 2` (its tick), `itemset`, `itemset:manage`, `weaponset`, `items:all`, `items:unique`, `items:other`, `items:new`, `items:paste`, `items:undo`, `item:12` (its number in PoB), `uniq:Nimis`, `other:Belt`.
+- Names in data-at, item window: `craft:save`, `craft:cancel`, `craft:edit`, `craft:text`, `craft:base`, `craft:variant`, `craft:quality`, `craft:catalyst`, `craft:influence`, `craft:sockets`, `craft:corrupt`, `craft:add` (Add modifier...), `craft:prefix:1`, `craft:suffix:2`, `craft:roll:prefix:1` and `craft:line:3` (a line with a range). A choice in a list has data-mod with PoB's own text of it.
 
 ### Step 33. Tree, Compare, case studies
 The lead does 0 first. Worker A: 1. Worker B: 2. Worker C: 3.

@@ -53,8 +53,9 @@ onmessage = e => { const {id, name, args} = e.data; queue = queue.then(async () 
   try {
     if (name === 'ping') return say('answer', {id, ok: true});
     if (name === 'start') return say('answer', {id, ok: await start(args[0]), mb: mb()});
-    if (name === 'load') M.FS.writeFile('/build.xml', await xml(args[0]));
-    const r = JSON.parse(run(`return CALL("${name}",${lua(name === 'load' ? ['/build.xml'] : args)})`));
+    // "load" opens a build. "other" only reads the items of another build, and the open one stays.
+    const file = {load: '/build.xml', other: '/other.xml'}[name]; if (file) M.FS.writeFile(file, await xml(args[0]));
+    const r = JSON.parse(run(`return CALL("${name}",${lua(file ? [file, ...args.slice(1)] : args)})`));
     if (r.error) throw new Error(r.error);
     say('answer', {id, ok: r.ok, ms: performance.now() - t, mb: mb()});
     // Tidy the memory after a change, so that it stays small on a phone.

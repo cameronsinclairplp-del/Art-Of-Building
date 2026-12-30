@@ -6,7 +6,9 @@ import {act, ask, useAsk, useEngine} from './engine';
 /** A page of a tab. id names it inside its tab. A page of one number has where, the place of the number in PoB. */
 export type Page = {id: string; title: string; value?: string; where?: unknown[]};
 /** The tile over the page: an item, a gem, a point or the help of a setting. lines are PoB's lines, and "-" is a division. */
-export type Over = {lines: string[]; title?: string; foot?: {label: string; out?: boolean; go: () => void}};
+type Foot = {label: string; out?: boolean; at?: string; go: () => void};
+/** foot: one button at the foot of the tile, or a few. Each one closes the tile first. */
+export type Over = {lines: string[]; title?: string; foot?: Foot | Foot[]};
 export type Go = {open: (p: Page) => void; back: () => void; use: (label: string, value: string) => void; over: (o: Over) => void; toast: (t: string) => void};
 /** A name that a step can use, and where it stands. at is the data-at of its element. A place on a page has that page. */
 export type Place = {name: string; at: string; page?: Page};
@@ -123,6 +125,6 @@ export function OverTile({o, shut}: {o: Over; shut: () => void}) {
   return <div className="p-over" role="dialog" aria-modal="true" aria-label={bare(head[0])} onClick={e => { if (e.target === e.currentTarget) shut(); }}><div style={c ? {'--c': readable('#' + c[1])} as React.CSSProperties : undefined}>
     <header><div>{bare(head[0])}{head[1] && <small>{bare(head[1])}</small>}</div><button type="button" ref={x} aria-label="Close" onClick={shut}>✕</button></header>
     <section>{parts.filter(b => b.some(l => bare(l).trim())).map((b, i) => <div key={i}>{b.map((l, j) => !j && b.length > 1 && CHANGE.test(l) ? <h4 key={j}>{bare(l)}</h4> : <p key={j}><Col t={l} /></p>)}</div>)}</section>
-    {o.foot && <footer><button type="button" className={o.foot.out ? 'out' : undefined} onClick={() => { shut(); o.foot!.go(); }}>{o.foot.label}</button></footer>}
+    {o.foot && <footer>{[o.foot].flat().map(f => <button type="button" key={f.label} data-at={f.at} className={f.out ? 'out' : undefined} onClick={() => { shut(); f.go(); }}>{f.label}</button>)}</footer>}
   </div></div>;
 }

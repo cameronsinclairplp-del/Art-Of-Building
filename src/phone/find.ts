@@ -9,9 +9,10 @@ import calcs from './controls/calcs.json';
 import config from './controls/config.json';
 import skills from './controls/skills.json';
 import items from './controls/items.json';
+import craft from './controls/craft.json';
 import imports from './controls/import.json';
 
-const CONTROLS: Record<TabId, {says: string[]; steps: Record<string, string>}> = {side, calcs, config, skills, items, import: imports};
+const CONTROLS: Record<TabId, {says: string[]; steps: Record<string, string>}> = {side, calcs, config, skills, items: {says: [...items.says, ...craft.says], steps: {...items.steps, ...craft.steps}}, import: imports}; // the item window is a page of the Items tab
 /** at is the data-at of the element. A target with no tab stays where he is, because it stands above the tabs. */
 type Spot = {tab?: TabId; page?: Page; at: string};
 /** import: the build to open. rest: what the same step says after the import. */
