@@ -39,7 +39,7 @@
  "diagram": {
   "view": "tiles",
   "title": "What keeps a minion alive",
-  "intro": "She is a Necromancer of level 70. Choose a minion. Then switch one part off, and watch its life and its resistance.",
+  "intro": "She is a Necromancer of level 70. Choose a minion. Then switch one part off, and watch its life and its resistance. Her own maximum is above the normal 75%, because passive points raise it.",
   "alt": "Four numbers of the level 70 build: the life of one minion, its cold resistance, its Hit DPS and the cold resistance of the character. A choice sets the minion, and three switches change a support gem, an aura and one tick.",
   "controls": [
    {
@@ -61,7 +61,7 @@
       "label": "Sentinel of Absolution",
       "build": "builds/ssf/ssf-70.xml",
       "do": [],
-      "say": "One sentinel hits much harder than one zombie, even with no support gem. It has less life, but it leaves after a few seconds.",
+      "say": "One sentinel hits much harder than one zombie, even with no support gem. It has less life, and its gem Minion Damage takes a part of that life.",
       "cause": {
        "kind": "gem"
       }
@@ -452,6 +452,10 @@
   "rule": "Keep the minions alive first. A mastery, a support gem and an aura do that, and none of them needs a good item."
  },
  "facts": [
+  {
+   "number": "75",
+   "from": "PoB: the maximum resistance before a passive point raises it"
+  },
   {
    "number": "5",
    "from": "The text of the mastery in PoB: Minions Recover 5% of Life on Minion Death. Also 75% less 70%, the fire resistance that is missing"
