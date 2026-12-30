@@ -86,7 +86,7 @@ async function walk(id, scheme) {
             if (d.cards) await causes(page, d, k, i, t => say(`the diagram, “${c.options[i].label}” of “${c.label}”: ${t}`), see); }
           await see(`02-control-${k + 1}`);
         }
-        if (d.cards) { // Each card alone, from the start of the diagram, at the width of a phone.
+        if (d.cards || d.view === 'pool') { // Each card alone, and each list of modifiers, from the start of the diagram, at the width of a phone.
           await page.setViewportSize({width: 390, height: 844});
           for (const [k, c] of d.controls.entries()) for (const i of c.options.keys()) if (i !== first[k]) { const back = button('Back to the start'); if (await back.count()) await back.click(); await to(k, i); await page.evaluate(() => scrollTo(0, 0)); await see(`02-phone-${k + 1}-${i + 1}`); }
           await page.setViewportSize({width: 1280, height: 900});
