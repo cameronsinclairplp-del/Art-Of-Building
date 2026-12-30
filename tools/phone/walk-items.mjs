@@ -45,11 +45,13 @@ async function putOn(pob, slot) {
 async function paste(pob, slot, raw) { await top(pob); await box(pob, 'items:paste').tap(); await page(pob).getByLabel('The text of an item').fill(raw); await page(pob).getByRole('button', {name: 'Read this item'}).tap(); await over(pob).waitFor(); await putOn(pob, slot); }
 
 /** The implicit lines of a base type, from PoB's own files. */
-const BASES = '/opt/aob/pob/src/Data/Bases/', implicits = name => { for (const f of readdirSync(BASES)) { const t = readFileSync(BASES + f, 'utf8'), i = t.indexOf(`itemBases["${name}"]`); if (i >= 0) return (/^\timplicit = "(.*)",$/m.exec(t.slice(i, t.indexOf('\n}', i)))?.[1] ?? '').split('\\n').filter(Boolean); } throw new Error(`PoB has no base type ${name}`); };
+const BASES = '/opt/aob/pob/src/Data/Bases/';
+/** One list for each base type of that name: PoB has three rings that are called Two-Stone Ring. */
+const implicits = name => { const all = readdirSync(BASES).flatMap(f => readFileSync(BASES + f, 'utf8').split(/^(?=itemBases\[)/m)).filter(t => t.startsWith(`itemBases["${name}"]`)).map(t => (/^\timplicit = "(.*)",$/m.exec(t)?.[1] ?? '').split('\\n').filter(Boolean)); if (!all.length) throw new Error(`PoB has no base type ${name}`); return all; };
 const shape = l => l.replace(/\{.*?\}/g, '').replace(/\([^()]*\)/g, '#').replace(/\d+\.?\d*/g, '#');
 /** E.base of tools/engine/engine.lua: another base type with its own implicit lines, and no line for the old defences. */
 export function withBase(raw, old, name) {
-  const own = new Set(implicits(old).map(shape)), all = implicits(name), out = []; let left = 0, at = -1;
+  const own = new Set(implicits(old).flat().map(shape)), all = [...implicits(name)[0]], out = []; let left = 0, at = -1;
   for (const l of raw.trimEnd().split('\n').map(x => x.trimEnd())) {
     if (left) { left--; if (!own.has(shape(l))) all.push(l); } else if (l === old) out.push(name);
     else if (/^Implicits: /.test(l)) { left = Number(l.match(/\d+/)[0]); at = out.push(l) - 1; } else if (!/^(Armour|Evasion|Energy ?Shield|Ward)/.test(l)) out.push(l);

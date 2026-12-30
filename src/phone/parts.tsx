@@ -47,7 +47,7 @@ export function Tile({name, value, note, at, quiet, dashed, tone, onClick}: {nam
 const Arrow = () => <i className="p-arrow" aria-hidden="true">›</i>;
 /** One line: a name and its value. With onClick it opens something, and shows an arrow. */
 export function Line({name, value, at, onClick}: {name: ReactNode; value?: string; at?: string; onClick?: () => void}) {
-  const tall = bare(value).length > 34, inner = <><span>{name}</span><b><Val t={value} /></b></>, cls = tall ? 'p-line tall' : 'p-line';
+  const tall = bare(value).length > 28, inner = <><span>{name}</span><b><Val t={value} /></b></>, cls = tall ? 'p-line tall' : 'p-line';
   return onClick ? <button type="button" className={cls} data-at={at} onClick={onClick}>{inner}{!tall && <Arrow />}</button> : <div className={cls} data-at={at}>{inner}</div>;
 }
 export const Search = ({value, onChange, hint, label}: {value: string; onChange: (t: string) => void; hint: string; label: string}) => <div className="p-find"><input type="search" placeholder={hint} aria-label={label} value={value} autoComplete="off" onChange={e => onChange(e.target.value)} /></div>;

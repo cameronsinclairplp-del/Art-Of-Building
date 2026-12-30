@@ -98,8 +98,8 @@ function BoxRow({go, b, name}: {go: Go; b: Box; name?: string}) {
         : b.type === 'check' ? <Tick on={Boolean(b.value)} label={label} onClick={() => void use(go, b.k, !b.value)} /> : <Words go={go} b={b} />}</div>;
 }
 /** A button of the window. When it opens a box of PoB, the box is the next page. */
-let opens = false;
-const press = async (go: Go, k: string) => { opens = true; try { if (await use(go, k)) { const s = await ask<Craft>('craft'); if (s.box) go.open({id: POP, title: s.box.title}); } } finally { opens = false; } };
+let opens = false; // true until the page of the box goes away, so that the window below does not close the box
+const press = async (go: Go, k: string) => { opens = true; let box = false; try { if (await use(go, k)) { const s = await ask<Craft>('craft'); if (s.box) { box = true; go.open({id: POP, title: s.box.title}); } } } finally { if (!box) opens = false; } };
 
 /** The colours of the sockets in one row, and below it a tick for each link between two of them. */
 function Sockets({go, boxes}: {go: Go; boxes: Box[]}) {
@@ -140,7 +140,7 @@ function Window({go}: {go: Go}) {
 
 /** A box that PoB opens over the window: its own controls in its own order. */
 function Pop({go, fresh}: {go: Go; fresh: boolean}) {
-  const {data, error} = useAsk<Craft>('craft'), {busy} = useEngine(), last = useRef<Craft['box']>(undefined), done = useRef(false); if (data?.box && !done.current) last.current = data.box;
+  const {data, error} = useAsk<Craft>('craft'), {busy} = useEngine(), last = useRef<Craft['box']>(undefined), done = useRef(false); useEffect(() => () => { opens = false; }, []); if (data?.box && !done.current) last.current = data.box;
   const b = last.current; if (!data && !b) return <Wait error={error} />;
   if (!b) return <Lead>This box is closed. Go back to the item.</Lead>;
   const feet = b.boxes.filter(x => /^(save|remove|close|cancel)$/.test(x.k)), kinds = b.boxes.filter(x => x.type === 'button' && !feet.includes(x)), text = b.boxes.find(x => x.type === 'text'), rest = b.boxes.filter(x => x !== text && !feet.includes(x) && !kinds.includes(x));

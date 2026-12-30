@@ -172,7 +172,9 @@ const Ticked = ({s, go, children}: {s: Slot; go: Go; children: ReactNode}) => <d
 function Home({go}: {go: Go}) {
   const {data, error} = useAsk<Items>('items'), {build, busy} = useEngine(); if (!data) return <Wait error={error} />;
   const w = data.words, was = offs(build);
-  const text = (s: Slot) => void ask<string[]>('itemText', s.slot, s.id).then(lines => go.over({lines, foot: [{label: 'Take off', out: true, go: () => void wear(go, s, 0, '')}, {label: 'Change', at: 'items:change', go: () => go.open(slotPage(s))}, {label: 'Edit', at: 'items:open', go: () => openItem(go, s.id, s.title!)}, {label: 'Copy', at: 'items:copy', go: () => void copy(go, s.id)}]}), oops(go));
+  // For a moment after a change the tiles are still those of the build before it, so a tap asks what the slot holds now.
+  const text = (t: Slot) => void ask<Items>('items').then(d => { const s = d.slots.find(x => x.slot === t.slot); if (s?.id) show(s); else go.open(slotPage(s ?? t)); }, oops(go));
+  const show = (s: Slot) => void ask<string[]>('itemText', s.slot, s.id).then(lines => go.over({lines, foot: [{label: 'Take off', out: true, go: () => void wear(go, s, 0, '')}, {label: 'Change', at: 'items:change', go: () => go.open(slotPage(s))}, {label: 'Edit', at: 'items:open', go: () => openItem(go, s.id, s.title!)}, {label: 'Copy', at: 'items:copy', go: () => void copy(go, s.id)}]}), oops(go));
   const tile = (s: Slot) => {
     const at = `slot:${s.slot}`, name = s.group === 'abyss' ? s.slot : s.what, old = was[`${data.set} ${s.slot}`], back = !s.id && old && data.bag.some(b => b.id === old.id) ? old : null;
     const t = s.id ? <Tile key={s.slot} name={name} at={at} tone={s.rarity === 'RELIC' ? 'UNIQUE' : s.rarity} value={s.title} note={s.base} onClick={() => text(s)} />
