@@ -37,7 +37,7 @@ Step 32: the Items tab of the phone version. The session goes on through steps 3
 
 ## Where the step is
 Steps 1 to 31 and steps W1 to W6 are done and live. The cause cards of the SSF section are finished: 39 lessons are tested, and every line of docs/cause-test-report.md is repaired.
-Step 32 is in work: the contract between its two workers is in (docs/STEPS.md, "Step 32. Items"). The two parts, the walk of the new lessons and the review are open.
+Step 32 is in work: items 1 to 4 are built (the Items tab and the item window), and both tab tests pass. The walk of the new lessons is open, and so is the review.
 Step 33, item 0 is done already: the phone engine takes the same tree routes as the PC, and all 3,978 runs of marking/ are the same in it.
 
 ## The causes of the SSF section
