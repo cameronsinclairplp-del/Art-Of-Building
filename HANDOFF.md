@@ -21,30 +21,28 @@ Topics 1 to 14 have all their lessons, and case studies 1 to 10 are ready. The S
    - Topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/14
 5. Each topic has a deck: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/decks. Do it the day after the last lesson of the topic.
 6. The exams, after topic 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/1 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/exam/2
-7. The SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/S0.1 (15 minutes). A learner who did part 1 takes the check of topic S0 first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S0 (about 20 minutes). Then one topic at a time, the check and the lessons that it names: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S5.
+7. The SSF section starts at lesson S0.1 and needs no lesson of topics 1 to 14: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/S0.1 (15 minutes). Screen 2 of every lesson there shows the cause: move a control, and press “Why?” on a number to see which line, gem, point or setting moved it. A learner who did part 1 takes the check of topic S0 first: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S0 (about 20 minutes). Then one topic at a time, the check and the lessons that it names: https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S1, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S2, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S4 and https://cameronsinclairplp-del.github.io/Art-Of-Building/#/check/S5.
 8. The case studies of the SSF section, about 35 minutes each: after topic S3, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC1. After topic S4, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC2. After topic S5, https://cameronsinclairplp-del.github.io/Art-Of-Building/#/case/SC3.
 9. On a phone, with no Path of Building: 30 lessons work now, with a panel in the page. They are 0.0, 1.1, 1.2, 1.4, 1.5, 2.3, 2.4, 2.6, 4.2, 4.3, 4.7, 4.8, 4.9, 4.11, 4.12, 5.2, 5.7, 7.2, 7.3, 9.2, 12.2, 12.3, 12.4, 14.1, 14.2, S0.5, S1.2, S1.4, S3.1 and S3.4. Start with https://cameronsinclairplp-del.github.io/Art-Of-Building/#/lesson/1.5. The other lessons still need Path of Building on a PC, and their card says so.
 
 Save a note for everything that is wrong: "I'm stuck", then "Save for the builder". The learner report carries the notes.
 
 ## Next session
-Step W6: review, test learners, repair and close, the last step of "The causes of the SSF section" in docs/STEPS.md. Paste: `Do the next step in HANDOFF.md.`
+Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers. The step is in "The phone version: steps 30 to 36" in docs/STEPS.md. Paste: `Do the next step in HANDOFF.md.`
 - Model: Opus 5.6
 - Effort: High
 - Ultracode: off
 - Runs on: Cloud, environment "Art of Building"
 - Permission mode: Auto
 
-After step W6, this block is step 32 again: "Step 32: the Items tab of the phone version. The session goes on through steps 33 to 36 while it can, with Opus workers." It has the same settings and the same line.
-
 ## Where the step is
-Steps 1 to 31 are done and live. Steps W1 to W6 come first now, because the learner asked for them on 29/12/2026. Steps W1 to W5 are done, and all 39 lessons show the cause of their numbers. Step W6 is next, and nothing of it is started.
-Step 32 comes after W6, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
+Steps 1 to 31 and steps W1 to W6 are done and live. The cause cards of the SSF section are finished: 39 lessons are tested, and every line of docs/cause-test-report.md is repaired.
+Step 32 is next, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
 
 ## The causes of the SSF section
 - The plan is docs/plan/ssf-causes.md, and the steps are W1 to W6 at the end of docs/STEPS.md. The agents are in .claude/agents/: cause-worker and cause-reviewer on Opus, cause-learner on Sonnet. No step uses Fable.
 - The learner wants every diagram of the section to show which line, gem, point or setting moves which number. He wants it finished with no question to him.
-- All 39 lessons pass the cause test. S0.3, S2.2, S2.7 and S4.7 have no card, because a list of modifiers is their cause. Their tiles and texts show the weights. tools/site/causes.json has the reason for each one, and its waiting list is empty. No lesson stands under "Needs Opus High".
+- All 39 lessons pass the cause test. S0.3, S2.2, S2.7 and S4.7 have no card, because a list of modifiers is their cause. All four show the list as blocks, and their texts name what opens. tools/site/causes.json has the reason for each one, and its waiting list is empty. No lesson stands under "Needs Opus High".
 - A card is three small parts: `cause` in the lesson file, tools/engine/cards/<kind>.lua for the engine and shared/cause/<kind>.js for the page. src/Cause.tsx draws every kind. docs/PATTERNS.md, "A cause card", has the contract. Every kind of the plan works after step W3, and each one has a gold lesson in docs/PATTERNS.md.
 - The plan has ten decisions that are made, so that no step asks about them. Two were tested on 29/12/2026: five link colours pass the palette check, and "Quality: 20" on story items was a fault of tools/builds/lib.lua.
 - Step W1, on 29/12/2026: the story items of the nine stage builds have quality 0. The numbers of 21 lessons changed: S0.1 to S0.6, S1.1 to S1.5, S2.1 to S2.7, S3.1, S3.5 and S5.6. A script compared the order and the sign of every pair of numbers, before and after. No word that compares became wrong, and no right choice changed.
@@ -141,6 +139,7 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 - Step 31: the side bar, Calcs, Configuration, Skills and Import are complete, with "Show me" for their steps. 30 lessons do the phone walk in both themes. The estimate was 32: the other lessons all have a step in the Items, Tree or Compare tab. TAB READY for side (281 checks), calcs (1064), config (5813), skills (1133) and import (50), and PHONE ENGINE READY for 3,537 runs with the same six known ones. The small repairs of item 7 are done, and `npm run check` is faster with no test less. A reviewer proved eight faults, and all eight are repaired. No lesson file and nothing in marking/ changed.
 - Repair, 29/12/2026: screen 2 of lesson S1.1 shows the item that he takes off, part by part. The learner asked for it: he saw the numbers fall, but not which line made them fall. Each of the ten items has a card with its picture, its name, its base type, its source, and every modifier with the numbers that it moves. Three link colours join a part to its tile, and “Why?” on a tile leaves only its parts bright. The engine has a new reading, `["item", "Helmet"]`, and S1.1 has eleven new runs. docs/PATTERNS.md, “An item, part by part”, says how a lesson gets such a card. All 3,548 runs were compared in the phone engine after the engine change: PHONE ENGINE READY, with the six known runs. No other lesson changed, and the “Next session” block is as it was.
 - Repair, 29/12/2026: screen 2 of lesson S0.2 has the item card too, without the sources. The learner asked for it. Seven items of the level 60 build show each line and the base type with the numbers that it moves, and each `say` names the part that gives the most. The card changed for both lessons. Under the base type it lists what the base type gives her, as amounts and with block chance, and the bar of the base type is a share of the number that she has now. Its fixed words are word buttons, because S0.2 comes before S0.3. The engine reading of an item has block chance and the defences of the item with no modifier. In S1.1 only the card changed, and the “Next session” block is as it was. All 3,555 runs were compared in the phone engine after the last engine change: PHONE ENGINE READY, with the six known runs.
+- Steps W1 to W6, 30/12/2026: every diagram of the SSF section shows what moved its numbers. One reviewer and three test learners read all 39 lessons. docs/cause-test-report.md has 69 faults, and every one is repaired. Nothing is held.
 
 ## How the plan works
 - Read docs/plan/README.md first, then the topic file of your lesson. A lesson there has at most 200 words. It gives the inputs, not the lesson text.
@@ -192,12 +191,11 @@ A design session wrote the plan on 26/12/2026. Step 21 made the base, and step 2
 Nothing.
 
 ## Still open
-- For step W6: the walk takes phone pictures only of a lesson with cards. So no picture at 390 pixels shows S0.3, S2.2, S2.7 and S4.7. The learners of step W6 look at them.
 - Lesson 7.2 leaves out a gem level, on a PC too. PoB gives a swapped gem level 20, and marking/ keeps the old level. Question 5, step 2 needs the words "Set its Level to 6."
 - Lesson 4.3, question 5 compares Arc with the level 92 build, but its card on a PC gives only the level 92 build. It needs a first run on builds/practice/arc.xml. The phone panel opens the Arc build already, through src/phone/controls/import.json.
 - Lesson 7.2, question 3: PoB shows the box "# of nearby Enemies" only after a Major God is chosen, and step 1 asks for the box first.
-- All 39 SSF lessons show the cause of their numbers, but no test learner has read the cards yet. Step W6 does that. Topics 1 to 14 have no cause card yet, and they are not in that plan.
-No fault of docs/test-report.md or docs/ssf-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
+- Topics 1 to 14 have no cause card yet, and no step plans them. All 39 SSF lessons show the cause of their numbers.
+No fault of docs/test-report.md, docs/ssf-test-report.md or docs/cause-test-report.md is open. These things could not be tested in a cloud session, so no test learner has seen them on a screen:
 1. The PoB window: pointer texts, the places of boxes and buttons, "Craft item...", "Corrupt...", copy and paste between builds, and "Trade for these items". The steps were read from the code of PoB v2.69.1.
 2. Craft of Exile: the odds in the keys of topics 10 and 11 are from 24/12/2026, and the site can change them.
 3. Prices, the trade site and poe.ninja: they change each day. A key never marks a price.
@@ -475,3 +473,7 @@ When one of these is wrong, save a note with "I'm stuck", then "Save for the bui
 - 29/12/2026, step W5, after the review: “Why?” opens the card with the largest bar in the right direction. In S5.3 it opened Faster Attacks, and the robe gives more.
 - 29/12/2026, step W5, after the review: the sixth link of the level 95 build is Vile Toxins in S4.6 too, as in S3.4. Before, S4.6 took Pierce out, which is the sixth link of the level 92 build.
 - 29/12/2026, step W4: S3.4 starts on Vile Toxins, which is the build as he imports it. S2.7 has two more tiles, the weight of the prefix and the weight of all prefixes.
+- 30/12/2026, step W6: a bar is as long as its share of the longest bar on the card, so “a bar is a share of the number” was wrong. The cards say “each per cent is a share”, and “the longest bar is the biggest move on this card”.
+- 30/12/2026, step W6: one line can show two per cents on two cards, because a card counts the other controls as they stand now. The card says which changes it counts. The numbers did not change.
+- 30/12/2026, step W6: S2.7 and S4.7 have the view `pool` now, and `bright` names the bright block of S0.3. The five questions, the keys and the runs of every lesson are as they were.
+- 30/12/2026, step W6: the walk also takes phone pictures of the four lessons that show a list. No check became weaker.
