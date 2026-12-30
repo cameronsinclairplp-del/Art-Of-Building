@@ -1,6 +1,6 @@
 // Path of Building's own code, running on this phone. No number here is worked out by this page.
 // The page sends {id, name, args}. "start" loads the engine, "load" opens a build code, "ping" says that the worker lives, and every other name is a function of B in bridge/.
-let M, queue = Promise.resolve();
+let M, queue = Promise.resolve(), tidy;
 const say = (kind, data) => postMessage({kind, ...data});
 const run = s => M.ccall('run', 'string', ['string'], [s]);
 const bytes = async (stream, seen = () => {}) => {
@@ -59,6 +59,6 @@ onmessage = e => { const {id, name, args} = e.data; queue = queue.then(async () 
     if (r.error) throw new Error(r.error);
     say('answer', {id, ok: r.ok, ms: performance.now() - t, mb: mb()});
     // Tidy the memory after a change, so that it stays small on a phone.
-    if (r.ok?.rows) setTimeout(() => { queue = queue.then(() => run('collectgarbage()')); }, 60);
+    if (r.ok?.rows) { clearTimeout(tidy); tidy = setTimeout(() => { queue = queue.then(() => run('collectgarbage()')); }, 60); } // one time after fast changes
   } catch (x) { say('answer', {id, error: String(x?.message || x).slice(0, 600), broken: x instanceof WebAssembly.RuntimeError || x instanceof RangeError || /not enough memory/.test(x?.message)}); }
 }); };
