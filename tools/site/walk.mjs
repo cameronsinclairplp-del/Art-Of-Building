@@ -13,7 +13,7 @@ import {look} from './look.mjs';
 
 let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire(join(execSync('npm root -g').toString().trim(), 'x.js'))('playwright'); }
 let server, SITE = process.env.SITE;
-if (!SITE) { const {preview} = await import('vite'); server = await preview({root: ROOT, logLevel: 'error', preview: {port: 4900 + Math.floor(Math.random() * 900)}}); SITE = server.resolvedUrls.local[0]; }
+if (!SITE) { const {preview} = await import('vite'); server = await preview({root: ROOT, logLevel: 'error', preview: {port: 5100 + Math.floor(Math.random() * 700)}}); SITE = server.resolvedUrls.local[0]; } // Chromium refuses the ports 5060 and 5061.
 const ids = process.argv.slice(2), map = json(join(ROOT, 'src/made/course.json')), only = id => !ids.length || ids.includes(id), live = map.live.map(l => l.id).filter(only), studies = allCases(map).map(c => c.id).filter(only);
 const shots = process.env.SHOTS; if (shots) mkdirSync(shots, {recursive: true});
 const proxy = process.env.HTTPS_PROXY ? {server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1'} : undefined;
