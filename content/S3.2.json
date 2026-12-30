@@ -118,7 +118,7 @@
         0
        ]
       ],
-      "say": "An enemy without chaos resistance takes more from each hit and from each poison. The count of poisons stays."
+      "say": "The curse Despair takes 31% away in both cases. So the enemy has −1% or −31%, and it takes 101% or 131% of the damage. That is 30% more."
      }
     ],
     "cause": {
@@ -417,6 +417,22 @@
   "rule": "For poison, ask two questions: how many poisons, and how big is each one?"
  },
  "facts": [
+  {
+   "number": "31",
+   "from": "PoB: Despair of this build gives the enemy −31% to Chaos Resistance"
+  },
+  {
+   "number": "1",
+   "from": "30% less the 31% of Despair"
+  },
+  {
+   "number": "101",
+   "from": "100% and the 1% below zero"
+  },
+  {
+   "number": "131",
+   "from": "100% and the 31% below zero"
+  },
   {
    "number": "0",
    "from": "The number that question 5 sets, and a position of the diagram"
