@@ -11,8 +11,6 @@ import {join} from 'node:path';
 
 const ROOT = join(import.meta.dirname, '../..'), ENGINE = join(import.meta.dirname, 'engine'), POB = process.env.POB_ROOT || '/opt/aob', json = p => JSON.parse(readFileSync(p, 'utf8'));
 const SHARD = 40;
-// Two routes to a tree point cost the same in these runs, and this engine takes the other one. Step 33 repairs it, and then this list goes.
-const KNOWN = json(join(import.meta.dirname, 'known.json'));
 
 if (process.argv[2] === '--shard') await shard(process.argv[3], process.argv[4], process.argv[5]); else await all(Number(process.argv[2]) || Infinity);
 
@@ -60,18 +58,14 @@ async function all(most) {
     console.log(`shard ${i + 1} is done, ${++done} of ${work.length}`);
   } }));
   // PoB on the PC and this engine agree when each number differs by less than 0.02%.
-  const marks = {}, bad = [], seen = new Set(); let runs = 0;
+  const marks = {}, bad = []; let runs = 0;
   const diff = (a, b, at, out) => { if (a && typeof a === 'object') { for (const k in a) diff(a[k], b?.[k], `${at}.${k}`, out); } else if (typeof a === 'number' ? !(typeof b === 'number' && Math.abs(a - b) <= 2e-4 * Math.max(1, Math.abs(a))) : a !== b) out.push(`${at.slice(1)} is ${b}, and marking/ has ${a}`); };
   for (const [id, key, job] of wanted) {
     if (!got[job]) continue; runs++;
     const out = []; if (got[job].error) out.push(got[job].error.slice(-300)); else diff((marks[id] ||= json(join(ROOT, 'marking', id + '.json'))).runs[key], got[job], '', out);
-    if (!out.length) continue;
-    if (KNOWN[id]?.includes(key)) seen.add(`${id} ${key}`); else bad.push(`${id} ${key}: ${out.length} differ. ${out[0]}`);
+    if (out.length) bad.push(`${id} ${key}: ${out.length} differ. ${out[0]}`);
   }
   for (const x of bad.slice(0, 20)) console.log('PROBLEM ' + x);
-  // A repaired run must leave the list, so that the list never hides a new fault.
-  const gone = Object.entries(KNOWN).flatMap(([id, keys]) => keys.map(k => [id, k])).filter(([id, k]) => got[wanted.find(w => w[0] === id && w[1] === k)?.[2]] && !seen.has(`${id} ${k}`));
-  for (const [id, k] of gone) console.log(`PROBLEM ${id} ${k} is right now. Take it out of tools/phone/known.json.`);
-  if (bad.length || gone.length) { console.log(`${bad.length} of ${runs} runs differ`); process.exit(1); }
-  console.log(`PHONE ENGINE READY: ${runs} runs of ${wanted.length}, ${seen.size} with the known difference of a tree route`);
+  if (bad.length) { console.log(`${bad.length} of ${runs} runs differ`); process.exit(1); }
+  console.log(`PHONE ENGINE READY: ${runs} runs of ${wanted.length}`);
 }

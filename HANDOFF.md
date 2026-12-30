@@ -37,7 +37,8 @@ Step 32: the Items tab of the phone version. The session goes on through steps 3
 
 ## Where the step is
 Steps 1 to 31 and steps W1 to W6 are done and live. The cause cards of the SSF section are finished: 39 lessons are tested, and every line of docs/cause-test-report.md is repaired.
-Step 32 is next, and nothing of it is started. The panel has a first Items tab from step 30, with the slots, the item text and "Take off" only.
+Step 32 is in work: the contract between its two workers is in (docs/STEPS.md, "Step 32. Items"). The two parts, the walk of the new lessons and the review are open.
+Step 33, item 0 is done already: the phone engine takes the same tree routes as the PC, and all 3,978 runs of marking/ are the same in it.
 
 ## The causes of the SSF section
 - The plan is docs/plan/ssf-causes.md, and the steps are W1 to W6 at the end of docs/STEPS.md. The agents are in .claude/agents/: cause-worker and cause-reviewer on Opus, cause-learner on Sonnet. No step uses Fable.

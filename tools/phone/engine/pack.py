@@ -19,6 +19,10 @@ def read(p):
         n = b.replace(b'local _ENV = nil', b'local table = table\nlocal _ENV = nil', 1)
         assert n != b, 'dkjson.lua has changed'
         return n
+    if p == 'src/Classes/PassiveSpec.lua':  # the route to a tree point follows the order of pairs() in LuaJIT: see shim52.lua
+        n = b.replace(b'self.allocNodes = { }', b'self.allocNodes = LUAJIT_TABLE()')
+        assert b.count(b'self.allocNodes = { }') == 1, 'PassiveSpec.lua has changed'
+        return n
     return b
 
 def walk(base, ok):

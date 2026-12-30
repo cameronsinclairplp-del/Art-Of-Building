@@ -10,7 +10,7 @@ Path of Building in a web page, with no program and no server. `npm run build` p
 | engine/pack.py | `pack.py site` makes public/phone/ and src/made/phone.json. `pack.py check FILE.tar` makes the files for check.mjs |
 | engine/files-pob-opened.txt | The files that PoB opened in the test. pack.py reads it |
 | engine.mjs | The worker of the panel with no browser, for tests |
-| check.mjs, known.json | Every run of marking/ in this engine, and the runs with a known difference |
+| check.mjs | Every run of marking/ in this engine |
 | pack.mjs | Opens the 33 builds of the course in the pack that the site serves. It finds a file that pack.py left out |
 | tab.mjs, tabs/ | The test of one tab: its bridge file on three builds |
 | places.mjs | Where "Show me" goes at each step of a lesson, with no browser: `node tools/phone/places.mjs 1.5 4.9` |
@@ -27,7 +27,7 @@ The code of the panel is in src/phone/: worker.js, bridge/ (Lua, one file for ea
 - `npm run build`, then `PHONE=1 npm run walk -- 1.5`: the lesson with the panel, in both themes, about two minutes. It must print WALK READY. `FAST=1` leaves out the scroll test, `PLACES=1` prints where each "Show me" goes, `LANES=4` walks four lessons at the same time, and `SHOTS=folder` saves pictures.
 
 ## What the check showed
-- 3,537 runs of the course: 3,531 give the same numbers as marking/, and none stops with an error. The other six are in lessons 1.7, 6.1 and 6.2. Two routes to a tree point cost the same there, and this engine takes the other one. Step 33 repairs it.
+- Every run of the course gives the numbers of marking/. Six runs of 1.7, 6.1 and 6.2 did not until step 33: two routes to a tree point cost the same there, and PoB takes the one that `pairs()` of LuaJIT gives first. engine/shim52.lua now has the same order (`LUAJIT_TABLE`).
 
 ## Licences
 Path of Building Community, pob-web, Lua and luautf8 are under the MIT licence. Their texts are in licences/, and pack.py puts them beside the engine on the site.

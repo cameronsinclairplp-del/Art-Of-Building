@@ -276,7 +276,7 @@ The contract between the two workers, made by the lead:
 
 ### Step 33. Tree, Compare, case studies
 The lead does 0 first. Worker A: 1. Worker B: 2. Worker C: 3.
-0. When two routes to a tree point cost the same, the phone engine can take a different one from the PC (lessons 1.7, 6.1 and 6.2, six runs). The cause is likely the order of pairs() in Lua 5.2. Fix the order of node.linkedId in Classes/PassiveTree.lua, or name the route in the lesson's bridge call, until tools/phone/check.mjs has no difference.
+0. Done in step 32. When two routes to a tree point cost the same, PoB takes the one that `pairs()` of LuaJIT gives first. tools/phone/engine/shim52.lua has that order now, and tools/phone/check.mjs has no difference left.
 1. Tree: search, take and drop a point, cost in points, strongest nearby points, masteries. A list and a small map around the chosen point. The full tree stays on the PC.
 2. Compare: two builds, side bar numbers and items.
 3. The case studies and topic checks use the same card. Count their steps first, because the research did not.
